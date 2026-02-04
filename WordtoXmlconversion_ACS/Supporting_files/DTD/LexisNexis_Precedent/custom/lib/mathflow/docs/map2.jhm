@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='iso-8859-1' ?>
+<!DOCTYPE map
+PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Map Version 1.0//EN"
+"http://java.sun.com/products/javahelp/map_1_0.dtd">
+<map version="1.0">
+<mapID target="MF-icon" url="MF-icon.gif" />
+<mapID target="WebEQ_icon" url="WebEQ_icon.gif" />
+</map>

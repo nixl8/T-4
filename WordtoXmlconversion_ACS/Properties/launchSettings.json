@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "esWordtoXmlconversion": {
+      "commandName": "Project",
+      "commandLineArgs": "\"C:\\SoftWare\\ACS_Testing\\2024\\12\\04\\01\\01.zip\"\r\n\"EPJ\"\r\n\"113346\"\r\n\"ELS_ACP\""
+    }
+  }
+}

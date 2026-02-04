@@ -1,0 +1,389 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Citation</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;citation&gt;</h1>
+         <h1 class="elementname">Citation</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">There are four models for citations in this tag set. <span class="elementname">Citation</span> is used for any citation that cannot be tagged with the strict model
+            citation tag. Citations to journal content is, when possible, tagged with <a href="n-y820.html"><span class="elementname">ACS Strict Journal Reference - Titles</span></a>. Models <a href="n-yb00.html"><span class="elementname">ACS Strict Journal Citation - No Titles</span></a> and <a href="n-kh00.html"><span class="elementname">ACS Strict Journal Reference - Biochemistry</span></a> have been deprecated
+            from usage and are retained in the tagset for backward compatibility. See the entries
+            for these more specific
+            citation models for details.</p>
+         <p class="para">A citation is a description of a work, such as a journal article, book, or personal
+            communication, that is cited in the text of the document. Citations are listed in
+            a Reference List at the end of the document. 
+            The model for citations is very loose, a bucket of data
+            characters in which many elements could be tagged. The rules for citation order, punctuation,
+            and
+            components will not be enforced by the XML model; enforcement of citation style will
+            be done at the
+            application level. Although this DTD cannot enforce it, a citation to a journal article
+            or a book
+            *should* be tagged with as many as possible of the following, in order to make citations
+            into live
+            links: 
+            <ul class="bullist">
+               <li><a href="n-yk40.html"><span class="elementname">Name of Person (Structured)</span></a> - Name of the author, especially the
+                  first one</li>
+               <li><a href="n-pae0.html"><span class="elementname">Source</span></a> - The title of the published work</li>
+               <li><a href="n-q2c0.html"><span class="elementname">Article Title</span></a> - Title of the article or chapter within the work</li>
+               <li><a href="n-65n0.html"><span class="elementname">Volume Number</span></a> - Volume of the journal or book</li>
+               <li><a href="n-wfx0.html"><span class="elementname">Issue Number</span></a> - Issue of the journal</li>
+               <li><a href="n-p7w0.html"><span class="elementname">First Page</span></a> - Page number on which the document
+                  starts</li>
+               <li><a href="n-hk60.html"><span class="elementname">Year</span></a> - Year of publication</li>
+            </ul>
+            </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Although a <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a> element is allowed to be
+            tagged inside a citation, this <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a> should only be
+            used when there are multiple citations inside a reference <a href="n-xdt0.html"><span class="elementtag">&lt;ref&gt;</span></a>. Ordinarily. the <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a> for the
+            reference should be on the reference, not on the citation. Typical citation <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a>s are differentiating letters, like <tt>&lt;label&gt;a&lt;/label&gt;</tt> Similarly, a <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a> should usually point to a labeled reference <a href="n-xdt0.html"><span class="elementtag">&lt;ref&gt;</span></a>
+            and not to a <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a>. The <tt>ID</tt> on <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a> is provided for those rare
+            cases where a reference contains multiple citations.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">SupraValidation:</p>
+         
+         <p class="para">1) Not Valid if Attrib. citation-type is "journal" and there is no more content than
+            is allowed in the appropriate-to-the-journal ACS specific citation model.</p>
+         
+         <p class="para">2) Valid if other types of citations or when additional information is present.</p>
+         Additional validations: all citations have <a href="n-zur0.html"><span class="attrtag">id</span></a>; <a href="n-9vf0.html"><span class="elementtag">&lt;surname&gt;</span></a> does not contain leading or trailing space or inappropriate punctuation (comma, semicolon);
+         element <a href="n-9wx0.html"><span class="elementtag">&lt;initials&gt;</span></a> does not contain leading or trailing space or inappropriate punctuation (comma, semicolon);
+         element <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a> contains one and only one <a href="n-9vf0.html"><span class="elementtag">&lt;surname&gt;</span></a>; element <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a> contains no more than one <a href="n-9wx0.html"><span class="elementtag">&lt;initials&gt;</span></a>.</div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Citation container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-qj60.html"><span class="attrtag">citation-type</span></a> <a href="n-qj60.html"><span class="attrname">Citation Type</span></a></h5>
+         <h5 class="header"><a href="n-b8r0.html"><span class="attrtag">href</span></a> <a href="n-b8r0.html"><span class="attrname">Href (Linking Mechanism)</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-svy0.html"><span class="attrtag">role</span></a> <a href="n-svy0.html"><span class="attrname">Contributor Role</span></a></h5>
+         <h5 class="header"><a href="n-yfy0.html"><span class="attrtag">show</span></a> <a href="n-yfy0.html"><span class="attrname">Showing the Link</span></a></h5>
+         <h5 class="header"><a href="n-82j0.html"><span class="attrtag">title</span></a> <a href="n-82j0.html"><span class="attrname">Title of the Link</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT citation %citation-model; &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-fqc0.html"><span class="elementname">Bold</span></a> <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a> <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a> <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-di40.html"><span class="elementname">Overline</span></a> <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pe70.html"><span class="elementname">Small Caps</span></a> <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tie0.html"><span class="elementname">Strike Through</span></a> <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hjg0.html"><span class="elementname">Underline</span></a> <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a> <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a> <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y5v0.html"><span class="elementname">Label of a Figure, Reference, Etc.</span></a> <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-z600.html"><span class="elementname">Access Date For Cited Work</span></a> <a href="n-z600.html"><span class="elementtag">&lt;access-date&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-q2c0.html"><span class="elementname">Article Title</span></a> <a href="n-q2c0.html"><span class="elementtag">&lt;article-title&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qw50.html"><span class="elementname">Collaborative (Group) Author</span></a> <a href="n-qw50.html"><span class="elementtag">&lt;collab&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-4750.html"><span class="elementname">Conference Date</span></a> <a href="n-4750.html"><span class="elementtag">&lt;conf-date&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ke50.html"><span class="elementname">Conference Location</span></a> <a href="n-ke50.html"><span class="elementtag">&lt;conf-loc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-6e50.html"><span class="elementname">Conference Name</span></a> <a href="n-6e50.html"><span class="elementtag">&lt;conf-name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-5z80.html"><span class="elementname">Day</span></a> <a href="n-5z80.html"><span class="elementtag">&lt;day&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-mz80.html"><span class="elementname">Database Information Available</span></a> <a href="n-mz80.html"><span class="elementtag">&lt;db-info-avail&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-9gu0.html"><span class="elementname">Digital Object Identifier</span></a> <a href="n-9gu0.html"><span class="elementtag">&lt;doi&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-46u0.html"><span class="elementname">Edition, Cited</span></a> <a href="n-46u0.html"><span class="elementtag">&lt;edition&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-kdu0.html"><span class="elementname">Electronic Location Identifier</span></a> <a href="n-kdu0.html"><span class="elementtag">&lt;elocation-id&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pdu0.html"><span class="elementname">Email Address</span></a> <a href="n-pdu0.html"><span class="elementtag">&lt;email&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ebu0.html"><span class="elementname">Et Al</span></a> <a href="n-ebu0.html"><span class="elementtag">&lt;etal&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ekw0.html"><span class="elementname">External Link</span></a> <a href="n-ekw0.html"><span class="elementtag">&lt;ext-link&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p7w0.html"><span class="elementname">First Page</span></a> <a href="n-p7w0.html"><span class="elementtag">&lt;fpage&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hhw0.html"><span class="elementname">Government Report, Cited</span></a> <a href="n-hhw0.html"><span class="elementtag">&lt;gov&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-d7x0.html"><span class="elementname">ISBN</span></a> <a href="n-d7x0.html"><span class="elementtag">&lt;isbn&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tex0.html"><span class="elementname">ISSN</span></a> <a href="n-tex0.html"><span class="elementtag">&lt;issn&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wfx0.html"><span class="elementname">Issue Number</span></a> <a href="n-wfx0.html"><span class="elementtag">&lt;issue&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-atv0.html"><span class="elementname">Last Page</span></a> <a href="n-atv0.html"><span class="elementtag">&lt;lpage&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-kk40.html"><span class="elementname">Month</span></a> <a href="n-kk40.html"><span class="elementtag">&lt;month&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-yk40.html"><span class="elementname">Name of Person (Structured)</span></a> <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-7ss0.html"><span class="elementname">Patent Number, Cited</span></a> <a href="n-7ss0.html"><span class="elementtag">&lt;patent&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ues0.html"><span class="elementname">Person Group For a Cited Publication</span></a> <a href="n-ues0.html"><span class="elementtag">&lt;person-group&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-att0.html"><span class="elementname">Publication Identifier</span></a> <a href="n-att0.html"><span class="elementtag">&lt;pub-id&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-j7t0.html"><span class="elementname">Publisher's Location</span></a> <a href="n-j7t0.html"><span class="elementtag">&lt;publisher-loc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tet0.html"><span class="elementname">Publisher's Name(s)</span></a> <a href="n-tet0.html"><span class="elementtag">&lt;publisher-name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ay70.html"><span class="elementname">Season</span></a> <a href="n-ay70.html"><span class="elementtag">&lt;season&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-rm70.html"><span class="elementname">Series</span></a> <a href="n-rm70.html"><span class="elementtag">&lt;series&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pae0.html"><span class="elementname">Source</span></a> <a href="n-pae0.html"><span class="elementtag">&lt;source&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-mde0.html"><span class="elementname">Standard, Cited</span></a> <a href="n-mde0.html"><span class="elementtag">&lt;std&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-dvg0.html"><span class="elementname">Time Stamp For Cited Work</span></a> <a href="n-dvg0.html"><span class="elementtag">&lt;time-stamp&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-kmg0.html"><span class="elementname">URI</span></a> <a href="n-kmg0.html"><span class="elementtag">&lt;uri&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-65n0.html"><span class="elementname">Volume Number</span></a> <a href="n-65n0.html"><span class="elementtag">&lt;volume&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hk60.html"><span class="elementname">Year</span></a> <a href="n-hk60.html"><span class="elementtag">&lt;year&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-4v40.html"><span class="elementname">Note in a Reference List</span></a> <a href="n-4v40.html"><span class="elementtag">&lt;note&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-jfc0.html"><span class="elementname">Reference Callout</span></a> <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-66c0.html"><span class="elementname">Bibliographic X-Reference Group</span></a> <a href="n-66c0.html"><span class="elementtag">&lt;bibref-group&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-7mn0.html"><span class="elementname">X(cross) Reference</span></a> <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-4hu0.html"><span class="elementtag">&lt;entry&gt;</span></a> <a href="n-4hu0.html"><span class="elementname">Table Entry (OASIS Table Model)</span></a>; <a href="n-ksw0.html"><span class="elementtag">&lt;fn&gt;</span></a> <a href="n-ksw0.html"><span class="elementname">Footnote</span></a>; <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> <a href="n-8z40.html"><span class="elementname">Paragraph</span></a>; <a href="n-xdt0.html"><span class="elementtag">&lt;ref&gt;</span></a> <a href="n-xdt0.html"><span class="elementname">Reference Item</span></a>; <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a> <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a>; <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a> <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata/&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;
+&lt;ref-list&gt;
+&lt;ref id="ref1"&gt;
+&lt;acs-titles id="cit1a"&gt;&lt;label&gt;a&lt;/label&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Cabrera-Sanfelix&lt;/surname&gt;&lt;initials&gt;P.&lt;/initials&gt;
+&lt;suffix&gt;Jr.&lt;/suffix&gt;&lt;/acs-cite-author&gt;&lt;etal&gt;&lt;/etal&gt;
+&lt;article-title&gt;Water Adsorption on ... Calculations&lt;/article-title&gt;
+&lt;source&gt;Phys. Rev. B: Condens. Matter Mater. Phys.&lt;/source&gt;&lt;year&gt;2007&lt;/year&gt;
+&lt;volume&gt;76&lt;/volume&gt;&lt;fpage&gt;205438&lt;/fpage&gt;
+&lt;doi added-from="ae-tool" suppress-in-print="yes"&gt;10.1103/PhysRevB.76.205438&lt;/doi&gt;
+&lt;/acs-titles&gt;
+
+&lt;acs-titles id="cit1b"&gt;&lt;label&gt;b&lt;/label&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Shimizu&lt;/surname&gt;&lt;initials&gt;T. K.&lt;/initials&gt;&lt;/acs-cite-author&gt;  
+&lt;acs-cite-author&gt;&lt;surname&gt;Mugarza&lt;/surname&gt;&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Cerda&lt;/surname&gt;&lt;initials&gt;J. I.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Heyde&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Qi&lt;/surname&gt;&lt;initials&gt;Y. B.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Schwarz&lt;/surname&gt;&lt;initials&gt;U. D.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Ogletree&lt;/surname&gt;&lt;initials&gt;D. F.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Salmeron&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Surface Species ... of Carbon Atoms Studied by STM&lt;/article-title&gt;
+&lt;source&gt;J. Phys. Chem. C&lt;/source&gt;&lt;year&gt;2008&lt;/year&gt;&lt;volume&gt;112&lt;/volume&gt;
+&lt;fpage&gt;7445&lt;/fpage&gt;&lt;issue&gt;19&lt;/issue&gt;&lt;lpage&gt;7454&lt;/lpage&gt;
+&lt;doi added-from="pre-edit" suppress-in-print="yes"&gt;10.1021/jp711097j&lt;/doi&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+    
+&lt;ref id="ref2"&gt;
+&lt;acs-titles id="cit2"&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Krevelen&lt;/surname&gt;&lt;initials&gt;D. V.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Graphical-statistical ... and reaction processes of coal&lt;/article-title&gt;
+&lt;source&gt;Fuel&lt;/source&gt;&lt;year&gt;1950&lt;/year&gt;&lt;volume&gt;29&lt;/volume&gt;&lt;fpage&gt;269&lt;/fpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref10"&gt;
+<strong><span class="focus">&lt;citation citation-type="weblink"&gt;
+&lt;uri&gt;http://www.rcsb.org/pdb/holdings.html&lt;/uri&gt; (accessed March 8, 2005).
+&lt;/citation&gt;</span></strong>
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref20"&gt;
+<strong><span class="focus">&lt;citation citation-type="book"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Garey&lt;/surname&gt;, 
+&lt;initials&gt;R.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Johnson&lt;/surname&gt;, 
+&lt;initials&gt;D.&lt;/initials&gt;, &lt;suffix&gt;III&lt;/suffix&gt;&lt;/name&gt;&lt;/person-group&gt; 
+&lt;source&gt;Computers and Intractibility&lt;/source&gt;; &lt;publisher-name&gt;W. H. 
+Freeman&lt;/publisher-name&gt;: &lt;publisher-loc&gt;New York&lt;/publisher-loc&gt;, &lt;year&gt;1979&lt;/year&gt;.
+&lt;/citation&gt;</span></strong>
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref22"&gt;
+<strong><span class="focus">&lt;citation citation-type="book"&gt;
+&lt;person-group person-group-type="author"&gt;&lt;name&gt;&lt;surname&gt;de los Santos&lt;/surname&gt;, 
+&lt;initials&gt;C.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; In &lt;source&gt;Comprehensive 
+Natural Products Chemistry&lt;/source&gt;, &lt;edition&gt;2&lt;/edition&gt;nd ed.; 
+&lt;person-group person-group-type="editor"&gt;&lt;name&gt;&lt;surname&gt;Kool&lt;/surname&gt;, 
+&lt;initials&gt;E.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt;, Ed.; &lt;publisher-name&gt;Elsevier 
+Science Ltd.&lt;/publisher-name&gt;: &lt;publisher-loc&gt;Oxford, U.K.&lt;/publisher-loc&gt;, 
+&lt;year&gt;1999&lt;/year&gt;; Vol. &lt;volume&gt;7&lt;/volume&gt;, p &lt;fpage&gt;55&lt;/fpage&gt;.
+&lt;/citation&gt;</span></strong>
+&lt;/ref&gt;
+    
+...
+
+&lt;ref id="ref29"&gt;
+<strong><span class="focus">&lt;citation citation-type="patent" id="cit29"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Innes&lt;/surname&gt;, 
+&lt;initials&gt;R. A.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Sugimoto&lt;/surname&gt;, 
+&lt;initials&gt;M.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Fukunaga&lt;/surname&gt;, 
+&lt;initials&gt;T.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; &lt;article-title&gt;Reforming process
+using monofunctional catalyst containing bismuth&lt;/article-title&gt;. 
+U.S. Patent No. &lt;patent number="5,851,379" office-code="US"&gt;5,851,379&lt;/patent&gt;, 
+December 22, &lt;year&gt;1998&lt;/year&gt;.
+&lt;/citation&gt;</span></strong>
+&lt;/ref&gt;
+    
+...
+
+&lt;ref id="ref37"&gt;
+<strong><span class="focus">&lt;citation citation-type="patent" id="cit37"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Fernando&lt;/surname&gt;, 
+&lt;initials&gt;S.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Gunawardena&lt;/surname&gt;, 
+&lt;initials&gt;D. A.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; &lt;article-title&gt;Deoxygenation 
+of biomass derived oxygenates ... direct methane intervention&lt;/article-title&gt;. 
+U.S. Patent Application No. &lt;patent kind-code="A1" number="2011/0313219 " 
+office-code="US"&gt;US 2011/0313219 A1&lt;/patent&gt;, December 22, &lt;year&gt;2011&lt;/year&gt;.
+&lt;/citation&gt;</span></strong>
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref89"&gt;
+<strong><span class="focus">&lt;citation citation-type="unpublished"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Hazel&lt;/surname&gt;, 
+&lt;initials&gt;R. D.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Tian&lt;/surname&gt;, 
+&lt;initials&gt;K.&lt;/initials&gt; &lt;/name&gt;; &lt;name&gt;&lt;surname&gt;de los Santos&lt;/surname&gt;, 
+&lt;initials&gt;C.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; Unpublished work. 
+&lt;/citation&gt;</span></strong>
+&lt;/ref&gt;
+...   
+&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

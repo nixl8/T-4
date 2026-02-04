@@ -1,0 +1,202 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Role or Function Title of Contributor</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;role&gt;</h1>
+         <h1 class="elementname">Role or Function Title of Contributor</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">A title or the role of a contributor (such as an author) in this work, Editor-in-Chief,
+            Guest Editors, etc.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Information on the role or type of contribution is collected in two places, in the
+            <a href="n-n3d0.html"><span class="attrtag">contrib-type</span></a> attribute on the <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> element and in the <span class="elementtag">&lt;role&gt;</span> element. For example, the <a href="n-n3d0.html"><span class="attrtag">contrib-type</span></a> attribute might have a value of "<tt>editor</tt>", while the content of the <span class="elementtag">&lt;role&gt;</span> element could be "<tt>Associate Editor</tt>". The <span class="elementtag">&lt;role&gt;</span> element is displayed on screen or in print,
+            while the <a href="n-n3d0.html"><span class="attrtag">contrib-type</span></a> attribute value is not.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br><p class="para">A comma and space is generated preceding the content of <span class="elementtag">&lt;role&gt;</span>.</p><br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-fe60.html"><span class="attrtag">assigning-authority</span></a> <a href="n-fe60.html"><span class="attrname">Authority Responsible for an Identifier</span></a></h5>
+         <h5 class="header"><a href="n-jcd0.html"><span class="attrtag">content-type</span></a> <a href="n-jcd0.html"><span class="attrname">Content Type</span></a></h5>
+         <h5 class="header"><a href="n-t7d0.html"><span class="attrtag">degree-contribution</span></a> <a href="n-t7d0.html"><span class="attrname">Degree of Contribution</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-xjy0.html"><span class="attrtag">specific-use</span></a> <a href="n-xjy0.html"><span class="attrname">Specific Use</span></a></h5>
+         <h5 class="header"><a href="n-jaj0.html"><span class="attrtag">vocab</span></a> <a href="n-jaj0.html"><span class="attrname">Vocabulary/Taxonomy Name</span></a></h5>
+         <h5 class="header"><a href="n-euj0.html"><span class="attrtag">vocab-identifier</span></a> <a href="n-euj0.html"><span class="attrname">Vocabulary/Taxonomy Identifier</span></a></h5>
+         <h5 class="header"><a href="n-8wj0.html"><span class="attrtag">vocab-term</span></a> <a href="n-8wj0.html"><span class="attrname">Vocabulary/Taxonomy Term</span></a></h5>
+         <h5 class="header"><a href="n-qwj0.html"><span class="attrtag">vocab-term-identifier</span></a> <a href="n-qwj0.html"><span class="attrname">Vocabulary/Taxonomy Term Identifier</span></a></h5>
+         <h5 class="header"><a href="n-jej0.html"><span class="attrtag">xml:lang</span></a> <a href="n-jej0.html"><span class="attrname">Language</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT role (#PCDATA %role-elements;)* &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-fqc0.html"><span class="elementname">Bold</span></a> <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a> <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a> <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-di40.html"><span class="elementname">Overline</span></a> <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pe70.html"><span class="elementname">Small Caps</span></a> <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tie0.html"><span class="elementname">Strike Through</span></a> <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hjg0.html"><span class="elementname">Underline</span></a> <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a> <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a> <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pdu0.html"><span class="elementname">Email Address</span></a> <a href="n-pdu0.html"><span class="elementtag">&lt;email&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ekw0.html"><span class="elementname">External Link</span></a> <a href="n-ekw0.html"><span class="elementtag">&lt;ext-link&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-kmg0.html"><span class="elementname">URI</span></a> <a href="n-kmg0.html"><span class="elementtag">&lt;uri&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ysx0.html"><span class="elementname">Inline Graphic</span></a> <a href="n-ysx0.html"><span class="elementtag">&lt;inline-graphic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3ms0.html"><span class="elementname">Private Character (Custom or Unicode)</span></a> <a href="n-3ms0.html"><span class="elementtag">&lt;private-char&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tvx0.html"><span class="elementname">Formula, Inline</span></a> <a href="n-tvx0.html"><span class="elementtag">&lt;inline-formula&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ux30.html"><span class="elementname">Caution</span></a> <a href="n-ux30.html"><span class="elementtag">&lt;caution&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3q30.html"><span class="elementname">Chemical Name</span></a> <a href="n-3q30.html"><span class="elementtag">&lt;chemical-name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-n930.html"><span class="elementname">Chemical Process</span></a> <a href="n-n930.html"><span class="elementtag">&lt;chemical-process&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-mz80.html"><span class="elementname">Database Information Available</span></a> <a href="n-mz80.html"><span class="elementtag">&lt;db-info-avail&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pgw0.html"><span class="elementname">Genus-Species Name</span></a> <a href="n-pgw0.html"><span class="elementtag">&lt;genus-species&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-etx0.html"><span class="elementname">Institution Name: in an Address</span></a> <a href="n-etx0.html"><span class="elementtag">&lt;institution&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-yk40.html"><span class="elementname">Name of Person (Structured)</span></a> <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-6xt0.html"><span class="elementname">Product Name</span></a> <a href="n-6xt0.html"><span class="elementtag">&lt;product-name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qj20.html"><span class="elementname">Anchor</span></a> <a href="n-qj20.html"><span class="elementtag">&lt;anchor&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-jfc0.html"><span class="elementname">Reference Callout</span></a> <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-66c0.html"><span class="elementname">Bibliographic X-Reference Group</span></a> <a href="n-66c0.html"><span class="elementtag">&lt;bibref-group&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ksw0.html"><span class="elementname">Footnote</span></a> <a href="n-ksw0.html"><span class="elementtag">&lt;fn&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-5yf0.html"><span class="elementname">Target of an Internal Link</span></a> <a href="n-5yf0.html"><span class="elementtag">&lt;target&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-7mn0.html"><span class="elementname">X(cross) Reference</span></a> <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-7jf0.html"><span class="elementname">Technical Display File Pointer</span></a> <a href="n-7jf0.html"><span class="elementtag">&lt;tech-disp-file&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p5g0.html"><span class="elementname">Tie-Bar End</span></a> <a href="n-p5g0.html"><span class="elementtag">&lt;tie-bar-end&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-cag0.html"><span class="elementname">Tie-Bar Start</span></a> <a href="n-cag0.html"><span class="elementtag">&lt;tie-bar-start&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> <a href="n-iy50.html"><span class="elementname">Contributor</span></a>; <a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a> <a href="n-ab50.html"><span class="elementname">Contributor Group</span></a>; <a href="n-fd40.html"><span class="elementtag">&lt;open-access-sponsor&gt;</span></a> <a href="n-fd40.html"><span class="elementname">Open-Access Sponsor Names/Organization</span></a>; <a href="n-vbs0.html"><span class="elementtag">&lt;principal-award-recipient&gt;</span></a> <a href="n-vbs0.html"><span class="elementname">Principal Award Recipients</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...
+&lt;document-meta&gt;
+&lt;doi/&gt;
+&lt;document-title&gt;
+The Proteomic Revolution Has Changed the Capabilities of Analytical Chemistry
+&lt;/document-title&gt;
+&lt;contrib-group&gt;
+&lt;contrib contrib-type="editor" corresponding="yes" id="ath1"&gt;
+&lt;name&gt;&lt;given-names&gt;Catherine&lt;/given-names&gt;&lt;surname&gt;Fenselau&lt;/surname&gt;&lt;/name&gt;
+<strong><span class="focus">&lt;role&gt;Editor&lt;/role&gt;</span></strong>&lt;xref rid="cor1"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+&lt;/contrib-group&gt;
+...
+&lt;/document-meta&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

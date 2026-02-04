@@ -1,0 +1,57 @@
+#
+# _tdcp_editinit.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package show_hide_dns;
+
+
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function show_dns(){};
+function hide_dns(){};
+function show_hide_drafting_notes(){};
+
+global _STRICT_ = 1;
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function show_hide_drafting_notes()
+{
+	local arr[];
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:inclusion")
+	
+	if (option("hidesuppressed") == "on")
+	{
+		for ($i=1;$i<count($arr)+1;$i++)
+		{
+			oid_detail($arr[$i], 1);
+		}
+	}
+	else
+	{
+		for ($i=1;$i<count($arr)+1;$i++)
+		{
+			oid_detail($arr[$i], 0);
+		}
+	}
+	toggle hidesuppressed
+}

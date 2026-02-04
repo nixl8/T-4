@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?><!--Arbortext, Inc., 1988-2013, v.4002--><!DOCTYPE macros PUBLIC "-//Arbortext//DTD Macros XML 1.0//EN" "macros.dtd"><macros><macro name="MakeOptional"><desc>To identify a Block, Group or Clause as Optional</desc><script type="text/jscript">
+			<![CDATA[				
+
+
+			var doc = Application.activeDocument;			
+					
+			var caret = doc.insertionPoint;
+			var node = caret.endContainer;
+
+			var stnode = caret.startOffset;
+			var endnode = caret.endOffset;
+
+
+
+			var parent = node.parentNode;
+			var optkey = node.nodeType;
+			
+	 		if (node.nodeType == 3 ) {
+					Acl.eval("insert_tag('lnb-prec:field');");
+					Acl.eval("modify_attr('opt-key', generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001));");
+		}
+
+		else if (node.nodeType == 1 ) {
+			if (doc.selectionType == 0 ) {
+					if (node.nodeName == 'lnb-prec:field') {
+						if (node.getAttribute('type') == 'opt') {
+							var child = node.firstChild;
+								var txt = child.nodeValue;
+							replacetext=doc.createTextNode(txt);
+								parent.insertBefore(replacetext,node);		
+							parent.removeChild(node);
+						}
+
+						else {
+					Acl.eval("modify_attr('opt-key', generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001));");
+						}
+					}
+					else if (node.nodeName == 'lnb-prec:xref' | node.nodeName == 'lnb-prec:text' | node.nodeName == 'lnb-prec:term' | node.nodeName == 'lnb-prec:em' | node.nodeName == 'lnb-prec:party' ) {
+						Acl.eval("insert_tag('lnb-prec:field');");
+					Acl.eval("modify_attr('opt-key', generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001));");
+					}
+				
+					else  {
+					Acl.eval("modify_attr('opt-key', generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001));");
+					}
+			}
+
+			else if (doc.selectionType == 1 ) {
+					if (node.nodeName == 'lnb-prec:field') {
+						if (node.getAttribute('type') == 'opt') {
+							var child = node.firstChild;
+								var txt = child.nodeValue;
+							replacetext=doc.createTextNode(txt);
+								parent.insertBefore(replacetext,node);		
+							parent.removeChild(node);
+						}
+						
+						else {
+					Acl.eval("modify_attr('opt-key', generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001));");
+						}
+					}
+
+
+					else if (node.nodeName == 'lnb-prec:xref' | node.nodeName == 'lnb-prec:text' | node.nodeName == 'lnb-prec:term' | node.nodeName == 'lnb-prec:em' | node.nodeName == 'lnb-prec:party' ) {
+							Acl.eval("insert_tag('lnb-prec:field');");
+							Acl.eval("modify_attr('opt-key', generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001));");
+						}
+						
+						
+					
+					else  {
+							Acl.eval("crossref_utils::optional_select();");
+							}
+			}
+				
+			
+			else if  (doc.selectionType == 2 ){
+				Application.alert('Optional Markup cannot be used with tables. Please select text in a table cell');
+			}
+		}
+
+			else  {
+					Application.alert('Unknown');
+			}
+				Acl.eval("ShowGentext;");
+			
+			]]>
+		</script></macro><macro name="MakeAlt"><desc>To identify multiple  Blocks, Groups or Clauses as Alternatives</desc><script type="text/jscript">
+			<![CDATA[				
+
+
+			var doc = Application.activeDocument;
+			var caret = doc.insertionPoint;
+			var node = caret.endContainer;
+			var parent = node.parentNode;
+		
+		if (node.nodeType == 3 ) {
+					Acl.eval("insert_tag('lnb-prec:field');");
+					Acl.eval("modify_attr('alt-key', generate_id(doc=0, oid=oid_null(), attrName='alt-key', text = 'alt', flags = 0x001));");
+		}
+
+		else if (node.nodeType == 1 ) {
+			if (doc.selectionType == 0 ) {
+					if (node.nodeName == 'lnb-prec:field') {
+						if (node.getAttribute('type') == 'alt') {
+							var child = node.firstChild;
+								var txt = child.nodeValue;
+							replacetext=doc.createTextNode(txt);
+								parent.insertBefore(replacetext,node);		
+							parent.removeChild(node);
+						}
+
+						else {
+							Acl.eval("modify_attr('alt-key', generate_id(doc=0, oid=oid_null(), attrName='alt-key', text = 'alt', flags = 0x001));");
+						}
+					}
+					else if (node.nodeName == 'lnb-prec:xref' | node.nodeName == 'lnb-prec:text' | node.nodeName == 'lnb-prec:term' | node.nodeName == 'lnb-prec:em' | node.nodeName == 'lnb-prec:party' ) {
+						Acl.eval("insert_tag('lnb-prec:field');");
+						Acl.eval("modify_attr('alt-key', generate_id(doc=0, oid=oid_null(), attrName='alt-key', text = 'alt', flags = 0x001));");
+					}
+				
+					else  {
+							Acl.eval("modify_attr('alt-key', generate_id(doc=0, oid=oid_null(), attrName='alt-key', text = 'alt', flags = 0x001));");
+					}
+			}
+
+			else if (doc.selectionType == 1 ) {
+					
+if (node.nodeName == 'lnb-prec:field') {
+						if (node.getAttribute('type') == 'alt') {
+							var child = node.firstChild;
+								var txt = child.nodeValue;
+							replacetext=doc.createTextNode(txt);
+								parent.insertBefore(replacetext,node);		
+							parent.removeChild(node);
+						}
+						
+						else {
+							Acl.eval("modify_attr('alt-key', generate_id(doc=0, oid=oid_null(), attrName='alt-key', text = 'alt', flags = 0x001));");
+						}
+					}
+
+
+					else if (node.nodeName == 'lnb-prec:phrase' | node.nodeName == 'lnb-prec:xref' | node.nodeName == 'lnb-prec:text' | node.nodeName == 'lnb-prec:term' | node.nodeName == 'lnb-prec:em' | node.nodeName == 'lnb-prec:party' ) {
+							Acl.eval("insert_tag('lnb-prec:field');");
+							Acl.eval("modify_attr('alt-key', generate_id(doc=0, oid=oid_null(), attrName='alt-key', text = 'alt', flags = 0x001));");
+						}
+						
+						
+					
+					else  {
+							Acl.eval("crossref_utils::alt_select();");
+							}
+			}
+				
+			
+			else if  (doc.selectionType == 2 ){
+				Application.alert('Alternative Markup cannot be used with tables. Please select text in a table cell');
+			}
+		}
+
+			else  {
+					Application.alert('Unknown');
+			}
+			Acl.eval("ShowGentext;");
+				
+			]]>
+		</script></macro><macro name="MakeInsert"><desc>To identify text as insert Markup</desc><script type="text/jscript">
+			<![CDATA[				
+
+
+			var doc = Application.activeDocument;
+			var caret = doc.insertionPoint;
+			var node = caret.endContainer;
+			var parent = node.parentNode;
+		
+		if (node.nodeType == 3 ) {
+					Acl.eval("insert_tag('lnb-prec:field');");
+		}
+
+		else if (node.nodeType == 1 ) {
+			if (doc.selectionType == 0 ) {
+					if (node.nodeName == 'lnb-prec:field') {
+						if (node.getAttribute('type') == 'ins') {
+							var child = node.firstChild;
+								var txt = child.nodeValue;
+							replacetext=doc.createTextNode(txt);
+								parent.insertBefore(replacetext,node);		
+							parent.removeChild(node);
+						}
+
+						else {
+							node.removeAttribute('alt-key')
+							node.removeAttribute('opt-key')
+						}
+					}
+					else if (node.nodeName == 'lnb-prec:xref' | node.nodeName == 'lnb-prec:text' | node.nodeName == 'lnb-prec:term' | node.nodeName == 'lnb-prec:em' | node.nodeName == 'lnb-prec:party' ) {
+						Acl.eval("insert_tag('lnb-prec:field');");
+					}
+				
+					else  {
+						Application.alert('Insert Markup is not available in this location. Please relocated your cursor into the text or use Optional instead.');
+					}
+			}
+
+			else if (doc.selectionType == 1 ) {
+					if (node.nodeName == 'lnb-prec:field') {
+						if (node.getAttribute('type') == 'ins') {
+							var child = node.firstChild;
+								var txt = child.nodeValue;
+							replacetext=doc.createTextNode(txt);
+								parent.insertBefore(replacetext,node);		
+							parent.removeChild(node);
+						}
+						
+						else {
+							node.removeAttribute('alt-key')
+							node.removeAttribute('opt-key')
+						}
+					}
+
+
+					else if (node.nodeName == 'lnb-prec:xref' | node.nodeName == 'lnb-prec:text' | node.nodeName == 'lnb-prec:term' | node.nodeName == 'lnb-prec:em' | node.nodeName == 'lnb-prec:party' ) {
+							Acl.eval("insert_tag('lnb-prec:field');");
+						}
+						
+						
+					
+					else  {
+							Application.alert('Insert Markup is not available in this location. Please relocated your cursor into the text or use Optional instead.');
+						}
+			}
+				
+			
+			else if  (doc.selectionType == 2 ){
+				Application.alert('Insert cannot be used with tables. Please select text in a table cell');
+			}
+		}
+
+else  {
+		Application.alert('Unknown');
+}
+							
+			]]>
+		</script></macro><macro key="F4" name="NewClause_schema"><desc>Macro for the insertion of a new clause recorded by Thornton, Philip</desc><script type="application/x-acl">
+		<![CDATA[  insert_tag("clause");
+  insert_tag("block");
+  insert_tag("text");
+  ShowGentext;]]>
+  </script></macro><macro name="InsertParty"><desc>Insert Party Term</desc><script type="application/x-acl">
+  <![CDATA[
+insert_tag("lnb-prec:party");
+
+if (oid_xpath_boolean(oid_current_tag(), "ancestor::lnb-prec:party-group"))
+{modify_attr("class","defining")};
+
+  ShowGentext;]]>
+  </script><?Pub Caret 145?></macro><macro name="InsertDocTerm"><desc>Insert Term</desc><script type="text/jscript"><![CDATA[  
+ 			Acl.eval("insert_tag('lnb-prec:term');");
+  
+]]>
+  </script></macro><macro name="InsertPhrase"><desc>Phrasing Templates</desc><script type="application/x-acl">
+	<![CDATA[		TagTemplates;
+	]]>
+  </script></macro><macro name="ToggleDN"><desc>Show Hide Drafting Notes</desc><script type="application/x-acl">
+		<![CDATA[		show_hide_dns::show_hide_drafting_notes();	]]>
+	</script></macro><macro name="Linkcheck"><desc>Link Checker</desc><script type="application/x-acl">
+		<![CDATA[		
+		url_fixup_dlg::launch_dialog();
+	]]>
+	</script></macro></macros>

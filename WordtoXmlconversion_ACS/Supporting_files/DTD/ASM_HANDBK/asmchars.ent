@@ -1,0 +1,234 @@
+<!-- ASMCHARS.ENT:  Formal Public Identifier=
+"-//ASM//DTD ASMCHARS.ENT 19950430 Ver 1.0//EN"
+-->
+
+<!-- ========================================================== 
+-->
+<!--  NAME:      ASM SPECIAL CHARACTER SETS                     -->
+<!--                                      (File = ASMCHARS.ENT) -->
+<!--                                      (VERS = ASM 1.0)      -->
+<!--                                                            -->
+<!--  PART OF:   ASM Handbook Series DTDs                       -->
+<!--  PURPOSE:   Name all ASM special characters                -->
+<!--  CONTENT:   Contains:                                      -->
+<!--                1.  PUBLIC entity references for ISO-defined--> 
+<!--                    special character entities              -->
+<!--                2.  SDATA entities for ASM-specific special -->
+<!--                    characters                              -->
+<!--  USED BY:    ASMBASE.ENT - Basic module for ASM DTDs       -->
+<!--  USED IN:   the 18 volumes of the ASM Handbook Series, the -->
+<!--             4-volume Engineered Materials Series, the one  -->
+<!--             Electronic Materials volume, the Metals Desk   -->
+<!--             Edition, and the ASM Specialty Handbooks       -->
+<!--                                                            -->
+<!--  WARNING:   This is a DTD fragment, NOT A STAND-ALONE DTD! -->  
+<!--             This module is referenced by DTDs and other    -->
+<!--             modules through the use of Formal Public       -->
+<!--             Identifiers and/or SYSTEM entity references.   -->
+<!--                  * * *                                     -->
+<!--  SPONSOR:   ASM International                              -->
+<!--  DATE:      ORIG: August 1994        LATEST: 1995-04-30    -->
+<!--  WRITTEN:   ATLIS Consulting Group   (DAL/BTU)             -->
+<!--             6011 Executive Boulevard                       -->
+<!--             Rockville, Maryland  20852                     -->
+<!--             PH: 301-816-4307  FAX: 301-468-6758            --> 
+<!--             acg-sgml@access.digex.com                      -->
+<!-- ========================================================== 
+-->
+
+
+<!-- ========================================================== 
+-->
+<!--                  SPECIAL CHARACTER ENTITY SETS             -->
+<!-- ========================================================== 
+-->
+<!--                    Change history                          -->
+<!-- 18 Feb 2003
+Added circ, tilde, and scriptl for conversion of Volume 11. 
+Circ and tilde are used in mathml.                              -->
+
+
+<!ENTITY % ISOlat1 PUBLIC
+                       "ISO 8879-1986//ENTITIES Added Latin 1//EN">
+
+<!ENTITY % ISOlat2 PUBLIC
+                       "ISO 8879-1986//ENTITIES Added Latin 2//EN">
+
+<!ENTITY  % ISOgrk1 PUBLIC
+                       "ISO 8879-1986//ENTITIES Greek Letters//EN">
+
+<!ENTITY % ISOgrk3 PUBLIC
+                       "ISO 8879-1986//ENTITIES Greek Symbols//EN">
+
+<!ENTITY % ISOnum  PUBLIC
+         "ISO 8879-1986//ENTITIES Numeric and Special Graphic//EN">
+
+<!ENTITY % ISOpub PUBLIC "ISO 8879-1986//ENTITIES Publishing//EN" >
+
+<!ENTITY % ISOtech PUBLIC
+                   "ISO 8879-1986//ENTITIES General Technical//EN">
+
+<!ENTITY % ISOdia PUBLIC 
+                   "ISO 8879-1986//ENTITIES Diacritical Marks//EN">
+
+<!--                   MATHEMATICAL SYMBOLS                     -->
+
+<!ENTITY % ISOamsa PUBLIC
+ "ISO 8879-1986//ENTITIES Added Math Symbols: Arrow Relations//EN">
+
+<!ENTITY % ISOamsb PUBLIC
+"ISO 8879-1986//ENTITIES Added Math Symbols: Binary Operators//EN">
+
+<!ENTITY % ISOamsc PUBLIC
+      "ISO 8879-1986//ENTITIES Added Math Symbols: Delimiters//EN">
+
+<!ENTITY % ISOamsn PUBLIC
+"ISO 8879-1986//ENTITIES Added Math Symbols: Negated Relations//EN">
+
+<!ENTITY % ISOamso PUBLIC
+        "ISO 8879-1986//ENTITIES Added Math Symbols: Ordinary//EN">
+
+<!ENTITY % ISOamsr PUBLIC
+       "ISO 8879-1986//ENTITIES Added Math Symbols: Relations//EN">
+
+%ISOlat1; %ISOlat2; %ISOgrk1; %ISOgrk3;
+%ISOnum;  %ISOpub;  %ISOtech; %ISOdia;
+ 
+
+<!--  ISO MATH SETS        -->
+%ISOamsa; %ISOamsb; %ISOamsc; %ISOamsn; %ISOamso; %ISOamsr;
+
+
+<!--  MATHML ADDITIONAL MATH SETS        -->
+<!ENTITY % mmlextra.ent PUBLIC
+       "-//W3C//ENTITIES Extra for MathML 2.0//EN">
+<!ENTITY % mmlalias.ent PUBLIC
+       "-//W3C//ENTITIES Aliases for MathML 2.0//EN">
+
+%mmlextra.ent; %mmlalias.ent;
+
+<!-- ========================================================== 
+-->
+<!--                  ASM-SPECIFIC SYMBOLS                      -->
+<!-- ========================================================== 
+-->
+
+<!--                         Filled Diamond                     -->
+<!ENTITY fdiam  SDATA "[fdiam ]"                                  >
+
+<!--                         Filled Circle                      -->
+<!ENTITY fcirc  SDATA "[fcirc ]"                                  >
+
+<!--                         Filled Heart                       -->
+<!ENTITY fhear  SDATA "[fhear ]"                                  >
+
+<!--                         Lower Right Corner with Arrow      -->
+<!ENTITY lrcwa  SDATA "[lrcwa ]"                                  >
+
+<!--                         Single Caret Left                  -->
+<!ENTITY scarl  SDATA "[scarl ]"                                  >
+
+<!--                         Single Caret Right                 -->
+<!ENTITY scarr  SDATA "[scarr ]"                                  >
+
+<!--                         Shadow Box Lower Left              -->
+<!ENTITY sbll   SDATA "[sbll  ]"                                  >
+
+<!--                         Shadow Box Upper Left              -->
+<!ENTITY sbul   SDATA "[sbul  ]"                                  >
+
+<!--                         Large Filled Diamond               -->
+<!ENTITY lfdia  SDATA "[lfdia ]"                                  >
+
+<!--                         Large Filled Lower Triangle        -->
+<!ENTITY lflt   SDATA "[lflt  ]"                                  >
+
+<!--                         Large Filled Upper Triangle        -->
+<!ENTITY lfut   SDATA "[lfut  ]"                                  >
+
+<!--                         Upper Left Curly Brace             -->
+<!ENTITY ulcb   SDATA "[ulcb  ]"                                  >
+
+<!--                         Center Left Curly Brace            -->
+<!ENTITY clcb   SDATA "[clcb  ]"                                  >
+
+<!--                         Lower Left Curly Brace             -->
+<!ENTITY llcb   SDATA "[llcb  ]"                                  >
+
+<!--                         Upper Right Curly Brace            -->
+<!ENTITY urcb   SDATA "[urcb  ]"                                  >
+
+<!--                         Center Right Curly Brace           -->
+<!ENTITY crcb   SDATA "[crcb  ]"                                  >
+
+<!--                         Lower Right Curly Brace            -->
+<!ENTITY lrcb   SDATA "[lrcb  ]"                                  >
+
+<!--                         Long Integral Upper Segment        -->
+<!ENTITY lius   SDATA "[lius  ]"                                  >
+
+<!--                         Long Integral Lower Segment        -->
+<!ENTITY lils   SDATA "[lils  ]"                                  >
+
+<!--                          Member of a set                   -->
+<!ENTITY in     SDATA "[in    ]"                                  >
+
+<!--                           Single bond                      -->
+<!ENTITY bond   SDATA "[bond  ]"                                  >
+
+<!--                           Double bond                      -->
+<!ENTITY dbond  SDATA "[dbond ]"                                  >
+
+<!--                           Script capital D                 -->
+<!ENTITY scriptD SDATA "[scriptD]"                                  >
+
+<!--                           script capital P                 -->
+<!ENTITY scriptP SDATA "[scriptP]"                                  >
+
+<!--                           left half filled circle          -->
+<!ENTITY lhfcir SDATA "[lhfcir]"                                  >
+
+<!--                           right half filled circle         -->
+<!ENTITY rhfcir SDATA "[rhfcir]"                                  >
+
+<!--                           open horizontal hexagon          -->
+<!ENTITY hhex   SDATA "[hhex  ]"                                  >
+
+<!--                           Centerline marker for graph      -->
+<!ENTITY centerline SDATA "[centerline]"                                  >
+
+<!--                           script G                         -->
+<!ENTITY scriptG SDATA "[scriptG]"                                  >
+
+<!--                           script z                         -->
+<!ENTITY scriptz SDATA "[scriptz]"                                  >
+
+<!--                           script s                         -->
+<!ENTITY scripts SDATA "[scripts]"                                  >
+
+<!--                           script E                         -->
+<!ENTITY scriptE SDATA "[scriptE]"                                  >
+
+<!--                           script F                         -->
+<!ENTITY scriptF SDATA "[scriptF]"                                  >
+
+<!--                           script l                         -->
+<!ENTITY scriptl SDATA "[scriptl]"                                  >
+
+<!--                        MathML character entities           -->
+<!ENTITY macr SDATA "[macron]"                                      >
+
+<!ENTITY tilde SDATA "[tilde]"                                      >
+
+<!ENTITY Int SDATA "[double integral]"                              >
+
+<!ENTITY tint SDATA "[triple integral]"                             >
+
+<!ENTITY dot SDATA "[overdot]"                                      >
+
+<!ENTITY circ SDATA "[circumflex]"                                  >
+
+<!ENTITY scriptl SDATA "[scriptl]"                                  >
+
+<!ENTITY searr SDATA "[searr]"                                      >
+<!-- ================   END OF DTD FRAGMENT  ================== -->

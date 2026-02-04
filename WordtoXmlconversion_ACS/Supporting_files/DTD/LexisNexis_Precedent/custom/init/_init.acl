@@ -1,0 +1,14 @@
+append_newlist_path('\\voyager\Templates\Schemas\KnowHow\Precedents\Precedent-Reference.xsd')
+append_newlist_path('\\voyager\templates\DTDs\LNUK\Practical_Guidance\lnb-practicalguidance.dtd')
+append_newlist_path('\\voyager\Templates\Schemas\Practical_Guidance\sch_pg.xsd')
+append_newlist_path('\\voyager\templates\DTDs\LNUK\KnowHow\knowhow.dtd')
+append_newlist_path('\\voyager\templates\DTDs\LNBR\SettingsBR\SettingsBR.dtd')
+append_newlist_path('\\voyager\templates\DTDs\LNBR\AuthorBR\AuthorBR.dtd')
+append_newlist_path('\\voyager\templates\DTDs\LNBR\Highlights\Highlights.dtd')
+append_newlist_path('\\voyager\templates\DTDs\LNBR\KnowHow\KnowHow.dtd')
+append_newlist_path('\\voyager\templates\DTDs\LNUK\NavAid_Checklists\KnowHow.dtd')
+append_newlist_path('\\voyager\templates\DTDs\LNUK\Interactive_Toolkit\knowhow.dtd')
+append_newlist_path('\\voyager\templates\DTDs\LNUK\Transaction_Overview\xhtml5-custom.dtd')
+append_newlist_path('\\voyager\templates\DTDs\LNUK\lnuk-digest\lnuk-digest.dtd')
+map Control+9 insert_tag _comment
+map Control+1 insert_tag _comment

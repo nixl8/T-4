@@ -1,0 +1,192 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Document Content Metadata</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;document-meta&gt;</h1>
+         <h1 class="elementname">Document Content Metadata</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Metadata that identifies this document, for example, bibliographic information such
+            as the
+            title, author, and copyright year. "Document metadata" is the metadata that is published
+            with the document and intended for the reader, as opposed to ACS-processing metadata.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Document-title must be present and not empty.</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT document-meta %document-meta-model;
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-9gu0.html"><span class="elementname">Digital Object Identifier</span></a> <a href="n-9gu0.html"><span class="elementtag">&lt;doi&gt;</span></a>, zero or one</li>
+                  <li>Any one of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-r4u0.html"><span class="elementname">Document Title</span></a> <a href="n-r4u0.html"><span class="elementtag">&lt;document-title&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-84n0.html"><span class="elementname">Web Title</span></a> <a href="n-84n0.html"><span class="elementtag">&lt;web-title&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>
+                     <a href="n-dau0.html"><span class="elementname">Document Subtitle</span></a> <a href="n-dau0.html"><span class="elementtag">&lt;document-subtitle&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-ab50.html"><span class="elementname">Contributor Group</span></a> <a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-37c0.html"><span class="elementname">Author Note Group</span></a> <a href="n-37c0.html"><span class="elementtag">&lt;author-notes&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-8st0.html"><span class="elementname">Publication Date</span></a> <a href="n-8st0.html"><span class="elementtag">&lt;pub-date&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-65n0.html"><span class="elementname">Volume Number</span></a> <a href="n-65n0.html"><span class="elementtag">&lt;volume&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-wfx0.html"><span class="elementname">Issue Number</span></a> <a href="n-wfx0.html"><span class="elementtag">&lt;issue&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-xve0.html"><span class="elementname">Special Issue</span></a> <a href="n-xve0.html"><span class="elementtag">&lt;special-issue&gt;</span></a>, zero or more</li>
+                  <li>Optionally any one of:
+                     <ul class="bullist">
+                        <li>The following, in order:
+                           <ul class="bullist">
+                              <li>
+                                 <a href="n-p7w0.html"><span class="elementname">First Page</span></a> <a href="n-p7w0.html"><span class="elementtag">&lt;fpage&gt;</span></a>
+                                 </li>
+                              <li>
+                                 <a href="n-atv0.html"><span class="elementname">Last Page</span></a> <a href="n-atv0.html"><span class="elementtag">&lt;lpage&gt;</span></a>, zero or one</li>
+                           </ul>
+                           </li>
+                        <li>
+                           <a href="n-kdu0.html"><span class="elementname">Electronic Location Identifier</span></a> <a href="n-kdu0.html"><span class="elementtag">&lt;elocation-id&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>
+                     <a href="n-45t0.html"><span class="elementname">Product Information</span></a> <a href="n-45t0.html"><span class="elementtag">&lt;product&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-nzw0.html"><span class="elementname">History: Document History</span></a> <a href="n-nzw0.html"><span class="elementtag">&lt;history&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-dts0.html"><span class="elementname">Permissions</span></a> <a href="n-dts0.html"><span class="elementtag">&lt;permissions&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-eg00.html"><span class="elementname">Abstract Group</span></a> <a href="n-eg00.html"><span class="elementtag">&lt;abstract-group&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-9440.html"><span class="elementname">Notes</span></a> <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-z3v0.html"><span class="elementname">Keyword Group</span></a> <a href="n-z3v0.html"><span class="elementtag">&lt;kwd-group&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-78a0.html"><span class="elementname">Database Link Group</span></a> <a href="n-78a0.html"><span class="elementtag">&lt;db-link-group&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-3ux0.html"><span class="elementname">Index Entry Group</span></a> <a href="n-3ux0.html"><span class="elementtag">&lt;index-entry-group&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-ih50.html"><span class="elementname">Conference Information</span></a> <a href="n-ih50.html"><span class="elementtag">&lt;conference&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-eyt0.html"><span class="elementname">Related Document Information</span></a> <a href="n-eyt0.html"><span class="elementtag">&lt;related-document&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-n3e0.html"><span class="elementname">Supporting Information Group</span></a> <a href="n-n3e0.html"><span class="elementtag">&lt;si-group&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-mgg0.html"><span class="elementname">Title Page Graphic</span></a> <a href="n-mgg0.html"><span class="elementtag">&lt;title-page-graphic&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-g720.html"><span class="elementname">Addition/Correction</span></a> <a href="n-g720.html"><span class="elementtag">&lt;add-correct&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a> <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a>, zero or one</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-qjv0.html"><span class="elementtag">&lt;metadata&gt;</span></a> <a href="n-qjv0.html"><span class="elementname">Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;co&lt;/journal-id&gt;
+&lt;journal-title&gt;ACS Combinatorial Science&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;ACS Comb. Sci.&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;2156-8952&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;2156-8944&lt;/issn&gt;
+&lt;coden&gt;acsccc&lt;/coden&gt;
+&lt;publisher&gt;
+&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;
+&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/acscombsci"&gt;pubs.acs.org/acscombsci&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+<strong><span class="focus">&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acscombsci.5b00106&lt;/doi&gt;
+&lt;document-title&gt;DNA-Encoded Solid-Phase Synthesis: Encoding Language Design and 
+Complex Oligomer Library Synthesis&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+&lt;pub-date&gt;&lt;day&gt;20&lt;/day&gt;&lt;month&gt;08&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/pub-date&gt;
+&lt;volume&gt;17&lt;/volume&gt;&lt;issue&gt;9&lt;/issue&gt;&lt;fpage&gt;518&lt;/fpage&gt;&lt;lpage&gt;534&lt;/lpage&gt;
+&lt;history&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;06&lt;/day&gt;&lt;month&gt;07&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;date date-type="rev-recd"&gt;&lt;day&gt;15&lt;/day&gt;&lt;month&gt;08&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;date date-type="asap"&gt;&lt;day&gt;05&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;date date-type="issue-pub"&gt;&lt;day&gt;14&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;date date-type="just-accepted"&gt;&lt;day&gt;20&lt;/day&gt;&lt;month&gt;08&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;
+&lt;permissions&gt;
+&lt;copyright-year&gt;2015&lt;/copyright-year&gt;
+&lt;copyright-holder&gt;American Chemical Society&lt;/copyright-holder&gt;
+&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;</span></strong>
+&lt;processing-meta msc-priority="1" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;co5b00106&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;co-2015-00106z&lt;/document-id&gt;
+&lt;document-type-name&gt;Research Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo"
+href="co-2015-00106z_0010.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3"
+journal-citation-display-style="acs-titles" si-avail="yes"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">docmeta.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

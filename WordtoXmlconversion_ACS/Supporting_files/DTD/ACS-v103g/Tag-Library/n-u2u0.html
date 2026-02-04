@@ -1,0 +1,177 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Document</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;document&gt;</h1>
+         <h1 class="elementname">Document</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The complete content of a journal document, such as a research article, feature article,
+            or
+            news story. This is the revisable unit (document element) for this journal DTD. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Research articles, commentaries, communications, Perspectives, additions and
+            corrections, and editorials are all examples of documents. Documents are referred
+            to as manuscripts
+            before they are published and are assigned manuscript numbers. After publication,
+            a document will be
+            known as an article, letter, feature, etc. </p>
+         <p class="para">A document is potentially divided into three parts: (1) the metadata (information
+            such as
+            bibliographic and keyword material *about* the document), (2) the body of the document
+            (the textual and
+            graphic content), and (3) any ancillary information, such as an appendix or a list
+            of references, that
+            is not part of the main body of the document but supports that body.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-jhd0.html"><span class="attrtag">dtd-revision</span></a> <a href="n-jhd0.html"><span class="attrname">DTD Revision</span></a></h5>
+         <h5 class="header"><a href="n-wyd0.html"><span class="attrtag">dtd-version</span></a> <a href="n-wyd0.html"><span class="attrname">DTD Version</span></a></h5>
+         <h5 class="header"><a href="n-jhh0.html"><span class="attrtag">nlm-article-type</span></a> <a href="n-jhh0.html"><span class="attrname">Article Type</span></a></h5>
+         <h5 class="header"><a href="n-jej0.html"><span class="attrtag">xml:lang</span></a> <a href="n-jej0.html"><span class="attrname">Language</span></a></h5>
+         <h5 class="header"><a href="n-pgj0.html"><span class="attrtag">xmlns:ACS</span></a> <a href="n-pgj0.html"><span class="attrname">ACS Namespace Declaration</span></a></h5>
+         <h5 class="header"><a href="n-e6j0.html"><span class="attrtag">xmlns:m</span></a> <a href="n-e6j0.html"><span class="attrname">MathML Namespace Declaration</span></a></h5>
+         <h5 class="header"><a href="n-sdj0.html"><span class="attrtag">xmlns:xlink</span></a> <a href="n-sdj0.html"><span class="attrname">XLink Namespace Declaration</span></a></h5>
+         <h5 class="header"><a href="n-xrj0.html"><span class="attrtag">xmlns:xsi</span></a> <a href="n-xrj0.html"><span class="attrname">XML Schema Namespace Declaration</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT document %document-model; &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-qjv0.html"><span class="elementname">Metadata</span></a> <a href="n-qjv0.html"><span class="elementtag">&lt;metadata&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-8yc0.html"><span class="elementname">Body of the Document</span></a> <a href="n-8yc0.html"><span class="elementtag">&lt;body&gt;</span></a>, zero or one
+                     </li>
+                  <li>
+                     <a href="n-uec0.html"><span class="elementname">Back Matter</span></a> <a href="n-uec0.html"><span class="elementtag">&lt;back&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-zxw0.html"><span class="elementname">Floats Wrapper</span></a> <a href="n-zxw0.html"><span class="elementtag">&lt;floats-wrap&gt;</span></a>, zero or one</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This top-level element may not be contained in any other elements.</h3>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+<strong><span class="focus">&lt;document dtd-revision="f" dtd-version="1.03P"
+    nlm-article-type="research-article" xml:lang="EN"
+    xmlns:m="http://www.w3.org/1998/Math/MathML"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ar&lt;/journal-id&gt;
+&lt;journal-title&gt;Accounts of Chemical Research&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;Acc. Chem. Res.&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;0001-4842&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;1520-4898&lt;/issn&gt;
+&lt;coden&gt;achre4&lt;/coden&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/accounts"&gt;pubs.acs.org/accounts&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.accounts.5b00214&lt;/doi&gt;
+&lt;document-title&gt;How Does Water Wet a Surface?&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+&lt;pub-date&gt;&lt;day&gt;&lt;/day&gt;&lt;month&gt;&lt;/month&gt;&lt;year&gt;&lt;/year&gt;&lt;/pub-date&gt;
+&lt;volume&gt;&lt;/volume&gt;&lt;issue&gt;&lt;/issue&gt;&lt;fpage&gt;&lt;/fpage&gt;&lt;lpage&gt;&lt;/lpage&gt;
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions open-access="no"&gt;
+&lt;copyright-year&gt;2015&lt;/copyright-year&gt;
+&lt;copyright-holder&gt;American Chemical Society&lt;/copyright-holder&gt;
+&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;
+&lt;abstract&gt;...&lt;/abstract&gt;
+&lt;abstract-graphic href="ar-2015-002149_0008.tif" id="agr1"&gt;&lt;/abstract-graphic&gt;
+&lt;toc-graphic applies-to-web="yes" href="ar-2015-002149_0007.tif"&gt;&lt;/toc-graphic&gt;
+&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;ar5b00214&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;ar-2015-002149&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="ar-2015-002149_0009.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1"&gt;&lt;label&gt;1&lt;/label&gt;&lt;head&gt;Introduction&lt;/head&gt;
+&lt;p&gt;...
+&lt;/sec&gt;
+...
+&lt;/body&gt;
+&lt;back&gt;
+&lt;notes id="notes-1" notes-type="conflict-of-interest"&gt;&lt;p&gt;The authors declare 
+no competing financial interest.&lt;/p&gt;&lt;/notes&gt;
+...
+&lt;object-group&gt;
+&lt;bio rid="ath1"&gt;&lt;p&gt;...&lt;/p&gt;&lt;/bio&gt;
+&lt;bio rid="ath2"&gt;&lt;p&gt;...&lt;/p&gt;&lt;/bio&gt;
+&lt;/object-group&gt;
+&lt;ack&gt;&lt;p&gt;...&lt;/p&gt;&lt;/ack&gt;
+&lt;ref-list&gt;
+&lt;ref id="ref1"&gt;
+&lt;acs-titles id="cit1"&gt; 
+&lt;acs-cite-author&gt;&lt;surname&gt;Cabrera-Sanfelix&lt;/surname&gt;&lt;initials&gt;P.&lt;/initials&gt;
+&lt;/acs-cite-author&gt;&lt;acs-cite-author&gt;&lt;surname&gt;Sanchez-Portal&lt;/surname&gt;
+&lt;initials&gt;D.&lt;/initials&gt;&lt;/acs-cite-author&gt;&lt;acs-cite-author&gt;&lt;surname&gt;Mugarza&lt;/surname&gt;
+&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;&lt;acs-cite-author&gt;&lt;surname&gt;Shimizu&lt;/surname&gt;
+&lt;initials&gt;T. K.&lt;/initials&gt;&lt;/acs-cite-author&gt;&lt;acs-cite-author&gt;
+&lt;surname&gt;Salmeron&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Arnau&lt;/surname&gt;&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Water Adsorption on O(2 &amp;#xd7; 2)/Ru(0001): STM Experiments and 
+First-Principles Calculations&lt;/article-title&gt;&lt;source&gt;Phys. Rev. B: Condens. 
+Matter Mater. Phys.&lt;/source&gt;&lt;year&gt;2007&lt;/year&gt;&lt;volume&gt;76&lt;/volume&gt;&lt;fpage&gt;205438&lt;/fpage&gt;
+&lt;doi added-from="ae-tool" suppress-in-print="yes"&gt;10.1103/PhysRevB.76.205438&lt;/doi&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+...    
+&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;</span></strong>
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">ACSJournal-v103.dtd</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

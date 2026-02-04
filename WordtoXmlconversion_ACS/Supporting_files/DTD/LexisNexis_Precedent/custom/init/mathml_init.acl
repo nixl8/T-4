@@ -1,0 +1,2543 @@
+# this file belongs in custom/init
+package mathml;
+
+global _STRICT_ = 1;
+#set debug=1;
+
+global epicversion = substr($main::version_number,1,3);
+global epicbuild_letter = substr($main::version_number,5,1);
+global epicbuild_number = substr($main::version_number,6);
+# override some Arbortext functions
+if ($epicversion=="5.4" && $epicbuild_letter=="M" && $epicbuild_number>99) {
+    # this particular versions of AE needs a different script
+    execute("require _mf_comp_54M100_pdf"); 
+} else {
+    execute("require _mf_comp_pdf");
+}
+execute("require _mf_comp_dvi");
+execute("require _mf_comp_html");
+execute("require _mf_comp_rtf");
+execute("require _mf_compose");
+execute("require _mf_pub_preview");
+execute("require _mf_pub_print");
+execute("require _mf_rdstyle");
+execute("require _mf_graphic_insert");
+
+### forward declarations ###
+function oid_anc_tag() {}
+function has_display_parent(oid) {}
+function has_inline_parent(oid) {}
+function display_context(oid) {}
+function oid_find_parent(oid, tagName, arr[], returnAfterFirst = 0) {}
+function has_conref_parent(oid) {}
+function has_nomath_content(oid) {}
+function change_sign(number) {}
+function trans() {}
+function has_tag() {}
+function insert_with_eqtags() {}
+function tree_delete_attr() {}
+function enableMF(feature) {}
+function err_msg(errmsg) {}
+function resolve_children() {}
+function doc_resolve_all(){}
+function is_mathml_doctype(){}
+
+
+### the types of documents we are considering
+global mathml_doctypes[];
+### tags that sorround display math
+global display_parents[];
+### tags that sorround inline math
+global inline_parents[];
+### tags that define context for display math (like an empty para)
+global paralike_parents[];
+### namespace prefix for MathML elements
+global nsprefix[];
+
+### set up values for our doctypes demo
+$mathml_doctypes[1] = "axdocbook_math";
+$display_parents[$mathml_doctypes[1]] = "equation";
+$inline_parents[$mathml_doctypes[1]] = "inlineequation";
+$paralike_parents[$mathml_doctypes[1]] = "para";
+$nsprefix[$mathml_doctypes[1]]="m";
+
+$mathml_doctypes[2] = "dita_mathml";
+$display_parents[$mathml_doctypes[2]] = "equation";
+$inline_parents[$mathml_doctypes[2]] = "inlineequation";
+$paralike_parents[$mathml_doctypes[2]] = "p";
+$nsprefix[$mathml_doctypes[2]]="m";
+
+$mathml_doctypes[3] = "map";
+$display_parents[$mathml_doctypes[3]] = "equation";
+$inline_parents[$mathml_doctypes[3]] = "inlineequation";
+$paralike_parents[$mathml_doctypes[3]] = "p";
+$nsprefix[$mathml_doctypes[3]]="m";
+
+$mathml_doctypes[4] = "mathml-rdedit";
+$display_parents[$mathml_doctypes[4]] = "equation";
+$inline_parents[$mathml_doctypes[4]] = "inlineequation";
+$paralike_parents[$mathml_doctypes[4]] = "p";
+$nsprefix[$mathml_doctypes[4]]="m";
+
+$mathml_doctypes[5] = "mathml-rdstyle";
+$display_parents[$mathml_doctypes[5]] = "equation";
+$inline_parents[$mathml_doctypes[5]] = "inlineequation";
+$paralike_parents[$mathml_doctypes[5]] = "p";
+$nsprefix[$mathml_doctypes[5]]="m";
+
+### If the scheme for math tags is more complicated than being a child
+### of a particular tag, users can modify the following functions
+
+## function to determine if the math tag should be
+## in display style or not.
+function is_math_display(oid=oid_caret()) {
+    if (has_inline_parent(oid)) {
+      return 0;
+    }
+
+    if (has_display_parent(oid)) {
+      return 1;
+    }
+
+    # if we aren't already in a display or inline kind of tag,
+    # check the context to decide
+    return display_context(oid);
+}
+
+## decide whether it has a display_parent parent (i.e.: equation)
+function has_display_parent(oid)
+{
+	local tagname=$display_parents[doc_type()];
+	if(oid_valid(oid_anc_tag(tagname, oid)))
+	{
+		# if oid is valid, display tag is found in tree
+		return 1;
+	}
+	else
+	{
+		# no display_parent found
+		return 0;
+	}
+}
+
+## decide whether it has an inline_parent parent (i.e.: inlineequation)
+function has_inline_parent(oid)
+{
+	local tagname=$inline_parents[doc_type()];
+	if(oid_valid(oid_anc_tag(tagname, oid)))
+	{
+		# if oid is valid, inline tag is found in tree
+		return 1;
+	}
+	else
+	{
+		# no inline_parent found
+		return 0;
+	}
+}
+
+## decide if it should be display, based on context
+function display_context(oid) {
+    local arr[];
+    local dtype = doc_type();
+    oid_find_parent(oid,$paralike_parents[$dtype],arr,1);
+    if ( count($arr) != 0 ) {
+      # it has a "para" parent
+      if(has_nomath_content($arr[1])) {
+        # the para has other content (besides math)
+        return 0;
+      } else {
+        # a para parent, but nothing else inside
+        return 1;
+      }
+    }
+    # if we *can* insert an inline parent...(in titles, for example)
+    if (in_context("<$mathml::inline_parents[$dtype]>")) {
+      return 0;
+    }
+    # it is not inside any paralike tag, and an inline will not work
+    return 1;
+}
+
+######################### user: do not modify any lines below ####################
+
+global java_lib_path;
+global prefdir;
+
+### function to fix the java.library.path (so that we can find dlls in Epic>4.3)
+#   This function has to be executed before the jvm is instantiated
+function fix_jvm_libpath(){
+  # do nothing if java has already started
+  if (java_init()) {
+    return;
+  }
+  
+  local $jlib_newpath, $osdlldirs;
+  # only fix when system is windows (no dlls in Unix)
+  if (main::is_windows()) {
+    # windows NT (& 2000 ?) case
+   if (substr($main::system,9,3)=="NT" && substr($main::system,12)<"5.1") {
+    $osdlldirs="C:\\WINNT\\SYSTEM32;C:\\WINNT";
+   } else {
+    # windows XP (and 98?) case
+    $osdlldirs="C:\\WINDOWS\\SYSTEM32;C:\\WINDOWS";
+   }
+   local $tmp=$mathml::java_lib_path;
+   if ($tmp) { $tmp = $tmp.";"; }
+
+   $jlib_newpath = "-Djava.library.path=$tmp".absolute_file_name("bin", $main::aptpath).";.;$osdlldirs;$main::ENV['PATH']";
+   local $currentJavavmargs = option('javavmargs');
+   $currentJavavmargs = $jlib_newpath." ".$currentJavavmargs;
+
+   execute('set javavmargs="$currentJavavmargs"');
+  }
+}
+
+### define variables to use
+## URI for $img_attr values of <m:math> nodes
+global graphic_uri = "x-ati:DesignScience";
+# flag to indicate we don't want math tags to be treated as images
+global math_not_images = 0;
+# flag to indicate we want to edit math tags by hand, no image to be generated
+global edit_mathml_src = 0;
+# flag to indicate we want to generate images at startup 
+#(default: yes, but can be overriden in mathml_user.acl to speed up startup)
+global start_with_imgs = 1;
+# variable to choose type of HTML output in e3;
+# possible values: images, mathplayer, umss.
+# default is images (MathPage js output, with zoom...)
+global e3HTMLOutput = "images";
+
+# licenses
+global checkEditorLicense = 1;
+global checkCompositionLicense = 1;
+#global checkExchangeLicense = 1;
+global hasImage = 1;
+global hasEditor = 0;
+global hasMathPage = 0;
+global hasDraftComposition = 0;
+global hasEPSComposition = 0;
+global hasWordImport = 0;
+global alertNoPDFLicense = 1;
+global alertNoMathPageLicense = 1;
+global alertNoEditorLicense = 1;
+## The images created by the graphics path hook
+global temp_graphics[];
+global baseline;
+global scale;
+global no_need_to_save=1;
+global black="#000000";
+global gray="#DDDDDD";
+global bgcolor=$gray;
+# keep a count of MathML-aware documents in use (in order to check in licenses)
+global editor_docs[];
+global composition_docs[];
+#global exchange_docs[];
+global prefer_distiller=1;
+global old_usedistiller;
+# Current (i.e., previous) save path per document id:
+global SaveAsHtmlPath[];
+# path to this custom dir (where mathflow is installed)
+global custompath = package_file();                      # get path to this file
+gsub('\\', '/', custompath);
+custompath = substr(custompath, 1, rindex(custompath, "/")-1); # strip filename
+custompath = substr(custompath, 1, rindex(custompath, "/")-1); # strip init dir
+# path to where the user's custom is really installed (ends with "custom")
+global usercustompath = _custom::get_custom_directory();
+## read customization doctypes, if any
+global tmpdir, licfile, failover_licfile;
+global sys_prefdir = $main::ENV["HOME"];
+global acs_enabled;
+# indicates if we prefer to use java code over native one for rendering images
+global use_java_rendering = 0;
+# this is the name of the <math> attribute that will hold the name of the image file to display
+global img_attr = "altimg";
+# name of the attribute that holds the baseline adjustment
+global valign_attr = "altimg-valign";
+# the location of a user-defined operator dictionary file
+global op_dict_file;
+# added for AtosOrigin: custom zoom factor. 20090602 - eduardot@dessci.com.
+# Passed to the java code if not default (100), so all paths are covered
+global zoomPercentage = 100;
+
+if ($main::is_e3) { 
+  # trying to use distiller with e3 when no distiller is present is a disaster
+  # (gives back a failure, no clue as to why)
+  $prefer_distiller=0;
+  # execute('e3::debugLogging = 4');
+  execute('e3::debug_task_start()');
+}
+
+# read any customization variables set
+execute("source mathml_user.acl");
+
+# before any java calls, fix the jvm library path (Epic version 4.4) in windows
+fix_jvm_libpath();
+
+# resolutions for images
+global screenres=72;
+# this next is set in init_javacode() below
+global displayres=72;
+global lowepsres = 144;
+global epsres = 600;
+
+function init_javacode(win=0) {
+  java_static('webeq3.util.DSIProductInfo','setEpicCustomDir',$custompath);
+  if (!licfile) {
+    licfile = "$custompath/lib/mathflow/dessci.lic";
+  }
+  java_static('webeq3.util.DSIProductInfo','setLicenseSource',$licfile);
+  if (failover_licfile) {
+	  java_static('webeq3.util.DSIProductInfo','setSecondLicenseSource',$failover_licfile);
+  }
+  # pass epic's version to java
+  java_static('webeq3.util.DSIProductInfo','setEpicVersion',$epicversion);
+  # temporary directory for images (could be defined by user in mathml_user.acl)
+  tmpdir = java_static('webeq3.util.DSIProductInfo','getEpicTempDir',$tmpdir);
+  # for Solaris, leave screen res at 72dpi (java returns a bad 89)
+  if (main::is_windows()) {
+	  # get the screen resolution from java 
+	  local tk = java_static("java.awt.Toolkit","getDefaultToolkit");
+	  $mathml::displayres = java_instance($tk,"getScreenResolution");
+      # read the user home from the system %USERPROFILE%, since java has a bug
+	  sys_prefdir = $main::ENV["USERPROFILE"];
+     # indicate preference for java or native rendering
+     java_static('webeq3.util.DSIProductInfo','setJavaRendering',$use_java_rendering);
+  }
+  # if we have a user-defined preferences dir, use it.
+  if ($prefdir) {
+      java_static("webeq3.util.ApplicationInfo","setMyPrefDir",$prefdir);
+	} else {
+      java_static("webeq3.util.ApplicationInfo","setMyPrefDir",$sys_prefdir);
+	}	
+  # set up for java logging & handling of MathML output
+  if ($main::is_e3) {
+    java_static('webeq3.util.ErrorMessage','setBatchMode',1);
+  }
+  if ($acs_enabled) {
+   java_static('webeq3.util.DSIProductInfo','setACSFeaturesEnabled',1);
+  }
+  java_static("webeq3.util.DSIProductInfo","setImageFileAttr",$mathml::img_attr);
+  java_static("webeq3.util.DSIProductInfo","setVAlignAttr",$mathml::valign_attr);
+  if ($op_dict_file) {
+   java_static('webeq3.epic.MathFlowUtil','setOpDictFile',$op_dict_file);
+  }
+  # added for AtosOrigin: custom zoom factor. 20090602 - eduardot@dessci.com.
+  # if we have a non-default value (from the mathml_user.acl file) pass it to java
+  if ($mathml::zoomPercentage != 100) {
+	java_static("webeq3.epic.MathFlowUtil","setZoomPercentage",$mathml::zoomPercentage);
+  }
+  # the WordImport call does not really check out any license, just
+  # finds out if WordImport is mentioned in the license file
+  if (main::is_windows()) {
+    mathml::hasWordImport = java_static('webeq3.epic.MathFlowLicense','hasImport');
+  }
+}
+# the next line opens a java console for debugging
+#java_console();
+
+global tmpctr = 0;
+
+# setup environment variables
+$main::ENV['APTPNGUSERES'] = "yes";
+
+# java object for generating images (should be after setting custom path, etc.; see above)
+global imageGenerator = 0;
+
+# L. Bisson, 5.0
+# GUI related globals are omitted for E3 as they don't apply
+global mpdialog = 0;
+global dlg=0;
+
+# with jre 6.0 (AE 6.0), we cannot call init_javacode too early or the calls to
+# file_selector() don't bring up a file browser.
+# Of course, that only applies to the interactive editor, not e3 composition
+if ($main::is_e3) { 
+  init_javacode();
+} else {
+  window_add_callback(0, 'create', 'init_javacode');
+}
+
+# tag names, namespaces, prefixes
+global ns[];
+global mathtag[];
+global initial_mathml[];
+global MATHML_URI = "http://www.w3.org/1998/Math/MathML";
+function init_arrays() {
+  local dtype, ind;
+  for ($ind in $mathml::mathml_doctypes) {
+    $dtype = $mathml::mathml_doctypes[$ind];
+    if ($mathml::nsprefix[$dtype]!="") { 
+      $mathml::ns[$dtype]="xmlns:".$mathml::nsprefix[$dtype]."=\"$mathml::MATHML_URI\"";
+      $mathml::mathtag[$dtype] = $mathml::nsprefix[$dtype].":math";
+      $mathml::initial_mathml[$dtype] = "<".$mathml::mathtag[$dtype]." ".$mathml::ns[$dtype]."><".$mathml::nsprefix[$dtype].":mrow></".$mathml::nsprefix[$dtype].":mrow></".$mathml::mathtag[$dtype].">";
+    } else {
+      $mathml::ns[$dtype]="";
+      $mathml::mathtag[$dtype] = "math";
+      $mathml::initial_mathml[$dtype] = "<math><mrow></mrow></math>";
+    }
+  }
+}
+init_arrays();
+
+# we don't want to show hidden math tags
+set hidesuppressed=on;
+
+################ next lines used to be in the file scripts/mathml.acl ##########################
+## Forward declarations
+function subtree_oid_read_only(node_oid, bool=1, include=1) {}
+function make_html_filename(pathname) {}
+function msg(message, win) {}
+function oid_font_size(oid) {}
+function zoom_font(increase=1) {}
+function create_MP_graphics(fname, vdocID) {}
+function mml_temp_name(ext) {}
+function doc_resolve(docId, doall) {}
+function empty_array(array[]) {}
+function hasLicense() {}
+function acceptChanges(oid) {}
+
+## load commands
+autoload compose::compose_using_xsl() comp_usingxsl;
+autoload pub_common::launchPubViewer()	pub_common;
+autoload publish_dlg::uniquify_labels() publish_dlg;
+if ($epicversion>="5.3") {
+	autoload publish_dlg::initStylesheets() publish_dlg;
+}
+autoload publish_dlg::stylesheet_path_to_index() publish_dlg;
+autoload main::save_as_html_file() _pubhtml.acl;
+require compose;
+require _window;
+require _file;
+
+##
+# Determines whether a given doctype is mathml enabled or not
+# defaults to the current document doctype
+#
+function is_mathml_doctype(doc=current_doc()) {
+
+  if (!doc_valid($doc)) { 
+    return 0; 
+  } 
+
+  # L. Bisson, added i...
+  local i, dtype = doc_type($doc);
+  for ($i in $mathml::mathml_doctypes) {
+    if (dtype==$mathml::mathml_doctypes[$i]) {
+      return 1;
+    }
+  }
+  # if we got here, it is not one of the declared mathml types
+  return 0;
+}
+
+##
+# gets a list of open docs and see if there are any of mathml-aware doctypes
+# returns the number of such documents (except for a shadow 'global' one)
+function mathml_docs_open() {
+  local i,doclist[], count;
+  # look only at top docs with dtd
+  doc_list(doclist,0x40);
+  $count = 0;
+  for ($i in $doclist) {
+		if (doc_name($doclist[$i])!="global" && \
+		    index(doc_name($doclist[$i]),"_doctypecache")<=0 && \
+			 is_mathml_doctype($doclist[$i])) {
+      $count = $count + 1;
+    }
+  }
+  return $count;
+}
+
+##
+# Converts a string of MathML markup to a PNG image.
+# @param mathml The markup to convert
+# @returns The filename of the PNG file, or an empty string
+# if the conversion failed. It also sets the variable baseline.
+#
+function oid_to_png(oid) {
+    # change to numerical references, in case we passed one without MathML name
+    local old_ent_pref = option("writenonasciichar");
+    set writenonasciichar = numref;
+    acceptChanges(oid);
+    # add the namespace attribute if not there (mathtype dll needs it)
+    if (!(oid_has_attr(oid,"xmlns:".$mathml::nsprefix[doc_type()]))) {
+      oid_modify_attr(oid,"xmlns:".$mathml::nsprefix[doc_type()],$mathml::MATHML_URI);
+    }
+		# if no display attr is set, figure it out from the context
+		if (!oid_has_attr(oid,"display")) {
+			if (is_math_display(oid)) {
+				oid_modify_attr(oid,"display","block");
+			} else {
+				oid_modify_attr(oid,"display","inline");
+			}			
+		}
+    # flag: 0x1 include start end tags; 0x8 suppress insignificant line breaks
+    # (for us, replacing a blank space with a linebreak is not insignificant)
+    local mathml = oid_content(oid,9);
+    set writenonasciichar = $old_ent_pref;
+
+    # make up a filename
+    local pngFile = mml_temp_name("png");
+    # figure out the font size
+    local magnificat = option("fontpercent");
+    # the parent is equation or inlineequation; need its parent
+    local fontsize = oid_font_size(oid);
+    local units = substr($fontsize,length($fontsize)-1);
+    fontsize = substr($fontsize,1,length($fontsize)-2);
+    # magnificate
+    fontsize = $fontsize*$magnificat/100;
+
+    if (mathml::hasImage) {
+      # choose the background color first
+      if (hasLicense("Editor")) {
+        $bgcolor = "transparent";
+      } else {
+        $bgcolor = $gray;
+      }
+      # generate the images now
+      # create the imageGenerator object, at the very last possible moment 
+      if (!imageGenerator) {
+        imageGenerator = java_constructor("webeq3.epic.MathFlowImageWriter");
+      }
+      # convertToPNG returns the vertical offset
+      mathml::baseline = java_instance(imageGenerator,"convertToPNG",$mathml,\
+             $fontsize,$pngFile,$displayres,$black,$bgcolor);
+      mathml::baseline = ($screenres*$mathml::baseline)/$displayres;
+    } else {
+      if (mathml::alertNoEditorLicense) {
+        mathml::alertNoEditorLicense = 0;
+      }
+      mathml::baseline = 0;
+    }
+
+    mathml::baseline = mathml::change_sign($mathml::baseline);
+    # fine tune to make it look better
+    mathml::baseline = $mathml::baseline.".5";
+    return "$pngFile";
+}
+
+# to replace graphicpathhook
+function put_png(oid) {
+    # turn off change tracking (but remember it)
+    local oldCT = option("changetracking");
+    set changetracking = off;
+
+    subtree_oid_read_only(oid,0);
+    # oid_to_png sets baseline variable, too
+    local png = oid_to_png($oid);
+    if ( png != "" ) {
+        oid_modify_attr(oid,$mathml::img_attr,$png);
+        oid_modify_attr(oid,$mathml::valign_attr,"$mathml::baseline");
+    }
+    set changetracking = $oldCT;
+    subtree_oid_read_only(oid);
+}
+
+##
+# This function cleans up temporary files created by
+# oid_to_png and the java filters
+#
+function cleanup(code = 0) {
+    # Garbage collect in the JVM first so all file handles
+    #  are closed.
+    local n;
+    js Packages.java.lang.System.gc();
+    for ( $n in $mathml::temp_graphics ) {
+        remove_file -f "$mathml::temp_graphics[$n]";
+    }
+    # delete files created by the MathMLFilter class
+    java_static("webeq3.epic.MathMLFilter","cleanup");
+}
+
+##
+# Adds a filename to the list of temporary files
+# to be cleaned at closing time
+#
+function add_to_temp_graphics(filename) {
+   local ndx = count(mathml::temp_graphics)+1;
+   $mathml::temp_graphics[$ndx] = "$filename";
+}
+
+##
+# Generate a temporary filename, and add it to
+# the list of files to cleanup at closing time
+#
+function mml_temp_name(ext="") {
+   local pid = getpid();
+   $tmpctr += 1;
+   local filename = $tmpdir."MMLIMG$pid$tmpctr.$ext";
+   # old way to get filenames... maybe leaving files open ?
+   # in any csae, better use the java tmp dir, since we test images there
+   #local filename = temp_name("MMLIMG".$pid,".$ext");
+   add_to_temp_graphics($filename);
+
+   return $filename;
+}
+
+##
+# paste callback
+#
+#
+function paste_math(docId, buffername, op) {
+  if ($op==1) {
+    return 0;
+  }
+
+  if (!is_mathml_doctype(docId)) {
+    return 0;
+  }
+
+  paste $buffername;
+  if ($main::status) {
+    message " ";
+    # maybe the format was not right (html), or the
+    # display tag was not allowed and the inline one would
+    local bdoc = buffer_doc($buffername);
+    local math_str;
+    if (bdoc==-1) { # default buffer (could be the clipboard)
+	buffer_clipboard_contents($math_str);
+    } else { 
+	# get the mathml only
+	math_str = oid_content(oid_first(bdoc));
+    }
+    gsub("\r", "", $math_str);
+    gsub("\n", "", $math_str); # empty lines confuse AE sometimes
+    $math_str = trim($math_str); 
+        
+    # if we could not get math, let someone else handle it
+    if (!$math_str || index($math_str,$mathml::mathtag[doc_type(docId)])==0) {
+	return 0;
+    }
+    # else, try again
+    insert_with_eqtags($math_str, 1); # as display, to match what happens when a straight buffer paste (above) works
+  }
+  
+  doc_resolve(current_doc(),0);
+
+  return -1;
+}
+
+###
+# This function analyzes a document, looks for inline
+# MathML elements, creates the images, and sets the $mathml::img_attr
+# and baseline attributes so that epic will render them properly.
+# If the flag doall==0, it only does it when no $mathml::img_attr attribute
+# was present. Otherwise, it does it for all
+#
+function doc_resolve(docId, doall=1) {
+    if (!is_mathml_doctype(docId)) {
+      return;
+    }
+    # remember the caret position
+    local oid_pos = oid_caret();
+    local pos = oid_caret_pos($oid_pos);
+    if (!modified()) {
+      no_need_to_save = 1;
+    } else {
+      no_need_to_save = 0;
+    }
+
+    # turn off change tracking (but remember it)
+    local oldCT = option("changetracking");
+    set changetracking = off;
+	 # resolve all children, as needed
+	 resolve_children(oid_root(docId), doall);
+    set changetracking = $oldCT;
+
+    if (no_need_to_save) {
+      set modified=off;
+        }
+    # move cursor back to where it was
+    goto_oid($oid_pos, $pos);
+}
+
+# Generate images for mahtml in children of oid
+# If doall=0, only do it for tags without img_attr set
+# Returns the number of images generated
+function resolve_children(oid, doall=1) {
+   local count = 0;
+   local tmparr[];
+   
+	local nmaths = oid_find_children(oid,tmparr,$mathml::mathtag[doc_type(oid_doc(oid))]);
+	local i;
+	# in case the document is read-only, we set rochange to off
+	local doc_rochange = option("rochange");
+	set rochange=on;
+	for (i=1; i<=nmaths; ++i) {
+		if (doall || !oid_has_attr(tmparr[i],$mathml::img_attr)) {
+        # if the math tag is in a file entity referenced, we need to lock it so 
+        # it can be edited
+		  oid_entity_lock(tmparr[i]);
+        # this creates the image and sets the attributes
+        if ($start_with_imgs) {
+			 put_png(tmparr[i]);
+			 count = count + 1;
+        } else {
+			 oid_modify_attr(tmparr[i],$mathml::img_attr,"none"); 
+        }
+    }
+    }
+	# return to the original rochange value
+	set rochange=$doc_rochange;
+	return count;
+}
+
+##
+# Puts the graphic_uri in attribute $mathml::img_attr of m:math nodes
+# This is done for all math tags, regardless of what
+# attribute they may have had from before.
+#
+function doc_resolve_all(docId = current_doc()) {
+  doc_resolve(docId, 1);
+}
+
+# this is a conref_content callback
+function resolve_conref(window, oid) {
+	# get the referenced components:
+	# [filename.dita]#[topicid][/elementid]
+	local conrefattr = oid_attr(oid,"conref");
+	local tmparr[];
+	split(conrefattr,tmparr,"#");
+	# check that there is a first part
+	local filename = tmparr[1];
+	local docID;
+	if (!filename) {
+		# refers to this doc: default behavior is ok
+		return "";
+	} else {
+		# open referenced document
+		docID = doc_open(filename);
+		if (!is_mathml_doctype(docID)) {
+			# no point on doing anything special
+			doc_close(docID);
+			return "";
+		}
+	}
+
+	local refid = tmparr[2];
+	local elementid;
+	local reftopic, refelement;
+
+	# check that there is a second part
+	if (!refid) { # we have only filename# -> refers to the entire first topic )
+		oid_find_children(oid_root(docID), tmparr, "topic", 0x01);
+	} else {
+		# parse further to find topic and element 
+	split(refid,tmparr,"/");
+		topicid = tmparr[1];
+		elementid = tmparr[2];
+		# find the referenced topic # Match only attributes of declared type ID, return after first match
+		oid_find_child_attrs(oid_root(docID),tmparr,null,topicid,0x11); 
+	}
+	# check that we have found a valid topic
+	if (oid_valid(tmparr[1])) {
+		reftopic = tmparr[1];
+	} else {
+		return ""; # bail out
+	}
+	# check for element id
+	if (!elementid) { # no element id -> take the whole topic
+		refelement = reftopic;
+	} else {
+		# find the referenced element # Match only attributes of declared type ID, return after first match
+		oid_find_child_attrs(reftopic,tmparr,null,elementid,0x11); 
+		if (oid_valid(tmparr[1])) {
+			refelement = tmparr[1];
+		} else { # no valid element: bail out
+			return "";
+		}
+	}
+	
+	# resolve equations in element's content, if needed (don't overwrite referenced content though)
+	local count = resolve_children(refelement, 0);
+	
+	# return resolved string
+	local out="";
+	if (count) {
+		out = oid_content(refelement,1);
+	} # else { #  if there were no equations: default behavior
+
+	doc_close(docID);
+	return out;
+}
+
+##
+# Called when changing the status of the "Edit MathML Source Directly" menu toggle
+# Sets up flag for not using images, viewing of tags, hidden contents, etc.
+global old_tagdisplay;
+global old_hidesuppress;
+function set_edit_mathml_src() {
+  local tmp1 = "\".MathFlow.".mathml::trans("Edit MathML Directly")."\"";
+  if ($mathml::edit_mathml_src==1) {
+    $mathml::edit_mathml_src=0;
+    menu_change $tmp1 -uncheck;
+    set hidesuppress=$old_hidesuppress;
+    set tagdisplay=$old_tagdisplay;
+  } else {
+    $mathml::edit_mathml_src=1;
+    menu_change $tmp1 -check;
+    # save values to restore later
+    old_hidesuppress = option('hidesuppress');
+    old_tagdisplay = option('tagdisplay');
+    # set options useful for editing source
+    set hidesuppress=off;
+    set tagdisplay=full;
+  }
+
+  if ($mathml::editor_docs[current_doc()]) { mathml::doc_resolve_all();}
+}
+
+## called from the "About MathFlow" submenu of Help
+#  display about box with license info & chance to update it
+function showAbout() {
+  java_static_modal('webeq3.epic.MathFlowUtil','showLicenseInfo');
+}
+
+## called from the "MathFlow Help" submenu of Help
+#  opens a browser
+function showHelp() {
+  java_static('webeq3.util.DSIProductInfo','setVersionInfo','3','0');
+  local javaHelp = java_static('webeq3.util.HelpInfo', 'getJavaHelpObject');
+  if (!javaHelp){
+  		javaHelp = java_constructor('webeq3.util.JavaHelp');
+  }
+  java_instance(javaHelp, 'showID', 'O606', 'javax.help.MainWindow', 'Main_Window');
+  
+}
+
+##
+# License check-in/out methods
+# 1 -> check out
+# 0 -> check in
+function checkLicense(out, feature) {
+ if (out) {
+   if (feature=="Editor" && $mathml::checkEditorLicense) {
+    java_static('webeq3.epic.MathFlowLicense','checkOutLicense','Editor');
+    mathml::hasEditor = java_static('webeq3.epic.MathFlowLicense','hasEditor');
+    $mathml::checkEditorLicense = 0;
+   } else if (feature=="Composition" && $mathml::checkCompositionLicense) {
+    java_static('webeq3.epic.MathFlowLicense','checkOutLicense','DraftComposition');
+    java_static('webeq3.epic.MathFlowLicense','checkOutLicense','EPScomposition');
+    java_static('webeq3.epic.MathFlowLicense','checkOutLicense','HTMLcomposition');
+    mathml::hasMathPage = java_static('webeq3.epic.MathFlowLicense','hasMP');
+    mathml::hasDraftComposition = java_static('webeq3.epic.MathFlowLicense','hasDraft');
+    mathml::hasEPSComposition = java_static('webeq3.epic.MathFlowLicense','hasEPS');
+	 # always check for composition licenses, so that it can check if one became available
+		# $mathml::checkCompositionLicense = 0;
+  }
+ } else {
+   if (feature=="Editor") {
+    java_static('webeq3.epic.MathFlowLicense','checkInLicense', 'Editor');
+    mathml::hasEditor = 0;
+    $mathml::checkEditorLicense = 1;
+   } else if (feature=="Composition") {
+    java_static('webeq3.epic.MathFlowLicense','checkInLicense','DraftComposition');
+    java_static('webeq3.epic.MathFlowLicense','checkInLicense','EPScomposition');
+    java_static('webeq3.epic.MathFlowLicense','checkInLicense','HTMLcomposition');
+    mathml::hasMathPage = 0;
+    mathml::hasDraftComposition = 0;
+    mathml::hasEPSComposition = 0;
+    $mathml::checkCompositionLicense = 1;
+   }
+ }
+  }
+
+##
+# registers document as using MF, checks out licenses
+#
+function enableMF(feature) {
+  if (!$mathml::start_with_imgs) {
+    if (!main::is_windows()) {
+     init_javacode();
+    }
+    $mathml::start_with_imgs = 1;
+  }
+  local docId = current_doc();
+  if ($feature=="Editor") {
+    # register mathml doc
+    local hadPreviousLicense = hasLicense("Editor",docId);
+    if (!hadPreviousLicense && doc_name(docId)!="global") {
+    # there is always some shadow "global" doc created for each doctype
+       mathml::editor_docs[$docId] = "1";  
+    }
+
+    # check licenses once
+    if ($mathml::checkEditorLicense) {
+      checkLicense(1, "Editor");
+    }
+    # regenerate the images if needed 
+    if (!hadPreviousLicense && hasEditor) {
+      # regenerate all images with transparent background
+      doc_resolve_all();
+    }
+  } else if ($feature=="Composition") {
+    if (!hasLicense("Composition",docId) && checkCompositionLicense) {
+      checkLicense(1, "Composition");
+    }
+    if (mathml::hasMathPage || mathml::hasDraftComposition || mathml::hasEPSComposition) {
+     mathml::composition_docs[$docId] = "1";  
+    }
+  } 
+#  else if ($feature=="WordExchange") {
+#    if (!hasLicense("WordExchange",docId) && checkExchangeLicense) {
+#      checkLicense(1, "WordExchange");
+#    }
+#    mathml::exchange_docs[$docId] = "1";  
+#  }
+}
+
+##
+# tells if a document has licenses attached to it
+#
+function hasLicense(feature, docId=current_doc()) {
+  if ($feature=="Editor" && $mathml::editor_docs[$docId]) {
+   return 1;
+  } else if ($feature=="Composition" && $mathml::composition_docs[$docId]) {
+   return 1;
+  }
+#  else if ($feature=="WordExchange" && $mathml::exchange_docs[$docId]) {
+#   return 1;
+# }
+  # we got this far: it has no license
+  return 0;
+}
+
+##
+# Function executed when opening a document of this type
+#
+function on_open(docId = current_doc()) {
+	# don't try this if not of the right doc_type or the global doc
+	if (!is_mathml_doctype(docId) || doc_name(docId)=="global") {
+    return;
+  }
+
+  # this enables the "Compose as PDF" entry
+  if (mathml_docs_open()==1 && $prefer_distiller) {
+   $old_usedistiller = option("usedistiller");
+   # for some stupid, obscure reason, we cannot have a simple line
+   # set usedistiller = on 
+   # in 4.4 and before... even though it never gets executed it gives an error;
+   # even when in on_close it causes no problem whatsoever. go figure.
+   # this workaround seems to be fine
+   execute('set usedistiller = on');
+  } 
+  # equation images are created in the on_edit function
+}
+
+##
+# Function executed when closing a document of this type
+#
+function on_close(docId = current_doc()) {
+  if (!is_mathml_doctype(docId)) {
+    return;
+  }
+
+  # deregister and return editor licenses (if any in use)
+  if ($mathml::editor_docs[$docId]) {
+    delete($mathml::editor_docs[$docId]);
+    # if none left, checkin licenses
+    if (count($mathml::editor_docs) <=0) {
+      checkLicense(0, "Editor");
+    }
+  }
+
+  if (!mathml_docs_open()) {
+  # if we don't have any more docs open, go back to usedistiller option
+    if ($prefer_distiller && $old_usedistiller) {
+      set usedistiller = $old_usedistiller;
+    }
+    # close the log file if done
+    if ($main::is_e3) {
+     execute('e3::debug_task_stop(1)');
+    }
+  }
+
+  # repeat for other features
+  # composition
+  if ($mathml::composition_docs[$docId]) {
+    delete($mathml::composition_docs[$docId]);
+  # if none left, checkin licenses
+    if (count($mathml::composition_docs) <=0) {
+      checkLicense(0, "Composition");
+    }
+  }
+  # exchange
+#  if ($mathml::exchange_docs[$docId]) {
+#    delete($mathml::exchange_docs[$docId]);
+#    # if none left, checkin licenses
+#    if (count($mathml::exchange_docs) <=0) {
+#      checkLicense(0, "WordExchange");
+#    }
+# }
+}
+
+# an editfilehook (to work with dita maps)
+function on_edit_file(code) {
+	if (!is_mathml_doctype()) {
+	 return;
+	}
+
+	# dita doctypes may hide the equation button
+	dlgitem_display(0, "Toolbar_Equation"); 
+	mathml::doc_resolve_all();
+}
+
+##
+# This method replaces MathML elements with hi-res graphics, and is
+# called as part of the FOSI composition process from comp_pdf.acl
+#
+function normalize_graphics(vdocID, target) {
+	 # if we have nothing to do, just return
+	 if (!mathml::is_mathml_doctype($vdocID) || !mathml::has_tag($mathml::mathtag[doc_type($vdocID)],$vdocID)) {
+		return;
+	 }
+
+    local savedoc = current_doc(vdocID);
+    local oid = oid_root();    
+    # hack for avoiding crash (MF-1124)
+	 # AE5.3 will crash if oid_content is not called first early in this code
+	 # when composing a DITA map to PDF. eduadot@dessci.com, 2009/12/11.
+	 if ($epicversion=="5.3") {
+		oid_content(oid);
+	 }
+ 	local tmparr[];   
+	local nmaths = oid_find_children(oid,tmparr,$mathml::mathtag[doc_type(oid_doc(oid))]);
+	local i;
+
+	for (i=1; i<=nmaths; ++i) {
+     oid = tmparr[i]; 
+
+      if ($target=="none") {
+        # if target is none, this is all we need to do here
+        # get rid of attributes that cause problems in WebEQ
+        oid_delete_attr(oid,$mathml::img_attr);
+        oid_delete_attr(oid,$mathml::valign_attr);
+        continue;
+      }
+
+      # get the mathml markup
+      local old_ent_pref = option("writenonasciichar");
+      set writenonasciichar = numref;
+      # flag: 0x1 include start end tags; 0x8 suppress insignificant line breaks
+      # (for us, replacing a blank space with a linebreak is not insignificant)
+      local mathml = oid_content(oid,9);
+      set writenonasciichar = $old_ent_pref;
+      # figure out if it's in display style or not:
+      local do_display = is_math_display(oid);
+      local eqnFile;
+      # figure out the font size
+      local fontsize = oid_font_size(oid);
+      local unit = "pt";
+      fontsize = substr($fontsize,1,length($fontsize)-2);
+      # added for AtosOrigin: custom zoom factor. 20090602 - eduardot@dessci.com.
+      fontsize = $fontsize*$zoomPercentage/100;
+
+      # create the imageGenerator object, at the very last possible moment 
+      if (!imageGenerator) {
+        imageGenerator = java_constructor("webeq3.epic.MathFlowImageWriter");
+      }
+      if ($target=="pdf") {
+        if (mathml::hasEPSComposition) {
+          $eqnFile = mml_temp_name("eps");
+          mathml::baseline = java_instance(imageGenerator,"convertToEPS",$mathml,$fontsize,$eqnFile,$lowepsres,$black,"transparent",$unit);
+        } else if (mathml::hasDraftComposition) {
+          $eqnFile = mml_temp_name("png");
+          mathml::baseline = java_instance(imageGenerator,"convertToPNG",$mathml,$fontsize,$eqnFile,$lowepsres,$black,"transparent",$unit);
+        } else {
+          # no Composition licensed. It shouldn't have gotten this far.
+          if (mathml::alertNoPDFLicense) {
+            err_msg("PDF composition with equations is not currently licensed.\nNo equations will be displayed.");
+            mathml::alertNoPDFLicense = 0;
+          }
+          return ;
+        }
+      } else if ($target=="draft") {
+        if (mathml::hasDraftComposition) {
+          $eqnFile = mml_temp_name("png");
+          mathml::baseline = java_instance(imageGenerator,"convertToPNG",$mathml,$fontsize,$eqnFile,$lowepsres,$black,"transparent",$unit);
+        } else {
+          # no Composition licensed. It shouldn't have gotten this far.
+          if (mathml::alertNoPDFLicense) {
+            err_msg("PDF composition with equations is not currently licensed.\nNo equations will be displayed.");
+            mathml::alertNoPDFLicense = 0;
+          }
+          return ;
+        }
+      } else if (target!="none" && mathml::hasImage) {
+        $eqnFile = mml_temp_name("png");
+        mathml::baseline = java_instance(imageGenerator,"convertToPNG",$mathml,$fontsize,$eqnFile,$screenres,$black,"transparent",$unit);
+      } else {
+        # should have been warned long ago, but just in case
+        if (mathml::alertNoEditorLicense) {
+          err_msg("Use of MathML equations is not currently licensed.\nEquations will not be displayed correctly.");
+          mathml::alertNoEditorLicense = 0;
+        }
+        mathml::baseline = 0;
+      }
+      mathml::baseline = mathml::change_sign($mathml::baseline);
+
+      oid_modify_attr($oid,$mathml::img_attr,$eqnFile);
+      if (!do_display) {
+        oid_modify_attr($oid,$mathml::valign_attr,"$mathml::baseline");
+      }
+    }
+    current_doc(savedoc);
+}
+
+##
+# Auxiliary function: finds if there is any content to the node or any of its
+# children, except for math nodes
+# (used to decide if we need display style or not for equations)
+function has_nomath_content(oid) {
+  # if it's a math, or equation node, don't count its content
+  local name = oid_name(oid);
+  if (oid_empty(oid) || $name==$mathml::mathtag[doc_type()]) {
+    return 0;
+  }
+
+  if ($name==$mathml::display_parents[doc_type()] || $name==$mathml::inline_parents[doc_type()]) {
+    return 0;
+  }
+
+  local i;
+  local child;
+  local childrenlength=0;
+
+  # look recursively at children
+  for (i=1;i<=oid_children(oid);++i) {
+    child = oid_child(oid,i);
+    # if any child has content, return true
+    if (has_nomath_content(child)) {
+      return 1;
+    } else {
+      # compute the running length, to decide if there is extra text outside children
+      childrenlength += length(oid_content(child,1));
+    }
+  }
+
+  if (length(oid_content(oid)) > childrenlength) {
+    # more inside tags that just the children
+    return 1;
+  }
+  return 0;
+}
+
+##
+# Strip out the baseline and $mathml::img_attr attributes of all math tags
+# (for use before saving)
+#
+function strip_attr(docId) {
+
+    local oid = oid_first(docId);
+
+    # turn off change tracking (but remember it)
+    local oldCT = option("changetracking");
+    set changetracking = off;
+    while ( $oid != oid_null() ) {
+        # If this isn't a math node, skip it.
+        if ( oid_name($oid) != $mathml::mathtag[doc_type(docId)] ) {
+            oid = oid_forward($oid);
+            continue;
+        }
+
+        oid_read_only(oid,0);
+        oid_delete_attr(oid,$mathml::img_attr);
+        oid_delete_attr(oid,$mathml::valign_attr);
+
+        # Next, please
+        oid = oid_forward($oid);
+    }
+    set changetracking = $oldCT;
+}
+
+function save_no_attr(docId, op) {
+    # no reason not to save
+    if (op==1) {
+      return 0;
+    }
+
+   # should be unnecessary...
+   if(!is_mathml_doctype(docId)) { return 0; }
+
+    strip_attr(docId);
+
+    # save
+    save ;
+
+    # discard all changes
+    # next line only undoes last change, regardless of what docs say
+    # undo current;
+    # so, call this function instead
+    doc_resolve_all(docId);
+
+    # we did the save, so return -1
+    set modified=off;
+    no_need_to_save=1;
+    return -1;
+}
+
+
+function saveas_no_attr(docId, path, ro, savetype, encoding, op) {
+   if (op == 1) {
+     return 0; # proceed
+   }
+
+   # should be unnecessary...
+   if(!is_mathml_doctype(docId)) { return 0; }
+
+    strip_attr(docId);
+   # do the standard thing -- we ignore the savetype
+   # since only XML makes sense here
+
+   if (ro) {
+     if (encoding) {
+        save_as -encoding "$encoding" -readonly "$path"
+     }
+     else {
+        save_as -readonly "$path"
+     }
+   } else {
+     if (encoding) {
+        save_as -encoding "$encoding" "$path"
+     }
+     else {
+        save_as "$path"
+     }
+   }
+
+   # refresh images since we just stripped the attributes
+   doc_resolve_all(docId);
+
+    # we did the save, so return -1
+    set modified=off;
+    no_need_to_save=1;
+    return -1;
+}
+
+##
+#  This is called when choosing 'save as HTML', or 'compose -> HTML File'
+#
+function save_as_html(pathname = "", overwrite=0,\
+        doc1 = current_doc(), browse = option("browserpreview") == "on", chooseSS = 0) {
+
+    # if want to see some debug info of the composition process, uncomment next line
+    # $compose::debug=2;
+
+    # should be unnecessary...
+    if(!is_mathml_doctype(doc1)) { return 0; }
+
+    # check out license for producing html output if there are equation images
+    if (mathml::has_tag($mathml::mathtag[doc_type($doc1)],$doc1)) {
+      mathml::enableMF("Composition");
+    }
+    
+    # if not licensed, use standard methods
+	# unless using PE-tie (editor composing through PE)
+    if (!mathml::hasMathPage && option("peservices")=="off") {
+      if (mathml::alertNoMathPageLicense && mathml::has_tag($mathml::mathtag[doc_type($doc1)])) {
+        err_msg("Equation saving in HTML is not currently licensed.\nHTML will be generated using the default methods,\nbut equations will not be displayed correctly.");
+        mathml::alertNoMathPageLicense = 0;
+      }
+      if (!chooseSS) {
+        return main::save_as_html_file(pathname, overwrite, doc1, browse);
+      } else {
+        return main::compose_htmlfile(doc1);
+      }
+    }
+
+    # we don't want to treat math tags as images (don't want to copy the image files)
+    mathml::math_not_images = 1;
+
+    #### begin code modified from packages/main/_pubhtml.acl
+    local fname;
+    local rc;
+    local good = 0;
+    local dont_iterate = 0;
+
+    if (oid_first(doc1) == oid_null())
+    {
+        err_msg(agettext("Current document is invalid for saving as html"));
+        mathml::math_not_images = 0;
+        set modified=off;
+        no_need_to_save=1;
+
+        return 0;
+    }
+
+    # get initial filename
+    local path = SaveAsHtmlPath[ doc1 ];
+    if (path == "") {
+      if (path_session(doc_path(doc1))) {
+        # if dms object use current directory and doc name not path
+        path = pwd() . main::PCS . doc_name(doc1) . ".htm";
+      } else {
+        path = dirname(doc_path( doc1 )) . basename(doc_path(doc1), ".*") . ".htm";
+      }
+    }
+    fname = path;
+
+    ## stylesheet file
+    local stylesheet_path = doc_get(doc1, "htmlstylesheet");
+    local stylesheet_label;
+    local stylesheet_is_turbo;
+
+    # get the stylesheet list data
+    local a_stylesheet_label[], a_stylesheet_path[], a_stylesheet_is_turbo[];
+    local compType = "htmlfile";
+	local e3Composition = ( option( "e3composition" ) == "on" ) && !main::is_e3;
+	local n_stylesheets = 0;
+	local ssix = 0;
+	
+	if ($epicversion < "5.3") {
+		empty_array(a_stylesheet_label);
+		empty_array(a_stylesheet_path);
+		empty_array(a_stylesheet_is_turbo);
+	
+	  #### begin code modified from 5.2 publish_dlg
+     # If not composing with E3, get stylesheet information from the
+     # epic install tree, the custom directories, etc.
+     if ( !e3Composition ) {
+ 		n_stylesheets = main::stylesheet_get_list_doc(a_stylesheet_label, \
+						      a_stylesheet_path,     \
+						      a_stylesheet_is_turbo, \
+						      compType,		     \
+						      doc1		     \
+						    );
+		publish_dlg::uniquify_labels(a_stylesheet_label);
+
+       # Downstream processing doesn't yet handle stylesheets w/o paths,
+       # so filter them out of the list here.
+       # There can only be one such stylesheet, and it'salways the last one in 
+       # the list.
+       # NOTE that downstream processing could be made to work with these - we 
+       # have a FOSI doc, and it's attainable via _ssutils::_FosiDoc() - but 
+       # code can't rely on the stylesheet's path.
+     
+       if ( n_stylesheets > 0 && a_stylesheet_path[ n_stylesheets ] == '' ) {
+		  delete(a_stylesheet_label[n_stylesheets]);
+		  delete(a_stylesheet_is_turbo[n_stylesheets]);
+		  delete(a_stylesheet_path[n_stylesheets]);
+		  n_stylesheets = n_stylesheets - 1;
+		}
+
+		# determine which stylesheet in list to select initially
+       ssix = publish_dlg::stylesheet_path_to_index( doc1,				\
+					compType,			\
+					stylesheet_path,		\
+					a_stylesheet_path,		\
+					a_stylesheet_label,		\
+					a_stylesheet_is_turbo,		\
+					n_stylesheets			\
+				      );
+		}
+		# Composing with E3:  get lists on server
+		else {
+       local maxLen = _sslist::max_label_length;
+       local addCount, addLabels[], addPaths[], addIsStyler[], addIgnored[];
+       local e3Count,  e3Labels[],  e3Paths[],  e3IsStyler[];
+       # Retrieve the 'additional' stylesheets.  These are the sheets
+       # from stylesheet assocation PIs.  Ignore any stylesheetsin local
+       # files.
+       addCount = main::stylesheet_get_additional_list( addLabels,	\
+							addPaths,	\
+							addIsStyler,	\
+							addIgnored,	\
+							compType,	\
+							doc1,		\
+							maxLen,		\
+							0,		\
+							2		\
+						      );
+       # If any stylesheets were ignored because they're on the local machine
+       # or not on E3 when they should be, warn the user.  Note that this
+       # won't display anything if the list is empty or the global
+       # option is off.
+       publish_dlg::warnIgnoredStylesheets( addIgnored, 0 );
+       # Retrieve stylesheets installed on the E3 server and documented
+       # in the compconfig document.
+       e3Count = compconfig::getStylesheetInfo( e3Labels,		\
+						e3Paths,		\
+						e3IsStyler,		\
+						compType,		\
+						doc1,			\
+						maxLen			\
+					      );
+       local i, j;
+       # Clear global variables.
+       empty_array( a_stylesheet_path );
+       empty_array( a_stylesheet_label );
+       empty_array( a_stylesheet_is_turbo );
+       n_stylesheets = 0;
+       # Copy additional stylesheets into global variables
+       for ( i = 1; i <= addCount; i += 1 ) {
+			 n_stylesheets += 1;
+			 a_stylesheet_path[     n_stylesheets ] = addPaths[    i ];
+			 a_stylesheet_label[    n_stylesheets ] = addLabels[   i ];
+			 a_stylesheet_is_turbo[ n_stylesheets ] = addIsStyler[ i ];
+       }
+
+       # Copy E3 stylesheets into global variables.  Skip any stylesheets
+       # that are already present (from the 'additional' list)
+       for ( i = 1; i <= e3Count; i += 1 ) {
+			local found = 0;
+
+			for ( j = 1; j <= n_stylesheets; j += 1 ) {
+				if ( paths_equal( a_stylesheet_path[ j ], e3Paths[ i ] ) ) {
+				  found = 1;
+				  break;
+				}
+			}
+		 
+			 if ( !found ) {
+				n_stylesheets += 1;
+				a_stylesheet_path[     n_stylesheets ] = e3Paths[    i ];
+				a_stylesheet_label[    n_stylesheets ] = e3Labels[   i ];
+				a_stylesheet_is_turbo[ n_stylesheets ] = e3IsStyler[ i ];
+			 }
+      }
+       
+       # Insure label uniqueness
+       publish_dlg::uniquify_labels(a_stylesheet_label);
+
+       # See if the last stylesheet path used is in the new list
+       if ( stylesheet_path == "" ) {
+			 # no path remembered:  default to first on list
+			 ssix = 1;
+       }
+       else {
+			 # Copy last stylesheet path used
+			 local myPath = stylesheet_path;
+
+			 # If it begins with "e3:" to indicate that the sheet is on the
+			 # server, delete teh prefix
+			 if ( substr( stylesheet_path, 1, 3 ) == "e3:" ) {
+				myPath = substr( stylesheet_path, 4 );
+			 }
+
+			 # Look it up on the list
+			 ssix = _ssutils::path_in_pathlist( myPath, a_stylesheet_path );
+
+			 # If not found, default to first on list
+			 if ( ssix <= 0 ) {
+				ssix = 1;
+			 }
+       }
+
+       # Insure that the 'browse for stylesheets' button is off; 
+       flags = flags & ( ~STYLESHEETBROWSEBTN );
+       flags = flags | DISABLESSBROWSEBTN;
+		}
+		# Copy stylesheet info from arrays to scalars
+		if ( n_stylesheets == 0 ) {
+		  ssix = 0;
+		  stylesheet_path	 = "";
+		  stylesheet_label	 = "";
+		  stylesheet_is_turbo = "";
+		}
+		else {
+		  stylesheet_label    = a_stylesheet_label[    ssix ];
+		stylesheet_path = a_stylesheet_path[ssix];
+		  stylesheet_is_turbo = a_stylesheet_is_turbo[ ssix ];
+		}
+		#### end code from 5.2 publish_dlg
+	} else {
+		#### v5.3+ have this initStylesheets function that works under PE tie, too.
+		if (e3Composition) {stylesheet_path = "";}
+		local a_stylesheet_name[];
+		# call to initStylesheets to populate arrays and variables
+		if ($epicversion < "5.4") {
+			 publish_dlg::initStylesheets( doc1,					\
+				   compType,				\
+				   stylesheet_path,			\
+				   e3Composition,			\
+				   a_stylesheet_path,			\
+				   a_stylesheet_name,			\
+				   a_stylesheet_label,			\
+				   a_stylesheet_is_turbo,		\
+				   n_stylesheets,			\
+				   ssix					\
+				 );
+		} else { 
+		  ## v5.4 and on has an extra array to populate
+		    local a_stylesheet_engine[];
+			 publish_dlg::initStylesheets( doc1,					\
+				   compType,				\
+				   stylesheet_path,			\
+				   e3Composition,			\
+				   a_stylesheet_path,			\
+				   a_stylesheet_name,			\
+				   a_stylesheet_label,			\
+				   a_stylesheet_is_turbo,		\
+				   a_stylesheet_engine,			\
+				   n_stylesheets,			\
+				   ssix					\
+				 );
+		}		  
+	}
+    stylesheet_label = a_stylesheet_label[ssix];
+    stylesheet_is_turbo = a_stylesheet_is_turbo[ssix];
+
+	 # fix styleshee_path if necessary (e.g., saving_as_html in a PE-tie)
+	 if (stylesheet_path=="") {
+		stylesheet_path = a_stylesheet_path[1];
+	 }
+
+    # set up encodings array
+    local encodings[];
+    compose::encoding_setup(encodings, "htmlfile", doc1, 1);
+    local encoding = encodings[1];
+
+    local aclarray[];
+    # convert to java arrays
+    local ajava_stylesheet_path = java_array_from_acl(a_stylesheet_path,"[Ljava/lang/String;");
+    local ajava_stylesheet_label = java_array_from_acl(a_stylesheet_label,"[Ljava/lang/String;");
+    local ajava_encodings = java_array_from_acl(encodings,"[Ljava/lang/String;");
+    while (!good)
+    {
+      local javaout;
+      # if pathname was supplied, and an error occurred during first iteration
+      # just get out
+      if (dont_iterate) {
+        mathml::math_not_images = 0;
+        set modified=off;
+        no_need_to_save=1;
+        return 0;
+      }
+
+      # if pathname passed into this function, use it instead of prompting
+      #    and return if error instead of iterating
+      if (pathname != "") {
+        fname = pathname;
+        dont_iterate = 1;
+      } else {
+        # create MathPage dialog at last possible moment
+        if (!mpdialog && !$main::is_e3) {
+          mpdialog = java_constructor("webeq3.epic.MPDialog");
+        }
+        if (chooseSS) {
+          javaout = java_instance_modal(mathml::mpdialog,"bringUp",$fname, $browse, $ssix-1,\
+                    ajava_stylesheet_path, ajava_stylesheet_label, ajava_encodings);
+        } else {
+          javaout = java_instance_modal(mathml::mpdialog,"bringUp",$fname, $browse);
+        }
+        java_array_to_acl(javaout,aclarray);
+        fname = aclarray[1];
+        if (chooseSS) {
+          stylesheet_path = aclarray[5];
+          encoding = aclarray[6];
+        }
+      }
+
+      if (fname == "") {
+        mathml::math_not_images = 0;
+        set modified=off;
+        no_need_to_save=1;
+
+        return 0;
+      }
+
+      fname = make_html_filename(fname);
+
+      if ( !access( dirname(fname), 'e')) {
+        beep;
+        err_msg(agettext("Directory ".dirname(fname)." does not exist.\nPlease try another filename.\n\n"));
+        continue;
+      }
+
+      if ( !access_write_or_create(fname) ) {
+        beep;
+        err_msg(agettext("You do not have permission to modify the file $fname.\nPlease try another filename.\n\n"));
+        continue;
+      }
+
+      if($fname == doc_path(doc1)) {
+        beep;
+        err_msg(agettext("You cannot overwrite the original source file $fname.\nPlease try another filename.\n\n"));
+        continue;
+      }
+
+		# If we're composing with E3 and the stylesheet is on the E3 server.
+		# add "e3:" to the stylesheet path so the composer will know where it is
+		if ( e3Composition  && !_utils::is_http_path( stylesheet_path) ) {
+			stylesheet_path = "e3:" . stylesheet_path;
+		} else {
+			# verify that the stylesheet is really there
+			if (!access(stylesheet_path, 'e')) {
+			  beep;
+			  err_msg(agettext("The stylesheet file $stylesheet_path \ndoes not exist. Please try another one.\n\n"));
+			  continue;
+			}
+			# verify that it is a valid stylesheet
+			local turbo_version;
+			if (!main::stylesheet_valid_for_use(stylesheet_path, compType, stylesheet_label, turbo_version)) {
+			  beep;
+			  err_msg(agettext("The stylesheet $stylesheet_path \nis not valid one for $compType composition.\nPlease try another one.\n\n"));
+			  continue;
+			}
+		}
+
+      if ( access(fname, 'e') ) {
+        if ( !overwrite && !overwrite_panel("The file $fname already exists.") ) {
+          continue;
+        }
+      }
+
+      good = 1;
+      SaveAsHtmlPath[ doc1 ] = fname;
+      doc_add_callback( doc1, 'destroy', '_pubhtml::drop_save_path' );
+      java_delete(javaout);
+    }
+    java_delete(ajava_stylesheet_path);
+    java_delete(ajava_stylesheet_label);
+    java_delete(ajava_encodings);
+
+    # convert it to html and write it out
+
+    local parameters[];
+    parameters["auxDir"] = "lib/mathflow/auxiliary/";
+    parameters["stylesheet"] = stylesheet_path;
+    parameters["outputFile"]  = fname;
+    parameters["encodings"] = epicutil::Serialize(encodings, '|');
+    parameters["encoding"] = encoding;
+    parameters["createDir"] = 1;
+    parameters["viewResult"] = aclarray[2];
+    parameters["MathPageOutput"] = aclarray[3];
+    parameters["doZoom"] = aclarray[4];
+    parameters["nsprefix"] = $mathml::nsprefix[doc_type()];
+
+    # strip $mathml::img_attr(and $mathml::valign_attr) attributes from math tags, to avoid copying the image files
+    # there may be a better way of achieving this, but I haven't found it (eduardot@dessci.com 08/21/04)
+    strip_attr(doc1);
+
+    # finally send to composer
+    msg(agettext("Creating html file and images..."));
+    rc = compose::compose_for_htmlfile(doc1, parameters);
+    # restore attributes 
+    doc_resolve_all(doc1);
+
+    if (!rc) {
+      local err = main::ERROR;
+      if (err == "") {
+        # last saved error
+        err = main::ERRORS[high_bound(main::ERRORS)];
+      }
+      msg(agettext("Save failed.")." ".err);
+      mathml::math_not_images = 0;
+      set modified=off;
+      no_need_to_save=1;
+      return 0;
+    }
+
+    msg(agettext("Saved ") . fname);
+
+    #### end code copied from packages/main/_pubhtml.acl
+    mathml::math_not_images = 0;
+    set modified=off;
+    no_need_to_save=1;
+
+    return 1;
+}
+
+##
+# same as above method, but offers choice of stylesheets for
+# transforming into html
+#
+function compose_as_html() {
+  return save_as_html("",0,current_doc(),option("browserpreview") == "on",1);
+}
+
+## 
+# this tries to determine if a math parent tag (equation, inlineequation, or whatever)
+# can be inserted at the cursor, or replace the current selection
+function can_insert_math(doDisplay=0) {
+  local o1, p1, o2, p2, did_not_delete=1;
+  if (selected()) {
+    # we have a selection, we need to delete it first (but remember it!)
+    $o1 = selection_start($p1);
+    $o2 = selection_end($p2);
+    delete_mark ;
+    # status = 1 means delete failed
+    did_not_delete = $main::status;
+  }
+
+  # *now* get the default value of doDisplay (since this is where the equation will be put in)
+  if (!doDisplay) {
+    doDisplay = is_math_display(oid_caret());
+  }
+  local dtype = doc_type();
+  local mathml_parent;
+  if (doDisplay && $mathml::display_parents[$dtype]!="") {
+    mathml_parent = "<$mathml::display_parents[$dtype]>";
+  } else if ($inline_parents[$dtype]!="") {
+    mathml_parent = "<$mathml::inline_parents[$dtype]>";
+  } else {
+    # just wing it
+    mathml_parent = "<equation>";
+  }
+
+  local can_be_inserted = in_context($mathml_parent);
+  if (!can_be_inserted) {
+    # try, maybe we can insert the math tag directly 
+    # (if there was a parent tag already in place)
+    can_be_inserted = in_context($mathml::mathtag[$dtype]);
+  }
+
+  if (!did_not_delete) {
+    # we cut a selection before, so paste it back...
+    undo current;
+    # and reselect it !
+    goto_oid($o1, $p1);
+    mark begin;
+    goto_oid($o2, $p2);
+    mark end;
+  } 
+
+  return can_be_inserted;
+}
+
+##
+# Use this function to determine if the cursor is
+# somewhere within a <m:math> node.
+#
+
+function cursor_is_math() {
+  # if it's inside a conref, do not treat as math tag
+  if (has_conref_parent()) {
+	return 0;
+  }
+  local arr[];
+  oid_find_parent(oid_caret(),$mathml::mathtag[doc_type()],arr,1);
+  if (count($arr)>0) {
+    return $arr[1];
+  }
+
+  return 0;
+}
+
+##
+# Sorrounds the math tag with an equation or inlineequation
+# one, before inserting it
+#
+function insert_with_eqtags(mathml, doDisplay = is_math_display(oid_caret())) {
+    local dtype = doc_type();
+    if (doDisplay && $mathml::display_parents[$dtype]!="") {
+      mathml = "<$mathml::display_parents[$dtype]>$mathml</$mathml::display_parents[$dtype]>";
+    } else if ($inline_parents[$dtype]!="") {
+      mathml = "<$mathml::inline_parents[$dtype]>$mathml</$mathml::inline_parents[$dtype]>";
+    }
+    insert(mathml);
+}
+
+function insert_with_attrs(mathml, attrs[]) {
+    # insert the markup
+    insert(mathml);
+    # find the oid of the math just inserted
+    local math_oids[];
+    oid_find_children(oid_caret(),math_oids,$mathml::mathtag[doc_type()]);
+    # it's got to have at least one (the one inserted), but just in case...
+    if (count($math_oids)==0) {
+      return;
+    }
+    # find the new attributes present in oid
+    local math_oid = math_oids[count($math_oids)];
+    local newattrs[];
+    oid_attr_list(math_oid, newattrs);
+    # copy old attributes into new oid (except for the ones that have
+    # been set, like $mathml::valign_attr, $mathml::img_attr and possibly others)
+    local attrname;
+    for (attrname in attrs) {
+      if (!($attrname in newattrs)) {
+        oid_modify_attr(math_oid, attrname,attrs[attrname]);
+      }
+    }
+}
+
+##
+# This is the handler for double-clicking on an equation
+#
+function edit_math(oid = oid_caret()) {
+    if (!is_mathml_doctype(oid_doc())) {
+      return;
+    }
+    
+	if (doc_read_only()) {
+      local translated = agettext("Document is read-only");
+	  message "$translated";
+	  return ;
+	}
+
+    enableMF("Editor");
+    if (!hasEditor){
+      return;
+    }
+    
+    if (!modified()) {
+      no_need_to_save = 1;
+    } else {
+      no_need_to_save = 0;
+    }
+
+    # Find the <m:math> node in the parents of the
+    # current node.
+    local math_oid = cursor_is_math();
+    if (!$math_oid) {
+        err_msg(agettext("Not in a <".$mathml::mathtag[doc_type()]."> element!"));
+        return;
+    }
+    subtree_oid_read_only($math_oid,0);
+    # remeber whether it was display-style or not
+    local doDisplay = is_math_display();
+
+    # resolve pending changes first
+    acceptChanges($math_oid);
+    # turn off change tracking (but remember it)
+    local oldCT = option("changetracking");
+    set changetracking = off;
+
+    # We have to clear the $mathml::alt_imgattribute if present
+    # so that WebEQ doesn't balk.
+    local old_graphic = "";
+    if ( oid_has_attr(math_oid,$mathml::img_attr) ) {
+        old_graphic = oid_attr(math_oid,$mathml::img_attr);
+    }
+    oid_delete_attr(math_oid,$mathml::img_attr);
+    # Same thing with the $mathml::valign_attr
+    local old_baseline = "";
+    if ( oid_has_attr(math_oid,$mathml::valign_attr) ) {
+        old_baseline = oid_attr(math_oid,$mathml::valign_attr);
+    }
+    oid_delete_attr(math_oid,$mathml::valign_attr);
+
+    # Pass the MathML to the WebEQ dialog for editing
+    # change to numerical references, in case we passed one without MathML name
+    local old_ent_pref = option("writenonasciichar");
+    set writenonasciichar = numref;
+    # flag: 0x1 include start end tags; 0x8 suppress insignificant line breaks
+    # (for us, replacing a blank space with a linebreak is not insignificant)
+    local mathml = oid_content(math_oid,9);
+    set writenonasciichar = $old_ent_pref;
+
+    # create the MFEditor object, at the very last possible moment 
+    if(!dlg && !$main::is_e3) {
+      local dtype = doc_type(oid_doc(math_oid));
+      dlg = java_constructor("webeq3.epic.MathFlowJDialog",$mathml::initial_mathml[$dtype]);
+    }
+    java_instance(dlg,"setMathML",$mathml);
+	 # suspend screen updates for a while
+	 doc_update_display(current_doc(),0);
+    # If the user clicked OK, clear the current <m:math>
+    # element and insert the new content, which will
+    # already have the $mathml::img_attr attribute set.  If they click
+    # cancel, restore the old $mathml::img_attr attribute and return.
+    local ok = java_instance_modal(dlg,"doModal");
+    # clear up the message line
+    message "";
+	 # resume screen updating
+	 doc_update_display(current_doc(),0);
+
+    if (!ok) {
+        if ( old_graphic != "" ) {
+            oid_modify_attr(math_oid,$mathml::img_attr,old_graphic);
+        }
+        if ( old_baseline != "") {
+            oid_modify_attr(math_oid,$mathml::valign_attr,old_baseline);
+        }
+
+        subtree_oid_read_only($math_oid);
+        if (no_need_to_save) {
+          set modified=off;
+        }
+        set changetracking = $oldCT;
+        return 0;
+    }
+
+    set changetracking = $oldCT;
+    # save old attributes
+    local attrs[];
+    oid_attr_list(math_oid, attrs);
+    # delete old math
+    local parentTag = oid_name(oid_parent($math_oid));
+    oid_delete($math_oid);
+    no_need_to_save=0;
+    # get the new math
+    mathml = java_instance(mathml::dlg,"GetFormattedMathML",$mathml::nsprefix[doc_type()]);  
+    # insert it, copying the old attributes
+    insert_with_attrs(mathml, attrs);
+    # now create the image and set $mathml::img_attr and $mathml::valign_attr attributes
+    local test_oid = oid_child(oid_caret());
+    # there may be other (hidden, possibly, as in equation with frame=true) children
+    while(test_oid!=oid_null() && oid_name(test_oid)!=$mathml::mathtag[doc_type()]){
+	test_oid = oid_next(test_oid);
+    }
+    if (test_oid!=oid_null()) {
+	put_png(test_oid);
+    }
+}
+
+##
+# Deletes a <m:math> node.  This function is called
+# when cutting or drag-and-dropping.  This is necessary
+# because we want to cut the equation tags too,
+# and the contents of the element may be read-only
+#
+function delete_math(oid = oid_caret()) {
+    # if we are editing mathml source directly, handle as usual
+    if ($mathml::edit_mathml_src) { return 0;}
+
+    # check to see if we are inside a math node
+    local arr[];
+    oid_find_parent(oid,$mathml::mathtag[doc_type()],arr,1);
+    if ( count($arr) == 0) {
+        # handle as usual
+        return 0;
+    }
+
+    local math_oid = $arr[1];
+    # if we are in any sort of equation tag, delete it too
+    if (has_display_parent($oid) || has_inline_parent($oid)) {
+      math_oid = oid_parent($oid);
+    }
+
+    subtree_oid_read_only($math_oid,0);
+    # select math+equation tags
+    oid_select(math_oid,1,1,1);
+    no_need_to_save=0;
+    # keep handling as usual now
+    return 0;
+}
+
+##
+# callback for cut
+##
+function cut_math(docId, op) {
+   if (op==1) {
+    return 0;
+   }
+
+   if (!is_mathml_doctype(docId)) {
+    return 0;
+   }
+
+  return delete_math(selected_element());
+}
+
+##
+# This function is an insert_tag hook.  If the tag being
+# inserted is a <m:math> node, it launches the MathFlow editor dialog
+# and inserts the markup it creates into the document.
+#
+function insert_math(docId,tagname,op) {
+    if ($op==1) {
+      return 0;
+    }
+
+    if(!is_mathml_doctype(docId)) { return 0; }
+
+    if ( $tagname != $mathml::mathtag[doc_type(docId)] ) {
+        # process normally
+        return 0;
+    }
+
+	if (doc_read_only()) {
+      local translated = agettext("Document is read-only");
+	  message "$translated";
+	  return -1;
+	}
+	
+    # if editing MathML source by hand, just insert a blank math tag
+    if ($mathml::edit_mathml_src) {
+      insert("<".$mathml::mathtag[doc_type(docId)]." ".$mathml::ns[doc_type(docId)]."></".$mathml::mathtag[doc_type(docId)]."><?Pub Caret1?>");
+      return -1;
+    }
+
+    if (!can_insert_math()) {
+      local mathtag = $mathml::mathtag[doc_type(docId)];
+      local translated = agettext("Paste would make %s in the pasted region out of context.");
+      sub("\%s","<".$mathtag.">",$translated);
+      err_msg($translated);
+      return -1;
+    }
+
+    enableMF("Editor");
+    # create the Editor Dialog, if not already created
+    if(!dlg && !$main::is_e3) {
+      dlg = java_constructor("webeq3.epic.MathFlowJDialog",$mathml::initial_mathml[doc_type(docId)]);
+    }
+    java_instance(dlg,"setMathML",$mathml::initial_mathml[doc_type(docId)]);
+    local ok = java_instance_modal(dlg,"doModal");
+    # clear up the message line
+    message "";
+    
+    if ( !ok ) {
+        # Don't insert anything
+        return -1;
+    }
+    local mathml = java_instance(mathml::dlg,"GetFormattedMathML",$mathml::nsprefix[doc_type(docId)]);
+
+    # The MathML returned by the dialog will already have
+    # the $mathml::img_attr attribute set.
+    delete_mark;
+    insert_with_eqtags(mathml);
+    # get the new math tag
+    local newmath = oid_current_tag();
+	# it could be we get the equation tag instead of the math one 
+    if (oid_name($newmath)!=$mathml::mathtag[doc_type(docId)]) {
+		newmath = oid_child($newmath);
+	}
+    # test for success of insertion
+    if (oid_name($newmath)==$mathml::mathtag[doc_type(docId)]) {
+      # create image and set attributes
+      put_png($newmath);
+  
+      no_need_to_save=0;
+      set modified = on;
+    }
+    # Don't insert anything, because we've inserted it here.
+    return -1;
+}
+
+##
+# This is called when clicking on the equation toolbar button or
+# when using one of its keyboard shortcuts (Shift-Alt-Q)
+#
+function insert_equation() {
+  # if not a mathml-aware doctype, handle as usual
+  if (!is_mathml_doctype()) {
+    main::insert_equation ;
+    return;
+  }
+  message "$mathml::shortcutmes2";
+  mathml::insert_math(0,$mathml::mathtag[doc_type()],2);
+}
+
+##
+# This function is called from the menu when inserting a file
+# After doing the usual, it sets up any math tag that needs it
+# with a graphic_uri $mathml::img_attr attribute (which triggers the
+# creation of the equation image)
+function insert_mathml_file(docID=current_doc()) {
+  # choose the file
+  l = "MathML Files (*.mml)|*.mml|Epic Files (*.xml,*.sgm,*.sgml,*.htm,*.html)\
+      |*.xml;*.sgm;*.sgml;*.htm;*.html|Text Files (*.txt)|*.txt|All Files|*.*";
+  fname = file_selector(doc_path(docID),"xml",l,"Insert File");
+  if ($fname) {
+    read -xml "$fname";
+    doc_resolve(current_doc(),0);
+  }
+}
+
+###
+## The following functions are utility functions used by
+## the core code above.
+###
+
+##
+# accept changes so that the markup becomes valid mathml again
+#
+function acceptChanges(oid) {
+  # turn off wrapprompt, it's annoying here
+  local oldwrapprompt = option("wrapprompt");
+  set wrapprompt=off;
+  # find the first change node, if any
+  local choid = change_tracking_find($oid,0,0x4 | 0x8);
+  # keep accepting until we get out or there are no more changes
+  while ($choid!=oid_null() && oid_level($oid,$choid)>0) {
+    change_tracking_accept_change($choid);
+    choid = change_tracking_find($oid,0,0x4 | 0x8);
+  }
+  # move cursor out of the way if necessary (or epic crashes!)
+  if (oid_level($oid,oid_caret())>=0) {
+     goto_oid(oid_parent($oid));
+  }
+  # restore preference
+  set wrapprompt=$oldwrapprompt;
+}
+
+##
+# This function is required because, for some reason,
+# oid_find_parent_attrs doesn't seem to work in this
+# case.
+# @param oid The oid to start from
+# @param tagName The name of the tag to find.
+# @param arr An array to be populated with the found oids.
+# @param returnAfterFirst Should be 1 if you want to return
+# after the first parent is found.  The default is 0.
+#
+function oid_find_parent(oid, tagName, arr[], returnAfterFirst = 0) {
+    local i = 1;
+    local cur_oid = $oid;
+    while ($cur_oid != oid_null()) {
+        while ( $cur_oid != oid_null() && oid_name($cur_oid) != $tagName ) {
+            $cur_oid = oid_parent($cur_oid);
+        }
+        if ( $cur_oid != oid_null() ) {
+            $arr[$i] = $cur_oid;
+            if ( returnAfterFirst ) { return; }
+            $i = $i + 1
+            $cur_oid = oid_parent($cur_oid);
+            continue;
+        }
+    }
+}
+##
+# again, for some reason, we canot use oid_find_parent_attrs
+#
+
+function oid_find_parent_withattr(oid, attrName, arr[], returnAfterFirst = 0) {
+    local i = 1;
+    local cur_oid = $oid;
+    while ($cur_oid != oid_null()) {
+        while ( $cur_oid != oid_null() && !oid_has_attr($cur_oid, $attrName) ) {
+            $cur_oid = oid_parent($cur_oid);
+        }
+        if ( $cur_oid != oid_null() ) {
+            $arr[$i] = $cur_oid;
+            if ( returnAfterFirst ) { return; }
+            $i = $i + 1
+            $cur_oid = oid_parent($cur_oid);
+            continue;
+        }
+    }
+}
+
+function has_conref_parent(oid=oid_caret()) {
+	local atarr[];
+	oid_find_parent_withattr(oid, "conref", atarr, 1);
+	
+	return count(atarr);
+}
+
+##
+# walks all nodes contained in node_oid to control read-only bit
+# if bool is 1, sets read-only ON, if 0, sets to OFF
+# if include is 1, node_oid itself is set to read-only
+#
+function subtree_oid_read_only(node_oid, bool=0, include=1) {
+    local flag = 0x4 | 0x8 | 0x10 | 0x20 | 0x80 | 0x100 | 0x200 | 0x400 | 0x800
+    #            TAG   PI    CMT    ATI    ENT    TEXT    GENTXT  ENDTAG  ???
+    if (include) {
+       oid_read_only(node_oid,bool)
+    }
+    local oid=oid_child(node_oid, 1, flag)
+    while (oid_valid(oid, flag)) {
+       if (length(oid_name(oid)) && oid_level(node_oid, oid) <= 0) {
+          break
+       }
+       oid_read_only(oid, bool)
+       oid = oid_forward(oid, flag)
+    }
+}
+
+## since there are no floating point numbers in ACL, we
+#  have to use this to change the sign of a string representing one
+function change_sign(number) {
+  if (substr($number,1,1)=="-") {
+    return substr($number,2);
+  } else {
+    return "-$number";
+  }
+}
+
+function msg(msg, win=current_window()) {
+
+  # Like the 'message' command, except that it will never cause a
+  # popup window if Epic decides (for reasons that really aren't always
+  # clear) that the message won't fit or won't be seen in the message
+  # line.
+  # Be sure to gracefully handle terminal mode. JND
+  if (terminal_mode())
+  {
+    message "$msg";
+  }
+  else
+  {
+    window_set_message(msg, win);
+  }
+}
+
+# convert the given file name to a html filename
+# makes sure filename has correct extension
+function make_html_filename(pathname) {
+  local dot = rindex(basename(pathname), '.');
+
+  if (!dot)
+    {
+      pathname = pathname . ".htm";
+    }
+
+  return pathname;
+}
+
+# function to direct warnings and error messages 
+# to the user: if not on (batch) E3, uses responses; 
+# in E3, it writes to an E3 log file
+function err_msg(smsg) {
+ if (!$main::is_e3) {
+  response($smsg);
+ } else {
+  execute('e3::debug_log($smsg)');
+ }
+}
+
+# get the font size of where the oid is (default is where cursor is)
+# or of one of its parents (goes up until it finds some font size)
+# return 0 if we reach the end of the document and no size is found 
+function oid_font_size(oid=oid_caret()) {
+
+  # L. Bisson, 5.0, added if to return a constant for E3 if edit doc is not in a window
+  if(doc_window(oid_doc(oid)) < 1) { return "12pt"; }
+
+  local fdoc = fosi_doc(oid_doc(oid), 0);
+  # if the above fails for some reason
+  if (!doc_valid($fdoc)) {
+	  return "12pt";
+  }
+  local origins[], chars[];
+  local eic_o;
+  local loid = $oid;
+  
+  while ( oid_valid($loid) ) {
+    eic_o = fosi_eic(loid, fdoc);
+    if (fosi_cat_values(loid, eic_o, "font", origins,chars) && chars[4]>0) {
+       return chars[4];
+    }
+    loid = oid_parent($loid);
+  }
+  # if all else fails...
+  return 0;
+}
+
+
+##
+# This function will be called when choosing the FontSizeGrow or FontSizeShrink
+# toolbar buttons, or when using CTRL+F8 keymapping to increase/decrease font percent
+function zoom_font(increase=1)
+{
+    main::zoom_font(increase);
+    # if not in a mathml-aware doc, do the usual
+    if (is_mathml_doctype() && $mathml::editor_docs[current_doc()]) {
+		doc_resolve_all();
+    }
+      return;
+}
+
+# this used to be in pub_print.acl (4.3), now in lib\init.acl (4.4) ...
+# so, we put it here to be compatible with everyone
+# function to empty an array; by putting the delete() call in a function
+# we don't lose the global declaration
+function empty_array(array[])
+{
+	delete(array);
+}
+
+#L. Bisson, added utility function
+##############################################################################
+# Procedure Name:	oid_anc_tag
+#
+# Description:		Search for an ancestor tag of the current tag
+#
+# Inputs:			tag - the name of the tag to look for
+#					start_o = the oid of the current tag
+#					end_o = the scope of the search
+#
+# Outputs:			None
+#
+# Returns:			The oid of the ancestor tag, if found
+#					oid_null() if the tag is not found
+#
+# History:			First revision: Mark Bernstein, 09/15/97
+#
+##############################################################################
+function oid_anc_tag( tag, start_o=oid_caret(), end_o=oid_first() ) {
+	local o = start_o
+	if (! oid_valid( o ) ) {
+		return oid_null()
+	}
+	while ( 1 ) {
+		# If the name of the current tag matches the tag name
+		# that was passed, return this object identifier
+		if ( oid_name( o ) == tag ) {
+			return o
+		}
+		# If this is no longer a valid object identifier,
+		# break out of the loop, and return a null oid
+		if (! oid_valid( o ) || o == end_o  ) {
+			break
+		}
+		# Move up to the next level tag
+		o = oid_parent( o )
+	}
+	return oid_null()
+}
+
+##
+# find if there currently is a particular tag in the document
+# TODO: this needs to work with DITA maps, by searching references, too
+# for now, always return true if it's a ditamap
+#
+function has_tag(tagName, docID = current_doc()) {
+  # since we can't verify if the math tag is in the included DITA topics, 
+  # we always return true for DITA maps
+  local is_dita_map = 0;
+  execute('$is_dita_map=doc_type_dita($docID)');
+  if (is_dita_map==2) {
+	return 1;
+  }
+  
+  local oid = oid_first(docID);
+  while ( $oid != oid_null() ) {
+      if ( oid_name($oid) == tagName ) {
+        return 1;
+      }
+      # If this isn't a tagName node, skip it.
+      oid = oid_forward($oid);
+  }
+  # if we got here, there are no tagName tags
+  return 0;
+}
+
+#
+# deletes a named attribute from an oid and all its children
+function tree_delete_attr(root_oid, attrname) {
+  local oid = root_oid;
+
+  while ( $oid != oid_null() ) {
+    oid_delete_attr(oid,attrname);
+    oid = oid_forward($oid);
+  }
+}
+
+############### mapping of menus, etc moved to the end #############################
+##
+# our own translations to use for menu item matching
+global mathml_trans[];
+global loc = substr(tolower(getlocale()),1,2);
+function init_trans() {
+  # fix the locale, use english for default
+  # (in Solaris, we get 'c' as english locale)
+  if ($mathml::loc!='de' && $mathml::loc!='fr' && $mathml::loc!='es') {
+    mathml::loc = 'en';
+  }
+  # german first
+  if ($mathml::loc=='de') {
+    mathml_trans["About"] = "Info zu";
+    mathml_trans["Compose"] = "Erstellen";
+    mathml_trans["Display Equation"] = "Formel anzeigen";
+    mathml_trans["Edit All Entities and Includes"] = "Alle Entitäten oder Includes bearbeiten";
+    mathml_trans["Edit MathML Directly"] = "MathML direkt bearbeiten";
+    mathml_trans["Editing MathML"] = "MathML bearbeitend";
+    mathml_trans["Inline Equation"] = "Eingereihte Formel ";
+    mathml_trans["MathFlow Help"] = "MathFlow Hilfe";
+    mathml_trans["MathML Markup"] = "MathML Markup";
+    mathml_trans["Reload Graphic"] = "Grafik neu laden";
+    mathml_trans["Reload MathML Images"] = "MathML Bildern neu laden";
+    mathml_trans["Tables"] = "Tabellen";
+    mathml_trans["View MathML Markup"] = "MathML Markup Sehen";
+  } # next french
+  else if ($mathml::loc == 'fr') {
+    mathml_trans["About"] = "À propos de";
+    mathml_trans["Compose"] = "Composer";
+    mathml_trans["Display Equation"] = "Afficher l'équation";
+    mathml_trans["Edit All Entities and Includes"] = "Editer toutes les entités ou insertions";
+    mathml_trans["Edit MathML Directly"] = "Editer MathML directement";
+    mathml_trans["Editing MathML"] = "Èditant MathML";
+    mathml_trans["Inline Equation"] = "Equation en ligne";
+    mathml_trans["MathFlow Help"] = "Aide de MathFlow";
+    mathml_trans["MathML Markup"] = "Balisage de MathML";
+    mathml_trans["Reload Graphic"] = "Recharger le graphique";
+    mathml_trans["Reload MathML Images"] = "Recharger les images MathML";
+    mathml_trans["Tables"] = "Tableaux";
+    mathml_trans["View MathML Markup"] = "Voir Balisage de MathML";
+  } # finally spanish
+  else if ($mathml::loc=='es') {
+    mathml_trans["About"] = "Acerca de";
+    mathml_trans["Compose"] = "Componer";
+    mathml_trans["Display Equation"] = "Mostrar ecuación";
+    mathml_trans["Edit All Entities and Includes"] = "Editar todas las entidades e inclusiones";
+    mathml_trans["Edit MathML Directly"] = "Editar MathML directamente";
+    mathml_trans["Editing MathML"] = "Editando MathML";
+    mathml_trans["Inline Equation"] = "Ecuación en línea";
+    mathml_trans["MathFlow Help"] = "Ayuda de MathFlow";
+    mathml_trans["MathML Markup"] = "Marca de MathML";
+    mathml_trans["Reload Graphic"] = "Volver a cargar gráfico";
+    mathml_trans["Reload MathML Images"] = "Volver a cargar imágenes de MathML";
+    mathml_trans["Tables"] = "Tablas";
+    mathml_trans["View MathML Markup"] = "Ver Marca de MathML";
+  }
+}
+init_trans();
+## function to retrieve these translations
+function trans(enstr) {
+  if ($enstr in mathml_trans) {
+    return $mathml_trans[$enstr];
+  } else {
+    # if not defined in the array, either it is not 
+    # necessary to translate (english locale) or we don't have it
+    return $enstr;
+  }
+}
+
+##
+# Sets up the menu changes for MathML-aware doctypes
+#
+global shortcutmes1, shortcutmes2;
+
+function init_menus() {
+    local tmp1 = agettext("Help");
+    if (menu_exists($tmp1)) {
+      $tmp1 = "\"".$tmp1."\"";
+      madd -menu -before  $tmp1 "MathFlow";
+    } else {
+      madd -menu . "MathFlow";
+    }
+    local tmp2 = "\"".mathml::trans("MathFlow Help")."\"";
+    madd ".MathFlow." $tmp2 -cmd {mathml::showHelp()};
+    tmp2 = "\"".mathml::trans("About")." MathFlow"."\"";
+    madd ".MathFlow." $tmp2 -cmd {mathml::showAbout()};
+
+    if(!is_mathml_doctype()) { return; }
+ 
+   ## customize menus for mathml aware docs
+   madd -before ".MathFlow.*" "" -separator;
+   tmp2 = mathml::trans("Inserting MathML")."...";
+   shortcutmes2 = $tmp2;
+   tmp1 = "\"".agettext("Insert")." MathML...\"";
+   madd -before ".MathFlow.*" $tmp1 -key Alt+Shift+M -cmd {message "$mathml::shortcutmes2";mathml::insert_math(0,$mathml::mathtag[doc_type()],2)} -active "!(mathml::cursor_is_math())";
+   tmp1 = agettext("Insert").".".mathml::trans("Display Equation");
+   if (menu_exists($tmp1)) {
+       tmp1 = "\"".$tmp1."\"";
+       mdel $tmp1 ;
+   }
+   tmp1 = agettext("Insert").".".mathml::trans("Inline Equation");
+   if (menu_exists($tmp1)) {
+       tmp1 = "\"".$tmp1."\"";
+       mdel $tmp1 ;
+   }
+   map shift-alt-M {message "$mathml::shortcutmes2";mathml::insert_math(0,$mathml::mathtag[doc_type()],2)};
+
+   $tmp1 = mathml::trans("Editing MathML")."...";
+   shortcutmes1 = $tmp1;
+   map shift-alt-E {message "$mathml::shortcutmes1";mathml::edit_math()};
+   map shift-alt-del {mathml::delete_math()};
+
+   # for save as html
+   if ($mathml::loc=="en") {
+     tmp1 = ".File.Save as HTML";
+   } else {
+     tmp1 = agettext(".File.Save As")." HTML";
+   }
+   if (menu_exists($tmp1)) {
+     $tmp1 = "\"".$tmp1."\"";
+     mch $tmp1 -cmd {mathml::save_as_html()} ;
+   } else {
+     tmp2 = agettext(".File.Save As")."*";
+     tmp1 = "\"".agettext("Save As")." HTML\"";
+     if (menu_exists($tmp2)) {
+       $tmp2 = "\"".$tmp2."\"";
+       madd $tmp2 $tmp1 -cmd {mathml::save_as_html()} ;
+     } else {
+       madd  ".MathFlow.*" $tmp1 -cmd {mathml::save_as_html()} ;
+     }
+   }
+
+
+   # for when inserting mathml from a file
+   tmp1 = agettext("Insert").agettext(".File");
+   if (menu_exists($tmp1) ) {
+     $tmp1 = "\"".$tmp1."\"";
+     mch $tmp1 -cmd {mathml::insert_mathml_file()};
+   } else {
+     tmp1 = agettext("Insert").agettext(".File")."*";
+     tmp2 = "\"".substr(agettext(".File"),2)."...\"";
+     if (menu_exists($tmp1)) {
+       $tmp1 = "\"".$tmp1."\"";
+       madd -before $tmp1 $tmp2 -cmd {mathml::insert_mathml_file()};
+     } else {
+       tmp1 = agettext("Insert");
+       if (menu_exists($tmp1)) {
+         tmp1 = "\"".agettext("Insert").".\"";      
+         madd $tmp1 $tmp2 -cmd {mathml::insert_mathml_file()}; 
+       } else {
+         tmp2 = "\"".agettext("Insert")." ".substr(agettext("File"),2)."...\"";
+         madd  ".MathFlow.*"  $tmp2 -cmd {mathml::insert_mathml_file()};
+       }
+     }
+   }
+
+    # for editing MathML markup by hand
+    tmp2 = "\"".mathml::trans("Edit MathML Directly")."\"";
+    madd ".MathFlow.*" $tmp2 -cmd {mathml::set_edit_mathml_src()} -toggle
+
+    tmp2 = "\"".mathml::trans("View MathML Markup")."\"";
+    madd ".MathFlow.*" $tmp2 \
+           -toggle "option('hidesuppress')=='off'" \
+           -cmd {if (option('hidesuppress')=='on') {set hidesuppress=off;} \
+                 else {set hidesuppress=on;}}
+
+    tmp2 = "\"".mathml::trans("Reload MathML Images")."\"";
+    madd ".MathFlow.*" $tmp2 -cmd {mathml::enableMF("Editor");mathml::doc_resolve_all();} ;
+}
+
+## Aliasing for toolbar buttons (4.4+ version)
+alias ZoomUp { {mathml::zoom_font(1);} }
+alias ZoomDown { {mathml::zoom_font(0);} }
+alias InsertEquation { {mathml::insert_equation();} }
+
+## Registration of session hooks and callbacks
+session_add_callback("quit","mathml::cleanup");
+add_hook("menuloadhook","mathml::init_menus");
+
+## Map mouse actions to functions
+map edit Double-M1 {
+    if ( cursor_is_math() ) {
+        edit_math();
+    } else if (has_conref_parent()) {
+			# display a message on why we do nothing
+			message "Conref content should be edited in the source";
+    }
+    # Default functionality
+    else if (!mouse_at_icon(1)) {
+        mouse_link();
+    }
+}
+
+# tallen@oberontech.com 04 MAR 2009
+# Added function to preprocess document in comp_dvi.acl
+# when using PE Tie. Used by function comp_dvi::preprocess_cb.
+
+function preprocessor( doc, params[] ){
+  if( !main::is_e3 ){ return };
+  # (tallen@oberontech.com) Taken right out of comp_pdf.acl though combined and removed unnecessary checks.
+  # stylesheetType may also be "style" which means you are using a styler stylesheet. But since a DVI is 
+  # being created the stylesheet type is irrelevant so I removed that check. Also if not in a mathml_doctype
+  # no need to set target to none so I removed that check as this function is self contained. 
+
+  # checking for a math tag should be smarter, to work with DITA maps, too (math in reference, not doc)
+  if (mathml::is_mathml_doctype($doc) && mathml::has_tag($mathml::mathtag[doc_type($doc)])) {
+    mathml::enableMF("Composition");
+
+    # to decide resolution for formula images (pdf|draft|screen)
+    # checking for a math tag should be smarter, to work with DITA maps, too (math in reference, not doc)
+    if (mathml::hasEPSComposition) {
+      params["target"] = "pdf";
+    } else if (mathml::hasDraftComposition) {
+      params["target"] = "draft";
+    } else {
+      # no license for composition
+      params["target"] = "none";
+      if (mathml::alertNoPDFLicense) {
+        err_msg("PDF composition with equations is not currently licensed.\nNo equations will be displayed, or will display incorrectly.");
+        mathml::alertNoPDFLicense = 0;
+      }
+    }
+    # if we are pocessing a document with embedded MathML, we need to replace
+    # the markup with hi-res graphics before doing the FOSI composition
+    if ( params["target"]!= "none" ) {
+        # in case there are file entities included, since if we don't flatten
+        # we end up modifying the file referenced
+        doc_flatten( 'file', 1, doc );
+        mathml::normalize_graphics( doc, params["target"] );
+    }
+  }
+}

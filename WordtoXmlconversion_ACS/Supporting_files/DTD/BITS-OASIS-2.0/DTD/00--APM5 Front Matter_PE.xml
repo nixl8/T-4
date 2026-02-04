@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE book PUBLIC "-//NLM//DTD BITS Book Interchange DTD with OASIS and XHTML Tables v2.0 20151225//EN" "BITS-book-oasis2.dtd">
+<book xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink">
+<collection-meta collection-type="collection">
+<title-group>
+<title>Oxford Scholarship Online</title>
+</title-group>
+</collection-meta>
+<book-meta>
+<book-id book-id-type="doi">10.1093/9780198786399.001.0001</book-id>
+<book-id book-id-type="publisher-id">9780198786399</book-id>
+<subj-group subj-group-type="book-subject">
+<subject>Physics/phyhist/History of Physics</subject>
+</subj-group>
+<book-title-group>
+<book-title>American Popular Music</book-title>
+<subtitle>From Minstrelsy to MP3</subtitle>
+<alt-title alt-title-type="short-name">isbn-9780198786399</alt-title>
+</book-title-group>
+<contrib-group>
+<contrib contrib-type="author">
+<name>
+<surname>Starr</surname>
+<given-names>Larry</given-names>
+</name>
+<xref ref-type="aff" rid="oso-9780198786399-book-aff-1" />
+</contrib>
+<contrib contrib-type="author">
+<name>
+<surname>Waterman</surname>
+<given-names>Christopher</given-names>
+</name>
+<xref ref-type="aff" rid="oso-9780198786399-book-aff-2" />
+</contrib>
+<aff id="oso-9780198786399-book-aff-1">University of Washington</aff>
+<aff id="oso-9780198786399-book-aff-2">University of California, Los Angeles</aff>
+</contrib-group>
+<pub-date publication-format="ppub" iso-8601-date="2018-11-01">
+<day>01</day>
+<month>11</month>
+<year>2018</year>
+</pub-date>
+<pub-date publication-format="epub" iso-8601-date="2018-11-10">
+<day>10</day>
+<month>11</month>
+<year>2018</year>
+</pub-date>
+<isbn publication-format="print" content-type="ISBN13">9780198786399</isbn>
+<isbn publication-format="electronic" content-type="ISBN13">9780198829591</isbn>
+<publisher>
+<publisher-name>Oxford University Press</publisher-name>
+<publisher-loc>New York Oxford</publisher-loc>
+</publisher>
+<edition designator="5">FIFTH EDITION</edition>
+<supplementary-material content-type="Cover" xlink:href="9780198786399.jpg"/>
+<supplementary-material content-type="Half-Title" xlink:href="oso-9780198786399-graphic-1.gif"/>
+<supplementary-material content-type="TitlePage-Logo" xlink:href="oso-9780198786399-graphic-2.gif"/>
+<supplementary-material content-type="CopyrightPage-Logo" xlink:href="oso-9780198786399-graphic-3.gif"/>
+<pub-history>
+<date date-type="reviewed">
+<day>01</day>
+<month>12</month>
+<year>2018</year>
+</date>
+<event event-type="version">
+<event-desc specific-use="version-number">2</event-desc>
+<pub-date iso-8601-date="2018-12-20">
+<day>20</day>
+<month>12</month>
+<year>2018</year>
+</pub-date>
+</event>
+</pub-history>
+<permissions>
+<copyright-statement>Copyright &#x00A9; 2003, 2007, 2010, 2014, 2018 by Oxford University Press</copyright-statement>
+<copyright-year>2003, 2007, 2010, 2014, 2018</copyright-year>
+<copyright-holder>Oxford University Press</copyright-holder>
+<license license-type="open-access" xlink:href="https://creativecommons.org/licenses/by/4.0/">
+<license-p>Oxford University Press is a department of the University of Oxford. It furthers the University&#x2019;s objective of excellence in research, scholarship, and education by publishing worldwide. Oxford is a registered trade mark of Oxford University Press in the UK and certain other countries.</license-p>
+<license-p>Published in the United States of America by Oxford University Press</license-p>
+<license-p>198 Madison Avenue, New York, NY 10016, United States of America.</license-p>
+<license-p>Copyright &#x00A9; 2003, 2007, 2010, 2014, 2018 by Oxford University Press</license-p>
+<license-p>For titles covered by Section 112 of the US Higher Education Opportunity Act, please visit <ext-link ext-link-type="uri" xlink:href="http://www.oup.com/us/he">www.oup.com/us/he</ext-link> for the latest information about pricing and alternate formats.</license-p>
+<license-p>All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted, in any form or by any means, without the prior permission in writing of Oxford University Press, or as expressly permitted by law, by license, or under terms agreed with the appropriate reproduction rights organization. Inquiries concerning reproduction outside the scope of the above should be sent to the Rights Department, Oxford University Press, at the address above.</license-p>
+<license-p>You must not circulate this work in any other form and you must impose this same condition on any acquirer.</license-p>
+<license-p>Library of Congress Cataloging-in-Publication Data</license-p>
+<license-p>9 8 7 6 5 4 3 2 1</license-p>
+<license-p>Printed by [Insert printer details: Name and location]</license-p>
+</license>
+</permissions>
+<self-uri xlink:href="9780198786399.pdf" />
+<counts>
+<book-fig-count count="0"/>
+<book-table-count count="0"/>
+<book-equation-count count="0"/>
+<book-ref-count count="0"/>
+<book-page-count count="0"/>
+<book-word-count count="0"/>
+</counts>
+</book-meta>
+<front-matter>
+<toc id="oso-9780198786399-book-part-1">
+<toc-title-group id="oso-9780198786399-book-part-1-titlegroup-1">
+<title>Contents</title>
+</toc-title-group>
+<toc-entry><title><italic>Listening Guides</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>x</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title><italic>Preface</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>xvi</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-div content-type="part"><toc-title-group id="oso-9780198786399-book-part-1-titlegroup-2"><title>TIMELINE: 1760s&#x2013;1899 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>1</bold><!--</nav-pointer>--></title></toc-title-group>
+<toc-entry><label>1</label> <title>THEMES AND STREAMS OF AMERICAN POPULAR MUSIC <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>5</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Theme One: Listening <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>7</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Theme Two: Music and Identity <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>9</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Theme Three: Music and Technology <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>11</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Theme Four: The Music Business <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>14</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Theme Five: Centers and Peripheries <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>16</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Streams of Tradition: The Sources of Popular Music <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>17</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>2</label> <title>&#x201C;AFTER THE BALL&#x201D;: POPULAR MUSIC OF THE NINETEENTH AND EARLY TWENTIETH CENTURIES <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>45</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Minstrel Show <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>45</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>An Early Pop Songwriter: Stephen Foster <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>51</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Dance Music and Brass Bands <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>54</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Birth of Tin Pan Alley <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>57</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Ragtime Craze, 1896&#x2013;1918 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>61</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Rise of the Phonograph <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>64</bold><!--</nav-pointer>--></title></toc-entry></toc-div>
+<toc-div content-type="part"><toc-title-group id="oso-9780198786399-book-part-1-titlegroup-3"><title>TIMELINE: 1900&#x2013;1945 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>69</bold><!--</nav-pointer>--></title></toc-title-group>
+<toc-entry><label>3</label> <title>&#x201C;CATCHING AS THE SMALL-POX&#x201D;: SOCIAL DANCE AND JAZZ, 1917&#x2013;1935 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>73</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Technology and the Music Business <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>74</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>&#x201C;Freak Dances&#x201D;: Turkey Trot and Tango <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>78</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>James Reese Europe and the Castles <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>81</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Jazz as Popular Music: The Original Dixieland Jazz Band, The Creole Jazz Band, and Louis Armstrong <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>85</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Dance Music in the &#x201C;Jazz Age&#x201D; <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>92</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Rise of Latin Dance Music: &#x201C;El Manicero&#x201D; <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>101</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>4</label> <title>&#x201C;I GOT RHYTHM&#x201D;: THE GOLDEN AGE OF TIN PAN ALLEY SONG, 1920s AND 1930s <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>105</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Tin Pan Alley Song Form <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>106</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>What Were Tin Pan Alley Songs About? <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>108</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>What Makes a Song a &#x201C;Standard&#x201D;? <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>117</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Tin Pan Alley and Broadway <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>121</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>5</label> <title>&#x201C;ST. LOUIS BLUES&#x201D;: RACE RECORDS AND HILLBILLY MUSIC, 1920s AND 1930s <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>125</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Race Records <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>126</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Classic Blues <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>129</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Understanding Twelve-Bar Blues <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>134</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Country Blues <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>136</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Charley Patton <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>138</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Blind Lemon Jefferson: The First Country Blues Star <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>139</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Robert Johnson: Standing at the Crossroad <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>142</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Early Country Music: Hillbilly Records <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>143</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Pioneers of Country Music: The Carter Family and Jimmie Rodgers <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>146</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Popular Music and the Great Depression <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>151</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>6</label> <title>&#x201C;IN THE MOOD&#x201D;: THE SWING ERA, 1935&#x2013;1945 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>155</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Swing Music and American Culture <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>157</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Benny Goodman: &#x201C;The King Of Swing&#x201D; <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>163</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Duke Ellington in the Swing Era <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>168</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Kansas City Swing: Count Basie <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>170</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Superstar of Swing: Glenn Miller <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>173</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Country Music in the Swing Era: Roy Acuff, Singing Cowboys, and Western Swing <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>177</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Latin Music in the Swing Era <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>183</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>ASCAP, the AFM, and the Decline of the Big Bands <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>190</bold><!--</nav-pointer>--></title></toc-entry></toc-div>
+<toc-div content-type="part"><toc-title-group id="oso-9780198786399-book-part-1-titlegroup-4"><title>TIMELINE: 1946&#x2013;1979 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>194</bold><!--</nav-pointer>--></title></toc-title-group>
+<toc-entry><label>7</label> <title>&#x201C;CHOO CHOO CH&#x2019; BOOGIE&#x201D;: THE POSTWAR ERA, 1946&#x2013;1954 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>199</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Popular Music and Technology in the Postwar Era <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>202</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Rise of the Big Singers <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>205</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Urban Folk Music: The Weavers <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>212</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Mambo Craze (1949&#x2013;1955) <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>214</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Southern Music in the Postwar Era <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>218</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Rhythm &#x0026; Blues <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>220</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Vocal Harmony Groups <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>226</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Country and Western Music <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>231</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>8</label> <title>&#x201C;ROCK AROUND THE CLOCK&#x201D;: ROCK &#x2019;N&#x2019; ROLL, 1954&#x2013;1959 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>240</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Cover Versions and Early Rock &#x2019;n&#x2019; Roll <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>245</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Rock &#x2019;n&#x2019; Roll Business <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>252</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Early Rock &#x2019;n&#x2019; Roll Stars on the R&#x0026;B Side <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>258</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Early Rock &#x2019;n&#x2019; Roll Stars on the Country Side <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>263</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Wild, Wild Young Women: The Lady Vanishes <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>269</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Latin Side of Rock &#x2019;n&#x2019; Roll <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>272</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Songwriters and Producers of Early Rock &#x2019;n&#x2019; Roll <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>275</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Other Currents: The Standard and Folk Music in the Rock &#x2019;n&#x2019; Roll Era <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>278</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>9</label> <title>&#x201C;GOOD VIBRATIONS&#x201D;: AMERICAN POP AND THE BRITISH INVASION, 1960s <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>284</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Early 1960s: Dance Music and &#x201C;Teenage Symphonies&#x201D; <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>285</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Berry Gordy and Motown <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>293</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Brian Wilson and the Beach Boys <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>298</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Beatles, The British Invasion, and the American Response <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>302</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Latin Sounds in 1960s Pop: A Tall Man, a Tanned Girl, and a Taste of Honey <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>315</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>10</label> <title>&#x201C;BLOWIN&#x2019; IN THE WIND&#x201D;: COUNTRY, SOUL, URBAN FOLK, AND THE RISE OF ROCK, 1960s <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>322</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Patsy Cline and the Nashville Sound <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>324</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Ray Charles and Soul Music <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>326</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Sam Cooke, the &#x201C;King of Soul&#x201D; <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>329</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>James Brown and Aretha Franklin <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>332</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Urban Folk Music in the 1960s: Bob Dylan <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>339</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Counterculture and Psychedelic Rock <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>348</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title><italic>Sgt. Pepper&#x2019;s Lonely Hearts Club Band</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>352</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title><italic>Their Satanic Majesties</italic>: The Rolling Stones After <italic>Sgt. Pepper</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>355</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>San Francisco Rock: Jefferson Airplane, Janis Joplin, and the Grateful Dead <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>356</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Doors and &#x201C;Light My Fire&#x201D; <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>360</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Guitar Heroes: Jimi Hendrix and Eric Clapton <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>362</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>11</label> <title>THE 1970s: ROCK MUSIC, DISCO, AND THE POPULAR MAINSTREAM <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>368</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Country Music and the Pop Mainstream <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>378</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Rock Comes of Age <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>381</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Southern Rock and Jazz Rock <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>395</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>&#x201C;Night Fever&#x201D;: The Rise of Disco <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>400</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>12</label> <title>OUTSIDERS&#x2019; MUSIC: PROGRESSIVE COUNTRY, REGGAE, SALSA, PUNK, FUNK, AND RAP, 1970s <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>408</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Outlaws: Progressive Country Music <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>408</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>&#x201C;I Shot the Sheriff&#x201D;: The Rise of Reggae <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>413</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>The Rise of Salsa Music <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>418</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>&#x201C;Psycho Killer&#x201D;: 1970s Punk and New Wave <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>423</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>&#x201C;Tear the Roof off the Sucker&#x201D;: Funk Music <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>434</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>&#x201C;Rapper&#x2019;s Delight&#x201D;: The Origins of Hip-Hop <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>437</bold><!--</nav-pointer>--></title></toc-entry></toc-div>
+<toc-div content-type="part"><toc-title-group id="oso-9780198786399-book-part-1-titlegroup-5"><title>TIMELINE: 1980&#x2013;Today <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>445</bold><!--</nav-pointer>--></title></toc-title-group>
+<toc-entry><label>13</label> <title>THE 1980s: DIGITAL TECHNOLOGY, MTV, AND THE POPULAR MAINSTREAM <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>450</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Digital Technology and Popular Music <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>454</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>A Tale of Three Albums <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>464</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>&#x201C;Baby I&#x2019;m a Star&#x201D;: Prince, Madonna, and the Production of Celebrity <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>475</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>14</label> <title>SMELLS LIKE TEEN SPIRIT&#x201D;: HIP-HOP, ALTERNATIVE MUSIC, AND THE ENTERTAINMENT BUSINESS <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>491</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Hip-Hop Breaks Out (1980s&#x2013;1990s) <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>494</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Commercialization, Diversification, and the Rise of Gangsta Rap (1990s) <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>500</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Techno: Dance Music in the Digital Age <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>509</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Alternate Currents <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>511</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Women&#x2019;s Voices: Alternative Folk, Hip-Hop, and Country <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>521</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Modern Sounds in Country and Western Music: Approaches to Tradition <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>527</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Latina Superstars of the 1990s: Gloria Estefan and Selena <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>532</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Globalization and the Rise of World Music <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>534</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>World Music Collaborations: Ali Farka Tour&#x00E9; and Nusrat Fateh Ali Khan <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>537</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><label>15</label> <title>CONCLUSION <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>542</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Music and Identity <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>544</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Technology and the Music Business <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>548</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title>Centers and Peripheries <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>562</bold><!--</nav-pointer>--></title></toc-entry></toc-div>
+<toc-div content-type="appendices"><toc-title-group id="oso-9780198786399-book-part-1-titlegroup-6"><title><italic>Appendix: Understanding Rhythm and Form</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>566</bold><!--</nav-pointer>--></title></toc-title-group>
+<toc-entry><title><italic>Glossary</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>569</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title><italic>Bibliography</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>576</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title><italic>Credits</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>579</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title><italic>Index</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>582</bold><!--</nav-pointer>--></title></toc-entry>
+<toc-entry><title><italic>Download Playlist</italic> <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>596</bold><!--</nav-pointer>--></title></toc-entry>
+</toc-div>
+</toc>
+<front-matter-part id="oso-9780198786399-book-part-2" book-part-type="other" indexed="no">
+<book-part-meta>
+<book-part-id book-part-id-type="doi">10.1093/9780198786399.002.0001</book-part-id>
+<title-group id="oso-9780198786399-book-part-2-titlegroup-1">
+<title>LISTENING GUIDES</title>
+</title-group>
+<self-uri xlink:href="9780198786399-book-part-2.pdf" />
+</book-part-meta>
+<named-book-part-body>
+<list list-type="arabic">
+<list-item><label><bold>1</bold></label><p>&#x201C;Barbary [Barbara] Allen&#x201D; (Child Ballad #84), performed by Jean Ritchie; recorded 1960 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>21</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Soldier&#x2019;s Joy,&#x201D; performed by Gid Tanner and the Skillet Lickers; released 1929 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>21</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Soldier&#x2019;s Joy,&#x201D; fiddle solo performed by Tommy Jarrell; recorded early 1980s <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>21</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Coo Coo,&#x201D; performed by Dink Roberts; recorded 1974 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>30</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Long John,&#x201D; performed by Lightning Washington and fellow convicts; recorded 1934 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>32</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Stagolee,&#x201D; performed by Mississippi John Hurt (vocal and guitar); recorded 1928 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>33</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;La Cumparsita,&#x201D; performed by Carlos Gardel with guitar accompaniment by Jos&#x00E9; Ricardo; recorded 1928 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>37</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;La Cumparsita,&#x201D; performed by Francisco Canaro y Quinteto Pirincho; recorded 1951 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>37</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Enigue Nigue,&#x201D; performed by AfroCuba de Matanzas; released 1998 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>39</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;La Negra,&#x201D; performed by Mariachi Vargas de Tecalitl&#x00E1;n; released 1959 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>42</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>2</bold></label><p>&#x201C;Jeanie with the Light Brown Hair,&#x201D; music and lyrics by Stephen Foster; published 1854; performed by Thomas Hampson; released 1992 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>53</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;After the Ball,&#x201D; music and lyrics by Charles K. Harris; published 1892; performed by Joan Morris (vocal) and William Bolcom (piano); released 1990 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>59</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>3</bold></label><p>&#x201C;Castle House Rag,&#x201D; music by James Reese Europe; performed by James Reese Europe&#x2019;s Society Orchestra; recorded 1914 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>84</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Tiger Rag,&#x201D; written by Nick Larocca; performed by the Original Dixieland Jazz Band; recorded 1918 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>87</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Dipper Mouth Blues,&#x201D; written by King Joe Oliver; performed by the Creole Jazz Band; recorded 1923 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>87</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;East St. Louis Toodle-Oo,&#x201D; written by Duke Ellington and Bubber Miley; performed by Duke Ellington and His Washingtonians; recorded 1927 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>99</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>4</bold></label><p>&#x201C;My Blue Heaven,&#x201D; music by Walter Donaldson, lyrics by George Whiting; performed by Gene Austin; recorded 1927 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>110</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;April Showers,&#x201D; music by Louis Silvers, lyrics by Buddy DeSylva; published 1921; performed by Al Jolson; recorded 1921 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>113</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;April Showers,&#x201D; music by Louis Silvers, lyrics by Buddy DeSylva; published 1921; performed by Al Jolson; recorded 1932 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>113</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;How Deep Is the Ocean?,&#x201D; lyrics and music by Irving Berlin; performed by Bing Crosby; recorded 1932 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>116</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;I Got Rhythm,&#x201D; music by George Gershwin, lyrics by Ira Gershwin; published 1930; performed by Ethel Merman; recorded 1947 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>118</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>5</bold></label><p>&#x201C;St. Louis Blues,&#x201D; music and lyrics by W. C. Handy; published 1914; performed by Bessie Smith, accompanied by Louis Armstrong, cornet, and Fred Longshaw, reed organ; recorded 1925 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>132</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Tom Rushen Blues,&#x201D; written and performed by Charley Patton; recorded 1929 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>138</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;That Black Snake Moan,&#x201D; written and performed by Blind Lemon Jefferson; recorded 1926 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>140</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Cross Road Blues,&#x201D; written and performed by Robert Johnson; recorded 1936 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>143</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Blue Yodel No. 2,&#x201D; written and performed by Jimmie Rodgers; recorded 1929 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>148</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Waiting for a Train,&#x201D; written and performed by Jimmie Rodgers; recorded 1928 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>148</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Dreaming with Tears in My Eyes,&#x201D; written by Jimmie Rodgers and Waldo L. O&#x2019;Neal; performed by Jimmie Rodgers; recorded 1933 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>148</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Gospel Ship,&#x201D; written by A. P. Carter; performed by the Carter Family; recorded 1935 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>150</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;The Sun Didn&#x2019;t Shine,&#x201D; written by Roosevelt Fennoy; performed by the Golden Gate Quartet; recorded 1941 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>150</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>6</bold></label><p>&#x201C;Wrappin&#x2019; It Up,&#x201D; composed and arranged by Fletcher Henderson; performed by Fletcher Henderson and His Orchestra; recorded 1934 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>161</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Taking a Chance on Love,&#x201D; composed by Vernon Duke, lyrics by John Latouche and Ted Fetter; arranged by Fletcher Henderson; performed by Benny Goodman and His Orchestra; recorded 1940 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>166</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Caravan,&#x201D; composed by Juan Tizol and Duke Ellington; arranged by Duke Ellington; performed by Duke Ellington and His Orchestra; recorded 1937 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>169</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;One O&#x2019;Clock Jump,&#x201D; composed by William Count Basie; arranged by Eddie Durham and Buster Smith; performed by Count Basie and His Orchestra; recorded 1937 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>172</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;In the Mood,&#x201D; composed by Joe Garland and Andy Razaf; arranged by Glenn Miller; performed by Glenn Miller and His Orchestra; recorded 1939 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>173</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Paper Doll,&#x201D; music and lyrics by Johnny S. Black; published 1915; performed by the Mills Brothers; recorded 1942 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>175</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Great Speckled Bird,&#x201D; written by Reverend Guy Smith; performed by Roy Acuff and His Crazy Tennesseans; recorded 1936 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>179</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Cool Water,&#x201D; written by Bob Nolan; performed by Sons of the Pioneers; recorded 1941 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>181</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;New San Antonio Rose,&#x201D; written by Bob Wills; performed by Bob Wills and His Texas Playboys; recorded 1940 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>183</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Brazil,&#x201D; written by Ary Barroso, performed by Xavier Cugat and His Waldorf-Astoria Orchestra; recorded 1943 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>186</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Nag&#x00FC;e,&#x201D; written by Luciano (Chano) Pozo; arranged by Mario Bauza and John Bartee; performed by Machito and His Afro-Cubans; recorded 1941 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>188</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>7</bold></label><p>&#x201C;Nancy (With the Laughing Face),&#x201D; music and lyrics by Jimmy Van Heusen and Phil Silvers; performed by Frank Sinatra with the Axel Stordahl Orchestra; recorded 1945 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>209</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Nature Boy,&#x201D; written by Eden Ahbez; performed by Nat &#x201C;King&#x201D; Cole, accompanied by Frank DeVol&#x2019;s Orchestra; recorded 1948 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>210</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Mambo No. 5,&#x201D; written by Perez Prado; performed by Perez Prado and His Orchestra; recorded 1949 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>216</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Mambo Italiano,&#x201D; written by Bob Merrill; arranged by Mitch Miller; performed by Rosemary Clooney; recorded 1954 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>217</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Choo Choo Ch&#x2019; Boogie,&#x201D; music and lyrics by Milt Gabler, Denver Darling, and Vaughan Horton; performed by Louis Jordan&#x2019;s Tympany Five; recorded 1946 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>221</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Black Night,&#x201D; written by Jessie Robinson; performed by Charles Brown and His Band; released 1951 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>223</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Hoochie Coochie Man&#x201D; written by Willie Dixon; performed by Muddy Waters; released 1954 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>225</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Mama, He Treats Your Daughter Mean,&#x201D; written by Johnny Wallace, Herbert J. Lance, and Charles Singleton; performed by Ruth Brown; released 1953 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>228</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Hound Dog,&#x201D; written by Jerry Leiber and Mike Stoller; performed by Big Mama Thornton; released 1953 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>228</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;It&#x2019;s Mighty Dark to Travel,&#x201D; written by Bill Monroe; performed by Bill Monroe and His Blue Grass Boys; recorded 1947 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>233</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;The Wild Side of Life,&#x201D; written by William Warren and Arlie Carter; performed by Hank Thompson and His Brazos Valley Boys; recorded 1951 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>234</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;It Wasn&#x2019;t God Who Made Honky-Tonk Angels,&#x201D; written by J. D. Miller; performed by Kitty Wells; recorded 1952 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>234</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;I&#x2019;m So Lonesome I Could Cry,&#x201D; written and performed by Hank Williams; recorded 1949 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>237</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Hey, Good Lookin&#x2019;,&#x201D; written and performed by Hank Williams; recorded 1951 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>237</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>8</bold></label><p>&#x201C;Shake, Rattle, and Roll,&#x201D; original version performed by Big Joe Turner; released 1954; cover version performed by Bill Haley and the Comets; released 1954 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>247</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Sh-Boom,&#x201D; original version written and performed by the Chords; released 1954; cover version performed by the Crew Cuts; released 1954 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>247</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Mystery Train,&#x201D; original version written and performed by Junior Parker; released 1953; cover version performed by Elvis Presley; released 1955 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>247</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Maybellene,&#x201D; music and lyrics by Chuck Berry (also credited to disc jockeys Russel Fratto and Alan Freed); performed by Chuck Berry and His Combo; recorded 1955 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>255</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Long Tall Sally,&#x201D; music and lyrics credited to Enotris Johnson, Richard Penniman, and Robert Blackwell; performed by Little Richard and unidentified band; recorded 1956 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>261</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Don&#x2019;t Be Cruel,&#x201D; music and lyrics by Otis Blackwell and Elvis Presley; performed by Elvis Presley, vocal and guitar, with the Jordanaires and backing instrumentalists; recorded 1956 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>264</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;La Bamba,&#x201D; traditional Mexican folk song; adapted and performed by Ritchie Valens; recorded 1958 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>273</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Charlie Brown,&#x201D; music and lyrics by Jerry Leiber and Mike Stoller; performed by the Coasters with accompanying band (King Curtis, sax solo); recorded 1958 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>276</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>9</bold></label><p>&#x201C;Be My Baby,&#x201D; composed by Phil Spector, Ellie Greenwich, and Jeff Barry; performed by the Ronettes; released 1963 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>292</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Uptown,&#x201D; composed by Barry Mann and Cynthia Weil; performed by the Crystals; released 1962 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>292</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;My Girl,&#x201D; composed and produced by Smokey Robinson and Ronald White; performed by the Temptations; released 1965 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>297</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;You Can&#x2019;t Hurry Love,&#x201D; composed by Holland&#x2013;Dozier&#x2013;Holland, produced by Brian Holland and Lamont Dozier; performed by the Supremes; released 1966 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>297</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Please Please Me,&#x201D; written by John Lennon and Paul McCartney; performed by the Beatles; recorded 1962 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>306</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;A Hard Day&#x2019;s Night,&#x201D; written by John Lennon and Paul McCartney; performed by the Beatles; recorded 1964 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>306</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Yesterday,&#x201D; written by John Lennon and Paul McCartney; performed by the Beatles (actually Paul McCartney, vocal solo, accompanied by guitar and string ensemble); recorded 1965 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>306</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Eleanor Rigby,&#x201D; written by John Lennon and Paul McCartney; performed by the Beatles, with accompanying string ensemble; recorded 1966 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>306</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Good Vibrations,&#x201D; music by Brian Wilson, lyrics by Mike Love; produced by Brian Wilson; performed by the Beach Boys with instrumental accompaniment; recorded 1966 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>313</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>10</bold></label><p>&#x201C;You Send Me,&#x201D; written and performed by Sam Cooke; recorded 1957 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>330</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;A Change Is Gonna Come,&#x201D; written and performed by Sam Cooke; recorded 1964 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>330</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Papa&#x2019;s Got a Brand New Bag,&#x201D; composed by James Brown; performed by James Brown and the Famous Flames; released 1965 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>336</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Respect,&#x201D; composed by Otis Redding; performed by Aretha Franklin; released 1967 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>336</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Like a Rolling Stone,&#x201D; composed and performed by Bob Dylan (with unidentified instrumental accompaniment); recorded 1965 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>345</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Crossroads,&#x201D; written by Robert Johnson; performed by Cream; recorded 1968 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>364</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>11</bold></label><p>&#x201C;It&#x2019;s Too Late,&#x201D; written by Carole King and Toni Sterne; performed by Carole King; released 1971 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>372</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Superstition,&#x201D; written and performed by Stevie Wonder; released 1972 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>372</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Crocodile Rock,&#x201D; written by Elton John and Bernie Taupin; performed by Elton John; released 1972 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>372</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Love&#x2019;s Theme,&#x201D; written by Barry White; performed by the Love Unlimited Orchestra, conducted by Barry White; released 1973 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>372</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Thank God I&#x2019;m a Country Boy,&#x201D; written by John Martin Sommers; performed by John Denver; released 1975 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>372</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Hotel California,&#x201D; written by Don Felder, Don Henley, and Glenn Frey (all members of the Eagles); performed by the Eagles; released 1976 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>372</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Stairway to Heaven,&#x201D; music and lyrics by Jimmy Page and Robert Plant; performed by Led Zeppelin; recorded 1971 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>389</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Oye Como Va,&#x201D; music and lyrics by Tito Puente; performed by Santana; recorded 1971 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>389</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Love to Love You Baby,&#x201D; written by Pete Bellotte, Giorgio Moroder, and Donna Summer; performed by Donna Summer; recorded 1975 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>404</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Bad Girls,&#x201D; written by Joseph Esposito, Edward Hokenson, Bruce Sudano, and Donna Summer; performed by Donna Summer; recorded 1979 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>404</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Good Times,&#x201D; written by Bernard Edwards and Nile Rodgers; performed by Chic; recorded 1979 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>404</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>12</bold></label><p>&#x201C;Poncho and Lefty,&#x201D; written and performed by Townes Van Zandt; recorded 1972 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>411</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Pedro Navaja,&#x201D; written by Rub&#x00E9;n Blades; performed by Willie Col&#x00F3;n and Rub&#x00E9;n Blades; recorded 1977 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>421</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Psycho Killer,&#x201D; music and lyrics by David Byrne, Chris Frantz, Tina Weymouth; performed by Talking Heads; recorded 1977 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>432</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;The Message,&#x201D; written by Sylvia Robinson, Ed Fletcher, and Melle Mel; performed by Grandmaster Flash and the Furious Five; recorded 1982 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>442</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>13</bold></label><p>&#x201C;Lady,&#x201D; written by Lionel Richie; performed by Kenny Rogers; released 1980 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>457</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Sweet Dreams (Are Made of This),&#x201D; written and performed by Eurythmics; released 1983 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>457</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;What&#x2019;s Love Got to Do with It,&#x201D; written by Terry Britten and Graham Lyle; performed by Tina Turner; released 1984 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>457</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Jump,&#x201D; written by Eddie Van Halen, Alex Van Halen, Michael Anthony, and David Lee Roth; performed by Van Halen; released 1984 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>457</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Sledgehammer,&#x201D; written and performed by Peter Gabriel; released 1986 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>457</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Like a Virgin,&#x201D; written by Billy Steinberg and Tom Kelly; performed by Madonna; recorded 1984 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>480</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;When Doves Cry,&#x201D; composed, performed, and produced by Prince; recorded 1984 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>485</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>14</bold></label><p>&#x201C;Walk This Way,&#x201D; written by Joe Perry and Steven Tyler; performed by Run-D.M.C. with Perry and Tyler (from Aerosmith); recorded 1986 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>496</bold><!--</nav-pointer>--></p>
+<list list-type="simple">
+<list-item><p>&#x201C;Night of the Living Baseheads,&#x201D; written by Hank Shocklee, Eric Sadler, and Chuck D; performed by Public Enemy; recorded 1988 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>499</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;What&#x2019;s My Name?&#x201D; written by George Clinton, Gary Shider, Snoop Dogg, and David Spradley; produced by Dr. Dre; performed by Snoop Doggy Dogg; recorded 1993 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>503</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;U.N.I.T.Y,&#x201D; written by Queen Latifah and Kier &#x201C;Kay Gee&#x201D; Gist; released 1994 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>508</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Holiday in Cambodia,&#x201D; written and performed by the Dead Kennedys; recorded 1980 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>515</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Smells Like Teen Spirit,&#x201D; music by Nirvana, lyrics by Kurt Cobain; performed by Nirvana; recorded 1991 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>518</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Doo Wop (That Thing),&#x201D; written and performed by Lauryn Hill; recorded 1998 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>524</bold><!--</nav-pointer>--></p></list-item>
+<list-item><p>&#x201C;Nowhere to Stand,&#x201D; written by k. d. lang; performed by k. d. lang and the Reclines; recorded 1989 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>526</bold><!--</nav-pointer>--></p></list-item></list></list-item>
+<list-item><label><bold>15</bold></label><p>&#x201C;Bodysnatchers,&#x201D; written by Colin Charles Greenwood, Jonathan Richard Guy Greenwood, Edward John O&#x2019;Brien, Philip James Selway, and Thomas Edward Yorke; performed by Radiohead; recorded 2007 <!--<nav-pointer rid="0" specific-use="pagenum">--><bold>558</bold><!--</nav-pointer>--></p></list-item></list>
+<fig id="oso-9780198786399-book-part-2-fig-1" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-4.tif" position="float"/>
+</fig>
+<!--[INSERT FIGURE FM-3 HERE]-->
+</named-book-part-body>
+</front-matter-part>
+<preface id="oso-9780198786399-book-part-3" book-part-type="preface">
+<book-part-meta>
+<book-part-id book-part-id-type="doi">10.1093/9780198786399.002.0002</book-part-id>
+<title-group id="oso-9780198786399-book-part-3-titlegroup-1">
+<title>Preface</title>
+</title-group>
+<self-uri xlink:href="9780198786399-book-part-3.pdf" />
+</book-part-meta>
+<named-book-part-body>
+<p content-type="lead-paragraph">IT SEEMS SCARCELY POSSIBLE THAT WE ARE NOW AT THE POINT OF PRESENTING the fifth edition of <italic>American Popular Music: From Minstrelsy to MP3</italic>. It is not possible to thank adequately the many students, colleagues, and other interested readers whose enthusiasm for the previous editions of the book has brought us to this point, and whose many helpful observations and suggestions have informed the creation of this new edition at every stage.</p>
+<p>What distinguishes our book from others in this rapidly growing field is that it combines two perspectives not often found in the same place: the study of cultural and social history on the one hand, and the analytical study of musical style on the other. In presenting this introductory survey of the rich terrain of American popular music, we bring years of experience in teaching courses for a general student population and in lecturing on musical subjects to general audiences. This experience has taught us that it is neither necessary nor desirable to talk down, write down, or think down to such groups. People love music and can quickly grasp all kinds of intricacies and subtleties concerning music so long as what they read is free of jargon, clear, and unpretentious. We love American popular music ourselves&#x2014;that is why we have written this book&#x2014;and we have attempted to foreground this love for the subject in our writing, realizing that it is the most valuable common bond we share with all potential readers of our work.</p>
+<sec id="oso-9780198786399-book-part-3-sec-1" disp-level="level1">
+<title>Our Approach</title>
+<p content-type="lead-paragraph">We fully expect that students, teachers, and readers of all kinds will enter into a creative dialog with the material in this book. No general overview of a complex subject can begin to satisfy everyone. And since passions run high in the field of popular music, we anticipate that our particular perspectives, and particularly our choices of artists to emphasize and specific examples to study, may well provoke some controversy at times, whether in the classroom or simply in the mind of the reader. We have felt it better to identify clearly our own viewpoints and enthusiasms rather than try to hide behind a scrim of apparent objectivity. The opening chapter outlines particular <italic>themes</italic> and <italic>streams</italic> that serve as recurring reference points throughout the book, ensuring that our narrative focus and strategy are articulated at the outset.</p>
+<p>Throughout the book, we have striven to take as broad a view as possible of &#x201C;popular music,&#x201D; but it is inevitable that some readers will find certain genres and styles either excessively prominent or underestimated, depending on their own tastes and viewpoints. We have tried in particular to avoid the trap of viewing the period from the 1960s to the present as exclusively &#x201C;the age of rock.&#x201D; Those wishing a study of rock music per se are directed to our companion text, <italic>Rock: Music, Culture, and Business</italic> (Oxford University Press, 2012), written in collaboration with Joseph G. Schloss, which offers a different perspective on the American musical landscape from the period following World War II to the present day.</p>
+<p>While we feel that this text provides a sound and reliable starting point for the study and appreciation of American popular music, we claim no more than that. We hope and expect that teachers who use this book will share supplementary and contrasting perspectives on the material with their students, and that individual readers will use the bibliography as an enriching source of such perspectives as well. We inevitably bring certain limitations of perspective, along with our passions, to our understanding of the broad trajectory of American pop, and it is certainly desirable for all readers to seek out other perspectives and modes of understanding as they pursue this subject further.</p>
+</sec>
+<sec id="oso-9780198786399-book-part-3-sec-2" disp-level="level1">
+<title>What&#x2019;s New?</title>
+<p content-type="lead-paragraph">The fifth edition of <italic>American Popular Music</italic> offers a significant quantity of new material to enrich our text:
+<list list-type="arabic">
+<list-item><label><bold>1.</bold></label><p><bold>The text has undergone by far the most complete, sentence-by-sentence examination and revision that has taken place since the first edition was published</bold> with countless changes in wording; the updating of references to contemporary technology, culture, and popular music; and a critical consideration of the contemporary cultural and scholarly scene always in mind.</p></list-item>
+<list-item><label><bold>2.</bold></label><p><bold>The coverage of gender and sexuality has been significantly enhanced</bold> (and previous text has been rewritten where necessary). This begins with a new heading for Theme Two in Chapter 1; previously called &#x201C;Music and Identity,&#x201D; this is now fleshed out to read &#x201C;Music and Identity (Individuality, Gender, and Race).&#x201D; New material has been accordingly added to this section, and appropriate additions and alterations have been made to succeeding text throughout the book.</p></list-item>
+<list-item><label><bold>3.</bold></label><p><bold>There is an abundance of new material on female performers that significantly rounds out the picture of women&#x2019;s contributions to popular music throughout history.</bold> The Tin Pan Alley star Ruth Etting (Chapter 4); early country stars Patsy Montana, the Coon Creek Girls, and Lulu Belle (Chapter 5); jazz singers the Boswell Sisters<bold>,</bold> Billie Holiday, and Ella Fitzgerald (Chapter 6); mid-20<sup>th</sup> century pop and movie star Doris Day (Chapter 8); and contemporary divas Adele, Beyonc&#x00E9;, and Taylor Swift (Chapter 15) all receive new and detailed attention. A significant number of new tracks by female artists have accordingly been added to the basic listening collection for this edition.</p></list-item>
+<list-item><label><bold>4.</bold></label><p><bold>There is important new material on jazz singing.</bold> In addition to the &#x201C;Jazz Singers&#x201D; box in Chapter 6 cited previously, the treatment of Louis Armstrong in Chapter 3 has been significantly expanded to include a discussion of his singing on his recording of Fats Waller&#x2019;s &#x201C;Ain&#x2019;t Misbehavin&#x2019;.&#x201D;</p></list-item>
+<list-item><label><bold>5.</bold></label><p><bold>References to technology have been revised and updated throughout, which involved a thorough rewriting of Chapter 15</bold>, the final chapter, now called &#x201C;The Internet Age, 2000- Today.&#x201D;</p></list-item>
+<list-item><label><bold>6.</bold></label><p><bold>The Listening Guides</bold> in Chapters 11 and 13 of the fourth edition (&#x201C;A 1970s Jukebox&#x201D; and &#x201C;A 1980s CD Changer,&#x201D; respectively) have been replaced with the discussions of the relevant songs now integrated directly into the study of specific styles and genres that are defined at the beginnings of the respective chapters. This creates a superior context for the discussions of the songs, and enables readers to locate individual songs and the styles they represent much more easily.</p></list-item>
+<list-item><label><bold>7.</bold></label><p><bold>There is added material on specific songs</bold>, among them in particular, Woody Guthrie&#x2019;s &#x201C;Do Re Mi&#x201D; (Chapter 5); Willie Nelson&#x2019;s &#x201C;Blue Eyes Crying in the Rain&#x201D; (Chapter 12); &#x201C;Hey Ya&#x201D; by Outkast, Kendrick Lamar's track "i,&#x201D; and selections by Adele and Beyonc&#x00E9; (Chapter 15).</p></list-item>
+<list-item><label><bold>8.</bold></label><p><bold>All data has been thoroughly checked and updated</bold>: some birth dates corrected in accordance with new scholarship (e.g., Blind Lemon Jefferson, Lead Belly); dates of death added; all record chart and sales data meticulously scrutinized for contemporary accuracy.</p></list-item></list></p>
+</sec>
+<sec id="oso-9780198786399-book-part-3-sec-3" disp-level="level1">
+<title>Features</title>
+<p><list list-type="simple">
+<list-item><p><bold>Listening Guides</bold>. Rather than being separated out or introduced independently, the main musical discussions are integrated into the text at the points where they are relevant to the developing narrative; this approach seemed to us both logical and functional. Given the enormous diversity of the music covered, these listening guides follow various formats adapted to the nature of the material under consideration. For example, Tin Pan Alley songs lend themselves readily to discussions that separate out the song as a composition from any specific recording of the song; this approach seems counterproductive, however, for examples in which the recording itself <italic>is</italic> the song&#x2014;that is, the primary document. Accompanying charts are used to represent and summarize, in outline form, the most important elements of many recordings that are discussed in some detail in the text. In some of the more general discussions in which the emphasis is on the impact of the recording as a whole rather than on its various parts, these charts are not as useful, so we have not provided them. The fact that we are dealing here to an overwhelming extent with <italic>songs</italic>&#x2014;texted music&#x2014;has enabled us to treat musical issues with some sophistication without having to employ musical notation, since lyrics may be used as points of specific orientation in the musical discussions. This keeps the focus on <italic>listening</italic> and opens the musical analyses to the widest possible audience without compromising depth of treatment.</p></list-item>
+<list-item><p><bold>Key Terms and Names</bold>. We have sought to limit the use of specialized terms, to employ them only when clearly necessary, and to define them as they arise naturally in the course of study. Important and frequently employed terms appear in <bold>boldface</bold> and typically are defined in the text when first introduced, as well as given extensive definitions in the glossary at the end of the book. These terms will also be listed at the end of each chapter to aid in study. Important names are introduced in <italic><bold>boldface italics</bold></italic> and will also be found in lists at the ends of chapters, as well as in the index.</p></list-item>
+<list-item><p><bold>Boxes</bold>. Boxes are used occasionally throughout this book to provide further insight and information on significant individuals, recordings, and topics in cases in which such material&#x2014;although it may be useful&#x2014;would interrupt the flow of narrative.</p></list-item>
+<list-item><p><bold>Timeline</bold>. An illustrated timeline provided at points throughout the text surveys important landmarks in American popular music and places them in historical context.</p></list-item>
+<list-item><p>An appendix that illustrates basic musical concepts, including beat, tempo, rhythm, and form, is offered for students who do not have a background in musical analysis.</p></list-item></list></p>
+</sec>
+<sec id="oso-9780198786399-book-part-3-sec-4" disp-level="level1"><title>Supplementary Materials</title>
+<p>The Instructor and Student Resources were updated and expanded for this edition by Mark Bergman of George Mason University, following on the materials he prepared for the previous editions with Patrick Roulet of Southern Utah University.</p>
+<p><list list-type="simple">
+<list-item><p><bold>Instructor Resources</bold>. The book&#x2019;s <bold>Companion Website at</bold> <ext-link ext-link-type="uri" xlink:href="http://www.oup.com/us/starr"><bold>www.oup.com/us/starr</bold></ext-link> offers an array of instructor resources, including PowerPoint slides for lectures, sample lecture outlines, assignments and exercises, filmographies, review/ discussion questions, and sample syllabi. An <bold>Instructor&#x2019;s Manual and Computerized Test Bank on CD</bold> as well as <bold>Course Management Systems</bold> are available separately for instructors.</p></list-item>
+<list-item><p><bold>Student Resources</bold>. Students will also find many helpful resources on the Companion Website, <ext-link ext-link-type="uri" xlink:href="http://www.oup.com/us/starr">www.oup.com/us/starr</ext-link>, including chapter outlines, chapter overviews, important names and brief bios, flashcards with key terms and definitions, and links to websites relevant to the study of American popular music.</p></list-item>
+</list></p>
+</sec>
+</named-book-part-body>
+</preface>
+<ack id="oso-9780198786399-book-part-4">
+<title>Acknowledgments</title>
+<p content-type="lead-paragraph">We would like to thank our families, who put up with a great deal as our work underwent its extensive prenatal development: Leslie, Dan, Sonya, and Gregory Starr; and Glennis and Maxfield Waterman. We extend our gratitude to Maribeth Payne, our initial, ever-patient editor at Oxford University Press, to Jan Beatty, our second, ever-enthusiastic and helpful executive editor at OUP; to our current ever-insightful editor Richard Carlin; and to his gifted associates Jacqueline Levine and Theresa Stockton; and to copyeditor Sarah Vogelsong.</p>
+<p>We owe a substantial debt of gratitude to the many readers who offered extensive and helpful comments on our work in its various stages: Mark Bergman, George Mason University; Richard Birkemeier, California State University, Long Beach; Michael Boyd, Chatham University; Robert Webb Fry II, Vanderbilt University; Howard Goldstein, Auburn University; Joseph Harchanko, Western Oregon University; Thomas Harrison, Jacksonville University; John Irish, Angelo State University; Stephen Marcone, William Paterson University; Bradford D. Martin, Bryant University; Gregory Reish, Roosevelt University; and Robert W. Templeman, Xavier University.</p>
+<p>At the University of Washington, our valued colleague Tom Collier has been a consistent and selfless source of assistance and encouragement. The course on American popular music out of which this book grew was shaped not only by faculty members but by graduate students as well&#x2014;among whom we especially wish to cite Jon Kertzer, Peter Davenport, Stuart Goosman, and Jun Akutsu. We want to acknowledge the generosity and contributions of Joseph Schloss, our co-author for the &#x201C;cousin&#x201D; <italic>Rock</italic>book, who has permitted us to borrow some of the important material he generated for the conclusion of that book. We would like to thank Richard Caceres at UCLA, who designed the charts in the appendix on meter and form and created the associated audio tracks.</p>
+<p>The many students who road-tested this book, both in its preliminary stages and in its first two editions, also merit our sustained thanks. Graduate assistants Elizabeth Knighton, Timothy Kinsella, Shelley Lawson, and Nathan Link at the University of Washington; and Sabrina Motley, Mark Eby, and Ann Mazzocca at UCLA gave invaluable and generous editorial assistance. A special shout-out is owed to University of Washington doctoral student Sarah Kolat, who dutifully read through the entire text of the fourth edition, offered invaluable suggestions regarding updating it for a contemporary readership, and provided essential material on 21<sup>st</sup>-century divas. Sharon Clark at UCLA provided logistical and clerical support, and Scott Wardinsky helped us with the interpretation of Afro-Cuban song texts. Thanks also to Elisse La Barre of UC Santa Cruz for setting us straight on the origins of the band name &#x201C;the Grateful Dead.&#x201D; We owe an additional debt of gratitude to the folks at Joel Whitburn&#x2019;s Record Research for their series of books containing <italic>Billboard</italic> chart data. We could readily go on, like those CD inserts thanking everybody from the Almighty on down, but there&#x2019;s a story waiting to be told, and we&#x2019;d best get on with it.</p>
+<sig-block>
+<sig>Larry Starr, University of Washington</sig>
+<sig>Christopher Waterman, UCLA</sig>
+</sig-block>
+</ack>
+</front-matter>
+</book>

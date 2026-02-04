@@ -1,0 +1,91 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD Customize Classes Module          -->
+<!--  VERSION:   1.03g                                             -->
+<!--  DATE:      March 2022                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD Customize Classes Module v1.03g 20220314//EN"
+Delivered as file "ACSJournal-classes-production.ent"              -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    To declare the Parameter Entities (PEs) used to   -->
+<!--             over-ride the named element classes for the       -->
+<!--             ACS Journal DTD, which was developed from         -->
+<!--             the ACS XML DTD Suite.                            -->
+<!--                                                               -->
+<!--             Note: Since PEs must be declared before they      -->
+<!--             are used, this module must be called before the   -->
+<!--             content modules that declare elements, and before -->
+<!--             the default classes module.                       -->
+<!--                                                               -->
+<!-- CONTAINS:   1) PEs for changing the contents of the default   -->
+<!--                element classes                                -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+										  (KR) v1.03f (2013-05-21)
+3.  Add over-ride for address.class
+
+                                                v1.01 (2006-08-01)
+2.  Module name changed from "ACSjournal-classes.ent" 
+    to "ACSJournal-classes.ent"
+
+1.  Updated version number, date, and formal public identifier 
+    for module to "v1.01 20060801".
+                                                                   -->
+
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR CLASS OVER-RIDES    -->
+<!-- ============================================================= -->
+
+                          
+<!ENTITY % back.class   "ack | app | bio | object-group | def-list | 
+                         end-notes-group | notes | ref-list"		>
+
+<!ENTITY % address.class
+                        "addr-line | country | fax | organization |
+                         street-address | city | state-csu |
+                         postal-code | institution | phone"			>
+                         
+<!-- ============================================================= -->
+<!--                    OVER-RIDE INLINE CLASSES                   -->
+<!-- ============================================================= -->
+
+
+
+<!-- ============================================================= -->
+<!--                    OVER-RIDE PARAGRAPH-LIKE ELEMENT CLASSES   -->
+<!-- ============================================================= -->
+              
+              
+<!-- ================== End ACS Journal DTD Classes Customiz. ==== -->

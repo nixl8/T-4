@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.lexisnexis.com/namespace/common/lnci">
+   <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-precedent.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+   <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+   <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  <xs:element name="cite" type="lnci:citeType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>This file is part of the LexisNexis Precedent schema.</p>
+            <p>#LN: This precedent-lnci.rnc file provides elements for use by LexisNexis internal conversion applications.</p>
+            <p>#LN: This rnc file incorporates a number of basic citation elements into the Precedents schema.</p>
+            <p>VERSION HISTORY</p>
+            <p>LexisNexis UK Data Architect: Hannah Clement, 15 March 2010</p>
+            <p>LN: The following is an LexisNexis generic Precedent citation element set.</p>
+         </xs:documentation>
+      </xs:annotation>
+   </xs:element>
+   <xs:complexType name="citeType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>This file is part of the LexisNexis Precedent schema.</p>
+            <p>#LN: This precedent-lnci.rnc file provides elements for use by LexisNexis internal conversion applications.</p>
+            <p>#LN: This rnc file incorporates a number of basic citation elements into the Precedents schema.</p>
+            <p>VERSION HISTORY</p>
+            <p>LexisNexis UK Data Architect: Hannah Clement, 15 March 2010</p>
+            <p>LN: The following is an LexisNexis generic Precedent citation element set.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+        <xs:extension base="lnci:content">
+            <xs:attributeGroup ref="lnci:cite.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:attributeGroup name="cite.attlist">
+    
+      <xs:attribute name="type">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="prec"/>
+               <xs:enumeration value="comm"/>
+               <xs:enumeration value="stat"/>
+               <xs:enumeration value="case"/>
+               <xs:enumeration value="glossary-term"/>
+               <xs:enumeration value="digest"/>
+               <xs:enumeration value="journal"/>
+               <xs:enumeration value="echo"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="normcite" type="xs:string"/>
+      <xs:attribute name="citeref" type="xs:string"/>
+      <xs:attribute name="dpsi-id" type="xs:string"/>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="content">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>New lnci:content element which is part of the LN generic cite mark-up</p>
+            <p>LN: This element is for the content of the citation</p>
+         </xs:documentation>
+         <xs:documentation/>
+      </xs:annotation>
+    
+      <xs:sequence>
+         <xs:element name="content" type="lnci:contentType"/>
+      </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="contentType">
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+            <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+</xs:schema>

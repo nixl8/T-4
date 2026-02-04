@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.lexisnexis.com/namespace/common/lnci">
+  <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-Reference.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+  <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  <!--
+    
+    This file is part of the  LexisNexis Precedent schema. 
+    
+    	#LN:	This precedent-lnci.rnc file provides elements for use by LexisNexis internal conversion applications. 
+      #LN:	This rnc file incorporates a number of basic citation elements into the Precedents schema. 
+    
+    
+    
+    VERSION HISTORY
+    
+    LexisNexis UK Data Architect: Hannah Clement, 15 March 2010
+    
+  -->
+  <!-- LN: The following is an LexisNexis generic Precedent citation element set. -->
+  <xs:element name="cite"/>
+  <xs:attributeGroup name="cite.attlist">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:attribute name="type">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="prec"/>
+               <xs:enumeration value="comm"/>
+               <xs:enumeration value="stat"/>
+               <xs:enumeration value="case"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="normcite" type="xs:string"/>
+      <xs:attribute name="citeref" type="xs:string"/>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  <!-- LN: This element is for the content of the citation -->
+  <xs:complexType name="content">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element ref="lnci:content"/>
+      </xs:sequence>
+  </xs:complexType>
+  <xs:element name="content">
+      <xs:complexType>
+         <xs:simpleContent>
+            <xs:extension base="xs:string">
+               <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+            </xs:extension>
+         </xs:simpleContent>
+      </xs:complexType>
+  </xs:element>
+</xs:schema>

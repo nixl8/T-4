@@ -1,0 +1,27 @@
+Log filename: "\\spiina1003z\XML_Production\ASM\ASM-Handbook\ASM\Documentations\asmdtd\article.log"
+Document type compile date: Wed Feb 16 11:53:33 2011
+Version "Arbortext Editor with Styler 5.4 M080 December 14, 2010"   R54M080-348
+Platform: Windows NT 5.1
+
+Host: ppdyw1079   Login: PG2062
+
+Catalog path: "D:\Program Files\PTC\Arbortext Editor\application\com.arbortext.sma\doctypes;D:\Program Files\PTC\Arbortext Editor\application\com.arbortext.dita\doctypes;D:\Program Files\PTC\Arbortext Editor\adapters\com.arbortext.adapters.ibmdm\doctypes;D:\Program Files\PTC\Arbortext Editor\adapters\com.ptc.prowt.arbortext\doctypes;D:\Program Files\PTC\Arbortext Editor\doctypes;D:\Program Files\PTC\Arbortext Editor\doctypes;"
+
+
+Update (.ptd file written) or Validate (.ptd file not written): Update
+XML or SGML Application: SGML
+Force Compile: Yes
+Top level element: article
+Public ID: (not specified)
+DTD Path: "\\spiina1003z\XML_Production\ASM\ASM-Handbook\ASM\Documentations\asmdtd\article.dtd"
+PTD Path: "\\spiina1003z\XML_Production\ASM\ASM-Handbook\ASM\Documentations\asmdtd\article.ptd"
+ATI Tag Path: "D:\Program Files\PTC\Arbortext Editor\lib\dtgen\atitag.cf"
+Message File Path: (not specified)
+SGML Declaration Path: (not specified) using "D:\Program Files\PTC\Arbortext Editor\entities\ati-unc.dcl"
+
+Entity Name: %ARTICLE
+Public Identifier: "-//ASM//DTD ARTICLE.ENT 19960930 Ver 3.0//EN"
+System Identifier: (none)
+Resolved Path: "NOT RESOLVED"
+Catalog File: (unknown)
+

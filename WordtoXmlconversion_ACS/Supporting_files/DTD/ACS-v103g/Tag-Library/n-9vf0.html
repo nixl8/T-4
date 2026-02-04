@@ -1,0 +1,146 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Surname</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;surname&gt;</h1>
+         <h1 class="elementname">Surname</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The surname of an individual. If there is only one name, for example, "Cher" or
+            "Pele", that is considered to be a surname for consistency purposes.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         <p class="para">The <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a> must contain one and only one <span class="elementtag">&lt;surname&gt;</span>. Element <span class="elementtag">&lt;surname&gt;</span> may not contain comma or semicolon or leading or trailing whitespace. </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br><p class="para">When used in <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a> in <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a>, a space is generated between <a href="n-y6w0.html"><span class="elementtag">&lt;given-names&gt;</span></a> and <span class="elementtag">&lt;surname&gt;</span> and a comma and space is generated between <span class="elementtag">&lt;surname&gt;</span> and <a href="n-p8f0.html"><span class="elementtag">&lt;suffix&gt;</span></a>. See <a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a> for example of generated text.</p>
+         
+         <p class="para">When used in <a href="n-dp00.html"><span class="elementtag">&lt;acs-cite-author&gt;</span></a> a comma and space is generated between the contents of <span class="elementtag">&lt;surname&gt;</span> and <a href="n-9wx0.html"><span class="elementtag">&lt;initials&gt;</span></a> when present. See <a href="n-y820.html"><span class="elementname">ACS Strict Journal Reference - Titles</span></a> for example of generated text.</p><br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-xty0.html"><span class="attrtag">search-version</span></a> <a href="n-xty0.html"><span class="attrname">Search Version of Name</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT surname (#PCDATA | %subsup.class;)*
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>
+                     			Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-dp00.html"><span class="elementtag">&lt;acs-cite-author&gt;</span></a> <a href="n-dp00.html"><span class="elementname">ACS Citation Author</span></a>; <a href="n-ey20.html"><span class="elementtag">&lt;alt-person-name&gt;</span></a> <a href="n-ey20.html"><span class="elementname">Alternate Personal Names</span></a>; <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a> <a href="n-yk40.html"><span class="elementname">Name of Person (Structured)</span></a>; <a href="n-wwe0.html"><span class="elementtag">&lt;speaker&gt;</span></a> <a href="n-wwe0.html"><span class="elementname">Speaker</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.chemrev.5b00158&lt;/doi&gt;
+&lt;document-title&gt;Protic Ionic Liquids: Evolving Structure&amp;#x2013;Property
+Relationships and Expanding Applications&lt;/document-title&gt;
+&lt;contrib-group&gt;
+&lt;contrib contrib-type="author" corresponding="yes" id="ath1"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Tamar L.&lt;/given-names&gt;<strong><span class="focus">&lt;surname&gt;Greaves&lt;/surname&gt;</span></strong>
+&lt;/name&gt;&lt;xref rid="cor1"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+&lt;contrib contrib-type="author" id="ath2"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Calum J.&lt;/given-names&gt;<strong><span class="focus">&lt;surname&gt;Drummond&lt;/surname&gt;</span></strong>
+&lt;/name&gt;
+&lt;/contrib&gt;
+&lt;contrib contrib-type="author" id="ath3"&gt;
+&lt;name&gt;
+&lt;given-names&gt;O. M.&lt;/given-names&gt;<strong><span class="focus">&lt;surname&gt;M&lt;sup&gt;c&lt;/sup&gt;Cormick&lt;/surname&gt;</span></strong>
+&lt;/name&gt;
+&lt;/contrib&gt;
+&lt;aff id="aff1"&gt;
+&lt;organization&gt;&lt;department&gt;School of Applied Sciences, College of 
+Science, Engineering and Health&lt;/department&gt;, &lt;institution&gt;RMIT 
+University&lt;/institution&gt;&lt;/organization&gt;, GPO Box 2476, 
+&lt;city&gt;Melbourne&lt;/city&gt;, &lt;state-csu&gt;Victoria&lt;/state-csu&gt; 
+&lt;postal-code&gt;3001&lt;/postal-code&gt;, &lt;country&gt;Australia&lt;/country&gt;
+&lt;/aff&gt;
+&lt;/contrib-group&gt;      
+&lt;author-notes&gt;
+&lt;corresp id="cor1"&gt;&lt;label&gt;*&lt;/label&gt;
+E-mail: &lt;email&gt;tamar.greaves@rmit.edu.au&lt;/email&gt;.
+&lt;/corresp&gt;
+&lt;/author-notes&gt;  
+&lt;pub-date&gt;&lt;day&gt;20&lt;/day&gt;&lt;month&gt;08&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/pub-date&gt;
+&lt;volume&gt;17&lt;/volume&gt;&lt;issue&gt;9&lt;/issue&gt;&lt;fpage&gt;518&lt;/fpage&gt;&lt;lpage&gt;534&lt;/lpage&gt;
+&lt;history&gt;
+&lt;date date-type="received"&gt;
+&lt;day&gt;25&lt;/day&gt;&lt;month&gt;03&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;/history&gt;
+&lt;permissions&gt;...&lt;/permissions&gt;          
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+...
+&lt;title-page-graphic href="cr-2015-00158f_0029.tif" id="tpg1"&gt;&lt;/title-page-graphic&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="r"&gt;
+&lt;document-id id-system="old-9"&gt;cr5b00158&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;cr-2015-00158f&lt;/document-id&gt;
+&lt;document-type-name&gt;Review&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo"
+href="cr-2015-00158f_0031.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" internal-toc="yes"
+journal-citation-display-style="acs-titles" si-avail="yes"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1" space-saving="no" spotlight="nospot"&gt;
+&lt;label&gt;1&lt;/label&gt;&lt;head&gt;Introduction&lt;/head&gt;
+&lt;p&gt;The field of ionic liquds is growing significantly, with an increased
+focus on developing ionic liquds for specific applications, along
+with fundamental research. By...
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

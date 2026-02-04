@@ -1,0 +1,2 @@
+<!ENTITY mathmlTransformer PUBLIC "-//Design Science//ENTITIES MathML Transformer//EN" "mathmlTransformer.ent">
+<!ENTITY mathpageTransformer PUBLIC "-//Design Science//ENTITIES MathPage Transformer//EN" "mathpageTransformer.ent">

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2013, v.4002-->
+<!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN"
+ "xui.dtd" [
+<!ENTITY % xuidlgStrings PUBLIC "-//Arbortext//ENTITIES XUI XML 1.0//EN" "">
+%xuidlgStrings;
+]>
+<?Pub Inc?>
+<window dock="right" enabledocking="right" focus="PartyToolCancelButton"
+id="partytool" modal="false" orient="vertical"
+title="Identifying Parties" windowname="party">
+<script ev:event="windowload" type="application/x-javascript">
+		var dropdown = document.getElementById("PartyTerms");
+		dropdown = document.createElement("listitem");
+		dropdown.setAttribute("label", "Hello");
+		var body = Application.event.view.window;
+			body.appendChild(dropdown);
+
+Application.alert("node"); 
+
+ 
+
+							
+</script>
+<tabbox selection="partytab">
+<tabpanel id="termtab" label="Term">
+<groupbox label="Term Identification Tool">
+<grid columns="">
+<box align="center">
+<label label="Select the Defining Terms of this Document:"/></box>
+<spacer height="2" resize="none"/>
+<box orient="vertical">
+<listbox height="175" id="DefTerms" sorted="true" type="multiple"
+value="Property" width="300">
+<listitem label="Building"/>
+<listitem label="Common Parts"/>
+<listitem label="Estate"/>
+<listitem label="Insurance Costs"/>
+<listitem label="Insured Risks"/>
+<listitem label="Interest"/>
+<listitem label="Landlord's Expenses"/>
+<listitem label="Landlord's Surveyor"/>
+<listitem label="Legislation"/>
+<listitem label="Other Flats"/>
+<listitem label="Permitted Use"/>
+<listitem label="Plan[s]"/>
+<listitem label="Property"/>
+<listitem label="Rent"/>
+<listitem label="Rent Commencement Date"/>
+<listitem label="Rent Payment Date"/>
+<listitem label="Service Charge"/>
+<listitem label="Service Charge Balance"/>
+<listitem label="Service Charge Estimate"/>
+<listitem label="Service Media"/>
+<listitem label="Structural Parts"/>
+<listitem label="Tenant's Proportion"/>
+<listitem label="Term"/>
+<listitem label="Utilities"/></listbox>
+<spacer resize="none"/></box>
+<label label="Automatically Identify Terms:"/>
+<box orient="vertical">
+<checkbox checked="false" checkstate="unchecked"
+label=" Update Terms in Body"></checkbox>
+<checkbox label=" Update Terms in Attachments"></checkbox>
+</box>
+</grid>
+</groupbox>
+</tabpanel><?Pub Caret -2?>
+<tabpanel id="partytab" label="Party">
+<groupbox label="Party Identification Tool">
+<grid columns="">
+<box align="center">
+<label label="Select the Defining Parties of this Document:"/></box>
+<spacer height="2" resize="none"/>
+<box orient="vertical">
+<listbox height="175" id="PartyTerms" sorted="true" type="multiple"
+width="300">
+<listitem label="Landlord"/>
+<listitem label="Tenant"/>
+<listitem label="Management Company"/></listbox>
+<spacer resize="none"/></box>
+<label label="Automatically Identify Parties:"/>
+<box orient="vertical">
+<checkbox checked="false" checkstate="unchecked"
+label="         Update Party Terms in Body"></checkbox>
+<checkbox label="         Update Party Terms in Attachments"></checkbox>
+</box>
+</grid>
+</groupbox>
+</tabpanel>
+</tabbox>
+<spacer height="10" resize="none"/>
+<box orient="vertical">
+<box>
+<button ev:defaultAction="perform" id="LinkInsertButton" label="Apply"
+type="accept"></button>
+<button ev:defaultAction="cancel" id="PartyToolCancelButton"
+label="Cancel" type="cancel">
+<script ev:event="domactivate" ev:propagate="continue"
+type="application/x-javascript">
+					var dialog = Application.event.view.window;
+dialog.close();
+				</script>
+</button>
+</box>
+</box>
+</window>

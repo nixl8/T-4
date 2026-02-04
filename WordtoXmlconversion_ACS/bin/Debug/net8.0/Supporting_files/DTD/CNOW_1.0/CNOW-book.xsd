@@ -1,0 +1,64 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.cengage.com/CNOW/1"
+    targetNamespace="http://www.cengage.com/CNOW/1" elementFormDefault="unqualified" version="1.0 dev">
+    <xs:annotation>
+        <xs:documentation>CNOW Item Schema v. 1.0</xs:documentation>
+    </xs:annotation>
+    <!--================================================================================
+        CHANGE HISTORY
+        v.1.0 dev       05/09/2016      mb
+        Verified, cleaned and reorganized. 
+        
+        v.1.0         04/26/2016      John Suresh
+        1.  Initial draft.
+        ================================================================================-->
+    
+    
+    <!--================ BOOKS  ==================================-->
+    <xs:element name="books" type="books-model">
+        <xs:annotation>
+            <xs:documentation>Wrapper element</xs:documentation>
+        </xs:annotation>
+    </xs:element>
+    <xs:complexType name="books-model">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="book"/>
+        </xs:choice>
+    </xs:complexType>
+    
+    <!--================ BOOK  ==================================-->
+    <xs:element name="book" type="book-model"/>
+    <xs:complexType name="book-model">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="section"/>
+            <xs:element ref="item"/>
+        </xs:choice>
+        <xs:attribute name="abbr" type="xs:string"/>
+        <xs:attribute name="name" type="xs:string"/>
+        <xs:attribute name="product" type="xs:string"/>
+        <xs:attribute name="discipline" type="xs:string"/>
+        <xs:attribute name="ISBNs" type="xs:string"/>
+        <xs:attribute name="format" type="xs:string"/>
+        <xs:attribute name="assignment-type" type="xs:string"/>
+    </xs:complexType>
+    
+    <!--================ SECTION  ==================================-->
+    <xs:element name="section" type="section-model"/>
+    <xs:complexType name="section-model">
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element ref="item"/>
+        </xs:choice>
+        <xs:attribute name="id">
+            <xs:simpleType>
+                <xs:restriction base="xs:integer"/>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="name">
+            <xs:simpleType>
+                <xs:restriction base="xs:string">
+                    <xs:minLength value="1"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="type" type="xs:string" use="optional"/>
+    </xs:complexType>
+</xs:schema>

@@ -1,0 +1,268 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Formatting Element Classes                        -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+ "-//ACS//DTD ACS XML DTD Suite Formatting Element Classes v1.0 20060324//EN"
+  Delivered as file "format.ent"                                   -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!--                                                               -->
+<!-- PURPOSE:    Elements concerned with rendition of output, for  -->
+<!--             example printing on a page or display on a screen -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Break class elements                           -->
+<!--             2) Typographic keep-together                      -->
+<!--             3) Typographic emphasis elements with             -->
+<!--                 Subscript and Superscript (alphabetical)      -->
+<!--             4) Unusual typographic emphasis                   -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    BREAK CLASS ELEMENTS                       -->
+<!-- ============================================================= -->
+
+
+<!--                    LINE BREAK                                 -->
+<!--                    Defined to allow the user to specify an
+                        explicit (non machine-generated) linebreak.
+                        This element is restricted to a very few
+                        contexts, for example inside <title>s
+                        and inside table cells <entry>.            -->
+<!ELEMENT  break        EMPTY                                        >
+
+
+<!-- ============================================================= -->
+<!--                    TYPOGRAPHIC KEEP TOGETHER ELEMENT          -->
+<!-- ============================================================= -->
+
+
+<!--                    KEEP TOGETHER                              -->
+<!--                    A wrapper element, the tag is used to
+                        enclose a word or phrase that should not be
+                        broken over a line, so that a display
+                        application can generate the appropriate
+                        line breaks.
+                        Remarks. This element should be used 
+                        sparingly.                                 -->
+<!ELEMENT  keep-together
+                        (#PCDATA %simple-phrase;)*                   >
+
+
+<!-- ============================================================= -->
+<!--                    EMPHASIS/RENDITION CLASS ELEMENTS          -->
+<!-- ============================================================= -->
+
+
+<!--                    BOLD                                       -->
+<!--                    Used to mark text that should appear in bold 
+                        face type for print or display             -->
+<!ELEMENT  bold         (#PCDATA %emphasized-text;)*                 >
+
+
+<!--                    ITALIC                                     -->
+<!--                    Used to mark text that should appear in 
+                        italic type on output.                     -->
+<!ELEMENT  italic       (#PCDATA %emphasized-text;)*                 >
+
+
+<!--                    MONOSPACE TEXT (TYPEWRITER TEXT)           -->
+<!--                    Used to mark text that should appear in 
+                        a non-proportional font, such as courier
+                        for display or print.  This is common for
+                        computer code examples, man-machine
+                        dialogues, etc.                            -->
+<!ELEMENT  monospace    (#PCDATA %emphasized-text;)*                 >
+
+
+
+<!--                    SMALL CAPS                                 -->
+<!--                    Used to mark text that should appear in a 
+                        font which creates smaller capital letters
+                        on output.                                 -->
+<!ELEMENT  sc           (#PCDATA %emphasized-text;)*                 >
+
+
+<!--                    OVERLINE                                   -->
+<!--                    Used to mark text that should appear with a 
+                        horizontal line above each character in
+                        display or print                           -->
+<!ELEMENT  overline     (#PCDATA %emphasized-text;)*                 >
+
+
+<!--                    STRIKE THROUGH                             -->
+<!--                    Used to mark text that should appear with 
+                        a line through it so as to appear "struck out" 
+                        on display or print                        -->
+<!ELEMENT  strike       (#PCDATA %emphasized-text;)*                 >
+
+
+<!--                    SUBSCRIPT                                  -->
+<!--                    A number or expression that is set lower
+                        than the baseline and slightly smaller,
+                        to act as an inferior or subscript         -->
+<!ELEMENT  sub          (#PCDATA %emphasized-text;)*                 >
+
+<!--         arrange    Used to indicate whether multiple subscripts
+                        or superscripts that apply to the same
+                        character should stack, i.e., be placed
+                        one above the other, or stagger, i.e., be
+                        stretched out in a line.                   -->
+<!ATTLIST  sub 
+             arrange    (stack | stagger)                  #IMPLIED  >
+
+
+<!--                    SUPERSCRIPT                                -->
+<!--                    A number or expression that is set higher
+                        than the baseline and slightly smaller,
+                        to act as a superior or superscript        -->
+<!ELEMENT  sup          (#PCDATA %emphasized-text;)*                 >
+
+                        
+<!--         arrange    Used to indicate whether multiple subscripts
+                        or superscripts that apply to the same
+                        character should stack, i.e., be placed
+                        one above the other as compactly as
+                        possible, or stagger, i.e., be stretched
+                        out in a line.                             -->
+<!ATTLIST  sup 
+             arrange    (stack | stagger)                  #IMPLIED  >
+
+
+<!--                    UNDERLINE                                  -->
+<!--                    Used to mark text that should appear with 
+                        a horizontal line beneath it for display
+                        or print                                   -->
+<!ELEMENT  underline    (#PCDATA %emphasized-text;)*                 >
+
+
+<!-- ============================================================= -->
+<!--                    TIE BAR MILESTONE ELEMENTS                 -->
+<!-- ============================================================= -->
+                         
+                         
+<!--                    TIE BAR START                              -->
+<!--                    A milestone element that marks the start of 
+                        a tie-bar.
+                        Remarks:<tie-bar-start> and <tie-bar-end> are 
+                        milestone elements used to surround text that
+                        is to be flagged with an above-the-line or 
+                        below-the-line ornament which resembles a 
+                        horizontal square bracket:
+                             _____________________________
+                             |                           |
+                        The <tie-bar-start> element is placed just
+                        before the first character that should be
+                        marked with the tie-bar. The tie-bar end
+                        element is placed just following the last
+                        character that is to be marked with the
+                        tie bar. The two elements must be used in 
+                        pairs (one start and one end), although this 
+                        cannot be enforced by XML parsers. The 
+                        reason these elements mark locations in the
+                        text rather than enclosing the content to be 
+                        marked with a tie-bar is that a common use of
+                        a tie bar marks a single text character as the
+                        end of one tie-bar (for example, an 
+                        above-the-line bar) and also marks that same
+                        character as the start of the next tie-bar 
+                        (for example, a below the line tie-bar). If a
+                        <tie-bar> element were to surround the tied
+                        content, this arrangement would violate the 
+                        overlap rules for well-formed XML.                        
+                        Position: The tie bar ornament may be placed 
+                        above or below the  characters it modifies; 
+                        the "position" attribute controls whether it 
+                        displays above or below the line of text. 
+                        Text Content: The <tie-bar-end> element is
+                        EMPTY, it marks a location in the text.
+                        The <tie-bar-start> element may also be
+                        EMPTY, to mark a text location. If, however,
+                        there is content within the <tie-bar-start>,  
+                        the  tie bar is to be broken in the middle of
+                        the horizontal line  and the text content is
+                        centered in the space between the two halves 
+                        of the tie-bar bar.
+                             _____________Os______________
+                             |                           |
+                        In print, tie bars are not necessarily set
+                        on a single line, but can break across lines
+                        of text. Pairs of tie-bar milestones may nest.
+                                                                   -->
+<!ENTITY % tie-bar-start-model 
+			"  (#PCDATA %emphasized-text;)* "						>
+<!ELEMENT  tie-bar-start %tie-bar-start-model;          	       	>
+<!--         position   Should the tie-bar be set above the line
+                        of text or below it.
+                          above   Set the tie-bar above the text
+                          below   Set the tie-bar below the text 
+             id         Unique identifier so the <tie-bar-start>
+                        element may be paired with the appropriate
+                        <tie-bar-end>, which will point to the start
+                        of its tie-bar, using an IDREF.            -->
+<!ENTITY % tie-bar-start-atts 
+			"position   (above | below)             #REQUIRED
+             id         ID                          #REQUIRED "	>
+<!ATTLIST  tie-bar-start %tie-bar-start-atts; 								>
+
+                         
+                         
+<!--                    TIE BAR END                                -->
+<!--                    A milestone element that marks the end of a 
+                        tie-bar.
+                        Remarks:<tie-bar-start> and <tie-bar-end> are 
+                        milestone elements used to surround text that
+                        is to be flagged with an above-the-line or 
+                        below-the-line ornament which resembles a 
+                        horizontal square bracket:
+                             _____________________________
+                             |                           |
+                        The <tie-bar-start> element is placed just
+                        before the first character that should be
+                        marked with the tie-bar. The tie-bar end
+                        element is placed just following the last
+                        character that is to be marked with the
+                        tie bar. The two elements must be used in 
+                        pairs (one start and one end), although this 
+                        cannot be enforced by XML parsers.         -->
+<!ENTITY % tie-bar-end-model 
+		   " EMPTY "									 			>
+<!ELEMENT  tie-bar-end %tie-bar-end-model;                          >
+<!--         rid        Points to the identifier of a <tie-bar-start>
+                        to indicate where the tie bar starts that 
+                        this element ends.                         -->
+<!ENTITY % tie-bar-end-atts 
+			"rid        IDREF                       #REQUIRED  "	>
+<!ATTLIST  tie-bar-end %tie-bar-end-atts; 										>
+
+
+<!-- ================== End Format Class Module ================== -->

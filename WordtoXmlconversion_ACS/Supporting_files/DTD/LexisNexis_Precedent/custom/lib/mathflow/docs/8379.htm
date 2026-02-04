@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Non-MathML Elements </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Non-MathML ElementsImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('606');expand('7778');highlight('8379')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8323.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="433.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('606');expand('7778');highlight('8379')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Non-MathML Elements</h3>
+<p class="bodytext">Non-MathML elements are valid markup which can be found anywhere within MathML elements but do not belong to the MathML standard. There are three different types of non-MathML elements you can use in the MathFlow Editor:</p>
+<ul class="listbullet"><li class="listbullet">Processing Instructions </li><li class="listbullet">Comments </li><li class="listbullet">Elements from non-MathML namespaces</li></ul><p class="bodytext">Previously, the MathFlow parser would strip non-MathML elements from an equation and discard them.  These elements are now retained.</p>
+<p class="bodytext">Here is a sample MathML equation containing each element listed above:</p>
+<pre class="preformatted"><code class="monospace">&lt;math&gt;</code><br><code class="monospace">   </code><code class="monospace">&lt;mrow&gt;</code><br><code class="monospace">      </code><code class="monospace">&lt;?foo?&gt;</code><br><code class="monospace">      </code><code class="monospace">&lt;!--comment--!&gt;</code><br><code class="monospace">      </code><code class="monospace">&lt;atag/&gt;</code><br><code class="monospace">      </code><code class="monospace">&lt;mi&gt;d&lt;/mi&gt;</code><br><code class="monospace">   </code><code class="monospace">&lt;/mrow&gt;</code><br><code class="monospace">&lt;/math&gt;</code></pre>
+<p class="bodytext">The element &lt;?foo?&gt; is called a processing instruction, where &quot;foo&quot; can be additional information that can be used to display the content in a way that is user-specific.</p>
+<p class="bodytext">The element &lt;!--comment--!&gt; is a standard XML comment. </p>
+<p class="bodytext">The element &lt;atag/&gt; is a valid XML element where &quot;atag&quot; is the element name. This could also be of the form &lt;atag&gt;&lt;/atag&gt;, where the text between those two tags could be anything (including MathML elements). </p>
+<p class="bodyheading2b"><br>Safe Mode</p>
+<p class="bodytext">MathFlow Editor includes an option called <em class="emphasis">safe mode</em> that prevents the user from accidentally changing non-MathML elements contained within an equation. When safe mode is engaged for a given type of non-MathML, the Design View within the editor will display non-MathML as a downward pointing triangle within token elements (such as mi, mn, mtext) and container elements (such as mrow and mstyle). The editor will also prevent certain actions from occurring, such as deleting portions of an equation that contain non-MathML elements. Depending on the circumstances, you will either be warned of the presence of non-MathML elements in the status line or prompted for permission to delete the non-MathML elements. When you disable safe mode for any type of non-MathML element, you will not see the non-MathML element in Design View, nor will you be prompted or warned when deleting the non-MathML element. Disabling safe mode will be useful for experienced users who are aware of the presence of non-MathML elements and do not need the additional safety provided by this mode.</p>
+<p class="bodytext">To illustrate what non-MathML looks like in Design View, consider the following MathML:</p>
+<pre class="preformatted"><code class="monospace">&lt;math&gt;</code><br><code class="monospace">   </code><code class="monospace">&lt;mrow&gt;</code><br><code class="monospace">      </code><code class="monospace">&lt;!--comment 1--!&gt;</code><br><code class="monospace">      </code><code class="monospace">&lt;mi&gt;&lt;?pi1?&gt;a&lt;?pi2?&gt;b&lt;?pi3?&gt;c&lt;?pi4?&gt;&lt;/mi&gt;</code><br><code class="monospace">      </code><code class="monospace">&lt;!--comment 2--!&gt;</code><br><code class="monospace">   </code><code class="monospace">&lt;/mrow&gt;</code><br><code class="monospace">&lt;/math&gt;</code></pre>
+<p class="bodytext">Notice that there are four processing instructions surrounding the letters &quot;abc&quot;, plus the two comments that are to the far left and right of the letters. Viewing this equation in Design View will show red markers above the content at the location of the non-MathML elements as seen here.</p>
+<p class="bodytext"><img src="8381.gif" alt="nonmathmltokenelement" height="306" width="404" vspace="0" hspace="0" align="bottom" border="0"></p>
+<p class="bodytext">Since the comments were placed inside the container element mrow, these triangles are slightly lower than the processing instructions that are contained within the mi. This may be helpful in determining where the non-MathML elements reside. You can also determine what the contents of the non-MathML element are by moving your cursor over the triangle, which will cause the status line to display as much of the non-MathML element as possible.</p>
+<p class="bodytext">Non-MathML that is not within a token or container element is displayed as an upward facing triangle just below the current cursor position. Examples of this are shown under &quot;Cursor Embellishment for Non-MathML Elements&quot; in <a id="h8384" class="jumptemplate" title="Cursor Shapes" href="303.htm" target="_self">Cursor Shapes</a>.</p>
+<p class="bodytext">While it is useful to enable safe mode to display non-MathML in token and container elements, it is possible to turn off portions of safe mode or to turn it off entirely. For full details, see <a id="h4581" class="jumptemplate" title="Customizing Editing Behavior" href="459.htm" target="_self">Customizing Editing Behavior</a>. </p>
+<p class="bodytext">By default, MathFlow will warn you when the equation contains non-MathML by displaying a dialog box. This is done whenever there are major changes to the equation such as doing the following:</p>
+<ul class="listbullet"><li class="listbullet"> Opening the editor</li><li class="listbullet"> Switching from Source View to Design View</li><li class="listbullet"> Pasting an equation into the editor</li></ul><p class="bodytext">Since this warning can become tedious, you have the option to disable it. This can be done from within the warning dialog box by checking the &quot;Don't show this dialog again&quot; checkbox.</p>
+<p class="bodytext"><img src="8382.gif" alt="nonmathmlwarning" height="119" width="283" vspace="0" hspace="0" align="bottom" border="0"></p>
+<p class="bodytext">It is also possible to disable the warning through General Editing Preferences. See <a id="h4581_2" class="jumptemplate" title="Customizing Editing Behavior" href="459.htm" target="_self">Customizing Editing Behavior</a>.</p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8323.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="433.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('606');expand('7778');highlight('8379')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

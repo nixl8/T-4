@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Extending Font Knowledge </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Extending Font KnowledgeImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8448')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8443.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="8451.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8448')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h6 class="heading6">Extending Font Knowledge</h6>
+<p class="bodytext">In some cases it may be necessary to add to the font knowledge of MathFlow. MathFlow can use a configuration text file called FontInfo.ini. By placing this file into the same directory as the DLL, it will automatically try to use this file when the DLL is loaded. This section is dedicated to explaining how to use this feature. Using the techniques shown here, a user can assign a character set (encoding) to a font, create a new encoding, and define the PostScript font name to be used in EPS file generation.</p>
+<p class="bodytext"></p>
+<p class="bodytext">MathFlow contains knowledge of the fonts and characters it works with, which results in improved formatting and translation into EPS. Most of this knowledge is in the form of tables built into the code. However, this information can be extended via the FontInfo.ini file external to the program, allowing it to be expanded and corrected without having to change the application itself. </p>
+<p class="bodytext"></p>
+<p class="bodyheading2">Encodings</p>
+<p class="bodytext">An encoding is a one-to-one correspondence between character meanings and integers. For example, ASCII is an encoding that maps characters onto numbers between 0 and 127 and &quot;a&quot; is assigned the number 97. Fonts are said to use or have a specific encoding. The font's encoding determines what character gets displayed when we pass a given number to the operating system. Note that character style and shape plays no part in the encoding concept --- A Times-Roman &quot;a&quot; has the same value as a Bookman-Italic &quot;a&quot; (assuming the fonts use the same encoding). A code-point is a particular value in an encoding. For example, &quot;a&quot; has the code-point 97 in the ASCII encoding.</p>
+<p class="bodytext"></p>
+<p class="bodyheading2">The MTCode Encoding</p>
+<p class="bodytext">Central to our font information is the MTCode encoding. MTCode assigns a 16-bit constant to every different character that our software works with. It is superset of Unicode, a standard encoding that attempts to assign a unique number with each of the characters used in the world's languages. Unicode covers a lot of math, but not all the math characters that we need. For this reason, MTCode uses Unicode's Private Use Area (PUA), a range of 6400 code points (0xE000 to 0xF8FF) for its additional math characters. We use MTCode values as the key to all of the per-character information --- human-readable character descriptions, token types (variable, operator, etc.).</p>
+<p class="bodytext"></p>
+<p class="bodytext">For more information on Unicode, see the Unicode Consortium. To find out about how we use the Unicode's Private Use Area, see the <a class="jumpnewwindowtemplate" title="" href="javascript:void(8449)" target="_self" onClick="window.open('http://www.dessci.com/en/support/mathtype/tech/encodings/mtcode.htm','','toolbar=yes, status=yes, resizable=yes, scrollbars=yes, width=800 ,height=400 ,top=100 ,left=100')">MTCode Encoding Tables</a>.</p>
+<p class="bodytext"></p>
+<p class="bodyheading2">Font Encodings</p>
+<p class="bodytext">Every font is the expression of some character set. In fact, many fonts share the same character set. We use the term &quot;font encoding&quot; to represent a character set that might be shared by one or more fonts. Many applications (e.g. word processors) don't have to know a font's encoding --- the user hits a key, a code is sent to the application, the code is sent back to the operating system to select a character from a font for display. Our software needs to know more.</p>
+<p class="bodytext"></p>
+<p class="bodytext">A font encoding can be thought of as a table with two columns, the position within the font (a numerical index) and an MTCode code point value (the number from our own master character list, MTCode, that uniquely identifies the character). We give each font encoding a name (e.g. WindowsANSI, MacStd, Symbol). Many encodings are named after the single font whose encoding it is. Many fonts share the same encoding. For example, standard ISO Latin-1 fonts on Windows all have the WindowsANSI encoding.</p>
+<p class="bodytext"></p>
+<p class="bodytext">Our software represents every encoding other than MTCode as a mapping onto MTCode. That is, for every code-point in a given encoding it indicates a unique MTCode code-point. Using this mapping, we can get at all the per-character information for any code-point in the encoding and, therefore, for any character in fonts that have that encoding. For this reason, knowing a font's encoding is very important.</p>
+<p class="bodytext"></p>
+<p class="bodytext">Unfortunately, the computer's operating system tells us very little about the encodings of fonts, least of all for those containing math symbols. So, we have to keep our own knowledge of which encoding each font has. Of course, as people can create their own fonts, the set of font encodings is open-ended.</p>
+<p class="bodytext"></p>
+<p class="bodyheading2">Extension Scenarios</p>
+<p class="bodytext">Font information may be extended in the following ways: </p>
+<ul class="listbullet2"><li class="listbullet2">Define that a font has a given existing encoding. </li><li class="listbullet2">Define (or override) the PostScript font name of a font. </li><li class="listbullet2">Define a new encoding and specify that certain font(s) have that encoding. </li><li class="listbullet2">Define new MTCode values and their attributes (description, default style, token type) and use them in a new encoding. </li></ul><p class="bodytext"></p>
+<p class="bodyheading2">Determining What MathFlow Knows</p>
+<p class="bodytext">Since the font information extension mechanism we are talking about also applies to MathType, it can be very useful to do the setup with MathType first to verify that the proper syntax has been used in the configuration file. When the file is finished, you can then copy the file and place it in the same directory as the DLL.</p>
+<p class="bodytext"></p>
+<p class="bodytext">If you have a font installed on your computer that our software does not seem to know anything about, the first thing to do is to verify that this is the case. The easiest way to do this is via MathType's Insert Symbol dialog. Follow these steps: </p>
+<p class="bodytext"></p>
+<ol class="listnumber2"><li class="listnumber2">Choose Insert Symbol from the Edit menu. </li><li class="listnumber2">Choose Font in the View by menu. </li><li class="listnumber2">Choose the font in question from the font menu just to the right of the View by menu. </li><li class="listnumber2">Look at the Encoding name displayed directly under the character grid. </li></ol><p class="bodytext"></p>
+<p class="bodytext">If the encoding name is &quot;Unknown&quot;, it means our database of fonts and characters has no information for that font.</p>
+<p class="bodytext"></p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8443.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="8451.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8448')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

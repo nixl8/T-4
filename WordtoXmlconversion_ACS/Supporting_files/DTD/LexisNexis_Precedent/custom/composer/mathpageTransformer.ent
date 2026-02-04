@@ -1,0 +1,32 @@
+<FilterDef adapterClass="com.arbortext.epic.saxfilter.DefaultFilterAdapter" filterClass="webeq3.epic.MathPageFilter" id="mathpageTransformer" type="transformer">
+<Label>MathPage Transformer</Label>
+<Documentation>Transforms an xml page with math tags into one of several 
+   different types of html page:      + images for equations (all platforms)
+    + MathPlayer behavior (IE5.5)     + Universal Math Style Sheet (IE5, Netscape)
+    </Documentation>
+<Parameter id="mathpageTransformer.MathPageOutput" name="MathPageOutput" required="no">
+<Label>Math Page Output</Label>
+<Documentation>Kind of output to generate       </Documentation>
+</Parameter>
+<Parameter id="mathpageTransformer.graphicsPath" name="graphicsPath" required="no">
+<Label>Graphics Path</Label>
+<Documentation>Location to store MathML equation graphics.       </Documentation>
+</Parameter>
+<Parameter id="mathpageTransformer.graphicsHref" name="graphicsHref" required="no">
+<Label>Graphics Href</Label>
+<Documentation>Href prefix to use for equation graphics in html output.  
+    </Documentation>
+</Parameter>
+<Parameter id="mathpageTransformer.doZoom" name="doZoom" required="no">
+<Label>Do Zoom</Label>
+<Documentation>Dedices to do zooming images or not       </Documentation>
+</Parameter>
+<Parameter id="mathpageTransformer.auxDir" name="auxDir" required="no">
+<Label>Auxillary Directory</Label>
+<Documentation>Directory where auxiliary files (.js, .png, etc) are       </Documentation>
+</Parameter>
+<Parameter id="mathpageTransformer.outputFile" name="outputFile" required="yes">
+<Label>Output File</Label>
+<Documentation>File name for math to output to.       </Documentation>
+</Parameter>
+</FilterDef>

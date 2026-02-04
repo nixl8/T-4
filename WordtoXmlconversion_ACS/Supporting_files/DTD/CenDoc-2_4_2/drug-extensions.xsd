@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                    -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        drug-extensions.xsd                                    -->
+<!--  DESCRIPTION:   Schema for drug extensions                             -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                                CHANGE HISTORY
+	======================================================================
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3.4		03/11/2013		js
+	1. Added <cl:note> as optional child of <cl-ext:drug-name> [GPMS-154].
+
+	2.3.3		02/01/2013		js
+	1. In cl-ext:drug-name-type, replaced xsd:complexContent and extension of cl:format-mixed-type with cl:format-group, cl:footnote and cl:footnote-ref [GPMS-144].
+
+	2.3.2		12/06/2012		mb
+	1. New models for "how supplied" and "dosage" [GPMS-131].
+
+	2.3		10/24/2012		js
+	1. Updated the schema version to 2.3 [GPMS-117].
+	
+	2.2		09/17/2012		js
+	1. Changed <cl-ext:amount> element type into "cl:para-type" [GPMS-106].
+	2. Updated the schema version to 2.2.
+
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87]
+
+	2.0.B		07/05/2012	mb
+	1. Added subcategories: "photo-insert" and "compatibility-chart".
+	
+	2.0.A		06/22/2012	mb
+	1. Baselined draft Schema with drug extensions.
+	
+	2.0	02/06/2012		mb
+	 Initial draft
+
+	 2.0	06/18/2012		js
+	Added annotation for all elements.
+
+	 2.0	06/22/2012		js
+	1. Added annotation for the elements drug-class-info, drug-class-name and drug-class-see-also [GPMS-80].
+	2. Removed the elements remark, qualifier and body-system-base enumeration list [GPMS-80].
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" targetNamespace="http://xml.cengage-learning.com/cendoc-ext" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<xsd:annotation>
+		<xsd:documentation>Drug extension elements</xsd:documentation>
+	</xsd:annotation>
+	<!-- 
+	============================================================================   
+                   IMPORTS
+	============================================================================   
+	-->
+	<!--       CENDOC  CORE  -->
+	<xsd:import namespace="http://xml.cengage-learning.com/cendoc-core" schemaLocation="cendoc.xsd"/>
+	<!-- 
+	============================================================================   
+		PARA  LEVEL  ELEMENTS
+	============================================================================   
+	-->
+	<!--		HOW SUPPLIED LIST TYPE				-->
+	<xsd:complexType name="how-supplied-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for "How Supplied" list.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:how-supplied-drug-name" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl-ext:how-supplied-div"/>
+				<xsd:element ref="cl-ext:how-supplied-item"/>
+			</xsd:choice>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--		HOW SUPPLIED LIST  				-->
+	<xsd:element name="how-supplied-list" type="cl-ext:how-supplied-list-model">
+		<xsd:annotation>
+			<xsd:documentation>List enumerating a form and a strength for each drug and its supply type.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 HOW SUPPLIED  DRUG NAME                                  -->
+	<xsd:element name="how-supplied-drug-name" type="cl-ext:drug-name-type">
+		<xsd:annotation>
+			<xsd:documentation>Drug name in "how supplied" list.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 		HOW  SUPPLIED LIST DIV		  -->
+	<xsd:complexType name="how-supplied-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for "How Supplied" list division.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:how-supplied-div-name" minOccurs="0"/>
+			<xsd:element ref="cl-ext:how-supplied-item" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--		HOW SUPPLIED LIST DIVISION 				-->
+	<xsd:element name="how-supplied-div" type="cl-ext:how-supplied-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Division of the "How Supplied" list for a specific supply channel e.g. OTC.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 		HOW  SUPPLIED  DIV NAME    -->
+	<xsd:element name="how-supplied-div-name" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>How suplied list division describing supply channel e.g. "OTC"</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--         HOW  SUPPLIED  ITEM  MODEL        -->
+	<xsd:complexType name="how-supplied-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for sigle item on how-supplied-list element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:how-supplied-form" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl-ext:how-supplied-strength" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--         HOW  SUPPLIED  ITEM               -->
+	<xsd:element name="how-supplied-item" type="cl-ext:how-supplied-item-model">
+		<xsd:annotation>
+			<xsd:documentation>An item on the how-supplied list containing pair of form of a drug and its stregth.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 		HOW  SUPPLIED  FORM    -->
+	<xsd:element name="how-supplied-form" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Form in which drug is supplied.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--         HOW SUPPLIED  STRENGTH           -->
+	<xsd:element name="how-supplied-strength" type="cl:para-type">
+		<xsd:annotation>
+			<xsd:documentation>Strength of the supplied drug.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--         DOSAGE  LIST MODEL               -->
+	<xsd:complexType name="dosage-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for dosage-list element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:dosage-drug-name" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice>
+				<xsd:element ref="cl-ext:dosage-div" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl-ext:dosage-item" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    DOSAGE  LIST                               -->
+	<xsd:element name="dosage-list" type="cl-ext:dosage-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Section of the monograph that shows what dosages are given for each drug and for what purpose.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DOSAGE-DRUG-NAME                               -->
+	<xsd:element name="dosage-drug-name" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Name of the drug in the dosage section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DOSAGE LIST DIVISION MODEL                    -->
+	<xsd:complexType name="dosage-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for dosage-div element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:dosage-form" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl-ext:dosage-item" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    DOSAGE  LIST DIVISION                         -->
+	<xsd:element name="dosage-div" type="cl-ext:dosage-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Section of the dosage lsit that shows the dosage of a particular form of the drug.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DOSAGE FORM                               -->
+	<xsd:element name="dosage-form" type="cl:phrase-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Element contains information of a particular form of a drug.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DOSAGE ITEM  MODEL                               -->
+	<xsd:complexType name="dosage-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for dosage item element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl-ext:dosage-condition" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl-ext:dosage-amount" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    DOSAGE ITEM                               -->
+	<xsd:element name="dosage-item" type="cl-ext:dosage-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Item contains information about the condition and dose(s) of the drug for that condition.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CONDITION-DOSE                               -->
+	<xsd:element name="dosage-condition" type="cl:phrase-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>The dose needed to treat a particular condition.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               AMOUNT MODEL                             -->
+	<xsd:complexType name="dosage-amount-model">
+		<xsd:annotation>
+			<xsd:documentation>Model for dosage amout element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:para" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:note" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--                    AMOUNT                                  -->
+	<xsd:element name="dosage-amount" type="cl-ext:dosage-amount-model">
+		<xsd:annotation>
+			<xsd:documentation>Amount of drug prescribed as a dosage.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                   PHRASE  LEVEL  ELEMENTS
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                    DRUG NAME 
+	============================================================================   	
+	-->
+	<!--                    DRUG NAME  TYPE                        -->
+	<xsd:complexType name="drug-name-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for drug-name element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:footnote" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:footnote-ref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:note" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--                    DRUG NAME                                  -->
+	<xsd:element name="drug-name" type="cl-ext:drug-name-type">
+		<xsd:annotation>
+			<xsd:documentation>Actual drug name that appears at the top of the main drug box.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DRUG CLASS NAME                            -->
+	<xsd:element name="drug-class-name" type="cl-ext:drug-name-type">
+		<xsd:annotation>
+			<xsd:documentation>Actual name of the class of drugs.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    VARIANT DRUG NAME  TYPE                        -->
+	<xsd:complexType name="variant-drug-name-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for variant-drug-name element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl-ext:drug-name-type">
+				<xsd:attribute name="drug-name-type">
+					<xsd:simpleType>
+						<xsd:restriction base="xsd:NMTOKENS">
+							<xsd:enumeration value="Alternate Name"/>
+							<xsd:enumeration value="General Index"/>
+							<xsd:enumeration value="Running Head"/>
+							<xsd:enumeration value="Alternate Index"/>
+						</xsd:restriction>
+					</xsd:simpleType>
+				</xsd:attribute>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    VARIANT DRUG NAME                       -->
+	<xsd:element name="variant-drug-name" type="cl-ext:variant-drug-name-type">
+		<xsd:annotation>
+			<xsd:documentation>Variant name of the drug. These elements were used to create the folios/running heads at the top of the page and 
+			were also used for the two indexes in the book. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    DRUG HEADER
+	============================================================================   	
+	-->
+	<!--                    DRUG HEADER  TYPE                        -->
+	<xsd:complexType name="drug-header-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for drug-header element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:choice>
+				<xsd:element ref="cl-ext:drug-info" maxOccurs="unbounded"/>
+				<xsd:element ref="cl-ext:drug-class-info"/>
+			</xsd:choice>
+			<xsd:element ref="cl-ext:black-box-drug" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    DRUG HEADER                                  -->
+	<xsd:element name="drug-header" type="cl-ext:drug-header-type">
+		<xsd:annotation>
+			<xsd:documentation>Main drug name -- how drug is referenced in the database.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+		============================================================================   
+					DRUG  INFO
+		============================================================================   	
+	-->
+	<!--                    DRUG INFO  TYPE                        -->
+	<xsd:complexType name="drug-info-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for drug-info element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:drug-name"/>
+			<xsd:element ref="cl-ext:variant-drug-name" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl-ext:combination-drug" minOccurs="0"/>
+			<xsd:element ref="cl:pronunc" minOccurs="0"/>
+			<xsd:element ref="cl-ext:drug-class-name" minOccurs="0"/>
+			<xsd:element ref="cl-ext:pregnancy-category" minOccurs="0" maxOccurs="5"/>
+			<xsd:element ref="cl-ext:trade-names" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl-ext:controlled-substance" minOccurs="0"/>
+			<xsd:element ref="cl-ext:iv-drug" minOccurs="0"/>
+			<xsd:element ref="cl-ext:sound-alike-drug" minOccurs="0"/>
+			<xsd:element ref="cl-ext:compatibility-chart" minOccurs="0"/>
+			<xsd:element ref="cl-ext:photo-insert" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    DRUG INFORMATION                                  -->
+	<xsd:element name="drug-info" type="cl-ext:drug-info-type">
+		<xsd:annotation>
+			<xsd:documentation>Composite element that contains information like whether or not drug is a sound-alike, has a black-box warning, is an IV drug, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+		============================================================================   
+					DRUG  CLASS  INFO
+		============================================================================   	
+	-->
+	<!--                 DRUG  CLASS INFO  TYPE                      -->
+	<xsd:complexType name="drug-class-info-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for drug-class-info element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:drug-class-name"/>
+			<xsd:element ref="cl-ext:drug-class-see-also"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    DRUG CLASS INFORMATION                      -->
+	<xsd:element name="drug-class-info" type="cl-ext:drug-class-info-type">
+		<xsd:annotation>
+			<xsd:documentation>Composite element that contains information about drug class.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DRUG CLASS SEE ALSO TYPE                     -->
+	<xsd:complexType name="drug-class-see-also-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for drug-class-see-also element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl-ext:drug-name" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:run-in-head" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:para" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--                    DRUG CLASS SEE ALSO                      -->
+	<xsd:element name="drug-class-see-also" type="cl-ext:drug-class-see-also-type">
+		<xsd:annotation>
+			<xsd:documentation>"See also" reference to another, related drug class.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+		============================================================================   
+					BOOLEAN  ELEMENTS
+		============================================================================   	
+	-->
+	<!--                 YES/NO TYPE                 -->
+	<xsd:simpleType name="yes-no-base">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value=""/>
+			<xsd:enumeration value="Yes"/>
+			<xsd:enumeration value="No"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!--                 -->
+	<xsd:complexType name="yes-no-type">
+		<xsd:simpleContent>
+			<xsd:extension base="cl-ext:yes-no-base">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--                 COMBINATION-DRUG                 -->
+	<xsd:element name="combination-drug" type="cl-ext:yes-no-type">
+		<xsd:annotation>
+			<xsd:documentation>A drug that is a combination of two different drugs to form a new drug. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--        BLACK BOX DRUG         -->
+	<xsd:element name="black-box-drug" type="cl-ext:yes-no-type">
+		<xsd:annotation>
+			<xsd:documentation>Black box drug is one that has a black-box warning - a dire warning. The black box section in the book is separated 
+			from the text by being placed in a gray box.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--         IV  DRUG        -->
+	<xsd:element name="iv-drug" type="cl-ext:yes-no-type">
+		<xsd:annotation>
+			<xsd:documentation>Element indicating drugs that are given via IV. An icon in the main drug box, and the Compatibility/Incompatibility icons 
+			are seen in the Nursing Implications.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 SOUND-ALIKE-DRUG                 -->
+	<xsd:element name="sound-alike-drug" type="cl-ext:yes-no-type">
+		<xsd:annotation>
+			<xsd:documentation>Element representing an icon in the main drug box and the icon also appears at the beginning of Nursing Implications. 
+			It is used to avoid confusion with other drugs.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--         DRUG INCLUDED IN PHOTO INSERT        -->
+	<xsd:element name="photo-insert" type="cl-ext:yes-no-type">
+		<xsd:annotation>
+			<xsd:documentation>These drugs have the photo icon. They appear as part of the 4/c photo insert.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--        DRUG INCLUDED IN COMPATIBILITY CHART       -->
+	<xsd:element name="compatibility-chart" type="cl-ext:yes-no-type">
+		<xsd:annotation>
+			<xsd:documentation>These drugs are part of the compatibility chart that appears online.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+		============================================================================   
+					TRADE INFO
+		============================================================================   	
+	-->
+	<!--                 TRADE-NAMES TYPE                 -->
+	<xsd:complexType name="trade-names-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for trade-names element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:trade-info" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                 TRADE-INFO TYPE                 -->
+	<xsd:complexType name="trade-info-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for trade-info element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:drug-form" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl-ext:drug-name" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attribute name="trade-type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKENS">
+					<xsd:enumeration value="OTC"/>
+					<xsd:enumeration value="RX"/>
+					<xsd:enumeration value="TIV"/>
+					<xsd:enumeration value="Canadian OTC"/>
+					<xsd:enumeration value="Canadian RX"/>
+					<xsd:enumeration value="Canadian TIV"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                 DRUG-FORM                 -->
+	<xsd:element name="drug-form" type="cl:phrase-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Element used to describe how the drug is supplied (pill, liquid, inhalation, etc.).</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 TRADE-INFO                 -->
+	<xsd:element name="trade-info" type="cl-ext:trade-info-type">
+		<xsd:annotation>
+			<xsd:documentation>Trade options that appear in the main drug information box. Not every option is present for each drug.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 TRADE-NAMES                 -->
+	<xsd:element name="trade-names" type="cl-ext:trade-names-type">
+		<xsd:annotation>
+			<xsd:documentation>The brand name of the drug (e.g. Aleve, Advil, etc.).</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+					PHRASE  ELEMENTS
+	============================================================================   	
+-->
+	<!--               BODYSYS                                 -->
+	<xsd:element name="bodysys" type="xsd:string">
+		<xsd:annotation>
+			<xsd:documentation>The part of the body that the drug affects.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               LIFESIDE                                 -->
+	<xsd:element name="lifeside" type="xsd:string">
+		<xsd:annotation>
+			<xsd:documentation>Element containing information about life-threatening side effects of a drug. They appear bold and italic in the book.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               CONDITION                                 -->
+	<xsd:element name="condition" type="xsd:string">
+		<xsd:annotation>
+			<xsd:documentation>Condition that is being treated by the particular drug.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               FORM                               -->
+	<xsd:element name="form" type="xsd:string">
+		<xsd:annotation>
+			<xsd:documentation>If there are different forms a drug is supplied, this element gives one of the ways a drug is supplied</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               COMPATIBILITY                                 -->
+	<xsd:element name="compatibility" type="cl:phrase-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Element representing an icon in the book. It only appears in IV drugs. Compatibility shows what drugs the drug can work with.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               INCOMPATIBILITY                                 -->
+	<xsd:element name="incompatibility" type="cl:phrase-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Element representing an icon in the book. It only appears in IV drugs. Shows what drugs do not work with this drug.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    ENUMERATED  ELEMENTS
+	============================================================================   	
+	-->
+	<!--                PREGNANCY  CATEGORY                                 -->
+	<xsd:simpleType name="pregnancy-category-selection-base">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="A"/>
+			<xsd:enumeration value="B"/>
+			<xsd:enumeration value="C"/>
+			<xsd:enumeration value="D"/>
+			<xsd:enumeration value="X"/>
+			<xsd:enumeration value=""/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!--                PREGNANCY-CATEGORY-SELECTION  TYPE                                -->
+	<xsd:complexType name="pregnancy-category-selection-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for pregnancy-category-selection element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="cl-ext:pregnancy-category-selection-base">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--                PREGNANCY-CATEGORY  TYPE                                -->
+	<xsd:complexType name="pregnancy-category-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for pregnancy-category element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl-ext:pregnancy-category-selection" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl-ext:pregnancy-notes" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                PREGNANCY-CATEGORY-SELECTION                                 -->
+	<xsd:element name="pregnancy-category-selection" type="cl-ext:pregnancy-category-selection-type">
+		<xsd:annotation>
+			<xsd:documentation>Pregnancy category choices.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                PREGNANCY-CATEGORY                                 -->
+	<xsd:element name="pregnancy-category" type="cl-ext:pregnancy-category-type">
+		<xsd:annotation>
+			<xsd:documentation>Determines how safe it is for a drug to be taken during pregnancy.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                PREGNANCY-NOTES                                 -->
+	<xsd:element name="pregnancy-notes" type="cl:phrase-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Additional notes related to taking the drug during pregnancy.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 -->
+	<xsd:simpleType name="controlled-substance-base">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="C-I"/>
+			<xsd:enumeration value="C-II"/>
+			<xsd:enumeration value="C-III"/>
+			<xsd:enumeration value="C-IV"/>
+			<xsd:enumeration value="C-V"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!--             CONTROLLED  SUBSTANCE  TYPE                            -->
+	<xsd:complexType name="controlled-substance-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for controlled-substance element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="cl-ext:controlled-substance-base">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--             CONTROLLED  SUBSTANCE                              -->
+	<xsd:element name="controlled-substance" type="cl-ext:controlled-substance-type">
+		<xsd:annotation>
+			<xsd:documentation>Element indicating that drug that is a controlled substance and what level it is.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+</xsd:schema>

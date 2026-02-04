@@ -1,0 +1,132 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Abstract</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;abstract&gt;</h1>
+         <h1 class="elementname">Abstract</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">A "regular" abstract for a document (see related elements, below), usually displayed
+            on the first page of the print version. Typically one paragraph although may contain
+            more than one in some products.
+            </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Elements <a href="n-fyw0.html"><span class="elementname">Graphic</span></a> and <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a> are not permitted in <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> in <span class="elementname">Abstract</span>; <a href="n-ysx0.html"><span class="elementname">Inline Graphic</span></a> and <a href="n-tvx0.html"><span class="elementname">Formula, Inline</span></a> may be used sparingly in this context only when there is no other option to represent
+            the author's intent (e.g., when script or Caslon characters are required).</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Validate against specfic list of journals using related msc-types that require an
+            abstract.</p>
+         
+         <p class="para">Validation currently flags missing abstract regardless of journal or manuscript type.
+            Manual verification of specific requirements is needed. Additional validation warns
+            of multiple paragraphs in abstract.</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Section container</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br><p class="para">The title of "Abstract" followed by colon and space is generated before the contents
+            of abstract for display. The generated title can be overridden by supplying a <a href="n-74g0.html"><span class="elementname">Title</span></a> element, either empty (suppresses both generated title and associated punctuation
+            and spacing) or with an alternative title (suppresses only the generated title; colon
+            and space are still generated).</p><br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="relatedelem">
+         <h2 class="header">Related Elements</h2>
+         <p class="para">The ACS Journal tagset provides several types of abstracts/summaries: 
+            <ul class="bullist">
+               <li><a href="n-7e00.html"><span class="elementname">Abstract Graphic</span></a> is the image displayed with the
+                  abstract.</li>
+               <li><a href="n-eg00.html"><span class="elementname">Abstract Group</span></a> contains the 
+                  abstract and related elements.</li>
+               <li><a href="n-st00.html"><span class="elementname">Abstract</span></a> is the "regular" abstract
+                  that appears at the beginning of many research articles.</li>
+               <li><a href="n-wac0.html"><span class="elementname">ASCII Abstract</span></a> (not in use currently) is an ASCII version of the
+                  <span class="elementname">Abstract</span>, created because some consumers cannot
+                  accept special characters, particularly in email feed or other ASCII uses.</li>
+               <li><a href="n-vxc0.html"><span class="elementname">ASCII Synopsis</span></a> (not in use currently) is an ASCII version of the
+                  <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>, created because some consumers cannot
+                  accept special characters, particularly in email feed or other ASCII uses.</li>
+               <li><a href="n-7sf0.html"><span class="elementname">Synopsis</span></a> is a short document summary included in
+                  the Table of Contents. </li>
+               <li><a href="n-9dg0.html"><span class="elementname">ToC Graphic</span></a> is a representative graphic often displayed on the Table of Contents.</li>
+            </ul>
+            </p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT abstract (title?, p+) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-74g0.html"><span class="elementname">Title</span></a> <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>, one or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-eg00.html"><span class="elementtag">&lt;abstract-group&gt;</span></a> <a href="n-eg00.html"><span class="elementname">Abstract Group</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.102/bm0500042&lt;/doi&gt;
+&lt;document-title&gt;Rheological Characterization of Polysaccharide-Poly(ethylene
+glycol) Star Copolymer Hydrogels&lt;/document-title&gt;
+...
+&lt;volume&gt;6&lt;/volume&gt;&lt;issue&gt;4&lt;/issue&gt;
+&lt;fpage&gt;1931&lt;/fpage&gt;&lt;lpage&gt;1940&lt;/lpage&gt;
+&lt;history&gt;...&lt;/history&gt;
+&lt;abstract-group&gt;
+<strong><span class="focus">&lt;abstract&gt;
+&lt;p&gt;Binding interactions between low molecular weight heparin 
+(LMWH) and heparin-binding peptides (HBP) have been applied 
+as a strategy for the assembly of hydrogels that are capable 
+of sequestering growth factors and delivering ... &lt;/p&gt;
+&lt;/abstract&gt;</span></strong>
+&lt;/abstract-group&gt;
+&lt;si-group&gt;...&lt;/si-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta&gt;...&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

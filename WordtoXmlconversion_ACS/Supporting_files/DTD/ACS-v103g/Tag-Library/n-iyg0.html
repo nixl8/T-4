@@ -1,0 +1,87 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: ToC Web Enhanced Object</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;toc-weo&gt;</h1>
+         <h1 class="elementname">ToC Web Enhanced Object</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">WEOs are a special type of supporting information differing in significance more than
+            in
+            content. Unlike ordinary Supporting Information <a href="n-fke0.html"><span class="elementtag">&lt;si&gt;</span></a>, a
+            WEO may be integral (core) to the scientific content of the document. WEOs are formats
+            such as
+            animations and movies that can be portrayed only on the web, not in print. For example,
+            a WEO could
+            be: an audio file, a connection table for use in a modeling tool, or a live spreadsheet
+            into which
+            values could be plugged for what-if scenarios. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Current ACS guidelines require a content link to each WEO, even if only a phrase in
+            the text
+            or an icon-based link ("WEO available"). If the link to the <a href="n-gfn0.html"><span class="elementtag">&lt;weo&gt;</span></a> is a phrase in the text, that phrase is tagged as the <a href="n-enn0.html"><span class="elementname">Weo Link Text</span></a>. A still component (image, table, icon) may be
+            associated with a WEO and act as a link to the WEO; in print and PDF a screen capture
+            may represent
+            an interactive WEO. PDFs can point to WEOs.</p>
+      </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-6460.html"><span class="attrtag">applies-to-print</span></a> <a href="n-6460.html"><span class="attrname">Applies to Print</span></a></h5>
+         <h5 class="header"><a href="n-wt60.html"><span class="attrtag">applies-to-web</span></a> <a href="n-wt60.html"><span class="attrname">Applies to Web</span></a></h5>
+         <h5 class="header"><a href="n-sqd0.html"><span class="attrtag">enhances</span></a> <a href="n-sqd0.html"><span class="attrname">Enhances Flag</span></a></h5>
+         <h5 class="header"><a href="n-jmd0.html"><span class="attrtag">file-type</span></a> <a href="n-jmd0.html"><span class="attrname">File Type</span></a></h5>
+         <h5 class="header"><a href="n-b8r0.html"><span class="attrtag">href</span></a> <a href="n-b8r0.html"><span class="attrname">Href (Linking Mechanism)</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-d8y0.html"><span class="attrtag">replaces</span></a> <a href="n-d8y0.html"><span class="attrname">WEO Replaces Flag</span></a></h5>
+         <h5 class="header"><a href="n-4dy0.html"><span class="attrtag">source-package</span></a> <a href="n-4dy0.html"><span class="attrname">Source Package</span></a></h5>
+      </div>
+      <div class="relatedelem">
+         <h2 class="header">Related Elements</h2>
+         <p class="para">The <a href="n-gfn0.html"><span class="elementtag">&lt;weo&gt;</span></a> tag is for use within the article
+            itself, while the <a href="n-iyg0.html"><span class="elementtag">&lt;toc-weo&gt;</span></a> is for use on the article's
+            TOC page.</p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc"> &lt;!ELEMENT toc-weo (%weo-model;) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-4rn0.html"><span class="elementname">Weo Metadata</span></a> <a href="n-4rn0.html"><span class="elementtag">&lt;weo-meta&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-enn0.html"><span class="elementname">Weo Link Text</span></a> <a href="n-enn0.html"><span class="elementtag">&lt;weo-link-text&gt;</span></a>, zero or one</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-eg00.html"><span class="elementtag">&lt;abstract-group&gt;</span></a> <a href="n-eg00.html"><span class="elementname">Abstract Group</span></a></p>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">display.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

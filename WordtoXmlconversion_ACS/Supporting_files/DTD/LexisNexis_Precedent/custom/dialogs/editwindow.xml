@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2010, v.4002-->
+<!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN"
+ "xui.dtd" [
+<!ENTITY % xuidlgStrings PUBLIC "-//Arbortext//TOOLBAR ENTITIES XUI XML 1.0//EN" "dialogStrings.ent">
+%xuidlgStrings;
+]>
+<?Pub Inc?>
+<window>
+<!--There are several separator elements that have an "illegal" command attribute in this file.  This is necessary so that there will be a unique MFC ID to use when we withdraw these items. This is a kludge that allows this to work for now. -JeffO and Tung-->
+<imagegroup><?Pub Dtl?>
+<imagelist imagewidth="16" path="ToolbarEdit.bmp">
+<image id="imageNew"/>
+<image id="imageOpen"/>
+<image id="imageSave"/>
+<image id="imagePreview"/>
+<image id="imagePrint"/>
+<image id="imageFindReplace"/>
+<image id="imageSpelling"/>
+<image id="imageCut"/>
+<image id="imageCopy"/>
+<image id="imagePaste"/>
+<image id="imageUndo"/>
+<image id="imageRedo"/>
+<image id="imageInsertQuickmark"/>
+<image id="imageGotoQuickmark"/>
+<image id="imageBookmark"/>
+<image id="imageInsertTable"/>
+<image id="imageInsertGraphic"/>
+<image id="imageInsertEquation"/>
+<image id="imageDocmap"/>
+<image id="imageSyncViews"/>
+<image id="imageSplitWindowHoriz"/>
+<image id="imageSplitWindowVert"/>
+<image id="imageDelete"/>
+<image id="imageShowDitaRM"/>
+<image id="imageMenu"/>
+</imagelist>
+<imagelist imagewidth="16" path="ToolbarMarkup.bmp">
+<image id="imageInsertMarkup"/>
+<image id="imageModifyAttributes"/>
+<image id="imageProfile"/>
+<image id="imageChangeMarkup"/>
+<image id="imageDeleteMarkup"/>
+<image id="imageCheckCompleteness"/>
+<image id="imageInsertSymbol"/>
+<image id="imageInsertTextEntity"/>
+<image id="imageInsertFileEntity"/>
+<image id="imageSelectElement"/>
+<image id="imageFindSelection"/>
+<image id="imageLink"/>
+<image id="imageTarget"/>
+<image id="imageCollapseExpand"/>
+<image id="imageUpdateGenText"/>
+<image id="imageTagDisplay"/>
+<image id="imageFontSizeGrow"/>
+<image id="imageFontSizeShrink"/>
+<image id="imageGenerateID"/>
+<image id="imageInsertKeyRef"/>
+</imagelist>
+<imagelist imagewidth="16" path="ToolbarTable.bmp">
+<image id="imageInsertRowBelow"/>
+<image id="imageInsertRowAbove"/>
+<image id="imageInsertColumnRight"/>
+<image id="imageInsertColumnLeft"/>
+<image id="imageDeleteRow"/>
+<image id="imageDeleteColumn"/>
+<image id="imageSpan"/>
+<image id="imageUnspan"/>
+<image id="imageModifyValignTop"/>
+<image id="imageModifyValignCentered"/>
+<image id="imageModifyValignBottom"/>
+<image id="imageModifyHalignLeft"/>
+<image id="imageModifyHalignCentered"/>
+<image id="imageModifyHalignRight"/>
+<image id="imageModifyHalignJustify"/>
+<image id="imageTableTagDisplay"/>
+<image id="imageTableBorders"/>
+<image id="imageModifyFont"/>
+<image id="imageCellShade"/>
+</imagelist>
+<imagelist imagewidth="16" path="ToolbarApplication.bmp">
+<image id="imageBold"/>
+<image id="imageItalic"/>
+<image id="imageUnderline"/>
+<image id="imageNumericList"/>
+<image id="imageBulletList"/>
+<image id="imageDivision"/>
+<image id="imageParagraph"/>
+<image id="imageLeftArrow"/>
+<image id="imageRightArrow"/></imagelist>
+<imagelist imagewidth="16" path="alt_btn.bmp">
+<image id="imageAlt"/>
+</imagelist>
+<imagelist imagewidth="16" path="opt_btn.bmp">
+<image id="imageOpt"/>
+</imagelist>
+<imagelist imagewidth="16" path="ins_btn.bmp">
+<image id="imageIns"/>
+</imagelist>
+<imagelist imagewidth="18" path="party_btn.bmp">
+<image id="imageParty"/>
+</imagelist>
+<imagelist imagewidth="18" path="docterm_btn.bmp">
+<image id="imageDocTerm"/>
+</imagelist>
+<imagelist imagewidth="18" path="phrase_btn.bmp">
+<image id="imagePhrase"/>
+</imagelist>
+ <imagelist imagewidth="18" path="toggle_dn_btn.bmp">
+  <image id="imageToggleDN"/>
+ </imagelist>
+ <imagelist imagewidth="80" imageheight="80" path="link_check_btn.bmp">
+  <image id="imageLinkcheck"/>
+ </imagelist>
+ 
+<imagelist imagewidth="16" path="ToolbarRecord.bmp">
+<image id="imageRunMacro"/>
+<image id="imageRecordMacro"/>
+<image id="imageStopRecorder"/>
+<image id="imagePauseRecorder"/>
+<image id="imageCancelRecording"/></imagelist>
+
+<imagelist imagewidth="20" path="opt_findreplacerule.bmp">
+<image id="imageFindReplaceRule"/>
+</imagelist>
+
+</imagegroup>
+<toolbargroup>
+<toolbar id="toolbar1" name="&ToolbarEdit;" x="0" y="0"><?Pub Dtl?>
+<button command="comment Toolbar_MainMenu" dropdownmenu="*"
+id="Toolbar_MainMenu" image="imageMenu" label="&EditWindow_LabelMenu;"
+statustext="&EditWindow_StatusTextMenu;" tiptext="" withdraw="true">
+</button>
+<button command="FileNew" id="Toolbar_New" image="imageNew"
+statustext="&EditWindow_StatusTextNew;"
+tiptext="&EditWindow_TooltipNew;"></button>
+<button command="FileOpen" id="Toolbar_Open" image="imageOpen"
+statustext="&EditWindow_StatusTextOpen;"
+tiptext="&EditWindow_TooltipOpen;"></button>
+<button command="FileSave" id="Toolbar_Save" image="imageSave"
+statustext="&EditWindow_StatusTextSave;"
+tiptext="&EditWindow_TooltipSave;"></button>
+<separator/>
+<button command="FilePrint" id="Toolbar_Print" image="imagePrint"
+statustext="&EditWindow_StatusTextPrint;"
+tiptext="&EditWindow_TooltipPrint;"></button>
+<button command="FilePrintPreviewNoPrompt" id="Toolbar_Preview"
+image="imagePreview" statustext="&EditWindow_StatusTextPreview;"
+tiptext="&EditWindow_TooltipPreview;"></button>
+<button command="FindReplace" id="Toolbar_FindReplace"
+image="imageFindReplace" statustext="&EditWindow_StatusTextFindReplace;"
+tiptext="&EditWindow_TooltipFindReplace;"></button>
+<button command="Spelling" id="Toolbar_Spelling" image="imageSpelling"
+statustext="&EditWindow_StatusTextSpelling;"
+tiptext="&EditWindow_TooltipSpelling;"></button>
+<separator/>
+<button command="EditCut" id="Toolbar_Cut" image="imageCut"
+statustext="&EditWindow_StatusTextCut;"
+tiptext="&EditWindow_TooltipCut;"></button>
+<button command="EditCopy" id="Toolbar_Copy" image="imageCopy"
+statustext="&EditWindow_StatusTextCopy;"
+tiptext="&EditWindow_TooltipCopy;"></button>
+<button command="EditPaste" id="Toolbar_Paste" image="imagePaste"
+statustext="&EditWindow_StatusTextPaste;"
+tiptext="&EditWindow_TooltipPaste;"></button>
+<separator id="Toolbar1_separator1"
+command="comment Toolbar1_separator1"/>
+<listdropdown command="EditUndo" id="Toolbar_Undo" image="imageUndo"
+sorted="false" statustext="&EditWindow_StatusTextUndo;"
+tiptext="&EditWindow_TooltipUndo;"></listdropdown>
+<listdropdown command="EditRedo" id="Toolbar_Redo" image="imageRedo"
+sorted="false" statustext="&EditWindow_StatusTextRedo;"
+tiptext="&EditWindow_TooltipRedo;"></listdropdown>
+<separator id="Toolbar1_separator2"
+command="comment Toolbar1_separator2"/>
+<button command="InsertQuickmark" id="Toolbar_InsertQuickmark"
+image="imageInsertQuickmark"
+statustext="&EditWindow_StatusTextInsertQuickmark;"
+tiptext="&EditWindow_TooltipInsertQuickmark;"></button>
+<button command="GoToQuickmark" id="Toolbar_GotoQuickmark"
+image="imageGotoQuickmark"
+statustext="&EditWindow_StatusTextGotoQuickmark;"
+tiptext="&EditWindow_TooltipGotoQuickmark;"></button>
+<listdropdown command="Bookmarks" id="Toolbar_Bookmark"
+image="imageBookmark" sorted="true"
+statustext="&EditWindow_StatusTextBookmark;"
+tiptext="&EditWindow_TooltipBookmark;" title="&GoToBookmarkTitle;">
+</listdropdown>
+<listdropdown command="InsertElement" id="Toolbar_InsertElement"
+image="imageInsertMarkup" sorted="true"
+statustext="&EditWindow_StatusTextInsertElement;"
+tiptext="&EditWindow_TooltipInsertElement;" title="&InsertElementTitle;"
+withdraw="true"></listdropdown>
+<separator id="Toolbar1_separator3"
+command="comment Toolbar1_separator3"/>
+<button command="InsertTable" id="Toolbar_InsertTable"
+image="imageInsertTable" statustext="&EditWindow_StatusTextInsertTable;"
+tiptext="&EditWindow_TooltipInsertTable;"></button>
+<button command="InsertGraphic" id="Toolbar_InsertGraphic"
+image="imageInsertGraphic"
+statustext="&EditWindow_StatusTextInsertGraphic;"
+tiptext="&EditWindow_TooltipInsertGraphic;"></button>
+<button command="InsertEquation" id="Toolbar_Equation"
+image="imageInsertEquation"
+statustext="&EditWindow_StatusTextInsertEquation;"
+tiptext="&EditWindow_TooltipInsertEquation;"></button>
+<button command="ZoomUp" id="Toolbar1X_FontSizeGrow"
+image="imageFontSizeGrow"
+statustext="&EditWindow_StatusTextFontSizeGrow;"
+tiptext="&EditWindow_TooltipFontSizeGrow;" withdraw="true"></button>
+<button command="ZoomDown" id="Toolbar1X_FontSizeShrink"
+image="imageFontSizeShrink"
+statustext="&EditWindow_StatusTextFontSizeShrink;"
+tiptext="&EditWindow_TooltipFontSizeShrink;" withdraw="true"></button>
+<separator/>
+<button command="ToggleDocmap" id="Toolbar_Docmap" image="imageDocmap"
+statustext="&EditWindow_StatusTextDocmap;"
+tiptext="&EditWindow_TooltipDocmap;"></button>
+<button command="SyncOtherPane" id="Toolbar_SyncViews"
+image="imageSyncViews" statustext="&EditWindow_StatusTextSyncViews;"
+tiptext="&EditWindow_TooltipSyncViews;"></button>
+<button command="ToggleFrameSplitLeft" id="Toolbar_SplitWindowHoriz"
+image="imageSplitWindowHoriz"
+statustext="&EditWindow_StatusTextSplitWindowLeftRight;"
+tiptext="&EditWindow_TooltipSplitWindowLeftRight;"></button>
+<button command="ToggleFrameSplitBelow" id="Toolbar_SplitWindowVert"
+image="imageSplitWindowVert"
+statustext="&EditWindow_StatusTextSplitWindowTopBottom;"
+tiptext="&EditWindow_TooltipSplitWindowTopBottom;"></button>
+<button command="ShowDitaRM" id="Toolbar_ShowDitaRM"
+image="imageShowDitaRM" statustext="&EditWindow_StatusTextShowDitaRM;"
+tiptext="&EditWindow_TooltipShowDitaRM;" withdraw="true"></button>
+</toolbar>
+<!-- ==================================================================== -->
+<toolbar id="toolbar2" name="&ToolbarMarkup;" x="0" y="25"><?Pub Dtl?>
+<listdropdown command="InsertMarkup" id="Toolbar_InsertMarkup"
+image="imageInsertMarkup" sorted="true"
+statustext="&EditWindow_StatusTextInsertMarkup;"
+tiptext="&EditWindow_TooltipInsertMarkup;" title="&InsertMarkupTitle;">
+</listdropdown>
+<button command="ModifyAttributes" id="Toolbar_ModifyAttributes"
+image="imageModifyAttributes"
+statustext="&EditWindow_StatusTextModifyAttributes;"
+tiptext="&EditWindow_TooltipModifyAttributes;"></button>
+<button command="UpdateElementProfile" id="Toolbar_SetProfile"
+image="imageProfile" statustext="&EditWindow_StatusTextProfile;"
+tiptext="&EditWindow_TooltipProfile;" withdraw="true"></button>
+<separator/>
+<button command="ChangeMarkup" id="Toolbar_ChangeMarkup"
+image="imageChangeMarkup"
+statustext="&EditWindow_StatusTextChangeMarkup;"
+tiptext="&EditWindow_TooltipChangeMarkup;"></button>
+<button command="DeleteMarkup" id="Toolbar_DeleteMarkup"
+image="imageDeleteMarkup"
+statustext="&EditWindow_StatusTextDeleteMarkup;"
+tiptext="&EditWindow_TooltipDeleteMarkup;"></button>
+<separator/>
+<button command="CheckCompleteness" id="Toolbar_CheckCompleteness"
+image="imageCheckCompleteness"
+statustext="&EditWindow_StatusTextCheckCompleteness;"
+tiptext="&EditWindow_TooltipCheckCompleteness;"></button>
+<separator/>
+<listdropdown command="InsertSymbol" id="Toolbar_InsertCharEntity"
+image="imageInsertSymbol" sorted="true"
+statustext="&EditWindow_StatusTextInsertSymbol;"
+tiptext="&EditWindow_TooltipInsertSymbol;" title="&InsertSymbolTitle;">
+</listdropdown>
+<listdropdown command="TextEntities" id="Toolbar_InsertTextEntity"
+image="imageInsertTextEntity" sorted="true"
+statustext="&EditWindow_StatusTextInsertTextEntity;"
+tiptext="&EditWindow_TooltipInsertTextEntity;"
+title="&InsertTextEntityTitle;"></listdropdown>
+<listdropdown command="FileEntities" id="Toolbar_InsertFileEntity"
+image="imageInsertFileEntity" sorted="true"
+statustext="&EditWindow_StatusTextInsertFileEntity;"
+tiptext="&EditWindow_TooltipInsertFileEntity;"
+title="&InsertFileEntityTitle;"></listdropdown>
+<separator/>
+<button command="SelectElementContent" id="Toolbar_SelectElement"
+image="imageSelectElement"
+statustext="&EditWindow_StatusTextSelectElement;"
+tiptext="&EditWindow_TooltipSelectElement;"></button>
+<button command="FindSelection" id="Toolbar_FindSelection"
+image="imageFindSelection"
+statustext="&EditWindow_StatusTextFindSelection;"
+tiptext="&EditWindow_TooltipFindSelection;"></button>
+<separator/>
+<button command="LinkTool" id="Toolbar_Link" image="imageLink"
+statustext="&EditWindow_StatusTextLink;"
+tiptext="&EditWindow_TooltipLink;"></button>
+<button command="TargetTool" id="Toolbar_Target" image="imageTarget"
+statustext="&EditWindow_StatusTextTarget;"
+tiptext="&EditWindow_TooltipTarget;"></button>
+<button command="InsertKeyReference" id="Toolbar_InsertKeyRef"
+image="imageInsertKeyRef" statustext="&EditWindow_StatusTextInsertKeyRef;"
+tiptext="&EditWindow_TooltipInsertKeyRef;" withdraw="true"></button>
+<button command="InsertGeneratedID" id="Toolbar_GenerateID"
+image="imageGenerateID" statustext="&EditWindow_StatusTextGenerateID;"
+tiptext="&EditWindow_TooltipGenerateID;" withdraw="true"></button>
+<separator/>
+<listdropdown command="CollapseExpand" id="Toolbar_CollapseExpand"
+image="imageCollapseExpand" sorted="true"
+statustext="&EditWindow_StatusTextCollapseExpand;"
+tiptext="&EditWindow_TooltipCollapseExpand;"
+title="&CollapseExpandTitle;"></listdropdown>
+<separator/>
+<button command="ShowGentext" id="Toolbar_UpdateGenText"
+image="imageUpdateGenText"
+statustext="&EditWindow_StatusTextUpdateGenText;"
+tiptext="&EditWindow_TooltipUpdateGenText;"></button>
+<button command="ToggleTagDisplay" id="Toolbar_TagDisplay"
+image="imageTagDisplay" statustext="&EditWindow_StatusTextTagDisplay;"
+tiptext="&EditWindow_TooltipTagDisplay;"></button>
+<separator/>
+<button command="ZoomUp" id="Toolbar_FontSizeGrow"
+image="imageFontSizeGrow"
+statustext="&EditWindow_StatusTextFontSizeGrow2;"
+tiptext="&EditWindow_TooltipFontSizeGrow2;"></button>
+<button command="ZoomDown" id="Toolbar_FontSizeShrink"
+image="imageFontSizeShrink"
+statustext="&EditWindow_StatusTextFontSizeShrink2;"
+tiptext="&EditWindow_TooltipFontSizeShrink2;"></button>
+</toolbar>
+<!-- ==================================================================== -->
+<toolbar id="toolbar3" name="&ToolbarTable;" x="0" y="50"><?Pub Dtl?>
+<button command="TableInsertRowBelow" id="Toolbar_InsertRowBelow"
+image="imageInsertRowBelow"
+statustext="&EditWindow_StatusTextInsertRowBelow;"
+tiptext="&EditWindow_TooltipInsertRowBelow;"></button>
+<button command="TableInsertRow" id="Toolbar_InsertRowAbove"
+image="imageInsertRowAbove"
+statustext="&EditWindow_StatusTextInsertRowAbove;"
+tiptext="&EditWindow_TooltipInsertRowAbove;"></button>
+<button command="TableInsertColumnRight" id="Toolbar_InsertColumnRight"
+image="imageInsertColumnRight"
+statustext="&EditWindow_StatusTextInsertColumnRight;"
+tiptext="&EditWindow_TooltipInsertColumnRight;"></button>
+<button command="TableInsertColumn" id="Toolbar_InsertColumnLeft"
+image="imageInsertColumnLeft"
+statustext="&EditWindow_StatusTextInsertColumnLeft;"
+tiptext="&EditWindow_TooltipInsertColumnLeft;"></button>
+<button command="TableInsertCellRight" id="Toolbar_InsertCellRight"
+image="imageInsertColumnRight"
+statustext="&EditWindow_StatusTextInsertCellRight;"
+tiptext="&EditWindow_TooltipInsertCellRight;" withdraw="true"></button>
+<button command="TableInsertCell" id="Toolbar_InsertCellLeft"
+image="imageInsertColumnLeft"
+statustext="&EditWindow_StatusTextInsertCellLeft;"
+tiptext="&EditWindow_TooltipInsertCellLeft;" withdraw="true"></button>
+<button command="TableDeleteRow" id="Toolbar_DeleteRow"
+image="imageDeleteRow" statustext="&EditWindow_StatusTextDeleteRow;"
+tiptext="&EditWindow_TooltipDeleteRow;"></button>
+<button command="TableDeleteColumn" id="Toolbar_DeleteColumn"
+image="imageDeleteColumn"
+statustext="&EditWindow_StatusTextDeleteColumn;"
+tiptext="&EditWindow_TooltipDeleteColumn;"></button>
+<button command="TableDeleteCells" id="Toolbar_DeleteCell"
+image="imageDeleteColumn" statustext="&EditWindow_StatusTextDeleteCell;"
+tiptext="&EditWindow_TooltipDeleteCell;" withdraw="true"></button>
+<separator id="Toolbar3_separator1"
+command="comment Toolbar3_separator1"/>
+<button command="TableSpanCells" id="Toolbar_Span" image="imageSpan"
+statustext="&EditWindow_StatusTextSpan;"
+tiptext="&EditWindow_TooltipSpan;"></button>
+<button command="TableUnspanCells" id="Toolbar_Unspan"
+image="imageUnspan" statustext="&EditWindow_StatusTextUnspan;"
+tiptext="&EditWindow_TooltipUnspan;"></button>
+<separator id="Toolbar3_separator2"
+command="comment Toolbar3_separator2"/>
+<button command="TopAlign" id="Toolbar_ModifyValignTop"
+image="imageModifyValignTop"
+statustext="&EditWindow_StatusTextModifyValignTop;"
+tiptext="&EditWindow_TooltipModifyValignTop;"></button>
+<button command="CenterAlign" id="Toolbar_ModifyValignCentered"
+image="imageModifyValignCentered"
+statustext="&EditWindow_StatusTextModifyValignCentered;"
+tiptext="&EditWindow_TooltipModifyValignCentered;"></button>
+<button command="BottomAlign" id="Toolbar_ModifyValignBottom"
+image="imageModifyValignBottom"
+statustext="&EditWindow_StatusTextModifyValignBottom;"
+tiptext="&EditWindow_TooltipModifyValignBottom;"></button>
+<separator id="Toolbar3_separator3"
+command="comment Toolbar3_separator3"/>
+<button command="LeftAlign" id="Toolbar_ModifyHalignLeft"
+image="imageModifyHalignLeft"
+statustext="&EditWindow_StatusTextModifyHalignLeft;"
+tiptext="&EditWindow_TooltipModifyHalignLeft;"></button>
+<button command="CenterHAlign" id="Toolbar_ModifyHalignCentered"
+image="imageModifyHalignCentered"
+statustext="&EditWindow_StatusTextModifyHalignCentered;"
+tiptext="&EditWindow_TooltipModifyHalignCentered;"></button>
+<button command="RightAlign" id="Toolbar_ModifyHalignRight"
+image="imageModifyHalignRight"
+statustext="&EditWindow_StatusTextModifyHalignRight;"
+tiptext="&EditWindow_TooltipModifyHalignRight;"></button>
+<button command="JustifyCell" id="Toolbar_ModifyHalignJustify"
+image="imageModifyHalignJustify"
+statustext="&EditWindow_StatusTextModifyHalignJustify;"
+tiptext="&EditWindow_TooltipModifyHalignJustify;"></button>
+<separator id="Toolbar3_separator4"
+command="comment Toolbar3_separator4"/>
+<button command="ToggleTableTagDisplay" id="Toolbar_TableTagDisplay"
+image="imageTableTagDisplay"
+statustext="&EditWindow_StatusTextTableTagDisplay;"
+tiptext="&EditWindow_TooltipTableTagDisplay;"></button>
+<separator id="Toolbar3_separator5"
+command="comment Toolbar3_separator5"/>
+<button command="TableBorders" id="Toolbar_ModifySegmentsDlg"
+image="imageTableBorders"
+statustext="&EditWindow_StatusTextTableBorders;"
+tiptext="&EditWindow_TooltipTableBorders;"></button>
+<separator id="Toolbar3_separator6"
+command="comment Toolbar3_separator6"/>
+<button command="TableCellFont" id="Toolbar_ModifyFont"
+image="imageModifyFont" statustext="&EditWindow_StatusTextModifyFont;"
+tiptext="&EditWindow_TooltipModifyFont;"></button>
+<separator id="Toolbar3_separator7"
+command="comment Toolbar3_separator7"/>
+<colordropdown command="TableCellShade" id="Toolbar_CellShade"
+image="imageCellShade" statustext="&EditWindow_StatusTextCellShade;"
+tiptext="&EditWindow_TooltipCellShade;"></colordropdown>
+</toolbar>
+<!-- ==================================================================== -->
+<toolbar id="toolbar4" name="&ToolbarApplication;" x="0" y="75"><?Pub Dtl?>
+<combobox id="_Toolbar_ParentElement" resize="none"
+statustext="&EditWindow_StatusTextParentElement;"
+tiptext="&EditWindow_TooltipParentElement;" width="95"></combobox><?Pub Caret -2?>
+<combobox id="_Toolbar_CurrentElement" resize="none"
+statustext="&EditWindow_StatusTextCurrentElement;"
+tiptext="&EditWindow_TooltipCurrentElement;" width="95"></combobox>
+<separator id="Toolbar4_separator1"
+command="comment Toolbar4_separator1"/>
+<checkbox command="Bold" id="Toolbar_Bold" image="imageBold"
+statustext="&EditWindow_StatusTextBold;"
+tiptext="&EditWindow_TooltipBold;"></checkbox>
+<checkbox command="Italic" id="Toolbar_Italic" image="imageItalic"
+statustext="&EditWindow_StatusTextItalic;"
+tiptext="&EditWindow_TooltipItalic;"></checkbox>
+<checkbox command="Underline" id="Toolbar_Underline"
+image="imageUnderline" statustext="&EditWindow_StatusTextUnderline;"
+tiptext="&EditWindow_TooltipUnderline;"></checkbox>
+<separator id="Toolbar4_separator2"
+command="comment Toolbar4_separator2"/>
+<checkbox command="NumericList" id="Toolbar_NumericList"
+image="imageNumericList" statustext="&EditWindow_StatusTextNumericList;"
+tiptext="&EditWindow_TooltipNumericList;"></checkbox>
+<checkbox command="BulletedList" id="Toolbar_BulletList"
+image="imageBulletList" statustext="&EditWindow_StatusTextBulletList;"
+tiptext="&EditWindow_TooltipBulletList;"></checkbox>
+<separator id="Toolbar4_separator3"
+command="comment Toolbar4_separator3"/>
+<button command="PromoteListItem" id="Toolbar_PromoteItem"
+image="imageLeftArrow" statustext="&EditWindow_StatusTextPromoteItem;"
+tiptext="&EditWindow_TooltipPromoteItem;"></button>
+<button command="DemoteListItem" hidden="true" id="Toolbar_DemoteItem"
+image="imageRightArrow" statustext="&EditWindow_StatusTextDemoteItem;"
+tiptext="&EditWindow_TooltipDemoteItem;"></button>
+<separator id="Toolbar4_separator4"
+command="comment Toolbar4_separator3"/>
+<listdropdown command="InsertDivision" id="_Toolbar_Division"
+image="imageDivision" sorted="true"
+statustext="&EditWindow_StatusTextDivision;"
+tiptext="&EditWindow_TooltipDivision;"></listdropdown>
+<button command="InsertParagraph" id="Toolbar_Paragraph"
+image="imageParagraph" statustext="&EditWindow_StatusTextParagraph;"
+tiptext="&EditWindow_TooltipParagraph;"></button>
+<button command="InsertAlternative" id="Toolbar_Alternative"
+image="imageAlt" statustext="Make Alternative"
+tiptext="Make Alternative"></button>
+<button command="InsertOptional" id="Toolbar_Optional"
+image="imageOpt" statustext="Make Optional"
+tiptext="Make Optional"></button>
+<button command="InsertInsert" id="Toolbar_Insert"
+image="imageIns" statustext="Make Insert Text"
+tiptext="Make Insert Text"></button>
+<separator id="Toolbar1_separator1"
+command="comment Toolbar1_separator1"/>
+<button command="InsertParty" id="Toolbar_Party"
+image="imageParty" statustext="Insert Party Term"
+tiptext="Insert Party Term"></button>
+<button command="InsertDocTerm" id="Toolbar_DocTerm"
+image="imageDocTerm" statustext="Insert Term"
+tiptext="Insert Term"></button>
+<button  width="80" command="InsertPhrase" id="Toolbar_Phrase"
+image="imagePhrase" statustext="Insert Phrase"
+tiptext="Insert Tag Template"></button>
+ 
+ <button  width="80" command="ToggleDN" id="Toolbar_Toggle_DNs"
+  image="imageToggleDN" statustext="Toggle Drafting Notes"
+  tiptext="Toggle Drafting Notes"></button>
+ 
+ <button  width="18" command="Linkcheck" id="Toolbar_Link_Check"
+  image="imageLinkcheck" statustext="Open Link Check Tool"
+  tiptext="Open Link Check Tool"></button>
+ 
+ <button  width="80" command="FindReplaceRule" id="Toolbar_FindReplaceRule"
+image="imageFindReplaceRule" statustext="Find and Replace Rules"
+tiptext="Find and Replace Rules"></button>
+</toolbar>
+
+
+<!-- ==================================================================== -->
+<toolbar dock="none" id="toolbarMacro" name="&ToolbarMacro;"
+withdraw="true" x="540" y="125"><?Pub Dtl?>
+<button command="ToolsMacro" id="Toolbar_RunMacro" image="imageRunMacro"
+tiptext="&EditWindow_TooltipRunMacro;" withdraw="true"></button>
+<button command="ToolsRecordMacro" id="Toolbar_RecordMacro"
+image="imageRecordMacro" tiptext="&EditWindow_TooltipRecordMacro;"
+withdraw="true"></button>
+<button command="ToolsRecordMacroStop" id="Toolbar_StopRecorder"
+image="imageStopRecorder" tiptext="&EditWindow_TooltipStopRecorder;">
+</button>
+<checkbox command="PauseRecorder" id="Toolbar_PauseRecorder"
+image="imagePauseRecorder" tiptext="&EditWindow_TooltipPauseRecorder;">
+</checkbox>
+<button command="CancelRecording" id="Toolbar_CancelRecording"
+image="imageCancelRecording"
+tiptext="&EditWindow_TooltipCancelRecording;"></button>
+</toolbar>
+<!-- ==================================================================== -->
+<!-- hidden toolbar with some extra buttons to get menu images -->
+<toolbar name="ExtraImages" withdraw="true" x="0" y="100">
+<button command="EditDelete" id="Toolbar_Delete" image="imageDelete"
+statustext="&EditWindow_StatusTextDelete;"
+tiptext="&EditWindow_TooltipDelete;"></button>
+</toolbar>
+</toolbargroup>
+</window>

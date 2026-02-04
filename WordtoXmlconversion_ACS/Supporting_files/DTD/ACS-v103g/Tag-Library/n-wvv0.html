@@ -1,0 +1,105 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: List Item</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;list-item&gt;</h1>
+         <h1 class="elementname">List Item</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">One item in an ordinary list, sometimes prefixed with a number, bullet, etc. Prefix
+            characters
+            (letters, numbers, alphanumeric combinations) are part of the data, held in the <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a> element. If a bulleted
+            list is desired, the <a href="n-bxh0.html"><span class="attrname">Type of List</span></a> of "bullet" can be set on <a href="n-kxv0.html"><span class="elementtag">&lt;list&gt;</span></a> and a bullet is <strong>generated</strong> on display for each <span class="elementtag">&lt;list-item&gt;</span>. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">
+            </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">
+            For <a href="n-kxv0.html"><span class="elementtag">&lt;list&gt;</span></a> with <a href="n-bxh0.html"><span class="attrname">Type of List</span></a> of "bullet", a bullet is generated for the contents of each <span class="elementtag">&lt;list-item&gt;</span>, followed by space. For <a href="n-kxv0.html"><span class="elementtag">&lt;list&gt;</span></a> with <a href="n-bxh0.html"><span class="attrname">Type of List</span></a> of "labeled" (default value), a <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a> should be provided for each <span class="elementtag">&lt;list-item&gt;</span>, containing the sequence designator and any desired punctuation; a space will be
+            generated following the label. For <a href="n-kxv0.html"><span class="elementtag">&lt;list&gt;</span></a> with <a href="n-bxh0.html"><span class="attrname">Type of List</span></a> of "simple", no label should be supplied and no text will be generated.
+            </p>
+         <br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT list-item (label?, (%just-para.class; |
+%list.class;)+ ) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-y5v0.html"><span class="elementname">Label of a Figure, Reference, Etc.</span></a> <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a>, zero or one</li>
+                  <li>One or more of any of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ata0.html"><span class="elementname">Definition List</span></a> <a href="n-ata0.html"><span class="elementtag">&lt;def-list&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-kxv0.html"><span class="elementname">List</span></a> <a href="n-kxv0.html"><span class="elementtag">&lt;list&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-kxv0.html"><span class="elementtag">&lt;list&gt;</span></a> <a href="n-kxv0.html"><span class="elementname">List</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...
+&lt;p&gt;The preferred arrangement for manuscripts of full Articles is as follows:
+&lt;list list-type="bullet"&gt;
+<strong><span class="focus">&lt;list-item&gt;&lt;p&gt;Title Page&lt;/p&gt;&lt;/list-item&gt;</span></strong>
+<strong><span class="focus">&lt;list-item&gt;&lt;p&gt;Abstract&lt;/p&gt;&lt;/list-item&gt;</span></strong>
+<strong><span class="focus">&lt;list-item&gt;&lt;p&gt;Introduction&lt;/p&gt;&lt;/list-item&gt;</span></strong>
+<strong><span class="focus">&lt;list-item&gt;&lt;p&gt;Experimental Section&lt;/p&gt;&lt;/list-item&gt;</span></strong>
+...&lt;/list&gt;
+&lt;/p&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">list.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

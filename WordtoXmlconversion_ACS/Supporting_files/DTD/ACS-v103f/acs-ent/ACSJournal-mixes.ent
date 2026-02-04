@@ -1,0 +1,71 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD Customize Mixes Module            -->
+<!--  VERSION:   1.01                                              -->
+<!--  DATE:      August 2006                                       -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD Customize Mixes Module v1.01 20060801//EN"
+Delivered as file "ACSJournal-mixes.ent"                           -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD of the ACS XML DTD Suite          -->
+<!--                                                               -->
+<!-- PURPOSE:    Declares over-ride values for the default element -->
+<!--             mixes in the Suite. These over-rides are specific -->
+<!--             to the ACS Journal DTD.                           -->
+<!--                                                               -->
+<!--             Note: Since PEs must be declared before they      -->
+<!--             are used, this module must be called before the   -->
+<!--             default mixes modules (%default-mixes;)           -->
+<!--                                                               -->
+<!-- CONTAINS:   1) PEs that define the element mixes to be        -->
+<!--                over-ridden                                    -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+                                                v1.01 (2006-08-01)
+2.  Module name changed from "ACSjournal-mixes.ent" 
+    to "ACSJournal-mixes.ent"
+
+1.  Updated version number, date, and formal public identifier 
+    for module to "v1.01 20060801".
+                                                                   -->
+                                                    
+
+<!-- ============================================================= -->
+<!--                    OVER-RIDE INLINE MIXES                     -->
+<!-- ============================================================= -->
+                                                    
+
+<!-- ============================================================= -->
+<!--                    OVER-RIDE STRUCTURAL  MIXES                -->
+<!-- ============================================================= -->
+
+
+<!-- ================== End ACS Journal DTD Mixes Customiz. ====== -->

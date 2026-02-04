@@ -1,0 +1,154 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Processing Metadata</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;processing-meta&gt;</h1>
+         <h1 class="elementname">Processing Metadata</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Metadata used internally by ACS for document processing such as production.
+            This material is not generally considered part of the article (document).</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">(1) Check for presence only of a msc-type codes attribute in processing Metadata -
+            Actual code
+            not valid at this point (Check).</p>
+         
+         <p class="para">(2) If msc-sub-type is present it needs to be valid for that journal.</p>
+         
+         <p class="para">(3) Delivery: Manuscript Type msc_type is required.</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-anh0.html"><span class="attrtag">msc-priority</span></a> <a href="n-anh0.html"><span class="attrname">Manuscript Processing Priority</span></a></h5>
+         <h5 class="header"><a href="n-qnh0.html"><span class="attrtag">msc-subtype</span></a> <a href="n-qnh0.html"><span class="attrname">Manuscript Subtype</span></a></h5>
+         <h5 class="header"><a href="n-n6h0.html"><span class="attrtag">msc-type</span></a> <a href="n-n6h0.html"><span class="attrname">Manuscript Type</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT processing-meta %processing-meta-model;
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-vcu0.html"><span class="elementname">Document Identifier</span></a> <a href="n-vcu0.html"><span class="elementtag">&lt;document-id&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-2gu0.html"><span class="elementname">Document Type Name</span></a> <a href="n-2gu0.html"><span class="elementtag">&lt;document-type-name&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-jvu0.html"><span class="elementname">Document Subtype Name</span></a> <a href="n-jvu0.html"><span class="elementtag">&lt;document-subtype-name&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-hfg0.html"><span class="elementname">Title Group</span></a> <a href="n-hfg0.html"><span class="elementtag">&lt;title-group&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-qrv0.html"><span class="elementname">Meta Page Graphic</span></a> <a href="n-qrv0.html"><span class="elementtag">&lt;meta-page-graphic&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-96g0.html"><span class="elementname">ToC Category</span></a> <a href="n-96g0.html"><span class="elementtag">&lt;toc-category&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-zig0.html"><span class="elementname">ToC Topic</span></a> <a href="n-zig0.html"><span class="elementtag">&lt;toc-topic&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-t4t0.html"><span class="elementname">Production Flags</span></a> <a href="n-t4t0.html"><span class="elementtag">&lt;production-flags&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-akt0.html"><span class="elementname">Special Processing Requests</span></a> <a href="n-akt0.html"><span class="elementtag">&lt;processing-alerts&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-6830.html"><span class="elementname">Byline</span></a> <a href="n-6830.html"><span class="elementtag">&lt;byline&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-y5e0.html"><span class="elementname">Signature Block</span></a> <a href="n-y5e0.html"><span class="elementtag">&lt;sig-block&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-zew0.html"><span class="elementname">Funding Information</span></a> <a href="n-zew0.html"><span class="elementtag">&lt;funding-info&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-u3w0.html"><span class="elementname">Facility Information</span></a> <a href="n-u3w0.html"><span class="elementtag">&lt;facility-info&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-h3t0.html"><span class="elementname">Processing Relationships</span></a> <a href="n-h3t0.html"><span class="elementtag">&lt;processing-relationships&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-hp80.html"><span class="elementname">Custom Metadata Group</span></a> <a href="n-hp80.html"><span class="elementtag">&lt;custom-meta-group&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a> <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-qjv0.html"><span class="elementtag">&lt;metadata&gt;</span></a> <a href="n-qjv0.html"><span class="elementname">Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;je&lt;/journal-id&gt;
+&lt;journal-title&gt;Journal of Chemical &amp;amp; Engineering Data&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;J. Chem. Eng. Data&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;0021-9568&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;1520-5134&lt;/issn&gt;
+&lt;coden&gt;jceaax&lt;/coden&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/jced"&gt;pubs.acs.org/jced&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.jced.5b00240&lt;/doi&gt;
+&lt;document-title&gt;Solubility of Hexane in aqueous solutions of 
+methyldiethanolamine (MDEA)&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+&lt;history&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;12&lt;/day&gt;&lt;month&gt;03&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;date date-type="accepted"&gt;&lt;day&gt;29&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;
+&lt;permissions open-access="no"&gt;
+&lt;copyright-holder&gt;American Chemical Society&lt;/copyright-holder&gt;
+&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;
+&lt;abstract&gt;&lt;p&gt;This paper presents new experimental solubility data of...MDEA.&lt;/p&gt;&lt;/abstract&gt;
+&lt;abstract-graphic href="je-2015-00240m_0006.tif" id="abs1"&gt;&lt;/abstract-graphic&gt;
+&lt;toc-graphic href="je-2015-00240m_0005.tif" id="tgr1"&gt;&lt;/toc-graphic&gt;
+&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+<strong><span class="focus">&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;je5b00240&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;je-2015-00240m&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="je-2015-00240m_0012.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles" si-avail="yes"&gt;&lt;/production-flags&gt;
+&lt;/processing-meta&gt;</span></strong>
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">journal-processing.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

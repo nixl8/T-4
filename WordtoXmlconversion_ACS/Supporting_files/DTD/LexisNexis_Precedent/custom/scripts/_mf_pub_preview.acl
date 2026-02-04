@@ -1,0 +1,87 @@
+package _mf_pub_preview;
+require pub_preview;
+
+function mathml::is_mathml_doctype() {};
+function mathml::normalize_graphics() {};
+
+function pub_preview::process(msgwin=current_window()) {
+  local savedoc = current_doc();
+  local save_filelist;
+  local retcode = 1;
+
+  # Make sure feature is initialized
+  if ( catch(init_feature(_feature::FEATURE_PRINTPUBLISHING), 1) )
+  {
+      response( main::ERROR );
+      return 0;
+  }
+
+  # If this is a DITA map document, let comp_dvi do all the work
+  if ( doc_type_dita( current_doc() ) == 2 ) {
+    local rc = pub_preview::previewLocal( current_doc() );
+    return rc;
+  }
+  
+  if (xsl) {
+    epicutil::msg(agettext("Applying XSL stylesheet..."), msgwin);
+
+    # XSL stylesheets need to be preprocessed...
+    # added 'screen' parameter (Eduardo Tabacman, eduardot@dessci.com, 11/2002)
+    pubdoc = compose::profiled_transform_to_xslfo(current_doc(), \
+		stylesheet_path, g_selProfile, "screen");
+    if (pubdoc < 0)  {
+      epicutil::msg( agettext( "Publish Failed."));
+      pubfile = "";
+      pubdoc = 0;
+        return 0;
+    }
+
+    current_doc(pubdoc);
+    set modified=off;
+
+    save_ops = option("overlaypagenumbers");
+    set overlaypagenumbers=off;
+  }
+  else
+  {
+    current_doc(pubdoc);
+
+    epicutil::msg( agettext( "Selecting preview stylesheet..."), msgwin);
+
+	# SPR 1244979. If the printstylesheet is already set to the specified
+	# stylesheet, then there is no need to reset it. Doing this causes
+	# FOSI editor panels to be closed.
+	local curPath = doc_get(current_doc(),'printstylesheet')
+	if (!paths_equal(curPath, stylesheet_path)) {
+	    execute("set printstylesheet='" . stylesheet_path . "'");
+	    if (main::status != 0) {
+    	  response( varsub (agettext ('Could not select the stylesheet ($stylesheet_path), formatting may be incorrect.')));
+	    }
+	    # if we are pocessing a document with embedded MathML, we need to replace
+	    # the markup with hi-res graphics before doing the FOSI composition
+	    # (Robert Miner, robertm@dessci.com, 10/28/2002)
+	    if (mathml::is_mathml_doctype()) {
+	      mathml::normalize_graphics(current_doc(),"screen");
+	    }
+    }
+  }
+
+  # Run the formatting engine on the instance.
+  epicutil::msg( agettext( "Preparing to preview document..."), msgwin);
+  retcode = pub_preview::format(pubdoc, savedoc, xsl);
+
+  # Restore current doc, and set the message
+  current_doc(savedoc);
+  epicutil::msg( agettext( "Previewing document"), msgwin); # LOCALIZE
+
+  # If a vdoc was used (as is the case for profiling or xsl) closing
+  # the original doc won't close the vdoc or the preview window.
+  # So we will put the doc and vdoc in an associative array so that
+  # vdoc is closed when doc is closed.
+  if (savedoc != pubdoc) {
+    pubdoc_list[savedoc] = pubdoc;
+    local result=doc_add_callback(savedoc, 'destroy', 'pub_preview::previewdoc_destroy_callback');
+  }
+
+  return retcode;
+}

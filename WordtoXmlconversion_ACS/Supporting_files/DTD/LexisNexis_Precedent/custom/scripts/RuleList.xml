@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rulelist id="1">
+    <!--ruledetails>
+        <rulename>Convert Straight quote marks to Smart Quotes</rulename>
+        <ruleid>0</ruleid>
+        <searchstring>NA</searchstring>
+        <replacestring>NA</replacestring>
+	<functionname>convertStraightQuoteToSmart</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace Double Quote marks with Single Quote marks</rulename>
+        <ruleid>1</ruleid>
+        <searchstring>NA</searchstring>
+        <replacestring>NA</replacestring>
+	<functionname>convertDoubleQuoteToSingle</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace Single quote marks with Double Quote Marks</rulename>
+        <ruleid>2</ruleid>
+        <searchstring>NA</searchstring>
+        <replacestring>NA</replacestring>
+	<functionname>convertSingleQuoteToDouble</functionname>
+    </ruledetails-->
+    <ruledetails>
+        <rulename>Replace Double Spaces with single space</rulename>
+        <ruleid>3</ruleid>
+        <searchstring> [ ]+</searchstring>
+        <replacestring> </replacestring>
+	<functionname>replaceDoubleSpace</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Remove Space before full stop except Ellipses( ...)</rulename>
+        <ruleid>4</ruleid>
+        <searchstring>[ ]+\\.</searchstring>
+        <replacestring>.</replacestring>
+	<functionname>removeSpaceBeforeFullStop</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Remove Space before comma</rulename>
+        <ruleid>5</ruleid>
+        <searchstring>[ ]+,</searchstring>
+        <replacestring>,</replacestring>
+	<functionname>removeSpaceBeforeComma</functionname>
+	</ruledetails>
+    <ruledetails>
+        <rulename>Remove Space before semi colon</rulename>
+        <ruleid>6</ruleid>
+        <searchstring>[ ]+\\;</searchstring>
+        <replacestring>;</replacestring>
+	<functionname>removeSpaceBeforeSemicolon</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Remove Space before colon</rulename>
+        <ruleid>7</ruleid>
+        <searchstring>[ ]+:</searchstring>
+        <replacestring>:</replacestring>
+	<functionname>removeSpaceBeforeColon</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Remove Space after opening bracket</rulename>
+        <ruleid>8</ruleid>
+        <searchstring>NA</searchstring>
+        <replacestring>NA</replacestring>
+	<functionname>removeSpaceAfterOpeningBracket</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Remove Space before closing bracket</rulename>
+        <ruleid>9</ruleid>
+        <searchstring>[ ]+\\)</searchstring>
+        <replacestring>)</replacestring>
+	<functionname>removeSpaceBeforeClosingBracket</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Remove Space after opening quote mark</rulename>
+        <ruleid>10</ruleid>
+        <searchstring>NA</searchstring>
+        <replacestring>NA</replacestring>
+	<functionname>spaceAfterOPeningQuote</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Remove Space before closing quote mark</rulename>
+        <ruleid>11</ruleid>
+        <searchstring>NA</searchstring>
+        <replacestring>NA</replacestring>
+	<functionname>spaceBeforeClosingQuote</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace Hyphen between range of numbers with En-dash</rulename>
+        <ruleid>12</ruleid>
+        <searchstring>NA</searchstring>
+        <replacestring>NA</replacestring>
+	<functionname>replaceHyphenToEnDashInNumbers</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace Em-dash between range of numbers with En-dash</rulename>
+        <ruleid>13</ruleid>
+        <searchstring>NA</searchstring>
+        <replacestring>NA</replacestring>
+	<functionname>replaceEmDashWithEnDash</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace county court to County Court</rulename>
+        <ruleid>14</ruleid>
+        <searchstring>county court</searchstring>
+        <replacestring>County Court</replacestring>
+	<functionname>replaceCountyCourt</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace magistrates court to magistrates' court </rulename>
+        <ruleid>15</ruleid>
+        <searchstring>magistrates court</searchstring>
+        <replacestring>magistrates' court</replacestring>
+	<functionname>replaceMagistratesCourt</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace e.g. with eg</rulename>
+        <ruleid>16</ruleid>
+        <searchstring>e.g.</searchstring>
+        <replacestring>eg</replacestring>
+	<functionname>replaceEg</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace i.e. with ie</rulename>
+        <ruleid>17</ruleid>
+        <searchstring>i.e.</searchstring>
+        <replacestring>ie</replacestring>
+	<functionname>replaceIe</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace member state with Member State (exception member states)</rulename>
+        <ruleid>18</ruleid>
+        <searchstring>member state</searchstring>
+        <replacestring>Member State</replacestring>
+	<functionname>replaceMemberState</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Remove http:// within the document</rulename>
+        <ruleid>19</ruleid>
+        <searchstring>http://</searchstring>
+        <replacestring></replacestring>
+	<functionname>removeHttp</functionname>
+    </ruledetails>
+    <ruledetails>
+        <rulename>Replace Full stop followed by a full stop with Single Full Stop(exception ellipses)</rulename>
+        <ruleid>20</ruleid>
+        <searchstring>..</searchstring>
+        <replacestring>.</replacestring>
+	<functionname>removeFullStop</functionname>
+    </ruledetails>
+	<housedetail>
+			<housename>All Rules</housename>
+			<houserules>3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20</houserules>		
+	</housedetail>
+	<housedetail>
+			<housename>Precedent House List</housename>
+			<houserules>3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20</houserules>		
+	</housedetail>
+	<housedetail>
+			<housename>Another House List</housename>
+			<houserules>3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20</houserules>		
+	</housedetail>   
+</rulelist>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

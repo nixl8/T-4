@@ -1,0 +1,633 @@
+#
+# crossref_manage_dlg.acl (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+# Author John Morin - 14/06/2016
+#
+# Updates Precedents to fixup cross references - user interaction
+
+package crossref_manage_dlg;
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+autoload _xmldlg::getDialog()           _xmldlg;
+autoload _xmldlg::processDialog()       _xmldlg;
+
+source crossref_utils
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+global CLOSE = "CloseButton";
+global REFRESH = "RefreshButton";
+global XREF_TREE = "ClauseTree";
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+
+function window_notify(win, dlgitem, event, data, appdata){};
+function control_clicked_callback(win, dlgitem, event, data, appdata){};
+function close_dialog(win){};
+function hookup_dialog_widgets(win){};
+function load_dialog(title){};
+function launch_dialog(){};
+function populate_dialog(win){};
+function populate_tree_top_level(win){};
+function populate_tree_sub_level(win){};
+function reverse_levels(win){};
+
+###
+# window_notify
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: Handles the windows notifications
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function window_notify(win, dlgitem, event, data, appdata)
+{
+	if (event == 'WINDOW_FOCUSED')
+	{
+		
+	}
+}
+
+###
+# close_dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: close the specified dialog window
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS: None
+#
+# 
+function close_dialog(win)
+{
+	# want the window to be destroyed
+	window_destroy(win);
+	return -1;
+}
+
+###
+# Button pressed callback
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: The popup callback for controls on screen. 
+#
+#  RETURNS: 0
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function control_clicked_callback(win, dlgitem, event, data, appdata)
+{
+	# Get the appdata of the selected tree node
+	local selected_oid = dlgitem_get_selected_appdata(win, XREF_TREE);
+
+	if (index(selected_oid,"#")>0)
+	{
+		# This is a clause tree node, get the oid - the bit before the '#'
+		selected_oid = substr(selected_oid, 1, index(selected_oid,"#")-1);
+	}
+
+	if (event == "ITEM_CHANGED")
+	{
+		# User requests to close the dialog
+		if (dlgitem == CLOSE)
+		{
+			# user requested to close the dialog
+			close_dialog(win);	
+		}
+
+		# User requests to refresh the dialog
+		if (dlgitem == REFRESH)
+		{
+			# user requested to close the dialog
+			populate_dialog(win);	
+		}
+
+		# User has clicked on the tree control
+		if (dlgitem == XREF_TREE)
+		{
+			if (selected_oid != '')
+			{
+				# Find the oid in the document and scroll to it
+				oid_select(selected_oid,1,1,1);
+				scroll_to_oid(selected_oid);
+			}
+		}
+	}
+
+	return 0;
+}
+
+###
+# Populate dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Populates the reference type dropdown list
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function populate_dialog(win)
+{
+	populate_tree_top_level(win);
+	populate_tree_sub_level(win);
+	reverse_levels(win);
+}
+
+###
+# Hooks for dialog widgets
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Add the hooks for the buttons and widgets for the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function hookup_dialog_widgets(win) 
+{
+	# hookup the link buttons
+	dlgitem_add_callback(win, CLOSE, "crossref_manage_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, REFRESH, "crossref_manage_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, XREF_TREE, "crossref_manage_dlg::control_clicked_callback");
+}
+
+###
+# load dialog
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: The main function to load the popup dialog. This uses standard XUI.
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function load_dialog(title)
+{
+
+	# Load dialog docked on the right hand side
+	local win;
+
+    if(win > 0)
+	{
+		window_activate(win);
+	}
+	else
+	{
+		# Load the XML doc containing the dialog description and create a
+		# dialog from it.  The doc will be deleted when the window is deleted.
+		local xuidlgdocpath = get_custom_dir() . "\\dialogs\\crossref_manage.xml";
+
+		local xuidoc = doc_open(xuidlgdocpath, 0x002);
+
+		win = window_create('xui', 0x10, xuidoc);
+
+		# If creation of dialog succeeded, init it.
+		if (win >= 0)
+		{
+			# Show the dialog
+			hookup_dialog_widgets(win);
+			window_show(win, 1);
+		}
+		else
+		{
+			error("Error: Find - failed to load dialog.")
+		}
+	}
+
+	# Done - return the window
+    return win;
+}
+
+###
+# launch dialog
+#  
+#
+#  PARAMETERS: Nothing
+#
+#  DESCRIPTION: MAIN Internal function to load and launch the following three dialogs:
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+# 
+function launch_dialog()
+{
+	# Re-read Config file for the menu items..
+
+    local win = load_dialog("Manage Cross References");
+    if (win <= 0) 
+	{
+        error("Could not open the panel.\n" . main::ERROR);
+        return;
+    }
+
+    populate_dialog(win);
+	dlgitem_set(win, MANAGE, "ACTIVE", 0);
+
+   _xmldlg::processDialog(win, 'crossref_manage_dlg::window_notify');
+}
+
+###
+# populate_tree_top_level
+#  
+#
+#  PARAMETERS: win - the dialog window
+#
+#  DESCRIPTION: Creates the top level (clauses) of the tree control
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function populate_tree_top_level(win)
+{
+	# Arrays to hold the clause oids and clause ids of the first level items
+	local clause_arr[];
+	local clause_id_arr[];
+
+	# Set up the xpath and retrieve the clause text
+	oid_xpath_nodeset(oid_root(current_doc()), clause_arr, "/lnb-prec:precedent/lnb-prec:body//lnb-prec:clause-group[not(@number-type='line') and not(@number-type='disc') and not(@number-type='none') and not(@number-type='manual')]/lnb-prec:clause/*[1]/lnb-prec:text[1]")
+
+	# For each clause in the array
+	for (i=count(clause_arr);i>0;i--)
+	{
+		# Go to the clause text
+		goto_oid(clause_arr[i]);
+		# Move up to the parent clause element
+		goto_oid(oid_parent(oid_parent(oid_current_tag(current_doc()))));
+		# Get the gentext - the clause number
+		clause_id = oid_attr(oid_current_tag(current_doc()), "id");
+		if (clause_id == "")
+		{
+			clause_id_arr[i] = "";
+		}
+		else
+		{
+			clause_id_arr[i] = clause_id;
+		}
+	}
+
+	# Go to the root of the tree control
+	top_list_tag = dlgitem_get_listtag(win, XREF_TREE);
+
+	# For each clause in the arrya
+	for (i=1;i<count(clause_arr)+1;i++)
+	{
+		# Create a sub tree node and set it's label to the clause number
+		dlgitem_insert_list_at(win, top_list_tag, i, crossref_utils::getGentextText(clause_arr[i]));
+		# Go to the sub tree node
+		sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, top_list_tag, i);
+		# Set its appdata to the oid of the clause + # as a delimiter plus the clause_id
+		dlgitem_set(win, sub_list_tag, "APPDATA", clause_arr[i] . "#" . clause_id_arr[i]);
+	}
+
+	# Delete the arrays used so they won't interfere with a future search
+	delete(clause_arr);
+	delete(clause_arr_id);
+}
+
+###
+# populate_tree_sub_level
+#  
+#
+#  PARAMETERS: win - the dialog window
+#
+#  DESCRIPTION: Creates the sub level (possible references to clauses) of the tree control
+#    This function employs work arounds that provide functionality that the ACL seems incapable of providing:
+#    1. Valid, but not simple, regular expressions cause error messages so that:
+#		[c|C]lause 1\.2(?![\.][0-9]) while valid as a regex will cause an error message.
+#    2. The match, match_length, match_result and match_start all do not seem to function as the documentation
+#       describes, or the documentation is incorrect.
+#	 3. ACL does not seem to be able to interpret nested and/or combined logical expressions, i.e. those using "and" and "or" (&& and || in ACL), so that:
+#       if ((some_var in some_array == 1) && ((another_var in some_array == 1) || (a == b))) will not work even when parenthesis are used as shown.
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function populate_tree_sub_level(win)
+{
+	# Arrays to hold the clause oids and references to them of the second level items
+	local clause_arr[];
+	local ref_arr[];
+
+	# Array used as part of the work around for item 3 in the description above
+	# An array of numbers from 0 to 9
+	split("0 1 2 3 4 5 6 7 8 9", num_arr);
+
+	# Get the treenode element in the dialog xml file
+	top_list_tag = dlgitem_get_listtag(win, XREF_TREE);
+
+	# For each clause treenode in the tree control, starting from the end and working back becuse we will be deleting any treenodes where no references are found
+	tree_list_count = dlgitem_get_list_count(win, top_list_tag);
+	for (i=tree_list_count;i>0;i--)
+	{
+		# Got to the clause
+		# Get the clause number from the treenode, e.g. 1.1
+		sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, top_list_tag, i);
+
+		clause_label = dlgitem_get(win, sub_list_tag, "TITLE");
+		# Get the appdata from the treenode - this contains the oid and the clause id
+		appdata = dlgitem_get(win, sub_list_tag, "APPDATA");
+		# Get the clause id
+		clause_id = substr(appdata, index(appdata, "#")+1, length(appdata));
+
+		# Find any mentions "clause" or "Clause" in the precedent xml document, don't include drafting notes or any mention of a clause that is followed by an xref that references that clause
+		# Set up the search strings
+		contains_str_lc = "clause " . clause_label;
+		contains_str_uc = "Clause " . clause_label;
+		# Set up the xpath
+		xpath = "//lnb-prec:text[not(ancestor::lnb-prec:inclusion)][contains(.,'" . contains_str_lc . "') or contains(.,'" . contains_str_uc . "')][not(lnb-prec:xref[@id-ref='" . clause_id . "'])]";
+
+		# Get all the text containing references from the precedent xml document
+		oid_xpath_nodeset(oid_root(current_doc()), ref_arr, xpath);
+
+		# If no references to the clause were found
+		if (count(ref_arr) == 0)
+		{
+			# Delete the clause treenode from the tree control
+			dlgitem_remove_list_at(win, top_list_tag, i);
+		}
+		else
+		{
+			# References have been found. For each reference found.
+			# The contents of this for loop uses work arounds for items 1,2 and 3 in the description above.
+			for (n=count(ref_arr);n>0;n--)
+			{
+				# Save the text contining the reference.
+				display_string = oid_content(ref_arr[n], 0x80);
+				# Create an uppercase version of the text to simplify text matching
+				content = toupper(display_string);
+				# Set up the search string - work around
+				search_string = "CLAUSE " . clause_label;
+
+				# While the search sting is found in the text
+				while (index(content, search_string)>0)
+				{
+					# Get the first character after the found string - work around
+					char_one = substr(content, index(content, search_string)+length(search_string)+1, 1);
+					# Get the second character after the found string - work around
+					char_two = substr(content, index(content, search_string)+length(search_string)+2, 1);
+					# Assign numeric variables to the results of above
+					one = (char_one in num_arr) + 1;
+					two = (char_two in num_arr) + 1;
+
+					# Check to see if the first character after the found string is a "." - work around
+					if (char_one == ".")
+					{
+						dot = 1;
+					}
+					else
+					{
+						dot = 0;
+					}
+
+					# Add the reuslts together - work around for item 3 in the description above
+					result = one+two+dot;
+					# If result is less than 3 we have an exact match to the clause we are looking for, add a child treenode containing the text to the clause treenode
+					if (result < 3)
+					{
+						dlgitem_insert_list_at(win, sub_list_tag, n, display_string);
+						sub_sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, sub_list_tag, n, 1);
+						dlgitem_set(win, sub_sub_list_tag, "APPDATA", ref_arr[n]);
+					}
+					# Chop everything off the beginning of the text up to and including the reference we just dealt with
+					content = substr(content, index(content, search_string) + length(search_string) + 1, length(content));
+				}
+			}
+			# If no references to the clause were found
+			if (dlgitem_get_list_count(win, sub_list_tag) == 0)
+			{
+				# Delete the clause treenode from the tree control
+				dlgitem_remove_list_at(win, top_list_tag, i);
+			}
+		}
+	}
+
+	# Delete the arrays used so they won't interfere with a future search
+	delete(clause_arr);
+	delete(ref_arr);
+}
+
+###
+# reverse_levels
+#  
+#
+#  PARAMETERS:  win - the dialog window
+#
+#  DESCRIPTION: Swaps the top levels and first sub levels of the tree 
+#  so that each xref candidate is listed at the top level 
+#  with each possible clause at the first sub level
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: John Morin
+#
+#  REVISIONS:None
+#
+# 
+function reverse_levels(win)
+{
+	# Arrays to hold the appdata and titles of the second level items
+	local ref_appdata_arr[];
+	local ref_title_arr[];
+
+	# Get the tree control list tag
+	top_list_tag = dlgitem_get_listtag(win, XREF_TREE);
+
+	# Get the count of items in the first level
+	top_list_count = dlgitem_get_list_count(win, top_list_tag);
+
+	# Go through the first level items and get a unique list of second level items
+	for (i=1;i<top_list_count+1;i++)
+	{
+		# Get the first level item list tag
+		sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, top_list_tag, i);
+
+		# Get the second level items for the above first level item
+		sub_list_count = dlgitem_get_list_count(win, sub_list_tag);
+
+		# Go through the second level items and add the appdata and title to the arrays if they are not already present
+		for (n=1;n<sub_list_count+1;n++)
+		{
+			# Get the second level item appdata
+			sub_sub_list_appdata = dlgitem_get_appdata_at(win, sub_list_tag, n);
+
+			# Get the second level item list tag
+			sub_sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, sub_list_tag, n);
+
+			# Check if the appdata is in the array
+			local found = 0;
+			for (x=1;x<count(ref_appdata_arr)+1;x++)
+			{
+				if (ref_appdata_arr[x] == sub_sub_list_appdata)
+				{
+					# appdata is in the array
+					found = 1;
+				}
+			}
+
+			if (found == 0)
+			{	
+				# appdata is not in the array. Add the appdata and title to the arrays.
+				ref_appdata_arr[count(ref_appdata_arr)+1] = sub_sub_list_appdata;
+				ref_title_arr[count(ref_title_arr)+1] = dlgitem_get(win, sub_sub_list_tag, "TITLE");
+			} 
+		}
+	}
+
+	# Add the array items to the tree control below the existing tree
+	for (i=1;i<count(ref_appdata_arr)+1;i++)
+	{
+		# Create a new first level tree item at the end of the tree
+		dlgitem_get_sublisttag(win, XREF_TREE, top_list_tag, top_list_count+i);
+
+		# Set the appdata for the new tree item
+		dlgitem_set_appdata_at(win, top_list_tag, top_list_count+i, ref_appdata_arr[i]);
+
+		# Get the index of the new tree item
+		temp_top_list_count = dlgitem_get_list_count(win, top_list_tag);
+
+		# Get the list tag of the new tree item
+		sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, top_list_tag, temp_top_list_count);
+
+		# Set the title of the new list item
+		dlgitem_set(win, sub_list_tag, "TITLE", ref_title_arr[i]);
+	}
+
+	# Move the existing first level tree items to the second level of the new first level tree items
+	# Empty the two arrays for the appdata and titles of the second level items
+	delete(ref_appdata_arr);
+	delete(ref_title_arr);
+
+	# Get the new first level list count
+	new_top_list_count = dlgitem_get_list_count(win, top_list_tag);
+
+	for (i=top_list_count+1;i<new_top_list_count+1;i++)
+	{
+		# Get the list tag for the newly added list item
+		new_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, top_list_tag, i);
+
+		# Get the appdata for the newly added list item
+		new_list_tag_appdata = dlgitem_get_appdata_at(win, top_list_tag, i);
+
+		# Go through the original list and find the items to add to each item in the new list
+		for (n=1;n<top_list_count+1;n++)
+		{
+			# Get the list tag of the old list item
+			sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, top_list_tag, n);
+
+			# Get the appdata of the old list item
+			sub_list_tag_appdata = dlgitem_get_appdata_at(win, top_list_tag, n);
+
+			# Get the title of the old list item
+			sub_list_title = dlgitem_get(win, sub_list_tag, "TITLE");
+
+			# Get the second level items for the above first level item
+			sub_list_count = dlgitem_get_list_count(win, sub_list_tag);
+			
+			# go through the sub list items of the old list items to find which new list item to add the old list item to
+			for (x=1;x<sub_list_count+1;x++)
+			{
+
+				# Get the list tag of the sub list item
+				sub_sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, sub_list_tag, x);
+
+				# Get the appdata of the sub list item
+				sub_sub_list_tag_appdata = dlgitem_get_appdata_at(win, sub_list_tag, x);
+
+				# If the appdata of the sub list item matches the appdata of the new list item add the old list item as a child of the new list item
+				if (sub_sub_list_tag_appdata == new_list_tag_appdata)
+				{
+					# Create a new second level tree item at the end of the tree
+					new_list_tag_count = dlgitem_get_list_count(win, new_list_tag);
+					new_sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, new_list_tag, new_list_tag_count+1);
+
+					# Set the appdata for the new tree item
+					dlgitem_set_appdata_at(win, new_list_tag, new_list_tag_count+1, sub_list_tag_appdata);
+
+					# Get the index of the new tree item
+					new_list_count = dlgitem_get_list_count(win, new_list_tag);
+
+					# Get the list tag of the new tree item
+					new_sub_list_tag = dlgitem_get_sublisttag(win, XREF_TREE, new_list_tag, new_list_count);
+
+					# Set the title of the new list item
+					dlgitem_set(win, new_sub_list_tag, "TITLE", sub_list_title);
+				}
+			}	
+		}
+	}
+
+	# Remove the original list
+	for (i=top_list_count;i>0;i--)
+	{
+		dlgitem_remove_list_at(win, top_list_tag, i);
+	}
+}

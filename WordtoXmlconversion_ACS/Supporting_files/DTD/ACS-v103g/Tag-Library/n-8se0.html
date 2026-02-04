@@ -1,0 +1,96 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Speech</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;speech&gt;</h1>
+         <h1 class="elementname">Speech</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">One exchange in a real or imaginary conversation between two or more entities, for
+            example,
+            between a an interviewer and the person being interviewed, between a nurse or doctor
+            and a patient,
+            between a person and a computer, etc. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Speeches are modeled as a full paragraph, even if what is spoken is only a few words.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-2yy0.html"><span class="attrtag">speaker-role</span></a> <a href="n-2yy0.html"><span class="attrname">Speaker Role</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT speech (speaker?, (%just-para.class;)+ )
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-wwe0.html"><span class="elementname">Speaker</span></a> <a href="n-wwe0.html"><span class="elementtag">&lt;speaker&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>, one or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ep20.html"><span class="elementtag">&lt;app&gt;</span></a> <a href="n-ep20.html"><span class="elementname">Appendix</span></a>; <a href="n-8yc0.html"><span class="elementtag">&lt;body&gt;</span></a> <a href="n-8yc0.html"><span class="elementname">Body of the Document</span></a>; <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a> <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a>; <a href="n-qt30.html"><span class="elementtag">&lt;change-desc&gt;</span></a> <a href="n-qt30.html"><span class="elementname">Description of Change</span></a>; <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a> <a href="n-zf30.html"><span class="elementname">Chart</span></a>; <a href="n-dqa0.html"><span class="elementtag">&lt;disp-quote&gt;</span></a> <a href="n-dqa0.html"><span class="elementname">Quote, Displayed</span></a>; <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a> <a href="n-e8w0.html"><span class="elementname">Figure</span></a>; <a href="n-q340.html"><span class="elementtag">&lt;named-content&gt;</span></a> <a href="n-q340.html"><span class="elementname">Named Special (Subject) Content</span></a>; <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a> <a href="n-9440.html"><span class="elementname">Notes</span></a>; <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> <a href="n-8z40.html"><span class="elementname">Paragraph</span></a>; <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a> <a href="n-p670.html"><span class="elementname">Scheme</span></a>; <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a> <a href="n-jy70.html"><span class="elementname">Section</span></a>; <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a> <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a>; <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a> <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...
+&lt;p&gt;The participants understood the purpose of their peer
+response groups to be finding mistakes or problems in each
+other&amp;rsquo;s essays. ...Clara, one of the Chinese-speakers,
+explains why she no longer believes the initial positive comments:
+<strong><span class="focus">&lt;speech&gt;
+&lt;speaker&gt;S&lt;/speaker&gt;
+&lt;p&gt;I think Aeenoy start this way. I think she always do
+this way, like say some good thing first. And then I know
+the bad thing is coming.&lt;/p&gt;
+&lt;/speech&gt;</span></strong>
+<strong><span class="focus">&lt;speech&gt;
+&lt;speaker&gt;I&lt;/speaker&gt;
+&lt;p&gt;So, why doe she do that?&lt;/p&gt;
+&lt;/speech&gt;</span></strong>
+<strong><span class="focus">&lt;speech&gt;
+&lt;speaker&gt;S&lt;/speaker&gt;
+&lt;p&gt;I think it gives somebody self-esteem ...&lt;/p&gt;&lt;/speech&gt;</span></strong>
+&lt;/p&gt;...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">para.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

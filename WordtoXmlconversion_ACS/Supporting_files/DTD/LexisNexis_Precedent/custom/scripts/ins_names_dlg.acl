@@ -1,0 +1,398 @@
+#
+# ins_names_dlg.acl (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+# Author John Morin - 14/06/2016
+#
+# Updates Precedents to fixup Insert Fields - user interaction
+
+package ins_names_dlg;
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+autoload _xmldlg::getDialog()           _xmldlg;
+autoload _xmldlg::processDialog()       _xmldlg;
+
+source ins_names_update_dlg
+
+source ins_type_update;
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+global CLOSE = "CloseButton";
+global MANAGE = "ManageButton";
+global REFRESH = "RefreshButton";
+global COMMIT = "CommitButton";
+global FIELDS = "Fields";
+global FIELD_TABLE = "FieldTable";
+global GLOBAL_FIELD_ARR[]; # hold all insert fields
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+
+function control_clicked_callback(win, dlgitem, event, data, appdata){};
+function close_dialog(win){};
+function hookup_dialog_widgets(win){};
+function load_dialog(title){};
+function launch_dialog(){};
+function populate_dialog(win){};
+function update_buttons(win){};
+function window_notify(win, dlgitem, event, data, appdata){};
+
+###
+# close_dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: close the specified dialog window
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS: None
+#
+# 
+function close_dialog(win)
+{
+	# want the window to be destroyed
+	dlgitem_set($win, MANAGE, "ACTIVE", 0);
+	window_destroy(win);
+	return -1;
+}
+
+###
+# Button pressed callback
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: The popup callback for controls on screen. 
+#
+#  RETURNS: 0
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function control_clicked_callback(win, dlgitem, event, data, appdata)
+{	
+
+	if (event == "ITEM_CHANGED")
+	{
+		update_buttons(win);
+
+		# Get the oid from the hidden column 1 to allow the document to scroll to the field
+		local selected_oid = dlgitem_get_table_cell_at(win, FIELD_TABLE, dlgitem_get_table_selection(win, dlgitem), 1);
+		
+		# What is selected in the table
+		local selected_rows_data[];
+
+		# User requests to add/change field values
+		if (dlgitem == MANAGE)
+		{
+			if (dlgitem_get_table_selection(win, FIELD_TABLE, selected_rows) > 0)
+			{
+				ret = dlgitem_get_select_array(win, FIELD_TABLE, selected_rows_arr);
+				
+				if (ret == 1)
+				{
+					# user request update ins_names_table_dialog and current document
+					#response(selected_rows_data[]);
+					ins_names_update_dlg::launch_dialog(win);
+				}
+				update_buttons(win);
+			}
+		}
+
+		# User requests to apply the changes to the document
+		if (dlgitem == COMMIT)
+		{
+			for ($i=1;$i<dlgitem_get_table_row_count(win, "FieldTable")+1;$i++)
+			{
+				goto_oid(dlgitem_get_table_cell_at(win, "FieldTable",$i, 1));
+				if (dlgitem_get_table_cell_at(win, "FieldTable",$i, 4) != "")
+				{
+					modify_attr("name",dlgitem_get_table_cell_at(win, "FieldTable",$i, 4),current_doc());				
+				}
+				else
+				{
+					oid_delete_attr(dlgitem_get_table_cell_at(win, "FieldTable",$i, 1),"name");
+				}
+				if (dlgitem_get_table_cell_at(win, "FieldTable",$i, 3) != "")
+				{
+					modify_attr("type",dlgitem_get_table_cell_at(win, "FieldTable",$i, 3),current_doc());
+				}
+				else
+				{
+					oid_delete_attr(dlgitem_get_table_cell_at(win, "FieldTable",$i, 1),"type");
+				}
+				if (dlgitem_get_table_cell_at(win, "FieldTable",$i, 5) != "")
+				{
+					modify_attr("action",dlgitem_get_table_cell_at(win, "FieldTable",$i, 5),current_doc());
+				}
+				else
+				{
+					oid_delete_attr(dlgitem_get_table_cell_at(win, "FieldTable",$i, 1),"action");
+				}
+			}
+		}
+
+		# User requests to Refresh the dialog
+		if (dlgitem == REFRESH)
+		{
+			# user requested to refresh the dialog
+				    populate_dialog(win);
+					dlgitem_set($win, MANAGE, "ACTIVE", 0);
+					update_buttons(win);
+					_xmldlg::processDialog(win, 'ins_names_dlg::window_notify');
+		}
+
+		# User requests to close the dialog
+		if (dlgitem == CLOSE)
+		{
+			# user requested to close the dialog
+			close_dialog(win);
+		}
+
+		# User has clicked on the table
+		if (dlgitem == FIELD_TABLE)
+		{
+			if (selected_oid != '')
+			{
+				# Find the oid in the document and scroll to it
+				oid_select(selected_oid,1,1,1);
+				scroll_to_oid(selected_oid);
+			}
+			update_buttons(win);
+		}
+	}
+
+	return 0;
+}
+
+###
+# Populate dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Populates the reference type dropdown list
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function populate_dialog(win)
+{
+    # fill the terms listbox with defined terms
+	local arr[];
+
+	# Get all the fields in the document
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:field[not(@alt-key) and not(@opt-key) and not(@type='alt') and not(@type='opt')]")
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		GLOBAL_FIELD_ARR[i] = oid_content($arr[$i],0x80);
+	}
+
+	# set the number of table rows to the number of fields in the document
+	dlgitem_set_table_row_count(win, FIELD_TABLE,count(GLOBAL_FIELD_ARR));
+
+	# Fill in the rows of the table with the field data
+	for (i=1;i<count(GLOBAL_FIELD_ARR)+1;i++)
+	{
+		dlgitem_set_table_cell_at(win, FIELD_TABLE, i, 1, $arr[i]);
+		dlgitem_set_table_cell_at(win, FIELD_TABLE, i, 2, GLOBAL_FIELD_ARR[i]);
+		dlgitem_set_table_cell_at(win, FIELD_TABLE, i, 3, oid_attr($arr[i],"type"));
+		dlgitem_set_table_cell_at(win, FIELD_TABLE, i, 4, oid_attr($arr[i],"name"));
+		dlgitem_set_table_cell_at(win, FIELD_TABLE, i, 5, oid_attr($arr[i],"action"));
+	}
+	
+	dlgitem_set($win, MANAGE, "ACTIVE", 0);;
+	update_buttons($win);
+}
+
+###
+# Hooks for dialog widgets
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Add the hooks for the buttons and widgets for the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function hookup_dialog_widgets(win) 
+{
+	# hookup the link buttons
+	dlgitem_add_callback(win, MANAGE, "ins_names_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, COMMIT, "ins_names_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, REFRESH, "ins_names_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, CLOSE, "ins_names_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, FIELD_TABLE, "ins_names_dlg::control_clicked_callback");
+}
+
+###
+# load dialog
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: The main function to load the popup dialog. This uses standard XUI.
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function load_dialog(title)
+{
+	# Load dialog docked on the right hand side
+	local win;
+
+    if(win > 0){
+			window_activate(win);  
+		}else{
+			# Load the XML doc containing the dialog description and create a
+			# dialog from it.  The doc will be deleted when the window is deleted.
+			local xuidlgdocpath = get_custom_dir() . "\\dialogs\\ins_names.xml";
+			local xuidoc = doc_open(xuidlgdocpath);
+			win = window_create('xui', 0x10, xuidoc);
+		
+			# If creation of dialog succeeded, init it.
+			if (win >= 0)
+			{
+				# Show the dialog
+				hookup_dialog_widgets(win);
+				window_show(win, 1);
+			}else{
+				error("Error: Find - failed to load dialog.")
+			}
+		}
+
+   # Done - return the window
+   return win;
+
+}
+
+###
+# launch dialog
+#  
+#
+#  PARAMETERS: Nothing
+#
+#  DESCRIPTION: MAIN Internal function to load and launch the following three dialogs:
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+# 
+function launch_dialog()
+{
+	# Re-read Config file for the menu items..
+	ins_type_update::fixup_fields();
+    local win = load_dialog("Manage Fields");
+    if (win <= 0) 
+	{
+        error("Could not open the panel.\n" . main::ERROR);
+        return;
+    }
+
+    populate_dialog(win);
+	dlgitem_set($win, MANAGE, "ACTIVE", 0);
+	update_buttons(win);
+
+   _xmldlg::processDialog(win, 'ins_names_dlg::window_notify');
+
+}
+
+###
+# Update Buttons
+#  
+#
+#  PARAMETERS:win
+#
+#  DESCRIPTION: Highlights and deactivates the buttons on the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:
+#
+# 
+function update_buttons(win)
+{
+	ret = dlgitem_get_select_array(win, FIELD_TABLE, selected_rows_arr);
+	if (count(selected_rows_arr) == 0)
+	{
+		# Nothing selected in the table - disable the Manage button
+		dlgitem_set($win, MANAGE, "ACTIVE", 0);
+	}
+	else
+	{
+		# Something selected in the table - enable the Manage button
+		dlgitem_set($win, MANAGE, "ACTIVE", 1);
+	}
+
+}
+
+###
+# window_notify
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: Handles the windows notifications
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function window_notify(win, dlgitem, event, data, appdata)
+{
+	if (event == 'WINDOW_FOCUSED')
+	{
+		# Nothing to do here at the moment
+	}
+}

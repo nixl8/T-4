@@ -1,0 +1,92 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Table Column Specification (OASIS Table Model)</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;colspec&gt;</h1>
+         <h1 class="elementname">Table Column Specification (OASIS Table Model)</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Specifications (including column name, alignments, indents, and separators) that direct
+            formatting of a column in a table. Column name
+            is used to indicate spans. </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Empty</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-ia60.html"><span class="attrtag">align</span></a> <a href="n-ia60.html"><span class="attrname">Horizontal Alignment (OASIS Table Model)</span></a></h5>
+         <h5 class="header"><a href="n-sy60.html"><span class="attrtag">char</span></a> <a href="n-sy60.html"><span class="attrname">Table Cell Alignment Character (OASIS Table Model)</span></a></h5>
+         <h5 class="header"><a href="n-5j60.html"><span class="attrtag">charoff</span></a> <a href="n-5j60.html"><span class="attrname">Table Character Offset (OASIS Table Model)</span></a></h5>
+         <h5 class="header"><a href="n-cz60.html"><span class="attrtag">colname</span></a> <a href="n-cz60.html"><span class="attrname">Column Name (OASIS Table Model)</span></a></h5>
+         <h5 class="header"><a href="n-bz60.html"><span class="attrtag">colnum</span></a> <a href="n-bz60.html"><span class="attrname">Column Number (OASIS Table Model)</span></a></h5>
+         <h5 class="header"><a href="n-a2d0.html"><span class="attrtag">colsep</span></a> <a href="n-a2d0.html"><span class="attrname">Column Separator (OASIS Table Model)</span></a></h5>
+         <h5 class="header"><a href="n-5cd0.html"><span class="attrtag">colwidth</span></a> <a href="n-5cd0.html"><span class="attrname">Column Width (OASIS Table Model)</span></a></h5>
+         <h5 class="header"><a href="n-wer0.html"><span class="attrtag">indent-left</span></a> <a href="n-wer0.html"><span class="attrname">Left Indent Amount - Table Cell</span></a></h5>
+         <h5 class="header"><a href="n-xfr0.html"><span class="attrtag">indent-left-style</span></a> <a href="n-xfr0.html"><span class="attrname">Left Indent Style - Table Cell</span></a></h5>
+         <h5 class="header"><a href="n-esy0.html"><span class="attrtag">rowsep</span></a> <a href="n-esy0.html"><span class="attrname">Row Separator (OASIS Table Model)</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT colspec EMPTY &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">This is an EMPTY element</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-x3g0.html"><span class="elementtag">&lt;tgroup&gt;</span></a> <a href="n-x3g0.html"><span class="elementname">Table Group (OASIS Table Model)</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...&lt;table-wrap id="t1"&gt;&lt;label&gt;1&lt;/label&gt; 
+&lt;caption&gt;&lt;title&gt;Enzyme ... [the words in the table title]&lt;/title&gt;&lt;/caption&gt;
+  &lt;table frame="none"&gt;
+  &lt;tgroup cols="10"&gt;
+    <strong><span class="focus">&lt;colspec colname="col1" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col2" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col3" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col4" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col5" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col6" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col7" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col8" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col9" align="center"/&gt;</span></strong>
+    <strong><span class="focus">&lt;colspec colname="col10" align="center"/&gt;</span></strong>
+    &lt;thead&gt;...&lt;/thead&gt;
+    &lt;tbody&gt;...&lt;/tbody&gt; 
+  &lt;/tgroup&gt;
+&lt;/table&gt;
+&lt;table-wrap-foot&gt;...&lt;/table-wrap-foot&gt;
+&lt;/table-wrap&gt;...
+
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">oasis-exchange.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,3 @@
+del log.txt
+xmlvalid.exe --dtd R.dtd ANAND.xml >> log.txt
+

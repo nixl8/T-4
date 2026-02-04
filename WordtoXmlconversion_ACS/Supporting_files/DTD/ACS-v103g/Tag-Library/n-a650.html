@@ -1,0 +1,69 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Conference Sponsor</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;conf-sponsor&gt;</h1>
+         <h1 class="elementname">Conference Sponsor</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">One organization that sponsored the conference. If more than one organization sponsored
+            the
+            conference, multiple <a href="n-a650.html"><span class="elementtag">&lt;conf-sponsor&gt;</span></a> elements should be
+            used.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT conf-sponsor (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ih50.html"><span class="elementtag">&lt;conference&gt;</span></a> <a href="n-ih50.html"><span class="elementname">Conference Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...&lt;conference&gt;
+&lt;conf-date&gt;2002&lt;/conf-date&gt;
+&lt;conf-name&gt;International Conference on Chemical Structures&lt;/conf-name&gt;
+&lt;conf-num&gt;6&lt;/conf-num&gt;
+<strong><span class="focus">&lt;conf-sponsor&gt;Division of Chemical Information of the American Chemical Society&lt;/conf-sponsor&gt;</span></strong>
+<strong><span class="focus">&lt;conf-sponsor&gt;Chemical Structure Association Trust&lt;/conf-sponsor&gt;</span></strong>
+<strong><span class="focus">&lt;conf-sponsor&gt;Chemistry-Information-Computer Division of the Society of German 
+Chemists (GDCh)&lt;/conf-sponsor&gt;</span></strong>
+&lt;/conference&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

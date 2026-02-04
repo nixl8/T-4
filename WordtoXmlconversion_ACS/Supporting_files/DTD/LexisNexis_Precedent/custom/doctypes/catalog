@@ -1,0 +1,29 @@
+PUBLIC "-//LEXISNEXIS//DTD Navigational Aid Checklists v01//EN//XML" "\\voyager\templates\DTDs\LNUK\NavAid_Checklists\KnowHow.dtd"
+
+PUBLIC "-//LEXISNEXIS//DTD Interactive Toolkit v01//EN//XML" "\\voyager\templates\DTDs\LNUK\interactive_toolkit\KnowHow.dtd"
+
+PUBLIC "-//LEXISNEXISBR//DTD KnowHowBR//XML" "\\voyager\templates\DTDs\LNBR\KnowHow\KnowHow.dtd"
+
+PUBLIC "-//LEXISNEXISBR//DTD AuthorBR//XML" "\\voyager\templates\DTDs\LNBR\AuthorBR\AuthorBR.dtd"
+
+PUBLIC "-//LEXISNEXISBR//DTD SettingsBR//XML" "\\voyager\templates\DTDs\LNBR\SettingsBR\SettingsBR.dtd"
+
+PUBLIC "-//LEXISNEXISBR//DTD HighlightsBR//XML" "\\voyager\templates\DTDs\LNBR\Highlights\Highlights.dtd"
+
+PUBLIC "-//LEXISNEXIS//DTD PLUTO v017//EN//XML" "\\voyager\Templates\DTDs\LNUK\kepler\Commentary\kepler_pluto.dtd"
+
+PUBLIC "-//LEXISNEXIS//DTD PLUTO v018//EN//XML" "\\voyager\templates\DTDs\LNUK\kepler\Commentary\v18.1\kepler_pluto.dtd"
+
+URI "http://www.lexisnexis.com/namespace/uk/kh"  "\\voyager\templates\DTDs\LNUK\KnowHow\KnowHow.dtd"
+
+URI "http://www.lexisnexis.com/namespace/uk/precedent"  "\\voyager\Templates\Schemas\KnowHow\Precedents\Precedent-Reference.xsd"
+
+URI "urn:x-lexisnexis:content:practicalguidance:mastering:globaleditorial:1" "\\voyager\Templates\Schemas\Practical_Guidance\sch_pg.xsd"
+
+URI "urn:x-lexisnexis:content:casereport:mastering:globaleditorial:1" "\\voyager\templates\Schemas\CaseReport\sch_casereport.xsd"
+
+URI "http://www.lexisnexis.com/namespace/flowchart" "\\voyager\Templates\Schemas\Flowcharts\flowcharts.xsd"
+
+URI "http://www.lexisnexis.com/namespace/uk/lnb-practicalguidance" "\\voyager\templates\DTDs\LNUK\Practical_Guidance\lnb-practicalguidance.dtd"
+
+PUBLIC "-//LEXISNEXIS//DTD Market Tracker Transaction Overview v01//EN//XML" "\\voyager\templates\DTDs\LNUK\Transaction_Overview\xhtml5-custom.dtd"

@@ -1,0 +1,54 @@
+#
+# keymap_dlg.cfg (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+
+package keymap_cfg;
+
+function switchOFFChangeTracking(){};
+function restoreChangeTracking(){};
+function insert_clause_text(){};
+function insert_block_text(){};
+###
+# Insert lnb-prec:clause/lnb-prec:block/lnb-prec:text and insert "Text"
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: Function to insert a basic clause structure on control+shift+c. This uses standard XUI.
+#
+#  RETURNS: 
+#
+#  AUTHOR: John Morin
+#
+#  REVISIONS:None
+#
+# 
+function insert_clause_text()
+{
+	insert_tag("lnb-prec:clause");
+	insert_tag("lnb-prec:block");
+	insert_tag("lnb-prec:text");
+}
+
+###
+# Insert lnb-prec:block/lnb-prec:text and insert "Text"
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: Function to insert a basic paragraph block structure on control+shift+p. This uses standard XUI.
+#
+#  RETURNS: 
+#
+#  AUTHOR: John Morin
+#
+#  REVISIONS:None
+#
+#
+function insert_block_text()
+{
+	insert_tag("lnb-prec:block");
+	insert_tag("lnb-prec:text");
+}

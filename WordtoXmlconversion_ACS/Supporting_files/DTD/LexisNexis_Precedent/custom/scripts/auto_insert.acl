@@ -1,0 +1,314 @@
+#
+# auto_insert.acl (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+# Author John Morin - 05/07/2017
+#
+# Automatically inserts markup when a specific element is selected
+
+package auto_insert;
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+# NOTE: e.g. 	XPATH_TYPES['Parties'] = "\lnb-prec:precedent\*\lnb-prec:title\*" NOTE: The slashes are the wrong way
+#				XREF_TYPES['Parties'] = "clause"  or para
+
+global MARKUP_ARR[];
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+
+function insert_tag_pg(doc, oid, win, op){};
+#function context_changed_pg(doc, entity, op){};
+function disable_attrs(doc, entity, op){};
+function read_config_file(){};
+function load_config_file(filename){};
+function populate_params_arrays(){};
+
+
+###
+# close_dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: close the specified dialog window
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS: None
+#
+# 
+#function context_changed_pg(doc, entity, op) 
+#{	
+#	if (oid_name(entity) == "pg:topicalTextComponent")	
+#	{
+#		if (oid_xpath_boolean(entity, "ancestor::pg:topicalTextComponent") == 0)
+#		{
+#			modify_attr("type","mainSection");
+#			insert_tag("pg:topicalTextComponentInformation");
+#			insert_tag("default:heading");
+#			insert_tag("default:title");	
+#		}
+#		else
+#		{
+#			modify_attr("type","subSection");
+#			insert_tag("pg:topicalTextComponentInformation");
+#			insert_tag("default:heading");
+#			insert_tag("default:title");	
+#		}
+#	}
+#	
+#	if (oid_name(entity) == "pg:topicalTextComponentInformation")	
+#	{
+#		if (oid_name(oid_forward(entity)) != "dc:identifier")
+#		{
+#			insert_tag("dc:identifier");
+#			modify_attr("meta:identifierScheme", "ECHo");
+#			RightArrowKey; repeat 2;
+#		}
+#	}
+#}
+
+# ---------------------------------------------------------------------
+# Function: load_config_file
+#
+# Description:
+#	Loads the configuration file
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function load_config_file( filename )
+{
+	# open doc
+	local doc = current_doc();
+	local config_doc=doc_open($filename, 0x001);
+	if(!config_doc) { return 0; }
+	
+	current_doc(config_doc);
+
+	# process config file contents
+	populate_params_arrays();
+	#populate_global_vars_array();
+	
+	# clean up
+	doc_close(config_doc);
+	current_doc(doc);
+	
+
+	return 1;
+}
+
+
+# ---------------------------------------------------------------------
+# Function: read_config_file
+#
+# Description:
+#	Reads the configuration file
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function read_config_file()
+{
+	if (doc_type() == 'sch_pg')
+	{	
+		local filename=find_file_in_path("auto_insert_mapping.xml", "e", dirname(package_file()))
+		
+		if( !filename || !load_config_file( "$filename" ) )
+		{
+			local msg="Error reading information from configuration file: $filename. "
+			msg .= "Expect errors running the custom application!";
+			msg .= "\n\nPlease contact your system administrator.";
+			beep; response($msg);
+		}
+	}
+	else
+	{
+		if (doc_type() == 'sch_comm')
+		{
+			local filename=find_file_in_path("auto_insert_mapping-comm.xml", "e", dirname(package_file()))
+	
+			if( !filename || !load_config_file( "$filename" ) )
+			{
+				local msg="Error reading information from configuration file: $filename. "
+				msg .= "Expect errors running the custom application!";
+				msg .= "\n\nPlease contact your system administrator.";
+				beep; response($msg);
+			}
+		}
+	}
+	  	
+	return;
+}
+
+# ---------------------------------------------------------------------
+# Function: populate_params_arrays
+#
+# Description:
+#	Reads the config file and populates the markup arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function populate_params_arrays()
+{
+	local markup_list_arr[], k;
+
+	oid_find_children(oid_null(), markup_list_arr, "markup");
+
+	for (k in markup_list_arr)
+	{
+		local name_attr = oid_attr(markup_list_arr[k], "elementname");
+		# If we have a elementname attribute then carry on.
+		if (name_attr)
+		{
+			MARKUP_ARR[ name_attr ] = trim(oid_content(markup_list_arr[k]));	
+		}
+		#response(MARKUP_ARR[name_attr]);
+	}
+
+}
+
+
+# ----------------------------------------------
+
+function disable_attrs(doc, tagname, op)
+{
+	if (tagname == "topicalTextComponent")
+		{
+		set requireattrs = off ;
+		}
+	else
+		{
+			if (tagname == "ref:link" || tagname == "default:list")
+				{
+				set addrequiredtags = off;
+				}
+			
+		}
+}
+
+function insert_tag_pg(doc, tagname, op)
+{	
+	#response(op);
+	read_config_file();
+	if (op == 2)
+	{
+		switch (tagname)
+		{
+			case "topicalTextComponent":
+			if (oid_xpath_boolean(oid_current_tag(), "ancestor::pg:topicalTextComponent") == 0)
+				{
+
+					modify_attr("type","mainSection");
+					local insert_markup = MARKUP_ARR[$tagname];
+					insert_string -markup "$insert_markup"
+				}		
+			else
+				{
+					modify_attr("type","subSection");
+					$insert_markup = MARKUP_ARR[$tagname];
+					insert_string -markup "$insert_markup"
+				}
+			set requireattrs = on ;
+			break;
+			
+			case "ref:link":
+			local insert_markup = MARKUP_ARR[$tagname];
+			insert_string -markup "$insert_markup";
+			set addrequiredtags = on;
+			break;
+			
+			case "default:listItem":
+			local insert_markup = MARKUP_ARR[$tagname];
+			insert_string -markup "$insert_markup";
+			set addrequiredtags = on;
+			break;
+			
+			default:
+			{}
+			
+		}
+
+	}
+}
+
+function insert_tag_comm(doc, tagname, op)
+{	
+	#response(op);
+	read_config_file();
+	if (op == 2)
+	{
+		switch (tagname)
+		{
+			case "topicalTextComponent":
+			if (oid_xpath_boolean(oid_current_tag(), "ancestor::comm:topicalTextComponent") == 0)
+				{
+
+					modify_attr("type","mainSection");
+					local insert_markup = MARKUP_ARR[$tagname];
+					insert_string -markup "$insert_markup"
+				}		
+			else
+				{
+					modify_attr("type","subSection");
+					$insert_markup = MARKUP_ARR[$tagname];
+					insert_string -markup "$insert_markup"
+				}
+			set requireattrs = on ;
+			break;
+			
+			case "ref:link":
+			local insert_markup = MARKUP_ARR[$tagname];
+			insert_string -markup "$insert_markup";
+			set addrequiredtags = on;
+			break;
+			
+			case "default:listItem":
+			local insert_markup = MARKUP_ARR[$tagname];
+			insert_string -markup "$insert_markup";
+			set addrequiredtags = on;
+			break;
+			
+			default:
+			{}
+			
+		}
+
+	}
+}

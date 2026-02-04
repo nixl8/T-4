@@ -1,0 +1,736 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Bibliographic Reference (Citation) Class Elements -->
+<!--  VERSION:   1.03                                              -->
+<!--  DATE:      May 2013                                          -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Bibliographic Reference (Citation) Class Elements v1.03 20130521//EN"
+Delivered as file "references.ent"                                 -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Defines the bibliographic reference elements      -->
+<!--                                                               -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Default definition of the references class     -->
+<!--             2) Parameter Entities for attribute lists         -->
+<!--             3) Models for the bibliographic reference         -->
+<!--                class elements in alphabetical order           -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+14. Added $patent-atts;                    (KR) v1.03 (2013-05-21)
+
+     =============================================================
+
+                                          (BTU) v1.02 (2006-10-31)
+13. Added "id" attribute to <acs-biochem>, <acs-titles>,
+    and <acs-no-titles> (via %acs-jrnl-citation-att;)
+
+12. Added <etal>, <doi>, <pub-id>, and <issn> to <acs-titles>, 
+    <acs-no-titles>, and <acs-biochem>. 
+
+11. Added PE %auto-numbering-atts; to <ref-list> to add all attributes
+    related to automatic numbering
+
+10. Updated version number, date, and formal public identifier 
+    for module
+
+     =============================================================
+
+                                                  v1.01 (2006-08-01)
+9. Added the <year> element to the PE %patent-elements;
+
+8. Added the <suffix> element to the content model for 
+   <acs-cite-author>
+
+7. Added the following elements to <acs-titles> and <acs-no-titles>:
+   - <note>
+   - <issue>
+   - <elocation-id>
+   - <uri>
+
+6. Added the following elements to <acs-biochem>:
+   - <note>
+   - <elocation-id>
+   - <uri>
+
+5. Added "id" attribute" (via new PE %acs-jrnl-citation-att;) to
+   the following elements:
+   - <acs-titles>
+   - <acs-no-titles>
+   - <acs-biochem>
+
+4. Created new PE %acs-jrnl-citation-att; to hold common 
+   attributes for ACS journal citations (adds "id" attribute)
+
+3. Added new attribute "auto-numbering-enabled" to <ref-list>
+   element (via %sec-numbering-att;)
+
+2. Added new attribute "auto-number" to <ref-list> element (via
+   %sec-number-att;)
+
+1. Updated version number, date, and formal public identifier 
+   for module
+                                                                  -->
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE VALUES    -->
+<!-- ============================================================= -->
+
+
+<!--         person-group-type
+                        Person-group is the container element for
+                        contributor-related information inside a
+                        bibliographic reference.
+                        Valid Types include:
+                          author - Content creators
+                          editor - Content editors
+                          guest-editor
+                                 - a content editor that has been invited 
+                                   to edit all or part of a work.
+                          inventor
+                                 - Idea, software, or machine creator
+                          assignee
+                                 - the person to whom a patent is awarded
+                          translator
+                                 - Translated the cited work from
+                                   one language into another
+                          transed
+                                 - Editor of a translated version of
+                                   a work
+                          allauthors
+                                 - used to identify a complete list 
+                                   of authors when a subset of the 
+                                   author group has been used 
+                                   elsewhere in the citation. See 
+                                   "Standard reference to a chapter 
+                                   in a book" (II.C.1) in the 
+                                   tagging examples.
+                          compiler 
+                                 - Put together a composite work
+                                   from multiple sources           -->
+<!ENTITY % person-group-types
+                       "allauthors | assignee | author | compiler |
+                        editor | guest-editor | inventor | 
+                        translator | transed"                        >
+
+                                                                   
+<!-- ============================================================= -->
+<!--                    BIBLIOGRAPHIC REFERENCE LIST ELEMENTS      -->
+<!-- ============================================================= -->
+
+
+<!--ELEM   collab       Defined in %common.ent;                    -->
+<!--ELEM   conf-date    Defined in %common.ent;                    -->
+<!--ELEM   conf-loc     Defined in %common.ent;                    -->
+<!--ELEM   conf-name    Defined in %common.ent;                    -->
+<!--ELEM   day          Defined in %common.ent;                    -->
+<!--ELEM   elocation-id Defined in %common.ent;                    -->
+<!--ELEM   email        Defined in %common.ent;                    -->
+<!--ELEM   fpage        Defined in %common.ent;                    -->
+<!--ELEM   issn         Defined in %common.ent;                    -->
+<!--ELEM   issue        Defined in %common.ent;                    -->
+<!--ELEM   lpage        Defined in %common.ent;                    -->
+<!--ELEM   month        Defined in %common.ent;                    -->
+<!--ELEM   publisher-loc      
+                        Defined in %common.ent;                    -->
+<!--ELEM   publisher-name      
+                        Defined in %common.ent;                    -->
+<!--ELEM   season       Defined in %common.ent;                    -->
+<!--ELEM   title        Defined in %common.ent;                    -->
+<!--ELEM   volume       Defined in %common.ent;                    -->
+<!--ELEM   year         Defined in %common.ent;                    -->
+
+
+<!--                    REFERENCE LIST (BIBLIOGRAPHIC REFERENCE LIST)
+                                                                   -->
+<!--                    List of references (citations) for the
+                        document.  Often called "References", 
+                        "Bibliography", or "Additional Reading". No
+                        distinction is made between lists of cited
+                        references and lists of suggested references.
+                        Remarks: The optional paragraph-level
+                        elements after the title allow for those rare
+                        cases where there is explanatory material
+                        inside the list, before the references. There
+                        may also be similar explanatory material 
+                        inside each reference group. Explanatory
+                        material preceding a citation will need to
+                        be placed inside the citation.             
+                        
+                        Living Document: If there are changes to the
+                        citations in a Living Document they are 
+                        described with a <live-change> at the 
+                        beginning of the <ref-list>. For Living 
+                        Documents, new references are added at 
+                        the end or in a new, separate reference list, 
+                        new citations will not be interleaved with 
+                        old. If the paragraph that cited a particular 
+                        reference is removed, that citation is pulled
+                        from the reference list and a note inserted 
+                        that a reference had been deleted.         -->
+<!ELEMENT  ref-list     ((%label.class;)?, title?, live-change*, 
+                         ref*)                                       >
+<!ATTLIST  ref-list
+             id         ID                                #IMPLIED
+             %auto-numbering-atts;                                   >
+
+
+<!--                    REFERENCE ITEM                             -->
+<!--                    One item in a bibliographic list, typically
+                        a citation describing a referenced work, but
+                        some journals may place notes in this list as
+                        well as citations, and some journals allow
+                        more than one citation in a reference list
+                        item (<ref>).
+                        Remarks: There are currently several different
+                        citation types available to tag cited
+                        references:
+                         acs-no-titles  
+                                   Citation enforces ACS journal 
+                                   citation style that uses no
+                                   article title (Reference Style 1)
+                         acs-titles
+                                   Citation enforces ACS journal 
+                                   citation style that uses both
+                                   an article title and a year
+                                   (Reference Style 2)
+                         acs-biochem
+                                   Citation enforces ACS journal 
+                                   citation style that uses an 
+                                   article title but no year
+                                   (Reference Style 3)
+                        For these three citation types, the interior
+                        punctuation and spacing will be generated by 
+                        a stylesheet for display or print, based on
+                        the tagging. Therefore such spaces and
+                        punctuation should not be part of the XML 
+                        data.
+                          All other citations use the <citation>
+                        model and should include all of the display
+                        punctuation and spacing.
+                          Label Usage - Although a <label> element is 
+                        allowed inside a citation as well as 
+                        inside a <ref>, the label should be used at
+                        the outer <ref> level if possible. A <label>
+                        should only be used on a <citation> when 
+                        there are multiple citations inside a 
+                        reference <ref>. Ordinarily. the <label> for 
+                        the reference should be on the reference, 
+                        not on the citation. Typical citation <labels>
+                        are differentiating letters like:
+                          <label>a)<.label>                        -->
+<!ELEMENT  ref          ((%label.class;)?, live-change*,
+                         (acs-titles | acs-no-titles | acs-biochem | 
+                          citation | note)+ )                        >
+<!--         id         Unique identifier so that citation can be
+                        referenced                                 -->
+<!ATTLIST  ref
+             id         ID                                 #IMPLIED  >
+
+
+<!--ELEM   citation     Defined in %common.ent;                    -->
+
+
+<!--                    NOTE IN A REFERENCE LIST                   -->
+<!--                    Used to tag non-citation material that 
+                        sometimes within a reference list, for 
+                        example, used to tag end note material when 
+                        such a note is placed within a reference 
+                        list.                                      -->
+<!ELEMENT  note         ((%label.class;)?, kwd-group*, 
+                         (%just-para.class;)+ )                      > 
+<!--         id         Unique identifier so that citation can be
+                        referenced                                 -->
+<!ATTLIST  note
+             id         ID                                 #IMPLIED  >
+
+
+<!-- ============================================================= -->
+<!--                    THE STRICT REFERENCE MODELS                -->
+<!-- ============================================================= -->
+
+
+<!--                    COMMON ATTRIBUTES FOR ACS JOURNAL 
+                        CITATIONS  
+             id         Unique identifier so that citation can be
+                        referenced                                 -->
+<!ENTITY %  acs-jrnl-citation-att
+             "id         ID                               #IMPLIED"  >
+
+<!ENTITY %  acs-titles-mix
+                        " note?, acs-cite-author+, 
+                         etal?, article-title?, source, year, 
+                         volume?, issue?, 
+                         ((fpage, lpage?) | elocation-id), 
+                         uri?, note?, doi?, pub-id?, issn? "        >
+
+<!--                    ACS TITLES JOURNAL CITATION                -->
+<!--                    Description of a cited article that follows a 
+                        strict internal model, enforcing the ACS 
+                        citation style that shows the article title 
+                        (which is optional in another style of 
+                        journal citations) followed by the year
+                        Remarks: For this citation type, the interior
+                        punctuation and spacing will be generated by 
+                        a stylesheet for display or print, based on
+                        the tagging. Therefore such spaces and
+                        punctuation should not be part of the XML
+                        data.                                      -->
+<!ELEMENT  acs-titles   ((%label.class;)?, %acs-titles-mix;)         >
+
+<!--         id         Unique identifier so that citation can be
+                        referenced                                 -->
+<!ATTLIST  acs-titles
+             %acs-jrnl-citation-att;                                 >
+
+
+<!--                    ACS NO-TITLES JOURNAL CITATION             -->
+<!--                    Description of a cited article that follows a 
+                        strict internal model, enforcing the ACS 
+                        citation style that uses no article title
+                        Remarks: For this citation type, the interior
+                        punctuation and spacing will be generated by 
+                        a stylesheet for display or print, based on
+                        the tagging. Therefore such spaces and
+                        punctuation should not be part of the XML
+                        data.                                      -->
+<!ELEMENT  acs-no-titles
+                        ((%label.class;)?, note?, acs-cite-author+, 
+                         etal?, source, year, volume?, issue?, 
+                         ((fpage, lpage?) | elocation-id), uri?, 
+                         note?, doi?, pub-id?, issn?)                >
+<!--         id         Unique identifier so that citation can be
+                        referenced                                 -->
+<!ATTLIST  acs-no-titles
+             %acs-jrnl-citation-att;                                 >
+
+
+<!--                    ACS BIOCHEMICAL JOURNAL CITATION           -->
+<!--                    Description of a cited article that follows a 
+                        strict internal model, enforcing the ACS 
+                        citation style that shows the year before the 
+                        article title
+                        Remarks: For this citation type, the interior
+                        punctuation and spacing will be generated by 
+                        a stylesheet for display or print, based on
+                        the tagging. Therefore such spaces and
+                        punctuation should not be part of the XML
+                        data.                                      -->
+<!ELEMENT  acs-biochem  ((%label.class;)?, note?, acs-cite-author+, 
+                         etal?, year, article-title?, source, 
+                         volume?, issue?, ((fpage, lpage?) | elocation-id),
+                         uri?, note?, doi?, pub-id?, issn?)          >
+<!--         id         Unique identifier so that citation can be
+                        referenced                                 -->
+<!ATTLIST  acs-biochem
+             %acs-jrnl-citation-att;                                 >
+
+
+<!--                    ACS CITATION AUTHOR                        -->
+<!--                    Author's name for use in the three strict
+                        citation models. Significantly simplified
+                        from the <person-group> model used to 
+                        tags authors in ordinary <citation>s, this
+                        element contains only surname, initials, and
+                        optionally suffix whereas the <person-group> 
+                        contains (potentially) other name components and
+                        affiliations.                              -->
+<!ELEMENT  acs-cite-author
+                        ((surname, initials?, suffix?) | collab)     >
+
+
+<!-- ============================================================= -->
+<!--                    BIBLIOGRAPHIC REFERENCE CLASS              -->
+<!-- ============================================================= -->
+
+
+<!--                    ACCESS DATE FOR CITED WORK                 -->
+<!--                    The date on which the work which is cited
+                        was examined. Some online resources are 
+                        changing so quickly that a citation to the 
+                        resource is not complete without the date 
+                        on which the cited resource was examined, 
+                        since a day before or a day later the 
+                        relevant material might be different.
+                        Related Elements: The related element
+                        <time-stamp> is used to record not the time 
+                        when a cited resource was examined, but the
+                        time stamp that was found on the resource
+                        when it was examined, for time-stamped
+                        resources.                                 -->
+<!ELEMENT  access-date  (#PCDATA)                                    >
+
+
+<!--                    ARTICLE TITLE                              -->
+<!--                    The title of the article in a journal
+                        being cited.                               -->
+<!ELEMENT  article-title       
+                        (#PCDATA %title-elements;)*                  >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  article-title               
+             %reference-atts;                                        >
+ 
+
+<!--                    EDITION, CITED                             -->
+<!--                    The edition number of a cited publication  -->
+<!ELEMENT  edition      (#PCDATA)                                    >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  edition               
+             %reference-atts;                                        >
+
+
+<!--                    GOVERNMENT REPORT, CITED                   -->
+<!--                    The identification information (typically the
+                        title and/or an identification number) for 
+                        a cited governmental report or other 
+                        government publication                     -->
+<!ELEMENT  gov          (#PCDATA %just-rendition;)*                  >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript    Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  gov               
+             %reference-atts;                                        >
+
+
+<!--                    ISBN                                       -->
+<!--                    International Standard Book Number         -->
+<!ELEMENT  isbn         (#PCDATA)                                    >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  isbn              
+             %reference-atts;                                        >
+
+
+<!--                    CONTENT MODEL FOR PATENT                   -->
+<!--                    The elements that may be mixed with text 
+                        inside a <patent> element 
+                        DESIGN NOTE: All inline mixes begin with an
+                        OR bar; since %just-rendition; is an 
+                        inline mix, the OR bar is already there    -->  
+<!ENTITY % patent-elements
+                        " | %db-link.class; | %ext-link.class; | 
+                         year"                                       >
+                         
+
+						 
+<!--                    PATENT NUMBER, CITED                       -->
+<!--                    The identification information (typically the
+                        patent number or number and name) for a  
+                        cited patent                               -->
+<!ELEMENT  patent       (#PCDATA %patent-elements;)*                 >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+
+<!-- Provide stub so that other models may extend the attribute list
+	 for patent elements. -->
+<!ENTITY % patent-atts	"">
+						
+<!ATTLIST  patent
+             			%patent-atts; %reference-atts;  			>
+
+
+<!--                    CONTENT MODEL FOR PERSON GROUP             -->
+<!--                    The model for a <person-group> element, so
+                        that the model may be changed to either
+                        #PCDATA or element content.                -->
+<!ENTITY % person-group-model
+                        "(#PCDATA | %aff.class; | %name.class;)*"    >
+
+
+<!--                    PERSON GROUP FOR A CITED PUBLICATION       -->
+<!--                    Wrapper element for one or more authors,
+                        editors, translators, etc. named in a cited
+                        reference. 
+                        Remarks: This is a mixed content model to
+                        allow for punctuation such as semicolons
+                        between <name>s.
+                        Remarks: Similar to the <contrib-group>
+                        element in the metadata, but could not use
+                        the same name (as this is a DTD not a schema)
+                        since the content is different.            -->
+<!ELEMENT  person-group %person-group-model;                         >
+<!--         person-group-type
+                        Person-group is the container element for
+                        contributor-related information inside a
+                        bibliographic reference.
+                        Valid Types include:
+                          author - Content creators
+                          editor - Content editors
+                          guest-editor
+                                 - a content editor that has been invited 
+                                   to edit all or part of a work.
+                          inventor
+                                 - Idea, software, or machine creator
+                          assignee
+                                 - the person to whom a patent is awarded
+                          translator
+                                 - Translated the cited work from
+                                   one language into another
+                          transed
+                                 - Editor of a translated version of
+                                   a work
+                          allauthors
+                                 - used to identify a complete list 
+                                   of authors when a subset of the 
+                                   author group has been used 
+                                   elsewhere in the citation. See 
+                                   "Standard reference to a chapter 
+                                   in a book" (II.C.1) in the 
+                                   tagging examples.
+                          compiler 
+                                 - Put together a composite work
+                                   from multiple sources      
+             added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  person-group 
+             person-group-type 
+                        (%person-group-types;)             #IMPLIED 
+             %reference-atts;                                       >
+                         
+                         
+<!--                    PUBLICATION IDENTIFIER FOR A CITED PUBLICATION
+                                                                   -->
+<!--                    The identifier of a publication such as a
+                        related journal article that is listed 
+                        within a Citation <citation> inside the
+                        bibliographic reference list <ref-list> of 
+                        a document.                                -->
+<!ELEMENT  pub-id       (#PCDATA)                                    >
+<!--         pub-id-type 
+                        The "pub-id-type" attribute of the <pub-id"
+                        element names the type of identifier,  or 
+                        the organization or system that defined this 
+                        identifier, for the identifier of a 
+                        publication that is cited in a bibliographic 
+                        reference <citation>.
+                        Valid Types include:
+                          biosis - BIOSIS bibliographic database
+                          cas    - Chemical Abstracts Service
+                          coden  - PDB/CCDC identifier
+                          isi    - Institute for Scientific 
+                                     Information
+                          pmcid  - PubMed Central identifier        
+                          pmid   - PubMed ID (see
+                                    www.ncbi.nlm.nih.gov/entrez/ )  
+             added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  pub-id  
+             pub-id-type 
+                        (%pub-id-types;)                   #IMPLIED 
+             %reference-atts;                                       >
+
+
+<!--                    SERIES                                     -->
+<!--                    Container element for any series information
+                        used in a citation. For example, within a
+                        citation to a non-journal item that spans
+                        multiple volumes, this element could contain
+                        the unique title of the entire series:
+                          <citation citation-type="book">
+                          <name>...</name> and <name>...</name>
+                          <year>1989</year>. <series>The Birds of
+                          South America</series>. <volume>1</volume>.
+                          <source>The Oscine Passerines</source>. 
+                          <publisher-name>University of Texas 
+                          Press</publisher-name>, Austin
+                          </citation>
+                                                                   -->
+<!ELEMENT  series       (#PCDATA %just-rendition;)*                  >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  series               
+             %reference-atts;                                        >
+
+
+<!--                    STANDARD, CITED                            -->
+<!--                    The identification information (typically the
+                        standard number, organization, and name) for 
+                        a cited standard, where "standard" is defined
+                        as a document produced by a recognized
+                        standards body such ISO, IEEE, OASIS, ANSI,
+                        etc.                                       -->
+<!ELEMENT  std          (#PCDATA %just-rendition;)*                  >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  std               
+             %reference-atts;                                        >
+
+
+<!--                    SOURCE                                     -->
+<!--                    Within a citation, this is the title of a
+                        journal, book, conference proceedings, etc.
+                        that is the source of the cited material.  -->
+<!ELEMENT  source       (#PCDATA | %inline-display.class; | 
+                         %inline-math.class; | %subsup.class;)*                       >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  source               
+             %reference-atts;                                        >
+
+
+<!--                    TIME STAMP FOR CITED WORK                  -->
+<!--                    Used to record any time stamp that was 
+                        found on the cited resource when it was 
+                        examined, for resources such as databases
+                        that may use a time signature to identify
+                        different versions. Note: This is not the 
+                        time when the cited resource was examined, 
+                        but rather the time it was produced,
+                        distributed, whatever milestone the resource
+                        creators chose to stamp time stamp.
+                        Related Element: <access-date> is the date 
+                        on which the cited work was examined. Some 
+                        online resources are changing so quickly 
+                        that a citation to the resource is not 
+                        complete without the date.                 -->
+<!ELEMENT  time-stamp   (#PCDATA)                                    >
+<!--         added-from Source for any text added to the citation as 
+                        an enhancement (from CrossRef et al.)
+             suppress-in-print
+                        Should this element print? Use attribute
+                        only to suppress content. Values are:
+                        "yes" = Suppress and "no" = print          
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                         superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  time-stamp               
+             %reference-atts;                                        >
+
+
+<!-- ================== End Bibliographic Class Module =========== -->

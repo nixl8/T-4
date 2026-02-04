@@ -1,0 +1,122 @@
+
+<!--
+     File mmlextra.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+-->
+
+<!ENTITY % plane1D  "AMP#38;#38;#x1D">
+
+<!ENTITY af               "AMP#x02061;" ><!--character showing function application in presentation tagging -->
+<!ENTITY aopf             "%plane1D;552;" ><!-- -->
+<!ENTITY asympeq          "AMP#x0224D;" ><!--Old ISOAMSR asymp (for HTML compatibility) -->
+<!ENTITY bopf             "%plane1D;553;" ><!-- -->
+<!ENTITY copf             "%plane1D;554;" ><!-- -->
+<!ENTITY Cross            "AMP#x02A2F;" ><!--cross or vector product -->
+<!ENTITY DD               "AMP#x02145;" ><!--D for use in differentials, e.g., within integrals -->
+<!ENTITY dd               "AMP#x02146;" ><!--d for use in differentials, e.g., within integrals -->
+<!ENTITY dopf             "%plane1D;555;" ><!-- -->
+<!ENTITY DownArrowBar     "AMP#x02913;" ><!--down arrow to bar -->
+<!ENTITY DownBreve        "AMP#x00311;" ><!--breve, inverted (non-spacing) -->
+<!ENTITY DownLeftRightVector "AMP#x02950;" ><!--left-down-right-down harpoon -->
+<!ENTITY DownLeftTeeVector "AMP#x0295E;" ><!--left-down harpoon from bar -->
+<!ENTITY DownLeftVectorBar "AMP#x02956;" ><!--left-down harpoon to bar -->
+<!ENTITY DownRightTeeVector "AMP#x0295F;" ><!--right-down harpoon from bar -->
+<!ENTITY DownRightVectorBar "AMP#x02957;" ><!--right-down harpoon to bar -->
+<!ENTITY ee               "AMP#x02147;" ><!--e use for the exponential base of the natural logarithms -->
+<!ENTITY EmptySmallSquare "AMP#x025FB;" ><!--empty small square -->
+<!ENTITY EmptyVerySmallSquare "AMP#x025AB;" ><!--empty small square -->
+<!ENTITY eopf             "%plane1D;556;" ><!-- -->
+<!ENTITY Equal            "AMP#x02A75;" ><!--two consecutive equal signs -->
+<!ENTITY FilledSmallSquare "AMP#x025FC;" ><!--filled small square -->
+<!ENTITY FilledVerySmallSquare "AMP#x025AA;" ><!--filled very small square -->
+<!ENTITY fopf             "%plane1D;557;" ><!-- -->
+<!ENTITY gopf             "%plane1D;558;" ><!-- -->
+<!ENTITY GreaterGreater   "AMP#x02AA2;" ><!--alias for GT -->
+<!ENTITY Hat              "AMP#x0005E;" ><!--circumflex accent -->
+<!ENTITY hopf             "%plane1D;559;" ><!-- -->
+<!ENTITY HorizontalLine   "AMP#x02500;" ><!--short horizontal line  -->
+<!ENTITY ic               "AMP#x02063;" ><!--short form of  &InvisibleComma; -->
+<!ENTITY ii               "AMP#x02148;" ><!--i for use as a square root of -1 -->
+<!ENTITY iopf             "%plane1D;55A;" ><!-- -->
+<!ENTITY it               "AMP#x02062;" ><!--marks multiplication when it is understood without a mark -->
+<!ENTITY jopf             "%plane1D;55B;" ><!-- -->
+<!ENTITY kopf             "%plane1D;55C;" ><!-- -->
+<!ENTITY larrb            "AMP#x021E4;" ><!--leftwards arrow to bar -->
+<!ENTITY LeftDownTeeVector "AMP#x02961;" ><!--down-left harpoon from bar -->
+<!ENTITY LeftDownVectorBar "AMP#x02959;" ><!--down-left harpoon to bar -->
+<!ENTITY LeftRightVector  "AMP#x0294E;" ><!--left-up-right-up harpoon -->
+<!ENTITY LeftTeeVector    "AMP#x0295A;" ><!--left-up harpoon from bar -->
+<!ENTITY LeftTriangleBar  "AMP#x029CF;" ><!--not left triangle, vertical bar -->
+<!ENTITY LeftUpDownVector "AMP#x02951;" ><!--up-left-down-left harpoon -->
+<!ENTITY LeftUpTeeVector  "AMP#x02960;" ><!--up-left harpoon from bar -->
+<!ENTITY LeftUpVectorBar  "AMP#x02958;" ><!--up-left harpoon to bar -->
+<!ENTITY LeftVectorBar    "AMP#x02952;" ><!--left-up harpoon to bar -->
+<!ENTITY LessLess         "AMP#x02AA1;" ><!--alias for Lt -->
+<!ENTITY lopf             "%plane1D;55D;" ><!-- -->
+<!ENTITY mapstodown       "AMP#x021A7;" ><!--downwards arrow from bar -->
+<!ENTITY mapstoleft       "AMP#x021A4;" ><!--leftwards arrow from bar -->
+<!ENTITY mapstoup         "AMP#x021A5;" ><!--upwards arrow from bar -->
+<!ENTITY MediumSpace      "AMP#x0205F;" ><!--space of width 4/18 em -->
+<!ENTITY mopf             "%plane1D;55E;" ><!-- -->
+<!ENTITY nbump            "AMP#x0224E;AMP#x00338;" ><!--not bumpy equals -->
+<!ENTITY nbumpe           "AMP#x0224F;AMP#x00338;" ><!--not bumpy single equals -->
+<!ENTITY nesim            "AMP#x02242;AMP#x00338;" ><!--not equal or similar -->
+<!ENTITY NewLine          "AMP#x0000A;" ><!--force a line break; line feed -->
+<!ENTITY NoBreak          "AMP#x02060;" ><!--never break line here -->
+<!ENTITY nopf             "%plane1D;55F;" ><!-- -->
+<!ENTITY NotCupCap        "AMP#x0226D;" ><!--alias for &nasymp; -->
+<!ENTITY NotHumpEqual     "AMP#x0224F;AMP#x00338;" ><!--alias for &nbumpe; -->
+<!ENTITY NotLeftTriangleBar "AMP#x029CF;AMP#x00338;" ><!--not left triangle, vertical bar -->
+<!ENTITY NotNestedGreaterGreater "AMP#x02AA2;AMP#x00338;" ><!--not double greater-than sign -->
+<!ENTITY NotNestedLessLess "AMP#x02AA1;AMP#x00338;" ><!--not double less-than sign -->
+<!ENTITY NotRightTriangleBar "AMP#x029D0;AMP#x00338;" ><!--not vertical bar, right triangle -->
+<!ENTITY NotSquareSubset  "AMP#x0228F;AMP#x00338;" ><!--square not subset -->
+<!ENTITY NotSquareSuperset "AMP#x02290;AMP#x00338;" ><!--negated set-like partial order operator -->
+<!ENTITY NotSucceedsTilde "AMP#x0227F;AMP#x00338;" ><!--not succeeds or similar -->
+<!ENTITY oopf             "%plane1D;560;" ><!-- -->
+<!ENTITY OverBar          "AMP#x000AF;" ><!--over bar -->
+<!ENTITY OverBrace        "AMP#x0FE37;" ><!--over brace  -->
+<!ENTITY OverBracket      "AMP#x023B4;" ><!--over bracket -->
+<!ENTITY OverParenthesis  "AMP#x0FE35;" ><!--over parenthesis -->
+<!ENTITY planckh          "AMP#x0210E;" ><!--the ring (skew field) of quaternions -->
+<!ENTITY popf             "%plane1D;561;" ><!-- -->
+<!ENTITY Product          "AMP#x0220F;" ><!--alias for &prod -->
+<!ENTITY qopf             "%plane1D;562;" ><!-- -->
+<!ENTITY rarrb            "AMP#x021E5;" ><!--leftwards arrow to bar -->
+<!ENTITY RightDownTeeVector "AMP#x0295D;" ><!--down-right harpoon from bar -->
+<!ENTITY RightDownVectorBar "AMP#x02955;" ><!--down-right harpoon to bar -->
+<!ENTITY RightTeeVector   "AMP#x0295B;" ><!--right-up harpoon from bar -->
+<!ENTITY RightTriangleBar "AMP#x029D0;" ><!--vertical bar, right triangle -->
+<!ENTITY RightUpDownVector "AMP#x0294F;" ><!--up-right-down-right harpoon -->
+<!ENTITY RightUpTeeVector "AMP#x0295C;" ><!--up-right harpoon from bar -->
+<!ENTITY RightUpVectorBar "AMP#x02954;" ><!--up-right harpoon to bar -->
+<!ENTITY RightVectorBar   "AMP#x02953;" ><!--up-right harpoon to bar -->
+<!ENTITY ropf             "%plane1D;563;" ><!-- -->
+<!ENTITY RoundImplies     "AMP#x02970;" ><!--round implies -->
+<!ENTITY RuleDelayed      "AMP#x029F4;" ><!--rule-delayed (colon right arrow) -->
+<!ENTITY sopf             "%plane1D;564;" ><!-- -->
+<!ENTITY Tab              "AMP#x00009;" ><!--tabulator stop; horizontal tabulation -->
+<!ENTITY ThickSpace       "AMP#x02009;AMP#x0200A;AMP#x0200A;" ><!--space of width 5/18 em -->
+<!ENTITY topf             "%plane1D;565;" ><!-- -->
+<!ENTITY UnderBar         "AMP#x00332;" ><!--combining low line -->
+<!ENTITY UnderBrace       "AMP#x0FE38;" ><!--under brace  -->
+<!ENTITY UnderBracket     "AMP#x023B5;" ><!--under bracket -->
+<!ENTITY UnderParenthesis "AMP#x0FE36;" ><!--under parenthesis -->
+<!ENTITY uopf             "%plane1D;566;" ><!-- -->
+<!ENTITY UpArrowBar       "AMP#x02912;" ><!--up arrow to bar -->
+<!ENTITY Upsilon          "AMP#x003A5;" ><!--ISOGRK1 Ugr, HTML4 Upsilon -->
+<!ENTITY VerticalLine     "AMP#x0007C;" ><!--alias ISONUM verbar -->
+<!ENTITY VerticalSeparator "AMP#x02758;" ><!--vertical separating operator -->
+<!ENTITY vopf             "%plane1D;567;" ><!-- -->
+<!ENTITY wopf             "%plane1D;568;" ><!-- -->
+<!ENTITY xopf             "%plane1D;569;" ><!-- -->
+<!ENTITY yopf             "%plane1D;56A;" ><!-- -->
+<!ENTITY ZeroWidthSpace   "AMP#x0200B;" ><!--zero width space -->
+<!ENTITY zopf             "%plane1D;56B;" ><!-- -->

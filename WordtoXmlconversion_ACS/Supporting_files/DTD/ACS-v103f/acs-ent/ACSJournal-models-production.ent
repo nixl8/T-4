@@ -1,0 +1,349 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD Customize Models Module           -->
+<!--  VERSION:   1.03f                                             -->
+<!--  DATE:      May 2013                                          -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD Customized Models Module v1.03f Production 20130521//EN"
+Delivered as file "ACSJournal-models-production.ent"               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD (Production instance) of the ACS  -->
+<!--             XML DTD Suite                                     -->
+<!--                                                               -->
+<!-- PURPOSE:    To declare the Parameter Entities (PEs) used to   -->
+<!--             over-ride content models or parts of content      -->
+<!--             models when making a new DTD from the modules of  -->
+<!--             the ACS XML DTD Suite.                            -->
+<!--                                                               -->
+<!--             Or-groups within models should use mixes or       -->
+<!--             classes rather than name elements directly.       -->
+<!--                                                               -->
+<!--             Note: Since PEs must be declared before they      -->
+<!--             are used, this module must be called before the   -->
+<!--             content modules that declare elements.            -->
+<!--                                                               -->
+<!-- CONTAINS:   1) PEs that define attribute list or attribute    -->
+<!--                value over-rides                               -->
+<!--             2) PEs that define OR lists of elements to be     -->
+<!--                mixed with #PCDATA in element content models   -->
+<!--                (Such PEs are named "yyy-elements", where "yyy"-->
+<!--                is the name of the primary element whose       -->
+<!--                content model will use the declared PE.)       -->
+<!--             3) PEs that define complete content models.       -->
+<!--                (names ending in the suffix "-model")          -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             March 2010                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+Version  Reason/Occasion                   (KR) v1.3f (2013-05-21)
+
+1.3f     Added new elements: organization, street-address, city,
+         state-csu, and postal-code.  Added new attributes for
+	 patent element: office-code, number, kind-code.
+
+                                                                   -->
+<!-- ============================================================= -->
+<!--                    NEW PARAMETER ENTITIES                     -->
+<!-- ============================================================= -->
+
+<!ENTITY % doi-link-atts
+             "doi       CDATA                             #IMPLIED"
+                                                                    >
+<!-- ============================================================= -->
+<!--                    ATTRIBUTE LIST REPEATS                     -->
+<!-- ============================================================= -->
+
+<!ENTITY % might-link-atts
+            "href       CDATA                             #IMPLIED"  >
+<!ENTITY % processing-relationship-types
+                        "after| back-to-back | before | 
+                         cross-posted-in | news-feature | 
+                         re-purposed-from | same-issue |
+                         sequenced-after"                            >  
+                         
+<!ENTITY % display-prevention-atts
+            "suppress-in-print
+                        (yes | no )                       #IMPLIED"  >
+                        
+<!-- ============================================================= -->
+<!--                    ATTRIBUTE LIST OVER-RIDES                  -->
+<!-- ============================================================= -->
+
+<!ENTITY % other-contrib-atts
+            "%display-prevention-atts;"                             >
+                        
+<!ENTITY % contrib-group-atts
+            "auto-punctuate
+                        (on | off)                         #IMPLIED 
+             contrib-type       
+                        CDATA                              #IMPLIED 
+             role       CDATA                              #IMPLIED
+             %display-prevention-atts;" >
+
+
+<!ENTITY % related-document-atts
+             "id        ID                                 #IMPLIED
+              related-document-type
+                        (%related-document-types;)        #REQUIRED
+              related-other-doc-type 
+                        CDATA                              #IMPLIED
+              file-type  CDATA                              #IMPLIED
+              %might-link-atts;
+              %doi-link-atts;  "                                     
+                                                                    >
+<!ENTITY % processing-relationship-atts 
+            "processing-relationship-type
+                        (%processing-relationship-types;)  #REQUIRED
+              %might-link-atts; 
+              %doi-link-atts;  "                                   >
+
+<!ENTITY % def-list-atts
+            "id                 ID                          #IMPLIED 
+             display-style      (1-col | 2-col | para)      '2-col'  
+             delimiter-char     CDATA                       #IMPLIED "
+                                                                     >
+
+<!ENTITY % notes-types  "accession-codes | add-in-proof | 
+						 after-asap | after-print | 
+                         conflict-of-interest | disclosure | editors-note |
+                         funding-statement | si | weo-statement |
+                         withdrawn-statement | erratum-statement |
+                         audio-feature | video-feature | related-paper |
+                         dedication | special-issue | 
+                         author-present-addresses | author-status |
+                         author-contributions" >
+
+<!ENTITY %  acs-jrnl-citation-att
+             "id                ID                          #IMPLIED
+              parent-citation   IDREF                       #IMPLIED "  >
+              
+<!--         row-type   Indicates the type of table row present
+                        (Rows in the <thead> are assumed to be 
+                        column-head unless identified as 
+                        straddle-head
+                        Values are:
+                          column-head    The row is part of the 
+                                         column header
+                          straddle-head  The row straddles the
+                                         header
+                          sub-head       The row is part of the
+                                         sub-header
+                          section-head   The row is part of the
+                                         section header            -->
+
+<!ENTITY % row.type.att
+                "row-type   (column-head | straddle-head | sub-head | 
+                        section-head)    #IMPLIED"                   >
+
+<!ENTITY % tbl.spacing.atts  
+              "spacing-after      (4 | 6 )    #IMPLIED 
+               spacing-before     (4 | 6 )    #IMPLIED"              >
+<!ENTITY % tbl.row.other.atts 
+              "%tbl.spacing.atts;"                                   >
+                
+
+<!ENTITY % production-flags-other-atts 
+            "journal-citation-display-style
+                        (acs-titles | acs-no-titles | acs-biochem)
+                        'acs-titles'"                                >
+                        
+<!ENTITY % proc-code-attrs
+             "proc-code  CDATA   #IMPLIED 
+              proc-category CDATA   #IMPLIED	
+              proc-type  CDATA   #IMPLIED"                     >
+              
+<!ENTITY %  private-char-atts
+            "description
+                        CDATA                              #IMPLIED
+             name       CDATA                              #IMPLIED  
+             uniocde-value CDATA                           #IMPLIED
+             font-name   CDATA                             #IMPLIED" >                 
+
+<!ENTITY % subsidiary-text-att   
+            "subsidiary-text
+                        (yes | no)                        #IMPLIED"  >
+<!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =   
+                Define page-wide and orientation attrs f
+                for the following contexts                         
+  = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+<!ENTITY % pgwide-att
+            "pgwide (current-element-only | start | end)  #IMPLIED" >
+
+<!ENTITY % orient-att
+            "orient (port | land) #IMPLIED" >
+
+<!--                    PARAGRAPH ATTRIBUTES                       -->
+<!--                    Attribute list for the Paragraph <p> element
+                        in a journal article <document>            -->
+<!ENTITY % p-atts                                                
+            "id        ID                                  #IMPLIED
+             %proc-code-attrs;
+             info-type (%info-types;)                      #IMPLIED
+             %subsidiary-text-att;
+             %pgwide-att;"                                  >
+
+
+<!--                    SECTION ATTRIBUTES                         -->
+<!--                    Attribute list for Section <sec> element
+                        in a journal article <document>            -->
+<!ENTITY % sec-atts   
+            "id         ID                               #REQUIRED
+             info-type  (%info-types;)                    #IMPLIED
+             disp-level CDATA                             #IMPLIED
+             spotlight  (spotlight | nospot)              'nospot'
+             %auto-numbering-atts;
+             %subsidiary-text-att;
+             space-saving  
+                        (yes | no )                           'no'
+             %pgwide-att;"  >
+
+<!ENTITY % other-table-wrap-atts-p "" >
+<!ENTITY % other-table-wrap-atts
+             "%pgwide-att;
+              %orient-att;
+              banked  (yes | no)  'no'
+              %other-table-wrap-atts-p;" > 
+              
+<!ENTITY % other-equation-atts-p "" >
+<!ENTITY % equation-atts
+			"label-style   
+					 (right-bottom | right-middle | right-below)
+					 'right-bottom'
+			 break-style
+					 (quad | operator)       'operator' 
+	         %pgwide-att;
+             %orient-att;
+             %other-equation-atts-p;"                                >
+             
+<!ENTITY % other-fig-atts 
+            "%orient-att; "                                         >
+
+<!--         office-code
+						Office code (typically country) of patent
+						origination.
+             number     Patent number assigned by office.          
+             kind-code  Type of patent document (office-specific).
+             			Examples:
+             			A (US) - Utility Patent Grant (before 1/2/2001)
+             			E (US) - Reissue Patent					   -->
+<!ENTITY % patent-atts
+			"office-code	CDATA	#IMPLIED
+			 number			CDATA	#IMPLIED
+			 kind-code		CDATA	#IMPLIED">
+			 
+<!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =   
+               Attribute List Extensions/Additions                    
+  = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+  
+<!ATTLIST  inline-formula
+        id      ID          #IMPLIED    >
+        
+<!ATTLIST  keep-together
+        source  CDATA       #IMPLIED    >  
+
+<!ATTLIST  graphic
+        content-type   CDATA    #IMPLIED   
+        graphic-type  (header)  #IMPLIED >  
+        
+<!ATTLIST  notes
+        notes-subtype  CDATA    #IMPLIED >
+
+<!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->   
+
+             
+              
+<!-- ============================================================= -->
+<!--                    INLINE MIXES TO OVER-RIDE CONTENT MODELS   -->
+<!--                    (ELEMENTS TO BE ADDED TO #PCDATA IN MODELS)-->
+<!-- ============================================================= -->
+<!ENTITY %  acs-titles-mix
+                        "note?, ((acs-cite-author+, etal?) | ditto), 
+                          article-title?, 
+                          (source | ditto), 
+                          (year| ditto), 
+                          ( ((volume| ditto)?, (issue| ditto)?,  
+                                ((fpage, lpage?) | elocation-id), uri?, note?, doi?, pub-id?, issn?) 
+                           | ((elocation-id | doi | uri | incomplete-pub), note?))  
+                          "      >
+
+<!ENTITY % inline-formula-model-mix " | %label.class; " >
+
+
+<!-- ============================================================= -->
+<!--                    OVER-RIDES OF CONTENT MODELS (FULL MODELS) -->
+<!-- ============================================================= -->
+
+<!ENTITY % sec-meta-model
+                        "(contrib-group*, kwd-group*, product*,
+                         spotlight-teaser?, expanded?, live-change*,
+                         related-document*, meta-sec-graphic*, 
+                         %processing-alerts.class;)"                 >
+                         
+
+<!ENTITY % def-list-model
+            "(label?, title?, term-head?, def-head?, 
+                         def-item*, def-list*)"                      >                         
+
+<!-- ============================================================= -->
+<!--                    NEW CONTENT MODELS               		   -->
+<!-- ============================================================= -->
+<!ELEMENT ditto  EMPTY >
+<!ATTLIST ditto  replaces-tag  
+                        (acs-cite-author | source | year | volume | issue)   
+                        #IMPLIED >
+                        
+<!ELEMENT incomplete-pub  (#PCDATA) >
+<!ATTLIST incomplete-pub  reason  
+                        (in-press | not-supplied)   
+                         'in-press' >
+
+<!--                    STREET ADDRESS   :  IN AN ADDRESS          -->
+<!ELEMENT  street-address  (#PCDATA)                                 >
+
+<!--                    CITY   :  IN AN ADDRESS                    -->
+<!ELEMENT  city         (#PCDATA)                                    >
+
+<!--                    STATE/COUNTRY-SUBUNIT   :  IN AN ADDRESS   -->
+<!ELEMENT  state-csu    (#PCDATA)                                    >
+
+<!--                    POSTAL CODE   :  IN AN ADDRESS             -->
+<!ELEMENT  postal-code  (#PCDATA)                                    >
+
+
+<!--                    ORGANIZATION NAME: IN AN ADDRESS           -->
+<!--                    Name of an organization such as
+                        a university or corporation                -->
+                        
+<!ELEMENT  organization (#PCDATA | institution | department | 
+                        %subsup.class; | external-id)* >
+<!--<!ELEMENT  organization (#PCDATA | institution | %dept-office.class; | 
+                        %subsup.class; | %external-identifier.class;)* >-->
+<!--         href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename              
+             id         Unique document identifier for this element
+                        instance.                                 -->
+<!ATTLIST  organization
+             %might-link-atts; 
+             id         ID                                 #IMPLIED > 
+             
+<!-- ====== End ACS Journal DTD Content/Attr Customizations ====== -->

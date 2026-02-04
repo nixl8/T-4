@@ -1,0 +1,25 @@
+[OPTIONS]
+Compiled file=
+Contents file=toc.hhc
+Default Window=MTBODY
+Default topic=hlpsplash.htm
+Display compile progress=Yes
+Full-text search=Yes
+Index file=Index.hhk
+Language=0x409 English (United States)
+Title=MathType for Windows
+
+[WINDOWS]
+MTBODY=,"toc.hhc","index.hhk","hlpsplash.htm","hlpsplash.htm",,,,,0x62520,,0x3046,[100,100,800,600],,,,0,,,0
+
+
+[FILES]
+
+
+[ALIAS]
+
+[MAP]
+
+
+[INFOTYPES]
+

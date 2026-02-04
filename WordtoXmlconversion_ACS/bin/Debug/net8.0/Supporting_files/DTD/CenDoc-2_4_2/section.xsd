@@ -1,0 +1,695 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                             -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        section.xsd                                            -->
+<!--  DESCRIPTION:   Schemas for section-like elements                      -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+     ======================================================================
+                           CHANGE HISTORY
+     ======================================================================
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3.3		02/01/2013		js
+	1. Added the attribute "suppress" with the elements <cl:acknowledgements>, <cl:introduction>, <cl:overview>, <cl:preface>, <cl:dedication>, 
+		<cl:appendix>, <cl:bibliography>, <cl:glossary>, <cl:summary> and <cl:discussion-list> [GPMS-140].
+
+	2.3		10/24/2012		js
+	1. Updated the schema version to 2.3 [GPMS-117].
+	
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+	
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87].
+
+	2.0.11		07/02/2012		js
+	1. Added "suppress" attribute to the elements <cl:chapter>, <cl:sect2>, <cl:sect3>, <cl:sect4>, <cl:sect5> and <cl:simple-section>  [GPMS-84].
+
+	2.0.4		04/17/2012		js
+	1. Added "suppress" attribute to <cl:sect1> [GPMS-70].
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+	 
+	1.5.3.0		09/26/2011		js     
+	1. Added optional "list-style" and "numeration" attributes to <cl:discussion-list> model. [RFC-177]
+	2. Removed element <cl:discussion-list> from <non-book-sect-model>.  
+		Element <cl:disc-thread> was changed to optional and unbounded. [RFC-173]
+	3. Added <cl:complex-meta> and <cl:metadata-wrapper> to <cl:opener> and <cl:closer> models. [RFC-172]
+
+
+	1.5.3.0		31/08/2011		js
+	1. Added the block VIGNETTE.
+
+	NG_1.5.2			04/14/2011		mb
+	1. Moved element <cl:non-book-sect> to be the last element within chapter model. [RFC-117]
+
+	NG_1.5.2			04/13/2011		mb
+	1. Changed occurrences of <cl:sect1> as a child of <cl:non-book-sect> to unbounded. [RFC-116] 
+	
+	NG_1.5.2			3/3/2011 		wl
+	1)  as a optional child of chapter created non-book-sect to handle non book captured content. 
+
+	NG_1.5.2		11/18/10		wl
+	1) added cl:media to pronunc element to allow for media/audio clips. 
+
+	1.5.2       Version      	CenDoc Production   		 02/11/10	    	      wl
+     ======================================================================
+            
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<xsd:annotation>
+		<xsd:documentation>Section Level Elements</xsd:documentation>
+	</xsd:annotation>
+	<!-- 
+	============================================================================   
+		INCLUDES
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                   IMPORTS
+	============================================================================ 
+	-->
+	<!--       CENDOC  EXTENSIONS  -->
+	<xsd:import namespace="http://xml.cengage-learning.com/cendoc-ext" schemaLocation="cendoc-ext.xsd"/>
+	<!-- 	
+	============================================================================   
+                    OPENING   MODEL
+	============================================================================   
+	-->
+	<!--                    OPENER-LIKE   ELEMENTS                 -->
+	<xsd:complexType name="opening-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for opening portion of a part or a chapter.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+				<xsd:group ref="cl:opening-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:sect1" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:any namespace="//xml.cengage-learning.com/cendoc-ext" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--
+	-->
+	<xsd:element name="opener" type="cl:opening-type">
+		<xsd:annotation>
+			<xsd:documentation>A container for a combination of semantically named opening elements and
+			a generic sect1 element. Opening elements may include Introduction, Preface etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    CLOSING  MODEL
+	============================================================================   
+	-->
+	<!--                    CLOSING-LIKE  ELEMENTS                 -->
+	<xsd:complexType name="closing-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a closing portion of part or chapter.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:closing-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:sect1" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:any namespace="//xml.cengage-learning.com/cendoc-ext" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--
+	-->
+	<xsd:element name="closer" type="cl:closing-type">
+		<xsd:annotation>
+			<xsd:documentation>A container for a combination of semantically named closing elements and
+			a generic sect1 element. Closing elements may include ancillary components such as
+			Appendix, Bibliography, Summary etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	====================================================================   
+                   PART
+	====================================================================   
+	-->
+	<!--                    PART CONTENT MODEL                        -->
+	<xsd:complexType name="part-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a part.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice>
+				<xsd:sequence>
+					<xsd:element ref="cl:opener" minOccurs="0"/>
+					<xsd:choice minOccurs="0" maxOccurs="unbounded">
+						<xsd:element ref="cl:chapter" minOccurs="0" maxOccurs="unbounded"/>
+						<xsd:element ref="cl:article" minOccurs="0" maxOccurs="unbounded"/>
+						<xsd:element ref="cl:sect1" minOccurs="0" maxOccurs="unbounded"/>
+					</xsd:choice>
+					<xsd:element ref="cl:closer" minOccurs="0"/>
+				</xsd:sequence>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    PART                                      -->
+	<xsd:element name="part" type="cl:part-model">
+		<xsd:annotation>
+			<xsd:documentation>A part or other part-like component of a book. Part is usually higher 
+			in book structure, and groups together related chapters, lessons or articles.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	====================================================================   
+                  CHAPTER, ARTICLE AND NON-BOOK MATERIAL
+	====================================================================   
+	-->
+	<!--                    CHAPTER CONTENT MODEL                        -->
+	<xsd:complexType name="chapter-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a chapter or other chapter-like component.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:sequence>
+				<xsd:element ref="cl:opener" minOccurs="0"/>
+				<xsd:element ref="cl:sect1" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:closer" minOccurs="0"/>
+			</xsd:sequence>
+			<xsd:element ref="cl:non-book-sect" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    CHAPTER                                      -->
+	<xsd:element name="chapter" type="cl:chapter-model">
+		<xsd:annotation>
+			<xsd:documentation>A chapter or chapter-like component of a text book, a container for a portion
+			of the main text flow.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ARTICLE                                      -->
+	<xsd:element name="article" type="cl:chapter-model">
+		<xsd:annotation>
+			<xsd:documentation>A standalone article or essay, a main container for text and graphics used as
+			a unit within a reference book.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--          NON BOOK SECTION MATERIAL          -->
+	<xsd:complexType name="non-book-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a non book sect components.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:opening-group" minOccurs="0"/>
+			<xsd:element ref="cl:sect1" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice>
+				<xsd:element ref="cl:appendix" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:bibliography" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:glossary" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:summary" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<xsd:element name="non-book-sect" type="cl:non-book-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>.....</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	====================================================================   
+                   SECTION  LEVEL  1
+	====================================================================   
+	-->
+	<!--                    SECTION LEVEL 1 CONTENT MODEL                        -->
+	<xsd:complexType name="sect1-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a section level 1 structure</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:sect2" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:anyAttribute namespace="//xml.cengage-learning.com/cendoc-ext"/>
+	</xsd:complexType>
+	<!--                   SECTION  LEVEL 1                                      -->
+	<xsd:element name="sect1" type="cl:sect1-model">
+		<xsd:annotation>
+			<xsd:documentation>Section that can be placed at the first level below its semantically named 
+			parent. Also known as A-Head.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	====================================================================   
+                   SECTION  LEVEL  2
+	====================================================================   
+	-->
+	<!--                    SECTION LEVEL 2 CONTENT MODEL                        -->
+	<xsd:complexType name="sect2-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a section level 2 structure</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:sect3" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:anyAttribute namespace="//xml.cengage-learning.com/cendoc-ext"/>
+	</xsd:complexType>
+	<!--                   SECTION  LEVEL 2                                      -->
+	<xsd:element name="sect2" type="cl:sect2-model">
+		<xsd:annotation>
+			<xsd:documentation>Section at level 2 - a child of sect2. Also known as B-Head.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	====================================================================   
+                   SECTION  LEVEL  3
+	====================================================================   
+	-->
+	<!--                    SECTION LEVEL 3 CONTENT MODEL                        -->
+	<xsd:complexType name="sect3-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a section level 3 structure</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:sect4" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:anyAttribute namespace="//xml.cengage-learning.com/cendoc-ext"/>
+	</xsd:complexType>
+	<!--                   SECTION  LEVEL 3                                      -->
+	<xsd:element name="sect3" type="cl:sect3-model">
+		<xsd:annotation>
+			<xsd:documentation>Section at level 3  - a child of sect2. Also known as a C-Head</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	====================================================================   
+                   SECTION  LEVEL  4
+	====================================================================   
+	-->
+	<!--                    SECTION LEVEL 4 CONTENT MODEL                        -->
+	<xsd:complexType name="sect4-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a section level 4 structure</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:sect5" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:anyAttribute namespace="//xml.cengage-learning.com/cendoc-ext"/>
+	</xsd:complexType>
+	<!--                   SECTION  LEVEL 4                                      -->
+	<xsd:element name="sect4" type="cl:sect4-model">
+		<xsd:annotation>
+			<xsd:documentation>Section at level 4 - a child of sect3. Also known as a D-Head.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	====================================================================   
+                   SECTION  LEVEL  5
+	====================================================================   
+	-->
+	<!--                    SECTION LEVEL 5 CONTENT MODEL                        -->
+	<xsd:complexType name="sect5-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a section level 5 structure</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:simple-section" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:anyAttribute namespace="//xml.cengage-learning.com/cendoc-ext"/>
+	</xsd:complexType>
+	<!--                   SECTION  LEVEL 5                                      -->
+	<xsd:element name="sect5" type="cl:sect5-model">
+		<xsd:annotation>
+			<xsd:documentation>Section at level 5 - a child of sect4. Also known as an E-Head.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	====================================================================   
+                   SIMPLE SECTION AND BRIDGE TEXT 
+	====================================================================   
+	-->
+	<!--                    SIMPLE  SECTION CONTENT MODEL                        -->
+	<xsd:complexType name="simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a simple section and other semanticly named structures 
+			in which sections are not leveled..</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:simple-section" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:anyAttribute namespace="//xml.cengage-learning.com/cendoc-ext"/>
+	</xsd:complexType>
+	<!--                   SIMPLE   SECTION                                     -->
+	<xsd:element name="simple-section" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A titled group of  text and/or graphic material with metadata (title, author etc.) which can
+			occur recursively. Simple sections do not imply or contain information about its level within a hierarchal structure.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   SEMANTIC  SECTION-LEVEL  ELEMENTS	
+	============================================================================   
+	-->
+	<!--               ACKNOWLEDGEMENTS     -->
+	<xsd:element name="acknowledgements" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A contaner for lists of the parties somehow involved in creation of the book; 
+			people or organizations whom the author wishes to thank or recognize for their assistance.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--             APPENDIX       -->
+	<xsd:element name="appendix" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A container for addtional ancilliary materials attached at the end of a book, a chapter etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                BIBLIOGRAPHY    -->
+	<xsd:element name="bibliography" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A container for lists of bibliographic citations (references) for the book, a chapter etc. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               DEDICATION     -->
+	<xsd:element name="dedication" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A note at the beginning of a book, a chapter etc. associating it with somebody respected by the author.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                INTRODUCTION    -->
+	<xsd:element name="introduction" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A contianer for an introductory text summarizing and explaining that a book, a chapter etc. is all about. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 OVERVIEW   -->
+	<xsd:element name="overview" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A container for a general or comprehensive outline of a book, a chapter etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                PREFACE    -->
+	<xsd:element name="preface" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>a preliminary statement in a book by the book's author or editor, setting forth its purpose and scope</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 SUMMARY   -->
+	<xsd:element name="summary" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A shortened review of a book, chapter etc., containing only the main points.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 VIGNETTE    -->
+	<xsd:element name="vignette" type="cl:simple-sect-model">
+		<xsd:annotation>
+			<xsd:documentation>A short, impressionistic text that focus on a moment or an idea, or a setting</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   DISCUSSION LIST
+	============================================================================   
+	-->
+	<!--                    DISCUSSION LIST                            -->
+	<xsd:complexType name="discussion-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a discussion list element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:discussion-entry" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    DISCUSSION LIST                            -->
+	<xsd:element name="discussion-list" type="cl:discussion-list-model">
+		<xsd:annotation>
+			<xsd:documentation>A list of discussions with their topic and thread.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DISCUSSION ENTRY MODEL                     -->
+	<xsd:complexType name="discussion-entry-model">
+		<xsd:sequence>
+			<xsd:element ref="cl:discussion-topic"/>
+			<xsd:element ref="cl:disc-thread" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    DISCUSSION ENTRY                           -->
+	<xsd:element name="discussion-entry" type="cl:discussion-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>One entry in a discussion list that holds one topic and one thread</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DISCUSSION TOPIC                           -->
+	<xsd:element name="discussion-topic" type="cl:para-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>The topic for the discussion.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DISCUSSION THREAD                          -->
+	<xsd:element name="disc-thread" type="cl:para-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>The discussion thread.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   GLOSSARY LIST
+	============================================================================   
+	-->
+	<!--                    GLOSSARY LIST MODEL                        -->
+	<xsd:complexType name="glossary-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a Glossary List.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:term-head" minOccurs="0"/>
+			<xsd:element ref="cl:def-head" minOccurs="0"/>
+			<xsd:element ref="cl:gloss-entry" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:gloss-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    GLOSSARY LIST                              -->
+	<xsd:element name="glossary" type="cl:glossary-model">
+		<xsd:annotation>
+			<xsd:documentation>A list of terms with their definitions and/or pronunciations and hint,
+			an alphabetical collection of terms and their meanings, usually placed at the end of a book.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    GLOSSARY LIST DEFINITION COLUMN HEAD       -->
+	<xsd:element name="term-head" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>The heading over the first column (for terms) in a two-part list such as a Key Term List or a Glossary List.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    GLOSSARY LIST DEFINITION COLUMN HEAD       -->
+	<xsd:element name="def-head" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>The heading over the second column (for definitions) in a two-part list such as a Key Term List or a Glossary List.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    GLOSSARY ENTRY MODEL                       -->
+	<xsd:complexType name="gloss-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a glossary entry element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:gloss-term"/>
+			<xsd:element ref="cl:pronunc" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:gloss-def"/>
+				<xsd:element ref="cl:gloss-see"/>
+				<xsd:element ref="cl:gloss-see-also"/>
+			</xsd:choice>
+			<xsd:group ref="cl:cross-reference-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:gloss-hint" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    GLOSSARY ENTRY                             -->
+	<xsd:element name="gloss-entry" type="cl:gloss-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>One entry in a Glossary List that holds one term, its pronunciation(s) if available, 
+			and one or more definitions of it. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    GLOSSARY TERM MODEL                        -->
+	<xsd:complexType name="gloss-term-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation> Content model for a Glossary Term</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:phrase-mixed-type">
+				<xsd:attributeGroup ref="cl:link-optional-att"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    GLOSSARY TERM                              -->
+	<xsd:element name="gloss-term" type="cl:gloss-term-model">
+		<xsd:annotation>
+			<xsd:documentation>A word, phrase, term, symbol, expression, acronym, icon, etc. that is being defined or described in a
+            Glossary List. Such a term may be or include an acronym or abbreviation and its long form. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                GLOSSARY DEFINITION  MODEL                      -->
+	<xsd:complexType name="gloss-def-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for Glossary Definition element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:para-type">
+				<xsd:attributeGroup ref="cl:link-optional-att"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                GLOSSARY DEFINITION                           -->
+	<xsd:element name="gloss-def" type="cl:gloss-def-model">
+		<xsd:annotation>
+			<xsd:documentation> A description, explanation, or definition of a term.  (Note: not necessarily a formal definition; 
+			this may merely be a container for information concerning the subject term.) May include external links, 
+			for example to the tax code or regulation.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    PRONUNCIATION   MODEL                      -->
+	<xsd:complexType name="pronunc-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for pronunciation element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:phrase-mixed-type">
+				<xsd:choice>
+					<xsd:element ref="cl:media" minOccurs="0"/>
+				</xsd:choice>
+				<xsd:attributeGroup ref="cl:link-optional-att"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    PRONUNCIATION                              -->
+	<xsd:element name="pronunc" type="cl:pronunc-model">
+		<xsd:annotation>
+			<xsd:documentation>Phoenetical representation of how a word should be pronounced. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    GLOSSARY SEE REFERENCE                     -->
+	<xsd:element name="gloss-see" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>A cross-reference from one Glossary Entry to another Glossary Entry, that indicates 
+			the second entry is to be used instead of the first entry. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    GLOSSARY SEE ALSO  REFERENCE                     -->
+	<xsd:element name="gloss-see-also" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>A cross-reference from one Glossary Entry to another Glossary Entry, that indicates the 
+			second entry is to be used in addition to the first entry, to provide related information.  </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    GLOSSARY HINT                              -->
+	<xsd:element name="gloss-hint" type="cl:para-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>An alternate to gloss-def that is a word, phrase, term, symbol, expression, acronym, icon, etc. 
+			that is being defined or described in a Gloss-List.</xsd:documentation>
+			<xsd:documentation>The usage is needed to support alternatives for creating crossword puzzles for web products.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    GLOSSARY DIVISION   MODEL             -->
+	<xsd:complexType name="gloss-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for Glossary division.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:sequence>
+				<xsd:group ref="cl:title-group" minOccurs="0"/>
+				<xsd:element ref="cl:caption" minOccurs="0"/>
+				<xsd:element ref="cl:gloss-entry" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:gloss-div" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    GLOSSARY DIVISION               -->
+	<xsd:element name="gloss-div" type="cl:gloss-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Some glossaries are divided into sections in which related entries are grouped.  
+			These sections may begin with a title that  describes the relationship or they may just be typographically 
+			distinct from other sections.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+-->
+</xsd:schema>

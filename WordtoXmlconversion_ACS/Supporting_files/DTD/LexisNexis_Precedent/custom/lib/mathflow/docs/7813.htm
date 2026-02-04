@@ -1,0 +1,66 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Permanent Licenses </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Concurrent License, Fixed License, FLEXlm License Management, Licenses	Concurrent License, Licenses	Fixed License, Permanent License, Permanent LicensesImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('176');expand('194');highlight('7813')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="7812.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="7853.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('176');expand('194');highlight('7813')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Permanent Licenses</h3>
+<p class="bodytext">As previously noted, MathFlow supports two kinds of permanent licenses, <em class="emphasis">Fixed</em> and <em class="emphasis">Concurrent</em>. In both cases, MathFlow uses a special identifier called a 'hostid' to associate a license file to a particular machine. Each hostid is unique to a particular computer, and can only be determined by either running a special utility program distributed with MathFlow (see below), or by checking the About MathFlow box from the Arbortext MathFlow menu.</p>
+<p class="bodytext">Obtaining a permanent license, either fixed or concurrent, is therefore a two-step process. First, you install MathFlow without a license. Though MathFlow Editor itself won't run, you can check the About Box and/or run the host id utility to determine the hostid for your computer. You then report the hostid to Design Science, which will issue your permanent license files.</p>
+<p class="bodytext">MathFlow uses FlexNet&#8482; license management software, now called FLEXnet&#8482;, from Acresso Software. See <a class="" title="" href="javascript:void(2685)" target="_self" onClick="window.open('http://www.globes.com/support/fnp_utilities_download.htm','','toolbar=yes, status=yes, resizable=yes, scrollbars=yes, width=800 ,height=400 ,top=100 ,left=100')">FlexNet's documentation</a>&lt;URL_FlexNet&gt; on Acresso Software's website for documentation concerning the use of its hostid utilities and license server.</p>
+<p class="bodyheading2"><br>Fixed License (Windows only)</p>
+<p class="bodytext">To obtain and install a <em class="emphasis">Fixed</em> license, follow these steps:</p>
+<ol class="listnumber"><li class="listnumber">Install MathFlow as described in the <a id="h7936" class="jumptemplate" title="MathFlow Installation" href="199.htm" target="_self">Installation</a> section.</li><li class="listnumber">Decide on the features you want to license. As noted previously, these are the available features:<p class="listcontinue2">MathFlow Editor and Import/Export: Edit MathML in your XML documents a WYSIWYG editor, and Import/Export Microsoft Word&#8482; documents with MathType&#8482; equations.</p>
+<p class="listcontinue2">MathFlow Composer -- this will translate your XML pages including MathML into a variety of HTML formats, for viewing on any browser, and PDF files.</p>
+</li><li class="listnumber">Obtain the <em class="emphasis">hostid</em> of the machine that will use MathFlow. You can do this either by opening the About MathFlow box from the Arbortext MathFlow menu, or by running the <em class="emphasis">lmhostid</em> utility. The lmhostid utility is located at <code class="monospace">&lt;custom-path&gt;\lib\mathflow\resources\windows<code class="monospace">\lmhostid.exe </code></code>and must be run from a command (DOS) shell. Regardless of whether you use the About Box or lmhostid utility, we recommend you copy-and-paste the hostid returned in order to minimize transcription errors. If more than one hostid is reported by lmhostid, just use the first one.</li><li class="listnumber">Contact <a class="jumpnewwindowtemplate" title="" href="javascript:void(2690)" target="_self" onClick="window.open('http://www.dessci.com/en/company/contacts.htm','','toolbar=yes, status=yes, resizable=yes, scrollbars=yes, width=800 ,height=400 ,top=100 ,left=100')">Design Science Sales</a> (http://www.dessci.com/en/company/contacts.htm) with the hostid.</li><li class="listnumber">Design Science will then issue a fixed license file which should be renamed to <em class="emphasis">dessci.lic</em>. This license file should be placed in<em class="emphasis"> </em><code class="monospace">&lt;custom-path&gt;\lib\mathflow</code> on the machine where you want to use MathFlow.</li><li class="listnumber">If you are using a 64-bit Java JRE, then you need to replace the file <code class="monospace">&lt;custom-dir&gt;/lib/dll/lmgr11.dll</code> with the DLL located in the directory <code class="monospace">&lt;custom-dir&gt;/lib/mathflow/resources/windows/64bitDLL/.</code></li></ol><p class="bodyheading2"><br>Concurrent License</p>
+<p class="bodytext">To obtain and install a <em class="emphasis">Concurrent</em> license, follow these steps:</p>
+<ol class="listnumber"><li class="listnumber">Install MathFlow as described in the <a id="h7936_2" class="jumptemplate" title="MathFlow Installation" href="199.htm" target="_self">Installation</a> section on the client machines where MathFlow will run.</li><li class="listnumber">Obtain the <em class="emphasis">hostid</em> of the machine that will run the license server program. Note this does not have to be a machine where MathFlow is installed. To obtain the hostid of the license server, copy the <em class="emphasis">lmhostid</em> utility from a machine where MathFlow is installed to the server machine. The lmhostid utility is located at the following path and must be run from a command (DOS) shell:<p class="listcontinue"><code class="monospace">&lt;custom-path&gt;\lib\mathflow\resources\windows<code class="monospace">\lmhostid.exe</code></code></p>
+<p class="listcontinue">We recommend you copy-and-paste the hostid returned in order to minimize transcription errors.</p>
+</li><li class="listnumber">Determine the IP address of the license server.</li><li class="listnumber">Record the operating system of the license server.</li><li class="listnumber">Contact <a class="jumpnewwindowtemplate" title="" href="javascript:void(2690)" target="_self" onClick="window.open('http://www.dessci.com/en/company/contacts.htm','','toolbar=yes, status=yes, resizable=yes, scrollbars=yes, width=800 ,height=400 ,top=100 ,left=100')">Design Science Sales</a> (http://www.dessci.com/en/company/contacts.htm) with the information collected in the steps above.</li><li class="listnumber">Design Science will issue a master concurrent license file which should be renamed to <em class="emphasis">dessci.lic.</em> Copies of this file must be placed on each client machine in the <code class="monospace">&lt;custom-path&gt;\lib\mathflow</code> directory. On the client, this file merely instructs MathFlow how to contact the license server.</li><li class="listnumber">In addition, the master license file must be installed on the license server machine along with the server software. For details about installing and running the license server, consult the (next) <a id="h7857" class="jumptemplate" title="License Server" href="7853.htm" target="_self">License Server</a> section.</li></ol><table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="7812.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="7853.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('176');expand('194');highlight('7813')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

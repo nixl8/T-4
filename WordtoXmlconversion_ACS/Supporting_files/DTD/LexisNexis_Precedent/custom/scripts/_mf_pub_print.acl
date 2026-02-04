@@ -1,0 +1,179 @@
+package _mf_pub_print;
+require pub_print;
+
+function mathml::is_mathml_doctype() {};
+function mathml::enableMF() {};
+function mathml::normalize_graphics() {};
+function mathml::has_tag() {};
+
+# ---------------------------------------------------------------------
+# Function:	pub_print :: prepare
+#
+# Purpose:	Performs any work needed to be done before calling
+#		process().  This may include things like normalizing
+#		graphics and profiling.
+#
+# Parameters:	msgwin		- window to display messages
+#		pub_print::doc	- doc to process
+#
+# Results:	1 on success, 0 on error
+# ---------------------------------------------------------------------
+function pub_print::prepare(msgwin=current_window()) {
+  local savedoc = current_doc();
+  local flatdoc, flatfile;
+  local aptcachedir;
+  
+  # Remember whether we're composing with E3 or composing locally.
+  local e3Composition = ( option( "e3composition" ) == "on" );
+
+  # If composing with E3, do nothing.  We'll handle everything in the
+  # comp_print package, where the same code will serve interactive (i.e., us)
+  # and batch callers.
+  #
+  # Skip out, too, if the document is a DITA map.  we'll the E3 code (which
+  # runs on the client machine) for that, too).
+  if ( e3Composition || doc_type_dita( current_doc() ) != 0 ) {
+    return 1;
+  }
+  
+  # Make sure feature is initialized
+  if ( catch( init_feature( _feature::FEATURE_PRINTPUBLISHING ), 1 ) ) {
+    response( main::ERROR );
+    return 0;
+  }
+
+  if ( doc <= 0 ) {
+    local rc;
+    response( agettext( "Printing has not been initialized for this "	\
+			. "document."					\
+		      )							\
+	    );
+    return 0;
+  }
+
+  epicutil::stdmsg( msgwin );
+
+  # window_valid() added as part of 52365.  pub_print::win may not be a valid
+  # window.
+  if ( !terminal_mode() && window_valid( win ) ) {
+    local loc_win = window_name( win );
+    
+    caret $loc_win;
+
+    #make sure caret is an edit window
+    if ( window_class( win ) != 'edit' ) {
+      caret edit;
+      doc = current_doc();
+      win = doc_window( doc);
+    }
+  }
+
+  if ( !doc_valid( doc ) ) {
+    response( agettext( "Document is not valid." ) );
+    return 0;
+  }
+
+  if ( !xsl ) {
+
+    # CR 55981, most datamerge update on compose is done in compose_for_type_int in 
+    # compose.acl, but this one does not go that path and therefore needs to be 
+    # call here. Not an ideal place, but so far no way around it. afang 6/13/03
+
+    _datamerge::update_queries_on_compose();
+    
+    # Set up DLM parameters
+    local usingDlm = dlm_is_enabled() && dlm_is_enabled_for_doc(doc) && dcam_is_connected();
+    local dlmParams[];
+    if (usingDlm) {
+        dlmParams['dcamSessionId'] = dlm_get_session_id();
+        dlmParams['dcamServiceLocation'] = dcam_get_service_location();
+        dlmParams['dcamDatabaseName'] = dcam_get_service_db_name();
+        dlmParams['dcamDocSetId'] = _dcam::get_default_doc_set_key();
+    }
+    
+    # New profiling parameter used below  - draheja 08/12/03
+	   # profileArr[] is populated by with either the attr/value(s)
+	   # maps, or with a single entry like:
+	   # profileArr[ "resolutionGroupName" ] = 'resolutionGroupName=group-selected-by-user'.
+    # The latter will be the case if a Profile Resolution Group is selected
+	   # instead of selecting individual profiles
+	   # Hence we'll process accordingly
+
+    if (count( profileArr ) == 1	\
+            && defined(profileArr[ "resolutionGroupName" ]))
+    {
+	       local val =  profileArr[ "resolutionGroupName" ];
+	       if (val != "" && index (val, "resolutionGroupName="))
+	       {
+            flatdoc = audience::audience_view_custom(profileArr, dlmParams, doc, 1, val);
+	       }
+	   }
+	   else
+	   {
+	       flatdoc = audience::audience_view_custom(profileArr, dlmParams, doc, 1);
+	   }
+
+	   
+    if (flatdoc == doc) {
+	pubdoc_is_doc = 1;
+    }
+    else {
+	pubdoc_is_doc = 0;
+    }
+
+    local top_oid = oid_first_tag( flatdoc );
+
+    if ( !oid_valid( top_oid ) || oid_empty( top_oid ) ) {
+      response( agettext( "The document has no content with the "	\
+			  . "currently selected profiles."		\
+			)						\
+	      );
+      return 0;
+    }
+
+    current_doc( flatdoc );
+  }
+
+  # Create temporary file for printing.
+  local fileext = ( doc_kind() == "sgml" ) ? ".sgm" : ".xml"
+
+  pubfile = epicutil::temporary_file( "", fileext );
+  pubdir  = dirname( pubfile );
+  epicutil::mkdir_recursive( pubdir );
+
+  if ( !xsl ) {
+    epicutil::msg( agettext( "Augmenting document for publishing..." ),	\
+		   msgwin						\
+		 );
+  
+    local graphics_map[];
+    local dummy_gifmap[];
+
+    if ( !pub_util::normalize_graphics( flatdoc,			\
+					graphics_map,			\
+					dummy_gifmap			\
+				      )					\
+       ) {
+      response( agettext( "Failed to normalize graphics." ) );
+      return 0;
+    }
+
+    # if we are pocessing a document with embedded MathML, we need to replace
+    # the markup with hi-res graphics before doing the FOSI composition
+    # (Robert Miner, robertm@dessci.com, 10/28/2002)
+    if (mathml::is_mathml_doctype($flatdoc) && (mathml::has_tag($mathml::mathtag[doc_type($flatdoc)],$flatdoc))) {
+      # if no license has been checked yet, do it now
+      # (E.Tabacman, eduardot@dessci.com, 05/11/2004)
+      mathml::enableMF("Composition");
+      mathml::normalize_graphics(flatdoc,"pdf");
+    }
+
+    pubdoc = flatdoc;
+
+    current_doc( savedoc );
+  }
+
+  return 1;
+}
+
+

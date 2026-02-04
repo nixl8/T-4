@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Font Sections </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Font SectionsImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8456')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8455.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9152.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8456')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h6 class="heading6">Font Sections</h6>
+<p class="bodytext">For each font for which additional information (i.e. PostScript name and/or encoding) is to be specified, the FontInfo.ini file must include a [Font&lt;num&gt;] section (&lt;num&gt; is simply an integer to make the section names unique; e.g. Font1, Font2). Each such section may contain one or more key/value pairs, of which, only the OSName key is required to identify the font whose attributes are being overridden. Any omitted keys will cause the corresponding value to be determined in the default manner described in the earlier sections of this document. </p>
+<p class="bodytext"></p>
+<p class="bodytext"><strong class="specialbold">Name = &lt;operating system font name&gt;</strong> </p>
+<p class="bodytext">Identifies the font being described by the other keys in the section. The &lt;operating system font name&gt; value is the name of the font as it appears in MathFlow's style dialog. This key is required.</p>
+<p class="bodytext"></p>
+<p class="bodytext"><strong class="specialbold">Encoding = &lt;encoding name&gt; </strong></p>
+<p class="bodytext">Identifies the encoding of the font. The &lt;encoding name&gt; value must be the name of a built-in encoding or one defined in the [Encoding] section (see below for details).</p>
+<p class="bodytext"></p>
+<p class="bodytext"><strong class="specialbold">PSName&lt;num&gt; = &lt;style&gt; , &lt;PostScript name&gt; </strong></p>
+<p class="bodytext">Where &lt;num&gt; is simply an integer, to make the key names unique (e.g. PSName1, PSName2). The &lt;style&gt; value must be P for plain, B for bold, I for italic, or BI for bold-italic. The &lt;PostScript name&gt; is the name to be used in the EPS file.</p>
+<p class="bodytext"></p>
+<p class="bodyheading2">The Encoding Section</p>
+<p class="bodytext">Contains lines of the form: </p>
+<p class="bodytext"></p>
+<p class="bodytext"><strong class="specialbold">&lt;</strong><strong class="specialbold">encoding name&gt; = &lt;encoding definition file&gt;</strong></p>
+<p class="bodytext">where &lt;encoding name&gt; defines an encoding (or overrides a built-in encoding) using the data in the file referred to by &lt;encoding definition file&gt;. This file, whose extension is .enc, must exist and the encoding name in this line must match that stored in the file. </p>
+<p class="bodytext"></p>
+<p class="bodyheading2">The MTCode Section</p>
+<p class="bodytext">It is unlikely that you will need to use this section. However the information about this section is provided for completeness. This section contains lines of the form: </p>
+<p class="bodytext"></p>
+<p class="bodytext"><strong class="specialbold">&lt;</strong><strong class="specialbold">MTCode value in hex&gt; = &lt;token type&gt;,&lt;default style&gt;,&lt;description&gt;</strong></p>
+<p class="bodytext">where &lt;token type&gt; is NONE, NUM, VAR, FUNC, OPER, BINOP, RELOP, OPEN, CLOSE, FENCE, PUNCT, INNER, CTRL, or SPACE. </p>
+<p class="bodytext">where &lt;default style&gt; is NONE, TEXT, FUNCTION, VARIABLE, LCGREEK, UCGREEK, SYMBOL, VECTOR, NUMBER, USER1, USER2, MTEXTRA, or TEXT_FE. (This is only used by MathFlow.)</p>
+<p class="bodytext">where &lt;description&gt; is a human-readable description for a given character. </p>
+<p class="bodytext"></p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8455.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9152.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8456')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

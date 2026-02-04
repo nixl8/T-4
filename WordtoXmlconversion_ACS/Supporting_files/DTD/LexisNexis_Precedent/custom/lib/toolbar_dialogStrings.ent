@@ -1,0 +1,1119 @@
+<!--
+Edit Template dialog
+edittemplate.xml
+-->
+<!ENTITY EditTemplate_TooltipSave
+        "Save"
+>
+<!ENTITY EditTemplate_StatusTextSave
+        "Save the current document"
+>
+<!ENTITY EditTemplate_TooltipCut
+        "Cut"
+>
+<!ENTITY EditTemplate_StatusTextCut
+        "Cut the selection to the clipboard"
+>
+<!ENTITY EditTemplate_TooltipCopy
+        "Copy"
+>
+<!ENTITY EditTemplate_StatusTextCopy
+        "Copy the selection to the clipboard"
+>
+<!ENTITY EditTemplate_TooltipPaste
+        "Paste"
+>
+<!ENTITY EditTemplate_StatusTextPaste
+        "Paste the clipboard contents"
+>
+<!ENTITY EditTemplate_TooltipUndo
+        "Undo"
+>
+<!ENTITY EditTemplate_StatusTextUndo
+        "Undo the last change"
+>
+<!ENTITY EditTemplate_TooltipRedo
+        "Redo"
+>
+<!ENTITY EditTemplate_StatusTextRedo
+        "Reverse the last Undo"
+>
+<!ENTITY EditTemplate_TooltipInsertTable
+        "Insert Table"
+>
+<!ENTITY EditTemplate_StatusTextInsertTable
+        "Insert a table"
+>
+<!ENTITY EditTemplate_TooltipInsertGraphic
+        "Insert Graphic"
+>
+<!ENTITY EditTemplate_StatusTextInsertGraphic
+        "Insert a graphic element"
+>
+<!ENTITY EditTemplate_TooltipInsertSymbol
+        "Insert Symbol"
+>
+<!ENTITY EditTemplate_StatusTextInsertSymbol
+        "Open the Insert Symbol dialog box"
+>
+<!ENTITY EditTemplate_TooltipInsertMarkup
+        "Insert Markup"
+>
+<!ENTITY EditTemplate_StatusTextInsertMarkup
+        "Open the Insert Markup dialog box"
+>
+<!ENTITY EditTemplate_TooltipModifyAttributes
+        "Modify Attributes"
+>
+<!ENTITY EditTemplate_StatusTextModifyAttributes
+        "Open the Modify Attributes dialog box"
+>
+<!ENTITY EditTemplate_TooltipDeleteMarkup
+        "Delete Markup"
+>
+<!ENTITY EditTemplate_StatusTextDeleteMarkup
+        "Delete markup left of the cursor"
+>
+<!ENTITY EditTemplate_TooltipInsertRowBelow
+        "Insert Row Below"
+>
+<!ENTITY EditTemplate_StatusTextInsertRowBelow
+        "Insert new row below row containing cursor"
+>
+<!ENTITY EditTemplate_TooltipInsertRowAbove
+        "Insert Row Above"
+>
+<!ENTITY EditTemplate_StatusTextInsertRowAbove
+        "Insert new row above row containing cursor"
+>
+<!ENTITY EditTemplate_TooltipInsertColumnRight
+        "Insert Column Right"
+>
+<!ENTITY EditTemplate_StatusTextInsertColumnRight
+        "Insert new column right of column containing cursor"
+>
+<!ENTITY EditTemplate_TooltipInsertColumnLeft
+        "Insert Column Left"
+>
+<!ENTITY EditTemplate_StatusTextInsertColumnLeft
+        "Insert new column left of column containing cursor"
+>
+<!ENTITY EditTemplate_TooltipInsertCellRight
+        "Insert Cell Right"
+>
+<!ENTITY EditTemplate_StatusTextInsertCellRight
+        "Insert new cell right of cell containing cursor"
+>
+<!ENTITY EditTemplate_TooltipInsertCellLeft
+        "Insert Cell Left"
+>
+<!ENTITY EditTemplate_StatusTextInsertCellLeft
+        "Insert new cell left of cell containing cursor"
+>
+<!ENTITY EditTemplate_TooltipDeleteRow
+        "Delete Row"
+>
+<!ENTITY EditTemplate_StatusTextDeleteRow
+        "Delete row containing cursor"
+>
+<!ENTITY EditTemplate_TooltipDeleteColumn
+        "Delete Column"
+>
+<!ENTITY EditTemplate_StatusTextDeleteColumn
+        "Delete column containing cursor"
+>
+<!ENTITY EditTemplate_TooltipDeleteCell
+        "Delete Cell"
+>
+<!ENTITY EditTemplate_StatusTextDeleteCell
+        "Delete cell containing cursor"
+>
+<!ENTITY EditTemplate_TooltipSpan
+        "Span Cells"
+>
+<!ENTITY EditTemplate_StatusTextSpan
+        "Span selected cells together"
+>
+<!ENTITY EditTemplate_TooltipUnspan
+        "Unspan Cells"
+>
+<!ENTITY EditTemplate_StatusTextUnspan
+        "Unspan selected cells"
+>
+<!ENTITY EditTemplate_TooltipModifyValignTop
+        "Vertically Top Align"
+>
+<!ENTITY EditTemplate_StatusTextModifyValignTop
+        "Vertically top align text in selected cells"
+>
+<!ENTITY EditTemplate_TooltipModifyValignCentered
+        "Vertically Center Align"
+>
+<!ENTITY EditTemplate_StatusTextModifyValignCentered
+        "Vertically center align text in selected cells"
+>
+<!ENTITY EditTemplate_TooltipModifyValignBottom
+        "Vertically Bottom Align"
+>
+<!ENTITY EditTemplate_StatusTextModifyValignBottom
+        "Vertically bottom align text in selected cells"
+>
+<!ENTITY EditTemplate_TooltipModifyHalignLeft
+        "Horizontally Left Align"
+>
+<!ENTITY EditTemplate_StatusTextModifyHalignLeft
+        "Horizontally left align text in selected cells"
+>
+<!ENTITY EditTemplate_TooltipModifyHalignCentered
+        "Horizontally Center Align"
+>
+<!ENTITY EditTemplate_StatusTextModifyHalignCentered
+        "Horizontally center align text in selected cells"
+>
+<!ENTITY EditTemplate_TooltipModifyHalignRight
+        "Horizontally Right Align"
+>
+<!ENTITY EditTemplate_StatusTextModifyHalignRight
+        "Horizontally right align text in selected cells"
+>
+<!ENTITY EditTemplate_TooltipModifyHalignJustify
+        "Horizontally Justify"
+>
+<!ENTITY EditTemplate_StatusTextModifyHalignJustify
+        "Horizontally justify text in selected cells"
+>
+<!ENTITY EditTemplate_TooltipTableTagDisplay
+        "Table Tag Display"
+>
+<!ENTITY EditTemplate_StatusTextTableTagDisplay
+        "Change table tag display mode in active view"
+>
+<!ENTITY EditTemplate_TooltipTableBorders
+        "Modify Borders"
+>
+<!ENTITY EditTemplate_StatusTextTableBorders
+        "Open the Borders Tab of the Table Properties dialog box"
+>
+<!ENTITY EditTemplate_TooltipModifyFont
+        "Modify Cell Font"
+>
+<!ENTITY EditTemplate_StatusTextModifyFont
+        "Open the Modify Cell Font dialog box"
+>
+<!ENTITY EditTemplate_TooltipCellShade
+        "Cell Background Color"
+>
+<!ENTITY EditTemplate_StatusTextCellShade
+        "Apply background color to selected cells"
+>
+<!--
+Edit Window dialog
+editwindow.xml
+-->
+<!ENTITY ToolbarEdit
+        "Edit"
+>
+<!ENTITY ToolbarMarkup
+        "Markup"
+>
+<!ENTITY ToolbarTable
+        "Table"
+>
+<!ENTITY ToolbarApplication
+        "Application"
+>
+<!ENTITY ToolbarMacro
+        "Macro"
+>
+<!ENTITY InsertSymbolTitle
+        "Insert Symbol"
+>
+<!ENTITY InsertTextEntityTitle
+        "Insert Text Entity"
+>
+<!ENTITY InsertFileEntityTitle
+        "Insert File Entity"
+>
+<!ENTITY CollapseExpandTitle
+        "Collapse Division"
+>
+<!ENTITY InsertMarkupTitle
+        "Insert Markup"
+>
+<!ENTITY InsertElementTitle
+        "Insert Element"
+>
+<!ENTITY GoToBookmarkTitle
+        "Go To Bookmark"
+>
+<!ENTITY EditWindow_StatusTextMenu
+        "Show the menu"
+>
+<!ENTITY EditWindow_LabelMenu
+        "Menu"
+>
+<!ENTITY EditWindow_TooltipNew
+        "New"
+>
+<!ENTITY EditWindow_StatusTextNew
+        "Create a new document"
+>
+<!ENTITY EditWindow_TooltipOpen
+        "Open"
+>
+<!ENTITY EditWindow_StatusTextOpen
+        "Open an existing document"
+>
+<!ENTITY EditWindow_TooltipSave
+        "Save"
+>
+<!ENTITY EditWindow_StatusTextSave
+        "Save the current document"
+>
+<!ENTITY EditWindow_TooltipPreview
+        "Preview"
+>
+<!ENTITY EditWindow_StatusTextPreview
+        "Preview the current document"
+>
+<!ENTITY EditWindow_TooltipPrint
+        "Print"
+>
+<!ENTITY EditWindow_StatusTextPrint
+        "Open the Print dialog box"
+>
+<!ENTITY EditWindow_TooltipFindReplace
+        "Find/Replace"
+>
+<!ENTITY EditWindow_StatusTextFindReplace
+        "Open the Find/Replace dialog box"
+>
+<!ENTITY EditWindow_TooltipSpelling
+        "Spelling"
+>
+<!ENTITY EditWindow_StatusTextSpelling
+        "Check spelling of highlighted region or document"
+>
+<!ENTITY EditWindow_TooltipCut
+        "Cut"
+>
+<!ENTITY EditWindow_StatusTextCut
+        "Cut the selection to the clipboard"
+>
+<!ENTITY EditWindow_TooltipCopy
+        "Copy"
+>
+<!ENTITY EditWindow_StatusTextCopy
+        "Copy the selection to the clipboard"
+>
+<!ENTITY EditWindow_TooltipPaste
+        "Paste"
+>
+<!ENTITY EditWindow_StatusTextPaste
+        "Paste the clipboard contents"
+>
+<!ENTITY EditWindow_TooltipUndo
+        "Undo"
+>
+<!ENTITY EditWindow_StatusTextUndo
+        "Undo the last change"
+>
+<!ENTITY EditWindow_TooltipRedo
+        "Redo"
+>
+<!ENTITY EditWindow_StatusTextRedo
+        "Reverse the last Undo"
+>
+<!ENTITY EditWindow_TooltipInsertQuickmark
+        "Insert Quickmark"
+>
+<!ENTITY EditWindow_StatusTextInsertQuickmark
+        "Insert an unnamed quickmark"
+>
+<!ENTITY EditWindow_TooltipGotoQuickmark
+        "Go to Quickmark"
+>
+<!ENTITY EditWindow_StatusTextGotoQuickmark
+        "Move cursor to current quickmark"
+>
+<!ENTITY EditWindow_TooltipBookmark
+        "Go to Bookmark"
+>
+<!ENTITY EditWindow_StatusTextBookmark
+        "Open the Insert Bookmark dialog box"
+>
+<!ENTITY EditWindow_TooltipInsertElement
+        "Insert Element"
+>
+<!ENTITY EditWindow_StatusTextInsertElement
+        "Open the Insert Element dialog box"
+>
+<!ENTITY EditWindow_TooltipInsertTable
+        "Insert Table"
+>
+<!ENTITY EditWindow_StatusTextInsertTable
+        "Insert a table"
+>
+<!ENTITY EditWindow_TooltipInsertGraphic
+        "Insert Graphic"
+>
+<!ENTITY EditWindow_StatusTextInsertGraphic
+        "Insert a graphic element"
+>
+<!ENTITY EditWindow_TooltipInsertEquation
+        "Insert Equation"
+>
+<!ENTITY EditWindow_StatusTextInsertEquation
+        "Insert equation and open the Equation Editor"
+>
+<!ENTITY EditWindow_TooltipFontSizeGrow
+        "Increase Font"
+>
+<!ENTITY EditWindow_StatusTextFontSizeGrow
+        "Increase the font size in the active view"
+>
+<!ENTITY EditWindow_TooltipFontSizeShrink
+        "Decrease Font"
+>
+<!ENTITY EditWindow_StatusTextFontSizeShrink
+        "Decrease the font size in the active view"
+>
+<!ENTITY EditWindow_TooltipDocmap
+        "Document Map"
+>
+<!ENTITY EditWindow_StatusTextDocmap
+        "Toggle between the document map and normal view"
+>
+<!ENTITY EditWindow_TooltipSyncViews
+        "Synchronize Views"
+>
+<!ENTITY EditWindow_StatusTextSyncViews
+        "Synchronize the view in the other pane"
+>
+<!ENTITY EditWindow_TooltipSplitWindowTopBottom
+        "Top-Bottom Split"
+>
+<!ENTITY EditWindow_StatusTextSplitWindowTopBottom
+        "Split the window into top and bottom panes or remove the split"
+>
+<!ENTITY EditWindow_TooltipSplitWindowLeftRight
+        "Left-Right Split"
+>
+<!ENTITY EditWindow_StatusTextSplitWindowLeftRight
+        "Split the window into left and right panes or remove the split"
+>
+<!ENTITY EditWindow_TooltipShowDitaRM
+        "Resource Manager"
+>
+<!ENTITY EditWindow_StatusTextShowDitaRM
+        "Show the DITA Resource Manager dialog"
+>
+<!ENTITY EditWindow_TooltipInsertMarkup
+        "Insert Markup"
+>
+<!ENTITY EditWindow_StatusTextInsertMarkup
+        "Open the Insert Markup dialog box"
+>
+<!ENTITY EditWindow_TooltipModifyAttributes
+        "Modify Attributes"
+>
+<!ENTITY EditWindow_StatusTextModifyAttributes
+        "Open the Modify Attributes dialog box"
+>
+<!ENTITY EditWindow_TooltipProfile
+        "Apply Profiles"
+>
+<!ENTITY EditWindow_StatusTextProfile
+        "Apply profiles to element"
+>
+<!ENTITY EditWindow_TooltipChangeMarkup
+        "Change Markup"
+>
+<!ENTITY EditWindow_StatusTextChangeMarkup
+        "Open the Change Markup dialog box"
+>
+<!ENTITY EditWindow_TooltipDeleteMarkup
+        "Delete Markup"
+>
+<!ENTITY EditWindow_StatusTextDeleteMarkup
+        "Delete markup left of the cursor"
+>
+<!ENTITY EditWindow_TooltipCheckCompleteness
+        "Check Completeness"
+>
+<!ENTITY EditWindow_StatusTextCheckCompleteness
+        "Check SGML/XML validity and completeness"
+>
+<!ENTITY EditWindow_TooltipInsertSymbol
+        "Insert Symbol"
+>
+<!ENTITY EditWindow_StatusTextInsertSymbol
+        "Open the Insert Symbol dialog box"
+>
+<!ENTITY EditWindow_TooltipInsertTextEntity
+        "Insert Text Entity"
+>
+<!ENTITY EditWindow_StatusTextInsertTextEntity
+        "Open the Text Entities dialog box"
+>
+<!ENTITY EditWindow_TooltipInsertFileEntity
+        "Insert File Entity"
+>
+<!ENTITY EditWindow_StatusTextInsertFileEntity
+        "Open the File Entities dialog box"
+>
+<!ENTITY EditWindow_TooltipSelectElement
+        "Select Element Content"
+>
+<!ENTITY EditWindow_StatusTextSelectElement
+        "Select element containing cursor (select again for more)"
+>
+<!ENTITY EditWindow_TooltipFindSelection
+        "Find Selection"
+>
+<!ENTITY EditWindow_StatusTextFindSelection
+        "Find the next occurrence of the selected text"
+>
+<!ENTITY EditWindow_TooltipLink
+        "Link"
+>
+<!ENTITY EditWindow_StatusTextLink
+        "Insert link"
+>
+<!ENTITY EditWindow_TooltipTarget
+        "Link Target"
+>
+<!ENTITY EditWindow_StatusTextTarget
+        "Insert link target"
+>
+<!ENTITY EditWindow_TooltipGenerateID
+        "Generate ID"
+>
+<!ENTITY EditWindow_StatusTextGenerateID
+        "Insert generated ID"
+>
+<!ENTITY EditWindow_TooltipInsertKeyRef
+        "Insert Key Reference"
+>
+<!ENTITY EditWindow_StatusTextInsertKeyRef
+        "Show the DITA Insert Key Reference dialog"
+>
+<!ENTITY EditWindow_TooltipCollapseExpand
+        "Collapse/Expand Divisions"
+>
+<!ENTITY EditWindow_StatusTextCollapseExpand
+        "Open the Collapse/Expand Divisions dialog box"
+>
+<!ENTITY EditWindow_TooltipUpdateGenText
+        "Update GenText"
+>
+<!ENTITY EditWindow_StatusTextUpdateGenText
+        "Update generated text"
+>
+<!ENTITY EditWindow_TooltipTagDisplay
+        "Tag Display"
+>
+<!ENTITY EditWindow_StatusTextTagDisplay
+        "Change tag display mode in active view"
+>
+<!ENTITY EditWindow_TooltipFontSizeGrow2
+        "Increase Font"
+>
+<!ENTITY EditWindow_StatusTextFontSizeGrow2
+        "Increase the font size in the active view"
+>
+<!ENTITY EditWindow_TooltipFontSizeShrink2
+        "Decrease Font"
+>
+<!ENTITY EditWindow_StatusTextFontSizeShrink2
+        "Decrease the font size in the active view"
+>
+<!ENTITY EditWindow_TooltipInsertRowBelow
+        "Insert Row Below"
+>
+<!ENTITY EditWindow_StatusTextInsertRowBelow
+        "Insert new row below row containing cursor"
+>
+<!ENTITY EditWindow_TooltipInsertRowAbove
+        "Insert Row Above"
+>
+<!ENTITY EditWindow_StatusTextInsertRowAbove
+        "Insert new row above row containing cursor"
+>
+<!ENTITY EditWindow_TooltipInsertColumnRight
+        "Insert Column Right"
+>
+<!ENTITY EditWindow_StatusTextInsertColumnRight
+        "Insert new column right of column containing cursor"
+>
+<!ENTITY EditWindow_TooltipInsertColumnLeft
+        "Insert Column Left"
+>
+<!ENTITY EditWindow_StatusTextInsertColumnLeft
+        "Insert new column left of column containing cursor"
+>
+<!ENTITY EditWindow_TooltipInsertCellRight
+        "Insert Cell Right"
+>
+<!ENTITY EditWindow_StatusTextInsertCellRight
+        "Insert new cell right of cell containing cursor"
+>
+<!ENTITY EditWindow_TooltipInsertCellLeft
+        "Insert Cell Left"
+>
+<!ENTITY EditWindow_StatusTextInsertCellLeft
+        "Insert new cell left of cell containing cursor"
+>
+<!ENTITY EditWindow_TooltipDeleteRow
+        "Delete Row"
+>
+<!ENTITY EditWindow_StatusTextDeleteRow
+        "Delete row containing cursor"
+>
+<!ENTITY EditWindow_TooltipDeleteColumn
+        "Delete Column"
+>
+<!ENTITY EditWindow_StatusTextDeleteColumn
+        "Delete column containing cursor"
+>
+<!ENTITY EditWindow_TooltipDeleteCell
+        "Delete Cell"
+>
+<!ENTITY EditWindow_StatusTextDeleteCell
+        "Delete cell containing cursor"
+>
+<!ENTITY EditWindow_TooltipSpan
+        "Span Cells"
+>
+<!ENTITY EditWindow_StatusTextSpan
+        "Span selected cells together"
+>
+<!ENTITY EditWindow_TooltipUnspan
+        "Unspan Cells"
+>
+<!ENTITY EditWindow_StatusTextUnspan
+        "Unspan selected cells"
+>
+<!ENTITY EditWindow_TooltipModifyValignTop
+        "Vertically Top Align"
+>
+<!ENTITY EditWindow_StatusTextModifyValignTop
+        "Vertically top align text in selected cells"
+>
+<!ENTITY EditWindow_TooltipModifyValignCentered
+        "Vertically Center Align"
+>
+<!ENTITY EditWindow_StatusTextModifyValignCentered
+        "Vertically center align text in selected cells"
+>
+<!ENTITY EditWindow_TooltipModifyValignBottom
+        "Vertically Bottom Align"
+>
+<!ENTITY EditWindow_StatusTextModifyValignBottom
+        "Vertically bottom align text in selected cells"
+>
+<!ENTITY EditWindow_TooltipModifyHalignLeft
+        "Horizontally Left Align"
+>
+<!ENTITY EditWindow_StatusTextModifyHalignLeft
+        "Horizontally left align text in selected cells"
+>
+<!ENTITY EditWindow_TooltipModifyHalignCentered
+        "Horizontally Center Align"
+>
+<!ENTITY EditWindow_StatusTextModifyHalignCentered
+        "Horizontally center align text in selected cells"
+>
+<!ENTITY EditWindow_TooltipModifyHalignRight
+        "Horizontally Right Align"
+>
+<!ENTITY EditWindow_StatusTextModifyHalignRight
+        "Horizontally right align text in selected cells"
+>
+<!ENTITY EditWindow_TooltipModifyHalignJustify
+        "Horizontally Justify"
+>
+<!ENTITY EditWindow_StatusTextModifyHalignJustify
+        "Horizontally justify text in selected cells"
+>
+<!ENTITY EditWindow_TooltipTableTagDisplay
+        "Table Tag Display"
+>
+<!ENTITY EditWindow_StatusTextTableTagDisplay
+        "Change table tag display mode in active view"
+>
+<!ENTITY EditWindow_TooltipTableBorders
+        "Modify Borders"
+>
+<!ENTITY EditWindow_StatusTextTableBorders
+        "Open the Borders Tab of the Table Properties dialog box"
+>
+<!ENTITY EditWindow_TooltipModifyFont
+        "Modify Cell Font"
+>
+<!ENTITY EditWindow_StatusTextModifyFont
+        "Open the Modify Cell Font dialog box"
+>
+<!ENTITY EditWindow_TooltipCellShade
+        "Cell Background Color"
+>
+<!ENTITY EditWindow_StatusTextCellShade
+        "Apply background color to selected cells"
+>
+<!ENTITY EditWindow_TooltipParentElement
+        "Parent Markup"
+>
+<!ENTITY EditWindow_StatusTextParentElement
+        "Display or change parent markup"
+>
+<!ENTITY EditWindow_TooltipCurrentElement
+        "Current Markup"
+>
+<!ENTITY EditWindow_StatusTextCurrentElement
+        "Display or change current markup"
+>
+<!ENTITY EditWindow_TooltipBold
+        "Bold"
+>
+<!ENTITY EditWindow_StatusTextBold
+        "Make text bold"
+>
+<!ENTITY EditWindow_TooltipItalic
+        "Italic"
+>
+<!ENTITY EditWindow_StatusTextItalic
+        "Make text italic"
+>
+<!ENTITY EditWindow_TooltipUnderline
+        "Underline"
+>
+<!ENTITY EditWindow_StatusTextUnderline
+        "Underline text"
+>
+<!ENTITY EditWindow_TooltipBulletList
+        "Bulleted List"
+>
+<!ENTITY EditWindow_StatusTextBulletList
+        "Create or remove a bulleted list"
+>
+<!ENTITY EditWindow_TooltipNumericList
+        "Numeric List"
+>
+<!ENTITY EditWindow_StatusTextNumericList
+        "Create or remove a numeric list"
+>
+<!ENTITY EditWindow_TooltipPromoteItem
+        "Promote Item"
+>
+<!ENTITY EditWindow_StatusTextPromoteItem
+        "Promote item"
+>
+<!ENTITY EditWindow_TooltipDemoteItem
+        "Demote Item"
+>
+<!ENTITY EditWindow_StatusTextDemoteItem
+        "Demote item"
+>
+<!ENTITY EditWindow_TooltipAlternative
+        "Make an Alternative"
+>
+<!ENTITY EditWindow_TooltipParagraph
+        "Insert Paragraph"
+>
+<!ENTITY EditWindow_StatusTextParagraph
+        "Insert a paragraph"
+>
+<!ENTITY EditWindow_TooltipDivision
+        "Insert Division"
+>
+<!ENTITY EditWindow_StatusTextDivision
+        "Insert a division"
+>
+<!ENTITY EditWindow_TooltipRunMacro
+        "Run Macro"
+>
+<!ENTITY EditWindow_TooltipRecordMacro
+        "Record Macro"
+>
+<!ENTITY EditWindow_TooltipStopRecorder
+        "Stop Recording"
+>
+<!ENTITY EditWindow_TooltipPauseRecorder
+        "Pause Recording"
+>
+<!ENTITY EditWindow_TooltipCancelRecording
+        "Cancel Recording"
+>
+
+<!ENTITY EditWindow_TooltipDelete
+        "Delete"
+>
+<!ENTITY EditWindow_StatusTextDelete
+        "Removes the selection or does a forward delete"
+>
+<!--
+Import Text dialog
+importtext.xml
+-->
+<!ENTITY ImportText_TooltipOpen
+        "Open"
+>
+<!ENTITY ImportText_StatusTextOpen
+        "Open an existing document"
+>
+<!ENTITY ImportText_TooltipClose
+        "Close"
+>
+<!ENTITY ImportText_StatusTextClose
+        "Close the current document"
+>
+<!ENTITY ImportText_TooltipSave
+        "Save"
+>
+<!ENTITY ImportText_StatusTextSave
+        "Save the current document"
+>
+<!ENTITY ImportText_TooltipPrint
+        "Print"
+>
+<!ENTITY ImportText_StatusTextPrint
+        "Open the Print dialog box"
+>
+<!ENTITY ImportText_TooltipFindReplace
+        "Find/Replace"
+>
+<!ENTITY ImportText_StatusTextFindReplace
+        "Open the Find/Replace dialog box"
+>
+<!ENTITY ImportText_TooltipUndo
+        "Undo"
+>
+<!ENTITY ImportText_StatusTextUndo
+        "Undo the last change"
+>
+<!ENTITY ImportText_TooltipRedo
+        "Redo"
+>
+<!ENTITY ImportText_StatusTextRedo
+        "Reverse the last Undo"
+>
+<!ENTITY ImportText_TooltipInsertBlock
+        "Insert Block"
+>
+<!ENTITY ImportText_StatusTextInsertBlock
+        "Insert the selected Block"
+>
+<!ENTITY ImportText_TooltipPreviousBlock
+        "Previous Block"
+>
+<!ENTITY ImportText_StatusTextPreviousBlock
+        "Select the previous Block"
+>
+<!ENTITY ImportText_TooltipNextBlock
+        "Next Block"
+>
+<!ENTITY ImportText_StatusTextNextBlock
+        "Select the next Block"
+>
+<!ENTITY ImportText_TooltipReadOnly
+        "Toggle Read Only"
+>
+<!ENTITY ImportText_StatusTextReadOnly
+        "Toggle the file between read and read-only"
+>
+
+<!--
+styeditedsource.xml
+-->
+<!ENTITY styeditedsourceTooltipCut
+        "Cut"
+>
+<!ENTITY styeditedsourceStatusTextCut
+        "Cut the selection to the clipboard"
+>
+<!ENTITY styeditedsourceTooltipCopy
+        "Copy"
+>
+<!ENTITY styeditedsourceStatusTextCopy
+        "Copy the selection to the clipboard"
+>
+<!ENTITY styeditedsourceTooltipPaste
+        "Paste"
+>
+<!ENTITY styeditedsourceStatusTextPaste
+        "Paste the clipboard contents"
+>
+<!ENTITY styeditedsourceTooltipUndo
+        "Undo"
+>
+<!ENTITY styeditedsourceStatusTextUndo
+        "Undo the last change"
+>
+<!ENTITY styeditedsourceTooltipRedo
+        "Redo"
+>
+<!ENTITY styeditedsourceStatusTextRedo
+        "Reverse the last Undo"
+>
+<!ENTITY styeditedsourceTooltipInsertSymbol
+        "Insert Symbol"
+>
+<!ENTITY styeditedsourceStatusTextInsertSymbol
+        "Open the Insert Symbol dialog box"
+>
+<!ENTITY styeditedsourceTooltipInsertMarkup
+        "Insert Markup"
+>
+<!ENTITY styeditedsourceStatusTextInsertMarkup
+        "Open the Insert Markup dialog box"
+>
+<!ENTITY styeditedsourceTooltipModifyAttributes
+        "Modify Attributes"
+>
+<!ENTITY styeditedsourceStatusTextModifyAttributes
+        "Open the Modify Attributes dialog box"
+>
+<!ENTITY styeditedsourceTooltipDeleteMarkup
+        "Delete Markup"
+>
+<!ENTITY styeditedsourceStatusTextDeleteMarkup
+        "Delete markup left of the cursor"
+>
+
+<!--
+stygentext.xml
+-->
+<!ENTITY stygentextTooltipCut
+        "Cut"
+>
+<!ENTITY stygentextStatusTextCut
+        "Cut the selection to the clipboard"
+>
+<!ENTITY stygentextTooltipCopy
+        "Copy"
+>
+<!ENTITY stygentextStatusTextCopy
+        "Copy the selection to the clipboard"
+>
+<!ENTITY stygentextTooltipPaste
+        "Paste"
+>
+<!ENTITY stygentextStatusTextPaste
+        "Paste the clipboard contents"
+>
+<!ENTITY stygentextTooltipUndo
+        "Undo"
+>
+<!ENTITY stygentextStatusTextUndo
+        "Undo the last change"
+>
+<!ENTITY stygentextTooltipRedo
+        "Redo"
+>
+<!ENTITY stygentextStatusTextRedo
+        "Reverse the last Undo"
+>
+<!ENTITY stygentextTooltipInsertTable
+        "Insert Table"
+>
+<!ENTITY stygentextStatusTextInsertTable
+        "Insert a table"
+>
+<!ENTITY stygentextTooltipInsertGraphic
+        "Insert Graphic"
+>
+<!ENTITY stygentextStatusTextInsertGraphic
+        "Insert a graphic element"
+>
+<!ENTITY stygentextTooltipInsertSymbol
+        "Insert Symbol"
+>
+<!ENTITY stygentextStatusTextInsertSymbol
+        "Open the Insert Symbol dialog box"
+>
+<!ENTITY stygentextTooltipInsertMarkup
+        "Insert Markup"
+>
+<!ENTITY stygentextStatusTextInsertMarkup
+        "Open the Insert Markup dialog box"
+>
+<!ENTITY stygentextTooltipModifyAttributes
+        "Modify Attributes"
+>
+<!ENTITY stygentextStatusTextModifyAttributes
+        "Open the Modify Attributes dialog box"
+>
+<!ENTITY stygentextTooltipDeleteMarkup
+        "Delete Markup"
+>
+<!ENTITY stygentextStatusTextDeleteMarkup
+        "Delete markup left of the cursor"
+>
+<!ENTITY stygentextTooltipInsertRowBelow
+        "Insert Row Below"
+>
+<!ENTITY stygentextStatusTextInsertRowBelow
+        "Insert new row below row containing cursor"
+>
+<!ENTITY stygentextTooltipInsertRowAbove
+        "Insert Row Above"
+>
+<!ENTITY stygentextStatusTextInsertRowAbove
+        "Insert new row above row containing cursor"
+>
+<!ENTITY stygentextTooltipInsertColumnRight
+        "Insert Column Right"
+>
+<!ENTITY stygentextStatusTextInsertColumnRight
+        "Insert new column right of column containing cursor"
+>
+<!ENTITY stygentextTooltipInsertColumnLeft
+        "Insert Column Left"
+>
+<!ENTITY stygentextStatusTextInsertColumnLeft
+        "Insert new column left of column containing cursor"
+>
+<!ENTITY stygentextTooltipInsertCellRight
+        "Insert Cell Right"
+>
+<!ENTITY stygentextStatusTextInsertCellRight
+        "Insert new cell right of cell containing cursor"
+>
+<!ENTITY stygentextTooltipInsertCellLeft
+        "Insert Cell Left"
+>
+<!ENTITY stygentextStatusTextInsertCellLeft
+        "Insert new cell left of cell containing cursor"
+>
+<!ENTITY stygentextTooltipDeleteRow
+        "Delete Row"
+>
+<!ENTITY stygentextStatusTextDeleteRow
+        "Delete row containing cursor"
+>
+<!ENTITY stygentextTooltipDeleteColumn
+        "Delete Column"
+>
+<!ENTITY stygentextStatusTextDeleteColumn
+        "Delete column containing cursor"
+>
+<!ENTITY stygentextTooltipDeleteCell
+        "Delete Cell"
+>
+<!ENTITY stygentextStatusTextDeleteCell
+        "Delete cell containing cursor"
+>
+<!ENTITY stygentextTooltipSpan
+        "Span Cells"
+>
+<!ENTITY stygentextStatusTextSpan
+        "Span selected cells together"
+>
+<!ENTITY stygentextTooltipUnspan
+        "Unspan Cells"
+>
+<!ENTITY stygentextStatusTextUnspan
+        "Unspan selected cells"
+>
+<!ENTITY stygentextTooltipModifyValignTop
+        "Vertically Top Align"
+>
+<!ENTITY stygentextStatusTextModifyValignTop
+        "Vertically top align text in selected cells"
+>
+<!ENTITY stygentextTooltipModifyValignCentered
+        "Vertically Center Align"
+>
+<!ENTITY stygentextStatusTextModifyValignCentered
+        "Vertically center align text in selected cells"
+>
+<!ENTITY stygentextTooltipModifyValignBottom
+        "Vertically Bottom Align"
+>
+<!ENTITY stygentextStatusTextModifyValignBottom
+        "Vertically bottom align text in selected cells"
+>
+<!ENTITY stygentextTooltipModifyHalignLeft
+        "Horizontally Left Align"
+>
+<!ENTITY stygentextStatusTextModifyHalignLeft
+        "Horizontally left align text in selected cells"
+>
+<!ENTITY stygentextTooltipModifyHalignCentered
+        "Horizontally Center Align"
+>
+<!ENTITY stygentextStatusTextModifyHalignCentered
+        "Horizontally center align text in selected cells"
+>
+<!ENTITY stygentextTooltipModifyHalignRight
+        "Horizontally Right Align"
+>
+<!ENTITY stygentextStatusTextModifyHalignRight
+        "Horizontally right align text in selected cells"
+>
+<!ENTITY stygentextTooltipModifyHalignJustify
+        "Horizontally Justify"
+>
+<!ENTITY stygentextStatusTextModifyHalignJustify
+        "Horizontally justify text in selected cells"
+>
+<!ENTITY stygentextTooltipTableTagDisplay
+        "Table Tag Display"
+>
+<!ENTITY stygentextStatusTextTableTagDisplay
+        "Change table tag display mode in active view"
+>
+<!ENTITY stygentextTooltipTableBorders
+        "Modify Borders"
+>
+<!ENTITY stygentextStatusTextTableBorders
+        "Open the Borders Tab of the Table Properties dialog box"
+>
+<!ENTITY stygentextTooltipModifyFont
+        "Modify Cell Font"
+>
+<!ENTITY stygentextStatusTextModifyFont
+        "Open the Modify Cell Font dialog box"
+>
+<!ENTITY stygentextTooltipCellShade
+        "Cell Background Color"
+>
+<!ENTITY stygentextStatusTextCellShade
+        "Apply background color to selected cells"
+>
+
+<!--
+DLM Toolbar Strings
+	dlmtoolbar.xml
+-->
+<!ENTITY InsertOrModifyLink
+	"Insert/Modify Link"
+>
+
+<!ENTITY InsertTarget
+	"Insert Target"
+>
+
+<!ENTITY GoToPreviousLink
+	"Go to Previous Link"
+>
+
+<!ENTITY GoToNextLink
+	"Go to Next Link"
+>
+
+<!ENTITY DocSetProperties
+	"Document Set Properties"
+>
+
+<!ENTITY DLMtoolbar_RegisterDocument
+	"Register Document"
+>
+
+<!ENTITY DLMtoolbar_ValidateLinksTitle
+    "Validate Links"
+>
+
+<!ENTITY DLMtoolbar_DCAMExplorer
+    "DLM Explorer"
+>

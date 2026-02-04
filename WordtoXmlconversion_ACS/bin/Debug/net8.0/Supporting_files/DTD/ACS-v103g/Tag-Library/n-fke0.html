@@ -1,0 +1,177 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Supporting Information</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;si&gt;</h1>
+         <h1 class="elementname">Supporting Information</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Additional data files that contain information directly supportive of the item, for
+            example,
+            a movie, spreadsheet, PDF of supplementary data, or other external file</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Check for presence of SI files in DOTS and verify the presence of <span class="elementtag">&lt;si&gt;</span>, <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a> with <a href="n-a9h0.html"><span class="attrtag">notes-type</span></a>
+            of "si", and <a href="n-any0.html"><span class="attrtag">si-avail</span></a> on <a href="n-t4t0.html"><span class="elementtag">&lt;production-flags&gt;</span></a> with value of "yes". If any one of these is present in the absence of any other,
+            validations fail. In addition, validation checks for the presence of standard boilerplate
+            sentence in <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a> with <a href="n-a9h0.html"><span class="attrtag">notes-type</span></a>
+            of "si" containing links (<a href="n-ekw0.html"><span class="elementtag">&lt;ext-link&gt;</span></a>) to the web locations for the journal and ACS publications.
+            </p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-jmd0.html"><span class="attrtag">file-type</span></a> <a href="n-jmd0.html"><span class="attrname">File Type</span></a></h5>
+         <h5 class="header"><a href="n-b8r0.html"><span class="attrtag">href</span></a> <a href="n-b8r0.html"><span class="attrname">Href (Linking Mechanism)</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT si ((%id.class;)?, title?, si-usage-flags?,
+si-desc?, add-correct?, (%display-meta.class;)*) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-9gu0.html"><span class="elementname">Digital Object Identifier</span></a> <a href="n-9gu0.html"><span class="elementtag">&lt;doi&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-74g0.html"><span class="elementname">Title</span></a> <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-55e0.html"><span class="elementname">Supporting Information Usage Flags</span></a> <a href="n-55e0.html"><span class="elementtag">&lt;si-usage-flags&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-jce0.html"><span class="elementname">Supporting Information Description</span></a> <a href="n-jce0.html"><span class="elementtag">&lt;si-desc&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-g720.html"><span class="elementname">Addition/Correction</span></a> <a href="n-g720.html"><span class="elementtag">&lt;add-correct&gt;</span></a>, zero or one</li>
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-3q30.html"><span class="elementname">Chemical Name</span></a> <a href="n-3q30.html"><span class="elementtag">&lt;chemical-name&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-mca0.html"><span class="elementname">Database Link</span></a> <a href="n-mca0.html"><span class="elementtag">&lt;db-link&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-rmu0.html"><span class="elementname">Link to Expanded Web Version</span></a> <a href="n-rmu0.html"><span class="elementtag">&lt;expanded&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-z3v0.html"><span class="elementname">Keyword Group</span></a> <a href="n-z3v0.html"><span class="elementtag">&lt;kwd-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a> <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-in40.html"><span class="elementname">Object Permissions</span></a> <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-szs0.html"><span class="elementname">Processing Alert</span></a> <a href="n-szs0.html"><span class="elementtag">&lt;processing-alert&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-akt0.html"><span class="elementname">Special Processing Requests</span></a> <a href="n-akt0.html"><span class="elementtag">&lt;processing-alerts&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-n3e0.html"><span class="elementtag">&lt;si-group&gt;</span></a> <a href="n-n3e0.html"><span class="elementname">Supporting Information Group</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.cgd.5b00771&lt;/doi&gt;
+&lt;document-title&gt;...&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+...            
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions&gt;...&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+....
+&lt;si-group&gt;
+<strong><span class="focus">&lt;si href="cg5b00771_si_001.pdf" id="sifile1"&gt;&lt;/si&gt;</span></strong>
+<strong><span class="focus">&lt;si href="cg5b00771_si_002.zip" id="sifile2"&gt;&lt;/si&gt;</span></strong>
+&lt;/si-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;cg5b00771&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;cg-2015-007716&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="cg-2015-007716_0015.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles" si-avail="yes"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;    
+&lt;back&gt;
+&lt;notes id="notes-1" notes-type="si"&gt;
+&lt;p&gt;The Supporting Information is available free of charge on the 
+&lt;ext-link href="http://pubs.acs.org"&gt;
+ACS Publications website
+&lt;/ext-link&gt;
+at DOI: 
+&lt;ext-link href="http://pubs.acs.org/doi/abs/10.1021/acs.cgd.5b00771"&gt;
+10.1021/acs.cgd.5b00771
+&lt;/ext-link&gt;.
+&lt;list id="silist" list-type="label"&gt;
+&lt;list-item&gt;&lt;p&gt;Plots and ... configurations (&lt;xref rid="sifile1"&gt;PDF&lt;/xref&gt;)&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;DL_POLY input files ... force field (&lt;xref rid="sifile2"&gt;ZIP&lt;/xref&gt;)&lt;/p&gt;&lt;/list-item&gt;
+&lt;/list&gt;
+&lt;/p&gt;
+&lt;/notes&gt;
+
+&lt;notes id="notes-2" notes-type="author-contributions"&gt;
+&lt;p&gt;The manuscript was written through contributions of all authors.&lt;/p&gt;
+&lt;/notes&gt;
+
+&lt;notes id="notes-3" notes-type="conflict-of-interest"&gt;
+&lt;p&gt;The
+authors declare no competing financial interest.&lt;/p&gt;
+&lt;/notes&gt;
+
+&lt;ack&gt;
+&lt;p&gt;This work ... EP/I001514&lt;sup&gt;1&lt;/sup&gt;...ACC&lt;/p&gt;
+&lt;/ack&gt;
+
+&lt;ref-list&gt;...&lt;/ref-list&gt;    
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">docmeta.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

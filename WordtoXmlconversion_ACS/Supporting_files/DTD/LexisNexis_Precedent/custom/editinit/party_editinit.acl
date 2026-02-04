@@ -1,0 +1,36 @@
+#
+# _party_editinit.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package party_editinit;
+
+source party_dlg
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function init()
+{
+	
+	alias PartyTerm party_dlg::load_dialog()
+	#Add the Menu in Tools
+	mad .Tools. "Party Term Tools" -cmd {party_dlg::load_dialog();}
+	map Control+p party_dlg::load_dialog()
+	return 1;
+}
+
+init();

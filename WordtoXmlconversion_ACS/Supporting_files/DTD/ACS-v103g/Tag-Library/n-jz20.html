@@ -1,0 +1,124 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Article Stub</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;article-stub&gt;</h1>
+         <h1 class="elementname">Article Stub</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Used to insert material into a print Table of Contents that does not have any other
+            expression
+            in the issue, that is, the Table of Contents information is not associated with one
+            of the articles
+            (documents) in the issue and cannot be extracted automatically from inside a regular
+            document to
+            create a ToC. As an example, an <a href="n-jz20.html"><span class="elementtag">&lt;article-stub&gt;</span></a> might
+            hold the description of an online-only news document or the latest version of a Living
+            Document.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT article-stub (doi?, (document-title | web-title),
+contrib-group*, document-id*, document-type-name?, toc-category*, toc-topic*, synopsis?,
+toc-graphic?, processing-relationships?, fpage?, lpage?, related-document*) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-9gu0.html"><span class="elementname">Digital Object Identifier</span></a> <a href="n-9gu0.html"><span class="elementtag">&lt;doi&gt;</span></a>, zero or one</li>
+                  <li>Any one of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-r4u0.html"><span class="elementname">Document Title</span></a> <a href="n-r4u0.html"><span class="elementtag">&lt;document-title&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-84n0.html"><span class="elementname">Web Title</span></a> <a href="n-84n0.html"><span class="elementtag">&lt;web-title&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>
+                     <a href="n-ab50.html"><span class="elementname">Contributor Group</span></a> <a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-vcu0.html"><span class="elementname">Document Identifier</span></a> <a href="n-vcu0.html"><span class="elementtag">&lt;document-id&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-2gu0.html"><span class="elementname">Document Type Name</span></a> <a href="n-2gu0.html"><span class="elementtag">&lt;document-type-name&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-96g0.html"><span class="elementname">ToC Category</span></a> <a href="n-96g0.html"><span class="elementtag">&lt;toc-category&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-zig0.html"><span class="elementname">ToC Topic</span></a> <a href="n-zig0.html"><span class="elementtag">&lt;toc-topic&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a> <a href="n-7sf0.html"><span class="elementtag">&lt;synopsis&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-9dg0.html"><span class="elementname">ToC Graphic</span></a> <a href="n-9dg0.html"><span class="elementtag">&lt;toc-graphic&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-h3t0.html"><span class="elementname">Processing Relationships</span></a> <a href="n-h3t0.html"><span class="elementtag">&lt;processing-relationships&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-p7w0.html"><span class="elementname">First Page</span></a> <a href="n-p7w0.html"><span class="elementtag">&lt;fpage&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-atv0.html"><span class="elementname">Last Page</span></a> <a href="n-atv0.html"><span class="elementtag">&lt;lpage&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-eyt0.html"><span class="elementname">Related Document Information</span></a> <a href="n-eyt0.html"><span class="elementtag">&lt;related-document&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-wgx0.html"><span class="elementtag">&lt;issue-stub&gt;</span></a> <a href="n-wgx0.html"><span class="elementname">Issue Stub Model</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;issue-stub dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;es&lt;/journal-id&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;ACS&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;/journal-meta&gt;
+&lt;issue-stub-meta&gt;
+&lt;volume&gt;39&lt;/volume&gt;&lt;issue&gt;17&lt;/issue&gt;
+&lt;special-issue&gt;Charles R. O'Melia Tribute&lt;/special-issue&gt;
+&lt;/issue-stub-meta&gt;
+&lt;cover-stub&gt;
+&lt;cover-desc&gt;Freelance artist Anthony Fernandez took artistic license with a 
+figure from a classic O'Melia paper. The cover depicts ... &lt;/cover-desc&gt;
+&lt;graphic href="http://pubs.acs.org/subscribe/journals/esthag-a/39/i17/toc/esthag_090105_big2.jpg"&gt;&lt;/graphic&gt;
+&lt;/cover-stub&gt;
+<strong><span class="focus">&lt;article-stub&gt;
+&lt;document-title&gt;Meetings calendar: &lt;/document-title&gt;
+&lt;synopsis&gt;An up-to-date listing of environmental conferences and 
+workshops is available free at &lt;uri&gt;http://pubs.acs.org/est&lt;/uri&gt;.&lt;/synopsis&gt;
+&lt;/article-stub&gt;</span></strong>
+&lt;/issue-stub&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">ACSJournal-stubWrapper.dtd</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

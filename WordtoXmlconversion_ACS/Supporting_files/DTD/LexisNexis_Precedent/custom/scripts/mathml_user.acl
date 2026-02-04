@@ -1,0 +1,86 @@
+### set up values for LexisNexis UK doctypes
+$mathml_doctypes[6] = "lnb-practicalguidance";
+
+$display_parents[$mathml_doctypes[6]] = "core:equation";
+
+$inline_parents[$mathml_doctypes[6]] = "core:equation";
+
+$paralike_parents[$mathml_doctypes[6]] = "core:para";
+
+$nsprefix[$mathml_doctypes[6]]="m";
+
+$mathml_doctypes[7] = "TrainingManuals";
+
+$display_parents[$mathml_doctypes[7]] = "core:equation";
+
+$inline_parents[$mathml_doctypes[7]] = "core:equation";
+
+$paralike_parents[$mathml_doctypes[7]] = "core:para";
+
+$nsprefix[$mathml_doctypes[7]]="m";
+
+
+$mathml_doctypes[8] = "TrainingManuals-Prelims";
+
+$display_parents[$mathml_doctypes[8]] = "core:equation";
+
+$inline_parents[$mathml_doctypes[8]] = "core:equation";
+
+$paralike_parents[$mathml_doctypes[8]] = "core:para";
+
+$nsprefix[$mathml_doctypes[8]]="m";
+
+
+$mathml_doctypes[9] = "TrainingManuals-endmatter";
+
+$display_parents[$mathml_doctypes[9]] = "core:equation";
+
+$inline_parents[$mathml_doctypes[9]] = "core:equation";
+
+$paralike_parents[$mathml_doctypes[9]] = "core:para";
+
+$nsprefix[$mathml_doctypes[9]]="m";
+
+
+$mathml_doctypes[10] = "TrainingManuals-QB";
+
+$display_parents[$mathml_doctypes[10]] = "core:equation";
+
+$inline_parents[$mathml_doctypes[10]] = "core:equation";
+
+$paralike_parents[$mathml_doctypes[10]] = "core:para";
+
+$nsprefix[$mathml_doctypes[10]]="m";
+
+
+$mathml_doctypes[11] = "kepler_pluto-v18-hsd";
+
+$display_parents[$mathml_doctypes[11]] = "core:equation";
+
+$inline_parents[$mathml_doctypes[11]] = "core:equation";
+
+$paralike_parents[$mathml_doctypes[11]] = "core:para";
+
+$nsprefix[$mathml_doctypes[11]]="m";
+
+	
+$mathml_doctypes[12] = "sch_pg";
+	
+$display_parents[$mathml_doctypes[12]] = "default:p";
+	
+$inline_parents[$mathml_doctypes[12]] = "default:p";
+	
+$paralike_parents[$mathml_doctypes[12]] = "default:listItem";
+	
+$nsprefix[$mathml_doctypes[12]]="mml";
+
+
+$mathml_doctypes[13] = "sch_comm";
+	
+$display_parents[$mathml_doctypes[13]] = "default:p";
+	
+$inline_parents[$mathml_doctypes[13]] = "default:p";
+	
+$paralike_parents[$mathml_doctypes[13]] = "default:listItem";
+	
+$nsprefix[$mathml_doctypes[13]]="mml";

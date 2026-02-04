@@ -1,0 +1,117 @@
+#
+# _crossref_editinit.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package _crossref_editinit;
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+source crossref_utils;
+source crossref_dlg;
+source tdcp_dlg;
+source crossref_manage_dlg;
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function init(){};
+
+global _STRICT_ = 1;
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function init()
+{
+	if (doc_type() == 'Precedent-Reference')
+	{
+		crossref_utils::debug("---> Start: crossref_editinit()")	
+		
+		# Pull the initial runtime debug value from the config file.
+		crossref_utils::DEBUG = trim(_crossref_config::GLOBAL_VARS['INITIAL_DEBUG']);
+		
+		alias InsertAlternative	crossref_utils::alternative()
+		alias InsertOptional	crossref_utils::optional()
+		alias InsertInsert	 crossref_utils::insert()
+		alias InsertParty	 crossref_utils::party()
+		alias InsertDocTerm	 crossref_utils::docterm()
+
+		# Grab what the menu names will be from the config file.
+		local menu_bar_name = trim(_crossref_config::GLOBAL_VARS['MENU_BAR_NAME']);
+		local menu_xref_name_1 = trim(_crossref_config::GLOBAL_VARS['MENU_XREF_NAME_1']);
+		local menu_xref_name_2 = trim(_crossref_config::GLOBAL_VARS['MENU_XREF_NAME_2']);
+
+		if (!menu_exists('.$menu_bar_name') )
+		{
+
+			menu_add -menu -before .Help $menu_bar_name;
+			menu_add ".$menu_bar_name." "$menu_xref_name_1" -cmd {crossref_dlg::launch_dialog()} \
+			-active "in_context('lnb-prec:xref')  && !oid_read_only(oid_current_tag())";
+
+			# This adds a debugging option to display the administration menu
+			if (crossref_utils::DEBUG)
+			{
+				menu_add .$menu_bar_name. '' -separator;
+				
+				# don't distract end users with this menu
+				menu_add .$menu_bar_name. 'Debug mode' \
+					-toggle "crossref_utils::DEBUG" \
+					-cmd crossref_utils::toggle_debug();
+			}
+		}
+	
+		#Go through and find all the clauses that have ID's and make sure they
+		#are valid. If not put a new ID in there
+		if(trim(_crossref_config::GLOBAL_VARS['CLAUSE_ID_INSERT_ONLOAD']) > 0)
+		{
+			crossref_utils::validate_IDs();
+		}
+		
+		#Setup the callbacks e.g. inserting tags etc
+		crossref_utils::callback_setup();	
+
+		#Fix up fields
+		if(trim(_crossref_config::GLOBAL_VARS['PARTY_FIXUP_ONLOAD']) > 0)
+		{
+			crossref_utils::fixup_party();
+		}
+		
+		if(trim(_crossref_config::GLOBAL_VARS['OBJECT_FIXUP_ONLOAD']) > 0)
+		{
+			crossref_utils::fixup_objects();
+		}
+		
+	}
+	if (doc_type() == 'resourceSet-Arbortext')
+	{
+		alias InsertAlternative	crossref_utils::alternative()
+		alias InsertOptional	crossref_utils::optional()
+		alias InsertInsert	 crossref_utils::insert()
+		alias InsertParty	 crossref_utils::party()
+		alias InsertDocTerm	 crossref_utils::docterm()
+
+	}
+
+	return 1;
+}
+
+init();

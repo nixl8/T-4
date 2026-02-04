@@ -1,0 +1,246 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD Shared Root Declarations          -->
+<!--  VERSION:   1.03f                                             -->
+<!--  DATE:      May 2013                                          -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD Shared Root Declarations v1.03f 20130521//EN"
+Delivered as file "ACSJournal-common-dtd-root.ent"                 -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD of the ACS XML DTD Suite          -->
+<!--                                                               -->
+<!-- PURPOSE:    Consolidate the common bootstrap and root         -->
+<!--             declarations that are shared between X, P, and L  -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             July 2010                                         -->
+<!--                                                               -->
+<!-- CREATED BY: Dan OBrien (American Chemical Society)            -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    COMMON (SHARED) ELEMENTS MODULE INVOKED    -->
+<!-- ============================================================= -->
+
+
+<!--                    COMMON (SHARED) DECLARATIONS               -->
+<!--                    Declarations for elements, attributes, 
+                        entities, and Notations that are shared by
+                        more than one class module. Note: Must be 
+                        called before any of the class modules.    -->
+
+%common.ent;
+
+ 
+<!-- ============================================================= -->
+<!--                    ACS DTD SUITE CLASS ELEMENTS (alpha order) -->
+<!-- ============================================================= -->
+
+
+<!--                    DOCUMENT METADATA ELEMENTS                 -->
+%docmeta.ent;
+
+
+<!--                    BACK MATTER ELEMENTS                       -->
+%backmatter.ent;
+
+
+<!--                    DISPLAY (GRAPHICAL) ELEMENTS               -->
+%display.ent;
+
+
+<!--                    FORMATTING ELEMENT CLASSES                 -->
+<!--                    Elements that change rendition/display.    -->
+%format.ent;
+
+
+<!--                    LINK CLASS ELEMENTS                        -->
+%link.ent;
+
+
+<!--                    LIST CLASS ELEMENTS                        -->
+%list.ent;
+
+
+<!--                    MATH ELEMENTS                              -->
+%math.ent;
+
+
+<!--                    PARAGRAPH-LEVEL ELEMENTS                   -->
+%para.ent;
+
+
+<!--                    PHRASE-LEVEL ELEMENTS                      -->
+%phrase.ent;
+
+
+<!--                    BIBLIOGRAPHIC REFERENCE (CITATION) 
+                        CLASS ELEMENTS                             -->
+%references.ent;
+
+
+<!--                    SECTION ELEMENTS                           -->
+%section.ent;
+
+ 
+<!-- ============================================================= -->
+<!--                    THE REST OF THE EXTERNAL MODULES INVOKED   -->
+<!-- ============================================================= -->
+
+
+<!--                    MATHML SETUP MODULE                        -->
+<!--                    Invoke the MathML modules                  -->
+%mathmlsetup.ent;                                            
+
+
+<!--                    OASIS CALS TABLE SETUP MODULE              -->
+<!--                    Set up the necessary Parameter Entity values
+                        and then invoke OASIS EXCHANGE module      -->
+%oasis-tablesetup.ent;
+
+
+<!--                    SPECIAL CHARACTERS DECLARATIONS            -->
+<!--                    Standard XML special character entities 
+                        used in this DTD                           -->
+%xmlspecchars.ent;   
+
+
+<!--                    CUSTOM SPECIAL CHARACTERS DECLARATIONS     -->
+<!--                    Custom special character entities created 
+                        specifically for use in this DTD Suite     -->
+%chars.ent;
+
+
+<!--                    NOTATION DECLARATIONS MODULE               -->
+%notat.ent;
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL DTD SPECIFIC MODULES               -->
+<!-- ============================================================= -->
+
+
+<!--                    JOURNAL METADATA ELEMENTS                  -->
+<!--                    Journal-level (as opposed to document-level
+                        or issue-level metadata, for example the
+                        abbreviated journal title                  -->
+%journalmeta.ent;
+
+
+<!--                    JOURNAL PROCESSING-METADATA ELEMENTS       -->
+<!--                    Processing metadata elements used on the
+                        journal model in the journal DTD           -->
+%journal-processing.ent;
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE VALUES    -->
+<!-- ============================================================= -->
+
+
+<!--                    ARTICLE TYPES                              -->
+<!--                    Copied from NLM Journal Publishing DTD v2.3.
+
+						NOTE:  This value is determined by looking
+						at the ACS Manuscript Type/Subtype code 
+						(processing-meta@msc-type and @msc-subtype)
+                                                                   -->
+%nlm-article-types.ent;
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE LISTS     -->
+<!-- ============================================================= -->
+
+
+<!--                    DTD VERSION                                -->
+<!--                    What version of this DTD was used to make
+                        the document instance under consideration.
+                        Note that this is a fixed value that should
+                        change every time the DTD changes versions or
+                        revisions.                                 -->
+<!ENTITY % dtd-version   
+            "dtd-version      (1.02 | 1.02a | 1.02b | 1.02c | 1.02d | 1.02e | 1.03) 
+								 '1.03' " >
+<!ENTITY % dtd-revision   
+            "dtd-revision      ( a | b | c | d | e | f )    'f' " >
+
+
+<!--                    DOCUMENT ATTRIBUTES                        -->
+<!--                    Attributes for the top-level element
+                        <document>                                 -->
+<!ENTITY % document-atts
+            "nlm-article-type   
+                        (%nlm-article-types;)                  #IMPLIED
+             %dtd-version;                              
+             %dtd-revision;                              
+             xml:lang   NMTOKEN                            'EN'     
+			 %ACS.xmlns.attrib;
+             %MATHML.xmlns.attrib;
+             xmlns:xlink
+                        CDATA   #FIXED 'http://www.w3.org/1999/xlink'
+             xmlns:xsi  CDATA   
+                 #FIXED 'http://www.w3.org/2001/XMLSchema-instance' 
+             xmlns:tep-common  CDATA   
+                 #FIXED 'tep-common.dtd'" >
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL DOCUMENT ELEMENTS                  -->
+<!-- ============================================================= -->
+
+
+<!--                    DOCUMENT MODEL                             -->
+<!--                    Content model for the revisable unit for this 
+                        DTD, the document                          -->
+<!ENTITY % document-model
+                        "((metadata) | (metadata, body, back?, floats-wrap?))"     >
+
+<!-- ============================================================= -->
+<!--                    METADATA ELEMENTS                          -->
+<!-- ============================================================= -->
+
+
+<!--                    METADATA MODEL                             -->
+<!ENTITY % metadata-model  
+                        "(journal-meta, document-meta, 
+                         processing-meta?)"                          >
+
+                            
+<!-- ============================================================= -->
+<!--                    BODY ELEMENTS                              -->
+<!-- ============================================================= -->
+
+
+<!--                    BODY MODEL                                 -->
+<!--                    Content model for the Body (main textual
+                        content) of a journal document.            -->
+<!ENTITY % body-model   "((%para-level;)*, (%sec.class;)*)"          > 
+
+
+<!-- ============================================================= -->
+<!--                    BACK MATTER ELEMENTS                       -->
+<!-- ============================================================= -->
+
+
+<!--                    BACK MATTER MODEL                          -->
+<!--                    Content model for the Back Matter (ancillary
+                        material such as appendices) of a journal
+                        document.                                  -->
+<!ENTITY % back-model   "((%back.class;)*)"                          >
+
+
+
+
+<!-- ============ End ACS Journal DTD Shared Root Declarations === -->

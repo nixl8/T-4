@@ -1,0 +1,133 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Document Subtype Name</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;document-subtype-name&gt;</h1>
+         <h1 class="elementname">Document Subtype Name</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The name of the document subtype, as published in the journal Table of Contents or
+            index,
+            e.g., "Biocatalysts and Bioreactor Design", "bioinformatics", "pharm
+            modeling", "Environmental Modeling", etc. These are related to the <a href="n-qnh0.html"><span class="attrtag">msc-subtype</span></a> (which is an attribute on <a href="n-pkt0.html"><span class="elementtag">&lt;processing-meta&gt;</span></a>), but the same <a href="n-qnh0.html"><span class="attrtag">msc-subtype</span></a> may have different names in different journals and names may change over time. The
+            name is stored to ensure stability in display.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Derived from an attribute from Proceessing-Meta.</p>
+         <p class="para">Is read-only.</p>
+         <p class="para"></p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT document-subtype-name (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-pkt0.html"><span class="elementtag">&lt;processing-meta&gt;</span></a> <a href="n-pkt0.html"><span class="elementname">Processing Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Examples</h2>
+         <div class="taggedex">
+            <h3 class="header">Example 1</h3>
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+ &lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.est.5b03119&lt;/doi&gt;
+&lt;document-title&gt;Isotope Fractionation ...  Solution&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions open-access="no"&gt;...&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-subtype="2" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;es5b03119&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;es-2015-03119y&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+<strong><span class="focus">&lt;document-subtype-name&gt;Article&lt;/document-subtype-name&gt;</span></strong>
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="es-2015-03119y_0007.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags journal-citation-display-style="acs-titles" 
+si-avail="yes"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+
+</pre>
+         </div>
+         <div class="taggedex">
+            <h3 class="header">Example 2</h3>
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.jchemed.5b00316&lt;/doi&gt;
+&lt;document-title&gt;Design, Implementation, and Evaluation ... Chemistry Course&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+...
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions open-access="no"&gt;...&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-subtype="c" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;ed5b00316&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;ed-2015-003169&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+<strong><span class="focus">&lt;document-subtype-name&gt;Chemical Education Research&lt;/document-subtype-name&gt;</span></strong>
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="ed-2015-003169_0007.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles"/&gt;
+&lt;processing-alerts&gt;
+&lt;processing-alert proc-category="FEATURE:" 
+proc-code="subtype-display-string"&gt;Chemical Education Research&lt;/processing-alert&gt;
+...
+&lt;/processing-alerts&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">journal-processing.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

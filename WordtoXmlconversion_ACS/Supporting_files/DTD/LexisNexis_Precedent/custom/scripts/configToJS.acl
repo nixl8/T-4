@@ -1,0 +1,267 @@
+#
+# configToJS.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package configToJS
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+
+
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+
+
+# ---------------------------------------------------------------------
+# Function: parseRuleName()
+#
+# Description:
+#	Calls global variable rulename[] and returns a string of rulenames.
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	String of rulename on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseRuleName(){
+	local $ruleStr[]
+	#parseConfig::parseConfig()
+	
+	local ruleNameStr=join(parseConfig::rulename)
+	return ruleNameStr
+}
+
+# ---------------------------------------------------------------------
+# Function: parseRuleId()
+#
+# Description:
+#	Calls global variable ruleId[] and returns a string of ruleIds.
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	String of ruleIds on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseRuleId(){
+	
+	#parseConfig::parseConfig()
+	
+	local ruleIdStr=join(parseConfig::ruleId)
+	return ruleIdStr
+}
+
+# ---------------------------------------------------------------------
+# Function: parseFunctionName()
+#
+# Description:
+#	Calls global variable functionName[] and returns a string of function Names.
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	String of functionNames on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseFunctionName(){
+	
+	#parseConfig::parseConfig()
+	
+	local functionNameStr=join(parseConfig::functionName)
+	return functionNameStr
+}
+
+# ---------------------------------------------------------------------
+# Function: parseSearchString()
+#
+# Description:
+#	Calls global variable searchString[] and returns a string of search Strings.
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	String of searchString on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseSearchString(){
+	
+	#parseConfig::parseConfig()
+	
+	local searchStringStr=join(parseConfig::searchString,"%")
+	return searchStringStr
+}
+
+# ---------------------------------------------------------------------
+# Function: parseReplaceString()
+#
+# Description:
+#	Calls global variable replaceString[] and returns a string of replace Strings.
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	String of replaceString on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseReplaceString(){
+	
+	#parseConfig::parseConfig()
+	
+	local replaceStringStr=join(parseConfig::replaceString,"%")
+	return replaceStringStr
+}
+
+
+# ---------------------------------------------------------------------
+# Function: parseHouseRules()
+#
+# Description:
+#	Calls global variable houseRule[] and returns a string of house Rules.
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	String of houseRule on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseHouseRules(){
+	
+	#parseConfig::parseConfig()
+	
+	local houseRuleStr=join(parseConfig::houseRule,"%")
+	return houseRuleStr
+}
+
+# ---------------------------------------------------------------------
+# Function: parseHouseName()
+#
+# Description:
+#	Calls global variable houseRule[] and returns a string of house Names.
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	String of houseName on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseHouseName(){
+	#parseConfig::parseConfig()
+	
+	local houseNameStr=join(parseConfig::houseName,"%")
+	return houseNameStr
+}
+
+# ---------------------------------------------------------------------
+# Function: returnHouseWiseId()
+#
+# Description:
+#	Gets house name as a parameter and returns the rule ids according to the house type.
+#	
+#
+# Parameters:
+#	house name
+#
+# Returns:
+#	String of rules according to the house type on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function returnHouseWiseId(value){
+	#parseConfig::parseConfig()
+	
+	local houseNameStr=join(parseConfig::houseName,"%")
+	local arrHouseName[]
+	split(houseNameStr,arrHouseName,"%")
+	local countHouseName=count(arrHouseName)
+	
+	local houseRuleStr=join(parseConfig::houseRule,"%")
+	local arrHouseRule[]
+	split(houseRuleStr,arrHouseRule,"%")
+	
+
+	local houseWiseId[]
+	local selectedRule
+	for($i=1;i<=countHouseName;i++){
+		if(arrHouseName[i]==value){
+			selectedRule=arrHouseRule[i]
+				
+		}
+	}
+	return selectedRule
+
+}
+
+# ---------------------------------------------------------------------
+# Function: returnHouseWiseName()
+#
+# Description:
+#	Gets house name as a parameter and returns the rule names according to the house type.
+#	
+#
+# Parameters:
+#	house name
+#
+# Returns:
+#	String of rule names according to the house type on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function returnHouseWiseName(value){
+	
+	local selectedRule=configToJS::returnHouseWiseId(value)
+	local arrSelectedRule[]
+	split(selectedRule,arrSelectedRule,",")
+	countSelectedRule=count(arrSelectedRule)
+
+	local allRule=configToJS::parseRuleId()
+	local arrAllRule[]
+	split(allRule,arrAllRule,",")
+	countAllRule=count(arrAllRule)
+
+	local allRuleName=join(parseConfig::rulename)
+	local arrRuleName[]
+	split(allRuleName,arrRuleName,",")
+	
+	local houseWiseRuleName[]
+	local count=0
+	for(i=1;i<=countAllRule;i++){
+	
+		for(j=1;j<=countSelectedRule;j++){
+			if(arrAllRule[i]==arrSelectedRule[j]){
+				houseWiseRuleName[count]=arrRuleName[i]
+				count++
+			}	
+		}
+	}
+	local returnStr=join(houseWiseRuleName,"%")
+	return returnStr
+	
+}
+
+
+
+
+
+

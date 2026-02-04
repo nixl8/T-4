@@ -1,0 +1,523 @@
+<!--    Elsevier structured bibliographical references DTD version 
+        Public Identifier: -//ES//DTD structured bibliographical reference DTD version 5.6.0//EN//XML"
+        
+        Copyright © 1993-2018 Elsevier B.V.
+        This is open access material under the CC BY license (http://creativecommons.org/licenses/by/4.0/).
+
+-->
+
+<!--    
+ 
+	<!DOCTYPE ce:bib-reference
+	  PUBLIC "-//ES//DTD structured bibliographical reference DTD version 5.6.0//EN//XML"
+	  "ce-bib-reference160.dtd">	  
+-->
+
+<!-- attribute type entities iso -->
+
+<!-- see links at http://www.w3.org/TR/REC-xml#sec-lang-tag -->
+<!ENTITY % iso639-cur       "aa|ab|af|am|ar|as|ay|az|ba|be|bg|bh|bi|bn|bo|br|ca|co|cs|cy|da|de|dz|
+  el|en|eo|es|et|eu|fa|fi|fj|fo|fr|fy|ga|gd|gl|gn|gu|ha|he|hi|hr|hu|hy|ia|id|ie|ik|is|it|ja|jw|ka|
+  kk|kl|km|kn|ko|ks|ku|ky|la|ln|lo|lt|lv|mg|mi|mk|ml|mn|mo|mr|ms|mt|my|na|ne|nl|no|oc|om|or|pa|pl|
+  ps|pt|qu|rm|rn|ro|ru|rw|sa|sd|sg|si|sk|sl|sm|sn|so|sq|sr|ss|st|su|sv|sw|ta|te|tg|th|ti|tk|tl|tn|
+  to|tr|ts|tt|tw|uk|ur|uz|vi|vo|wo|xh|yi|yo|zh|zu" >
+<!ENTITY % iso639-obs       "" >
+<!ENTITY % iso639           "(%iso639-cur; %iso639-obs;)" >
+
+<!-- namespaces and public identifiers -->
+<!ENTITY % ESCE.xmlns	  "'http://www.elsevier.com/xml/common/dtd'" >
+<!ENTITY % ESSB.xmlns   "'http://www.elsevier.com/xml/common/struct-bib/dtd'" >
+<!ENTITY % ESSA.xmlns   "'http://www.elsevier.com/xml/common/struct-aff/dtd'" >
+<!ENTITY % ESJA.xmlns   "'http://www.elsevier.com/xml/ja/dtd'" >
+
+<!ENTITY % XLINK.xmlns  "'http://www.w3.org/1999/xlink'" >
+<!ENTITY % top-level.att
+               "xmlns           CDATA               #FIXED  %ESJA.xmlns;
+                version         CDATA               #FIXED  '5.6'
+                xmlns:ce        CDATA               #FIXED  %ESCE.xmlns;
+                xmlns:sb        CDATA               #FIXED  %ESSB.xmlns;
+                xmlns:sa        CDATA               #FIXED  %ESSA.xmlns;
+                xmlns:xlink     CDATA               #FIXED  %XLINK.xmlns;
+                xml:lang        %iso639;            'en'">
+
+<!-- element group entities -->
+
+<!ENTITY % font-change      "ce:bold|ce:italic|ce:monospace|ce:sans-serif|ce:small-caps" >
+<!ENTITY % text-effect      "%font-change;|ce:sup|ce:inf|ce:underline|ce:cross-out|ce:hsp|ce:vsp" >
+<!ENTITY % lists            "ce:list" >
+<!ENTITY % cross-ref        "ce:cross-ref|ce:intra-ref" >
+<!ENTITY % cross-refs       "ce:cross-refs|ce:intra-refs" >
+<!ENTITY % cross-ref-s      "%cross-ref;|%cross-refs;" >
+<!ENTITY % inter-ref-s      "ce:inter-ref|ce:inter-refs" >
+
+<!-- content entities, local variants defined in DTDs -->
+
+<!ENTITY % local.string.data      "" >
+<!ENTITY % local.richstring.data  "" >
+<!ENTITY % local.labelstring.data "" >
+<!ENTITY % local.text.data        "" >
+<!ENTITY % local.textfn.data      "" >
+<!ENTITY % local.textref.data     "" >
+<!ENTITY % local.nondisplay.data  "" >
+<!ENTITY % local.note.data        "" >
+<!ENTITY % local.cell.data        "" >
+<!ENTITY % local.spar.data        "" >
+<!ENTITY % local.par.data         "" >
+<!ENTITY % string.data      "#PCDATA %local.string.data;" >
+<!ENTITY % richstring.data  "#PCDATA|%text-effect;|ce:inline-figure %local.richstring.data;" >
+<!ENTITY % labelstring.data "#PCDATA|ce:label %local.labelstring.data;" >
+<!ENTITY % text.data        "%richstring.data; %local.text.data;" >
+<!ENTITY % textlink.data    "%text.data;|ce:inter-ref" >
+<!ENTITY % textfn.data      "%text.data;|%cross-ref-s; %local.textfn.data;" >
+<!ENTITY % textref.data     "%text.data;|%cross-ref-s;|%inter-ref-s; %local.textref.data;" >
+<!ENTITY % nondisplay.data  "%textref.data; %local.nondisplay.data;" >
+<!ENTITY % note.data        "%textref.data;|%lists; %local.note.data;" >
+<!ENTITY % spar.data        "%textref.data;|%lists; %local.spar.data;" >
+<!ENTITY % par.data         "%textref.data;|%lists; %local.par.data;" >
+
+<!-- content model entities -->
+
+<!ENTITY % copyright        "ce:copyright, ce:copyright-line?" >
+<!ENTITY % name             "( ( ce:given-name, ce:surname ) | ( ce:surname, ce:given-name? ) ),
+                               ce:suffix?, ce:alt-name*" >
+<!ENTITY % parsec           "( ce:para | ce:section )+" >
+<!ENTITY % titles           "( ce:title, ce:subtitle?, ( ce:alt-title, ce:alt-subtitle? )* )" >
+<!ENTITY % sb.titles        "( ( sb:title, sb:translated-title? ) | sb:translated-title )" >
+<!ENTITY % glossary-entry-refs "( ce:see+ | ( ce:cross-ref | ce:intra-ref | ce:inter-ref )+ )" >
+<!ENTITY % index-entry-refs    "( ce:see+ | ( ce:cross-ref | ce:intra-ref )+ )"  >
+
+<!-- attribute type entities -->
+
+<!ENTITY % abstract-class   "(author|editor|graphical|teaser|author-highlights|editor-highlights|sda)" >
+<!ENTITY % copyright-type   "(full-transfer|limited-transfer|no-transfer|unknown|us-gov|crown|
+                              society|other|joint|free-of-copyright)" >
+<!ENTITY % e-address-type   "(email|url|social-media)" >
+<!ENTITY % hline            "(bar|tcub|bcub|tsqb|bsqb|circ|tilde|larr|rarr|harr|lharu|rharu|
+                              tpar|bpar)" >
+<!ENTITY % language-type    "(en|non-en|iso|unknown)" >
+<!ENTITY % loc              "(pre|post)" >
+<!ENTITY % style            "(s|d|t|da|dot|b|bl|n)" >
+<!ENTITY % view             "(compact|standard|extended|compact-standard|standard-extended|all)" >
+<!ENTITY % vline            "(lpar|rpar|lsqb|rsqb|lcub|rcub|lang|rang|vb|sol|bsol|lceil|rceil|
+                              lfloor|rfloor|dharr|uharr|darr|uarr|varr)" >
+
+<!ENTITY % glyph-names      '(S|bigdot|btmlig|camb|ctl|dbnd|dbnd6|dcurt|dlcorn|drcorn|ggrave|hbar|
+  heng|herma|hris|hriss|hrttrh|ht|jnodot|lbd2bd|lbd2td|lbond2|lbond3|lozf|lozfl|lozfr|lris|
+  lriss|ncurt|nsmid|nspar|pSlash|pdbdtd|pdbond|pent|phktp|ptbdbd|ptbdtd|qbnd|qbnd6|rad|rbd2bd|
+  rbd2td|rbond2|rbond3|refhrl|resmck|risfla|risfls|sbnd|sbw|smid|spar|sqfb|sqfne|sqfsw|sqft|tbnd|
+  tbnd6|tcurt|trisla|trnomeg)' >
+
+<!-- attribute group entities -->
+
+<!-- optref: optional target for a cross-ref or intra-ref -->
+<!-- reqref: target for a cross-ref or intra-ref -->
+<!-- link:   optional target for an external link -->
+<!ENTITY % common-link.att        "id      ID       #IMPLIED" >
+<!ENTITY % common-optref-link.att "id      ID       #IMPLIED" >
+<!ENTITY % common-optref.att      "id      ID       #IMPLIED" >
+<!ENTITY % common-reqref-link.att "id      ID       #REQUIRED" >
+<!ENTITY % common-reqref.att      "id      ID       #REQUIRED" >
+<!ENTITY % common-role.att        "role    CDATA    #IMPLIED" >
+<!ENTITY % common-view.att        "view    %view;   'all'" >
+<!ENTITY % external-file.att      "locator ENTITY   #REQUIRED">
+
+<!-- general purpose elements -->
+
+<!ELEMENT   ce:text             ( %textlink.data; )* >
+<!ATTLIST   ce:text
+                %common-link.att; >
+<!ELEMENT   ce:textfn           ( %textfn.data; )* >
+<!ATTLIST   ce:textfn
+                %common-link.att; >
+<!ELEMENT   ce:textref          ( %textref.data; )* >
+<!ATTLIST   ce:textref
+                %common-link.att; >
+<!ELEMENT   ce:label            ( %text.data; )* >
+<!ELEMENT   ce:section-title    ( %nondisplay.data; )* >
+<!ATTLIST   ce:section-title
+                %common-link.att;
+                %common-role.att; >
+
+<!-- information about the item -->
+
+<!ELEMENT   ce:pii              ( %string.data; )* >
+<!ELEMENT   ce:doi              ( %string.data; )* >
+<!ELEMENT   ce:isbn             ( %string.data; )* >
+<!ELEMENT   ce:issn             ( %string.data; )* >
+<!ELEMENT   ce:article-number   ( %string.data; )* >
+<!ELEMENT   ce:document-thread  ( ce:refers-to-document+ )>
+<!ELEMENT   ce:refers-to-document ( ce:doi | ( ce:pii, ce:doi? ) )>
+<!ATTLIST   ce:refers-to-document
+                %common-link.att;
+                %common-role.att; >
+<!ELEMENT   ce:copyright        ( %string.data; )* >
+<!ATTLIST   ce:copyright
+                type            %copyright-type;    #REQUIRED
+                year            NMTOKEN             #REQUIRED>
+<!ELEMENT   ce:copyright-line   ( %richstring.data; )* >
+<!ELEMENT   ce:imprint          ( %richstring.data; )* >
+<!ELEMENT   ce:edition          ( %string.data; )* >
+<!ELEMENT   ce:doctopics        ( ce:doctopic+ )>
+<!ELEMENT   ce:doctopic         ( ce:text, ce:doctopic? )>
+<!ATTLIST   ce:doctopic
+                %common-link.att;
+                %common-role.att; >
+<!ELEMENT   ce:preprint         ( ce:inter-ref )>
+<!ELEMENT   ce:associated-resource ( ce:inter-ref )>
+
+<!-- author group -->
+
+<!ELEMENT   ce:author-group     ( ( ce:collaboration | ce:author | ce:text )+, ce:correspondence* )>
+<!ATTLIST   ce:author-group
+                %common-link.att;
+                %common-role.att; >
+
+<!ELEMENT   ce:collaboration    ( ce:indexed-name?, ce:text, (%cross-ref;)*, ce:collab-aff?,
+                                  ce:e-address*, ce:author-group* )>
+
+<!ATTLIST   ce:collaboration
+                %common-link.att;
+                %common-role.att;
+                collaboration-id  CDATA  #IMPLIED >
+<!ELEMENT   ce:collab-aff       ( %text.data; )* >
+
+<!ELEMENT   ce:author           ( ce:initials?, ce:indexed-name?, ce:degrees?, %name;, ce:degrees?,
+                                  ce:ranking?, ce:roles?, ce:contributor-role*,
+                                  ce:alias?,
+                                  (%cross-ref;)*, ce:e-address*, ce:link? )>
+
+<!ATTLIST   ce:author
+                %common-link.att;
+                %common-role.att;
+                orcid           CDATA               #IMPLIED
+                author-id       CDATA               #IMPLIED
+                biographyid     IDREF               #IMPLIED>
+<!ELEMENT   ce:initials         ( %string.data; )* >
+<!ELEMENT   ce:indexed-name     ( %string.data; )* >
+<!ELEMENT   ce:degrees          ( %richstring.data; )* >
+<!ELEMENT   ce:given-name       ( %richstring.data; )* >
+<!ELEMENT   ce:surname          ( %text.data; )* >
+<!ELEMENT   ce:suffix           ( %richstring.data; )* >
+<!ELEMENT   ce:alt-name         ( %richstring.data; )* >
+<!ELEMENT   ce:ranking          ( %richstring.data; )* >
+<!ELEMENT   ce:roles            ( %richstring.data; )* >
+<!ELEMENT   ce:contributor-role ( %string.data; )* >
+<!ATTLIST   ce:contributor-role
+                role            CDATA               #IMPLIED
+                degree          CDATA               #IMPLIED>
+
+<!ELEMENT   ce:alias            ( %string.data; )* >
+
+<!ELEMENT   ce:correspondence   ( ce:label, ce:text )>
+<!ATTLIST   ce:correspondence
+                %common-reqref.att; >
+
+<!ELEMENT   ce:e-address        ( %text.data; )* >
+<!ATTLIST   ce:e-address
+                %common-link.att;
+                %common-role.att;
+                type            %e-address-type;    "email"
+                xlink:href      CDATA               #IMPLIED>
+
+<!-- editors -->
+
+<!ELEMENT   ce:editors          ( ce:author-group+ )>
+<!ATTLIST   ce:editors
+                %common-role.att; >
+
+<!-- article history -->
+
+<!ELEMENT   ce:date-received    EMPTY>
+<!ATTLIST   ce:date-received
+                day             NMTOKEN             #IMPLIED
+                month           NMTOKEN             #REQUIRED
+                year            NMTOKEN             #REQUIRED>
+<!ELEMENT   ce:date-revised     EMPTY>
+<!ATTLIST   ce:date-revised
+                day             NMTOKEN             #IMPLIED
+                month           NMTOKEN             #REQUIRED
+                year            NMTOKEN             #REQUIRED>
+<!ELEMENT   ce:date-accepted    EMPTY>
+<!ATTLIST   ce:date-accepted
+                day             NMTOKEN             #IMPLIED
+                month           NMTOKEN             #REQUIRED
+                year            NMTOKEN             #REQUIRED
+                %common-role.att; >
+
+<!ELEMENT   ce:miscellaneous    ( %text.data; )* >
+<!ATTLIST   ce:miscellaneous
+                %common-link.att;
+                %common-role.att; >
+
+
+
+<!-- article body -->
+
+<!ELEMENT   ce:salutation       ( %text.data; )* >
+<!ELEMENT   ce:sections         ( %parsec; )>
+<!ELEMENT   ce:appendices       ( ce:section+ )>
+<!ATTLIST   ce:appendices
+                %common-view.att; >
+<!ELEMENT   ce:section          ( ( ( ce:section-title | ( ce:label, ce:section-title? ) ),
+                                  %parsec; ) | ce:section+ )>
+<!ATTLIST   ce:section
+                %common-optref-link.att;
+                %common-role.att;
+                %common-view.att; >
+<!ELEMENT   ce:para             ( %par.data; )* >
+<!ATTLIST   ce:para
+                %common-link.att;
+                %common-role.att;
+                %common-view.att; >
+<!ELEMENT   ce:simple-para      ( %spar.data; )* >
+<!ATTLIST   ce:simple-para
+                %common-link.att;
+                %common-role.att;
+                %common-view.att; >
+<!ELEMENT   ce:note-para        ( %note.data; )* >
+<!ATTLIST   ce:note-para
+                %common-link.att;
+                %common-role.att;
+                %common-view.att; >
+<!ELEMENT   ce:intro            ( ce:para+ )>
+<!ATTLIST   ce:intro
+                %common-link.att;
+                %common-role.att;
+                %common-view.att; >
+
+
+		<!-- source text 
+		============ -->
+		
+		<!ELEMENT   ce:source-text      ( %string.data; )*>
+		<!ATTLIST   ce:source-text
+		                %common-reqref-link.att; >
+
+		<!-- bib-reference
+		============= -->
+		
+		<!ELEMENT   ce:bib-reference    ( ce:label, ( ce:note | ( ( ( sb:reference | ce:other-ref ), ce:source-text? )+, ce:note? ) ) )>
+		<!ATTLIST   ce:bib-reference
+		                %top-level.att;
+		                %common-reqref-link.att;
+		                %common-role.att;  >
+		<!ELEMENT   ce:note             ( ce:simple-para+ )>
+
+		<!-- structured bibliographic reference (in name space ESSB)
+		======================================================== -->
+		
+		<!ELEMENT   sb:reference        ( ce:label?, sb:comment?, ( sb:contribution, sb:comment? )?, ( sb:host, sb:comment? )+ )>
+		<!ATTLIST   sb:reference
+		                %common-optref-link.att;
+		                xmlns:sb        CDATA               #FIXED  %ESSB.xmlns; >
+		
+		<!ELEMENT   sb:contribution     ( sb:authors?, (%sb.titles;)? )>
+		<!ATTLIST   sb:contribution
+		                langtype        %language-type;     "en"
+		                xml:lang        %iso639;            #IMPLIED>
+		
+		<!ELEMENT   sb:host             ( ( ( ( sb:issue | sb:book | sb:edited-book ), sb:pages? ) | sb:e-host ),
+		                                  sb:article-number?, ce:doi? )>
+		
+		<!ELEMENT   sb:comment          ( %nondisplay.data; )* >
+		
+		<!ELEMENT   sb:authors          ( ( sb:collaboration | ( ( sb:author, sb:et-al? ) | sb:ellipsis ) )+ )>
+		<!ELEMENT   sb:collaboration    ( %text.data; )* >
+		<!ELEMENT   sb:author           ( %name; )>
+		<!ATTLIST   sb:author
+		                orcid           CDATA               #IMPLIED>
+		<!ELEMENT   sb:et-al            EMPTY>
+		<!ELEMENT   sb:ellipsis         EMPTY>
+		<!ELEMENT   sb:title            ( sb:maintitle, sb:subtitle? )>
+		<!ELEMENT   sb:translated-title ( sb:maintitle, sb:subtitle? )>
+		<!ELEMENT   sb:maintitle        ( %text.data; )* >
+		<!ELEMENT   sb:subtitle         ( %text.data; )* >
+		<!ELEMENT   sb:issue            ( sb:editors?, (%sb.titles;)?, sb:conference?,
+		                                  sb:series, sb:issue-nr?, sb:date )>
+		<!ELEMENT   sb:conference       ( %text.data; )* >
+		<!ELEMENT   sb:editors          ( ( ( sb:editor, sb:et-al? ) | sb:ellipsis )+ )>
+		<!ELEMENT   sb:editor           ( %name; )>
+		<!ATTLIST   sb:editor
+		                orcid           CDATA               #IMPLIED>
+		<!ELEMENT   sb:series           ( (%sb.titles;)?, sb:issn?, sb:volume-nr? )>
+		<!ELEMENT   sb:volume-nr        ( %richstring.data; )* >
+		<!ELEMENT   sb:issue-nr         ( %richstring.data; )* >
+		<!ELEMENT   sb:date             ( %richstring.data; )* >
+		<!ELEMENT   sb:pages            ( sb:first-page, sb:last-page? )>
+		<!ELEMENT   sb:first-page       ( %richstring.data; )* >
+		<!ELEMENT   sb:last-page        ( %richstring.data; )* >
+		<!ELEMENT   sb:book             ( (%sb.titles;)?, sb:edition?, sb:book-series?, sb:date+,
+		                                  sb:publisher?, sb:isbn? )>
+		<!ATTLIST   sb:book
+		                class           CDATA               #IMPLIED>
+		<!ELEMENT   sb:edition          ( %richstring.data; )* >
+		<!ELEMENT   sb:publisher        ( sb:name, sb:location? )>
+		<!ELEMENT   sb:name             ( %richstring.data; )* >
+		<!ELEMENT   sb:location         ( %richstring.data; )* >
+		<!ELEMENT   sb:edited-book      ( sb:editors?, (%sb.titles;)?, sb:conference?, sb:edition?,
+		                                  sb:book-series?, sb:date+, sb:publisher?, sb:isbn? )>
+		<!ELEMENT   sb:book-series      ( sb:editors?, sb:series )>
+		<!ELEMENT   sb:e-host           ( sb:publisher?, ce:inter-ref?, sb:version?, sb:date?, sb:date-accessed* )>
+		<!ELEMENT   sb:issn             ( %string.data; )* >
+		<!ELEMENT   sb:isbn             ( %string.data; )* >
+		<!ELEMENT   sb:article-number   ( %string.data; )* >
+		<!ELEMENT   sb:version          ( %string.data; )* >
+		<!ELEMENT   sb:date-accessed    EMPTY>
+		<!ATTLIST   sb:date-accessed
+		                day             NMTOKEN             #IMPLIED
+		                month           NMTOKEN             #REQUIRED
+		                year            NMTOKEN             #REQUIRED>
+		
+		<!-- unstructured bibliographic reference
+		===================================== -->
+		
+		<!ELEMENT   ce:other-ref        ( ce:label?, ce:textref )>
+		<!ATTLIST   ce:other-ref
+		                %common-optref-link.att; >
+
+<!-- reference to an external entity -->
+
+<!ELEMENT   ce:link             EMPTY>
+<!ATTLIST   ce:link
+                %common-link.att;
+                %external-file.att;
+                xlink:type      (simple)            #IMPLIED
+                xlink:role      CDATA               #IMPLIED
+                xlink:href      CDATA               #IMPLIED>
+
+<!-- reference to an external lower-level doctype -->
+
+<!ELEMENT   ce:pages            ( ce:first-page, ce:last-page? )>
+<!ELEMENT   ce:first-page       ( %richstring.data; )* >
+<!ELEMENT   ce:last-page        ( %richstring.data; )* >
+
+<!-- reference to objects in this document -->
+
+<!ELEMENT   ce:cross-ref        ( %text.data; )* >
+<!ATTLIST   ce:cross-ref
+                %common-link.att;
+                refid           IDREF               #REQUIRED>
+
+<!ELEMENT   ce:cross-refs       ( %text.data; )* >
+<!ATTLIST   ce:cross-refs
+                %common-link.att;
+                refid           IDREFS              #REQUIRED>
+
+<!-- reference to objects in related documents -->
+
+<!ELEMENT   ce:intra-ref        ( %text.data; )* >
+<!ATTLIST   ce:intra-ref
+                %common-link.att;
+                xlink:type      (simple)            #FIXED  "simple"
+                xlink:role      CDATA               #IMPLIED
+                xlink:href      CDATA               #REQUIRED>
+
+<!ELEMENT   ce:intra-refs       ( ce:intra-refs-text, ce:intra-ref-end+, ce:intra-refs-link )>
+<!ATTLIST   ce:intra-refs
+                %common-link.att;
+                xlink:type      (extended)          #FIXED  "extended">
+<!ELEMENT   ce:intra-refs-text  ( %text.data; )* >
+<!ATTLIST   ce:intra-refs-text
+                %common-link.att;
+                xlink:type      (resource)          #FIXED  "resource"
+                xlink:label     (intra-refs-start)  #FIXED  "intra-refs-start">
+<!ELEMENT   ce:intra-ref-end    ( ce:intra-ref-title? )>
+<!ATTLIST   ce:intra-ref-end
+                xlink:type      (locator)           #FIXED  "locator"
+                xlink:label     (intra-ref-end)     #FIXED  "intra-ref-end"
+                xlink:role      CDATA               #IMPLIED
+                xlink:href      CDATA               #REQUIRED>
+<!ELEMENT   ce:intra-ref-title  ( %text.data; )* >
+<!ATTLIST   ce:intra-ref-title
+                xlink:type      (title)             #FIXED  "title">
+<!ELEMENT   ce:intra-refs-link  EMPTY>
+<!ATTLIST   ce:intra-refs-link
+                xlink:type      (arc)               #FIXED  "arc"
+                xlink:from      (intra-refs-start)  #FIXED  "intra-refs-start"
+                xlink:to        (intra-ref-end)     #FIXED  "intra-ref-end">
+
+<!-- reference to global external entity -->
+
+<!ELEMENT   ce:inter-ref        ( %text.data; )* >
+<!ATTLIST   ce:inter-ref
+                %common-link.att;
+                xmlns:xlink     CDATA               #FIXED  %XLINK.xmlns;
+                xlink:type      (simple)            #FIXED  "simple"
+                xlink:role      CDATA               #IMPLIED
+                xlink:href      CDATA               #REQUIRED
+                versionurl      CDATA               #IMPLIED
+                versiondate     CDATA               #IMPLIED>
+
+<!ELEMENT   ce:inter-refs       ( ce:inter-refs-text?, ce:inter-ref-end+, ce:inter-refs-link )>
+<!ATTLIST   ce:inter-refs
+                %common-link.att;
+                xlink:type      (extended)          #FIXED  "extended">
+<!ELEMENT   ce:inter-refs-text  ( %text.data; )* >
+<!ATTLIST   ce:inter-refs-text
+                %common-link.att;
+                xlink:type      (resource)          #FIXED  "resource"
+                xlink:label     (inter-refs-start)  #FIXED  "inter-refs-start">
+<!ELEMENT   ce:inter-ref-end    ( ce:inter-ref-title? )>
+<!ATTLIST   ce:inter-ref-end
+                xlink:type      (locator)           #FIXED  "locator"
+                xlink:label     (inter-ref-end)     #FIXED  "inter-ref-end"
+                xlink:role      CDATA               #IMPLIED
+                xlink:href      CDATA               #REQUIRED
+                versionurl      CDATA               #IMPLIED
+                versiondate     CDATA               #IMPLIED>
+<!ELEMENT   ce:inter-ref-title  ( %text.data; )* >
+<!ATTLIST   ce:inter-ref-title
+                xlink:type      (title)             #FIXED  "title">
+<!ELEMENT   ce:inter-refs-link  EMPTY>
+<!ATTLIST   ce:inter-refs-link
+                xlink:type      (arc)               #FIXED  "arc"
+                xlink:from      (inter-refs-start)  #FIXED  "inter-refs-start"
+                xlink:to        (inter-ref-end)     #FIXED  "inter-ref-end">
+
+<!-- list  -->
+
+<!ELEMENT   ce:list             ( ce:label?, ce:section-title?, ce:list-item+ )>
+<!ATTLIST   ce:list
+                %common-optref.att;
+                %common-role.att; >
+<!ELEMENT   ce:list-item        ( ce:label?, ce:para+ )>
+<!ATTLIST   ce:list-item
+                %common-optref.att; >
+
+		<!-- inline figure
+		============== -->
+		
+		<!ELEMENT   ce:inline-figure    ( ce:link, ce:alt-text* )>
+		<!ATTLIST   ce:inline-figure
+		                baseline        NMTOKEN             "0.0">
+		
+		<!ELEMENT   ce:alt-text ( %string.data; )>
+		<!ATTLIST   ce:alt-text
+		                %common-optref-link.att;
+		                %common-role.att;>
+
+		<!-- text effects 
+		============= -->
+		
+		<!ELEMENT   ce:bold             ( %richstring.data; )* >
+		<!ELEMENT   ce:italic           ( %richstring.data; )* >
+		<!ELEMENT   ce:sans-serif       ( %richstring.data; )* >
+		<!ELEMENT   ce:monospace        ( %richstring.data; )* >
+		<!ELEMENT   ce:small-caps       ( %richstring.data; )* >
+		
+		<!ELEMENT   ce:underline        ( %richstring.data; )* >
+		<!ELEMENT   ce:cross-out        ( %richstring.data; )* >
+		
+		<!ELEMENT   ce:sup              ( %richstring.data; )* >
+		<!ATTLIST   ce:sup
+		                loc             %loc;               "post">
+		<!ELEMENT   ce:inf              ( %richstring.data; )* >
+		<!ATTLIST   ce:inf
+		                loc             %loc;               "post">
+		<!ELEMENT   ce:hsp              EMPTY>
+		<!ATTLIST   ce:hsp
+		                sp              NMTOKEN             "1.0">
+		<!ELEMENT   ce:vsp              EMPTY>
+		<!ATTLIST   ce:vsp
+		                sp              NMTOKEN             "1.0">
+		<!ELEMENT   ce:br               EMPTY>

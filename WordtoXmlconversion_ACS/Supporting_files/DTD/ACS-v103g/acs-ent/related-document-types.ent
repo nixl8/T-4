@@ -1,0 +1,181 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Related Document Types                        -->
+<!--  VERSION:   1.01                                              -->
+<!--  DATE:      August 2006                                       -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Related Document Types v1.01 20060801//EN"
+Delivered as file "related-document-types.ent"                     -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD of the ACS XML DTD Suite          -->
+<!--                                                               -->
+<!-- PURPOSE:    To name values for the "related-document-type"    -->
+<!--             attribute that can be used, for example, on the   -->
+<!--             <related-document> element to provide information -->
+<!--             classing. This classing  is used for enhanced     -->
+<!--             retrieval and reuse.                              -->
+<!--                                                               -->
+<!--             This Parameter Entity has been made into a        -->
+<!--             separate module for ease of maintenance.          -->
+<!--                                                               -->
+<!-- CONTAINS:   1) A single Parameter Entity that provides the    -->
+<!--                values for the "related-document-type"         -->
+<!--                attribute.                                     -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             August 2006                                       -->
+<!--                                                               -->
+<!-- CREATED BY:  Dan OBrien (American Chemical Society)           -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+                                                v1.01 (2006-08-01)
+2.  Removed PE %related-document-types; from common.ent module and
+    made it into this separate module. (This PE has value list for 
+    "related-document-type" attribute.) Expanded list of potential 
+    values.
+1.  Updated version number, date, and formal public identifier 
+    for module
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    ATTRIBUTE VALUE OVER-RIDES                 -->
+<!-- ============================================================= -->
+
+
+<!--                    RELATED DOCUMENT TYPES                     -->
+<!--                    Attributes values for the 
+                        "related-document-type" attribute of the
+                        <related-document> element. This attribute
+                        describes the type of document being pointed
+                        to by the <related-document> element. Thus
+                        if the related document is a <letter>,
+                        describing the current article, the value
+                        would be "letter"; if the related document 
+                        was a "commentary", it would pointing to a 
+                        commentary on the current document; if the 
+                        current document is a letter discussing a 
+                        research article, the related article type 
+                        would be "base-document".
+                        Values are:
+                          article       The document being pointed
+                                        to is an article
+                          ask-the-expert
+                                        The document being pointed
+                                        to is an "ask the expert"
+                                        column
+                          base-document The document being pointed 
+                                        to is a research article, 
+                                        news article, or other 
+                                        document type discussed in 
+                                        the current article
+                          co-publisher  The document being pointed 
+                                        to is a co-publisher's
+                                        product or web site
+                          commentary    The document being pointed 
+                                        to is a commentary or
+                                        editorial that discusses 
+                                        the current article
+                          companion     The document being pointed 
+                                        to is a companion (related 
+                                        or sibling) document 
+                          editors-letter
+                                        The document being pointed
+                                        to is a letter to an editor
+                          errata        The document being pointed
+                                        to is an errata
+                          in-focus      The document being pointed
+                                        to is an "in-focus" column
+                          in-this-issue The document being pointed 
+                                        to is a related document 
+                                        that is in the same journal 
+                                        issue as the current document 
+                          introducing-authors
+                                        The document being pointed 
+                                        to is a column introducing 
+                                        authors
+                          letter        The document being pointed 
+                                        to is a letter or a reply 
+                                        to a letter
+                          original-document
+                                        The document being pointed
+                                        to is the original document
+                          point-of-view The document being pointed
+                                        to is a "point-of-view"
+                                        column
+                          press-release The document being pointed 
+                                        to is a press release
+                          related-feature
+                                        The document being pointed 
+                                        to is a feature article, 
+                                        typically on a news article
+                          related-news  The document being pointed 
+                                        to is a related news 
+                                        article; typically from a 
+                                        feature or research article 
+                                        pointing to a news article 
+                                        based on this feature 
+                          review        The document being pointed 
+                                        to is a review
+                          web-version   The document being pointed 
+                                        to is the web version of a 
+                                        print document, especially 
+                                        to an expanded web 
+                                        version                   
+              wiki          The document being pointed
+                            to is a wiki
+              other-specified
+                            The document being pointed 
+                            to is not one of the types
+                            enumerated in this list
+                            (added to support ACS Chem. 
+                            Biol.)                                 -->
+<!ENTITY % related-document-types
+                        "article | 
+                         ask-the-expert |
+                         base-document | 
+                         co-publisher | 
+                         commentary | 
+                         companion | 
+                         editors-letter | 
+                         errata |
+                         glossary | 
+                         in-focus | 
+                         in-this-issue | 
+                         introducing-authors | 
+                         letter | 
+                         original-document |
+                         podcast | 
+                         point-of-view | 
+                         press-release | 
+                         related-feature | 
+                         related-news | 
+                         review | 
+                         web-version |
+                         wiki | 
+                         other-specified"                            >
+                                                                                                                                                         
+
+<!-- ================== ACS Related Document Types =============== -->

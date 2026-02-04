@@ -1,0 +1,502 @@
+#** for v6.0 M020
+
+package _mf_comp_html;
+require comp_html;
+
+function mathml::is_mathml_doctype() {};
+function mathml::enableMF() {};
+function mathml::has_tag() {};
+function mathml::strip_attr() {};
+
+# ---------------------------------------------------------------------
+# Function:	comp_html :: html_parameter_fixup
+#
+# Purpose:	Called by compose::compose_for_type() to perform HTML-specific
+#		parameter modification after the publish dialog has been
+#	        displayed and closed by the user.
+#
+#		Unlike the dialog function (compose::dialog_for_html, above)
+#		this routine is called in both batch and in interactive mode.
+#
+#		This routine handles three cases:
+#		a) local composition using an XSL stylesheet; uses a composer
+#		   pipeline to profile the input document and write an HTML
+#		   file to disk;
+#		b) local composition using a FOSI:  uses a composer pipeline
+#		   only if profiling; the transformation to HTML and write
+#		   to disk is handled by the postprocessing step;
+#		c) E3 composition (XSL and FOSI):  send everything to E3
+#		   and receive an HTML file back
+#
+# Parameters:	doc:	document being composed
+#		params: associative array of parameters that'll eventually
+#			be passed to the Epic composer or to E3.
+#
+# Result:	-1:	user abort, error message displayed
+#		0:      internal failure, no error message yet
+#		1:	proceed with composition step
+#		2:	proceed, but skip composition step
+# ---------------------------------------------------------------------
+function html_parameter_fixup( doc, params[] ) {
+
+  local result		= 1;
+  local gotXsl		= 0;
+  local e3Composition	= params[ "compose.e3Composition" ];
+
+  # If we're composing with E3
+  if ( e3Composition ) {
+
+    # Figure out what kind of stylesheet we have
+    if ( _ssutils::_IsStylerPath( params[ "stylesheet" ] ) ) {
+      params[ "stylesheetType" ] = "style";
+    }
+    else if ( _ssutils::_IsXslPath( params[ "stylesheet" ] ) ) {
+      params[ "stylesheetType" ] = "xsl";
+    }
+    else {
+      params[ "stylesheetType" ] = "fosi";
+    }
+  }
+
+  # NOT composing with E3.
+  else {
+
+    # If we're composing to an epub document, replace our output file
+    # with a temporary one.
+    if ( params[ compose::P_COMP_SUBTYPE ] == "epub" ) {
+      params[ "epubOutputFile" ] = params[ compose::P_OUTPUT_FILE ];
+
+      # If we're running as the server side of a PE composition operation,
+      # allocate our temporary file in the same directory as our output
+      # file so it'll get returned to the client.
+      local tempDir = "";
+
+      if ( params[ "e3.serverComposition" ] ) {
+	tempDir = dirname( params[ "epubOutputFile" ] );
+      }
+
+
+      params[ compose::P_OUTPUT_FILE ] =				\
+	epicutil::temporary_file( tempDir, ".htm" );
+    }
+
+    # Open our stylesheet (if necessary) and determine:
+    #   a) whether to scale graphics;
+    #   b) whether table rearrangement is needed;
+    #   c) whether an XSL stylesheet is needed
+    # Note that this may result in the value of params[ 'stylesheet' ]
+    # changing; the original value will be in params[ 'orignalStylesheet' ]
+    if ( !compose::setupStylesheet( doc, params, 1 ) ) {
+      return 0;
+    }
+
+    # Set stylesheet type
+    if ( _ssutils::_IsXslPath( params[ "stylesheet" ] ) ) {
+      params[ "stylesheetType" ] = "xsl";
+    }
+    else {
+      params[ "stylesheetType" ] = "fosi";
+    }
+  }
+
+  # we can't have a dialog in e3, so we have to choose mathpage options here
+  # eduardot@dessci.com 02/08/2005
+  if ($main::is_e3) {
+    if (mathml::is_mathml_doctype($doc) && mathml::has_tag($mathml::mathtag[doc_type($doc)],$doc)) {
+      mathml::enableMF("Composition");
+    }
+    #set some sensible defaults for MathPageFilter, if not set already
+    if (params["doZoom"]=="") {params["doZoom"]="1";}
+    if (params["MathPageOutput"]=="") {params["MathPageOutput"]=$mathml::e3HTMLOutput;}
+    if (params["auxDir"]=="") {params["auxDir"] = "lib/mathflow/auxiliary/";}
+
+    # when using E3, use zip-output=yes&zip-graph-dir=external_files 
+    # the dir can be anything, but don't use a . in the name (i.e., not external.images)
+    local tmpstr = params["graphicsHref"];
+    # need to have real forward slashes, or MP javascript does not work
+    gsub("\\\\","/",tmpstr);
+    params["graphicsHref"]=tmpstr;    
+    # strip $mahtml::img_attr (and baseline) attributes from math tags, to avoid copying the image files
+    mathml::strip_attr(doc);    
+  }
+
+  # If this operation will use an XSL or .style stylesheet, set parameters
+  # accordingly
+  if ( params[ "stylesheetType" ] == "xsl"				\
+       || params[ "stylesheetType" ] == "style"				\
+     ) {
+
+    # Remember we have an XSL stylesheet
+    gotXsl		       = 1;
+
+    # Translate relative pathname parameters into absolue paths.  If
+    # composing with E3, resolve into absolute paths on the E3 server.
+    local path_keys[];
+
+    path_keys[ "html.entSubFname" ] = 1;
+    path_keys[ "xml.entSubFname"  ] = 1;
+    path_keys[ "text.entSubFname" ] = 1;
+
+    # Look for relative paths on the composer path
+    if ( ! e3Composition ) {
+	compose::resolve_path_parameters(path_keys, params, option('composerpath'));
+    }
+    else {
+	compose::resolve_e3_path_parameters( path_keys, params, 'composerpath');
+    }
+
+    # Delete 'docId' parameter; only used when the composition pipeline
+    # handles only profiling, which happens when we have a FOSI
+    delete(params[ "docID" ] );
+  }
+
+  # Not XSL:  must be FOSI.
+  else {
+    params["stylesheetType"] = "fosi";
+    gotXsl		     = 0;
+
+    # Check in running DCAM.
+    local gotDcam;
+    if (params[ "dcamSessionId" ] == "") {
+      gotDcam = 0;
+    } else {
+      gotDcam = ( params[ "dcamSessionId" ] != 0 );
+    }
+
+    # See if we have profiling
+    local gotProfiling = ( params[ "prof.logicalExpression" ] != "" );
+
+    # If the caller specified a graphic output directory, insure that
+    # the pipeline runs to do the graphic copy.  Don't do this for SGML
+    # documents; they may refer to graphics using entities that don't
+    # pass through the pipeline.
+    local needPipelineForGraphics = ( params[ "graphicsPath" ] != ""	\
+				      && doc_kind() != "sgml"		\
+				    );
+
+    # If the stylesheet specifies table reordering, insure that the pipeline
+    # runs to do the reordering.
+    local gotReorder	= ( params[ compose::P_CUSTOM_TABLE_DISABLE ]	\
+			    == "false"					\
+			  );
+
+    # We need the content pipeline for three cases:
+    # a) composing with E3 (so that the graphics file get copied
+    #    so we can send them to E3);
+    # b) profiling or DCAM
+    # c) caller explicitly requested graphic file copying;
+    local needPipeline = e3Composition || gotProfiling || gotDcam	\
+			 || needPipelineForGraphics || gotReorder;
+
+    # Create a virtual document to receive content pipeline output.
+    # If we're not going to run the content pipeline, copy the input
+    # document into the output document.
+    local vdocOp = ( needPipeline ? 0 : 3 );
+
+    params[ "docID" ] = compose::createVdoc( vdocOp, doc, 0, params[ "changetracking" ] );
+
+    if ( params[ "docID" ] == -1 ) {
+      compose::set_errmessage( "Failed to create virtual document." );
+      return -1;
+    }
+
+    if ( compose::debug ) {
+      compose::debug_out( "fosi case:  vdoc created; input doc "	\
+			  . ( ( needPipeline ) ? "not " : "" )		\
+			  . "copied."					\
+			);
+    }
+
+    # If we don't need the pipeline, suppress running it.
+    if ( !needPipeline ) {
+      result = 2;
+    }
+  }
+
+  # If we have an encoding parameter, modify the transformer parameters to
+  # include it
+  # As of 2010 May 24, we realize this does nothing because we are passing
+  # this to the XSLT run that uses the styler2xsl-generated XSL which is
+  # too late to set the encoding attribute on xsl:output which is really
+  # what determines the output encoding.
+  if ( params["encoding"] != "" ) {
+
+    # If transformer parameters are empty
+    if ( params[ "transformerParams" ] == "" ) {
+      params[ "transformerParams" ] = "output-encoding=" . params[ "encoding"];
+    }
+    else {
+      params[ "transformerParams" ] = params[ "transformerParams" ]	\
+				      . "||output-encoding="            \
+				      . params[ "encoding" ];
+    }
+  }
+
+  # If we don't have a graphics path, and the caller hasn't forbidden us
+  # to supply one, generate a graphics path.
+  if ( params[ "graphicsPath" ] == ""					\
+       && params[ "comp_html.suppressGraphicsPath" ] != 1		\
+     ) {
+      # changed the schema for naming the auxiliary directory, since 
+      # the .htm.images is not really good for javascript
+      # (E.Tabacman, eduardot@dessci.com, 11/21/2002)
+      local graphicsdir;
+      if(mathml::is_mathml_doctype()) { 
+        graphicsdir = basename(params["outputFile"]) . "_files";
+      } else {
+        graphicsdir = basename(params["outputFile"]) . ".graphics";
+      }
+      # we really need the forward slash for javascript (DON'T USE main::PCS)
+      # (E.Tabacman, eduardot@dessci.com, 11/21/2002)
+      params["graphicsHref"] = graphicsdir . "/";
+      params["graphicsPath"] = dirname( params[ "outputFile" ] )	\
+	                       . graphicsdir				\
+			       . main::PCS;
+  }
+
+  # SPR 1202996:  if our graphic HREF contains non-ascii characters, the
+  # content pipeline will encode them, because the FileSerializer filter
+  # can't write non-ascii characters.  This can cause problems, because
+  # the graphics PATH isn't similarly encoded; the result is that the
+  # graphics get copied to a place other than that refered to by the HREF.
+  #
+  # The solution is to encode BOTH the graphic PATH and HREF here, so that
+  # the content pipeline won't change one but not the other.
+  #
+  # SPR 1283631:  don't encode the characters in the graphics PATH before
+  # the part corresponding to the graphics HREF.  Consider a path of
+  # '/a/b/c/d/' and an HREF of 'd/'; we need to make sure that the 'd/'
+  # portion of both names gets encoded, but not touch the 'a/b/c' parts
+  # of the PATH, since those are the names of pre-existing directories.
+
+  # SPR 1543771:  don't encode HREF and PATH (and suppress the encoding
+  # performed by epicGenerator) if we're running as the server side of
+  # a PE composition operation and the client is older then R53 M060.
+  local skipEncoding = compose::clientOlderThan( "5.3 M060", params );
+
+  if ( skipEncoding ) {
+    params[ "dontUrlEncodeGraphics" ] = "true";
+  }
+
+  # We only need to encode HREF and PATH if we have an HREF.
+  if ( !skipEncoding && params[ "graphicsHref" ] != "" ) {
+
+    # Calculate encoded version of HREF
+    local encodedHref							\
+      = compose::encodeNonasciiCharacters( params[ "graphicsHref" ] );
+
+    # If we have a PATH, see if we need to update it
+    if ( params[ "graphicsPath" ] != "" ) {
+      local hrefLen = length( params[ "graphicsHref" ] );
+      local pathLen = length( params[ "graphicsPath" ] );
+
+      if ( pathLen >= hrefLen						\
+	   && substr( params[ "graphicsPath" ],				\
+		      pathLen - hrefLen + 1,				\
+		      hrefLen						\
+		    ) == params[ "graphicsHref" ]			\
+	 ) {
+	params[ "graphicsPath" ]					\
+	  = substr( params[ "graphicsPath" ],				\
+		    1,							\
+		    pathLen - hrefLen					\
+		  ) . encodedHref;
+      }
+    }
+
+    # Save the translated HREF version
+    params[ "graphicsHref" ] = encodedHref;
+  }
+
+  # Add graphicsPath to "transformerParams" so that the XSLT can use it.
+  # Be sure to convert it to a URI and remove the trailing slash.
+  # (part of fix to Task 1922473-03, 2010 March 24)
+  if ( params[ "graphicsPath" ] != "" ) {
+    local graphicsPath_as_uri = filename_to_url(params[ "graphicsPath" ])
+    if (substr(graphicsPath_as_uri,length(graphicsPath_as_uri)) == '/') {
+      chop(graphicsPath_as_uri)
+    }
+    # If transformer parameters are empty
+    if ( params[ "transformerParams" ] == "" ) {
+      params[ "transformerParams" ] = "graphics-path=" . graphicsPath_as_uri;
+    }
+    else {
+      params[ "transformerParams" ] = params[ "transformerParams" ]	\
+				      . "||graphics-path="            \
+				      . graphicsPath_as_uri;
+    }
+  }
+
+  # If we're composing a DITA map, specify the directory to which
+  # non-DITA files will be copied. Ignored for non-DITA-map docs.
+  local dirName = params[ "outputFile" ];
+  if (rindex(dirName,".") > 1) {
+  		dirName = substr(dirName,1,rindex(dirName,".")-1);
+  }
+
+  params[ "dita.linksDirectory" ] = dirName . "_files";
+  params[ "dita.linksHref"      ] = "./" . basename(dirName) . '_files/';
+  params[ "dita.deleteEmptyLinksDirectory" ] = 1;
+
+  # Set the parameters controlling ISO graphic conversion.
+  # This is deprecated and will be removed before Olive (5.4) ships
+  # -- kbosley 1/26/2008
+
+  # If we have no 'convert3Dto2D' option, get one from our set option.
+  # The set option might be "prompt", which means "display the checkbox
+  # on the dialog".  Here we interpret "prompt" as "on".
+  if ( !defined( params[ "convert3Dto2D" ] ) ) {
+    params[ "convert3Dto2D" ] =						\
+      ( option( "intelligentgraphicsconversion" ) == "on" ) ? 1 : 0;
+  }
+
+  if ( params[ "convert3Dto2D" ] == 0 ) {
+    params[ "convertISOGraphics" ] = "off";
+  }
+  else {
+    local defaultFormat = option( "graphicdefaultwebformat" );
+
+    if ( defaultFormat == "jpg" || defaultFormat == "jpeg" ) {
+      params[ "convertISOGraphics" ] = "jpg";
+    }
+    else {
+      params[ "convertISOGraphics" ] = "png";
+    }
+  }
+
+  # Setup graphic transformation.  
+  params[ "graphicTransform" ] =					\
+    compose::setupWebGraphicTransform( params[ "graphicTransform" ],	\
+				       params[ "convert3Dto2D" ]	\
+				     );
+
+  # Warn if we expect to need CreoView and it's not installed.  
+  if ( params[ "convert3Dto2D" ] ) {
+    params[ compose::P_WARN_ON_MISSING_CREOVIEW ] = 1;
+  }
+
+  # Set the parameters controlling graphic fixup processing
+  params[ "graphicFixupProcessing" ] = graphicFixupProcessing;
+
+  # If we're composing using E3 and not using XSL, clear path parameters
+  # instead of resolving them
+  if ( e3Composition && ! gotXsl ) {
+    delete( params[ "html.entSubFname" ] );
+    delete( params[ "text.entSubFname" ] );
+    delete( params[ "xml.entSubFname"  ] );
+  }
+
+  # If we're composing locally, add the location to which CSS files
+  # should be written to the XSL transformer parameters.
+  if ( !e3Composition							\
+       && params[ "graphicsPath" ] != ""				\
+       && params[ "graphicsHref" ] != ""				\
+     ) {
+
+    # Get the base output filename ("out" if we're producing "out.htm")
+    # and encode non-ascii characters.
+    local baseName = basename( params[ "outputFile" ], ".*" );
+
+    baseName = compose::encodeNonasciiCharacters( baseName );
+
+    # Compute CSS href.  This is the relative path in the HTML file that
+    # will refer to CSS files.  The XSL transformer will just add ".css"
+    # to this.
+    local cssHref = params[ "graphicsHref" ] . baseName;
+
+    # Compute CSS URI.  This is the directory to which the XSL translator
+    # will actually write CSS files.
+    local cssUri  = filename_to_url( params[ "graphicsPath" ]		\
+				     . baseName				\
+				     . ".css"				\
+				   );
+
+    # If we already have transformer parameters, separate the CSS parameters
+    # from them
+    if ( params[ "transformerParams" ] != "" ) {
+      params[ "transformerParams" ] .= "||";
+    }
+
+    # Save CSS href and uri in the transformer parameter string.
+    params[ "transformerParams" ] .=					\
+      "relative-external-css-base-filename="				\
+      .  cssHref							\
+      .  "||external-css-filename="					\
+      .  cssUri;
+
+  }
+
+  # If there's no change tracking parameter, supply a default
+  if ( params[ "changetracking" ] == "" ) {
+    params[ "changetracking" ] = compose::setupChangeTracking( doc );
+  }
+
+  # If we're composing using E3, set up the parameter type array
+  if ( e3Composition ) {
+
+    local parameterTypes[];
+
+    # These are always files on the server
+    parameterTypes[ "html.entSubFname"		] = 'file';
+    parameterTypes[ "text.entSubFname"		] = 'file';
+    parameterTypes[ "xml.entSubFname"		] = 'file';
+
+    # These are only of local interest
+    parameterTypes[ "comp_html.fosiGraphicHook"	] = 'local';
+    parameterTypes[ "createDir"			] = 'local';
+    parameterTypes[ "docID"			] = 'local';
+    parameterTypes[ "document"			] = 'local';
+    parameterTypes[ "encodings"			] = 'local';
+    parameterTypes[ "graphicsPath"		] = 'local';
+    parameterTypes[ "outputFile"		] = 'local';
+    parameterTypes[ "viewResult"		] = 'local';
+
+    # queued composition
+    parameterTypes[ "queue" ] = 'http';
+
+    # Add user id
+    compose::includeUserID(params, parameterTypes);
+
+    # Use the client output filename as the document title
+    params[ "e3.title" ] = basename( params[ "outputFile" ] );
+
+    # The stylesheet might be a server file or an SGML/XML document to
+    # be opened, flattened, and serialized.
+    if ( substr( params[ "stylesheet" ], 1, 3 ) == "e3:" ) {
+      parameterTypes[ "stylesheet" ] = "file";
+    }
+    else {
+      parameterTypes[ "stylesheet" ] = "string";
+    }
+
+    # The source document should be flattened and graphics should be sent
+    # to the server.  
+    parameterTypes[ "e3.sourceDocument" ] = "opendoc";
+
+    # Here's the class that should handle type-specific composition
+    # on the E3 server
+    params[ "e3.serverCompositionExtension" ]				\
+      = "com.arbortext.e3c.HtmlServerExtension";
+
+    # Here's the class that should handle type-specific composition
+    # on the local machine
+    params[ "e3.clientCompositionExtension" ]				\
+      = "com.arbortext.e3c.HtmlExtension";
+
+    # For EPUB output, update the type code
+    if ( params[ compose::P_COMP_SUBTYPE ] == "epub" ) {
+      params[ "e3.compositionType" ] = "epub";
+    }
+
+    # Pass the parameter types as a single entry in the parameter array
+    params[ "e3.parameterTypes" ]					\
+      = epicutil::SerializeKeyed( parameterTypes, '|' );
+
+    # Pass some ACL set options to E3 server
+    params[ "e3.clientOptions" ]					\
+      = "isoviewhighlightstyle|isoviewhighlightcolor"
+  }
+
+  return result;
+}
+

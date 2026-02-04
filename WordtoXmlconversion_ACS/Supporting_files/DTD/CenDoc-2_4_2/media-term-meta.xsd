@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                              -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        media-term-meta.xsd                                    -->
+<!--  DESCRIPTION:   Schemas for media me0tadata elements                    -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                   LAST UPDATED (last feed from ATLAS)
+	======================================================================
+	2.4.2		09/16/2013		js
+	1. Added new media term "Unstyled figure" [GPMS-169].
+
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3		10/24/2012		js
+	1. Updated the schema version to 2.3 [GPMS-117].
+
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+	
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87]
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+
+	Last Updated: 	   09/22/11	    js
+	1)	 Updated the metadata-term-type enumeration values, as per the new list (Email dtd: 09-21-2011) 
+
+        Last Updated: 	   03/23/09	    mb/wl
+	WL  11.11.2010 Updated all Media term with Atlas spreadsheet from 11/10/201
+	====================================================================== 
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<!-- 
+	============================================================================   
+                    INCLUDES
+	============================================================================   
+	-->
+	<!--
+	======================================================================
+                                CHANGE HISTORY
+	======================================================================
+	  1.5     Version        CenDoc Production         02/06/09	      mb/wl
+	====================================================================== 
+          02/06/09	 (WL) added new media term "interactive material"
+-->
+	<!--
+	============================================================================
+                  MEDIA  METADATA  TERM
+	============================================================================
+	-->
+	<xsd:element name="media-term" type="cl:media-term-type" substitutionGroup="cl:metadata-media-term">
+		<xsd:annotation>
+			<xsd:documentation>Descriptive metadata - Atlas controlled media term element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================
+                  MEDIA METADATA  TERM  TYPE
+	============================================================================
+   -->
+	<xsd:complexType name="media-term-type">
+		<xsd:annotation>
+			<xsd:documentation>Atlas list of terms for media assets.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:restriction base="cl:metadata-term-type">
+				<xsd:enumeration value="Animation"/>
+				<xsd:enumeration value="Artifact"/>
+				<xsd:enumeration value="Audio file"/>
+				<xsd:enumeration value="Ball and stick diagram"/>
+				<xsd:enumeration value="Cartoon"/>
+				<xsd:enumeration value="Chart"/>
+				<xsd:enumeration value="Chemical model"/>
+				<xsd:enumeration value="Chromosome map"/>
+				<xsd:enumeration value="City flag"/>
+				<xsd:enumeration value="City map"/>
+				<xsd:enumeration value="City seal"/>
+				<xsd:enumeration value="Coat of Arms"/>
+				<xsd:enumeration value="Computer program"/>
+				<xsd:enumeration value="Continent locator map"/>
+				<xsd:enumeration value="Continent map"/>
+				<xsd:enumeration value="Country flag"/>
+				<xsd:enumeration value="Country locator map"/>
+				<xsd:enumeration value="Country map"/>
+				<xsd:enumeration value="Country seal"/>
+				<xsd:enumeration value="County map"/>
+				<xsd:enumeration value="Culture map"/>
+				<xsd:enumeration value="Diagram"/>
+				<xsd:enumeration value="Drawing"/>
+				<xsd:enumeration value="Electrostatic charge potential figure"/>
+				<xsd:enumeration value="Flag"/>
+				<xsd:enumeration value="Formula"/>
+				<xsd:enumeration value="Glyph"/>
+				<xsd:enumeration value="Graph"/>
+				<xsd:enumeration value="Habitat map"/>
+				<xsd:enumeration value="Icon"/>
+				<xsd:enumeration value="Illuminated manuscript"/>
+				<xsd:enumeration value="Image"/>
+				<xsd:enumeration value="Interactive map"/>
+				<xsd:enumeration value="Interactive material"/>
+				<xsd:enumeration value="Line drawing"/>
+				<xsd:enumeration value="Locator map"/>
+				<xsd:enumeration value="Logo"/>
+				<xsd:enumeration value="Macro-micro diagram"/>
+				<xsd:enumeration value="Map"/>
+				<xsd:enumeration value="Medical diagnostic image"/>
+				<xsd:enumeration value="Movie still"/>
+				<xsd:enumeration value="Needlework"/>
+				<xsd:enumeration value="Orbital diagram"/>
+				<xsd:enumeration value="Organization seal"/>
+				<xsd:enumeration value="Painting"/>
+				<xsd:enumeration value="Photograph"/>
+				<xsd:enumeration value="Plan"/>
+				<xsd:enumeration value="Podcast"/>
+				<xsd:enumeration value="Postage stamp"/>
+				<xsd:enumeration value="Poster"/>
+				<xsd:enumeration value="Province flag"/>
+				<xsd:enumeration value="Province map"/>
+				<xsd:enumeration value="Province seal"/>
+				<xsd:enumeration value="Regional map"/>
+				<xsd:enumeration value="Resource and industry map"/>
+				<xsd:enumeration value="Ribbon structure diagram"/>
+				<xsd:enumeration value="Screenshot"/>
+				<xsd:enumeration value="Sculpture"/>
+				<xsd:enumeration value="Seal"/>
+				<xsd:enumeration value="Sheet music"/>
+				<xsd:enumeration value="Slide show"/>
+				<xsd:enumeration value="Spacefilling diagram"/>
+				<xsd:enumeration value="State animal"/>
+				<xsd:enumeration value="State bird"/>
+				<xsd:enumeration value="State flag"/>
+				<xsd:enumeration value="State flower"/>
+				<xsd:enumeration value="State locator map"/>
+				<xsd:enumeration value="State map"/>
+				<xsd:enumeration value="State seal"/>
+				<xsd:enumeration value="State tree"/>
+				<xsd:enumeration value="Table"/>
+				<xsd:enumeration value="Unstyled figure"/>
+				<xsd:enumeration value="Video file"/>
+				<xsd:enumeration value="World map"/>
+			</xsd:restriction>
+		</xsd:simpleContent>
+	</xsd:complexType>
+</xsd:schema>

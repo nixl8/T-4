@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2013, v.4002-->
+<!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN"
+ "xui.dtd" [
+<!ENTITY % xuidlgStrings PUBLIC "-//Arbortext//ENTITIES XUI XML 1.0//EN" "">
+%xuidlgStrings;
+]>
+<?Pub Inc?>
+<window dock="right" enabledocking="right" focus="FieldTable"
+id="Fields" modal="false">
+<groupbox orient="vertical">
+<tablecontrol columns="5" gridlines="true" id="FieldTable"
+type="multiple">
+<header>
+<column columnresize="false" columnwidth="0" id="Oid"/>
+<column id="Field" label="Field Text"/>
+<column id="Type" label="Type"/>
+<column id="Name" label="Name"/>
+<column id="Autofill" label="Action"/></header>
+</tablecontrol>
+<separator/>
+<groupbox>
+<button id="ManageButton" label="Edit"
+tiptext="Add/Modify Field Type, Name and Action" type="accept">
+</button>
+<button id="CommitButton" label="Apply"
+tiptext="Apply the changes to the Precedent" type="accept"></button>
+<button id="RefreshButton" label="Refresh"
+tiptext="Refresh Fields added/changed in the Precedent" type="accept">
+</button>
+<button id="CloseButton" label="Close" tiptext="Close Field Dialog"
+type="cancel"></button><?Pub Caret -1?>
+</groupbox>
+</groupbox>
+</window>

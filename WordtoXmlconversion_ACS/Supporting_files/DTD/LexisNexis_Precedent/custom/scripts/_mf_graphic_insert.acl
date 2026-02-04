@@ -1,0 +1,71 @@
+#** for v6.0 M020
+
+package _mf_graphic_insert;
+require graphic_insert;
+
+function graphic_insert::insert_graphic_callback(doc, tagName, op) 
+{
+	local graphicPath;
+  # for math tags, even though they are treated as image files,
+  # we don't want any image file attribute (nor to ask for one)
+  # (E.Tabacman, eduardot@dessci.com, 02/19/2004)
+  if ( op != 2 || tagName==$mathml::mathtag[doc_type(doc)]) { return 0 }
+
+	if (DEBUG) {eval "insert_graphic_callback: tagName = $tagName" output=>*;}	
+
+	# Make sure that the user doesn't mind being prompted.
+	if (option("promptgraphicbrowser") != "on") {
+		return 0;
+	}
+
+	# We only care about graphic tags
+	if (! graphic_tag(tagName, doc)) {
+		return 0;
+	}
+	
+	graphicPath = graphic_insert::prompt_graphic_path(doc);				
+	if (graphicPath == "") {
+		return -1;	# user cancelled
+	}
+
+	insert_graphic_file(graphicPath, tagName);
+	# we handled the insertion, regardless
+	return -1;
+}
+
+# called if the graphic was auto inserted
+# Unlike the insert tag case, this is called after the graphic
+# is inserted so cancelling the file browser doesn't remove the tag.
+function graphic_insert::insert_graphic_auto_callback(doc, tags[], op) 
+{
+	if ( op != 2 ) { return 0 }
+
+	if (option("promptgraphicbrowser") != "on") {
+	  return 0;
+	}
+
+	local graphicPath, i;
+	for (i = 1; i <= count(tags); i++) {
+	  if (DEBUG) {eval "insert_graphic_auto_callback: tagName = $tags[$i]" output=>*;}	
+	  # We only care about graphic tags
+          # for math tags, even though they are treated as image files,
+          # we don't want any image file attribute (nor to ask for one)
+          # (E.Tabacman, eduardot@dessci.com, 02/19/2004, 01/30/2006)
+	  if (! graphic_tag(oid_name(tags[i]), doc) || oid_name(tags[i])==$mathml::mathtag[doc_type(doc)]) {
+		continue;
+	  }
+
+	  # Since this tag was all ready inserted, someone else may
+	  # have set its graphic path, and if so, then we're done.
+
+	  if (oid_graphic_pathname(tags[i]) != "") {
+		continue;
+	  }
+
+          graphicPath = graphic_insert::prompt_graphic_path(doc);
+	  if (graphicPath != "") {
+	    oid_set_graphic_pathname(tags[i], graphicPath);
+	  }
+	}
+	return 0;
+}

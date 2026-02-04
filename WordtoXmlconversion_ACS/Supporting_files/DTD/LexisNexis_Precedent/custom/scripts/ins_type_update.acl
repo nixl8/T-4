@@ -1,0 +1,208 @@
+#
+# ins_type_update.acl (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+# Author Spencer Garlick - 09/08/2016
+#
+# Updates Precedents to fixup Insert Fields
+
+package ins_type_update;
+
+
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+# NOTE: e.g. 	XPATH_TYPES['Parties'] = "\lnb-prec:precedent\*\lnb-prec:title\*" NOTE: The slashes are the wrong way
+#				XREF_TYPES['Parties'] = "clause"  or para
+
+global FIELD_VARS[];
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function populate_field_arrays(){};
+function load_config_file(){};
+function read_config_file(){};
+function init(){};
+
+
+# ---------------------------------------------------------------------
+# Function: populate_field_arrays
+#
+# Description:
+#	Reads the config file and populates the field arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function populate_field_arrays()
+{
+	local menu_list_arr[], k;
+
+	oid_find_children(oid_null(), menu_list_arr, "fields");
+
+	for (k in menu_list_arr)
+	{
+		local name_attr = oid_attr(menu_list_arr[k], "name");
+		# If we have a name attribute then carry on.
+		if (name_attr)
+		{
+			FIELD_TYPES[ name_attr ] = oid_attr(menu_list_arr[k], "xreftype");
+		}
+	}
+
+}
+
+
+
+# ---------------------------------------------------------------------
+# Function: load_config_file
+#
+# Description:
+#	Loads the configuration file
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function load_config_file( filename )
+{
+	# open doc
+	local doc = current_doc();
+	local config_doc=doc_open($filename, 0x001);
+	if(!config_doc) { return 0; }
+	
+	current_doc(config_doc);
+
+	# process config file contents
+	populate_field_arrays();
+	
+	# clean up
+	doc_close(config_doc);
+	current_doc(doc);
+	
+
+	return 1;
+}
+
+ 
+# ---------------------------------------------------------------------
+# Function: read_config_file
+#
+# Description:
+#	Reads the configuration file
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function read_config_file()
+{
+		
+	local filename=find_file_in_path("field_values.xml", "e", dirname(package_file()))
+	
+	if( !filename || !load_config_file( "$filename" ) )
+	{
+		local msg="Error reading information from configuration file: $filename. "
+		msg .= "Expect errors running the custom application!";
+		msg .= "\n\nPlease contact your system administrator.";
+		beep; response($msg);
+	}
+	  	
+	return;
+}
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	The main entry point for the Config functions
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+# "Main" function
+function init()
+{
+	
+	# load array from file
+	read_config_file();
+}
+
+init();
+
+
+
+###
+# fixup_fields
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: Handles the windows notifications
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function fixup_fields()
+{
+	local arr[]
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:field")
+	
+	
+		for(i in $arr)
+		{
+			if(oid_attr($arr[i], 'name')!='')
+			{
+				oid_modify_attr($arr[i], "action", "true");
+			}
+			else 
+			{
+			 if(oid_attr($arr[i], 'type')=='')
+				{
+					if(oid_content($arr[i])=='date')
+					{
+						oid_modify_attr($arr[i], "type", "date");
+					}
+				}
+			}
+		}
+}
+
+

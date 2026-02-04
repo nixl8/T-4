@@ -1,0 +1,22 @@
+MathType Output Translator 1.0: "Spice3G - MathML 3.0", "MathML 3.0 (mml) translator modified by SPi Global, Chennai, India"
+
+// Copyright (C) 2014-2017 SPi Global, Chennai, India
+
+// $Header: /MathType/Translators/S3G_MathML3.tdl 1     25/07/14 17:01p Hariharan $
+//MathML conversion will accept <10000 character only. As per Hariharan advise TDL updated on 29-4-2022 by Jayaseelan
+
+vardelims		= "()";
+//var/"ns"		= "mml:";
+var/"ns"		= "";
+var/"S3G"		= "ACPMML";
+//var/"MathMLNS"	= " xmlns:mml='http://www.w3.org/1998/Math/MathML'";
+var/"MathMLNS"	= "";
+
+var/"BeginMathDisplay"	= "<(S3G)><(ns)math(MathMLNS)>";
+var/"BeginMathInline"	= "<(S3G)><(ns)math(MathMLNS)>";
+var/"TransAndData"		= "#";
+var/"EndMath"			= "</(ns)math></(S3G)>";
+
+include "S5G_MathML_Base.tdl";
+
+// Hariharan, C.

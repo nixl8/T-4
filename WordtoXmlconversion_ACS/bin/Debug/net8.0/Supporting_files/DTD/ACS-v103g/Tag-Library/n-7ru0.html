@@ -1,0 +1,128 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: End Notes Group</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;end-notes-group&gt;</h1>
+         <h1 class="elementname">End Notes Group</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Footnotes in a journal document may be scattered throughout the text, at the places
+            they
+            occur, or collected in groups at the end of structural units. This element is a wrapper
+            tag for such
+            groups of footnotes.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-af60.html"><span class="attrtag">auto-number</span></a> <a href="n-af60.html"><span class="attrname">auto-number</span></a></h5>
+         <h5 class="header"><a href="n-vg60.html"><span class="attrtag">auto-numbering-enabled</span></a> <a href="n-vg60.html"><span class="attrname">Auto Numbering Enabled</span></a></h5>
+         <h5 class="header"><a href="n-73i0.html"><span class="attrtag">numbering-scale</span></a> <a href="n-73i0.html"><span class="attrname">Numbering Scale</span></a></h5>
+         <h5 class="header"><a href="n-v5i0.html"><span class="attrtag">numbering-style</span></a> <a href="n-v5i0.html"><span class="attrname">Numbering Style</span></a></h5>
+         <h5 class="header"><a href="n-k7y0.html"><span class="attrtag">sec-punctuation-style</span></a> <a href="n-k7y0.html"><span class="attrname">Section Punctuation Style</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT end-notes-group (title?, live-change*,
+(%fn.class;)+) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-74g0.html"><span class="elementname">Title</span></a> <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a> <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-ksw0.html"><span class="elementname">Footnote</span></a> <a href="n-ksw0.html"><span class="elementtag">&lt;fn&gt;</span></a>, one or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ep20.html"><span class="elementtag">&lt;app&gt;</span></a> <a href="n-ep20.html"><span class="elementname">Appendix</span></a>; <a href="n-uec0.html"><span class="elementtag">&lt;back&gt;</span></a> <a href="n-uec0.html"><span class="elementname">Back Matter</span></a>; <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a> <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a>; <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a> <a href="n-9440.html"><span class="elementname">Notes</span></a>; <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a> <a href="n-jy70.html"><span class="elementname">Section</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.accounts.5b00214&lt;/doi&gt;
+&lt;document-title&gt;Rheological Characterization of Polysaccharide-Poly(ethylene
+    glycol) Star Copolymer Hydrogels&lt;xref rid="tfn100"&gt;&lt;/xref&gt;&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;ar5b00214&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;ar-2015-002149&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="ar-2015-002149_0009.eps"&gt;&lt;/meta-page-graphic&gt; 
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;
+...
+An &lt;weo file-type="mpg" href="ar-2007-00278y-File001.mpg" id="weo1"&gt;
+&lt;weo-meta&gt;&lt;/weo-meta&gt;&lt;weo-link-text&gt;animation of this simulation
+&lt;/weo-link-text&gt;&lt;/weo&gt; in mpg format&lt;xref rid="fn1"&gt;&lt;/xref&gt; is available
+...This indicates that the monomers&lt;xref rid="fn2"&gt;&lt;/xref&gt; within the 
+asymmetric unit are ...
+&lt;/body&gt;
+&lt;back&gt;
+&lt;ack&gt;...&lt;/ack&gt;
+&lt;notes id="notes-1" notes-type="si"&gt;...&lt;/notes&gt;
+&lt;notes notes-type="conflict-of-interest"&gt;&lt;p&gt;The authors declare no competing financial 
+interest.&lt;/p&gt;&lt;/notes&gt;
+<strong><span class="focus">&lt;end-notes-group&gt;
+&lt;fn id="tfn100"&gt;&lt;label&gt;&amp;#x2020;&lt;/label&gt;&lt;p&gt;I was honored to have been asked to chair
+the morning session of the Centennial Symposium of the Division of Organic Chemistry 
+at the 236th ACS National Meeting in Philadelphia on August 18, 2008. 
+This perspective was written in response to that invitation and presents a 
+personal account of my research program over the past 48 years. To further celebrate
+ORGN&amp;#x2019;s Centennial, a series of video interviews of the participants, including
+myself, of the symposium were conducted and are now available via the ORGN website: &lt;uri&gt;http://organicdivision.org/&lt;/uri&gt;.&lt;/p&gt;&lt;/fn&gt;
+&lt;fn id="fn1"&gt;&lt;p&gt;Phasellus at scelerisque sem. Class aptent taciti sociosqu ad litora
+torquent per conubia nostra, per inceptos himenaeos. In volutpat consectetur ipsum 
+non viverra. &lt;/p&gt;&lt;/fn&gt;
+&lt;fn id="fn2"&gt;&lt;label&gt;b&lt;/label&gt;&lt;p&gt;This is another miscellaneous note.&lt;/p&gt;&lt;/fn&gt;
+&lt;/end-notes-group&gt;</span></strong>
+&lt;ref-list&gt;...&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">backmatter.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

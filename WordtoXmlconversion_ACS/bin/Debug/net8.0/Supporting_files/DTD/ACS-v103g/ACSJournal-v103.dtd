@@ -1,0 +1,417 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD                                   -->
+<!--  VERSION:   1.03g                                             -->
+<!--  DATE:      March 2022                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD v1.03 20100329//EN"    (primary)
+"-//ACS//DTD ACS Journal DTD v1.02 20061031//EN"    (compatible)
+Delivered as file "ACSJournal-v103.dtd"                            -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD (from the ACS DTD Suite)          -->
+<!--                                                               -->
+<!-- PURPOSE:    DTD for making XML for research articles and the  -->
+<!--             other content components of a journal such as     -->
+<!--             feature stories, news briefs, letters,            -->
+<!--             commentaries, communications, perspectives,       -->
+<!--             additions/corrections, and editorials. These      -->
+<!--             types of documents may have different life cycles -->
+<!--             and production processing, for example, some      -->
+<!--             undergo rigorous peer-review and some do not,     -->
+<!--             but all can be modeled using this DTD.            -->
+<!--               Because there are so many document types        -->
+<!--             modeled here, the top-level document element will -->
+<!--             be called "document" rather than "article" or     -->
+<!--             similar more descriptive name.                    -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Declare and invoke the ACS DTD-specific Module -->
+<!--                Modules that names all modules created         -->
+<!--                expressly for this DTD.                        -->
+<!--                             (%ACSJournal-modules.ent;)        -->
+<!--             2) Declare and invoke the ACS DTD Suite module of -->
+<!--                   modules (%modules.ent;) that names all the  -->
+<!--                   Suite modules this DTD might invoke         -->
+<!--             3) Invoke DTD-specific classes over-ride module   -->
+<!--                             (%journalpub-classes.ent;)        -->
+<!--             4) Invoke Suite default classes                   -->
+<!--                             (%default-classes.ent;)           -->
+<!--             5) Invoke DTD-specific mixes over-ride module     -->
+<!--                             (%ACSJournal-mixes.ent;)          -->
+<!--             6) Invoke Suite default mixes                     -->
+<!--                             (%default-mixes.ent;)             -->
+<!--             7) Invoke DTD-specific content model over-ride    -->
+<!--                      module (%ACSJournal-models.ent;) and     -->
+<!--                      information types                        -->
+<!--                      (%journal-info-types.ent;)               -->
+<!--             8) Invoke the Common Element Module (from Suite)  -->
+<!--             9) Invoke all the Class Modules (from Suite) as   -->
+<!--                    well as any DTD-specific element modules   -->
+<!--            10) Parameter Entities for attribute values used   -->
+<!--                 in this module (DTD-specific definitions)     -->
+<!--            11) Define root element (Document <document>)      -->
+<!--            12) Define document-level Metadata <metadata>      -->
+<!--            13) Define Body Matter <body>                      -->
+<!--            14) Define Back Matter <back>                      -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah A. Lapeyre (Mulberry Technologies, Inc.)  -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+                -->
+
+
+<!-- ============================================================= -->
+<!--                    DESIGN CONSIDERATIONS                      -->
+<!-- ============================================================= -->
+<!-- 
+                        The ACS DTD has been developed based on a
+                        series of functional requirements and 
+                        document analysis meetings held in Columbus
+                        and Washington, D.C. in 2005.
+
+     DOCUMENT AS THE MANAGED UNIT                      
+                        The revisable unit for this XML architecture 
+                        will be called the "document". Research 
+                        articles, feature stories, news briefs, 
+                        letters, commentaries, communications, 
+                        perspectives, additions/corrections, 
+                        and editorials are all examples of documents.
+
+     DTD SCOPE          This DTD models both the metadata for a 
+                        journal "document" and the full content of 
+                        the "document". The document type covers full
+                        peer-reviewed research articles and has been 
+                        made general enough to accommodate A-page 
+                        material, letters, editorials, publication 
+                        lists, commentaries, meeting notes, news
+                        reports, technical briefs, and other
+                        journal narrative material.   
+
+     DOCUMENT SCOPE     An XML model of a document must describe 
+                        structures that hold the intellectual content
+                        of the document and metadata handles to link 
+                        the document to pertinent information stored 
+                        in other systems. The design goal is to 
+                        duplicate, as little as is practical, 
+                        material stored elsewhere. The model should 
+                        contain only that information that would 
+                        travel with a document; not the entire 
+                        publishing system. 
+
+     DOCUMENT LIFECYCLE This XML model that will be flexible enough 
+                        to encode the journal-content documents at 
+                        all stages in their life-cycle, from initial 
+                        submission through peer review, editing, 
+                        publication, and archiving. 
+                           Among the design implications of that
+                        decision: Any content that cannot be expected
+                        to be present at initial submission, such as
+                        DOI, will be optional even if it might be  
+                        required later in the life-cycle.   
+
+     USE OF NATIONAL LIBRARY OF MEDICINE DTD                        
+                        This ACS journal content DTD has used the 
+                        NCBI Publishing DTD and the modules of the 
+                        NLM Archiving and Interchange DTD Suite as a 
+                        starting place for convenience, consistency, 
+                        and speed of DTD development. The ACS XML 
+                        DTD Suite uses the same modularization and 
+                        parameter entity extension mechanisms as the 
+                        NLM journal DTDs because this is current best
+                        practice in an environment in which multiple 
+                        sets of DTDS are expected, and ACS is likely 
+                        to want additional DTDs.
+                        
+                          NOTE: This DTD and this Suite are NOT 
+                        written as supersets of the NLM DTDs; some
+                        lower level structures have been used
+                        without modification, but top-level
+                        structures, metadata, and requirements are
+                        all ACS-based,
+
+     MODULAR DTD LIBRARY                        
+                        This DTD has been written as an extension
+                        of the ACS DTD Suite, as a model for how 
+                        DTDs should be written using the Suite.
+                        Thus this DTD has been constructed using the
+                        approved mechanisms, making changes to the 
+                        declarations in the default modules 
+                        by overriding Parameter Entity defined in
+                        the over-rides (customization) modules:   
+                           %ACSJournal-classes.ent;
+                           %ACSJournal-mixes.ent;
+                           %ACSJournal-models.ent;
+                        which are all declared in the module:
+                           %ACS-journal-modules.ent;
+                        Additional ACS-DTD-Specific material
+                        is defined in the module(s):
+                           %journalmeta.ent;
+                           %journal-processing.ent;                -->
+ 
+ 
+<!-- ============================================================= -->
+<!--                    ACS NAMESPACE                              -->
+<!--                    Declaration for the ACS namespace          -->
+<!-- ============================================================= -->
+
+<!ENTITY % acs-namespace-prefx-setup.mod
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite ACS NS Setup v1.03 20100329//EN"
+"acs-ent/acs-namespace-prefx-setup.mod"                                     >
+%acs-namespace-prefx-setup.mod; 
+ 
+ 
+<!-- ============================================================= -->
+<!--                    MODULES OF MODULES INVOKED                 -->
+<!-- ============================================================= -->
+
+
+<!--                    MODULE TO NAME DTD-SPECIFIC MODULES        -->
+<!--                    Names all DTD-specific external modules    -->
+<!ENTITY % ACSJournal-modules.ent 
+                        PUBLIC
+"-//ACS//DTD ACS Journal DTD-Specific Modules v1.03 20100329//EN"
+"acs-ent/ACSJournal-modules.ent"                                             >
+%ACSJournal-modules.ent;
+
+
+<!--                    MODULE TO NAME THE MODULES                 -->
+<!--                    Declares all the external modules that are  
+                        part of the modular ACS XML DTD Suite. Thus 
+                        this module does NOT declare 
+                          - itself
+                          - the journal-;specific module-of-modules; 
+                          - or the journal-DTD-specific class, mix,
+                            or model over-ride modules. 
+                        These modules are declared in the journal-DTD
+                        -specific module of modules.
+                           Since this module declares but does not
+                        invoke modules, this DTD invokes the modules
+                        it uses by referencing the external 
+                        Parameter Entities that are defined in the 
+                        Module of Modules. To include a set of 
+                        elements (such as all the lists or the 
+                        linking elements) the Module of Modules  
+                        defines the external Parameter Entities for
+                        the module(s) that contain the lists or links
+                        declarations and then the DTD references that 
+                        entity.                                    -->
+<!ENTITY % modules.ent  PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Module of Modules v1.03g 20220314//EN"
+"acs-ent/modules.ent"                                                        >
+%modules.ent;
+
+
+<!-- ============================================================= -->
+<!--                    CUSTOMIZATION MODULES INVOKED              -->
+<!--                    Note: These modules must be called after   -->
+<!--                    all Module of Modules but before any other -->
+<!--                    modules. Unlike any other grouping, order  -->
+<!--                    of these modules matters.                  -->
+<!-- ============================================================= -->
+
+
+<!--                    DTD-SPECIFIC CLASS CUSTOMIZATIONS MODULE   -->
+<!--                    Names the module that holds the DTD-specific
+                        class definitions for the ACS Journal DTD
+                        that will over-ride classes in the ACS Suite.
+                        (Defined in %ACSJournal-modules.ent;)      -->
+%ACSJournal-classes.ent;
+
+
+<!--                    DEFAULT ELEMENT CLASSES MODULE             -->
+<!--                    Names the module that holds the standard
+                        class definitions for the ACS XML DTD Suite-->
+%default-classes.ent;
+
+
+<!--                    DTD-SPECIFIC MIX CUSTOMIZATIONS MODULE     -->
+<!--                    Set up the Parameter Entities and element
+                        class definitions that will be used to
+                        over-ride some element mixes in this DTD.
+                        (Defined in %ACSJournal-modules.ent;)      -->
+%ACSJournal-mixes.ent;
+
+
+<!--                    DEFAULT MIX CUSTOMIZATIONS MODULE          -->
+<!--                    Names the module that holds the standard
+                        mix definitions for the ACS XML DTD Suite. -->
+%default-mixes.ent;
+
+
+<!--                    JOURNAL INFORMATION TYPES FOR SECTIONS     -->
+<!--                    Information classing attribute values for the
+                        "info-type" attribute, used, for example, on
+                        sections to indicate the type of material
+                        contained                                  -->
+%journal-info-types.ent;
+
+
+<!--                    RELATED DOCUMENT TYPES                     -->
+<!--                    Information classing attribute values for 
+                        the "related-document-type" attribute, used,
+                        to indicate the type of related document
+                        involved                                   -->
+%related-document-types.ent;
+
+
+<!--                    AUTOMATED NUMBERING                        -->
+<!--                    Attributes which indicate whether automated
+                        numbering should occur within a document 
+                        and which structures should have generated
+                        numbers                                    -->
+%auto-number.ent;
+
+
+<!--                    DTD-SPECIFIC MODELS/ATTRIBUTES CUSTOMIZATIONS 
+                        MODULE                                     -->
+<!--                    Names the module that holds the over-rides
+                        of content models, attribute lists, elements
+                        lists to be used in content models, and
+                        attribute values. These are DTD-specific.
+                        (Defined in %ACSJournal-modules.ent;)      -->
+%ACSJournal-models.ent;
+
+<!-- ============================================================= -->
+<!--                    MODULE OF SHARED DTD DECLARATIONS          -->
+<!-- ============================================================= -->
+<!--                    Just to avoid duplication...   -->
+<!ENTITY % ACSJournal-common-dtd-root.ent 
+                        PUBLIC
+"-//ACS//DTD ACS Journal DTD Shared Root Declarations v1.03g 20220314//EN"
+"acs-ent/ACSJournal-common-dtd-root.ent"                             >
+%ACSJournal-common-dtd-root.ent;
+
+<!-- ============================================================= -->
+<!--                    JOURNAL DOCUMENT ELEMENTS                  -->
+<!-- ============================================================= -->
+
+<!--                    DOCUMENT                                   -->
+<!--                    The complete content of a journal document,
+                        such as a research article, feature article, 
+                        or news story. This is the revisable unit
+                        (document element) for this journal DTD.
+                          Remarks: Research articles, feature 
+                        stories, news briefs, letters, commentaries, 
+                        communications, Perspectives, calendars, 
+                        honoree lists of publications, Instructions 
+                        to Authors, Ethical Guidelines, obituaries, 
+                        Chemical Profiles, Historical Notes, 
+                        Nanoseconds, Technical Notes, additions and
+                        corrections, and editorials are all examples 
+                        of documents. Some documents are called 
+                        manuscripts before they are published and are 
+                        assigned manuscript numbers. After 
+                        publication, a document will be known as an 
+                        article, letter, feature, etc. 
+                          A document is potentially divided into 
+                        three parts: 1) the metadata (information
+                        such as bibliographic and keyword material
+                        *about* the document), the body of the 
+                        document (the textual and graphic content), 
+                        and any ancillary information, such as a 
+                        an appendix, or list of references, that is 
+                        not part of the textual body of the document 
+                        but supports that body.                    -->
+<!ELEMENT  document     %document-model;                             >
+
+<!--         dtd-version 
+                        Which version of the DTD does this document
+                        use? The value is a #FIXED attribute, so
+                        the entire attribute definition is defined
+                        in a Parameter Entity, so the next version
+                        of the DTD can use a different #FIXED value.
+             xml:lang   The language in which the value of the
+                        element is expressed.  Recommended best 
+                        practice is to use values as defined in
+                        RFC 1766, typically 2-letter language
+                        codes such as "FR" (French), "EN" (English),
+                        and "DE" (German).  These values are NOT
+                        case sensitive, so "EN" = "en". The values
+                        may include hyphenated differentiations such 
+                        as "EN-AU" (Australian English) and "EN-US"
+                        (United States English).                
+             xmlns      Set up the pseudo-attributes for the
+                        namespaces for any namespaces used in this
+                        DTD. These xmlns are called here because 
+                        certain older XML tools will not perform
+                        properly with namespaces unless they
+                        are declared on the top level element.     -->
+<!ATTLIST  document
+             %document-atts;                                         >
+
+
+<!-- ============================================================= -->
+<!--                    METADATA ELEMENTS                          -->
+<!-- ============================================================= -->
+
+<!--                    METADATA                                   -->
+<!--                    The metadata (header information) concerning 
+                        a document, for example, the bibliographic 
+                        information such as the title and publication
+                        date of the document, the name and issue of 
+                        the journal in which it appears and the names 
+                        of the author(s).
+                        Remarks: The metadata is divided into several
+                        groups:
+                          - the metadata concerning the journal in 
+                            which the document is published (such
+                            as the abbreviated journal title)
+                          - the metadata concerning the document 
+                            (such s its authors and keywords) (This
+                            includes the issue-level metadata, if 
+                            any, such as the issue number.)
+                          - ACS processing flags and components for
+                            print or web production, such as a 
+                            running head title                     -->
+<!ELEMENT  metadata     %metadata-model;                             > 
+
+
+<!-- ============================================================= -->
+<!--                    BODY ELEMENTS                              -->
+<!-- ============================================================= -->
+
+<!--                    BODY OF THE DOCUMENT                       -->
+<!--                    The main textual portion of the document that
+                        conveys the content.                       -->
+<!ELEMENT  body         %body-model;                                 >
+<!ATTLIST  body
+             %auto-numbering-atts;                                   >
+  
+
+<!-- ============================================================= -->
+<!--                    BACK MATTER ELEMENTS                       -->
+<!-- ============================================================= -->
+
+<!--                    BACK MATTER                                -->
+<!--                    Ancillary or supporting material not included
+                        as part of the main textual content of a 
+                        journal document, for example appendices and
+                        acknowledgments.                           -->
+<!ELEMENT  back         %back-model;                                 >
+
+
+<!-- ================== End ACS JOURNAL DTD ====================== -->

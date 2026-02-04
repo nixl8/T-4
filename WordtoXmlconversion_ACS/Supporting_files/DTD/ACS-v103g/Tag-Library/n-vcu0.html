@@ -1,0 +1,163 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Document Identifier</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;document-id&gt;</h1>
+         <h1 class="elementname">Document Identifier</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The document number is a unique identifier for the document. Some documents will have
+            two
+            document numbers, reflecting the two manuscript numbering systems in ACS journals
+            starting in late
+            2005.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">ACS's manuscript numbering system is subject to change to meet evolving needs. There
+            are presently two
+            manuscript numbers, a 9-digit manuscript number and a 14-digit manuscript ID. Although,
+            in
+            theory, the two numbers are algorithmically inter-convertible, both numbers will be
+            allowed in the
+            XML, and the <a href="n-v4r0.html"><span class="attrtag">id-system</span></a> attribute will identify under
+            which system the ID was created.</p>
+         <p class="para">Source: Provided to conversion vendor (derived from Paragon Plus data received with
+            manuscript) and included in converted XML by the vendor.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Required. Checks for 9 digit and 14 digit manuscript number that number is present,
+            well-formed, and matches source authority</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-v4r0.html"><span class="attrtag">id-system</span></a> <a href="n-v4r0.html"><span class="attrname">Manuscript Number ID System</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT document-id (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-jz20.html"><span class="elementtag">&lt;article-stub&gt;</span></a> <a href="n-jz20.html"><span class="elementname">Article Stub</span></a>; <a href="n-pkt0.html"><span class="elementtag">&lt;processing-meta&gt;</span></a> <a href="n-pkt0.html"><span class="elementname">Processing Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document dtd-revision="f" dtd-version="1.03P"
+    nlm-article-type="research-article" xml:lang="EN"
+    xmlns:m="http://www.w3.org/1998/Math/MathML"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ar&lt;/journal-id&gt;
+&lt;journal-title&gt;Accounts of Chemical Research&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;Acc. Chem. Res.&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;0001-4842&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;1520-4898&lt;/issn&gt;
+&lt;coden&gt;achre4&lt;/coden&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/accounts"&gt;pubs.acs.org/accounts&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.accounts.5b00214&lt;/doi&gt;
+&lt;document-title&gt;How Does Water Wet a Surface?&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+&lt;pub-date&gt;&lt;day&gt;&lt;/day&gt;&lt;month&gt;&lt;/month&gt;&lt;year&gt;&lt;/year&gt;&lt;/pub-date&gt;
+&lt;volume&gt;&lt;/volume&gt;&lt;issue&gt;&lt;/issue&gt;&lt;fpage&gt;&lt;/fpage&gt;&lt;lpage&gt;&lt;/lpage&gt;
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions open-access="no"&gt;
+&lt;copyright-year&gt;2015&lt;/copyright-year&gt;
+&lt;copyright-holder&gt;American Chemical Society&lt;/copyright-holder&gt;
+&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;
+&lt;abstract&gt;...&lt;/abstract&gt;
+&lt;abstract-graphic href="ar-2015-002149_0008.tif" id="agr1"&gt;&lt;/abstract-graphic&gt;
+&lt;toc-graphic applies-to-web="yes" href="ar-2015-002149_0007.tif"&gt;&lt;/toc-graphic&gt;
+&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+<strong><span class="focus">&lt;document-id id-system="old-9"&gt;ar5b00214&lt;/document-id&gt;</span></strong>
+<strong><span class="focus">&lt;document-id id-system="new-14"&gt;ar-2015-002149&lt;/document-id&gt;</span></strong>
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="ar-2015-002149_0009.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1"&gt;&lt;label&gt;1&lt;/label&gt;&lt;head&gt;Introduction&lt;/head&gt;
+&lt;p&gt;...
+&lt;/sec&gt;
+...
+&lt;/body&gt;
+&lt;back&gt;
+&lt;notes id="notes-1" notes-type="conflict-of-interest"&gt;&lt;p&gt;The authors declare 
+no competing financial interest.&lt;/p&gt;&lt;/notes&gt;
+...
+&lt;object-group&gt;
+&lt;bio rid="ath1"&gt;&lt;p&gt;...&lt;/p&gt;&lt;/bio&gt;
+&lt;bio rid="ath2"&gt;&lt;p&gt;...&lt;/p&gt;&lt;/bio&gt;
+&lt;/object-group&gt;
+&lt;ack&gt;&lt;p&gt;...&lt;/p&gt;&lt;/ack&gt;
+&lt;ref-list&gt;
+&lt;ref id="ref1"&gt;
+&lt;acs-titles id="cit1"&gt; 
+&lt;acs-cite-author&gt;&lt;surname&gt;Cabrera-Sanfelix&lt;/surname&gt;&lt;initials&gt;P.&lt;/initials&gt;
+&lt;/acs-cite-author&gt;&lt;acs-cite-author&gt;&lt;surname&gt;Sanchez-Portal&lt;/surname&gt;
+&lt;initials&gt;D.&lt;/initials&gt;&lt;/acs-cite-author&gt;&lt;acs-cite-author&gt;&lt;surname&gt;Mugarza&lt;/surname&gt;
+&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;&lt;acs-cite-author&gt;&lt;surname&gt;Shimizu&lt;/surname&gt;
+&lt;initials&gt;T. K.&lt;/initials&gt;&lt;/acs-cite-author&gt;&lt;acs-cite-author&gt;
+&lt;surname&gt;Salmeron&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Arnau&lt;/surname&gt;&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Water Adsorption on O(2 &amp;#xd7; 2)/Ru(0001): STM Experiments and 
+First-Principles Calculations&lt;/article-title&gt;&lt;source&gt;Phys. Rev. B: Condens. 
+Matter Mater. Phys.&lt;/source&gt;&lt;year&gt;2007&lt;/year&gt;&lt;volume&gt;76&lt;/volume&gt;&lt;fpage&gt;205438&lt;/fpage&gt;
+&lt;doi added-from="ae-tool" suppress-in-print="yes"&gt;10.1103/PhysRevB.76.205438&lt;/doi&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+...    
+&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">journal-processing.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

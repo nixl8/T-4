@@ -1,0 +1,82 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Middle Names</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;middle-names&gt;</h1>
+         <h1 class="elementname">Middle Names</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Middle names for a person, provided as a separate element because this information
+            is provided
+            to Medline</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-xty0.html"><span class="attrtag">search-version</span></a> <a href="n-xty0.html"><span class="attrname">Search Version of Name</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT middle-names (#PCDATA | %subsup.class;)*
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>
+                     			Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ey20.html"><span class="elementtag">&lt;alt-person-name&gt;</span></a> <a href="n-ey20.html"><span class="elementname">Alternate Personal Names</span></a>; <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a> <a href="n-yk40.html"><span class="elementname">Name of Person (Structured)</span></a>; <a href="n-wwe0.html"><span class="elementtag">&lt;speaker&gt;</span></a> <a href="n-wwe0.html"><span class="elementname">Speaker</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...&lt;document-meta&gt;
+&lt;doi&gt;10.1021/ol035394o&lt;/doi&gt;
+&lt;document-title&gt;Total Synthesis of 10-Norparvulenone and of &lt;italic&gt;O&lt;/italic&gt;-Methylasparvenone Using a Xanthate-Mediated Free Radical Addition-Cyclization Sequence&lt;/document-title&gt;
+&lt;contrib-group&gt;
+&lt;contrib aff-type="academic"&gt;
+&lt;name&gt;&lt;given-names&gt;Alejandro&lt;/given-names&gt;<strong><span class="focus">&lt;middle-names&gt;Cordero&lt;/middle-names&gt;</span></strong> &lt;surname&gt;vargas&lt;/surname&gt;&lt;/name&gt;
+&lt;/contrib&gt;...&lt;/contrib-group&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

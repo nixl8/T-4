@@ -1,0 +1,186 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Paragraph-Like Elements                           -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Paragraph-Like Elements v1.0 20060324//EN"
+     Delivered as file "para.ent"                                  -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Names structural elements that will appear in     -->
+<!--             the same places as a paragraph                    -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Paragraph <p> and its PEs                      -->
+<!--             2) The rest of the para-level elements, each with -->
+<!--                its Parameter Entities and subordinate         -->
+<!--                elements                                       -->
+<!--                - disp-quote                                   -->
+<!--                - speech                                       -->
+<!--                - verse-group                                  -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    PARAGRAPH-LEVEL ELEMENTS                   -->
+<!-- ============================================================= -->
+
+
+<!--                    DEFAULT PARAGRAPH ATTRIBUTES               -->
+<!--                    Default attributes for the paragraph
+                        element                                    -->
+<!ENTITY % p-atts                                                
+             "id        ID                                 #IMPLIED  ">
+
+
+<!--                    DEFAULT PARAGRAPH ELEMENTS                 -->
+<!--                    Elements to be mixed with data characters
+                        inside a Paragraph <p> element             -->
+<!ENTITY % p-elements   " | %block-display.class; |
+                         %block-math.class; | %citation.class; | 
+                         %emphasis.class; | %ext-link.class; | 
+                         %inline-display.class; | %inline-math.class;| 
+                         %list.class; | %phrase.class; |
+                         %rest-of-para.class; | %simple-link.class; | 
+                         %subsup.class; | %tech-display.class; |
+                         %tie-bar.class;"                            >
+
+
+<!--                    PARAGRAPH                                  -->
+<!--                    The basic block-unit of textual information
+                                                                   -->
+<!ELEMENT  p            (#PCDATA %p-elements;)*                      >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             info-type  A flag to indicate the type of information
+                        in, for example, a section, paragraph, SI, or  
+                        named-content phrase. The information type
+                        (such as materials or experimental
+                        data) provides information classing for the
+                        parent element, that can be used for
+                        retrieval, reuse, special formatting, etc.
+                        Current values are defined in a separate
+                        module (%journal-info-types.ent;) for ease
+                        of maintenance and include such values as
+                          experimental-data  The Supporting 
+                                             Information item <si>
+                                             contains experimental
+                                             data such as test results
+                          introduction       Material that introduces
+                                             or sets the stage for the
+                                             content of the document.
+                          methods            A methods section     -->
+<!ATTLIST  p
+             %p-atts;                                                >
+
+
+<!-- ============================================================= -->
+<!--                    THE REST OF THE PARAGRAPH ELEMENTS         -->
+<!-- ============================================================= -->
+            
+
+<!--                    QUOTE, DISPLAYED                           -->
+<!--                    Extract or extended quoted passage from 
+                        another work, usually made typographically 
+                        distinct from the surrounding text.
+                        Remarks: Use this element for epigraphs that
+                        begin a document as well as for block quotes
+                        and other extracts within the text.        --> 
+<!ELEMENT  disp-quote   (title?, (%para-level;)*,
+                         (%display-meta.class;)* )                   >
+                        
+
+<!--                    SPEECH                                     -->
+<!--                    One exchange in a real or imaginary 
+                        conversation between two or more entities, 
+                        for example, between a an interviewer and the 
+                        person being interviewed, between a nurse or 
+                        doctor and a patient, between a person and a 
+                        computer, etc.
+                        Remarks: Speeches are
+                        modeled as a full paragraph, even if what is
+                        spoken is only a few words.                
+                        Design Note: Speeches are not gathered into
+                        a larger structure, because there is no
+                        consistency in how this is done in existing
+                        journal DTDs, nor any real need for a
+                        full wrapper.                              -->
+<!ELEMENT  speech       (speaker?, (%just-para.class;)+ )             >
+<!--         id         Unique identifier so the element may be
+                        referenced                                 
+              speaker-role        Identifies the type of entity
+						that is "speaking" in this exchange.  This is
+						needed because often one part of the 
+						conversation is styled differently, e.g., the
+						interviewer's questions are bolded, while 
+						the interviewee's response is lightface. -->
+<!ATTLIST  speech
+             id         ID                                 #IMPLIED  
+             speaker-role	(interviewer | moderator | narrator | translator | 
+							 interpreter | respondent)					#IMPLIED>
+
+
+<!--                    SPEAKER                                    -->
+<!--                    One who utters a speech as part of a 
+                        speech, for example the computer "HAL" in
+                        the exchange 'Hal: "Hi Dave"'.             -->
+<!ELEMENT  speaker      (#PCDATA | %person-name.class; | 
+                         %simple-link.class;)*                       >
+                        
+
+<!--                    VERSE FORM FOR POETRY                      -->
+<!--                    A song, poem, or verse.
+                        Implementer's Note: No attempt has been made
+                        to retain the look or visual form of the
+                        original.
+                        Related Elements: Poetry may also be tagged 
+                        with the <preformat> if spacing is critical, 
+                        but usually poetry should be tagged with the
+                        <verse-group> element, which may not preserve
+                        the exact indentation but is likely to be
+                        displayed in a proportional font.          -->
+<!ELEMENT  verse-group  ((verse-line | verse-group)+, 
+                         (%display-meta.class;)*)                    > 
+<!--          id         Unique identifier so the element may be
+                        referenced                                 -->                
+<!ATTLIST  verse-group
+             id         ID                                 #IMPLIED  >
+
+
+<!--                    LINE OF A VERSE                            -->
+<!--                    One line of a poem or verse                -->
+<!ELEMENT  verse-line   (#PCDATA %simple-text;)*                     >
+
+
+<!-- ================== End Paragraph Class Module =============== -->

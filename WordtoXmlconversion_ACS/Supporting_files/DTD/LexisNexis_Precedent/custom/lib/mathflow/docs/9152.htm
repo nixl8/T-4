@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Configuring the Operator Dictionary </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Configuring the Operator DictionaryImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('724');expand('4622');highlight('9152')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8456.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9150.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('724');expand('4622');highlight('9152')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Configuring the Operator Dictionary</h3>
+<p class="bodytext">Operators have some properties that are set in an Operator Dictionary, such as the size of the space to the left or right of the operator, how it changes when in display or inline style, how it stretches, etc. (See MathML specifications.) MathFlow sets these properties to sensible values, but in some instances one may want to fine-tune them. </p>
+<p class="bodytext">To do that, one can create a file named <code class="monospace">mfopdict.txt</code>. In the <code class="monospace">&lt;</code><code class="monospace">custom-path&gt;\scripts\mathml_user.acl </code>file, (which should be created if it does not yet exist) set a variable <code class="monospace">$mathml::op_dict_file </code>to the location of <code class="monospace">mfopdict.txt</code>.</p>
+<pre class="preformatted"><code class="monospace">$mathml::op_dict_file = &quot;C:\\tmp\\mfopdict.txt&quot;;</code></pre>
+<p class="bodytext">There is a sample <code class="monospace">mfopdict.txt</code> file located in the <code class="monospace">&lt;</code><code class="monospace">custom-path&gt;\lib\mathflow\auxiliary</code> directory.</p>
+<p class="bodytext"><br>The properties (in particular, the spacing) may be different according to the position of the operator in the formula: whether it is in the middle (infix), at the beginning (prefix), or the end (postfix) of an expression. To reflect this, <code class="monospace">mfopdict.txt</code> should have three tables, each one started by a line with its name: INFIX, PREFIX, or POSTFIX. It is also possible to change the default spacing for all operators (only the spacing, not other properties), by writing a line with an operator name of &quot;default&quot;. Values that are not explicitly set for an operator, or not in a &quot;default&quot; line for spacing use MathFlow's internal values.<br></p>
+<p class="bodytext">In brief:</p>
+<ul class="listbullet"><li class="listbullet">Empty lines are ignored. </li><li class="listbullet">Lines starting with <strong class="specialbold">//</strong> are considered comments and are ignored. </li><li class="listbullet">There are three keywords: INFIX, PREFIX, and POSTFIX to indicate the beginning of each table. Each one should appear in a line by itself. </li><li class="listbullet">Each meaningful line is a comma-separated list, in the form <code class="monospace">opname, lspace, rspace [, largeop=true|false, stretchy=true|false, accent=true|false, moveablelimits=true|false] </code><ul class="listbullet2"><li class="listbullet2">opname is a character, a MathML entity name, or a numerical reference (#xNNNN for hexadecimal, #NNNN for decimal). For example, comma could be represented by the name &quot;comma&quot;, the character &quot;,&quot;, or the numerical references #x02C or #44. </li><li class="listbullet2">lspace and rspace are numbers+unit, where the optional unit could be 'u' (1/100 em) or 'em'. The default is 'u'. </li><li class="listbullet2">The other properties should come at the end of the line, and are optional. They default to MathFlow's internal values if absent.</li></ul></li><li class="listbullet">Default spacings for each table can be given by using opname='default' </li><li class="listbullet">Numerical references start with <strong class="specialbold">#</strong>, e.g. #x3b1 (hexadecimal reference) or #2271 (decimal reference).</li><li class="listbullet">Do not include spaces at the ends of the lines.</li></ul><p class="bodytext"><br>Example:</p>
+<p class="listcontinue2"><br>////////////////////////////////////////////////<br>INFIX<br>////////////////////////////////////////////////<br>default, 17, 17<br>minus, 33, 33<br>plus, 33, 33<br>sum, 33, 33, moveablelimits=false<br>////////////////////////////////////////////////<br>PREFIX<br>////////////////////////////////////////////////<br>default, 17, 17<br>plus, 3em, 5<br>sum, 33, 33, moveablelimits=false<br>////////////////////////////////////////////////<br>POSTFIX<br>////////////////////////////////////////////////<br>plus, 5u, 3em<br>sum, 33, 33, moveablelimits=true</p>
+<p class="bodytext"><br>This <code class="monospace">mfopdict.txt</code> file would change the default spacing of all infix and prefix operators to be 0.17em on both sides, but use MathFlow's default values for postfix operators. The infix minus operator gets a different spacing (0.33em on both sides), and the same is true for the infix plus and sum operators. The infix sum operator, additionally, has the moveablelimits property set to false. In the prefix table, we see that the prefix plus gets a larger left space: 3em, and a smaller right space: 0.05em. Finally, the sum operator will have moveablelimits when used as a postfix operator. </p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8456.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9150.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('724');expand('4622');highlight('9152')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

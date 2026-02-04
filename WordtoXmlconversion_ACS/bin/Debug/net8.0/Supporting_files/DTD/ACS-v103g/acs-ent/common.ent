@@ -1,0 +1,3398 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Common (Shared) Elements Module                   -->
+<!--  VERSION:   1.03g                                             -->
+<!--  DATE:      October 2006                                      -->
+<!--  MODIFIED:  March 2022                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Common (Shared) Elements Module v1.03g 20220314//EN"
+Delivered as file "common.ent"                                     -->
+<!-- ============================================================= -->
+
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Defines the common parameter entities, calls the  -->
+<!--             shared modules (such as special characters and    -->
+<!--             notations) and provides declarations for elements -->
+<!--             that do not properly fit into one class, since    -->
+<!--             they can be used at more than one structural level-->
+<!--                                                               -->
+<!-- CONTAINS:   1) Parameter Entities for attribute values        -->
+<!--             2) Parameter Entities for attribute lists         -->
+<!--             3) Parameter Entities for content models          -->
+<!--             4) Elements used in many modules/classes          -->
+<!--                                                               -->
+<!-- MODULES REQUIRED:                                             -->
+<!--             1) Standard XML Special Characters Module         -->
+<!--                                       (%xmlspecchars.ent;)    -->
+<!--             2) Custom XML Special Characters (%chars.ent;)    -->
+<!--             3) Notation Declarations    (%notat.ent;)         -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+                                          (KR) v1.03g (2022-03-14)
+
+34. Change @citation-type from ENUM list to CDATA.
+
+33. Change @date-type from ENUM list to CDATA.
+
+32. Add @ext-link-type attribute to <ext-link>
+
+31. Add "yes" as an option for the open-access attribute.
+
+30. Add multiple <license> tags in <permissions>.
+
+29. Add @start-date and @end-date attributes to <license> element.
+
+28. Add attributes to <country> element to match JATS 1.3.
+
+27. Add linking attributes to <citation> and <acs-titles>.
+
+26. Change @notes-type from ENUM list to CDATA.
+
+25. Add attributes to <role> element to match JATS 1.3.
+
+                                          (BTU) v1.02 (2006-10-31)
+24. Changed the pub-id-type attribute value in the %pub-id-types; 
+    PE from "cas" to "cas-chemport".
+
+23. Added %media-flag-atts; to %inline-graphic-atts; to add it to 
+    <bio-pic>, <toc-graphic>, and <inline-graphic>.
+
+22. Created new PE %media-flag-atts; to contain attributes that 
+    indicate if a graphical object should be used in various media
+
+21. Added "auto-punctuate" attribute to <contrib-group> and to 
+    <contrib>
+
+20. Added new values to list of citation-types: 
+     msds         Material Safety Data Sheet
+     journal      Journal article that, for some reason, could not 
+                  be tagged using one of the three strict ACS journal 
+                  citation models.
+     
+19. Added new element <etal>
+
+18. Added ID attributes to <kwd-group> and <kwd>
+
+17. Added new PE "auto-numbering-atts" to <ack>, <bio>, and 
+    <notes> to add all automatic numbering control attributes.
+                                                
+16. Added new attribute "open-access" to <permissions>
+
+15. Updated version number, date, and formal public identifier 
+    for module
+
+     =============================================================
+
+                                                v1.01 (2006-08-01)
+14. Added new attribute "related-other-doc-type" attribute to 
+    PE %related-document-atts;
+13. Added new attribute "auto-numbering-enabled" to <ack>  and 
+    <notes> elements (via %sec-numbering-att;)
+12. Added new attribute "auto-number" to <bio>, <ack>, and <notes>
+    elements (vis %sec-number-att;)
+11. Changed content model for <aff> element to include %label.class; 
+10. Created new element <role> and new PE %role-elements;
+9.  Changed content model for following elements to include 
+    %xref.class; elements:  <copyright-holder>, 
+    <copyright-statement>, <ownership-statement>
+8.  Changed content model for <citation> to use new PE 
+    %citation-model; (content unchanged; only put into PE for 
+    greater flexibility in future modeling)
+7.  Created new PE %citation-model;
+6.  Added new "ref-style" attribute declaration to PE
+    %reference-atts;
+5.  Added new "related-other-doc-type" attribute declaration to PE
+    %related-document-atts;
+4.  Made "suppress-in-print" attribute an optional attribute rather
+    than having a default value (attribute declared in PE 
+    %display-prevention-atts;) 
+3.  Transferred PE %related-document-types; to new module
+    related-document-types.ent
+2.  Added new value "xml-first-instance" to PE %date-types;
+1.  Updated version number, date, and formal public identifier 
+    for module
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE VALUES    -->
+<!-- ============================================================= -->
+
+
+<!--                    CITATION TYPES                             -->
+<!--          citation-type
+                        Defines the type of work being cited and
+                        listed in a reference list. This attribute
+                        should only be used if the citation is known
+                        to be one of the listed types.
+                        Values include:
+                          book         Book or book series
+                          commun       Informal or personal communication: 
+                                       phone call or e-mail message
+                          computer-program
+                                       Software
+                          conf-proc    Meeting, conference, or
+                                       symposium proceedings not
+                                       published as a book
+                          data         Data
+                          database     Database or data store
+                                       (location for ongoing accumulation 
+                                       of data)
+                          discussion   Discussion among a group in some 
+                                       forum; public, private, or 
+                                       electronic; which may or may not 
+                                       be moderated: a single discussion 
+                                       thread in a listserv
+                          gov          Government publication
+                          journal      Journal article or similar
+                                       material from the STM journal
+                                       or other periodical
+                                       literature
+                          list         Listserv or discussion group (as 
+                                       an entity, as opposed to a single
+                                       discussion thread which uses the 
+                                       value "discussion")
+                          msds         Material Safety data sheet for a 
+                                       product
+                          patent       Patent
+                          preprint     Preprint
+                          report       Technical report or bulletin
+                          thesis       Work written as part of the
+                                       completion of an advanced 
+                                       degree
+                          unpublished  Shared communication, such as 
+                                       an unpublished article, unpublished 
+                                       data, or work not intended for 
+                                       publication
+                          weblink      Website                     -->
+<!ENTITY % citation-types   
+                        "book | commun | computer-program | conf-proc |
+			 data | database | discussion | gov | journal |
+			 list | msds | patent | preprint | report |
+			 thesis | unpublished | weblink"                      > 
+
+
+<!--                    HISTORY DATE TYPES                         -->
+<!--                    The <history> element contains one or more 
+                        <date> elements that record events in the 
+                        life of a publication.          
+          date-type     Attribute should only be used if the date
+                        is one of the known types; otherwise omit
+                        the attribute. 
+                        Values are:
+                          accepted    - Date manuscript was 
+                                        accepted
+                          asap        - Date that the EDITED and 
+										PRODUCED document was posted
+                                        on the Web. 
+                          do-not-pub-before
+                                      - Do not publish before
+                          issue-pub   - This is either the mail date 
+                                        or the cover date. If there 
+                                        is a cover day, the issue
+                                        publication date is that cover
+                                        issue day. If the cover date 
+                                        is not a day, the issue 
+                                        publication date is the mail 
+                                        date
+                          just-accepted - Date that the paper was 
+										published immediately after
+										being accepted (before being
+										edited and produced).
+                          mail        - Date print issue containing
+                                        document was mailed
+                          must-pub-before
+                                      - Must publish before
+                          production-recd
+                                      - Production received 
+                          publish-on  - Publish on date
+                          received    - Date manuscript received
+                          remove-from-web
+                                      - Remove from web on date
+                          repost      - Date a withdrawn publication 
+                                         was reposted 
+                          resubmit    - resubmitted date
+                                        was received           
+                          rev-post-asap
+                                      - Date of receipt of revision
+                                        of document revised after
+                                        posting on the Web
+                          rev-post-print
+                                      - Date of receipt of revision
+                                        of document revised after
+                                        print publication
+                          rev-recd    - Date revised manuscript 
+                          withdrawn   - Date the publication was 
+                                        withdrawn permanently
+                          withdrawn-temp
+                                      - Date the publication was 
+                                        temporarily withdrawn   
+                          xml-first-instance
+                                      - Date the XML was 
+                                        first created/generated.   -->
+<!ENTITY % date-types   "accepted | asap | do-not-pub-before | editors-choice |
+                         issue-pub | just-accepted | mail | must-pub-before |  
+                         online | production-recd | publish-on | received | 
+                         remove-from-web | repost | resubmit |  
+                         rev-post-asap | rev-post-print | rev-recd | 
+                         withdrawn | withdrawn-temp | 
+                         xml-first-instance"                         >
+
+
+<!--                    INFORMATION TYPES                          -->
+<!--                    A flag USED to indicate the type or class of 
+                        information in, for example, a section. For
+                        example a section or supporting information
+                        can be flagged as being " experimental
+                        data". Definition of the values in this
+                        module will typically be over-ridden with
+                        specifics by a particular DTD.             -->
+<!ENTITY % info-types   "experimental-data | method"                 >
+
+
+<!--                    HISTORY DATE TYPES                         -->
+<!--                    The <notes> element is a container element 
+                        for the notes that may appear at the end of 
+                        a document. It takes a "notes-type"
+                        attribute and these are its values.
+             notes-type To identify the type of note, if the type can
+                        be/has been identified, for example,
+                        "add-in-proof" for a note added during
+                        proofing.
+                        Values are:
+                          accession-codes
+                          add-in-proof  Note added in Proof
+                          after-asap    Note added after ASAP
+                                          publication
+                          after-print   Note added (typically to 
+                                          online version) after
+                                          document was printed
+                          conflict-of-interest 
+                                        Statement of the contributor's
+                                        funding, place of employment,
+                                        or other potential conflict
+                                        of interest
+                          disclosure
+                          editors-note  Note added by an ACS editor
+                          funding-statement
+                                        Prose description of who 
+                                        funded the research or other
+                                        work or materials for the work
+                                        on which the document is 
+                                        based. Note, explicit metadata
+                                        about the funding is collected
+                                        for some funding sources,
+                                        currently NIH. See element
+                                        <funding-info> and its
+                                        constituent elements.
+                          si            Supporting Information
+                                        Typically a nearly boilerplate
+                                        statement that Supporting
+                                        Information is available for
+                                        this article or a prose
+                                        description of the supporting
+                                        information.
+                          weo-statement Statement of WEO availability
+                                        or descriptions of the WEOS
+                                        for an article             
+                          withdrawn-statement  Statement declaring
+                                        the withdrawl of the article from 
+                                        the public record.  Should be used
+                                        in conjunction with 
+                                        //history/date@date-type="withdrawn"
+                          erratum-statement  Statement declaring or 
+                                        describing changes made to the article.
+-->                     
+<!ENTITY % notes-types  "accession-codes | add-in-proof |
+                         after-asap | after-print |
+			 conflict-of-interest | disclosure | editors-note |
+                         funding-statement | si | weo-statement |
+                         withdrawn-statement | erratum-statement"     >
+
+
+<!--                    DOCUMENT/PUBLICATION IDENTIFIER TYPES      -->
+<!--                    The "pub-id-type" attribute of the <pub-id"
+                        element names the type of identifier,  or 
+                        the organization or system that defined this 
+                        identifier, for the identifier of a 
+                        publication that is cited in a bibliographic 
+                        reference <citation>.
+                        Valid Types include:
+                          biosis - BIOSIS bibliographic database
+                          cas-chemport
+                                 - Chemical Abstracts Service
+                          coden  - PDB/CCDC identifier
+                          isi    - Institute for Scientific 
+                                     Information
+                          pmcid  - PubMed Central identifier        
+                          pmid   - PubMed ID (see
+                                    www.ncbi.nlm.nih.gov/entrez/ ) -->
+<!ENTITY % pub-id-types "biosis | cas-chemport | coden | isi |  
+           pmcid | pmid"                                             >
+
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR LINKING ATTRIBUTES  -->
+<!-- ============================================================= -->
+
+
+<!--                    LINK ATTRIBUTES                            -->
+<!--                    Used for elements that are a link by
+                        definition, such as the <xref> element. 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename               -->
+<!ENTITY % link-atts
+            "href       CDATA                            #REQUIRED"  >
+
+
+<!--                    MIGHT LINK ATTRIBUTES                      -->
+<!--                    Used for elements which may need to link to
+                        external sources or other objects within
+                        the document, but may not necessarily act 
+                        as a link at all. 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename               -->
+<!ENTITY % might-link-atts
+            "href       CDATA                             #IMPLIED"  >
+
+
+<!--                    LINK METADATA ATTRIBUTES                      -->
+<!--                    Used for elements which render [hyper]links
+						 that may need to store additional information 
+						 about the link.
+             xlink:title
+                        Describes the meaning of the link in a 
+                        human-readable and displayable fashion
+             xlink:show Describes the requested presentation when 
+                        the link is traversed.  
+                        Values are:
+                          embed    Load the new presentation in the
+                                   place of the link
+                          new      Load a new window, frame, pane, or 
+                                   other presentation
+                          none     No clue for the application
+                          other    Look to other markup for a clue
+                          replace  Load the new resource in the same
+                                   window, frame, pane, or other
+                                   presentation context as the link
+                                   started in
+             link-meta-text
+                        Additional text or human-readable info about the
+						link, e.g. "PDF, 1.6MB".
+             file-type  A short code indicating the type of the
+                        file that is the target of this link. 
+                        Suggest use of MIME type codes per IETF 
+						RFC 2045. 
+                                                                   -->       
+<!ENTITY % xlink-atts
+            "xmlns:xlink CDATA                            #FIXED
+                                     'http://www.w3.org/1999/xlink'
+             xlink:title CDATA                            #IMPLIED
+             xlink:show  (embed | new | none | other | replace)
+														  #IMPLIED
+             link-meta-text CDATA                      #IMPLIED
+             file-type  CDATA                             #IMPLIED"
+                                                          >
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTES LISTS    -->
+<!--                    (ALPHABETICAL ORDER)                       -->
+<!-- ============================================================= -->
+<!--                    ADDED FROM ATTRIBUTES                      -->
+<!--                    Used to mark text that was not part of an
+                        original article as authored but that was
+                        added during processing as an enhancement.
+                        Remarks: The first use of this element will 
+                        be to mark elements within citations that 
+                        have been added programmatically from 
+                        external sources such as CrossRef.
+                        Remarks: This attribute should only be used
+                        in the positive, to mark content added
+                        during processing and name its source.
+             added-from Source for the additional material         -->
+<!ENTITY % added-from-atts
+            "added-from CDATA                             #IMPLIED"  >
+
+
+<!--                    DISPLAY PREVENTION ATTRIBUTES              -->
+<!--                    Attributes to be added to an element to
+                        prevent printing or display of the content of 
+                        the element to which they are attached. The
+                        first use of this attribute will be for
+                        most of the elements allowed within
+                        bibliographic citations.
+                        Remarks: This attribute should only be used
+                        in the positive, to suppress content that
+                        would otherwise be displayed.
+            suppress-in-print
+                        Should this element in this citation be
+                        printed in the print issue? Particularly
+                        page-strapped journals shorten citations
+                        to save space by not displaying, for
+                        example, the article title in the <citation>.
+                        Values are:
+                          yes   Suppress this element in print or
+                                display; do not show this content
+                          no    Show this content in print or display
+                                                                   -->
+
+<!--                    COUNTRY ATTRIBUTES                         -->
+<!--                    Attributes for the <country> element       -->
+<!ENTITY % country-atts
+            "content-type
+                        CDATA                             #IMPLIED
+             country    CDATA                             #IMPLIED
+             specific-use
+                        CDATA                             #IMPLIED
+             xml:lang   NMTOKEN                           #IMPLIED"  >
+
+<!ENTITY % display-prevention-atts
+            "suppress-in-print
+                        (yes | no )                       #IMPLIED"  >
+
+
+<!--                    DOCUMENT ID ATTRIBUTES                     -->
+<!--                    Attributes for the <document-id> element 
+             id-system  An indicator of which of the current or
+                        historical document ID systems this ID was
+                        assigned under. Potential values name the
+                        historical backfile, the previous system
+                        9-digit identifiers, or the 14-digit-IDs and
+                        tracking numbers used currently (in 2006)
+                        as document identifiers.
+                        Values are:
+                           backfile document identifier from an ACS
+                                    publishing system before the
+                                    9-digit tracking number system
+                                    was used, for example:
+                                    "bi00885a001"
+                           new-14   14-digit manuscript identifier,
+                                    for the new ACS document tracking
+                                    system (2005 and after), for 
+                                    example, "CT-2006-00084P"
+                           old-9    9-digit manuscript number from
+                                    previous document tracking system,
+                                    for example, "bm050566l" (the 
+                                    last character is a lower case 
+                                    "el".
+                           tracking Some A-page feature material 
+                                    and web-only documents use 
+                                    "tracking names" as identifiers,
+                                    rather than either 9 or 14 digit
+                                    IDs. Tracking names are based on 
+                                    the assignment date (mmddyy), 
+                                    story type (a code such as "N"), 
+                                    initials of the assigned author, 
+                                    and document subject matter, for 
+                                    example, "021506 N BB tiny MFC" 
+                                    and "030106 N JP hypoxia"      -->
+<!ENTITY % document-id-atts
+            "id-system  (backfile | new-14 | old-9 | tracking)
+                                                         #REQUIRED"  >
+
+
+<!--                    MEDIA FLAG ATTRIBUTES                      -->
+<!--                    Attributes to identify in which publication 
+                        media a particular graphical-type object
+                        should be used                             -->
+<!ENTITY % media-flag-atts
+             "applies-to-print    
+                        (yes | no | pdf-only | print-only) #IMPLIED
+              applies-to-web    
+                        (yes | no)                         #IMPLIED"  >
+
+
+<!--                    INLINE GRAPHIC ATTRIBUTES                  -->
+<!--                    Attributes for Inline Graphic 
+                        <inline-graphic>                           -->
+<!ENTITY % inline-graphic-atts
+             "id        ID                                 #IMPLIED
+              %link-atts;                                           
+              %media-flag-atts;"                                     >
+                                                                
+ 
+ <!--                    LICENSE ATTRIBUTES                         -->
+<!--                    Attributes for the <license> element    
+             license-type
+                        The type of license granted on a journal
+                        article, for example,"open-access" for a 
+                        license permitting unrestricted use, 
+                        distribution, and reproduction in any medium, 
+                        provided the original  work is properly cited
+             xlink:href Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename.               -->
+<!ENTITY % license-atts
+            "license-type  
+                        CDATA                              #IMPLIED
+             start-date CDATA                              #IMPLIED
+             end-date   CDATA                              #IMPLIED
+             %might-link-atts;"                                      >
+                                                                
+<!--                    NAMED CONTENT ATTRIBUTES                   -->
+<!--                    Attributes for the <named-content> element,
+                        which is used to identify particular
+                        types of information content when that
+                        material is less than a full section or
+                        a full paragraph.                          -->
+<!ENTITY % named-content-atts
+             "info-type (%info-types;)                    #REQUIRED
+              id        ID                                 #IMPLIED
+              %might-link-atts;"                                     >
+
+                                                                
+<!--                    RELATED DOCUMENT ATTRIBUTES                -->
+<!--                    Attributes for <related-document>         
+             id         Unique identifier so the element may be
+                        referenced
+             related-document-type     
+                        Attributes values for the 
+                        "related-document-type" attribute of the
+                        <related-document> element. This attribute
+                        describes the type of document being pointed
+                        to by the <related-document> element. Thus
+                        if the related document is a <letter>,
+                        describing the current article, the value
+                        would be "letter"; if the related document 
+                        was a "commentary", it would pointing to a 
+                        commentary on the current document; if the 
+                        current document is a letter discussing a 
+                        research article, the related article type 
+                        would be "base-document".
+                        Values are:
+                          article       The document being pointed
+                                        to is an article
+                          ask-the-expert
+                                        The document being pointed
+                                        to is an "ask the expert"
+                                        column
+                          base-document The document being pointed 
+                                        to is a research article, 
+                                        news article, or other 
+                                        document type discussed in 
+                                        the current article
+                          co-publisher  The document being pointed 
+                                        to is a co-publisher's
+                                        product or web site
+                          commentary    The document being pointed 
+                                        to is a commentary or
+                                        editorial that discusses 
+                                        the current article
+                          companion     The document being pointed 
+                                        to is a companion (related 
+                                        or sibling) document 
+                          editors-letter
+                                        The document being pointed
+                                        to is a letter to an editor
+                          in-focus      The document being pointed
+                                        to is an "in-focus" column
+                          in-this-issue The document being pointed 
+                                        to is a related document 
+                                        that is in the same journal 
+                                        issue as the current document 
+                          introducing-authors
+                                        The document being pointed 
+                                        to is a column introducing 
+                                        authors
+                          letter        The document being pointed 
+                                        to is a letter or a reply 
+                                        to a letter
+                          point-of-view The document being pointed
+                                        to is a "point-of-view"
+                                        column
+                          press-release The document being pointed 
+                                        to is a press release
+                          related-feature
+                                        The document being pointed 
+                                        to is a feature article, 
+                                        typically on a news article
+                          related-news  The document being pointed 
+                                        to is a related news 
+                                        article; typically from a 
+                                        feature or research article 
+                                        pointing to a news article 
+                                        based on this feature 
+                          review        The document being pointed 
+                                        to is a review
+                          web-version   The document being pointed 
+                                        to is the web version of a 
+                                        print document, especially 
+                                        to an expanded web 
+                                        version                   
+              wiki          The document being pointed
+                            to is a wiki
+              other-specified
+                            The document being pointed 
+                            to is not one of the types
+                            enumerated in this list
+                            (added to support ACS Chem. 
+                            Biol.)                  
+             related-other-doc-type
+                        Names the type of document being pointed to
+                        when the "related-document-type" attribute 
+                        has the value "other-specified" 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URL or a filename               -->
+<!ENTITY % related-document-atts
+             "id        ID                                 #IMPLIED
+              related-document-type
+                        (%related-document-types;)        #REQUIRED
+              related-other-doc-type 
+                        CDATA                              #IMPLIED
+              file-type  CDATA                              #IMPLIED
+              %might-link-atts;"                                     >
+
+
+<!--                    REFERENCE ELEMENT ATTRIBUTES               -->
+<!--                    Elements to be attached to an element used
+                        inside a bibliographic citation in a 
+                        bibliographic references list. (These are
+                        at least the elements named in the
+                        %references.class; Parameter Entity.)
+             added-from Source for the additional material.
+                        Used to mark text that was not part of an
+                        original article as authored but that was
+                        added during processing as an enhancement.
+                        Remarks: The first use of this element will be
+                        to mark elements within citations that have
+                        been added programmatically from external
+                        sources such as CrossRef.
+                        Remarks: This attribute should only be used
+                        in the positive, to mark content added
+                        during processing and name its source.
+             suppress-in-print
+                        Should this element in this citation be
+                        printed in the print issue? Particularly
+                        page-strapped journals shorten citations
+                        to save space by not displaying, for
+                        example, the article title in the <citation>.
+                        Values are:
+                          yes   Suppress this element in print or
+                                display; do not show this content
+                          no    Show this content in print or display
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ENTITY % reference-atts
+            "%added-from-atts;
+             %display-prevention-atts;
+             ref-style  (superscript | base-text)         #IMPLIED"  >
+
+
+<!--                    ROLE ATTRIBUTES                            -->
+<!--                    Attributes for the <role> element          -->
+<!ENTITY % role-atts
+            "id         ID                                #IMPLIED
+             content-type
+                        CDATA                             #IMPLIED
+             degree-contribution
+                        CDATA                             #IMPLIED
+             vocab      CDATA                             #IMPLIED
+             vocab-identifier
+                        CDATA                             #IMPLIED
+             vocab-term CDATA                             #IMPLIED
+             vocab-term-identifier
+                        CDATA                             #IMPLIED
+             assigning-authority                
+                        CDATA                             #IMPLIED
+             specific-use
+                        CDATA                             #IMPLIED
+             xml:lang   NMTOKEN                           #IMPLIED"  >
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR CONTENT MODELS      -->
+<!-- ============================================================= -->
+
+
+<!--                    CITATION ELEMENT MODEL                     -->
+<!--                    The content model for the <citation> 
+                        element, the loose ("unstructured") citation 
+                        model                                      -->
+<!ENTITY % citation-model   
+                        "(#PCDATA | %emphasis.class; | 
+                         %label.class; | %references.class; | 
+                         %subsup.class; | %xref.class;)*"            >
+
+
+<!--                    FLEXIBLE DATE ELEMENTS MODEL               -->
+<!--                    The content models for elements that describe
+                        date where order cannot be fixed or a season
+                        is allowed as a date, or other looseness   -->
+<!ENTITY % date-flex-model   
+                        "(((day?, month?) | season)?, year)"         >
+
+
+<!--                    STRICT DATE ELEMENTS MODEL                 -->
+<!--                    The content models for elements that describe
+                        strictly defined dates, that cannot contain
+                        a season and where parts can be required.
+                        This includes dates such as Publication Date 
+                        <pub-date> and History Dates <date>.       -->
+<!ENTITY % date-model   "(day?, month?, year)"                       >
+
+
+<!--                    GRAPHIC MODEL                              -->
+<!--                    Content model for the <graphic> element
+                        and similar non-XML elements. Because this 
+                        is a loose collection of elements, there is
+                        no way to enforce the position of the
+                        DOI (id.class) or the <label>.             -->
+<!ENTITY % graphic-model   
+                        "(%caption.class; | %display-meta.class; |
+                          %ext-link.class; | %id.class; | 
+                          %label.class;)* "                          > 
+
+
+<!--                    CONTENT MODEL FOR A STRUCTURAL SECTION     -->
+<!--                    The model for a section that requires that a
+                        section title be present, used for elements
+                        such as Section and Appendix.              -->
+<!ENTITY % sec-model    "((%label.class;)?, head, sec-meta?, 
+                          (%para-level;)*, (%sec.class;)*, 
+                          (%sec-back.class;)* )"                     >
+
+
+<!--                    CONTENT MODEL FOR AN UNTITLED SECTION      -->
+<!--                    The model for a section-like structure that
+                        may or may not have an initial title       -->
+<!ENTITY % sec-opt-title-model
+                        "((%label.class;)?, head?, sec-meta?, 
+                         (%para-level;)*, (%sec.class;)*, 
+                         (%sec-back.class;)* )"                      >
+
+
+<!--                    TITLE ELEMENTS                             -->
+<!--                    Elements for use in all the title elements
+                        such as <title>.                       
+                        Design Note: All inline mixes begin with an
+                        OR bar, but since %simple-phrase; is an 
+                        inline mix, the OR bar is already there.   -->
+<!ENTITY % title-elements   
+                        "%simple-phrase; | %break.class; | %db-link.class;"
+																	> 
+
+
+<!-- ============================================================= -->
+<!--                    SECTION METADATA ELEMENTS                  -->
+<!-- ============================================================= -->
+
+
+<!--                    SECTION METADATA MODEL                     -->
+<!--                    Complete content model for the <sec-meta>
+                        element, so that if can be redefined in
+                        various DTDs                               -->
+<!ENTITY % sec-meta-model
+                        "(contrib-group*, kwd-group*, expanded?, 
+                          live-change*)"                             >
+
+
+<!--                    SECTION METADATA                           -->
+<!--                    Container element to hold metadata for 
+                        sections. 
+                        In some journals, sections <sec> of
+                        documents have their own authors and 
+                        separate reference lists, as though they were
+                        independent documents. This element acts as
+                        a container for such special section metadata
+                        and can hold all the necessary author
+                        <contrib> information.                     
+                        In living documents, <live-change> describes
+                        the changes made to this section and points 
+                        to previous structure(s) that were deleted
+                        or replaced.                               -->
+<!ELEMENT  sec-meta     %sec-meta-model;                             >
+
+
+<!-- ============================================================= -->
+<!--                    NAMED CONTENT ELEMENTS                     -->
+<!-- ============================================================= -->
+
+  
+<!--                    NAMED CONTENT ELEMENTS                     -->
+<!--                    The elements that can be included along with
+                        data characters inside the content model of
+                        the <named-content> element                -->
+<!ENTITY % named-content-elements
+                        "| %block-display.class; | 
+                         %block-math.class; | %db-link.class; | 
+                         %emphasis.class;  |%ext-link.class; |
+                         %inline-math.class; | 
+                         %inline-display.class; | %list.class; | 
+                         %math.class; | %phrase.class; | 
+                         %rest-of-para.class; | %simple-link.class; | 
+                         %subsup.class; |  %tie-bar.class;"          >
+
+
+<!--                    NAMED SPECIAL (SUBJECT) CONTENT            -->
+<!--                    A few sentences within a paragraph that 
+                        contains subject content that is one of the 
+                        named types of material that ACS uses for
+                        information classing, so that it can be
+                        identified for retrieval and reuse. The
+                        "info-type" attribute names the type of
+                        material, for example "materials" or
+                        "summary"
+                        Remarks: Special information within a 
+                        document that can be marked for information
+                        classing to improve retrieval and for reuse
+                        (for example, materials, methods, results,
+                        discussion, etc.) Such information may occur
+                        at several different hierarchical levels in 
+                        the document. 1) The largest unit is a full 
+                        section <sec>, a titled group of paragraphs
+                        that contain the information. The 
+                        "info-types" attribute is used on the <sec> 
+                        element to mark such material. 2) The second 
+                        possibility is that one or more paragraphs 
+                        in a section, but not the entire section, 
+                        contain the named material. The "info-type" 
+                        attribute is used on each Paragraph <p> 
+                        element to mark such material. 3) Finally, 
+                        a few sentences within a paragraph may 
+                        contain the named information. The 
+                        <named-content> element is used to indicate 
+                        this material and the "info-type" attribute 
+                        again names the information type.          -->
+<!ELEMENT  named-content
+                        (#PCDATA %named-content-elements;)*          >
+<!--         info-type  A flag to indicate the type of information
+                        in, for example, a section, paragraph, SI, or  
+                        named-content phrase. The information type
+                        (such as materials or experimental
+                        data) provides information classing for the
+                        parent element, that can be used for
+                        retrieval, reuse, special formatting, etc.
+                        Current values are defined in a separate
+                        module (%journal-info-types.ent;) for ease
+                        of maintenance and include such values as
+                          experimental-data  The Supporting 
+                                             Information item <si>
+                                             contains experimental
+                                             data such as test results
+                          introduction       Material that introduces
+                                             or sets the stage for the
+                                             content of the document.
+                          methods            A methods section 
+             id         Unique identifier so the element may be
+                        referenced                                 
+             xlink:href Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename               --> 
+<!ATTLIST  named-content
+             %named-content-atts;                                    >
+
+
+<!-- ============================================================= -->
+<!--                    COMMON COPYRIGHT/PERMISSION ELEMENTS       -->
+<!-- ============================================================= -->
+
+
+<!--                    CCC PRICE                                  -->
+<!--                    The initial CCC price at the time of document.
+                        The CCC prices change every year, but the 
+                        XML documents will no be updated. Instead,
+                        CCC price on the web will be displayed from
+                        a web-based lookup table.                  -->
+<!ELEMENT  ccc-price    (#PCDATA)                                    >
+
+
+<!--                    COPYRIGHT HOLDER                           -->
+<!--                    Name of the organizational or personal
+                        entity that holds the copyright, for example,
+                        ACS, Crown, or US Government.
+                        Remarks: There are three copyright elements,
+                        1) The copyright statement, which is the
+                        textual statement of the copyright, worded
+                        in any way necessary, 2) the copyright
+                        year, pulled out of the statement for 
+                        use in metadata searching and aggregation,
+                        and 3) the copyright holder, pulled out of
+                        the statement for the same reasons.        -->
+<!ELEMENT  copyright-holder
+                        (#PCDATA | %subsup.class; | %xref.class;)*   >
+<!--         shared     Copyright is shared between ACS and another
+                        organization. This attribute states by
+                        naming the organization, for example:
+                          AIChE   American Institute of Chemical 
+                                    Engineers  
+                          ASP     American Society of Pharmacognosy
+                          RSC     Royal Society of Chemistry
+             not-ACS    ACS does not own copyright, the material
+                        is copyright to:
+                          Crown   The British government
+                          USGovt  The United States government, for
+                          Partner A partner journal
+                                                                   -->
+<!ATTLIST  copyright-holder  
+             shared      CDATA                               #IMPLIED
+             not-ACS     (Crown | USGovt | Partner)          #IMPLIED>
+
+
+<!--                    COPYRIGHT STATEMENT                        -->
+<!--                    Copyright notice or statement, suitable for
+                        printing or display. Within the statement the
+                        copyright year should be identified, if
+                        expected to be displayed.
+                        Remarks: For exception processing, this may
+                        contain a free text copyright line, for 
+                        example to contain the information that a 
+                        copyright is held jointly by ACS and the 
+                        employer of the author.                    -->
+<!ELEMENT  copyright-statement
+                        (#PCDATA |  %emphasis.class; |
+                         %ext-link.class; | %subsup.class; | 
+                         %xref.class;)*                              >
+
+
+<!--                    COPYRIGHT YEAR                             -->
+<!--                    Year of the copyright. Need not be used, if,
+                        for example, having the year as part of the 
+                        copyright statement is sufficient.
+                        Note: since Copyright Statement is intended
+                        for display, Copyright Year is not expected 
+                        to be displayed (but will be available for 
+                        searching).                                -->
+<!ELEMENT  copyright-year    
+                        (#PCDATA)                                    >
+
+<!--                    LICENSE MODEL                              -->
+<!--                    Content model for an <license> element     -->
+<!ENTITY % license-model
+                        "((%just-para.class;)+)"                     > 
+
+
+<!--                    LICENSE INFORMATION                        -->
+<!--                    The set of conditions under which people are
+                        allowed to use this article or other
+                        license-related information or restrictions.
+                        For now, this is a place-holder element
+                        that may change after the AIT Workgroup has
+                        done additional analysis                   -->
+<!ELEMENT  license      %license-model;                              >
+<!ATTLIST  license  
+             %license-atts;                                          >
+
+
+
+<!--                    DIGITAL OBJECT IDENTIFIER                  -->
+<!--                    Digital Object Identifier for the document
+                        (or other structure)  
+                        The DOI is also used at the Open URL Link  -->
+<!ELEMENT  doi          (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print 
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  doi               
+             %reference-atts;                                        >
+
+
+<!--                    OBJECT PERMISSIONS                         -->
+<!--                    Wrapper element to hold the copyright
+                        information.
+                        Related Elements: Copyright, licensing,
+                        and permissions for the entire document are
+                        held in the <permissions> element. Similar
+                        information for smaller structures such
+                        as Figures, Tables, and Equations are held in
+                        the <object-permissions> element.          -->
+<!ELEMENT  object-permissions
+                        (copyright-statement?, copyright-holder?, 
+                         credits?, ownership-statement?, 
+                         usage-flags?)                               >
+                         
+
+<!--                    OWNERSHIP DISCONTINUED DATE                -->
+<!--                    Date after which ACS no longer owns a
+                        document.                                  -->
+<!ELEMENT  ownership-disc-date
+                        (%date-model;)                               >
+
+
+<!--                    OWNERSHIP STATEMENT                        -->
+<!--                    Ownership may not be the same as copyright. 
+                        When it is not, describe ownership here.   
+                        Remarks: For exception processing, this may
+                        contain a free text ownership line, for 
+                        example to contain the information that a 
+                        copyright is held jointly by ACS and the 
+                        employer of the author.                    -->
+<!ELEMENT  ownership-statement
+                        (#PCDATA | %emphasis.class; | 
+                         %ext-link.class; | %subsup.class; | 
+                         %xref.class;)*                              >
+
+
+<!--                    PERMISSIONS                                -->
+<!--                    Wrapper element to hold the copyright
+                        information for the document. 
+                        Related Elements: Copyright, licensing,
+                        and permissions for smaller structures such
+                        as Figures, Tables, and Equations are held in
+                        the <object-permissions> element. Permissions
+                        for the entire document are held in the 
+                        <permissions> element.                     -->
+<!ELEMENT  permissions
+                        (copyright-statement?, copyright-year?, 
+                          copyright-holder?, ccc-price?, license*,
+                          ownership-statement?, 
+                          ownership-disc-date?)                      >
+<!--          open-access
+                        Setting this attribute to "authorchoice" indicates 
+                        that the submitter has paid a fee to allow
+                        the content to be made publicly available, 
+                        called "ACS AuthorChoice". See: 
+                        http://pubs.acs.org/pressrelease/author_choice/".
+						For authorchoice and sponsored values, the 
+						corresponding funding-info/open-access-sponsor 
+						content and/or its @contribs attribute should 
+						be set to indicate the source of the sponsorship
+						payments.
+                        Values are:
+                          authorchoice  the AuthorChoice fee has 
+                                        been paid
+                          sponsored     a fee was paid by a 3rd party to 
+                                        make this paper freely available.
+                          yes
+                          no            no open access fee has been 
+                                        paid                       -->
+<!ATTLIST  permissions
+             open-access
+                        (author-choice | sponsored | yes | no)  "no"  > 
+                                                                  
+
+<!--                    TOC CATEGORY                               -->
+<!--                    The category under which the document is 
+                        listed in Table of Contents or Index, used
+                        to organize issues into related series of 
+                        documents. In some journals, such as Langmuir,
+                        the toc-category is the same as msc-type, or
+                        can be derived from msc-type and msc-subtype 
+                        ES&T has categories such as Technology and 
+                        Policy. News articles have categories such
+                        as Science and Technology. Some A-pages have
+                        "departments", which are also captured as
+                        toc-category in the XML.  
+                        Remark: Table of Contents categories for 
+                        special issues may not be the same as the 
+                        regular issue ToC categories.              -->
+<!ELEMENT  toc-category (#PCDATA)                                    >
+                                                                  
+
+<!--                    USAGE FLAGS                                -->
+<!--                    Used to record usage restrictions for objects
+                        such as Figures and Tables                 -->
+<!ELEMENT  usage-flags  EMPTY                                        >
+<!--         use-permitted
+                        Does the ACS have both print and online
+                        permission to use this object?
+                        Values are:
+                          print     ACS has print-only permission
+                          web       ACS has online-only permission
+                          print-web ACS has both permissions
+             number-of-uses
+                        Does the ACS have one-time or unlimited
+                        numbers of uses of this object?
+                        Values are:
+                          1          ACS has one-time-only permission
+                          unlimited  ACS has unlimited permissions -->
+<!ATTLIST  usage-flags
+             use-permitted
+                        (print | web | print-web)          #IMPLIED
+             number-of-uses
+                        (1 | unlimited)                    #IMPLIED  > 
+
+
+<!-- ============================================================= -->
+<!--                    COMMON METADATA ELEMENTS: CONTENT TITLES   -->
+<!-- ============================================================= -->
+
+
+<!--                    DOCUMENT TITLE                             -->
+<!--                    The title & subtitle of the document                  
+                        All documents must have either a title or
+                        a web-title, plus an optional subtitle.        -->
+<!ELEMENT  document-title       
+                        (#PCDATA %title-elements;)*                  >
+
+<!--                    DOCUMENT SUBTITLE                             -->
+<!--                    The subtitle of the document                  
+                        All documents must have either a title or
+                        a web-title, plus an optional subtitle.        -->
+<!ELEMENT  document-subtitle       
+                        (#PCDATA %title-elements;)*                  >
+
+
+<!--                    HEADING OF A SECTION                       -->
+<!--                    Heading or title for a structural section
+                        Remarks: All other structural headings, for
+                        example, those for figures and tables. are
+                        called <title>s; only sections use <head>s -->
+<!ELEMENT  head         (#PCDATA %title-elements;)*                  >
+
+
+<!--                    TITLE                                      -->
+<!--                    Heading or title for a structural element
+                        such as a Section, Figure, Boxed Text, etc.-->
+<!ELEMENT  title        (#PCDATA %title-elements;)*                  >
+
+
+<!--                    WEB TITLE                                  -->
+<!--                    The title provided for use on the web, of 
+                        a document (such as a short announcement) 
+                        that does not have a title in print
+                        All documents must have either a title
+                        or a web-title.                            -->
+<!ELEMENT  web-title    (#PCDATA %title-elements;)*                  >
+
+
+<!-- ============================================================= -->
+<!--                    COMMON METADATA ELEMENTS: PROCESSING TITLES-->
+<!-- ============================================================= -->
+
+
+<!--                    TITLE GROUP                                -->
+<!--                    Contains the processing titles (as opposed to
+                        the actual document title) for a document,
+                        for example an abbreviated title to be used
+                        in the Table of Contents or running head   -->
+<!ELEMENT  title-group  (run-head-author?, run-head-title?,
+                         paper-of-week-head?, cover-title?, 
+                         spine-title?, ascii-title?)                 >
+
+
+<!--                    ASCII TITLE                                -->
+<!--                    Document transliterated title (created 
+                        because some consumers cannot accept special 
+                        characters, particularly in email feed or 
+                        other ASCII uses)                          -->
+<!ELEMENT  ascii-title  (#PCDATA %just-rendition;)*                  >
+
+
+<!--                    COVER TITLE                                -->
+<!--                    The title provided for use in on journal
+                        covers                                     -->
+<!ELEMENT  cover-title  (#PCDATA %rendition-plus;)*                  >
+
+
+<!--                    PAPER OF THE WEEK HEADLINE                 -->
+<!--                    Jazzy marketing title used to announce the
+                        "Paper of the Week" on the website.
+                        Related element: <paper-of-week-blurb>     -->
+<!ELEMENT  paper-of-week-head
+                        (#PCDATA %rendition-plus;)*                  >
+
+
+<!--                    RUNNING HEAD AUTHOR                        -->
+<!--                    Running head author name(s) is a version of 
+                        the author, authors, or author plus the 
+                        phrase "et al." This cannot always be 
+                        algorithmically created.                   -->
+<!ELEMENT  run-head-author
+                        (#PCDATA %just-rendition;)*                  >
+
+
+<!--                    RUNNING HEAD TITLE                         -->
+<!--                    The title provided for use in running
+                        heads of a print publication               -->
+<!ELEMENT  run-head-title
+                        (#PCDATA %rendition-plus; | %db-link.class; | %tie-bar.class;)*                  >
+
+
+<!--                    SPINE TITLE                                -->
+<!--                    The title provided for use in on the spine
+                        print journals                             -->
+<!ELEMENT  spine-title  (#PCDATA %rendition-plus;)*                  >
+
+
+<!-- ============================================================= -->
+<!--                    COMMON METADATA ELEMENTS                   -->
+<!-- ============================================================= -->
+
+<!--                    EXTERNAL IDENTIFIER                        -->
+<!--                    An external identifier for a content or
+                        metadta component, e.g. for an author or 
+                        institution.                               -->
+<!ENTITY % external-id-model
+                        "EMPTY" >
+                        
+<!ELEMENT  external-id   %external-id-model;                       >
+
+<!ATTLIST  external-id    
+             id_value   CDATA                              #REQUIRED
+             id_type    NMTOKEN                            #REQUIRED
+             source-system  
+                        NMTOKEN                            #IMPLIED  >
+
+
+<!--                    PUBLICATION DATE                           -->
+<!--                    Date of publication. This is the 
+                        issue-loading date unless the document came 
+                        out in ASAP in which case it is the ASAP 
+                        loading date. If a document first appears in 
+                        an issue, not as an ASAP, then the 
+                        publication date is the date of web load for 
+                        the issue. In the absence of a web load date, 
+                        the date of publication is the cover date.
+                        
+                        All other dates will appear in the
+                        <history> element.                         -->
+<!ELEMENT  pub-date     %date-model;                                 >
+<!--                   Copied from NLM v2.3 
+						Used to record the type of publication, that
+                        was released or published on this date, for
+                        example a print-only publication versus
+                        an electronic-only publication, in any of
+                        several life stages.
+                        Suggested values include:
+                          epub        - Electronic publication
+                          ppub        - Print publication
+                          epub-ppub   - Published in both print and
+                                        electronic form
+                          epreprint   - Electronic preprint 
+                                        dissemination    
+                          ppreprint   - Print preprint dissemination
+                          ecorrected  - Corrected in electronic    
+                          pcorrected  - Corrected in print     
+                          eretracted  - Retracted in electronic    
+                          pretracted  - Retracted in print         -->
+<!ATTLIST  pub-date
+             pub-type   CDATA                              #IMPLIED    >
+
+
+<!--                    PUBLISHER                                  -->
+<!--                    Who published the work                     -->
+<!ELEMENT  publisher    (publisher-name, publisher-loc?)             >
+
+
+<!--                    PUBLISHER'S LOCATION                       -->
+<!--                    Place of publication, usually a city such
+                        as New York or London                      -->
+<!ELEMENT  publisher-loc       
+                        (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  publisher-loc               
+             %reference-atts;                                        >
+
+
+<!--                    PUBLISHER'S NAME ELEMENTS                  -->
+<!--                    The elements that can be included along with
+                        data characters inside the content model of
+                        a <publisher-name>
+                        DESIGN NOTE: All inline mixes begin with an
+                        OR bar; since %just-rendition; is an 
+                        inline mix, the OR bar is already there    -->  
+<!ENTITY % publisher-name-elements
+                        "| %subsup.class;"                           >
+
+
+<!--                    PUBLISHER'S NAME                           -->
+<!--                    Name of the publisher of the document      -->
+<!ELEMENT  publisher-name      
+                        (#PCDATA %publisher-name-elements;)*         >  
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print 
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  publisher-name              
+             %reference-atts;                                        >
+
+
+<!--                    SPECIAL ISSUE                              -->
+<!--                    Used to record the theme or special issue
+                        title for an issue of the journal. Papers 
+                        collected and published from a symposium 
+                        could be treated as any other special issue 
+                        collection. A special issue may be an actual 
+                        physical issue;, a virtual issue, or a part 
+                        of another issue                           -->
+<!ELEMENT  special-issue
+                        (#PCDATA | %emphasis.class; | %subsup.class;)*                                    >  
+
+
+<!-- ============================================================= -->
+<!--                    COMMON METADATA/BIBLIOGRAPHIC ELEMENTS     -->
+<!-- ============================================================= -->
+
+
+<!--                    ROLE ELEMENTS                              -->
+<!--                    The elements that can be included along with
+                        data characters inside the content model of
+                        a <role>                    
+                        Design Note: All inline mixes begin with an
+                        OR bar; since %rendition-plus; is an 
+                        inline mix, the OR bar is already there.   -->  
+<!ENTITY % role-elements
+                        "%simple-phrase;"                           >
+
+
+<!--                    ROLE OR FUNCTION TITLE OF CONTRIBUTOR      -->
+<!--                    A title or the role of a contributor
+                        (such as an author) in this work. For example,
+                        Editor-in-Chief, Contributor, Chief
+                        Scientist, Photographer, Research Associate,
+                        etc.              
+                        Remarks: Information on the role or type of
+                        contribution is collected in two places,
+                        in the "contrib-type" attribute on the
+                        Contributor element and in the Role element.  
+                        For example, the Contributor attribute might 
+                        have a value of "editor", while the content 
+                        of the role element could be "Associate 
+                        Editor". As another example, the contributor
+                        attribute might be "author" and the role
+                        element might be "Principal Author".
+                        The <role> element is also more likely to 
+                        appear on screen or in print than the 
+                        contributor attribute value.               -->
+<!ELEMENT  role         (#PCDATA %role-elements;)*                   >
+<!ATTLIST  role         %role-atts;                                  >
+
+
+<!--                    AFFILIATION                                -->
+<!--                    Name of a institution or organization such as
+                        a university or corporation. 
+                        Remarks: In the typical case, the "id" 
+                        attribute will be pointed to by one or more 
+                        contributors.                              -->                       
+<!ELEMENT  aff          (#PCDATA | %label.class; | %address.class; | 
+                         %break.class; | %emphasis.class; | 
+                         %ext-link.class; |  %subsup.class; | 
+                         %dept-office.class; | 
+                         %external-identifier.class;)*               >  
+<!--         id         Unique identifier so that the affiliated
+                        institution may be referenced, for example 
+                        by a contributor
+             rid        May be used to point to affiliation-related
+                        information within the document            
+                                                                   -->
+<!ATTLIST  aff
+             id         ID                                 #IMPLIED  
+             rid        IDREFS                             #IMPLIED  >
+
+
+<!--                    CODEN                                      -->
+<!--                    Unique six character code to identify
+                        serial and non-serial publications         -->
+<!ELEMENT  coden        (#PCDATA)                                    >
+
+
+<!--                    COLLABORATIVE (GROUP) AUTHOR               -->
+<!--                    Used for groups of authors credited under 
+                        one name, either as a collaboration in the
+                        strictest sense, or when a committee, 
+                        organization, institution, or corporation is 
+                        the group.  
+                        Remarks: When an author is an organization 
+                        rather than a person, use the <collab> 
+                        element rather than <surname>, for
+                        example: 
+                           <collab>Aardvark Institute</collab>  
+                        Design Note: All inline mixes begin with an
+                        OR bar, but since %simple-text; is an inline
+                        mix, the OR bar is already there.
+             added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  -->
+<!ELEMENT  collab       (#PCDATA %simple-text; | %ext-link.class; | 
+                         %simple-link.class;)*                       >
+<!--          collab-type
+                        The type or role of the collaborators, 
+                        what function did they play in the 
+                        publication.
+                        Suggested values include:
+                          assignee 
+                                  - Group or company to whom a patent
+                                    is awarded
+                          authors - Content creators
+                          editors - Content editors
+                          compilers
+                                  - Put together a composite work
+                                    from multiple sources
+                          guest-editors 
+                                  - A group of editors that have been
+                                    invited to edit all or part of a
+                                    work
+                          inventors 
+                                  - Idea, software, or machine 
+                                    creators
+                          translators
+                                  - Translated the cited work from 
+                                    one language into another
+             id         Unique identifier so that the collaboration
+                        can be referenced
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename                
+             added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print 
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST collab
+             collab-type       
+                        CDATA                             #IMPLIED  
+             id         ID                                #IMPLIED
+             %might-link-atts;                               
+             %reference-atts;                                        >
+
+
+<!--                    DATABASE INFORMATION AVAILABLE             -->
+<!--                    Surrounds word or phrases in the text to 
+                        identify those words within the text and 
+                        associate them with one or more databases
+                        or other information sources. 
+                        A phrase is associated with each of the 
+                        information sources named with a <db-link>.
+                        
+                        Particularly in the life sciences literature, 
+                        certain letters, words, and phrases are 
+                        protein sequences, accession numbers, 
+                        crystallographic coordinates (CIF) or 
+                        other items found in such data resources as 
+                        the protein database, Genbank, the nucleic 
+                        acid database, the macro-molecule databank, 
+                        et al. The XML tagging will make it possible 
+                        to identify those words within the text and 
+                        provide an identification of the type and a 
+                        link to the appropriate database.          -->
+<!ELEMENT  db-info-avail
+                        (#PCDATA %simple-text;| %db-link.class;)*    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print 
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  db-info-avail               
+             %reference-atts;                                        >
+
+
+<!--                    ISSN                                       -->
+<!--                    International Standard Serial Number       -->
+<!ELEMENT  issn         (#PCDATA)                                    >
+<!--         
+             issn-type  There are several styles of ISSN, the print
+                        ISSN, the electronic ISSN, and the media
+                        neutral ISSN. This attribute distinguishes
+                        between them. Attribute should be used to
+                        identify electronic and mni ISSNs; absence
+                        of the attribute implies "print", the 
+                        typical case.
+                          print International Standard Serial Number
+                                assigned to print publications
+                                (default)
+                          electronic
+                                ISSN equivalent for electronic 
+                                publications
+                          mni   Medium Neutral ISSN defined by NISO
+                                
+             added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  issn
+             issn-type  (electronic | mni | print)           "print"           
+             %reference-atts;                                        >
+
+
+<!--                    ISSUE NUMBER                               -->
+<!--                    NEW DEFINITION FOR RELEASE 2.0:
+                        The issue number, issue name, or other 
+                        identifier of an issue of a journal that
+                        is displayed or printed with the issue.    -->
+<!ELEMENT  issue        (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print 
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  issue               
+             %reference-atts;                                        >
+
+
+<!--                    VOLUME NUMBER                              -->
+<!--                    The volume number, volume name, or other 
+                        identifier of an volume of a journal that is
+                        displayed or printed with the volume. This is 
+                        not a machine-readable internal identifier 
+                        such as a DOI, this is the displayable volume
+                        number such as "25"                        -->
+<!ELEMENT  volume       (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  volume               
+             %reference-atts;                                        >
+
+
+<!-- ============================================================= -->
+<!--                    COMMON METADATA ELEMENTS CONTINUED         -->
+<!--                    ABSTRACT GROUP ELEMENTS                    -->
+<!-- ============================================================= -->
+
+
+<!--                    ABSTRACT GROUP                             -->
+<!--                    Container element to hold all of the 
+                        (possibly many) abstracts of a document
+                        Remarks: For each document, there is the 
+                        possibility for a number of slightly different
+                        summaries or descriptions of the document 
+                        contents, which are used for various 
+                        purposes or audiences. Any one document might 
+                        have one or all:
+                         - Abstract, which may also be called summary;
+                         - Dek, a short teaser intended to draw 
+                             readers into the feature-style articles;
+                         - Synopsis, which is a short summary 
+                             included in a Table of Contents;
+                         - Cover-article description, which is used 
+                             on the cover of the print journal;
+                         - Web-only abstract, currently used in JACS 
+                             communications;
+                         - 
+                         - Hot news articles description;
+                         - Paper of the week description;
+                         - Syndication description for RSS and Atom 
+                             feeds; and
+                         - "Plain Language" Summary (named by the 
+                             Web Presence initiative).             -->
+<!ENTITY % abstract-group-model
+                        "abstract?, abstract-graphic*, ascii-abstract?, dek*, synopsis?, 
+                         ascii-synopsis?, cover-desc?, web-abstract?,
+                         hot-news-description?, paper-of-week-blurb?,
+                         rss-description?, 
+                         plain-language-summary?, toc-weo*, toc-graphic*">
+<!ELEMENT  abstract-group
+                        (%abstract-group-model;)                    >
+<!--         use-first-para 
+                        In certain journals, there is no separate
+                        <abstract> and the first paragraph of the
+                        paper is used as an abstract. This flag
+                        marks papers where that paragraph needs to
+                        extracted when an abstract is requested.
+                          Values are:
+                          yes   The first paragraph should be used
+                                as an abstract
+                          no    There is an abstract, so the first
+                                paragraph is only a paragraph.
+                                This is the default                -->
+<!ATTLIST  abstract-group               
+             use-first-para 
+                        (yes| no)                          "no"      >
+
+
+<!--                    ABSTRACT                                   -->
+<!--                    A "regular" abstract for a document. 
+                        Typically, this contains one paragraph 
+                        although it may contain more than one. May 
+                        contain graphics. (Titled sections are not
+                        allowed in abstracts.)
+                        The optional abstract title contains the 
+                        text "Abstract" or "Summary", so that the 
+                        web display can match the print display. 
+                        (The workshop requested a flag so the correct
+                        text could be generated, but a design 
+                        principle is that no text is generated.)   -->
+<!ELEMENT  abstract     (title?, p+)                                 >
+
+
+<!--                    ABSTRACT GRAPHIC                                -->
+<!--                    The Abstract graphic is a graphical introduction
+                        to the content, not merely a graphic 
+                        within the text of an abstract, although 
+                        those may also exist. It may or may not be a 
+                        duplicate of one in the document; it is 
+                        treated as an additional graphic. There may
+                        also be graphics in the abstract, which are
+                        not the Abstract Graphic.                       -->
+                        
+<!ELEMENT  abstract-graphic  %graphic-model;                              >
+<!--         id         Unique identifier so the element may be
+                        referenced. The "id" attribute such as 
+                        should be used at the highest level 
+                        possible, therefore a graphic only needs an
+                        "id" when it is standalone. 
+              href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename            
+                        NOTE: A graphic will always have an 
+                        "href" attribute that points to the
+                        URI where the graphic may be found.       
+             applies-to-print
+                        Should this graphical object be used in 
+                        print media? yes or no.
+             applies-to-web
+                        Should this graphical object be used in 
+                        web presentation? yes or no.               -->            
+<!ATTLIST  abstract-graphic
+             %inline-graphic-atts;                                   >
+             
+             
+<!--                    ASCII ABSTRACT                             -->
+<!--                    Document transliterated abstract (created 
+                        because some consumers cannot accept special 
+                        characters, particularly in email feed or 
+                        other ASCII uses)                          -->
+<!ELEMENT  ascii-abstract     
+                        (title?, p+)                                 >
+
+
+<!--                    DEK                                        -->
+<!--                    A short teaser intend to draw the readers
+                        into the article, used for feature-style
+                        articles in the A-pages. 
+                        Remarks: for news articles this description
+                        is also used on the web.                   -->
+<!ELEMENT  dek          (#PCDATA %simple-phrase;)*                   >
+
+
+<!--                    SYNOPSIS                                   -->
+<!--                    A short document summary included in the
+                        Table of Contents.
+                        Remarks: for news articles this description
+                        is also used on the web.                   -->
+<!ELEMENT  synopsis     (#PCDATA %simple-phrase;)*                   >
+
+
+<!--                    ASCII SYNOPSIS                             -->
+<!--                    Document transliterated synopsis (created 
+                        because some consumers cannot accept special 
+                        characters, particularly in email feed or 
+                        other ASCII uses)                          -->
+<!ELEMENT  ascii-synopsis     
+                        (#PCDATA)                                    >
+
+
+<!--                    COVER DESCRIPTION                          -->
+<!--                    A short document summary or blurb that
+                        describes the cover of the journal issue.
+                        Intended for use in both the print issue and
+                        on the web.                                -->
+<!ENTITY % cover-desc-model "(#PCDATA %simple-phrase;)*" >
+<!ELEMENT  cover-desc   %cover-desc-model;                           >
+
+
+<!--                    WEB ABSTRACT                               -->
+<!--                    A web-only abstract      .                 -->
+<!ELEMENT  web-abstract (#PCDATA %simple-phrase;)*                   >
+
+
+<!--                    HOT NEWS DESCRIPTION                       -->
+<!--                    Hot news article descriptions. For ES&T
+                        documents this is sometimes merely a
+                        repetition of the document title.          -->
+<!ELEMENT  hot-news-description 
+                        (#PCDATA %simple-phrase;)*                   >
+
+
+<!--                    PAPER OF THE WEEK BLURB                    -->
+<!--                    Very short marketing description to be 
+                        displayed on the website along with a
+                        special version of the document title to
+                        advertise the Paper of the Week            -->
+<!ELEMENT  paper-of-week-blurb
+                        (#PCDATA %simple-phrase;)*                   >
+
+
+<!--                    RSS DESCRIPTION                            -->
+<!--                    A short document summary intended to be used
+                        for web syndication, e.g., RSS or ATOM 
+                        feeds                                      -->
+<!ELEMENT  rss-description   
+                        (#PCDATA %simple-phrase;)*                   >
+
+
+<!--                    PLAIN LANGUAGE SUMMARY                     -->
+<!--                    Plain language summary. Part of the Web 
+                        Presence initiative.                       -->
+<!ELEMENT  plain-language-summary   
+                        (#PCDATA %simple-phrase;)*                   >
+
+
+<!--                    SPOTLIGHT TEASER                           -->
+<!--                    A short catchy summary of a section to use 
+                        for spotlighted article. (The current example
+                        is used for ACS Chemical Biology). This is
+                        the only abstract that is at the section
+                        rather than the document level.            -->
+<!ELEMENT  spotlight-teaser
+                        (#PCDATA %simple-phrase;)*                   >
+
+
+<!-- ============================================================= -->
+<!--                    COMMON METADATA ELEMENTS CONTINUED         -->
+<!--                    CONFERENCE INFORMATION ELEMENTS            -->
+<!-- ============================================================= -->
+
+
+<!--                    CONFERENCE INFORMATION                     -->
+<!--                    The container element for the information 
+                        about a single conference and its 
+                        proceedings.
+                        Design Note: Conference elements were largely
+                        based on Cross-Ref.                        -->
+<!ELEMENT  conference   (conf-date, (conf-name | conf-acronym )+, 
+                         conf-num?, conf-loc?, conf-sponsor*, 
+                         conf-theme?)                                >
+ 
+
+<!--                    CONFERENCE ACRONYM                         -->
+<!--                    The short name, popular name, or "jargon 
+                        name" for a conference, for example,
+                        "Extreme" for "Extreme Markup Languages" or
+                        "SIGGRAPH" for "Special Interest Group on 
+                        Computer Graphics". Provided for searching
+                        convenience when the jargon name is better
+                        known that the full formal conference name.
+                        Remarks: A conference acronym often includes
+                        the year of the conference (e.g. "XML '06") 
+                        or, less often, the conference number (e.g., 
+                        "AMBA 6"). Best practice is to exclude the 
+                        year or number from the acronym, thus
+                        using "XML" or "AMBA" and putting the year
+                        or number in the <conf-date> and 
+                        <conf-num> elements, respectively.         -->
+<!ELEMENT  conf-acronym (#PCDATA)                                    >
+             
+
+<!--                    CONFERENCE DATE                            -->
+<!--                    The date(s) on which the conference was held.
+                          Conference dates in journal headers are
+                        traditionally stored in one of two forms:
+                        as a single date ("May 1906") or as the
+                        first day and last day of the conference.
+                        Both types should be stored in this element;
+                        the dates that come from separate first and 
+                        last elements should be combined:
+                          <conf-start>August 4, 2006</conf-start>
+                          <conf-end>August 9, 2006<conf-end>
+                        should become:
+                          <conf-date>August 4, 2006 - August 9,
+                          2006</conf-date>
+                                                                   -->
+<!ELEMENT  conf-date    (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  conf-date               
+             %reference-atts;                                        >
+ 
+
+<!--                    CONFERENCE LOCATION                        -->
+<!--                    The physical location(s) of the conference.
+                        This may include a city, a country, or a
+                        campus or organization location if that is
+                        the only location available.
+                        Remarks If the 
+                        conference is in the United States, the 
+                        state should also be provided. A specific 
+                        venue or address (e.g. conference hotel) 
+                        should not be provided unless there is no
+                        other location information.                -->
+<!ELEMENT  conf-loc     (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  conf-loc               
+             %reference-atts;                                        >
+
+
+<!--                    CONFERENCE NAME                            -->
+<!--                    The full name of the conference, including any
+                        qualifiers such as "43rd Annual". When the
+                        name includes the year of the conference,
+                        (e.g. "Extreme 2006"), the year should appear
+                        in both the conference Name and the 
+                        Conference Date elements. 
+                        Design Note: All inline mixes begin with an
+                        OR bar, but since %simple-text; is an inline
+                        mix, the OR bar is already there.          -->
+<!ELEMENT  conf-name    (#PCDATA %simple-text;)*                     >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename               -->     
+<!ATTLIST  conf-name               
+             %reference-atts;                                     
+             %might-link-atts;                                       >
+ 
+
+<!--                    CONFERENCE NUMBER                          -->
+<!--                    The sequential number of the conference.
+                        Remarks: Best practice is for the
+                        conference number to include only the 
+                        numeric portion of the number without any  
+                        suffixes or other text. For example, "The 
+                        19th XML/SGML Conference" should be tagged as 
+                           <conf-num>19</conf-num> 
+                        with the "th" dropped.                     -->
+<!ELEMENT  conf-num     (#PCDATA)                                    >
+ 
+
+<!--                    CONFERENCE SPONSOR                         -->
+<!--                    One organization that sponsored the 
+                        conference. If more than one organization
+                        sponsored the conference, multiple 
+                        <conf-sponsor> elements should be used.    -->
+<!ELEMENT  conf-sponsor (#PCDATA)                                    >
+
+
+<!--                    CONFERENCE THEME                           -->
+<!--                    The theme, slogan, or major subject area of
+                        the conference.  For example, the name of an
+                        annual conference may be "16th ACH Gathering"
+                        but each year has different theme topic,
+                        such as "Database Integration" or "Topic
+                        Map Subject Access".                       -->
+<!ELEMENT  conf-theme   (#PCDATA %simple-text;)*                     >
+
+
+<!-- ============================================================= -->
+<!--                    COMMON METADATA ELEMENTS CONTINUED         -->
+<!--                    PAGE NUMBERING ELEMENTS                    -->
+<!-- ============================================================= -->
+
+
+<!--                    FIRST PAGE                                 -->
+<!--                    The page number on which the document starts,
+                        for print journals that have page numbers  -->
+<!ELEMENT  fpage        (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  fpage               
+             %reference-atts;                                        >
+
+
+<!--                    LAST PAGE                                  -->
+<!--                    The page number on which the document ends,
+                        for print journals that have page numbers  -->
+<!ELEMENT  lpage        (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print 
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  lpage               
+             %reference-atts;                                        >
+             
+
+<!--                    ELECTRONIC LOCATION IDENTIFIER             -->
+<!--                    Used to identify a document that 
+                        does not have traditional page numbers. 
+                        For a printed document, when citations are 
+                        sent through the Medline matcher to be turned
+                        into live links or when the metadata about an
+                        document is collected for complete
+                        identification,  the first page number (and 
+                        sometimes  also the last page number) of the 
+                        document is recorded to help indicate which
+                        document is being referenced. Electronic only
+                        journals have no page numbers, so this
+                        element is used as the equivalent identifier,
+                        the "electronic page number" that helps to
+                        identify the document. The value could be an 
+                        document identifier, a doi, etc., for 
+                        example, "E70".                        
+                        Remarks: This element is more accurately an
+                        electronic identifier, and it was considered
+                        renaming this element to that. The purpose
+                        of the name is to be a parallel with the
+                        <fpage>...<lpage> model. When neither first
+                        page or last page is appropriate, because
+                        the electronic journal has no pages, the
+                        <elocation-id> element is used instead.    -->
+<!ELEMENT  elocation-id (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  elocation-id               
+             %reference-atts;                                        >
+
+
+<!-- ============================================================= -->
+<!--                    COMMON METADATA: KEYWORD ELEMENTS          -->
+<!-- ============================================================= -->
+
+
+<!--                    KEYWORD GROUP                              -->
+<!--                    Container element for one set of keywords 
+                        used to describe a document.
+                        Remarks: A document may have multiple sets
+                        of keywords, each with a source named in
+                        the "kwd-group-type" attribute.            -->
+<!ELEMENT  kwd-group    (%kwd.class;)+                               >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             kwd-display
+                        Does this keyword show in print or web
+                        display or is it only for searching?
+                        Values are:
+                          print          Keywords are shown in the
+                                         print publication only
+                          web            Keywords are shown only on
+                                         the web, not in print
+                          print-web      Keywords always display
+                          discovery-only Non-display keyword that is
+                                         only used for searching, 
+                                         indexing, etc.
+             level      The level of component to which the keyword 
+                        group applies. Most keywords are assigned at
+                        the document level, but there may also be 
+                        keyword groups at the journal and issue
+                        level, especially when there are special
+                        issues. Journal and special issue keywords 
+                        should appear on each article that is part
+                        of the special issue or published in the
+                        journal to enhance discovery. Keywords may
+                        also be assigned to units smaller than a
+                        document, such as tables and sidebars.
+                        Values are:
+                          document   Keywords are assigned to this
+                                     document as a whole.
+                          issue      Keywords are assigned to an
+                                     entire issue, for example for
+                                     a special issue, and should thus
+                                     be part of this document, for
+                                     each document in the issue.
+                          journal    Keywords are assigned to an
+                                     entire journal and thus repeated
+                                     for this document. Such keywords
+                                     enhance discoverability,
+                                     especially adding broader terms.
+                          subdocument
+                                     Keywords are assigned to a
+                                     component smaller than a full
+                                     document, for example a table
+                                     or figure.
+             primary    Is this a primary or critical (major)
+                        keyword. This requires editorial judgment.
+                        Values are:
+                          yes   This is a primary keyword
+                          no    This is a lessor keyword
+             kwd-assigner
+                        Who has assigned theses keywords to this
+                        document. Values are:
+                          author    Document author(s)
+                          editor    ACS editors
+                          indexer   Professional indexing service
+                          marketing Marketing, typically to increase
+                                     visibility or ACS presence
+             kwd-group-type  
+                        What is the source of the keywords. Names
+                        the formal taxonomy or group responsible
+                        for the vocabulary. For example, may
+                        name an ACS taxonomy, MESH subject
+                        headings, IEEE", "author", "ICD9-codes", etc.
+                                                                   -->
+<!ATTLIST  kwd-group
+             id         ID                                 #IMPLIED  
+             kwd-display (print | web | print-web | 
+                          discovery-only)                  #IMPLIED
+             level       (document | issue | journal |
+                          subdocument)                     #IMPLIED
+             primary     (yes | no )                       #IMPLIED
+             kwd-assigner 
+                         (author | editor | indexer |
+                          marketing)                       #IMPLIED
+             kwd-group-type  
+                        CDATA                              #IMPLIED  >
+
+
+<!--                    KEYWORD                                    -->
+<!--                    One subject term, critical expression, key
+                        phrase, abbreviation, indexing word, etc. 
+                        that is associated with the whole document
+                        and can be used for identification and 
+                        indexing purposes.
+                        There maybe several sets of keywords,
+                        identified by language or vocabulary source
+                        at the Keyword Group level <kwd-group>.    -->
+<!ELEMENT  kwd          (#PCDATA %just-rendition;)*                  >
+<!--         id         Unique identifier so the element may be
+                        referenced                                 -->
+<!ATTLIST  kwd
+             id         ID                                 #IMPLIED  >
+
+
+<!-- ============================================================= -->
+<!--                    CITATION (BIBLIOGRAPHIC REFERENCE)         -->
+<!--                    THE LOOSE REFERENCE MODEL                  -->
+<!-- ============================================================= -->
+
+
+<!--                    CITATION                                   -->
+<!--                    A citation is a description of a work, such
+                        as a journal article, book, or personal
+                        communication, that is cited in the text of
+                        the document. Citations may be listed in
+                        footnotes or in a Reference List at the end 
+                        of the document.
+                          The model for citations is very loose, a
+                        bucket of data characters in which many
+                        elements could be tagged. The rules for 
+                        citation order, punctuation, and components 
+                        will not be enforced by the XML model; 
+                        enforcement of citation style will be done 
+                        at the application level and 
+                          Although this DTD cannot enforce it, a 
+                        citation to a journal article or a book
+                        *should* be tagged with as many as possible 
+                        of the following, in order to make citations 
+                        into live links. Generally, as much of the 
+                        author and date information as is available 
+                        should be preserved:
+                           surname Surname of corresponding author
+                           source  Abbreviated journal title
+                           article-title  
+                                   Title of the journal article
+                           volume  Volume of the journal
+                           issue   Issue of the journal
+                           fpage   Page number on which the document
+                                   starts
+                           year    Year of publication. Should always 
+                                   be tagged if possible:
+                                        <year>2006</year> 
+                        The other elements may be tagged if
+                        desired.  The <title> element may be used
+                        for titles of books, conference proceedings,
+                        etc.                                  
+                        Remarks: Although a <label> element is allowed
+                        to be tagged inside a citation, this <label>
+                        should only be used when there are multiple
+                        citations inside a reference <ref>. 
+                        Ordinarily. the <label> for the reference
+                        should be on the reference, not on the
+                        citation. Typical citation <labels> are
+                        differentiating letters like:
+                          <label>a)<.label>                        
+                          Similarly, a <bibref> should usually point 
+                        to a labeled reference <ref> and not to a
+                        <citation>. The ID on <citation> is provided
+                        for those rare cases where a reference
+                        contains multiple citations.               -->
+<!ELEMENT  citation     %citation-model;                              >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             citation-type
+                        Defines the type of work being referenced.
+                        This attribute should only be used if the 
+                        citation is known to be one of the listed 
+                        types.
+                        Values include:
+                           book         Book or book series
+                           computer-program
+                                        Software
+                           conf-proc    Meeting, conference, or
+                                        symposium proceedings
+                           database     Database or data store
+                           gov          Government publication
+                           journal      Journal article or similar
+                                        material from the STM journal
+                                        or other periodical
+                                        literature
+                           patent       Patent or patent application
+                           report       Technical report or bulletin
+                           thesis       Work written as part of the
+                                        completion of an advanced 
+                                        degree
+                           unpublished  Personal or shared 
+                                        communication, such as a 
+                                        phone call, email message,
+                                        or unpublished article
+                           weblink      Website
+             acs-owned  Is this document under direct ACS or joint
+                        ACS copyright?
+                           yes   ACS owns the document
+                           no    Ownership of the document is not
+                                 ACS solely or jointly
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename               -->
+
+<!ENTITY % link-behavior-atts
+             "role              CDATA                       #IMPLIED
+	      show  (embed | new | none | other | replace)  #IMPLIED
+	      title             CDATA                       #IMPLIED "  >
+
+<!ENTITY % citation-type.attrib-type.list "(%citation-types;) #IMPLIED" >
+<!ENTITY % citation-type.attrib-type      "CDATA #IMPLIED" >
+
+<!ATTLIST citation
+            id         ID                                  #IMPLIED
+            citation-type
+                        %citation-type.attrib-type;
+            %might-link-atts;
+            %link-behavior-atts;                                     >
+
+<!--                    ET AL                                      -->
+<!--                    Typically contains the text "et al", 
+                        but is sometimes used for such text as
+                        "Associates, coworkers, and colleagues"    -->
+<!ELEMENT  etal         (#PCDATA %just-rendition;)*                  >  
+
+
+<!-- ============================================================= -->
+<!--                    ADDRESS ELEMENTS (BIBLIOGRAPHIC)           -->
+<!-- ============================================================= -->
+
+
+<!--                    ADDRESS/CONTACT INFORMATION                -->
+<!--                    Wrapper element for contact information such 
+                        as address, phone, fax, email, url, country,
+                        etc.                                       -->
+<!ELEMENT  address      (%address.class; | %ext-link.class;)*        >
+
+
+<!--                    ADDRESS LINE                               -->
+<!--                    One line in an address                     -->
+<!--                    Remarks: If the address is merely 
+                        undifferentiated data characters, the entire
+                        address may be inside one of these elements.
+                                                                   -->
+<!ELEMENT  addr-line    (#PCDATA %simple-text;)*                     >
+
+
+<!--                    COUNTRY:  IN AN ADDRESS                    -->
+<!ELEMENT  country      (#PCDATA)                                    >
+<!ATTLIST  country      %country-atts;                               >
+
+
+<!--                    EMAIL ADDRESS                              -->
+<!ELEMENT  email        (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename               -->
+<!ATTLIST  email               
+             %reference-atts;                                     
+             %might-link-atts;                                       >
+
+
+<!--                    FAX NUMBER: IN AN ADDRESS                  -->
+<!ELEMENT  fax          (#PCDATA)                                    >
+
+
+<!--                    INSTITUTION NAME: IN AN ADDRESS            -->
+<!--                    Name of a institution or organization such as
+                        a university or corporation                -->
+                        
+<!ELEMENT  institution  (#PCDATA | %subsup.class;  | 
+                        %external-identifier.class;)*                >
+<!--         href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename              
+             id         Unique document identifier for this element
+                        instance.                                 -->
+<!ATTLIST  institution
+             %might-link-atts; 
+             id         ID                                 #IMPLIED > 
+
+
+<!--                    DEPARTEMNT NAME: IN AN ADDRESS            -->
+<!--                    Name of a department or office within an  
+                        organization such as a university or 
+                        corporation                               -->
+
+<!ELEMENT  department  (#PCDATA | %label.class;| %subsup.class; | 
+                        fax | phone | %break.class; | 
+                        %emphasis.class; | %ext-link.class;  | 
+                        %external-identifier.class;)*               >
+<!--         id         Unique document identifier for this element
+                        instance.
+             rid        Reference to another unique document 
+                        identifer.                                
+             dept-type  The type of location (e.g., department,
+                        regional office, headquarters, etc.)       -->
+<!ATTLIST  department
+             id         ID                                 #IMPLIED 
+             rid        IDREF                              #IMPLIED 
+             dept-type  CDATA                              #IMPLIED > 
+
+
+<!--                    PHONE NUMBER: IN AN ADDRESS                -->
+<!--                    A callable phone number in some telephone or
+                        wireless system somewhere in the world.
+                        Typically includes area code; may include
+                        country extension, especially for non-US.  -->
+<!ELEMENT  phone        (#PCDATA)                                    >
+
+
+<!--                    URI                                        -->
+<!--                    URI such as a URL that may be used as a 
+                        live link, typically naming a website, such 
+                        as:
+                           <url>http://www.mulberrytech.com</url>
+                        Alternatively the element content may name
+                        the URL, e.g., "Mulberry's Website" and the
+                        "href" attribute may hold the real URL.
+                           <url href="http://www.mulberrytech.com>
+                           Mulberry's Website</url>           
+                        Related Elements: A URI used outside the 
+                        context of an address of contributor should 
+                        be tagged as an External Link <ext-link>   -->
+<!ELEMENT  uri          (#PCDATA)                                    >
+<!--         href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename              
+             added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print 
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text
+             xlink:title
+                        Describes the meaning of the link in a 
+                        human-readable and displayable fashion
+             xlink:show Describes the requested presentation when 
+                        the link is traversed.  
+                        Values are:
+                          embed    Load the new presentation in the
+                                   place of the link
+                          new      Load a new window, frame, pane, or 
+                                   other presentation
+                          none     No clue for the application
+                          other    Look to other markup for a clue
+                          replace  Load the new resource in the same
+                                   window, frame, pane, or other
+                                   presentation context as the link
+                                   started in
+             xmime:contentType
+                        Per IETF RFC 2045, indicates the expected 
+						format of the link target. 
+ -->
+<!ATTLIST  uri
+             %might-link-atts;                                   
+             %reference-atts;                                        
+             %xlink-atts;								>
+
+
+<!-- ============================================================= -->
+<!--                    DATE ELEMENTS (PUBLICATION HISTORY)        -->
+<!-- ============================================================= -->
+
+
+<!--                    DATE                                       -->
+<!--                    The elements <day>, <month>, and <year> 
+                        should be numeric values.
+                        Remarks: All of the history date types 
+                        except the <cover-date> are named by the 
+                        "date-type" attribute on the <date> element.
+                        The <cover-date> is a separate element 
+                        because it needs a different model.        -->
+<!ELEMENT  date         %date-model;                                 >
+<!--         date-type  Attribute should only be used if the date is 
+                        one of the known types;  otherwise omit the 
+                        attribute.
+                        Values are:
+                          accepted    - Date manuscript was 
+                                        accepted
+                          asap        - Date document was posted
+                                        on the Web. also called "web 
+                                        load date" and "web release 
+                                        date". Is the actual date of 
+                                        publication, for patent 
+                                        purposes, for example. When a 
+                                        research article goes up on 
+                                        the web as an ASAP article, 
+                                        this is the official 
+                                        publication date. If a 
+                                        document first appears in an 
+                                        issue, not as an ASAP, then 
+                                        the publication date is the 
+                                        date of web load for the 
+                                        issue.
+                          do-not-pub-before
+                                      - Do not publish before
+                          issue-pub   - This is either the mail date 
+                                        or the cover date. If there 
+                                        is a cover day, the issue
+                                        publication date is that cover
+                                        issue day. If the cover date 
+                                        is not a day, the issue 
+                                        publication date is the mail 
+                                        date
+                          mail        - Date print issue containing
+                                        document was mailed
+                          must-pub-before
+                                      - Must publish before
+                          online
+                                      - Indicates when an article
+                                        first appeared on the web
+                          production-recd
+                                      - Production received 
+                          publish-on  - Publish on date
+                          received    - Date manuscript received
+                          remove-from-web
+                                      - Remove from web on date
+                          repost      - Date a withdrawn publication 
+                                         was reposted 
+                          resubmit    - resubmitted date
+                                        was received           
+                          rev-post-asap
+                                      - Date of receipt of revision
+                                        of document revised after
+                                        posting on the Web
+                          rev-post-print
+                                      - Date of receipt of revision
+                                        of document revised after
+                                        print publication
+                          rev-recd    - Date revised manuscript 
+                          withdrawn   - Date the publication was 
+                                        withdrawn permanently
+                          withdrawn-temp
+                                      - Date the publication was 
+                                        temporarily withdrawn 
+                          xml-first-instance
+                                      - Date the XML was first
+                                        created/generated          -->
+
+<!ENTITY % date-type.attrib-type.list "(%date-types;) #IMPLIED" >
+<!ENTITY % date-type.attrib-type      "CDATA #IMPLIED" >
+
+<!ATTLIST  date
+              date-type %date-type.attrib-type;                      >
+
+
+<!--                    DAY                                        -->
+<!--                    The numeric value of a day of the month, used
+                        in both document metadata and inside a 
+                        citation, in two digits as it would be stated
+                        in the "DD" in an international date format 
+                        YYYY-MM-DD, for example "03", "25".        -->
+<!ELEMENT  day          (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  day               
+             %reference-atts;                                        >
+
+
+<!--                    MONTH                                      -->
+<!--                    Names one of the months of the year. Used in
+                        both document metadata and inside a citation,
+                        this element may contain a full month 
+                        "December", an abbreviation "Dec", or, 
+                        preferably, a numeric month such as "12".  -->
+<!ELEMENT  month        (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  month               
+             %reference-atts;                                        >
+
+
+<!--                    SEASON                                     -->
+<!--                    Season of publication, such as "Spring". 
+                        Used in both document metadata and inside a 
+                        citation                                   -->
+<!ELEMENT  season       (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  season               
+             %reference-atts;                                        >
+
+
+<!--                    YEAR                                       -->
+<!--                    Year of publication, which should be expressed
+                        as a 4-digit number: "1776" or "1924"      -->
+<!ELEMENT  year         (#PCDATA)                                    >
+<!--         added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print 
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  year               
+             %reference-atts;                                        >
+
+
+<!--                    COVER DATE                                 -->
+<!--                    Cover date of the issue. The cover date is 
+                        set like a model date on an automobile. 
+                        Depending on the journal, this  might be a 
+                        monthly date, a bi-weekly date, a season,
+                        or a specific calendar day. This not the 
+                        actual mailing date.
+                        Remarks: All of the history date types 
+                        except the <cover-date> are named by the 
+                        "date-type" attribute on the <date> element.
+                        The <cover-date> is a separate element 
+                        because it needs a different model.        -->
+<!ELEMENT  cover-date   %date-flex-model;                            >
+
+
+<!-- ============================================================= -->
+<!--                    CONTRIBUTOR GROUP (AUTHOR/EDITOR) ELEMENTS -->
+<!-- ============================================================= -->
+
+<!--                    Just a placeholder for future overrides -->
+<!ENTITY % other-contrib-atts
+                        ""                                           >
+
+<!--                    CONTRIBUTOR GROUP                          -->
+<!--                    Wrapper element for information concerning 
+                        a grouping of contributors                 -->
+<!ELEMENT  contrib-group
+                        (contrib+, (%contrib-info.class;)* )         >
+
+<!--         auto-punctuate
+                        Should the contributor names be automatically 
+                        punctuated. Values are:
+                          on         Do automatic punctuation
+                          off        Do no automatically punctuate -->
+<!ENTITY % contrib-group-atts
+            "auto-punctuate
+                        (on | off)                         #IMPLIED" >
+                        
+<!ATTLIST  contrib-group  %contrib-group-atts;  >
+
+
+<!--                    CONTRIBUTOR                                -->
+<!--                    Wrapper element to contain the information
+                        about a single contributor, for example an
+                        author or editor.                   
+                        Note: Use <xref> to point to the institution 
+                        <aff>, the corresponding information 
+                        <corresp>, and any author footnotes in the 
+                        author note group.                         -->
+<!ELEMENT  contrib      ((%name.class;)*,   
+                          (%contrib-info.class;)*, contrib-meta? )   >
+<!--         active     Is this contributor an active professional or
+                        has this person retired?
+                          active     The contributor is working in 
+                                     their profession
+                          retired    The contributor has retired
+             aff-type   The contributor's affiliation type
+                          academic   College, University, or other
+                                     institution for learning
+                          government United States or other government
+                                     agency or institution (includes
+                                     the United Nation)
+                          industry   Corporate or other business
+             contrib-type
+                        What was the contribution of this person,
+                        for example: author, editor, pi, designer,
+                        translator, illustrator, research assistant, 
+                        etc.   
+             corresponding   
+                        Used to mark that this contributor is a
+                        corresponding author. If there is
+                        additional information such as an address,
+                        that material goes into the <corresp> element.
+                        This attribute is typically used only in the
+                        positive sense to mark corresponding authors.
+                        Values are:
+                          Yes  This is a corresponding author.
+                          No   This contributor is not a
+                               corresponding author.
+             deceased   Deceased (Set to 'yes' if the contributor
+                        has died, otherwise not used.)    
+             id         Unique identifier, so the contributor can be
+                        referenced. This may be the contributor's
+                        Paragon Plus ID, or it may be an Editor
+                        Identification Number, or another ID.
+             membership Is the contributor a member of ACS or of the
+                        organization with whom ACS has co-published
+                        the document. This attribute should not be
+                        used if the contributor is not a member.
+                          acs          Contributor is ACS member
+                          co-publisher Contributor is a member of the
+                                       co-publishing organization
+             principle  Is this contributor considered the principle
+                        author
+             rid        May be used to point to information concerning
+                        the contributor, for example to the <corresp>
+                        Corresponding Information element.  There
+                        is no limit to the number of contributors 
+                        that can be designated as corresponding.
+             role       Role of this contributor in the research (for 
+                        example, statistician, experimental designer, 
+                        animal wrangler)
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename.              
+             auto-punctuate
+                        Should the contributor name be automatically 
+                        punctuated. Values are:
+                          on         Do automatic punctuation
+                          off        Do no automatically punctuate -->
+<!ATTLIST  contrib
+             active     (active | retired )                #IMPLIED
+             aff-type   (academic | government | industry) #IMPLIED
+             contrib-type       
+                        CDATA                              #IMPLIED  
+             corresponding
+                        (no | yes)                         #IMPLIED 
+             deceased   (no | yes)                         #IMPLIED 
+             id         ID                                 #IMPLIED
+             membership (acs | co-publisher)               #IMPLIED
+             principle  (no | yes)                         #IMPLIED 
+             rid        IDREFS                             #IMPLIED  
+             role       CDATA                              #IMPLIED
+             %might-link-atts;                                       
+             %other-contrib-atts;
+             auto-punctuate
+                        (on | off)                         #IMPLIED  >
+
+
+<!--                    ON BEHALF OF                               -->
+<!--                    When a contributor has written or edited
+                        a work  "on-behalf-of" an organization or 
+                        group the contributor is acting as a
+                        representative of the organization, which 
+                        may or may not be his/her usual affiliation.
+                        Often used when people are writing about
+                        standards.                                 -->
+<!ELEMENT  on-behalf-of (#PCDATA)                                    >
+
+<!--                    CONTRIB META                               -->
+<!--                    The element components for providing  
+                        additional metadata for affiliations       -->
+<!ELEMENT contrib-meta  ((%external-identifier.class;)+)             >
+
+
+<!-- ============================================================= -->
+<!--                    PERSON'S NAME ELEMENTS                     -->
+<!-- ============================================================= -->
+
+
+<!--                    NAME OF PERSON (STRUCTURED)                -->
+<!--                    Wrapper element for personal names         -->
+<!ELEMENT  name         (#PCDATA | %person-name.class; | %subsup.class;)*             >
+
+
+<!--                    SURNAME                                    -->  
+<!--                    The surname of an individual.  If there is
+                        only one name, for example, "Cher" or
+                        "Pele", that is considered to be a surname
+                        for consistency purposes.                  -->
+<!ELEMENT  surname      (#PCDATA | %subsup.class;)*                                    >
+<!--         search-version 
+                        Version of the given name to be used for
+                        searching, perhaps with accented characters
+                        reduced to unaccented equivalents or other
+                        simplification.                            -->
+<!ATTLIST  surname
+             search-version
+                        CDATA                               #IMPLIED >
+            
+
+<!--                    GIVEN (FIRST) NAME                         -->
+<!--                    Includes the given name for a person       -->
+<!ELEMENT  given-names  (#PCDATA | %subsup.class;)*                                    >
+<!--         search-version 
+                        Version of the given name to be used for
+                        searching, perhaps with accented characters
+                        reduced to unaccented equivalents or other
+                        simplification.                            -->
+<!ATTLIST  given-names
+             search-version
+                        CDATA                               #IMPLIED >
+
+
+<!--                    INITIALS                                   -->
+<!--                    The contributor's initials, used in the 
+                        author index and citations.                -->
+<!ELEMENT  initials     (#PCDATA)                                    >
+            
+
+<!--                    MIDDLE NAMES                               -->
+<!--                    Middle names for a person, provided as a 
+                        separate element because this information is
+                        provided to Medline                        -->
+<!ELEMENT  middle-names (#PCDATA | %subsup.class;)*                                    >
+<!--         search-version 
+                        Version of the given name to be used for
+                        searching, perhaps with accented characters
+                        reduced to unaccented equivalents or other
+                        simplification.                            -->
+<!ATTLIST   middle-names
+             search-version
+                        CDATA                               #IMPLIED >
+
+
+<!--                    PREFIX                                     -->
+<!--                    Honorifics or other qualifiers that usually 
+                        precede the surname, for example,  Professor, 
+                        Rev., President, Senator, Dr., Sir, The 
+                        Honorable, et al.                          -->
+<!ELEMENT  prefix       (#PCDATA)                                    >
+
+
+<!--                    SUFFIX                                     -->
+<!--                    Text used as a suffix to a person's name, for
+                        example: Sr. Jr. III, 3rd                  -->
+<!ELEMENT  suffix       (#PCDATA)                                    >
+             
+             
+<!-- ============================================================= -->
+<!--                    OTHER PERSONNEL ELEMENTS                   -->
+<!-- ============================================================= -->
+
+
+<!--                    BIOGRAPHY                                  -->
+<!--                    Short biography of a person, usually the
+                        author                                     -->
+<!ELEMENT  bio         (title?, live-change*, bio-pic*, 
+                        (%just-para.class;)+ )                       >      
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             rid        Points to the identifier of an author or
+                        authors                               
+             bio-display
+                        Indicates for which media a biography
+                        should display
+                        Values are:
+                          print       Display in print only
+                          web         Display on web only
+                          print-web   Display in print and on web
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename.             -->
+
+<!ATTLIST  bio
+             id         ID                                 #IMPLIED
+             rid        IDREFS                             #IMPLIED
+             bio-display 
+                        (print | web | print-web)          #IMPLIED
+             %might-link-atts;
+             %auto-numbering-atts;                                   >
+
+
+<!--                    BIOGRAPHY PICTURE                          -->
+<!--                    Picture of the author. (There may be other
+                        graphics in the text of the <bio>; this 
+                        is for the "main head shot" or equivalent. -->
+<!ELEMENT  bio-pic      %graphic-model;                              >
+<!--         id         Unique identifier so the element may be
+                        referenced. The "id" attribute such as 
+                        should be used at the highest level 
+                        possible, therefore a graphic only needs an
+                        "id" when it is standalone. 
+              href      Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename            
+                        NOTE: A graphic will always have an 
+                        "href" attribute that points to the
+                        URI where the graphic may be found.        -->
+<!ATTLIST  bio-pic
+             %inline-graphic-atts;                                   
+             rid        IDREFS                             #IMPLIED  >
+
+
+<!-- ============================================================= -->
+<!--                    EXTERNAL LINK ELEMENTS                     -->
+<!-- ============================================================= -->
+
+
+<!--                    EXTERNAL LINK                              -->
+<!--                    Link to an external file, such as Medline, 
+                        Genbank, etc.  Linking may be accomplished
+                        using the "href" linking attributes.       -->
+<!ELEMENT  ext-link     (#PCDATA %just-rendition;)*                  >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             ext-link-type
+                        Type of external link
+             added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename               
+             xlink:title
+                        Describes the meaning of the link in a 
+                        human-readable and displayable fashion
+             xlink:show Describes the requested presentation when 
+                        the link is traversed.  
+                        Values are:
+                          embed    Load the new presentation in the
+                                   place of the link
+                          new      Load a new window, frame, pane, or 
+                                   other presentation
+                          none     No clue for the application
+                          other    Look to other markup for a clue
+                          replace  Load the new resource in the same
+                                   window, frame, pane, or other
+                                   presentation context as the link
+                                   started in
+             xmime:contentType
+                        Per IETF RFC 2045, indicates the expected 
+						format of the link target. 
+-->
+<!ATTLIST  ext-link
+             id        ID                                 #IMPLIED
+             ext-link-type
+                       CDATA                              #IMPLIED
+             %reference-atts;  
+             %might-link-atts;                                       
+             %xlink-atts;											>
+
+ 
+<!-- ============================================================= -->
+<!--                    STRUCTURAL HELPER ELEMENTS                 -->
+<!-- ============================================================= -->
+             
+
+<!--                    CREDITS                                    -->
+<!--                    Photo credits, source, author, formal thanks, 
+                        or other attribution information (other than 
+                        the copyright material) concerning the 
+                        origins, owners, creators, or licensing for 
+                        an extract, a poem <verse-group> or similar 
+                        element.
+                        Formatting Note: Typically displayed on 
+                        a separate line (or lines) following the 
+                        material it concerns, inheriting that
+                        material's margins.                        --> 
+<!ELEMENT  credits      (#PCDATA %emphasized-text;)*                 >
+
+
+<!--                    LABEL OF A FIGURE, REFERENCE, ETC.         -->
+<!--                    The number and any prefix word that comes
+                        before, for example, the caption of a Figure,
+                        such as "Figure 3." or "Exhibit 2.".  This
+                        element can be used to preserve the prefix 
+                        number or label of an element, for example
+                        for a reference or citation "25." or
+                        "[Lapeyre 2006]". This can be useful when
+                        reconstructing untagged cross references.  -->                        
+<!ELEMENT  label        (#PCDATA | %emphasis.class; | 
+                         %inline-display.class; |  %subsup.class;)*  >
+
+
+<!-- ============================================================= -->
+<!--                    RELATED DOCUMENT ELEMENTS                  -->
+<!-- ============================================================= -->
+
+
+<!--                    RELATED DOCUMENT INFORMATION                -->
+<!--                    Wrapper element, used as a container for 
+                        text links to a related document, possibly 
+                        accompanied by a very brief description
+                        such as "errata (correction)".
+                        Remarks: This element has 2 uses, one inside 
+                        the document metadata to name one or more 
+                        related documents and as part of the link 
+                        class, which can occur many places in content.
+                        This allows all such references, to 
+                        companion documents within the same journal,
+                        to a previous part of a multi-part document,
+                        to a news item that summarizes the document,
+                        to the document for which this document is
+                        a correction or addendum, etc. wherever 
+                        these occur in the document.               -->
+<!ELEMENT  related-document
+                        (#PCDATA | %emphasis.class; | 
+                         %references.class; | %subsup.class;)*       >
+<!--         id         Unique identifier so the element may be
+                        referenced
+             related-document-type     
+                        Attributes values for the 
+                        "related-document-type" attribute of the
+                        <related-document> element. This attribute
+                        describes the type of document being pointed
+                        to by the <related-document> element. Thus
+                        if the related document is a <letter>,
+                        describing the current article, the value
+                        would be "letter"; if the related document 
+                        was a "commentary", it would pointing to a 
+                        commentary on the current document; if the 
+                        current document is a letter discussing a 
+                        research article, the related article type 
+                        would be "base-document".
+                        Values are:
+                          article       The document being pointed
+                                        to is an article
+                          ask-the-expert
+                                        The document being pointed
+                                        to is an "ask the expert"
+                                        column
+                          base-document The document being pointed 
+                                        to is a research article, 
+                                        news article, or other 
+                                        document type discussed in 
+                                        the current article
+                          co-publisher  The document being pointed 
+                                        to is a co-publisher's
+                                        product or web site
+                          commentary    The document being pointed 
+                                        to is a commentary or
+                                        editorial that discusses 
+                                        the current article
+                          companion     The document being pointed 
+                                        to is a companion (related 
+                                        or sibling) document 
+                          editors-letter
+                                        The document being pointed
+                                        to is a letter to an editor
+                          in-focus      The document being pointed
+                                        to is an "in-focus" column
+                          in-this-issue The document being pointed 
+                                        to is a related document 
+                                        that is in the same journal 
+                                        issue as the current document 
+                          introducing-authors
+                                        The document being pointed 
+                                        to is a column introducing 
+                                        authors
+                          letter        The document being pointed 
+                                        to is a letter or a reply 
+                                        to a letter
+                          point-of-view The document being pointed
+                                        to is a "point-of-view"
+                                        column
+                          press-release The document being pointed 
+                                        to is a press release
+                          related-feature
+                                        The document being pointed 
+                                        to is a feature article, 
+                                        typically on a news article
+                          related-news  The document being pointed 
+                                        to is a related news 
+                                        article; typically from a 
+                                        feature or research article 
+                                        pointing to a news article 
+                                        based on this feature 
+                          review        The document being pointed 
+                                        to is a review
+                          web-version   The document being pointed 
+                                        to is the web version of a 
+                                        print document, especially 
+                                        to an expanded web 
+                                        version                   
+              wiki          The document being pointed
+                            to is a wiki
+              other-specified
+                            The document being pointed 
+                            to is not one of the types
+                            enumerated in this list
+                            (added to support ACS Chem. 
+                            Biol.)                  
+             related-other-doc-type
+                        Names the type of document being pointed to
+                        when the "related-document-type" attribute 
+                        has the value "other-specified" 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URL or a filename               -->
+<!ATTLIST  related-document
+             %related-document-atts;                                 >
+
+
+<!-- ============================================================= -->
+<!--                     BACK MATTER ELEMENTS                      -->
+<!-- ============================================================= -->
+
+
+<!--                    ACKNOWLEDGMENTS                            -->
+<!ELEMENT  ack          ((%label.class;)?, title?, live-change*, 
+                         p*, sec*)                                   >
+<!--         id         Unique identifier so the element may be
+                        referenced                                 -->
+                          
+<!ATTLIST  ack                                
+             id         ID                                 #IMPLIED  
+             %auto-numbering-atts;                                   >
+
+             
+
+<!--                    NOTES SECTION                              -->
+<!--                    A container element for the notes that may
+                        appear at the end of a document or at the 
+                        end of a Table.  For example, a typical
+                        end-of-document note is a "Note in Proof". 
+                        A Note in Proof contains late-breaking news 
+                        items or other material produced while the 
+                        document was being typeset or was otherwise 
+                        in production, that therefore happened too 
+                        late to be included in the text of the 
+                        document.
+                          The "notes-type" attribute should be used
+                        to identify the type of section, for 
+                        example "add-in-proof" for a Note in Proof. 
+                        Remarks: In print or display, theses notes
+                        typically resemble small headed sections
+                        with a title such as "Note in Proof",
+                        "Conflict of Interest", etc.               -->
+<!ELEMENT  notes        %sec-opt-title-model;                        >      
+<!--         id         Unique identifier so the element may be
+                        referenced                    
+             notes-subtype  To further describe the "notes-type" attribute.
+             notes-type To identify the type of note, if the type can
+                        be/has been identified, for example,
+                        "add-in-proof" for a note added during
+                        proofing.
+                        Values are:
+                          add-in-proof  Note added in Proof
+                          after-asap    Note added after ASAP
+                                          publication
+                          after-print   Note added (typically to 
+                                          online version) after
+                                          document was printed
+                          conflict-of-interest 
+                                        Statement of the contributor's
+                                        funding, place of employment,
+                                        or other potential conflict
+                                        of interest
+                          funding-statement
+                                        Prose description of who 
+                                        funded the research or other
+                                        work or materials for the work
+                                        on which the document is 
+                                        based. Note, explicit metadata
+                                        about the funding is collected
+                                        for some funding sources,
+                                        currently NIH. See element
+                                        <funding-info> and its
+                                        constituent elements.
+                          si            Supporting Information
+                                        Typically a nearly boilerplate
+                                        statement that Supporting
+                                        Information is available for
+                                        this article or a prose, 
+                                        this SI paragraph may also 
+                                        contain a short description 
+                                        of the supporting information. 
+                                                                   -->
+
+<!ENTITY % notes-type.attrib-type.list "(%notes-types;) #IMPLIED" >
+<!ENTITY % notes-type.attrib-type      "CDATA #IMPLIED" >
+
+<!ATTLIST  notes
+             id         ID                                 #IMPLIED
+             notes-type %notes-type.attrib-type;
+             %auto-numbering-atts;
+             %media-flag-atts;                                   >
+
+ 
+<!-- ============================================================= -->
+<!--                    ADDITION/CORRECTION ELEMENTS               -->
+<!-- ============================================================= -->
+
+
+<!--                    ADDITION/CORRECTION                        -->
+<!--                    Description of the changes made in an 
+                        addition/correction. 
+                        Additions and corrections are privileged 
+                        links. Unlike other relationship links, 
+                        addition and correction links point 
+                        both to the document as a whole (using the
+                        "prev-doi" attribute of the <previous> element)
+                        and to the location of the error or 
+                        omission (using the "prev-loc" attribute of the
+                        <previous> element. Links to Addition and 
+                        Correction will be displayed bi-directionally; 
+                        that is there will be links from the original 
+                        material to the addition and correction as 
+                        well as from the Addition and Correction to 
+                        the original document.                     -->
+<!ELEMENT  add-correct  (previous+, change-desc)                     >
+ 
+ 
+<!-- ============================================================= -->
+<!--                    LIVING DOCUMENT ELEMENTS                   -->
+<!-- ============================================================= -->
+
+
+<!--                    LIVING DOCUMENT CHANGE                     -->
+<!--                    Description of the changes made in this
+                        version of a Living Document.       
+                        Each living document will point back to 
+                        the previous (or original) version of the 
+                        document, but will not point to any versions
+                        before the previous one. In order to see 
+                        the complete history of a many-times-revised
+                        Living Document a user would need to link 
+                        from the current version to it's previous, 
+                        to the previous, and so on.  
+                        Remarks: When a new version of a Living
+                        Document is created all <live-change>
+                        elements from the previous version are 
+                        removed, and new <live-change> elements are
+                        inserted to describe the changes made in this
+                        new version.  
+                        Note: the marketing name for "Living Document" 
+                        may be something else entirely. 
+                        Note: Living Documents are changed at the 
+                        block structural component level. If a table, 
+                        figure, or scheme is added or removed, the 
+                        entire object will be removed, not a partial 
+                        removal such as one row of a table.        -->
+<!ELEMENT  live-change  (previous+, change-desc)                     >
+
+
+<!--                    LINK TO PREVIOUS VERSION                   -->
+<!--                    Description of the changes made in this
+                        component (section, table, or other component
+                        of a document) in a Living Document or 
+                        documents that are being amended (additions
+                        and corrections)
+                          The "prev-" attributes are used to point
+                        to the other (previous) document, the
+                        original that is being updated or
+                        corrected. The attribute "prev-doi" 
+                        gives the DOI of the whole document (more
+                        persistent than a URI). The attribute
+                        "prev-loc" gives one or more IDs from the
+                        content of the other document.     .       -->
+<!ELEMENT  previous     EMPTY                                        >  
+<!--         prev-doi   The Digital Object Identifier of the previous
+                        version of the Living Document or corrected
+                        document
+             prev-loc   The internal ID(s) of the changed object 
+                        (section, table, etc.) that was changed
+                        or corrected. 
+                          Implementor's Remarks: This cannot be 
+                        "IDREFs" because it refers to IDs in a 
+                        different document.
+                        Remarks: For Living Document, there will be 
+                        no prev-loc attribute at the top level
+                        (the document level) since this element is
+                        being used as a pointer to the entire
+                        previous version.                          -->
+<!ATTLIST  previous 
+             prev-doi   CDATA                              #REQUIRED
+             prev-loc   CDATA                              #IMPLIED  >
+
+
+<!--                    DESCRIPTION OF CHANGE                      -->
+<!--                    Narrative description of a changes made in 
+                        this version of a document that is being 
+                        corrected or amended or is versioning as a
+                        Living Document.
+                          For additions and corrections, this 
+                        change description acts as a small article.
+                          At the whole document level for Living
+                        Documents, there will be a general change 
+                        history describing the additions and 
+                        deletions to the entire document as well as 
+                        the rationale for the document reissue and
+                        the level of changes (new research, 
+                        additional sources, etc.). 
+                          For each component removed or added to 
+                        Living Document, there should also be a 
+                        textual explanation of the rationale for 
+                        the individual addition or deletion. 
+                          Deleted paragraphs and sections will not be
+                        retained in the new, updated Living Document,
+                        but there will be a <live-changes> element
+                        that describes a deletion on the structure 
+                        (element) that contained the original 
+                        deleted structure. E.g., if a list is 
+                        deleted, a <live-change> within the section 
+                        that contained the list will describe the
+                        deletion.                                  -->
+<!ELEMENT  change-desc  (title?, (%para-level;)*, (%sec.class;)*)    >    
+
+
+<!--                    LINK TO EXPANDED WEB VERSION               -->
+<!--                    Web and print versions of the same material 
+                        may be different, for example, only the web 
+                        version may have full experimental details 
+                        or print may have a 7 column table extracted 
+                        from the 100 columns in the web version. The 
+                        XML needs the ability to link related 
+                        block-level material in web and print.     -->
+<!ELEMENT  expanded     (#PCDATA  %just-rendition;)*                 >  
+<!--         expand-doi The Digital Object Identifier of the document
+                        in which there is an expanded version of 
+                        this component
+             expand-loc The internal ID(s) of the expanded component 
+                        (section, table, etc.) 
+                        Implementor's Remarks: This cannot be 
+                        "IDREFs" because it refers to IDs in a 
+                        different document.                        -->
+<!ATTLIST  expanded 
+             expand-doi CDATA                              #REQUIRED
+             expand-loc CDATA                              #IMPLIED  >
+  
+
+
+<!-- ============================================================= -->
+<!--                    GENERATED TEXT OR PUNCTUATION              -->
+<!-- ============================================================= -->
+
+
+<!--                   X TEXT ATTRIBUTES                           -->
+<!--                   Attributes for the element <x>              -->
+<!ENTITY % x-atts
+            "content-type
+                       CDATA                               #IMPLIED 
+             xml:space (preserve | default)     		  'preserve'"  > 
+
+
+<!--                    X ELEMENTS                                 -->
+<!--                    Elements for use inside the <x> element    -->
+<!ENTITY % x-elements   " %p-elements;"                               > 
+
+
+<!--                    X - GENERATED TEXT AND PUNCTUATION         -->
+<!--                    A container element to hold punctuation or
+                        other generated text, typically when 1) an
+                        archive decides not to have any text
+                        generated and thus to pre-generate such 
+                        things as commas or semicolons between 
+                        keywords or 2) when an archive receives text
+                        with <x> tags embedded and wishes to retain
+                        them.
+                          Remarks: This element is called "x" for
+                        historical reasons, since DTDs that use an
+                        element for generated punctuation have
+                        typically called it that.                  -->
+<!ELEMENT  x            (#PCDATA %x-elements;)*                      >
+<!--         content-type   
+                        "content-type" attribute provides a way to 
+                        preserve or add semantic distinctions, for 
+                        multiple copyright statements  
+             xml:space  If 'preserve' when printing or displaying
+                        this element, all white space such as tabs
+                        and spaces and line breaks be preserved.   -->
+<!ATTLIST  x
+             %x-atts;        										>
+  
+<!-- ================== End Common (Shared) Elements Module ====== -->

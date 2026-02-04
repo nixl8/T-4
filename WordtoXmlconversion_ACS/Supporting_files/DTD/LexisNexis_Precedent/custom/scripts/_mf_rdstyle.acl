@@ -1,0 +1,76 @@
+#** for v5.3 M120
+
+package _mf_rdstyle;
+require rdstyle;
+
+function mathml::is_mathml_doctype() {};
+function mathml::doc_resolve_all() {};
+
+# Override function in rdstyle.acl, so that the doc is not open write-only 
+# (to be able to modify the altimg attributes). eduardot@dessci.com, 20090612
+# 
+# Function to display rdstyle document in a new window customized for the
+# doctype
+#
+# Parameters:
+#   file - path name of rdstyle document to open
+#   cloned - if 1, then RDS created from selection and not entire map.  Need to
+#            add comment at top of RDS to inform user.
+#
+# Returns
+#   doc id if success, -1 if document can't be opened
+
+function rdstyle::editFile(file, cloned = 0)
+{
+  local readOnly = !rdstyleEdit;
+  # open for write
+  local doc;
+  doc = doc_open(file, 0x020);
+  if (doc < 0) {
+    # error message given
+    return -1;
+  }
+  # generate equations for images, if needed
+  if (mathml::is_mathml_doctype(doc)) { 
+	mathml::doc_resolve_all(doc); 
+  }
+  
+  if (cloned) {	
+    # need to add comment to top of document
+    goto_oid(oid_root(doc), -2);
+    insert_tag("_comment", doc, 1);
+    insert_string(agettext("Note: Created from a selection in the original document.  Only selected contents present."), doc);
+  } 
+
+  if (readOnly) {
+   # mark as read-only
+   doc_save(doc);
+   doc_set(doc, "modified", "off");
+   doc_read_only(doc, 1);
+  } 
+
+  local geom="";
+  local winflags = h::winMaskMain | h::winMaskEditStyle | h::winFlagNoFileList;
+
+  local win = -1;
+  # suppress any context errors
+  catch(win = window_create("edit", winflags, doc, geom), 1);
+  if (win < 0) {
+    mesg = varsub(agettext('Couldn\'t create window to edit: $file'));
+    error(mesg);
+    doc_close(doc);
+    return -1;
+  }
+
+  if (readOnly) {
+    local menucf = locale_file_name("resolvedDocForStylingMenu.cf", dita::getApplicationPath());
+    current_doc(doc);
+    menu_load "$menucf";
+    rdstyle::toggle_toolbar_buttons(win, 1);	# strip down toolbar1
+  }
+
+  window_show(win, 1);
+
+  return doc;
+}
+

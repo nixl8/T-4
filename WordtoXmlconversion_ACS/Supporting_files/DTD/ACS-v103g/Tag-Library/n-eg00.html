@@ -1,0 +1,135 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Abstract Group</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;abstract-group&gt;</h1>
+         <h1 class="elementname">Abstract Group</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Container element to hold all of the abstract-related elements.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">For each document, there is the possibility for a number of slightly different summaries
+            or
+            descriptions of the document contents, which are used for various purposes or audiences.
+            Any one
+            document might have one or all: <a href="n-st00.html"><span class="elementname">Abstract</span></a>, which may
+            also be called summary; <a href="n-97a0.html"><span class="elementname">Dek</span></a>, a short teaser intended
+            to draw readers into the feature-style articles; <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>, which is a short summary included in a Table of Contents; <a href="n-ct80.html"><span class="elementname">Cover Description</span></a>, which is used on the cover of the print journal (not currently in use);
+            <a href="n-98n0.html"><span class="elementname">Web Abstract</span></a>, not currently in use, formerly used in JACS communications;
+            <a href="n-c2x0.html"><span class="elementname">Hot News Description</span></a> (not currently in use); <a href="n-uas0.html"><span class="elementname">Paper of the Week Blurb</span></a> (not currently in use) Paper of the week description/blurb; <a href="n-mc70.html"><span class="elementname">RSS Description</span></a> (not currently in use); and <a href="n-zgs0.html"><span class="elementname">Plain Language Summary</span></a> (named by the Web Presence initiative,  not currently in use).</p>
+         <p class="para">Note that <span class="elementname">Abstract Group</span> is placed after permissions but before any <a href="n-9440.html"><span class="elementname">Notes</span></a> elements in the <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a>.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Validation currently flags any missing abstract. Validation flags multiple paragraphs
+            within abstract. </p>
+         
+         <p class="para">Synopsis, abstract-graphic, and toc-graphic are validated on a journal specific basis.</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-43j0.html"><span class="attrtag">use-first-para</span></a> <a href="n-43j0.html"><span class="attrname">Use First Paragraph</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT abstract-group (abstract?, abstract-graphic*,
+ascii-abstract?, dek*, synopsis?, ascii-synopsis?, cover-desc?, web-abstract?,
+hot-news-description?, paper-of-week-blurb?, rss-description?, plain-language-summary?, toc-weo*,
+toc-graphic*) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-st00.html"><span class="elementname">Abstract</span></a> <a href="n-st00.html"><span class="elementtag">&lt;abstract&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-7e00.html"><span class="elementname">Abstract Graphic</span></a> <a href="n-7e00.html"><span class="elementtag">&lt;abstract-graphic&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-wac0.html"><span class="elementname">ASCII Abstract</span></a> <a href="n-wac0.html"><span class="elementtag">&lt;ascii-abstract&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-97a0.html"><span class="elementname">Dek</span></a> <a href="n-97a0.html"><span class="elementtag">&lt;dek&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a> <a href="n-7sf0.html"><span class="elementtag">&lt;synopsis&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-vxc0.html"><span class="elementname">ASCII Synopsis</span></a> <a href="n-vxc0.html"><span class="elementtag">&lt;ascii-synopsis&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-ct80.html"><span class="elementname">Cover Description</span></a> <a href="n-ct80.html"><span class="elementtag">&lt;cover-desc&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-98n0.html"><span class="elementname">Web Abstract</span></a> <a href="n-98n0.html"><span class="elementtag">&lt;web-abstract&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-c2x0.html"><span class="elementname">Hot News Description</span></a> <a href="n-c2x0.html"><span class="elementtag">&lt;hot-news-description&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-uas0.html"><span class="elementname">Paper of the Week Blurb</span></a> <a href="n-uas0.html"><span class="elementtag">&lt;paper-of-week-blurb&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-mc70.html"><span class="elementname">RSS Description</span></a> <a href="n-mc70.html"><span class="elementtag">&lt;rss-description&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-zgs0.html"><span class="elementname">Plain Language Summary</span></a> <a href="n-zgs0.html"><span class="elementtag">&lt;plain-language-summary&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-iyg0.html"><span class="elementname">ToC Web Enhanced Object</span></a> <a href="n-iyg0.html"><span class="elementtag">&lt;toc-weo&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-9dg0.html"><span class="elementname">ToC Graphic</span></a> <a href="n-9dg0.html"><span class="elementtag">&lt;toc-graphic&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.102/bm0500042&lt;/doi&gt;
+&lt;document-title&gt;Rheological Characterization of Polysaccharide-Poly(ethylene
+    glycol) Star Copolymer Hydrogels&lt;/document-title&gt;
+...    
+<strong><span class="focus">&lt;abstract-group use-first-para="no"&gt;       
+  &lt;abstract&gt;&lt;p&gt;An important factor ...&lt;/p&gt;&lt;/abstract&gt; 
+  &lt;abstract-graphic href="zz-2015-001393_0001.tif" id="agr1"&gt;&lt;/abstract-graphic&gt; 
+  &lt;synopsis&gt;Soft nanoscale...&lt;/synopsis&gt; 
+  &lt;toc-graphic href="zz-2015-001393_0007.tif" id="tgr1"&gt;&lt;/toc-graphic&gt;    
+&lt;/abstract-group&gt;</span></strong>
+&lt;si-group&gt;...&lt;/si-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta&gt;...&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+...
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

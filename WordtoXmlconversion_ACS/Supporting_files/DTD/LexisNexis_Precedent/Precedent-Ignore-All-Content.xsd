@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- This is just wildcard schema which is used in situations when schema validation is not important -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    elementFormDefault="qualified"
+    targetNamespace="http://www.lexisnexis.com/namespace/uk/precedent">
+    
+    <xs:element name="precedent" type="xs:anyType"/>
+    
+</xs:schema>

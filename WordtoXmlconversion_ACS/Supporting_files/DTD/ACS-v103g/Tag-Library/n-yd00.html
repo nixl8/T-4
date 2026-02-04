@@ -1,0 +1,107 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Acknowledgments</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;ack&gt;</h1>
+         <h1 class="elementname">Acknowledgments</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Text provided by the author recognizing others for assistance (for example, financial
+            assistance, inspiration, or contributions to the work not meeting the requirements
+            of authorship). </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Section container</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">
+            Heading of Acknowledgments is generated. Generated heading cannot be overridden.</p>
+         <br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-af60.html"><span class="attrtag">auto-number</span></a> <a href="n-af60.html"><span class="attrname">auto-number</span></a></h5>
+         <h5 class="header"><a href="n-vg60.html"><span class="attrtag">auto-numbering-enabled</span></a> <a href="n-vg60.html"><span class="attrname">Auto Numbering Enabled</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-73i0.html"><span class="attrtag">numbering-scale</span></a> <a href="n-73i0.html"><span class="attrname">Numbering Scale</span></a></h5>
+         <h5 class="header"><a href="n-v5i0.html"><span class="attrtag">numbering-style</span></a> <a href="n-v5i0.html"><span class="attrname">Numbering Style</span></a></h5>
+         <h5 class="header"><a href="n-k7y0.html"><span class="attrtag">sec-punctuation-style</span></a> <a href="n-k7y0.html"><span class="attrname">Section Punctuation Style</span></a></h5>
+      </div>
+      <div class="relatedelem">
+         <h2 class="header">Related Elements</h2>
+         <p class="para">Funding sources may be mentioned here or in <a href="n-9440.html"><span class="elementname">Notes</span></a>, which is used when a headed "Funding Sources" section is wanted.</p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT ack ((%label.class;)?, title?, live-change*, p*,
+sec*) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-y5v0.html"><span class="elementname">Label of a Figure, Reference, Etc.</span></a> <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-74g0.html"><span class="elementname">Title</span></a> <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a> <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>, one</li>
+                  <li>
+                     <a href="n-jy70.html"><span class="elementname">Section</span></a> <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-uec0.html"><span class="elementtag">&lt;back&gt;</span></a> <a href="n-uec0.html"><span class="elementname">Back Matter</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;...
+&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1"&gt;&lt;label&gt;1&lt;/label&gt;&lt;head&gt;Introduction&lt;/head&gt;
+&lt;p&gt;Attesting to the spectacular ...
+&lt;/body&gt;
+&lt;back&gt;
+<strong><span class="focus">&lt;ack&gt;
+&lt;p&gt;We thank Tanya Zaliznyak for helping with the preparation 
+of many figures and Dr. Holly Miller for critical reading of 
+this review. NIH Grants CA47995 and CA77094 supported this 
+work. &lt;/p&gt;
+&lt;/ack&gt;</span></strong>
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

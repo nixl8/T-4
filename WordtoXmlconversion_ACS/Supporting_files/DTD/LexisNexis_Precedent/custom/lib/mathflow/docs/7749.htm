@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Overview </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="OverviewImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('724');expand('4622');highlight('7749')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="724.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="215.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('724');expand('4622');highlight('7749')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Overview</h3>
+<p class="bodyheading2">Setting up MathFlow for a Custom Doctype</p>
+<p class="bodytext">Behind the scenes, MathFlow consists of executable components integrated with Arbortext Editor via ACL script code. The executable components and most of the script code do not depend on the specific document type with which MathFlow is being used. However, some of the script code must deal with the particular way in which MathML elements have been incorporated into a document-level markup language. This script code must be customized to work with specific document types.</p>
+<p class="bodytext">Setting up a document type for use with MathFlow consists of the following general tasks:</p>
+<ul class="listbullet2"><li class="listbullet2">Integrating the MathML DTD into your DTD for the document-level markup. The sample document type (doctype for short) included with MathFlow integrates the MathML DTD into the Axdocbook DTD.</li><li class="listbullet2">Modifying the stylesheet used for screen formatting your doctype in Arbortext to recognize MathML.</li><li class="listbullet2">Adding a file with script code that makes reference to the parent elements that can contain MathML. The sample Axdocbook + MathML doctype allows MathML to be contained only in &lt;equation&gt; and &lt;inlineequation&gt; elements.</li><li class="listbullet2">Optionally modifying the script code that adds the MathFlow user-interface elements to the Arbortext UI to customize it for your doctype.</li><li class="listbullet2">If you are using the MathFlow Composer, you will need to modify any XSL stylesheets for producing XSL-FO output and XHTML output so that they pass through MathML code unchanged. You will also have to modify the definition of your composition pipelines to include the MathFlow Composer filters. If you use Styler stylesheets for composition, you need to add the MathML Styler module (in &lt;custom&gt;/stylermodules/mathml.style) to your stylesheet. To do this, see <a id="h8428" class="" title="Customizing Composition" href="4629.htm" target="_self">Customizing Composition</a>.</li><li class="listbullet2">If you are using MathFlow Import/Export, you will need to modify your map files to wrap equation markup with the correct parent elements in the document-level markup.</li><li class="listbullet2">Finally, if you are using numerical codes for some entities that do not agree with MathFlow's you may want to set up a character mapping, via a character map file. This will allow you to open your existing documents and have MathFlow translate your codes into the ones MathFlow uses, and vice versa.</li></ul><p class="bodytext">We will take a closer look at each of these steps in the next pages. However, before going into details, it is useful to have a broad view of the <a id="h4628" class="jumptemplate" title="MathFlow Architecture" href="215.htm" target="_self">MathFlow Architecture</a>.</p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="724.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="215.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('724');expand('4622');highlight('7749')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

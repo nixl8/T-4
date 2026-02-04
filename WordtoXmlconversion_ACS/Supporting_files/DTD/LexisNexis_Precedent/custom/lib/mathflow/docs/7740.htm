@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Installation </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Character Mapping, Fonts Installation, License FileImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('199');expand('194');highlight('7740')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="199.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="203.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('199');expand('194');highlight('7740')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Installation</h3>
+<p class="bodytext">The following steps will guide you through the installation process. After running the installer, review the additional installation steps below to complete the configuration.</p>
+<ol class="listnumber"><li class="listnumber">Windows:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Double-click the file <em class="emphasis"><em class="emphasis">MathFlow_</em><em class="emphasis">2.0<em class="emphasis">_for_Arbortext_install.exe</em></em></em> to begin the installation.<br>Solaris: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;To run the installer, you have to issue the following from the command line - <em class="emphasis"><em class="emphasis">sh</em></em> <em class="emphasis"><em class="emphasis">MathFlow_</em><em class="emphasis">2_0<em class="emphasis">_for_Arbortext_install.bin</em></em></em>.</li><li class="listnumber">Click OK to begin the formal installation wizard. Review each dialog and proceed through the wizard by clicking Next. </li><li class="listnumber">The installer will give you a choice of where to install the various installation files. The default installation directory is the <em class="emphasis"><em class="emphasis">custom</em></em> directory under the <em class="emphasis">Arbortext</em> installation path. You can choose to install into a different directory if so desired.</li><li class="listnumber">If you install MathFlow into the default location in the Arbortext installation root, you will need to be sure that none of your pre-existing Arbortext customizations will get overwritten in the process. Back up your existing directory before you install. Also, do not skip the installation of any MathFlow files.</li><li class="listnumber">If you don't install MathFlow in the default directory, you must set the APTCUSTOM environment variable to the path of this directory in order for Arbortext to use the MathFlow code.</li><li class="listnumber">Arbortext looks for custom code in one of two places: if the APTCUSTOM environment variable is set, Arbortext first looks in the location it specifies. Then Arbortext looks in the Arbortext/custom directory. MathFlow should work when installed either way.</li><li class="listnumber">Once you have confirmed the settings in the pre-installation summary, click Install. The installer will display a progress bar as files are copied.</li><li class="listnumber">Click Done when prompted after reading the important notes at the end of the installation.</li></ol><p class="bodytext"><br>Once the MathFlow installation is completed, your system will contain the necessary MathFlow files and folders, which include the following:</p>
+<ul class="listbullet"><li class="listbullet">Documentation -- the entire set of documentation files can be found as noted previously in the Introduction section.</li><li class="listbullet">Application files and executables -- this includes ACL scripts, java classes and (for Windows) DLLs, together with configuration and other auxiliary files. All of these are under the custom directory.</li><li class="listbullet">A sample document type, axdocbook_math -- this is an example to illustrate how to configure MathFlow for a document type. The sample doctype files are included in the custom/doctypes directory, and are automatically installed along with the rest of the executable code.</li></ul><p class="bodyheading1"><br>Additional Installation Steps</p>
+<p class="bodyheading2"><br>License File</p>
+<p class="bodytext">In order to be able to use MathFlow, you need to have a license file installed. Obtaining a license file from Design Science is a two step process; see the <a id="h7862" class="jumptemplate" title="MathFlow Licensing" href="176.htm" target="_self">MathFlow Licensing</a> section for complete details.</p>
+<p class="bodyheading2"><br>MathFlow Custom Files</p>
+<p class="bodytext">In nearly all situations you will need to integrate MathFlow Editor with your own custom files. A copy of the whole MathFlow custom directory tree is also always placed in a <em class="emphasis">MathFlow</em> directory. This would be useful if you already have a working Arbortext custom directory and choose not to install MathFlow into it. In this case, you will have to manually merge MathFlow with this existing directory, file by file. These files can be found in the following locations:</p>
+<p class="bodytext">Windows:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code class="monospace"><code class="monospace">C:\Program Files\</code><code class="monospace">MathFlow<code class="monospace"> 2.0 for Arbortext\Arbortext&lt;version&gt;</code></code></code></p>
+<p class="bodytext">Solaris:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code class="monospace">&lt;</code><code class="monospace"><code class="monospace">user-home</code><code class="monospace">&gt;<code class="monospace">/MathFlow_2_0_for_Arbortext/Arbortext&lt;version&gt;</code></code></code></p>
+<p class="bodyheading2"><br>Supplemental Character Codes</p>
+<p class="bodytext">Giving Arbortext access to a set of special character codes for mathematics will enhance the integration with MathFlow and extend its use of fonts, symbols and entities. This final step in the installation is to set an environment variable, APTCHENTPATH, which points Arbortext to a supplemental file of character codes. What value the variable should be set to depends upon where you have installed <em class="emphasis"><em class="emphasis">custom</em></em>:</p>
+<ul class="listbullet2"><li class="listbullet2">If custom is under the Arbortext installation tree, add a new environment variable named APTCHENTPATH, and set its value to one of the following, as appropriate for your operating system:<br><br>Windows: &quot;<code class="monospace"><code class="monospace">%D;%H\custom\lib\mathflow\auxiliary\charent.cf</code></code>&quot; (no quotes)<br>Solaris: &nbsp;&nbsp;&nbsp;&quot;<code class="monospace"><code class="monospace">%D:%H/custom/lib/mathflow/auxiliary/charent.cf</code></code>&quot;<br></li><li class="listbullet2">If custom is in &lt;custom-path&gt;, add a new environment variable named APTCHENTPATH, and set its value to one of the following, as appropriate for your operating system:<br><br>Windows: &quot;%D;&lt;custom-path&gt;\lib\mathflow\auxiliary\charent.cf&quot;<br>Solaris: &nbsp;&nbsp;&nbsp;&quot;%D:&lt;custom-path&gt;/lib/mathflow/auxiliary/charent.cf&quot;</li></ul><p class="bodytext">More detailed information on character entities and codes can be found in the <a id="h7818" class="jumptemplate" title="Characters" href="4249.htm" target="_self">Characters</a> section of Programmer Documentation and in the <a id="h7817" class="jumptemplate" title="Mapping Entity Codes" href="4632.htm" target="_self">Mapping Entity Codes</a> section in <a id="h4611" class="jumptemplate" title="Configuring MathFlow" href="724.htm" target="_self">Configuring MathFlow</a>.</p>
+<p class="bodyheading2"><br>Fonts (Windows only)</p>
+<p class="bodytext">MathFlow may require additional mathematical fonts. After you have completed installing MathFlow, you will need to install these fonts unless: </p>
+<ul class="listbullet"><li class="listbullet">you already have a copy of Design Science's MathType installed on your computer (or)</li><li class="listbullet">you previously installed these additional fonts.</li></ul><p class="bodytext">To install these mathematical fonts, you can find the font installer in <code class="monospace">&lt;custom-path&gt;\lib\mathflow\resources\windows</code>. Double-click <em class="emphasis"><em class="emphasis">MTW4_TrueType.exe</em></em> to begin font installation.</p>
+<p class="bodytext"><br>You have now completed the MathFlow for Arbortext installation.</p>
+<p class="bodytext"></p>
+<p class="bodyheading2">MathFlow Import/Export (Windows only)</p>
+<p class="bodytext">If you are using MathFlow Import/Export, copy all the .dot files from either </p>
+<p class="bodytext"><code class="monospace"><code class="monospace">	</code><code class="monospace">&lt;<code class="monospace">custom-path&gt;\lib\mathflow\auxiliary\For_MathType_5</code></code></code></p>
+<p class="bodytext">or</p>
+<p class="bodytext"><code class="monospace"><code class="monospace">	</code><code class="monospace">&lt;<code class="monospace">custom-path&gt;\lib\mathflow\auxiliary\For_MathType_6\Office32bit</code></code></code></p>
+<p class="bodytext">or</p>
+<p class="bodytext"><code class="monospace"><code class="monospace">	</code><code class="monospace">&lt;<code class="monospace">custom-path&gt;\lib\mathflow\auxiliary\For_MathType_6\Office32bit</code></code></code></p>
+<p class="bodytext">to one of the following directories, depending on your versions of MathType and Microsoft Word:<br></p>
+<ul class="listbullet"><li class="listbullet">Word 2003<br><br><code class="monospace">&lt;</code><code class="monospace"><code class="monospace">Windows-installation-directory</code><code class="monospace">&gt;<code class="monospace">\Office11\STARTUP</code></code></code><br><br>(If you have used the default Office/Word installation, this folder is found at<br><code class="monospace"><code class="monospace">C:\Program Files\Microsoft Office\Office11\STARTUP.)</code></code><br></li><li class="listbullet">Word 2007<br><br><code class="monospace">&lt;</code><code class="monospace"><code class="monospace">Windows-installation-directory</code><code class="monospace">&gt;<code class="monospace">\Office12\STARTUP</code></code></code><br></li><li class="listbullet">Word 2010<br><br><code class="monospace">&lt;</code><code class="monospace"><code class="monospace">Windows-installation-directory</code><code class="monospace">&gt;<code class="monospace">\Office14\STARTUP</code></code></code><p class="listcontinue">Or the appropriate Office version number\STARTUP directory for other versions of Word. The 64-bit version of Word 2010 (or later) should use the files from <code class="monospace">&lt;</code><code class="monospace"><code class="monospace">custom-path</code><code class="monospace">&gt;<code class="monospace">\lib\mathflow\auxiliary\For_MathType_6\Office64bit</code></code></code>. All other versions of Word require the 32-bit files. Word 2010 requires MathType 6.8 or later.</p>
+<p class="listcontinue">MathFlow Import/Export will allow the importing of Microsoft Word files containing MathType equations into any math doctype document that has been properly configured. To set up your own doctypes for import, consult <a id="h7808" class="jumptemplate" title="Setting Up a Custom Doctype" href="4625.htm" target="_self">Setting Up a Custom Doctype</a>.</p>
+</li><li class="listbullet">For more information, please see <a id="h7935" class="jumptemplate" title="MathFlow Import/Export" href="264.htm" target="_self">MathFlow Import/Export</a>. MathFlow Import/Export is for Windows only.</li></ul><table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="199.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="203.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('199');expand('194');highlight('7740')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

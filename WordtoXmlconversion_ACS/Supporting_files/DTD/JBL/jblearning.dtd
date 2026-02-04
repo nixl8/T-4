@@ -1,0 +1,1151 @@
+<!ENTITY % common.attributes "
+           role	         CDATA    #IMPLIED
+           xml:id        ID       #IMPLIED
+           mid           CDATA    #IMPLIED
+           xreflabel     CDATA    #IMPLIED">
+
+<!ENTITY % common.linking.attributes "
+           linkend       IDREFS   #IMPLIED
+           xmlns:xlink   CDATA    #FIXED    'http://www.w3.org/1999/xlink'    
+           xlink:href    CDATA    #IMPLIED
+           xlink:type    CDATA    #IMPLIED
+           xlink:role    CDATA    #IMPLIED
+           xlink:arcrole CDATA    #IMPLIED
+           xlink:title   CDATA    #IMPLIED
+           xlink:show    (new|replace|embed|other|none)  #IMPLIED
+           xlink:actuate (onLoad|onRequest|other|none)   #IMPLIED">
+
+<!ENTITY % align       "left|center|justify|right"                           >
+
+<!ENTITY % valign      "top|middle|bottom"                                   >
+
+<!ENTITY % inline      "inlineequation|inlinemediaobject|abbrev|acronym|
+                        glossterm|email|linebreak|keyterm|indexterm|
+                        query|latin|refetitle|gene">
+
+<!ENTITY % offbase     "superscript|subscript">
+
+<!ENTITY % emph        "emphasis">
+
+<!ENTITY % list        "itemizedlist|orderedlist|simplelist|deflist">
+
+<!ENTITY % block       "figure|informalfigure|table|informaltable|equation|
+                        informalequation|blockquote|mediaobject|literallayout|
+                        exhibit|footnote|para|date|keyterms|signature|
+                        bridgehead|instruction">
+
+<!ENTITY % setoff      "example|informalexample|sidebar|caution|important|
+                        note|tip|warning|box|theorem|definition|lemma|proof|
+                        remark">
+
+<!ENTITY % text        "#PCDATA|%emph;|%offbase;|%inline;|link|footnoteref|
+                        uri">
+
+
+<!-- ===================================================================== -->
+<!-- Root Element(s)                                                       -->
+<!-- ===================================================================== -->
+
+<!ELEMENT book (title, subtitle?, info?, (toc|dedication|acknowledgements|
+                preface|introduction)*, (part|chapter)*,(qandaset|summary|
+                appendix|bibliography|colophon|index|glossary)*)>
+<!ATTLIST book
+          %common.attributes;
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT supertitle (%text;)*>
+<!ATTLIST supertitle
+          %common.attributes;>
+
+<!ELEMENT title (%text;)*>
+<!ATTLIST title
+          %common.attributes;>
+
+<!ELEMENT subtitle (%text;)*>
+<!ATTLIST subtitle
+          %common.attributes;>
+
+<!ELEMENT info ((title?, subtitle?)|(objectives|outline|address|authorgroup|
+                collab|affiliations|affiliation|confgroup|date|copyright|
+                edition|editor|issuenum|pubdate|legalnotice|mediaobject|
+                pagenums|printhistory|publisher|publishername|volumenum|
+                epigraph|contributors|isbn)*)*>
+<!ATTLIST info
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Table of contents                                                     -->
+<!-- ===================================================================== -->
+
+<!ELEMENT toc (title?, (tocdiv|tocentry)*)>
+<!ATTLIST toc
+          %common.attributes;>
+
+<!ELEMENT tocdiv (title?, (tocdiv|tocentry)+)>
+<!ATTLIST tocdiv
+          %common.attributes;>
+
+<!ELEMENT tocentry (%text;)*>
+<!ATTLIST tocentry
+          %common.attributes;
+          pagenum    CDATA    #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Book Front Element(s)                                                 -->
+<!-- ===================================================================== -->
+
+<!ELEMENT preface (title?, (%list;|%block;|%setoff;|sect1|address|epigraph)+, 
+                   (bibliography?))>
+<!ATTLIST preface
+          %common.attributes;>
+
+<!ELEMENT dedication (title?, (%list;|%block;|%setoff;|sect1|address|epigraph)+)>
+<!ATTLIST dedication
+          %common.attributes;>
+
+<!ELEMENT acknowledgements (title?, (%list;|%block;|%setoff;|sect1|address|
+                            epigraph)+, (bibliography?))>
+<!ATTLIST acknowledgements
+          %common.attributes;>
+
+<!ELEMENT introduction (title?, (%list;|%block;|%setoff;|sect1|address|
+                            epigraph)+, (bibliography?))>
+<!ATTLIST introduction
+          %common.attributes;>
+
+<!-- ===================================================================== -->
+<!-- Book Meta Element(s)                                                  -->
+<!-- ===================================================================== -->
+
+<!ELEMENT copyright (year+, holder*)>
+<!ATTLIST copyright
+          %common.attributes;>
+
+<!ELEMENT year (%text;)*>
+<!ATTLIST year
+          %common.attributes;>
+
+<!ELEMENT holder (%text;)*>
+<!ATTLIST holder
+          %common.attributes;>
+
+<!ELEMENT legalnotice (title?, (%list;|%block;|address)+)>
+<!ATTLIST legalnotice
+          %common.attributes;>
+
+<!ELEMENT printhistory (para+)>
+<!ATTLIST printhistory
+          %common.attributes;>
+
+<!ELEMENT pubdate (#PCDATA)*>
+<!ATTLIST pubdate
+          %common.attributes;>
+
+<!ELEMENT publisher (publishername, address*)>
+<!ATTLIST publisher
+          %common.attributes;>
+
+<!ELEMENT isbn (#PCDATA)*>
+<!ATTLIST isbn
+          %common.attributes;>
+
+<!ELEMENT signature (%text;)*>
+<!ATTLIST signature
+          %common.attributes;>
+
+<!ELEMENT bridgehead (%text;)*>
+<!ATTLIST bridgehead
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Part Element(s)                                                       -->
+<!-- ===================================================================== -->
+
+<!ELEMENT part (title, subtitle?, info?, partintro?, (chapter|drug-monograph)*)>
+<!ATTLIST part
+          label	 CDATA    #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT partintro (info?, (%list;|%block;|%setoff;|sect1|address|epigraph|toc)+)>
+<!ATTLIST partintro
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Chapter Element(s)                                                    -->
+<!-- ===================================================================== -->
+
+<!ELEMENT chapter (supertitle?, title, subtitle?, info?, (%list;|%block;|
+                   %setoff;|epigraph|qandaset|sect1|toc|drug-monograph)+, (listofkeyterms|
+                   summary|appendix|bibliography)*)>
+<!ATTLIST chapter
+          label	 CDATA    #IMPLIED
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Objectives Element(s)                                                 -->
+<!-- ===================================================================== -->
+
+<!ELEMENT objectives (title, para*, objective+)>
+<!ATTLIST objectives
+          %common.attributes;>
+
+<!ELEMENT objective (%text;)*>
+<!ATTLIST objective
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Outline Element(s)                                                    -->
+<!-- ===================================================================== -->
+
+<!ELEMENT outline (title?, (%list;|%block;)+)>
+<!ATTLIST outline
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Affiliations Element(s)                                               -->
+<!-- ===================================================================== -->
+
+<!ELEMENT affiliations (affiliation+)>
+<!ATTLIST affiliations
+          %common.attributes;>
+
+<!ELEMENT affiliation (%text;)*>
+<!ATTLIST affiliation
+          %common.attributes;>
+
+<!ELEMENT address (%text;|street|city|state|country|postcode|pob|phone|fax)*>
+<!ATTLIST address
+          %common.attributes;
+          language     CDATA         #IMPLIED
+          xml:space    (preserve)    #IMPLIED>
+
+<!ELEMENT street (#PCDATA)*>
+<!ATTLIST street
+          %common.attributes;>
+
+<!ELEMENT city (#PCDATA)*>
+<!ATTLIST city
+          %common.attributes;>
+
+<!ELEMENT state (#PCDATA)*>
+<!ATTLIST state
+          %common.attributes;>
+
+<!ELEMENT country (#PCDATA)*>
+<!ATTLIST country
+          %common.attributes;>
+
+<!ELEMENT postcode (#PCDATA)*>
+<!ATTLIST postcode
+          %common.attributes;>
+
+<!ELEMENT pob (#PCDATA)*>
+<!ATTLIST pob
+          %common.attributes;>
+
+<!ELEMENT phone (#PCDATA)*>
+<!ATTLIST phone
+          %common.attributes;>
+
+<!ELEMENT fax (#PCDATA)*>
+<!ATTLIST fax
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Section Element(s)                                                    -->
+<!-- ===================================================================== -->
+
+<!ELEMENT sect1 (title, (%list;|%block;|%setoff;|sect2|address|epigraph|
+                 qandaset)+, (glossary|bibliography|index|toc)*)>
+<!ATTLIST sect1
+          label	     CDATA               #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT sect2 (title, (%list;|%block;|%setoff;|sect3|address|epigraph|
+                 qandaset)+, (glossary|bibliography|index|toc)*)>
+<!ATTLIST sect2
+          label	     CDATA               #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT sect3 (title, (%list;|%block;|%setoff;|sect4|address|epigraph|
+                 qandaset)+, (glossary|bibliography|index|toc)*)>
+<!ATTLIST sect3
+          label	     CDATA               #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT sect4 (title, (%list;|%block;|%setoff;|sect5|address|epigraph|
+                 qandaset)+, (glossary|bibliography|index|toc)*)>
+<!ATTLIST sect4
+          label	     CDATA               #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT sect5 (title, (%list;|%block;|%setoff;|sect6|address|epigraph|
+                 qandaset)+, (glossary|bibliography|index|toc)*)>
+<!ATTLIST sect5
+          label	     CDATA               #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT sect6 (title, (%list;|%block;|%setoff;|address|epigraph|
+                 qandaset)+, (glossary|bibliography|index|toc)*)>
+<!ATTLIST sect6
+          label	     CDATA               #IMPLIED
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Figure Element(s)                                                     -->
+<!-- ===================================================================== -->
+
+<!ELEMENT figure (title, (%list;|%block;)+, caption?, source?, credit?)>
+<!ATTLIST figure
+          %common.attributes;
+          label        CDATA            #IMPLIED
+          pgwide      (0|1)             #IMPLIED
+          floatstyle   CDATA            #IMPLIED>
+
+<!ELEMENT informalfigure ((%list;|%block;)+, caption?, source?, credit?)>
+<!ATTLIST informalfigure
+          %common.attributes;
+          label       CDATA             #IMPLIED
+          pgwide     (0|1)              #IMPLIED
+          floatstyle  CDATA             #IMPLIED>
+
+<!ELEMENT mediaobject ((videoobject|audioobject|imageobject|textobject)+, 
+                       (caption)?)>
+<!ATTLIST mediaobject
+          %common.attributes;>
+
+<!ELEMENT inlinemediaobject (videoobject|audioobject|imageobject|textobject)+>
+<!ATTLIST inlinemediaobject
+          %common.attributes;>
+
+<!ELEMENT videoobject (videodata)>
+<!ATTLIST videoobject
+          %common.attributes;>
+
+<!ELEMENT audioobject (audiodata)>
+<!ATTLIST audioobject
+          %common.attributes;>
+
+<!ELEMENT imageobject (imagedata)>
+<!ATTLIST imageobject
+          %common.attributes;>
+
+<!ELEMENT textobject (%list;|%block;)+>
+<!ATTLIST textobject
+          %common.attributes;>
+
+<!ELEMENT videodata (info)?>
+<!ATTLIST videodata
+          %common.attributes;
+          format        CDATA           #IMPLIED
+          fileref       CDATA           #IMPLIED
+          align        (%align;)        #IMPLIED
+          valign       (%valign;)       #IMPLIED
+          width         CDATA           #IMPLIED
+          contentwidth  CDATA           #IMPLIED
+          scalefit     (0|1)            #IMPLIED
+          scale         NMTOKEN         #IMPLIED
+          depth         CDATA           #IMPLIED
+          contentdepth  CDATA           #IMPLIED>
+
+<!ELEMENT audiodata (info)?>
+<!ATTLIST audiodata
+          %common.attributes;
+          format        CDATA           #IMPLIED
+          fileref       CDATA           #IMPLIED
+          align        (%align;)        #IMPLIED
+          valign       (%valign;)       #IMPLIED
+          width         CDATA           #IMPLIED
+          contentwidth  CDATA           #IMPLIED
+          scalefit     (0|1)            #IMPLIED
+          scale         NMTOKEN         #IMPLIED
+          depth         CDATA           #IMPLIED
+          contentdepth  CDATA           #IMPLIED>
+
+<!ELEMENT imagedata (info)?>
+<!ATTLIST imagedata
+          %common.attributes;
+          format        CDATA           #IMPLIED
+          fileref       CDATA           #IMPLIED
+          align        (%align;)        #IMPLIED
+          valign       (%valign;)       #IMPLIED
+          width         CDATA           #IMPLIED
+          contentwidth  CDATA           #IMPLIED
+          scalefit     (0|1)            #IMPLIED
+          scale         NMTOKEN         #IMPLIED
+          depth         CDATA           #IMPLIED
+          contentdepth  CDATA           #IMPLIED>
+
+<!ELEMENT caption (para)+>
+<!ATTLIST caption
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Table Element(s)                                                      -->
+<!-- ===================================================================== -->
+
+<!ELEMENT table (title, (mediaobject|tgroup)+, caption?, source?, credit?)>
+<!ATTLIST table
+          %common.attributes;
+          label       CDATA              #IMPLIED
+          orient     (land|port)         #IMPLIED
+          colsep     (0|1)               #IMPLIED
+          rowsep     (0|1)               #IMPLIED
+          frame    (all|bottom|none|sides|
+                    top|topbot|void|
+                    lhs|rhs|box)         #IMPLIED
+          pgwide      (0|1)              #IMPLIED
+          width       CDATA              #IMPLIED>
+
+<!ELEMENT informaltable ((mediaobject|tgroup)+, caption?, source?)>
+<!ATTLIST informaltable
+          %common.attributes;
+          orient      (land|port)        #IMPLIED
+          colsep      (0|1)              #IMPLIED
+          rowsep      (0|1)              #IMPLIED
+          frame    (all|bottom|none|
+                   sides|top|topbot|box) #IMPLIED
+          pgwide      (0|1)              #IMPLIED
+          class       CDATA              #IMPLIED>
+
+<!ELEMENT tgroup (colspec*, spanspec*, thead?, tfoot?, tbody)>
+<!ATTLIST tgroup
+          %common.attributes;
+          cols        NMTOKEN            #REQUIRED
+          colsep      (0|1)              #IMPLIED
+          rowsep      (0|1)              #IMPLIED>
+
+<!ELEMENT colspec EMPTY>
+<!ATTLIST colspec
+          %common.attributes;
+          colnum      NMTOKEN            #IMPLIED
+          char        CDATA              #IMPLIED
+          colsep      (0|1)              #IMPLIED
+          colwidth    CDATA              #IMPLIED
+          charoff     CDATA              #IMPLIED
+          colname     CDATA              #IMPLIED
+          rowsep      (0|1)              #IMPLIED
+          align       (%align;)          #IMPLIED>
+
+<!ELEMENT spanspec EMPTY>
+<!ATTLIST spanspec
+          %common.attributes;
+          spanname    CDATA              #REQUIRED
+          namest      CDATA              #REQUIRED
+          nameend     CDATA              #REQUIRED
+          char        CDATA              #IMPLIED
+          colsep      (0|1)              #IMPLIED
+          charoff     CDATA              #IMPLIED
+          rowsep      (0|1)              #IMPLIED
+          align       (%align;)          #IMPLIED>
+
+<!ELEMENT thead (row+)>
+<!ATTLIST thead
+          %common.attributes;
+          valign      (%valign;)         #IMPLIED
+          class       CDATA              #IMPLIED>
+
+<!ELEMENT tfoot (row+)>
+<!ATTLIST tfoot
+          %common.attributes;
+          valign      (%valign;)         #IMPLIED
+          class       CDATA              #IMPLIED>
+
+<!ELEMENT tbody (row+)>
+<!ATTLIST tbody
+          %common.attributes;
+          valign     (%valign;)          #IMPLIED
+          align      (%align;)           #IMPLIED
+          char        CDATA              #IMPLIED
+          charoff     CDATA              #IMPLIED>
+
+<!ELEMENT row (entry+)>
+<!ATTLIST row
+          %common.attributes;
+          rowsep    (0|1)                #IMPLIED
+          valign    (%valign;)           #IMPLIED>
+
+<!ELEMENT entry (para+)>
+<!ATTLIST entry
+          %common.attributes;
+          valign     (%valign;)          #IMPLIED
+          char        CDATA              #IMPLIED
+          colsep      (0|1)              #IMPLIED
+          charoff     CDATA              #IMPLIED
+          morerows    NMTOKEN            #IMPLIED
+          colname     CDATA              #IMPLIED
+          namest      CDATA              #IMPLIED
+          spanname    CDATA              #IMPLIED
+          nameend     CDATA              #IMPLIED
+          rowsep      (0|1)              #IMPLIED
+          rotate      (0|1)              #IMPLIED
+          align       (%align;|char)     #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Listings Element(s)                                                   -->
+<!-- ===================================================================== -->
+
+<!ELEMENT itemizedlist (title?, listitem+)>
+<!ATTLIST itemizedlist
+          %common.attributes;
+          mark         NMTOKEN          #REQUIRED>
+
+<!ELEMENT orderedlist (title?, listitem+)>
+<!ATTLIST orderedlist
+          %common.attributes;
+          numeration    (arabic|upperalpha|
+                         loweralpha|upperroman|
+                         lowerroman)        #REQUIRED>
+
+<!ELEMENT listitem (label?, para+)>
+<!ATTLIST listitem
+          %common.attributes;>
+
+<!ELEMENT simplelist (member+)>
+<!ATTLIST simplelist
+          %common.attributes;
+          type       (horiz|vert|inline)    "vert"
+          columns    NMTOKEN                #IMPLIED>
+
+<!ELEMENT member (%text;)*>
+<!ATTLIST member
+          %common.attributes;>
+
+<!ELEMENT deflist (title?, (%list;|%block;)*, (defentry)+)>
+<!ATTLIST deflist
+          %common.attributes;>
+
+<!ELEMENT defentry (defterm, defdesc+)>
+<!ATTLIST defentry
+          %common.attributes;>
+
+<!ELEMENT defterm (%text;)*>
+<!ATTLIST defterm
+          %common.attributes;>
+
+<!ELEMENT defdesc (para+)>
+<!ATTLIST defdesc
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Blockquotes Element(s)                                                -->
+<!-- ===================================================================== -->
+
+<!ELEMENT blockquote (attribution?, (%list;|%block;)+)>
+<!ATTLIST blockquote
+          %common.attributes;>
+
+<!ELEMENT attribution (%text;|author)*>
+<!ATTLIST attribution
+          %common.attributes;>
+
+<!ELEMENT epigraph (attribution?, para+)>
+<!ATTLIST epigraph
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Box Element(s)                                                        -->
+<!-- ===================================================================== -->
+
+<!ELEMENT box (supertitle?, title, subtitle?, info?, (%list;|%block;|
+               %setoff;|sect1|address|epigraph|source|bibliography|
+               qandaset)+)>
+<!ATTLIST box
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Exhibit Element(s)                                                    -->
+<!-- ===================================================================== -->
+
+<!ELEMENT exhibit (title, (%list;|%block;), caption?, source?)>
+<!ATTLIST exhibit
+          %common.attributes;
+          label       CDATA        #IMPLIED
+          pgwide      (0|1)        #IMPLIED
+          floatstyle  CDATA        #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Block Element(s)                                                      -->
+<!-- ===================================================================== -->
+
+<!ELEMENT para (%text;|%list;|figure|informalfigure|table|informaltable|equation|
+                informalequation|blockquote|mediaobject|literallayout|
+                exhibit|footnote)*>
+<!ATTLIST para
+          %common.attributes;>
+
+<!ELEMENT literallayout (%text;)*>
+<!ATTLIST literallayout
+          %common.attributes;
+          continuation      (continues|restarts)  #IMPLIED
+          linenumbering     (numbered|unnumbered) #IMPLIED
+          startinglinenumber NMTOKEN              #IMPLIED
+          language           CDATA                #IMPLIED
+          xml:space         (preserve)            #IMPLIED
+          class             (monospaced|normal)   #IMPLIED>
+
+<!ELEMENT footnote (para+)*>
+<!ATTLIST footnote
+          %common.attributes;
+          type    (numbered|unumbered) #REQUIRED
+          label    NMTOKEN             #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Inline Element(s)                                                     -->
+<!-- ===================================================================== -->
+
+<!ELEMENT latin (%text;)*>
+<!ATTLIST latin
+          %common.attributes;>
+
+<!ELEMENT refetitle (#PCDATA)*>
+<!ATTLIST refetitle
+          %common.attributes;>
+
+<!ELEMENT gene (%text;)*>
+<!ATTLIST gene
+          %common.attributes;>
+
+<!ELEMENT email (#PCDATA)*>
+<!ATTLIST email
+          %common.attributes;
+          %common.linking.attributes;>
+
+<!ELEMENT uri (#PCDATA)*>
+<!ATTLIST uri
+          %common.attributes;
+          %common.linking.attributes; 
+          type    CDATA                  #IMPLIED>
+
+<!ELEMENT abbrev (%text;)*>
+<!ATTLIST abbrev
+          %common.attributes;>
+
+<!ELEMENT acronym (%text;)*>
+<!ATTLIST acronym
+          %common.attributes;>
+
+<!ELEMENT emphasis (%text;)*>
+<!ATTLIST emphasis
+          %common.attributes;>
+
+<!ELEMENT subscript (%text;)*>
+<!ATTLIST subscript
+          %common.attributes;>
+
+<!ELEMENT superscript (%text;)*>
+<!ATTLIST superscript
+          %common.attributes;>
+
+<!ELEMENT query (%text;)*>
+<!ATTLIST query
+          %common.attributes;>
+
+<!ELEMENT linebreak EMPTY>
+
+
+<!-- ===================================================================== -->
+<!-- Theorem Element(s)                                                    -->
+<!-- ===================================================================== -->
+
+<!ELEMENT theorem (title?, (%list;|%block;|qandaset)+)>
+<!ATTLIST theorem
+          %common.attributes;
+          label       CDATA        #IMPLIED
+          floatstyle  CDATA        #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Definition Element(s)                                                 -->
+<!-- ===================================================================== -->
+
+<!ELEMENT definition (title?, (%list;|%block;|qandaset)+)>
+<!ATTLIST definition
+          %common.attributes;
+          label       CDATA        #IMPLIED
+          floatstyle  CDATA        #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Lemma Element(s)                                                      -->
+<!-- ===================================================================== -->
+
+<!ELEMENT lemma (title?, (%list;|%block;|qandaset)+)>
+<!ATTLIST lemma
+          %common.attributes;
+          label       CDATA        #IMPLIED
+          floatstyle  CDATA        #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- proof Element(s)                                                      -->
+<!-- ===================================================================== -->
+
+<!ELEMENT proof (title?, (%list;|%block;|qandaset)+)>
+<!ATTLIST proof
+          %common.attributes;
+          label       CDATA        #IMPLIED
+          floatstyle  CDATA        #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Remark Element(s)                                                     -->
+<!-- ===================================================================== -->
+
+<!ELEMENT remark (title?, (%list;|%block;|qandaset)+)>
+<!ATTLIST remark
+          %common.attributes;
+          label       CDATA        #IMPLIED
+          floatstyle  CDATA        #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Example Element(s)                                                    -->
+<!-- ===================================================================== -->
+
+<!ELEMENT example (title?, (%list;|%block;|qandaset)+, (caption)?)>
+<!ATTLIST example
+          %common.attributes;
+          label       CDATA        #IMPLIED
+          floatstyle  CDATA        #IMPLIED
+          width       NMTOKEN      #IMPLIED
+          pgwide      (0|1)        #IMPLIED>
+
+<!ELEMENT informalexample ((%list;|%block;|qandaset)+,(caption)?)>
+<!ATTLIST informalexample
+          %common.attributes;
+          floatstyle  CDATA        #IMPLIED
+          width       NMTOKEN      #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Linking Element(s)                                                    -->
+<!-- ===================================================================== -->
+
+<!ELEMENT footnoteref EMPTY>
+<!ATTLIST footnoteref
+          type (numbered|unumbered)      #REQUIRED
+          %common.attributes;
+	      %common.linking.attributes;>
+
+<!ELEMENT link (%text;)*>
+<!ATTLIST link
+          %common.attributes;
+          %common.linking.attributes; 
+          endterm    IDREF               #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Equations Element(s)                                                  -->
+<!-- ===================================================================== -->
+
+<!ELEMENT equation (alt|mediaobject)>
+<!ATTLIST equation
+          %common.attributes;
+          label        CDATA    #IMPLIED
+          pgwide       (0|1)    #IMPLIED
+          floatstyle   CDATA    #IMPLIED>
+
+<!ELEMENT informalequation (alt|mediaobject)>
+<!ATTLIST informalequation
+          %common.attributes;>
+
+<!ELEMENT inlineequation (alt|inlinemediaobject)>
+<!ATTLIST inlineequation
+          %common.attributes;>
+
+<!ELEMENT alt (#PCDATA)*>
+<!ATTLIST alt
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Sidebar/Marginal Element(s)                                           -->
+<!-- ===================================================================== -->
+
+<!ELEMENT sidebar (title?, (%list;|%block;)+)>
+<!ATTLIST sidebar
+          %common.attributes;>
+
+<!ELEMENT caution (title?, (%list;|%block;)*)>
+<!ATTLIST caution
+          label	 CDATA    #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT important (title?,(%list;|%block;)*)>
+<!ATTLIST important
+          label	 CDATA    #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT note (title?, (%list;|%block;)+)>
+<!ATTLIST note
+          label	 CDATA    #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT tip (title?, (%list;|%block;)+)>
+<!ATTLIST tip
+          label	 CDATA    #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT warning (title?, (%list;|%block;)+)>
+<!ATTLIST warning
+          label	 CDATA    #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT source (%text;)*>
+<!ATTLIST source
+          %common.attributes;>
+
+<!ELEMENT credit (%text;)*>
+<!ATTLIST credit
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- List of Keyterms Element(s)                                           -->
+<!-- ===================================================================== -->
+
+<!ELEMENT listofkeyterms (title, subtitle?, (para | keyterms)+)>
+<!ATTLIST listofkeyterms
+          %common.attributes;>
+
+<!ELEMENT keyterms (title?, (para|keyterm)+)>
+<!ATTLIST keyterms
+          %common.attributes;>
+
+<!ELEMENT keyterm (%text;)*>
+<!ATTLIST keyterm
+          %common.attributes;
+          %common.linking.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Question and Answer Element(s)                                        -->
+<!-- ===================================================================== -->
+
+<!ELEMENT qandaset (title?, subtitle?, (%list;|%block;|sect1)*, 
+                    (qandadiv|qandaentry)+)>
+<!ATTLIST qandaset
+          %common.attributes;
+          label	       CDATA               #IMPLIED
+          defaultlabel (none|number|qanda) #IMPLIED>
+
+<!ELEMENT qandadiv (title?, (%list;|%block;|%setoff;)*, 
+                    ((qandadiv)+|(qandaentry)+))>
+<!ATTLIST qandadiv
+          %common.attributes;>
+
+<!ELEMENT qandaentry (title?, question, answer*)>
+<!ATTLIST qandaentry
+          type      (long|short|tandf|blank
+                     |mchoice|matching|cthink
+                     |sdrill|labeling|cw|other) #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT question (label?, (%list;|%block;|qitem|legend|choice)+)>
+<!ATTLIST question
+          %common.attributes;
+          %common.linking.attributes;>
+
+<!ELEMENT answer (label?, (%list;|%block;)+)>
+<!ATTLIST answer
+          %common.attributes;>
+
+<!ELEMENT label (#PCDATA)*>
+<!ATTLIST label
+          %common.attributes;>
+
+<!ELEMENT choice (%text;)*>
+<!ATTLIST choice
+          num    CDATA   #IMPLIED 
+          %common.attributes;>
+
+<!ELEMENT legend (%text;)*>
+<!ATTLIST legend
+          %common.attributes;>
+
+<!ELEMENT instruction (%text;)*>
+<!ATTLIST instruction
+          %common.attributes;>
+
+<!ELEMENT qitem (%text;|%list;|%block;|qitem)*>
+<!ATTLIST qitem
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Back Matter Element(s)                                                -->
+<!-- ===================================================================== -->
+
+<!ELEMENT summary (title?, subtitle?, (%list;|%block;|%setoff;|bibliography)*)>
+<!ATTLIST summary
+          label	 CDATA                   #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT colophon (title?, (%list;|%block;)+)>
+<!ATTLIST colophon
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Bibliography Element(s)                                               -->
+<!-- ===================================================================== -->
+
+<!ELEMENT bibliography (title?, ((bibliodiv)+|(biblioentry|bibliomixed)+))>
+<!ATTLIST bibliography
+          type    (numbered|namedate)    #REQUIRED
+          %common.attributes;>
+
+<!ELEMENT bibliodiv (title?, (biblioentry|bibliomixed)+)>
+<!ATTLIST bibliodiv
+          %common.attributes;>
+
+<!ELEMENT biblioentry (authorgroup|collab|editor|date|citetitle|title|
+                       volumenum|issuenum|pagenums|edition|address|
+                       publishername|doi|uri|confgroup|biblioset|
+                       bibliomisc)+>
+<!ATTLIST biblioentry
+          %common.attributes;>
+
+<!ELEMENT bibliomixed (%text;|authorgroup|collab|editor|date|citetitle|
+                       title|volumenum|issuenum|pagenums|edition|address|
+                       publishername|doi|confgroup|biblioset|bibliomisc)*>
+<!ATTLIST bibliomixed
+          %common.attributes;>
+
+<!ELEMENT biblioset (%text;|authorgroup|collab|editor|date|citetitle|title|
+                     volumenum|issuenum|pagenums|edition|address|
+                     publishername|doi|confgroup|biblioset|bibliomisc)*>
+<!ATTLIST biblioset
+          %common.attributes;
+          relation    CDATA              #IMPLIED>
+
+<!ELEMENT contributors (author|editor|contrib)+>
+<!ATTLIST contributors
+          %common.attributes;>
+
+<!ELEMENT authorgroup (#PCDATA|author|editor)*>
+<!ATTLIST authorgroup
+          %common.attributes;>
+
+<!ELEMENT author (#PCDATA|honorific|firstname|surname|lineage|othername|degree)*>
+<!ATTLIST author
+          %common.attributes;
+          %common.linking.attributes;>
+
+<!ELEMENT editor (#PCDATA|honorific|firstname|surname|lineage|othername)*>
+<!ATTLIST editor
+          %common.attributes;
+          %common.linking.attributes;>
+
+<!ELEMENT collab (%text;)*>
+<!ATTLIST collab
+          %common.attributes;
+          %common.linking.attributes;>
+
+<!ELEMENT contrib (%text;|honorific|firstname|surname|lineage|othername)*>
+<!ATTLIST contrib
+          %common.attributes;
+          %common.linking.attributes;>
+
+<!ELEMENT honorific (#PCDATA)*>
+<!ATTLIST honorific
+          %common.attributes;>
+
+<!ELEMENT firstname (#PCDATA)*>
+<!ATTLIST firstname
+          %common.attributes;>
+
+<!ELEMENT surname (#PCDATA)*>
+<!ATTLIST surname
+          %common.attributes;>
+
+<!ELEMENT lineage (#PCDATA)*>
+<!ATTLIST lineage
+          %common.attributes;>
+
+<!ELEMENT degree (#PCDATA)*>
+<!ATTLIST degree
+          %common.attributes;>
+
+<!ELEMENT othername (#PCDATA)*>
+<!ATTLIST othername
+          %common.attributes;>
+
+<!ELEMENT citetitle (%text;)*>
+<!ATTLIST citetitle
+          %common.attributes;
+          pubwork  (article|book|cdrom|series|
+                    chapter|journal|document)     #IMPLIED>
+
+<!ELEMENT date (%text;)*>
+<!ATTLIST date
+          %common.attributes;>
+
+<!ELEMENT volumenum (#PCDATA)*>
+<!ATTLIST volumenum
+          %common.attributes;>
+
+<!ELEMENT issuenum (#PCDATA)*>
+<!ATTLIST issuenum
+          %common.attributes;>
+
+<!ELEMENT pagenums (%text;)*>
+<!ATTLIST pagenums
+          %common.attributes;>
+
+<!ELEMENT edition (#PCDATA)*>
+<!ATTLIST edition
+          %common.attributes;>
+
+<!ELEMENT publishername (#PCDATA)*>
+<!ATTLIST publishername
+          %common.attributes;>
+
+<!ELEMENT doi (#PCDATA)*>
+<!ATTLIST doi
+          %common.attributes;>
+
+<!ELEMENT confgroup (confdates|conftitle|confnum|confsponsor|address)*>
+<!ATTLIST confgroup
+          %common.attributes;>
+
+<!ELEMENT confdates (#PCDATA)*>
+<!ATTLIST confdates
+          %common.attributes;>
+
+<!ELEMENT conftitle (%text;)*>
+<!ATTLIST conftitle
+          %common.attributes;>
+
+<!ELEMENT confnum (%text;)*>
+<!ATTLIST confnum
+          %common.attributes;>
+
+<!ELEMENT confsponsor (%text;)*>
+<!ATTLIST confsponsor
+          %common.attributes;>
+
+<!ELEMENT bibliomisc (%text;)*>
+<!ATTLIST bibliomisc
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Appendix Element(s)                                                   -->
+<!-- ===================================================================== -->
+
+<!ELEMENT appendix (title?, subtitle?, (%list;|%block;|%setoff;|sect1|
+                    address|epigraph|glossary|qandaset|bibliography|
+                    index|toc)*)>
+<!ATTLIST appendix
+          label	 CDATA                   #IMPLIED
+          %common.attributes;>
+
+
+<!-- ===================================================================== -->
+<!-- Glossary Element(s)                                                   -->
+<!-- ===================================================================== -->
+
+<!ELEMENT glossary ((title?, subtitle?), (%list;|%block;|%setoff;|address|
+                    epigraph|qandaset)*, ((glossdiv)*|(glossentry)*))>
+<!ATTLIST glossary
+          label	 CDATA    #IMPLIED
+          %common.attributes;>
+
+<!ELEMENT glossdiv (title?, (%list;|%block;)*,(glossentry)+)>
+<!ATTLIST glossdiv
+          %common.attributes;>
+
+<!ELEMENT glossentry (glossterm, (glosssee|glossdef+))>
+<!ATTLIST glossentry
+          %common.attributes;
+          sortas    CDATA                #IMPLIED>
+
+<!ELEMENT glossterm (%text;)*>
+<!ATTLIST glossterm
+          %common.attributes;
+          baseform    CDATA              #IMPLIED>
+
+<!ELEMENT glossdef (para+, glossseealso*)>
+<!ATTLIST glossdef
+          %common.attributes;
+          subject    CDATA               #IMPLIED>
+
+<!ELEMENT glosssee (%text;)*>
+<!ATTLIST glosssee
+          %common.attributes;
+          otherterm    IDREF             #IMPLIED>
+
+<!ELEMENT glossseealso (%text;)*>
+<!ATTLIST glossseealso
+          %common.attributes;
+          otherterm    IDREF             #IMPLIED>
+
+
+<!-- ===================================================================== -->
+<!-- Index Element(s)                                                      -->
+<!-- ===================================================================== -->
+
+<!ELEMENT index (title?, subtitle?, ((indexdiv)*|(indexentry)*))>
+<!ATTLIST index
+          %common.attributes;
+          label    CDATA                 #IMPLIED
+          type     CDATA                 #IMPLIED>
+
+<!ELEMENT indexdiv (title?, subtitle?, (indexentry+))>
+<!ATTLIST indexdiv
+          %common.attributes;>
+
+<!ELEMENT indexentry (primaryie, (seeie|seealsoie)*, ((secondaryie, 
+                      (seeie|seealsoie|tertiaryie)*))*)>
+<!ATTLIST indexentry
+          %common.attributes;>
+
+<!ELEMENT primaryie (%text;)*>
+<!ATTLIST primaryie
+          %common.attributes;
+          linkend    IDREF               #IMPLIED>
+
+<!ELEMENT secondaryie (%text;)*>
+<!ATTLIST secondaryie
+          %common.attributes;
+          linkend    IDREF               #IMPLIED>
+
+<!ELEMENT tertiaryie (%text;)*>
+<!ATTLIST tertiaryie
+          %common.attributes;
+          linkend    IDREF               #IMPLIED>
+
+<!ELEMENT seeie (%text;)*>
+<!ATTLIST seeie
+          %common.attributes;
+          linkend    IDREF               #IMPLIED>
+
+<!ELEMENT seealsoie (%text;)*>
+<!ATTLIST seealsoie
+          %common.attributes;
+          linkend    IDREF               #IMPLIED>
+
+<!ELEMENT indexterm (%text;)*>
+<!ATTLIST indexterm
+          %common.attributes;>
+
+<!ENTITY % drug.ent PUBLIC "-//JandBLearning// DTD //EN" "drug.ent"              >
+%drug.ent;

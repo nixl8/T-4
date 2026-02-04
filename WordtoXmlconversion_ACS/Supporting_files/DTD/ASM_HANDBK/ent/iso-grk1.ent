@@ -1,0 +1,70 @@
+
+<!--
+     File isogrk1.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+<!ENTITY Agr              "AMP#x00391;" ><!--=capital Alpha, Greek -->
+<!ENTITY agr              "AMP#x003B1;" ><!--=small alpha, Greek -->
+<!ENTITY Bgr              "AMP#x00392;" ><!--=capital Beta, Greek -->
+<!ENTITY bgr              "AMP#x003B2;" ><!--=small beta, Greek -->
+<!ENTITY Dgr              "AMP#x00394;" ><!--=capital Delta, Greek -->
+<!ENTITY dgr              "AMP#x003B4;" ><!--=small delta, Greek -->
+<!ENTITY EEgr             "AMP#x00397;" ><!--=capital Eta, Greek -->
+<!ENTITY eegr             "AMP#x003B7;" ><!--=small eta, Greek -->
+<!ENTITY Egr              "AMP#x00395;" ><!--=capital Epsilon, Greek -->
+<!ENTITY egr              "AMP#x003B5;" ><!--=small epsilon, Greek -->
+<!ENTITY Ggr              "AMP#x00393;" ><!--=capital Gamma, Greek -->
+<!ENTITY ggr              "AMP#x003B3;" ><!--=small gamma, Greek -->
+<!ENTITY Igr              "AMP#x00399;" ><!--=capital Iota, Greek -->
+<!ENTITY igr              "AMP#x003B9;" ><!--=small iota, Greek -->
+<!ENTITY Kgr              "AMP#x0039A;" ><!--=capital Kappa, Greek -->
+<!ENTITY kgr              "AMP#x003BA;" ><!--=small kappa, Greek -->
+<!ENTITY KHgr             "AMP#x003A7;" ><!--=capital Chi, Greek -->
+<!ENTITY khgr             "AMP#x003C7;" ><!--=small chi, Greek -->
+<!ENTITY Lgr              "AMP#x0039B;" ><!--=capital Lambda, Greek -->
+<!ENTITY lgr              "AMP#x003BB;" ><!--=small lambda, Greek -->
+<!ENTITY Mgr              "AMP#x0039C;" ><!--=capital Mu, Greek -->
+<!ENTITY mgr              "AMP#x003BC;" ><!--=small mu, Greek -->
+<!ENTITY Ngr              "AMP#x0039D;" ><!--=capital Nu, Greek -->
+<!ENTITY ngr              "AMP#x003BD;" ><!--=small nu, Greek -->
+<!ENTITY Ogr              "AMP#x0039F;" ><!--=capital Omicron, Greek -->
+<!ENTITY ogr              "AMP#x003BF;" ><!--=small omicron, Greek -->
+<!ENTITY OHgr             "AMP#x003A9;" ><!--=capital Omega, Greek -->
+<!ENTITY ohgr             "AMP#x003C9;" ><!--=small omega, Greek -->
+<!ENTITY Pgr              "AMP#x003A0;" ><!--=capital Pi, Greek -->
+<!ENTITY pgr              "AMP#x003C0;" ><!--=small pi, Greek -->
+<!ENTITY PHgr             "AMP#x003A6;" ><!--=capital Phi, Greek -->
+<!ENTITY phgr             "AMP#x003C6;" ><!--=small phi, Greek -->
+<!ENTITY PSgr             "AMP#x003A8;" ><!--=capital Psi, Greek -->
+<!ENTITY psgr             "AMP#x003C8;" ><!--=small psi, Greek -->
+<!ENTITY Rgr              "AMP#x003A1;" ><!--=capital Rho, Greek -->
+<!ENTITY rgr              "AMP#x003C1;" ><!--=small rho, Greek -->
+<!ENTITY sfgr             "AMP#x003C2;" ><!--=final small sigma, Greek -->
+<!ENTITY Sgr              "AMP#x003A3;" ><!--=capital Sigma, Greek -->
+<!ENTITY sgr              "AMP#x003C3;" ><!--=small sigma, Greek -->
+<!ENTITY Tgr              "AMP#x003A4;" ><!--=capital Tau, Greek -->
+<!ENTITY tgr              "AMP#x003C4;" ><!--=small tau, Greek -->
+<!ENTITY THgr             "AMP#x00398;" ><!--=capital Theta, Greek -->
+<!ENTITY thgr             "AMP#x003B8;" ><!--=small theta, Greek -->
+<!ENTITY Ugr              "AMP#x003A5;" ><!--=capital Upsilon, Greek -->
+<!ENTITY ugr              "AMP#x003C5;" ><!--=small upsilon, Greek -->
+<!ENTITY Xgr              "AMP#x0039E;" ><!--=capital Xi, Greek -->
+<!ENTITY xgr              "AMP#x003BE;" ><!--=small xi, Greek -->
+<!ENTITY Zgr              "AMP#x00396;" ><!--=capital Zeta, Greek -->
+<!ENTITY zgr              "AMP#x003B6;" ><!--=small zeta, Greek -->

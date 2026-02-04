@@ -1,0 +1,206 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Link to Previous Version</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;previous&gt;</h1>
+         <h1 class="elementname">Link to Previous Version</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Description of the changes made in this component (section, table, or other component
+            of a
+            document) in a Living Document or documents that are being amended (additions and
+            corrections). The
+            "<tt>prev-</tt>" attributes are used to point to the other
+            (previous) document, the original that is being updated or corrected. The attribute
+            <a href="n-hni0.html"><span class="attrtag">prev-doi</span></a> gives the DOI of the whole document (more persistent than
+            a URI). The attribute <a href="n-46i0.html"><span class="attrtag">prev-loc</span></a> gives one or more
+            <tt>ID</tt>s from the content of the other document.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Empty</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-hni0.html"><span class="attrtag">prev-doi</span></a> <a href="n-hni0.html"><span class="attrname">DOI of Previous Version</span></a></h5>
+         <h5 class="header"><a href="n-46i0.html"><span class="attrtag">prev-loc</span></a> <a href="n-46i0.html"><span class="attrname">Location with Previous Version</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT previous EMPTY &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">This is an EMPTY element</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-g720.html"><span class="elementtag">&lt;add-correct&gt;</span></a> <a href="n-g720.html"><span class="elementname">Addition/Correction</span></a>; <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a> <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Examples</h2>
+         <div class="taggedex">
+            <h3 class="header">Example 1</h3>
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/jp0404854&lt;/doi&gt;
+&lt;document-title&gt;Correction to "New Metal-N-H System Composed of Mg(NH2)2 and LiH 
+for Hydrogen Storage"
+&lt;/document-title&gt;
+&lt;history&gt;
+&lt;date-group&gt;&lt;date date-type="asap"&gt;
+&lt;day&gt;27&lt;/day&gt;&lt;month&gt;07&lt;/month&gt;&lt;year&gt;2004&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Published on Web 07/27/2004&lt;/display-date&gt;&lt;/date-group&gt;&lt;/history&gt;
+&lt;add-correct&gt;
+<strong><span class="focus">&lt;previous prev-doi="10.1021/jp048002j"/&gt;</span></strong>
+&lt;change-desc&gt;&lt;p&gt;Page 8763. When this Article was published on the Web on 6/9/2004 
+(ASAP) and in the July 1 issue (Vol.108, No. 26), author Haiyan Leng was 
+incorrectly identified as "Haiyan Y. Leng". &lt;/p&gt;
+&lt;/change-desc&gt;
+&lt;/add-correct&gt;
+&lt;/document-meta&gt;...
+</pre>
+         </div>
+         <div class="taggedex">
+            <h3 class="header">Example 2</h3>
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;!-- This is a ficticious sample, based on 10.1021/ma010512d, cast as if it 
+were a living document. THIS IS NOT A REAL ACS DOCUMENT! --&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ma&lt;/journal-id&gt;
+&lt;abbrev-journal-title&gt;Macromolecules&lt;/abbrev-journal-title&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;ACS&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/ma010512d&lt;/doi&gt;
+&lt;document-title&gt;Update of "Controlled Radical Polymerization of Methyl 
+Methacrylate Mediated by 4-Methoxypyridine-N-oxide"&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;history&gt;
+&lt;date-group&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;26&lt;/day&gt;&lt;month&gt;3&lt;/month&gt;&lt;year&gt;2001&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Received March 26, 2001&lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;date-group&gt;
+&lt;date date-type="rev-recd"&gt;&lt;day&gt;12&lt;/day&gt;&lt;month&gt;6&lt;/month&gt;&lt;year&gt;2110&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Revised Manuscript Received June 12, 2001&lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;date-group&gt;
+&lt;date&gt;&lt;day&gt;12&lt;/day&gt;&lt;month&gt;7&lt;/month&gt;&lt;year&gt;2001&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Web Release Date: July 12, 2001 &lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;/history&gt;
+&lt;live-change&gt;
+<strong><span class="focus">&lt;previous prev-doi="10.1021/ma980598j"/&gt;</span></strong>
+&lt;change-desc&gt;&lt;p&gt;Revised based on feedback received after publication. Changes include: 
+&lt;list&gt;
+&lt;list-item&gt;&lt;p&gt;Introduction revised to describe reasons for changes&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;Experimental Section revised to describe sources of reagents and ...&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;Results and Discussion section revised ...&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;Acknowledgements added to recognize ....&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;Additional References section added&lt;/p&gt;&lt;/list-item&gt;
+&lt;/list&gt;
+&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;
+&lt;/document-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1"&gt;
+&lt;head&gt;Inroduction&lt;/head&gt;
+&lt;sec-meta&gt;
+&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec1"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Revised introduction to describe reason for updated article.&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;
+&lt;/sec-meta&gt;
+&lt;p&gt;In previous paper,&lt;bibref rid="refb-1"/&gt; oral presentations, and 
+patent,&lt;bibref rid="refb-2"/&gt; 4-methoxypyridine-N-oxide (4-MPNO) 
+was shown ...&lt;/p&gt;
+&lt;/sec&gt;
+&lt;sec id="sec2"&gt;
+&lt;head&gt;Experimental Section&lt;/head&gt;
+&lt;sec-meta&gt;
+&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec2"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Modified approach described ...&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;
+&lt;/sec-meta&gt;
+&lt;sec id="sec2.1"&gt;&lt;label&gt;a. &lt;/label&gt;
+&lt;head&gt;Materials.&lt;/head&gt;
+&lt;sec-meta&gt;
+&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec2.1"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Material preparation modified&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;
+&lt;/sec-meta&gt;
+&lt;p&gt; 4-Methoxypyridine-N-oxide (4-MPNO) was purchased from ...&lt;/p&gt;
+&lt;/sec&gt;
+&lt;sec id="sec2.2"&gt;&lt;label&gt;b. &lt;/label&gt;
+&lt;head&gt;Polymerization. &lt;/head&gt;
+&lt;sec-meta&gt;
+&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec2.2"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Methodology clarified&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;
+&lt;/sec-meta&gt;
+&lt;p&gt;0.022 g of FeSO&lt;sub&gt;4&lt;/sub&gt; (0.08 mmol) and 0.0119 g of 4-MPNO (0.08 mmol) 
+were added to ...&lt;/p&gt;
+&lt;/sec&gt;
+&lt;/sec&gt;
+&lt;sec id="sec3"&gt;
+&lt;head&gt;Conclusions&lt;/head&gt;
+&lt;sec-meta&gt;
+&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec8"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Conclusions revised based on new methodology&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;
+&lt;/sec-meta&gt;
+&lt;p&gt;It is now clear that only sodium nitrite and not ...&lt;/p&gt;
+&lt;/sec&gt;
+&lt;/body&gt;
+&lt;back&gt;
+&lt;ref-list&gt;
+&lt;title&gt;Additional References&lt;/title&gt;
+&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Additional Reflist, to hold added citations&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;
+&lt;ref id="refb-1"&gt;
+&lt;acs-no-titles&gt;...&lt;/acs-no-titles&gt;
+&lt;/ref&gt;
+&lt;ref id="refb-2"&gt;&lt;acs-no-titles&gt;...&lt;/acs-no-titles&gt;
+&lt;/ref&gt;
+&lt;/ref-list&gt;&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

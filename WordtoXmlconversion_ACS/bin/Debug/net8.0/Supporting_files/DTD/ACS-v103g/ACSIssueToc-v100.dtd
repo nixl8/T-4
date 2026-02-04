@@ -1,0 +1,388 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Issue TOC DTD     							   -->
+<!--  VERSION:   1.00   Rev E                                      -->
+<!--  DATE:      October 2011                                      -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Issue TOC DTD v1.00 20110201//EN"
+Delivered as file "ACSIssueToc-v100.dtd"            -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Issue TOC DTD (from the ACS DTD Suite)        -->
+<!--                                                               -->
+<!-- PURPOSE:    DTD for making XML for an issue TOC.              -->
+<!--             See ACSJournal.dtd for more details.              -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+                -->
+ 
+<!-- ============================================================= -->
+<!--                    ACS NAMESPACE                              -->
+<!--                    Declaration for the ACS namespace          -->
+<!-- ============================================================= -->
+
+<!ENTITY % acs-namespace-prefx-setup.mod
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite ACS NS Setup v1.03 20100329//EN"
+"acs-ent/acs-namespace-prefx-setup.mod"                                     >
+%acs-namespace-prefx-setup.mod; 
+ 
+<!-- ============================================================= -->
+<!--                    MODULES OF MODULES INVOKED                 -->
+<!-- ============================================================= -->
+
+
+<!--                    MODULE TO NAME DTD-SPECIFIC MODULES        -->
+<!--                    Names all DTD-specific external modules    -->
+<!ENTITY % ACSIssue-modules.ent 
+                        PUBLIC
+"-//ACS//DTD ACS Issue DTD-Specific Modules v1.00 20110215//EN"
+"acs-ent/ACSIssue-modules.ent"                                  >
+%ACSIssue-modules.ent;
+%ACSJournal-modules.ent;
+
+
+
+<!--                    MODULE TO NAME THE MODULES                 -->
+<!--                    Declares all the external modules that are  
+                        part of the modular ACS XML DTD Suite. Thus 
+                        this module does NOT declare 
+                          - itself
+                          - the journal-;specific module-of-modules; 
+                          - or the journal-DTD-specific class, mix,
+                            or model over-ride modules. 
+                        These modules are declared in the journal-DTD
+                        -specific module of modules.
+                           Since this module declares but does not
+                        invoke modules, this DTD invokes the modules
+                        it uses by referencing the external 
+                        Parameter Entities that are defined in the 
+                        Module of Modules. To include a set of 
+                        elements (such as all the lists or the 
+                        linking elements) the Module of Modules  
+                        defines the external Parameter Entities for
+                        the module(s) that contain the lists or links
+                        declarations and then the DTD references that 
+                        entity.                                    -->
+<!ENTITY % modules.ent  PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Module of Modules v1.03g 20220314//EN"
+"acs-ent/modules-1-3a.ent"                                                        >
+%modules.ent;
+
+
+<!-- ============================================================= -->
+<!--                    CUSTOMIZATION MODULES INVOKED              -->
+<!--                    Note: These modules must be called after   -->
+<!--                    all Module of Modules but before any other -->
+<!--                    modules. Unlike any other grouping, order  -->
+<!--                    of these modules matters.                  -->
+<!-- ============================================================= -->
+
+
+<!--                    DTD-SPECIFIC CLASS CUSTOMIZATIONS MODULE   -->
+<!--                    Names the module that holds the DTD-specific
+                        class definitions for the ACS Journal DTD
+                        that will over-ride classes in the ACS Suite.
+                        (Defined in %ACSJournal-modules.ent;)      -->
+%ACSJournal-classes-production.ent;
+%ACSJournal-classes.ent;
+
+
+<!--                    DEFAULT ELEMENT CLASSES MODULE             -->
+<!--                    Names the module that holds the standard
+                        class definitions for the ACS XML DTD Suite-->
+%default-classes.ent;
+
+
+<!--                    DTD-SPECIFIC MIX CUSTOMIZATIONS MODULE     -->
+<!--                    Set up the Parameter Entities and element
+                        class definitions that will be used to
+                        over-ride some element mixes in this DTD.
+                        (Defined in %ACSJournal-modules.ent;)      -->
+%ACSJournal-mixes.ent;
+
+
+<!--                    DEFAULT MIX CUSTOMIZATIONS MODULE          -->
+<!--                    Names the module that holds the standard
+                        mix definitions for the ACS XML DTD Suite. -->
+%default-mixes.ent;
+
+
+<!ENTITY % info-types  "special-section     |    
+                        msc-type  |
+                        msc-subtype"                             >
+
+<!ENTITY % sec-opt-title-model
+                        "((%label.class;)?, head?, 
+                         (((%sec.class;)*) | (article-stub*)) )"    >   
+                         
+<!ENTITY % cover-desc-model "(#PCDATA %simple-phrase; | p)*" >
+
+
+
+<!--                    RELATED DOCUMENT TYPES                     -->
+<!--                    Information classing attribute values for 
+                        the "related-document-type" attribute, used,
+                        to indicate the type of related document
+                        involved                                   -->
+%related-document-types.ent;
+
+
+<!--                    AUTOMATED NUMBERING                        -->
+<!--                    Attributes which indicate whether automated
+                        numbering should occur within a document 
+                        and which structures should have generated
+                        numbers                                    -->
+%auto-number.ent;
+
+
+<!--                    DTD-SPECIFIC MODELS/ATTRIBUTES CUSTOMIZATIONS 
+                        MODULE                                     -->
+<!--                    Names the module that holds the over-rides
+                        of content models, attribute lists, elements
+                        lists to be used in content models, and
+                        attribute values. These are DTD-specific.
+                        (Defined in %ACSJournal-modules.ent;)      -->
+%ACSIssue-modules.ent;
+%ACSJournal-models-layout.ent;
+%ACSJournal-models-production.ent;
+%ACSJournal-models.ent;
+
+
+
+
+
+<!-- ============================================================= -->
+<!--                    COMMON (SHARED) ELEMENTS MODULE INVOKED    -->
+<!-- ============================================================= -->
+
+
+<!--                    COMMON (SHARED) DECLARATIONS               -->
+<!--                    Declarations for elements, attributes, 
+                        entities, and Notations that are shared by
+                        more than one class module. Note: Must be 
+                        called before any of the class modules.    -->
+
+%common.ent;
+
+ 
+<!-- ============================================================= -->
+<!--                    ACS DTD SUITE CLASS ELEMENTS (alpha order) -->
+<!-- ============================================================= -->
+
+
+<!--                    DOCUMENT METADATA ELEMENTS                 -->
+%docmeta.ent;
+
+
+<!--                    BACK MATTER ELEMENTS                       -->
+%backmatter.ent;
+
+
+<!--                    DISPLAY (GRAPHICAL) ELEMENTS               -->
+%display.ent;
+
+
+<!--                    FORMATTING ELEMENT CLASSES                 -->
+<!--                    Elements that change rendition/display.    -->
+%format.ent;
+
+
+<!--                    LINK CLASS ELEMENTS                        -->
+%link.ent;
+
+
+<!--                    LIST CLASS ELEMENTS                        -->
+%list.ent;
+
+
+<!--                    MATH ELEMENTS                              -->
+%math.ent;
+
+
+<!--                    PARAGRAPH-LEVEL ELEMENTS                   -->
+%para.ent;
+
+
+<!--                    PHRASE-LEVEL ELEMENTS                      -->
+%phrase.ent;
+
+
+<!--                    BIBLIOGRAPHIC REFERENCE (CITATION) 
+                        CLASS ELEMENTS                             -->
+%references.ent;
+
+
+<!--                    SECTION ELEMENTS                           -->
+%section.ent;
+
+ 
+<!-- ============================================================= -->
+<!--                    THE REST OF THE EXTERNAL MODULES INVOKED   -->
+<!-- ============================================================= -->
+
+
+<!--                    MATHML SETUP MODULE                        -->
+<!--                    Invoke the MathML modules                  -->
+%mathmlsetup.ent;                                            
+
+
+<!--                    OASIS CALS TABLE SETUP MODULE              -->
+<!--                    Set up the necessary Parameter Entity values
+                        and then invoke OASIS EXCHANGE module      -->
+%oasis-tablesetup.ent;
+
+
+<!--                    SPECIAL CHARACTERS DECLARATIONS            -->
+<!--                    Standard XML special character entities 
+                        used in this DTD                           -->
+%xmlspecchars.ent;   
+
+
+<!--                    CUSTOM SPECIAL CHARACTERS DECLARATIONS     -->
+<!--                    Custom special character entities created 
+                        specifically for use in this DTD Suite     -->
+%chars.ent;
+
+
+<!--                    NOTATION DECLARATIONS MODULE               -->
+%notat.ent;
+
+
+<!-- ============================================================= -->
+<!--                    Model Overrides                            -->
+<!-- ============================================================= -->
+
+
+
+<!ENTITY % body-model
+                        "((%sec.class;)* )"                      >
+                        
+
+<!ENTITY % body-model   "((%para-level;)*, (%sec.class;)*)"       > 
+
+<!-- ============================================================= -->
+<!--                    JOURNAL DTD SPECIFIC MODULES               -->
+<!-- ============================================================= -->
+
+
+<!--                    JOURNAL METADATA ELEMENTS                  -->
+<!--                    Journal-level (as opposed to document-level
+                        or issue-level metadata, for example the
+                        abbreviated journal title                  -->
+%journalmeta.ent;
+
+
+<!--                    JOURNAL PROCESSING-METADATA ELEMENTS       -->
+<!--                    Processing metadata elements used on the
+                        journal model in the journal DTD           -->
+%journal-processing.ent;
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE LISTS     -->
+<!-- ============================================================= -->
+
+
+<!--                    DTD VERSION                                -->
+<!--                    What version of this DTD was used to make
+                        the document instance under consideration.
+                        Note that this is a fixed value that should
+                        change every time the DTD changes versions or
+                        revisions.                                 -->
+<!ENTITY % dtd-version   
+            "dtd-version      (1.00)       '1.00' " >
+<!ENTITY % dtd-revision   
+            "dtd-revision     (a|e)          'e' " >
+
+
+<!-- ============================================================= -->
+<!--                    Main models                                -->
+<!-- ============================================================= -->
+
+<!ENTITY % issue-toc-model
+                        "((metadata) | (metadata, body))"     >
+<!ENTITY % issue-toc-atts  
+                        "             %dtd-version;                              
+             %dtd-revision;                              
+             xml:lang   NMTOKEN                            'EN'     
+			 %ACS.xmlns.attrib;
+             %MATHML.xmlns.attrib;
+             xmlns:xlink
+                        CDATA   #FIXED 'http://www.w3.org/1999/xlink'
+             xmlns:xsi  CDATA   
+                 #FIXED 'http://www.w3.org/2001/XMLSchema-instance' "          >
+                        
+<!ENTITY % metadata-model  
+                        "(journal-meta, issue-meta)"                >
+
+<!ENTITY % issue-meta-model  
+                        "(pub-date, volume, issue?, (fpage, lpage?), toc-fpage?, permissions, cover-meta?,
+                          special-issue?, contrib-group*, meta-page-graphic*, processing-alerts?)"                >
+
+
+
+<!ENTITY % cover-meta-model  
+                        "(graphic?, cover-desc?, issue-cover-date)"                >
+
+<!ENTITY % issue-cover-date-model 
+                        "(date, string-date?)" >
+
+<!ENTITY % article-stub-model  
+                        "(document-meta, processing-meta?)"                >
+<!ENTITY % article-stub-atts  
+                        "src-id   CDATA   #IMPLIED"                >
+                        
+<!ENTITY % toc-fpage-atts 
+                        "prefix             CDATA     #IMPLIED
+                         suffix             CDATA     #IMPLIED
+                         numbering-style    (arabic)  'arabic'">
+                        
+
+
+<!-- ============================================================= -->
+<!--                    Main declarations                          -->
+<!-- ============================================================= -->
+<!-- **** new **** -->
+<!ELEMENT  issue-toc %issue-toc-model; >
+<!ATTLIST  issue-toc %issue-toc-atts; >
+
+<!ELEMENT  issue-meta %issue-meta-model; >
+<!ELEMENT  cover-meta %cover-meta-model; >
+<!ELEMENT  article-stub %article-stub-model; >
+<!ATTLIST  article-stub %article-stub-atts; >
+
+
+<!ELEMENT  metadata     %metadata-model;                             > 
+
+<!ELEMENT  body         %body-model;                                 >
+<!ATTLIST  body         %auto-numbering-atts;                        >
+
+<!ELEMENT  issue-cover-date  %issue-cover-date-model; >
+  
+<!ELEMENT  string-date  (#PCDATA)  >
+<!ELEMENT  toc-fpage  (#PCDATA)  >
+<!ATTLIST  toc-fpage  %toc-fpage-atts; >
+
+<!-- ============================================================= -->
+<!--                    Attribut List Extensions                   -->
+<!-- ============================================================= -->
+
+<!ATTLIST sec 
+                code   CDATA    #IMPLIED        >
+
+<!-- ================== End ACS JOURNAL DTD ====================== -->

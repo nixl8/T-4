@@ -1,0 +1,105 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: ISSN</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;issn&gt;</h1>
+         <h1 class="elementname">ISSN</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">International Standard Serial Number for all publication types</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">There are several styles of ISSN: the print ISSN, the electronic ISSN (sometimes called
+            an
+            ESSN), and the media neutral ISSN. The <a href="n-cbr0.html"><span class="attrtag">issn-type</span></a>
+            attribute distinguishes between them.</p>
+         <p class="para">Source: Added pre-edit from rt_journal table stored in DOTS</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Delivery: The issn-type attribute for this needs to be set to "print" or "electronic".</p>
+         
+         <p class="para">SupraValidation: issn and journal-id must be consistent.</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-c560.html"><span class="attrtag">added-from</span></a> <a href="n-c560.html"><span class="attrname">Added From</span></a></h5>
+         <h5 class="header"><a href="n-cbr0.html"><span class="attrtag">issn-type</span></a> <a href="n-cbr0.html"><span class="attrname">Type of ISSN</span></a></h5>
+         <h5 class="header"><a href="n-fzi0.html"><span class="attrtag">ref-style</span></a> <a href="n-fzi0.html"><span class="attrname">Reference Style</span></a></h5>
+         <h5 class="header"><a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> <a href="n-k9y0.html"><span class="attrname">Suppress in Print Flag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT issn (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-kh00.html"><span class="elementtag">&lt;acs-biochem&gt;</span></a> <a href="n-kh00.html"><span class="elementname">ACS Strict Journal Reference - Biochemistry</span></a>; <a href="n-yb00.html"><span class="elementtag">&lt;acs-no-titles&gt;</span></a> <a href="n-yb00.html"><span class="elementname">ACS Strict Journal Citation - No Titles</span></a>; <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a> <a href="n-y820.html"><span class="elementname">ACS Strict Journal Reference - Titles</span></a>; <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a> <a href="n-zz30.html"><span class="elementname">Citation</span></a>; <a href="n-gyx0.html"><span class="elementtag">&lt;journal-meta&gt;</span></a> <a href="n-gyx0.html"><span class="elementname">Journal Metadata</span></a>; <a href="n-45t0.html"><span class="elementtag">&lt;product&gt;</span></a> <a href="n-45t0.html"><span class="elementname">Product Information</span></a>; <a href="n-eyt0.html"><span class="elementtag">&lt;related-document&gt;</span></a> <a href="n-eyt0.html"><span class="elementname">Related Document Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;cg&lt;/journal-id&gt;
+&lt;journal-title&gt;Crystal Growth &amp;amp; Design&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;Cryst. Growth Des.&lt;/abbrev-journal-title&gt;
+<strong><span class="focus">&lt;issn issn-type="print"&gt;1528-7483&lt;/issn&gt;</span></strong>
+<strong><span class="focus">&lt;issn issn-type="electronic"&gt;1528-7505&lt;/issn&gt;</span></strong>
+&lt;coden&gt;cgdefu&lt;/coden&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/crystal"&gt;pubs.acs.org/crystal&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.cgd.5b00852&lt;/doi&gt;
+&lt;document-title&gt;Can Stacking Interactions Exist Beyond the Commonly Accepted Limits?&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions open-access="no"&gt;...&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;...&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,757 @@
+#
+# crossref_dlg.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.1
+#
+
+package crossref_dlg;
+
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+autoload _xmldlg::getDialog()           _xmldlg;
+autoload _xmldlg::processDialog()       _xmldlg;
+
+source crossref_utils
+source _crossref_config
+
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+global CANCEL = "TargetCancelButton";
+
+global TARGET_REFERENCE_LIST = "TargetReferenceList";
+global TARGET_REFTYPE_LIST = "TargetRefTypeList";
+global TARGET_REFTYPE_ARR[]; # hold all the reference list target indexes e.g. Parties
+
+global GOTO_TARGET = "GotoTargetButton";
+global RETURN = "ReturnButton";
+global TARGET_NAME = "TargetName";
+global TARGET_TEXT = "TargetText";
+global TARGET_ITEM = "_Toolbar_Target";
+global TARGETS_ARR[]; # hold all the targets with integer index
+
+global target_name;
+global target_name_search;
+global g_target_list_count;
+
+# Widget tag names
+#global UPDATE = "LinkOKButton";
+global CANCEL = "LinkCancelButton";
+global INSERT = "LinkInsertButton";
+global VIEW = "LinkViewButton";
+
+# Setup the list of oid for dropdown list so when user double-clicks it will
+# grab the relevant details e.g. ID from clause oid
+global target_xpath_oids[];
+global target_parent_xpath_oids[];
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+
+function button_pressed_callback(win, dlgitem, event, data, appdata){};
+function close_dialog(win){};
+function fill_reftype_dropdown(win){};
+function fill_reference_list(win){};
+function getParentText(lineOid){};
+function getContentText(lineOid){};
+# function getGentextText(lineOid){};
+function hookup_dialog_widgets(win){};
+function insert_xref_for_clause(win){};
+function load_dialog(title){};
+function launch_dialog(){};
+function populate_dialog(win){};
+function update_buttons(win){};
+function view_clause_popup(win){};
+function window_notify(win, dlgitem, event, data, appdata){};
+
+
+
+
+
+###
+# close_dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: close the specified dialog window
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS: None
+#
+# 
+function close_dialog(win)
+{
+	# want the window to be destroyed
+	window_destroy(win);
+	epicutil::clear_caret_selection_state("populate_dialog");
+	return -1;
+}
+
+###
+# Reference Type Dropdown
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Fills the dropdown with clause reference types from config file
+#
+#  RETURNS: Count (Not used)
+#
+#  AUTHOR: 
+#
+#  REVISIONS: None
+#
+# 
+function fill_reftype_dropdown(win)
+{
+	local i = 1;
+
+	# Setup the dropdown list to display the configured keys to select
+	for(key in _crossref_config::XPATH_TYPES)
+	{
+		TARGET_REFTYPE_ARR[i] = key;
+		i = i+1;
+	}
+
+
+	dlgitem_set_list_array(win, TARGET_REFTYPE_LIST, TARGET_REFTYPE_ARR);
+
+	# Clear the selection
+	dlgitem_set_value(win, TARGET_NAME, '');
+
+	return count(TARGET_REFTYPE_ARR);
+}
+
+###
+# Get the Content Text function
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Gets the selected Content Text from the user selected
+#  reference dropdown to be displayed in the top list of clauses
+#
+#  RETURNS: The Content of text
+#
+#  AUTHOR: 
+#
+#  REVISIONS:
+#	11/06/2015 - John Morin
+#	Modified the processing of the contentText value to remove xml tags and double spacing
+#	08/10/2015 - John Morin
+#	Added &#xa3; to £ character conversion
+function getContentText(lineOid)
+{
+	local contentText
+	local rep_arr[]
+	
+	contentText = oid_content(lineOid)
+	
+	# Added functionality - 11/06/2015 - JM
+	# Split the text into an array using < and >
+	split($contentText,$rep_arr,"<>")
+
+	# Loop through the array and delete any lines that contain lnb-prec:
+	for ($str in $rep_arr)
+	{
+		if (index($rep_arr[$str],"lnb-prec:")!=0)
+		# Ignore strings starting with ? and empty strings
+		{
+			# Found one!
+			delete($rep_arr[$str])
+		}
+		else
+		{
+			# We want this so trim it
+			$rep_arr[$str] = trim($rep_arr[$str])
+		}
+	}
+	# Put the string back together again
+	local resultStr = join($rep_arr, " ");
+	# Remove double spaces
+	while (index(resultStr,"  ")!=0) {
+		gsub("  ",' ',$resultStr)
+	}
+	
+	# Change the character codes to the real characters
+	gsub("&#x2014;",'-',$resultStr)
+	gsub("&#x2018;","'",$resultStr)
+	gsub("&#x2019;","'",$resultStr)
+	# 08/10/2015 - J M £ character
+	gsub("&#xa3;","£",$resultStr) 
+	gsub("&#x2026;","...",$resultStr)
+	
+	return resultStr
+}
+
+
+
+
+###
+# Get the Parent Number function
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Gets the selected Parent details
+#
+#  RETURNS: The Parent of text
+#
+#  AUTHOR: 
+#
+#  REVISIONS:
+#	08/10/2015 - John Morin
+#	Added Third Party Schedules
+#	Modified parent routine to return parent as is if it contains only spaces
+function getParentText(lineOid, target_idx)
+{
+	local parent
+	local parent_Target_XPath = _crossref_config::PARENT_XPATH_TYPES[target_idx];
+	local full_width_padding = _crossref_config::GLOBAL_VARS['PARENT_MAX_PADDING'];
+	local parent_marker = _crossref_config::GLOBAL_VARS['PARENT_END_MARKER'];
+	local padding_num = 0
+	local padding_val = ' ';
+	
+	if(_crossref_config::GLOBAL_VARS['PARENT_FILL_VALUE'] != '' || _crossref_config::GLOBAL_VARS['PARENT_FILL_VALUE'] != ' ')
+	{
+		padding_val = ' '
+	}
+	
+	oid_xpath_nodeset(lineOid, target_parent_xpath_oids, parent_Target_XPath);
+	
+	# Setup the parent name
+	if(!target_parent_xpath_oids[1])
+	{
+		# No value found so fill it with spaces...
+		parent = dupl(padding_val,padding_num)
+	}
+	else
+	{
+		# Get the value, for example Schedule 12
+		parent = oid_content($target_parent_xpath_oids[1])
+	}
+	
+	if(target_idx == 'Precedent Body Clauses')
+	{
+		parent = "        Clause"
+	}	
+	if(target_idx == 'Schedule Paragraphs')
+	{
+		parent = "     Paragraph"
+	}	
+	if(target_idx == 'Appendix Paragraphs')
+	{
+		parent = "     Paragraph"
+	}	
+	else if(target_idx == 'Drafting Notes')
+	{
+		parent = " Drafting Note"
+	}
+	else if(target_idx == 'Parties')
+	{
+		parent = "         Party"
+	}
+	else if(target_idx == 'Schedule Parts')
+	{
+		parent = "          Part"
+	}
+	else if(target_idx == 'Appendices')
+	{
+		parent = "      Appendix"
+	}
+	else if(target_idx == 'Schedules')
+	{
+		parent = "      Schedule"
+	}
+	else if(target_idx == 'Background and Recitals')
+	{
+		parent = "       Recital"
+	}
+	else if(target_idx == 'Definition List Items')
+	{
+		parent = " Def list item"
+	}
+	# 08/10/2015 JM Added Thrid Party Schedules
+	else if(target_idx == 'Third Party Schedules')
+	{
+		parent = "  "
+	}
+	# 04/12/2015 JM Drafting Note List Items
+	else if(target_idx == 'Drafting Note List Items')
+	{
+		parent = "  DN List Item"
+	}
+	# 13/10/2015 RW Added Thrid Party Appendices
+	else if(target_idx == 'Third Party Appendices')
+	{
+		parent = "  "
+	}
+	else
+	{
+		parent = ""
+	}
+	
+	# Calculate padding_num
+	
+	# 08/10/2015 JM only do this if parent has characters other than spaces
+	if (length(trim(parent))!=0)
+	{
+		if(length(parent) > full_width_padding)
+		{
+			# Bigger so no padding and trucate
+			padding_num = 0;
+			chop( parent, (length(parent) - full_width_padding) );
+		}
+		else
+		{
+			padding_num = full_width_padding - length(parent)
+		}
+	}
+	# Pad the parent name with width size from config file.
+	parent = parent . dupl(padding_val,padding_num) . $parent_marker
+
+	return parent
+}
+
+###
+# Fill Reference List
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: This function is the main function to fill the clause selection list
+#
+#  RETURNS: 0, 1
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function fill_reference_list(win)
+{
+	# Setup local array to hold the list of resulting references
+	local target_result[];
+	local si, ei; # start index/end index
+	local parentText, genText, contentText
+	local target_XPath
+
+	# Get the associative index that the user has selected from the list
+	target_idx = TARGET_REFTYPE_ARR[dlgitem_get_value(win, TARGET_REFTYPE_LIST)];
+	if(target_idx)
+	{
+		# Use the assiciative index to get the xpath required to display the list
+		target_XPath = _crossref_config::XPATH_TYPES[target_idx];
+		
+		oid_xpath_nodeset(oid_first(), target_xpath_oids, target_XPath);
+		
+		# Text to see if we have any xpath oids, no need to check gentext as should be the same
+		if(!target_xpath_oids[1])
+		{
+			response("There are no items for this selection.")
+			return(0)
+		}
+
+		for(i in target_xpath_oids)
+		{
+			parentText = getParentText($target_xpath_oids[i], target_idx)
+			genText = crossref_utils::getGentextText($target_xpath_oids[i])
+			contentText = getContentText($target_xpath_oids[i])
+		
+			# Display the gentext and content if there are both, if not, just display gentext
+			if(oid_content($target_xpath_oids[i]))
+			{
+				target_result[i] = parentText . "  " . $genText . "    " . $contentText
+			}
+			else
+			{
+				target_result[i] = parentText . "  " . $genText
+			}
+		}
+
+		dlgitem_set_list_array(win, TARGET_REFERENCE_LIST, target_result);
+
+		# Clear the selection
+		dlgitem_set_value(win, TARGET_NAME, '');
+
+		return count(target_result);
+	}
+	else
+	{
+		return 0;
+	}
+}
+
+###
+# Button pressed callback
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: The popup callback for buttons on screen. 
+#
+#  RETURNS: 0
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function button_pressed_callback(win, dlgitem, event, data, appdata)
+{#response(event  . "    " . data);
+	if (event == "ITEM_CHANGED")
+	{
+		update_buttons(win);
+
+		if (dlgitem == TARGET_REFTYPE_LIST && data == "SELECT") 
+		{
+			g_target_list_count = fill_reference_list(win)
+		}
+		else if (dlgitem == CANCEL)
+		{
+			# user requested to close the dialog
+			close_dialog(win);
+		}
+		else if (dlgitem == INSERT)
+		{
+			insert_xref_for_clause(win);
+		}
+		else if (dlgitem == VIEW)
+		{
+			view_clause_popup(win);
+		}
+		else if (dlgitem == TARGET_REFERENCE_LIST) 
+		{
+			if ( data == "DOUBLE_CLICK" ) 
+			{
+				insert_xref_for_clause(win);
+			}
+			if ( data == "POPULATE" )
+			{
+				mouse_set_waiting();
+
+			}
+		}
+#		else if (dlgitem == UPDATE) 
+#		{
+#			g_target_list_count = fill_reference_list(win)
+#		}
+			
+	}
+	return 0;
+}
+
+###
+# Insert Xref to clause
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Function to insert XRef linked to a clause id.
+#
+#  RETURNS: 0,1
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+# 
+function insert_xref_for_clause(win)
+{
+	local type_id
+	local type_idx
+	local confirm_message = trim(_crossref_config::GLOBAL_VARS['CONFIRM_INSERT_MESSAGE']);
+	
+	# verify that the user means to insert the target.
+	local warning_message = agettext($confirm_message);
+	local delete = agettext("Yes");
+	local cancel = agettext("No");
+	
+	# Firstly make sure that we set context checking to ON.
+	local old_contextwarnings = option('contextwarnings');
+	local old_contextrules = option('contextrules');
+	local old_context = option('context');
+	
+	set contextwarnings=on
+	set contextrules=on
+	set context=on
+
+	if( insert_tag( "lnb-prec:xref", current_doc(), 1 ) )
+	{
+		# Setup the attributes as required
+		local selected_idx = dlgitem_get_value(win, TARGET_REFERENCE_LIST);
+		if(!selected_idx)
+		{
+			response("ERROR: The selected element does not have a valid ID!")
+			return 0;
+		}
+		#Grab the clause id which the grandparent in this case
+		local selected_oid = oid_attr(oid_parent(oid_parent(target_xpath_oids[selected_idx])), 'id');
+		crossref_utils::debug("selected_oid =$selected_oid")
+		if(!oid_valid(oid_parent(oid_parent(target_xpath_oids[selected_idx]))))
+		{
+			response("ERROR: The selected clause is not a valid OID!")
+			return 0;
+		}
+		#Now insert the id-ref attribute on the xref tag
+		oid_modify_attr(oid_current_tag(), "id-ref", $selected_oid)
+		
+		#Now insert the type attrtibute
+		type_idx = dlgitem_get_value(win, TARGET_REFTYPE_LIST);
+		type_id = _crossref_config::XREF_TYPES[target_idx];
+		oid_modify_attr(oid_current_tag(), "type", $type_id)
+		
+		# Close the dialog as we have inserted the xref to clause
+		close_dialog(win);
+		ShowGentext;
+		
+		# Highlight the tag before we go to look like we have done something...
+		oid_select( oid_current_tag(),1, 1 ,1 );
+		return 1
+	}
+	else
+	{
+		response("Could not insert xref at this time.")
+	}
+	
+	set contextwarnings = $old_contextwarnings	
+	set contextrules = $old_contextrules
+	set context = $old_context
+	
+	return 0
+}
+
+###
+# Quick view of clause
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: A popup which displays the user selected clause content
+#
+#  RETURNS: 0,1
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function view_clause_popup(win)
+{
+	local type_id
+	local type_idx
+
+	# Setup the attributes as required
+	local selected_idx = dlgitem_get_value(win, TARGET_REFERENCE_LIST);
+	if(!selected_idx)
+	{
+		response("ERROR: The selected clause does not have a valid ID!")
+		return 1;
+	}
+	# Get the target index to array of elements
+	target_idx = TARGET_REFTYPE_ARR[dlgitem_get_value(win, TARGET_REFTYPE_LIST)];
+	local parentText = getParentText($target_xpath_oids[$selected_idx], target_idx)
+	
+	local gentext = crossref_utils::getGentextText($target_xpath_oids[$selected_idx])
+	local content = getContentText($target_xpath_oids[$selected_idx])
+
+	return 0
+}
+
+###
+# Populate dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Populates the reference type dropdown list
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function populate_dialog(win)
+{
+      # fill the reference listbox with reference names
+      g_target_list_count = fill_reftype_dropdown(win);
+}
+
+###
+# Hooks for dialog widgets
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Add the hooks for the buttons and widgets for the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function hookup_dialog_widgets(win) 
+{
+    
+	# hookup the link buttons
+	dlgitem_add_callback(win, INSERT, "crossref_dlg::button_pressed_callback");
+	dlgitem_add_callback(win, VIEW, "crossref_dlg::button_pressed_callback");
+	dlgitem_add_callback(win, CANCEL, "crossref_dlg::button_pressed_callback");
+	dlgitem_add_callback(win, TARGET_REFERENCE_LIST, "crossref_dlg::button_pressed_callback");
+	dlgitem_add_callback(win, TARGET_REFTYPE_LIST, "crossref_dlg::button_pressed_callback");
+}
+
+###
+# load dialog
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: The main function to load the popup dialog. This uses standard XUI.
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function load_dialog(title)
+{
+	local win = _xmldlg::getDialog('', 0x001|0x002, -1, 'link.xml')
+	# if it loaded
+	if (win > 0) 
+	{
+		# set up the window callbacks
+		window_set(win, "title", title);
+
+		hookup_dialog_widgets(win);
+
+		local geom = window_get(win, 'geometry')
+		if (match(geom, '^([^x]+)x(.*)'))
+		{
+			# Fix for CR56362. Increase the
+			# width of the window so, values entered
+			# in the description field do not resize
+			# the dialog.
+			local w = match_result(1) + 120
+			geom = w.'x'.match_result(2)
+			window_set(win, 'geometry', geom)
+		}
+
+	} # end if it loaded
+	# return the window id
+	return win;
+}
+
+###
+# launch dialog
+#  
+#
+#  PARAMETERS: Nothing
+#
+#  DESCRIPTION: MAIN Internal function to load and launch the following three dialogs:
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+# 
+function launch_dialog()
+{
+	#Re-read Config file for the menu items..
+	_crossref_config::init();
+	crossref_utils::validate_IDs();
+    local win = load_dialog("Precedent Cross Referencing");
+    if (win <= 0) 
+	{
+        error("Could not open the panel.\n" . main::ERROR);
+        return;
+    }
+
+    populate_dialog(win);
+	
+	update_buttons(win);
+
+   _xmldlg::processDialog(win, 'crossref_dlg::window_notify')
+}
+
+###
+# Update Buttons
+#  
+#
+#  PARAMETERS:win
+#
+#  DESCRIPTION: Highlights and deactivates the buttond on the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:
+#
+# 
+function update_buttons(win)
+{
+    local activate = 1
+	local xref_activate = 1
+	
+	activate = dlgitem_get_value(win, TARGET_REFERENCE_LIST) > 0;
+	dlgitem_set(win, VIEW, 'ACTIVE', activate)
+    dlgitem_set(win, INSERT, 'ACTIVE', activate)
+}
+
+###
+# window_notify
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: Handles the windows notifications
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function window_notify(win, dlgitem, event, data, appdata)
+{
+	if (event == 'WINDOW_FOCUSED')
+	{
+
+	}
+}
+		
+

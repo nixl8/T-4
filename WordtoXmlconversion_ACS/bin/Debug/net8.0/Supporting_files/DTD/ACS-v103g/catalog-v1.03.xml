@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:entity:xmlns:xml:catalog Catalog.xsd" prefer="public">
+
+<!-- ACS Issue TOC-->
+
+	<public publicId="-//ACS//DTD ACS Issue TOC DTD v1.00 20110201//EN" uri="ACSIssueToc-v100.dtd"/>
+
+<!-- ACS Journal Article -->
+
+	<public publicId="-//ACS//DTD ACS Journal DTD v1.03 20100329//EN" uri="ACSJournal-v103.dtd"/>
+	<public publicId="-//ACS//DTD ACS Journal DTD v1.03 Production 20100329//EN" uri="ACSJournal-production-v103.dtd"/>
+	<public publicId="-//ACS//DTD ACS Journal DTD v1.03 Layout 20100329//EN" uri="ACSJournal-layout-v103.dtd"/>
+
+  <nextCatalog catalog="../../ACSJournalDTD1-2/catalog-v1.0.4.xml" />
+</catalog>

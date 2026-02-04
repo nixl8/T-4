@@ -1,0 +1,103 @@
+
+<!--
+     File isoamsr.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+<!ENTITY ape              "AMP#x0224A;" ><!--/approxeq R: approximate, equals -->
+<!ENTITY asymp            "AMP#x02248;" ><!--/asymp R: asymptotically equal to -->
+<!ENTITY bcong            "AMP#x0224C;" ><!--/backcong R: reverse congruent -->
+<!ENTITY bepsi            "AMP#x003F6;" ><!--/backepsilon R: such that -->
+<!ENTITY bowtie           "AMP#x022C8;" ><!--/bowtie R: -->
+<!ENTITY bsim             "AMP#x0223D;" ><!--/backsim R: reverse similar -->
+<!ENTITY bsime            "AMP#x022CD;" ><!--/backsimeq R: reverse similar, eq -->
+<!ENTITY bump             "AMP#x0224E;" ><!--/Bumpeq R: bumpy equals -->
+<!ENTITY bumpe            "AMP#x0224F;" ><!--/bumpeq R: bumpy equals, equals -->
+<!ENTITY cire             "AMP#x02257;" ><!--/circeq R: circle, equals -->
+<!ENTITY colone           "AMP#x02254;" ><!--/coloneq R: colon, equals -->
+<!ENTITY cuepr            "AMP#x022DE;" ><!--/curlyeqprec R: curly eq, precedes -->
+<!ENTITY cuesc            "AMP#x022DF;" ><!--/curlyeqsucc R: curly eq, succeeds -->
+<!ENTITY cupre            "AMP#x0227C;" ><!--/curlypreceq R: curly precedes, eq -->
+<!ENTITY dashv            "AMP#x022A3;" ><!--/dashv R: dash, vertical -->
+<!ENTITY ecir             "AMP#x02256;" ><!--/eqcirc R: circle on equals sign -->
+<!ENTITY ecolon           "AMP#x02255;" ><!--/eqcolon R: equals, colon -->
+<!ENTITY eDot             "AMP#x02251;" ><!--/doteqdot /Doteq R: eq, even dots -->
+<!ENTITY efDot            "AMP#x02252;" ><!--/fallingdotseq R: eq, falling dots -->
+<!ENTITY egs              "AMP#x022DD;" ><!--/eqslantgtr R: equal-or-gtr, slanted -->
+<!ENTITY els              "AMP#x022DC;" ><!--/eqslantless R: eq-or-less, slanted -->
+<!ENTITY erDot            "AMP#x02253;" ><!--/risingdotseq R: eq, rising dots -->
+<!ENTITY esdot            "AMP#x02250;" ><!--/doteq R: equals, single dot above -->
+<!ENTITY fork             "AMP#x022D4;" ><!--/pitchfork R: pitchfork -->
+<!ENTITY frown            "AMP#x02322;" ><!--/frown R: down curve -->
+<!ENTITY gap              "AMP#x02273;" ><!--/gtrapprox R: greater, approximate -->
+<!ENTITY gE               "AMP#x02267;" ><!--/geqq R: greater, double equals -->
+<!ENTITY gEl              "AMP#x022DB;" ><!--/gtreqqless R: gt, dbl equals, less -->
+<!ENTITY gel              "AMP#x022DB;" ><!--/gtreqless R: greater, equals, less -->
+<!ENTITY ges              "AMP#x02A7E;" ><!--/geqslant R: gt-or-equal, slanted -->
+<!ENTITY Gg               "AMP#x022D9;" ><!--/ggg /Gg /gggtr R: triple gtr-than -->
+<!ENTITY gl               "AMP#x02277;" ><!--/gtrless R: greater, less -->
+<!ENTITY gsdot            "AMP#x022D7;" ><!--/gtrdot R: greater than, single dot -->
+<!ENTITY gsim             "AMP#x02273;" ><!--/gtrsim R: greater, similar -->
+<!ENTITY Gt               "AMP#x0226B;" ><!--/gg R: dbl greater-than sign -->
+<!ENTITY lap              "AMP#x02272;" ><!--/lessapprox R: less, approximate -->
+<!ENTITY ldot             "AMP#x022D6;" ><!--/lessdot R: less than, with dot -->
+<!ENTITY lE               "AMP#x02266;" ><!--/leqq R: less, double equals -->
+<!ENTITY lEg              "AMP#x022DA;" ><!--/lesseqqgtr R: less, dbl eq, greater -->
+<!ENTITY leg              "AMP#x022DA;" ><!--/lesseqgtr R: less, eq, greater -->
+<!ENTITY les              "AMP#x02A7D;" ><!--/leqslant R: less-than-or-eq, slant -->
+<!ENTITY lg               "AMP#x02276;" ><!--/lessgtr R: less, greater -->
+<!ENTITY Ll               "AMP#x022D8;" ><!--/Ll /lll /llless R: triple less-than -->
+<!ENTITY lsim             "AMP#x02272;" ><!--/lesssim R: less, similar -->
+<!ENTITY Lt               "AMP#x0226A;" ><!--/ll R: double less-than sign -->
+<!ENTITY ltrie            "AMP#x022B4;" ><!--/trianglelefteq R: left triangle, eq -->
+<!ENTITY mid              "AMP#x02223;" ><!--/mid R: -->
+<!ENTITY models           "AMP#x022A7;" ><!--/models R: -->
+<!ENTITY pr               "AMP#x0227A;" ><!--/prec R: precedes -->
+<!ENTITY prap             "AMP#x0227E;" ><!--/precapprox R: precedes, approximate -->
+<!ENTITY pre              "AMP#x02AAF;" ><!--/preceq R: precedes, equals -->
+<!ENTITY prsim            "AMP#x0227E;" ><!--/precsim R: precedes, similar -->
+<!ENTITY rtrie            "AMP#x022B5;" ><!--/trianglerighteq R: right tri, eq -->
+<!ENTITY samalg           "AMP#x02210;" ><!--/smallamalg R: small amalg -->
+<!ENTITY sc               "AMP#x0227B;" ><!--/succ R: succeeds -->
+<!ENTITY scap             "AMP#x0227F;" ><!--/succapprox R: succeeds, approximate -->
+<!ENTITY sccue            "AMP#x0227D;" ><!--/succcurlyeq R: succeeds, curly eq -->
+<!ENTITY sce              "AMP#x0227D;" ><!--/succeq R: succeeds, equals -->
+<!ENTITY scsim            "AMP#x0227F;" ><!--/succsim R: succeeds, similar -->
+<!ENTITY smid             "AMP#x02223;" ><!--/shortmid R: -->
+<!ENTITY smile            "AMP#x02323;" ><!--/smile R: up curve -->
+<!ENTITY spar             "AMP#x02225;" ><!--/shortparallel R: short parallel -->
+<!ENTITY sqsub            "AMP#x0228F;" ><!--/sqsubset R: square subset -->
+<!ENTITY sqsube           "AMP#x02291;" ><!--/sqsubseteq R: square subset, equals -->
+<!ENTITY sqsup            "AMP#x02290;" ><!--/sqsupset R: square superset -->
+<!ENTITY sqsupe           "AMP#x02292;" ><!--/sqsupseteq R: square superset, eq -->
+<!ENTITY Sub              "AMP#x022D0;" ><!--/Subset R: double subset -->
+<!ENTITY subE             "AMP#x02286;" ><!--/subseteqq R: subset, dbl equals -->
+<!ENTITY Sup              "AMP#x022D1;" ><!--/Supset R: dbl superset -->
+<!ENTITY supE             "AMP#x02287;" ><!--/supseteqq R: superset, dbl equals -->
+<!ENTITY thkap            "AMP#x02248;" ><!--/thickapprox R: thick approximate -->
+<!ENTITY thksim           "AMP#x0223C;" ><!--/thicksim R: thick similar -->
+<!ENTITY trie             "AMP#x0225C;" ><!--/triangleq R: triangle, equals -->
+<!ENTITY twixt            "AMP#x0226C;" ><!--/between R: between -->
+<!ENTITY Vdash            "AMP#x022A9;" ><!--/Vdash R: dbl vertical, dash -->
+<!ENTITY vDash            "AMP#x022A8;" ><!--/vDash R: vertical, dbl dash -->
+<!ENTITY vdash            "AMP#x022A2;" ><!--/vdash R: vertical, dash -->
+<!ENTITY veebar           "AMP#x022BB;" ><!--/veebar R: logical or, bar below -->
+<!ENTITY vltri            "AMP#x022B2;" ><!--/vartriangleleft R: l tri, open, var -->
+<!ENTITY vprop            "AMP#x0221D;" ><!--/varpropto R: proportional, variant -->
+<!ENTITY vrtri            "AMP#x022B3;" ><!--/vartriangleright R: r tri, open, var -->
+<!ENTITY Vvdash           "AMP#x022AA;" ><!--/Vvdash R: triple vertical, dash -->

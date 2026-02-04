@@ -1,0 +1,152 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: History: Document History</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;history&gt;</h1>
+         <h1 class="elementname">History: Document History</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Used as a container for dates related to the processing history of the document, such
+            as
+            received date and accepted date</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">The dates inside the <span class="elementtag">&lt;history&gt;</span> element are used
+            to preserve events other than publication date in the lifecycle of the document. The
+            publication
+            date is considered to be an important part of the metadata and has an element of its
+            own
+            <a href="n-8st0.html"><span class="elementtag">&lt;pub-date&gt;</span></a>. Dates described within the <span class="elementtag">&lt;history&gt;</span> element include accepted date, received date, reviewed
+            date, ASAP date, and other dates that may be important to the publisher. These dates
+            are
+            distinguished using the <a href="n-uud0.html"><span class="attrtag">date-type</span></a> attribute, which
+            takes as its value one of a list of date types, for example, "<tt>accepted</tt>" and "<tt>asap</tt>".</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">SupraValidation: Check for relevant date(s) (e.g., date-type - asap).</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br><p class="para">For display, a date type heading is generated based on the <a href="n-uud0.html"><span class="attrtag">date-type</span></a> attibute, followed by a colon and space, and the date is displayed with the month
+            content converted to text (e.g. "04" becomes April), generated space followed by the
+            day content (leading zero excluded), and generated comma and space followed by the
+            year content. For example, <a href="n-5b80.html"><span class="elementtag">&lt;date&gt;</span></a> with <a href="n-uud0.html"><span class="attrtag">date-type</span></a> value of "<tt>accepted</tt>" and content of month, day, and year of 08, 09, and 2015, respectively, would generate
+            "Accepted: August 9, 2015" </p><br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT history ((date | date-group | cover-date)+)
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any one of:
+               <ul class="bullist">
+                  <li>One or more of any of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-5b80.html"><span class="elementname">Date</span></a> <a href="n-5b80.html"><span class="elementtag">&lt;date&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-3m80.html"><span class="elementname">Date Group</span></a> <a href="n-3m80.html"><span class="elementtag">&lt;date-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-h480.html"><span class="elementname">Cover Date</span></a> <a href="n-h480.html"><span class="elementtag">&lt;cover-date&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;co&lt;/journal-id&gt;
+&lt;journal-title&gt;ACS Combinatorial Science&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;ACS Comb. Sci.&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;2156-8952&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;2156-8944&lt;/issn&gt;
+&lt;coden&gt;acsccc&lt;/coden&gt;
+&lt;publisher&gt;
+&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;
+&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/acscombsci"&gt;pubs.acs.org/acscombsci&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acscombsci.5b00106&lt;/doi&gt;
+&lt;document-title&gt;DNA-Encoded Solid-Phase Synthesis: Encoding Language Design and 
+Complex Oligomer Library Synthesis&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+&lt;pub-date&gt;&lt;day&gt;20&lt;/day&gt;&lt;month&gt;08&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/pub-date&gt;
+&lt;volume&gt;17&lt;/volume&gt;&lt;issue&gt;9&lt;/issue&gt;&lt;fpage&gt;518&lt;/fpage&gt;&lt;lpage&gt;534&lt;/lpage&gt;
+<strong><span class="focus">&lt;history&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;06&lt;/day&gt;&lt;month&gt;07&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;date date-type="rev-recd"&gt;&lt;day&gt;15&lt;/day&gt;&lt;month&gt;08&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;date date-type="asap"&gt;&lt;day&gt;05&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;date date-type="issue-pub"&gt;&lt;day&gt;14&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;
+&lt;/date&gt;
+&lt;date date-type="just-accepted"&gt;&lt;day&gt;20&lt;/day&gt;&lt;month&gt;08&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;</span></strong>
+&lt;permissions&gt;
+&lt;copyright-year&gt;2015&lt;/copyright-year&gt;
+&lt;copyright-holder&gt;American Chemical Society&lt;/copyright-holder&gt;
+&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="1" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;co5b00106&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;co-2015-00106z&lt;/document-id&gt;
+&lt;document-type-name&gt;Research Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo"
+href="co-2015-00106z_0010.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3"
+journal-citation-display-style="acs-titles" si-avail="yes"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">docmeta.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

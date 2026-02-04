@@ -1,0 +1,294 @@
+#** for v5.3, fixing an Arbortext bug
+
+package _mf_comp_rtf;
+require comp_rtf;
+
+# ---------------------------------------------------------------------
+# Function:	comp_rtf :: postprocessor_cb
+# 
+# Purpose:	Called by 'compose :: compose_for_type' after the
+#		content pipeline finishes running.
+#
+#		Calls the Cambridge Docs converter to translate the
+#		XSL-FO document produced so far to RTF.
+# 
+# Parameters:	doc:		document being composed
+#		params:		associative parameter array
+#		interactive:	non-zero if operation started by GUI
+# 
+# Result:	0:	error
+#		1:	success
+# ---------------------------------------------------------------------
+function comp_rtf::postprocessor_cb( doc, params[], interactive ) {
+
+  if( SHOW_RTF_TIMINGS)
+  {
+    comp_rtf::log_timings( "START: comp_rtf::postprocessor_cb(...)");
+  }	
+
+  # If we're composing via E3, the client composer will already have 
+  # loaded the output .rtf file to the outputFile location.
+  local e3Composition   = params[ "compose.e3Composition" ];
+
+  if ( e3Composition ) {
+   ### Export bug fix, call postexport hook in the client side
+   ### eduardot@dessci.com, 2009/10/20
+	local hook_result = hook_call( "postexporthook", params[ "outputFile" ]);
+
+	if ( hook_result == -1 ) {
+	  compose::set_errmessage( agettext( "The client-side " \
+												 . "\"postexport\" " \
+													 ." failed."));
+	}
+   ### End Export bug fix
+
+    # If user wants to view output file, 
+    # launch RTF application (MS Word)
+    if ( params[ "viewResult" ] > 0 ) {
+      compose::compose_viewrtf( params[ "outputFile" ] );
+    }
+
+    epicutil::msg( agettext( "Export to RTF complete." ), current_window() );
+
+    return 1;
+  }
+  
+  local vdocID		= params[ "docID" ];
+  local outputFile	= params[ "outputFile" ];
+  local mapFile		= params[ "mapFile" ];
+  local msgwin		= -1;
+
+  local hook_result;
+
+  # If we were invoked from the GUI, find parent window for messages
+  if ( interactive ) {
+    msgwin = current_window();
+  }
+
+  # Exit if virtual document (which should contain the pipeline output)
+  # isn't valid
+  if ( !doc_valid( vdocID ) ) {
+    compose::set_errmessage( agettext( "Virtual doc not valid" ),	\
+			     interactive				\
+			   );
+  }
+  
+  # Save current doc and make virtual doc current
+  local savedoc = current_doc( vdocID );
+
+  if( SHOW_RTF_TIMINGS)
+  {
+    comp_rtf::log_timings( "START: pub_xslfo::preprocess_xslfo_doc(...)");
+  }	
+
+  # Propagate attributes
+  local proprc = pub_xslfo::preprocess_xslfo_doc( vdocID,		\
+						  -1,			\
+						  "",			\
+						  1,			\
+						  params[ "graphicsPath" ], \
+						  params[ "graphicsHref" ]  \
+						);
+
+  if( SHOW_RTF_TIMINGS)
+  {
+    comp_rtf::log_timings( "END: pub_xslfo::preprocess_xslfo_doc(...)");
+  }	
+
+  if ( proprc !=  "Ok" ) {
+    compose::set_errmessage( proprc, interactive );
+    doc_close( vdocID );
+    current_doc( savedoc );
+    return 0;
+  }
+
+  # CR 70803:  we need to write 'vdoc', which contains the XSL-FO version
+  # of the document, to disk.
+  #
+  # SPR 1452948:  make sure that the name of the 'vdoc' file doesn't contain
+  # strings like '%nn'; the CDOCS processor will try to read the 'vdoc' file
+  # using Java code that treats the filename as a URL, which means translating
+  # '%nn' constructs to single characters.
+  #
+  # If there's a graphic directory, it's important that 'vdoc' be written
+  # to the graphic directory's parent, because 'vdoc' contains relative
+  # graphic references, and the CDOCS processor needs to be able to find
+  # the graphics in order to embed them.
+  #
+  # If we're running as the server side of an E3 composition request, there
+  # will always be a graphics directory, and it will reside in the same
+  # directory as the output file.  We place the 'vdocs' file there as well,
+  # with the file extension of '.xml'.  We don't use the same root name
+  # as the output file, because the output file might contain '%nn' constructs.
+  #
+  # Placing the 'vdocs' file in the output directory insures that it gets
+  # returned to the client, which is useful for debugging purposes.
+  #
+  # If we're not running on the server-side of e3-tie, there may or may not
+  # be a graphics directory.  If not, we just put 'vdocs' in a temporary file
+  # anwyere; else we put 'vdocs' next to the graphics directory.
+  local tempfile = "";
+  local deleteTempFile = 1;
+
+  if ( main::is_e3 ) {
+    local tempDir  = dirname( outputFile );
+    local tempDir2 = substr( tempDir, 1, length( tempDir ) - 1 );
+    tempfile       = epicutil::temporary_file( tempDir2, ".xml" );
+    deleteTempFile = 0;
+  }
+  else {
+    if ( params[ "graphicsPath" ] != "" ) {
+      local tempDir = dirname( substr( params[ "graphicsPath" ] ,	    \
+				       1,				    \
+				       length( params[ "graphicsPath" ] )-1 \
+				     )					    \
+			     );
+      tempfile = epicutil::temporary_file( tempDir, ".xml" );
+    }
+    else {
+      tempfile = epicutil::temporary_file( "", ".xml" );
+    }
+  }
+
+  # Generate temporary filename for logFile
+  local logfile = epicutil::temporary_file( "", ".log" );
+
+  # Write to disk
+  write -all -ok -noheader -pi -nonasciichar char -xml "$tempfile";
+
+  # Save disk file if we're debugging
+  compose::saveIntermediateFile(					\
+      compose::getTraceObject( params ),				\
+      tempfile,								\
+      "application/xml",						\
+      "content pipeline output"						\
+  );
+
+  # check for server-side preexport hook
+  # and execute, if found
+  if( main::is_e3 || main::is_e3_interactive) {
+    hook_result = comp_rtf::process_preexport_hook( params );
+    if( hook_result == -1) {
+      compose::set_errmessage( agettext( "The server-side \"preexporthook\" failed." ));
+    }
+  }	
+
+  # Assume success
+  local result = 1;
+
+  if( SHOW_RTF_TIMINGS)
+  {
+    comp_rtf::log_timings( "calling publish_rtf(...)");
+  }	
+
+  # Run Cambridge Docs converter.
+  if ( publish_rtf( tempfile,						\
+		    outputFile,						\
+		    mapFile,						\
+		    logfile,						\
+		    $h::flagLightsOut					\
+		  ) == -1						\
+     ) {
+    compose::removeTemporaryFile( $logfile . ".ERROR.xml" );		
+    compose::set_errmessage( agettext( "Failed to generate RTF file." ) );
+    result = 0;
+  }
+  else {
+    if( SHOW_RTF_TIMINGS)
+    {
+      comp_rtf::log_timings( "finished publish_rtf(...)");
+      comp_rtf::log_timings( "finished publish_rtf(...)","compose::compose_for_rtf(...)");
+    }	
+    # execute postexport hooks, if found
+    # perform the server-side hook
+    if( result > -1) {
+      if( main::is_e3 || main::is_e3_interactive) {
+	hook_result = hook_call( "postexporthook", outputFile );
+	if ( hook_result == -1 ) {
+	  compose::set_errmessage( agettext( "The server-side "		\
+					     . "\"postexporthook\" "	\
+					     . "failed."		\
+					   )				\
+				 );
+	}
+      }
+      else {
+	# perform the client-side hook
+	hook_result = hook_call( "postexporthook", outputFile );
+	if( hook_result == -1) {
+	  compose::set_errmessage( agettext( "The client-side "		\
+					     . "\"postexporthook\" "	\
+					     . "failed."		\
+					   )				\
+				 );
+	}
+      }	
+    }
+    
+    local currwin = current_window();
+    
+    # If user wants to view output file, 
+    # launch RTF application (MS Word)
+    if ( params[ "viewResult" ] > 0 ) {
+      compose::compose_viewrtf( params[ "outputFile" ] );
+    }
+  }
+
+  # If we're running under the E3 server, then copy any thing in the
+  # Import/Export log to the Composer Log, since the latter will be returned
+  # to the client and displayed.
+  if ( main::is_e3 ) {
+    local ieLog   = _eventlog::get_document( "Import/Export Log" );
+
+    if ( ieLog != -1 && eventlog::is_eventlog_doc( ieLog ) ) {
+
+      # Get an iterator over all message warning and greater in the
+      # most recent stanza ofthe import/export log.
+      local iter = eventlog::get_iterator( eventlog::SEVERITY_WARNING,	\
+					   ieLog			\
+					 );
+
+      # Copy messages
+      while ( eventlog::iterator_has_next( iter ) ) {
+
+	# Copy messages into array, advance iterator
+	local properties[];
+
+	iter = eventlog::iterator_get_next( iter, properties );
+
+	# if array is completely empty, there's some error.  Quit.
+	if ( count( properties ) <= 0 ) {
+	  break;
+	}
+
+	# Copy the entry into the composer log
+	_composerlog::add_record( properties[ eventlog::RECORD_SEVERITY_KEY ],\
+				  properties[ eventlog::RECORD_MESSAGE_KEY ]  \
+				);
+      }
+    }
+  }
+
+  # Capture the log file, if it exists and we're debugging
+  if ( logfile != "" && file_size( logfile ) != 0 ) {
+    compose::saveIntermediateFile(					\
+	compose::getTraceObject( params ),				\
+	logfile,							\
+	"text",								\
+	"export log file"						\
+    );
+  }
+
+  # Delete intermediate files, including the auto-created XML form of the RTF
+  # log file.
+  if ( deleteTempFile ) {
+    compose::removeTemporaryFile( tempfile );
+  }
+
+  compose::removeTemporaryFile( logfile );
+  compose::removeTemporaryFile( logfile . ".xml" );
+
+  epicutil::msg( agettext( "Export to RTF complete." ), current_window() );
+
+  return result;
+}

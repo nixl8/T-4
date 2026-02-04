@@ -1,0 +1,269 @@
+<!-- Formal Public Identifier=
+"-//ASM//DTD ARTICLE.ENT 19960930 Ver 3.0//EN"
+-->
+
+<!-- ========================================================== -->
+<!--  NAME:      ASM Handbook Article Entity                    -->
+<!--                                       (File = ARTICLE.DTD) -->
+<!--                                       (Vers = ASM 3.0)     -->
+<!--                                                            -->
+<!--  PART OF:   ASM Handbook Series DTDs                       -->
+<!--  PURPOSE:   Define elements for an article within the      -->
+<!--             the 18 volumes of the ASM Handbook Series, the -->
+<!--             4-volume Engineered Materials Series, the one  -->
+<!--             Electronic Materials volume, the Metals Desk   -->
+<!--             Edition, and the ASM Specialty Handbooks       -->
+<!--  CONTENT:   All the elements unique to Articles within     -->
+<!--             ASM Handbook.  Note: Common (shared) elements  -->
+<!--             are defined in ASMBASE.ENT                     -->
+<!--  USED BY:   This entity is called by the standalone DTDs   -->
+<!--             for the Handbook Article (ARTICLE.DTD) and the -->
+<!--             DTD for a volume ASM Handbook Volume           -->
+<!--             (HANDBK.DTD)                                   -->
+<!--                                                            -->
+<!--  WARNING:   This is a modular DTD.  It references other    -->
+<!--             DTD modules through the use of Formal Public   -->
+<!--             Identifiers and/or SYSTEM entity references.   -->
+<!--             TO USE THIS DTD YOU MUST make the proper       -->
+<!--             FORMAL or SYSTEM pathname connection!!!!!!     -->
+<!--                  * * *                                     -->
+<!--  SPONSOR:   ASM International                              -->
+<!--  DATE:      ORIG: August 1994                              -->
+<!--  WRITTEN:   ATLIS Consulting Group (DAL/BTU)               -->
+<!--             6011 Executive Boulevard                       -->
+<!--             Rockville, Maryland  20852                     -->
+<!--             PH: 301-816-4307  FAX: 301-468-6758            -->
+<!--             acg-sgml@access.digex.com                      -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--                    Change History                          -->
+<!--                                                            -->
+<!-- No. REASON for/DESCRIPTION of CHANGE                 DATE  -->
+
+<!-- 20. Added publication.history element in article.info to hold
+         acknowledgement-type information that had been previously 
+         attached to the article title                          -->
+<!-- 19. Added doi element in article.info as an element to hold
+       a document object identifier for CrossRef purposes
+                                                    15-APR-2007 -->
+<!-- 18. Added cite.as element in article.info as an element to hold
+       a verbatim citation for the article to be used when a part of an 
+       article is reused or for DOI purposes        06-DEC-2004 -->
+
+<!-- 17. Made major section optional after intro in 
+         article.body                               24-APR-2002 -->
+<!-- 16. Allowed multiple fig.sect in article.rear  09-APR-2002 -->
+<!-- 15. Added optional elements first.page and last.page to 
+         article.info         
+-->
+<!-- 
+     14. Made byline optional in article.info                3JAN2001
+
+     13. Allowed both byline and committee.byline in artinfo 09-MAR-1999   
+
+     12. Added fig.sect to content model for fig.sect.   19JUN1999
+
+     11. Made div.chair in article.info repeatable 
+         separate from div.chair.display                  29MAY1997
+
+     10. Added <indx.all> after <article.info> as a 
+         container element for index elements             12FEB1997
+
+     9. Added <byline.display> to article.info and fig.sect05FEB1997
+
+     8. Changed <process.notes> content model to          08JAN1997
+        contain required and repeatable <proc.entry> 
+        for manageable note chunks  
+
+     7. Optional <process.notes> created and added        27SEP1996
+        to article element content to collect comments,
+        instructions, etc.                                
+    
+     6. article.info in <appendix> made optional          20SEP1996
+
+     5. ref.sect in <appendix> made optional              16SEP1996
+
+       CHANGES 1. THROUGH 4. BELOW ALL MADE ON 24JUL96
+
+     4. <Div.chair> made optional, repeatable in <article.info>
+
+     3. <Div.title> added to <article.info> (defined in
+        ASMBASE.ENT)
+
+     2. For special heading formatting in a <callout.sect>
+        to use to designate "MH":
+       a.  Attribute "special" deleted from article
+       b.  Entity %special; deleted;
+       c.  Attribute "extralevel" added to <callout.sect>
+           (see ASMBASE.ENT)
+
+     1. Optional byline added to <fig.sect>
+-->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--           MODULARIZATION ENTITIES for DTD MODULES          -->
+<!-- ========================================================== -->
+<!--                    ASM BASIC ELEMENTS                      -->
+<!ENTITY % ASMBASE  PUBLIC    
+"-//ASM//DTD ASMBASE.ENT 19960930 Ver 3.0//EN"                    >
+
+%ASMBASE; 
+
+<!-- ========================================================== -->
+<!--                    THE ARTICLE ELEMENTS                    -->
+<!-- ========================================================== -->
+
+
+<!ELEMENT article  - -  (process.notes?,article.info,indx.all?,
+                         topic.overview?,
+                         article.body,article.rear?)    +(%float;)>
+                         <!ATTLIST article
+            --          Unique Identifier for document
+                        (Should be generated by computer)       --
+           ID           ID                            #REQUIRED 
+            --          Accession Number (human generated number
+                        as assigned in original outline)        --
+           access.no    CDATA                         #REQUIRED 
+            --          Status (of the article itself)          --
+           status       (draft | final)               #REQUIRED 
+            --          Print/display author/reviewer notes
+                        The default is yes, print them          --
+           show.notes   %yesorno;                     "1" 
+            --          Language Code of the language in which
+                        the article is written.  Codes from
+                        ISO 639                                 --
+           lang         CDATA                         "EN"  
+           --          Is this element an Example or Case History? 
+                       (an information class)                   --
+           info.class  (example | case.hist)          #IMPLIED 
+           --                                                   -->
+
+<!-- ========================================================== -->
+<!--                    ARTICLE INFORMATION (the metadata)      -->
+<!-- ========================================================== -->
+                                                                  
+<!ELEMENT article.info
+                   - -  (title,title.toc?,title.search?,
+                         title.head?, doi?, cite.as?,
+                         adapted.from?, used.in*,
+                         permission?, first.page?, last.page?,
+                         figct?,tabct?,textpages.ct?,
+                         (byline.display,(byline | committee.byline)*)?,
+                         publication.history?,copyright?,
+                         (div.chair.display,div.chair+)*,div.title?,
+                         create.date?,revise.date,series?,vol.no?,
+                         work.history*,abstract?,
+                         indx.range.entry*)                       >
+
+<!ELEMENT indx.all - -   (%indexes; | indx.range.entry)+           >
+
+<!ELEMENT process.notes
+                   - -   (proc.entry+)                            >
+
+<!-- All the elements inside Article.info (except Work History 
+see below) are defined in ASMBASE.ENT (General Elems and Admin) -->
+
+<!-- ========================================================== -->
+<!--                    TOPIC OVERVIEW of the ARTICLE           -->
+<!--                    A summary of the topic of the article   -->
+<!--                    Currently used only in Vol 10           -->
+<!-- ========================================================== -->
+<!ELEMENT topic.overview          
+                        - -   (title?,indx.range.entry*,
+                               (%para.level;)*,runin.sect*)       >
+<!ATTLIST topic.overview                
+                              %common.atts;                       >
+
+<!-- ========================================================== -->
+<!--                    ADMINISTRATIVE: WORK HISTORY            -->
+<!-- ========================================================== -->
+
+<!--                          WORK HISTORY
+                              (For example, what company converted
+                              the article to SGML and when)
+-->
+<!ELEMENT work.history  - -   (work.name,work.date,work.desc)     >
+
+<!--                          WORK NAME: PERSON or GROUP WHO DID 
+                              the WORK (E.G., staff member or
+                              conversion company)  
+-->
+<!ELEMENT work.name     - -   (#PCDATA)                           >
+
+<!--                          DATE(S) THE WORK WAS DONE         -->
+<!ELEMENT work.date     - -   (#PCDATA)                           >
+
+<!--                          BRIEF DESCRIPTION OF THE WORK     -->
+<!ELEMENT work.desc     - -   (#PCDATA)                           >
+
+<!-- ========================================================== -->
+<!--                    ARTICLE BODY (the text)                 -->
+<!-- ========================================================== -->
+
+<!ELEMENT article.body    
+             - -  ( (%para.level;)* |
+                    (intro?,
+                      ( (callout.sect | property.sect |fig.sect)* |
+                        (runin.sect | example)+
+                      )  
+                    )
+                  )                                               >
+
+<!--all para-level elements   defined in ASMBASE.ENT(Para elems)-->
+<!--elems intro and fig.sect  defined below                     -->
+<!--all other elements        defined ASMBASE.ENT(Section elems)-->
+                 
+<!--                          INTRODUCTION
+                              (an un-titled section that may occur
+                              at the beginning of an article)
+-->
+<!ELEMENT intro         - -   (indx.range.entry*,
+                               (%para.level;)*,runin.sect*)       >
+<!ATTLIST intro               %common.atts;                       >
+                 
+<!--elem indx.range.entry     defined ASMBASE.ENT (Float elems) -->
+<!--all para-level elements   defined ASMBASE.ENT(Para elems)   -->
+<!--elem runin.sect           defined ASMBASE.ENT(Section elems)-->
+
+<!-- ========================================================== -->
+<!--                    ARTICLE REAR MATTER                     -->
+<!--          (appendices, indexes, and other back matter)      -->
+<!-- ========================================================== -->
+                                                                   
+<!ELEMENT article.rear    
+                   - -  (acknowledge?,appendix*,ref.sect?,
+                         select.sect?,fig.sect*,sig.block*)       >
+
+<!--elem ref.sect       defined in ASMBASE.ENT(in Section elems)-->
+<!--elem select.sect    defined in ASMBASE.ENT(in Section elems)-->
+ 
+<!--                          ACKNOWLEDGEMENTS                  -->
+<!ELEMENT acknowledge   - -   (para+)                             >
+<!ATTLIST acknowledge
+            --          Generated title singular or plural? The
+                        default is plural "Acknowledgements"    --
+           plural       %yesorno;                    "1"          >
+
+<!--                          APPENDIX                          -->
+<!ELEMENT appendix      - -   (article.info?,article.body,
+                              acknowledge?,ref.sect?,select.sect?,
+                              fig.sect?,sig.block*)               >
+<!ATTLIST appendix            %common.atts;                       >
+ 
+<!--                          FIGURE SECTION                    -->
+<!ELEMENT fig.sect      - -   ( title?, (byline.display,byline)?, 
+                                (fig.sect | fig | fig.grp | para | table)+ ) >
+<!ATTLIST fig.sect
+            --          Common attributes including ID          --
+                        %common.atts;                             > 
+ 
+<!-- ========================================================== -->
+<!--                    SIGNATURE BLOCK                         -->
+<!-- ========================================================== -->
+
+<!ELEMENT sig.block     - -   (#PCDATA | %emphs; | image | break)+>
+
+
+<!-- =============  End of Article Entity  ==================== -->

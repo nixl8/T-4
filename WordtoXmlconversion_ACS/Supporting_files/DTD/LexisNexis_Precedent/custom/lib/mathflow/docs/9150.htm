@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Configuring the Preview Image File Name Attribute </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Configuring the Preview Image File Name AttributeImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('724');expand('4622');highlight('9150')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="9152.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9169.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('724');expand('4622');highlight('9150')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Configuring the Preview Image File Name Attribute</h3>
+<p class="bodytext">The img_attr variable is set to the name of the &lt;math&gt; attribute that will hold the name of the temporary preview image file to display. The default value is &quot;altimg&quot; but this can be changed if it is necessary to use a different name. For example, the &quot;other&quot; &lt;math&gt; attribute could be used instead.</p>
+<p class="bodytext"></p>
+<p class="bodytext">This change needs to be done manually in the following locations:</p>
+<p class="bodytext8"></p>
+<ul class="listbullet"><li class="listbullet"><code class="monospace">&lt;custom-path&gt;/scripts/mathml_user.acl</code> - Modify this file or create it if it does not yet exist. Add the line <code class="monospace">$mathml::img_attr = </code><code class="monospace">&quot;[name of desired attribute]&quot;;</code> (<code class="monospace">e.g. $mathml::img_attr = </code><code class="monospace">&quot;other&quot;;</code>)</li><li class="listbullet"><code class="monospace">&lt;custom-path&gt;/doctypes/axdocbook_math.dcf </code>- replace &quot;altimg&quot; at line 210 with the desired attribute name.</li><li class="listbullet"><code class="monospace">&lt;custom-path&gt;/stylermodules/mathml.style </code>- (Arbortext 5.2 and 5.3) replace &quot;altimg&quot; at line 645 with the desired attribute name.</li></ul><p class="bodytext"></p>
+<p class="bodytext"><code class="monospace">mathml.style</code> can also be changed using the Arbortext Styler, though the other files must still be changed manually. Go to the &quot;Styler&quot; menu and choose &quot;Edit Stylesheet&quot;. Select the &quot;m:mathml&quot; tag. Go to the &quot;Elements&quot; menu and choose &quot;Style Details.&quot; To change the attribute role, highlight the attribute in question, and select the appropriate attribute role. For example, &quot;altimg&quot; would be changed to the role of &quot;Other&quot;, while the &quot;other&quot; attribute could be changed to the role of &quot;File name&quot;.</p>
+<p class="bodytext"></p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="9152.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9169.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('724');expand('4622');highlight('9150')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

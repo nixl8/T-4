@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                                      -->
+<!--  PROJECT:       Cendoc Schema                                          -->
+<!--  SCHEMA:        display.xsd                                            -->
+<!--  DESCRIPTION:   Schemas for presentation elements                      -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                           CHANGE HISTORY
+	======================================================================
+	2.4.1		08/26/2013		mb/js
+	1. Defined the elements 'audio', 'video', 'multimedia-source', and 'track' [GPMS-168].
+	2. Defined the attribute group 'multimedia-atts' [GPMS-168]. 
+
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3.4		03/11/2013		js
+	1. Added new enumeration value to the attribute "styles" [GPMS-151].
+
+	2.3.3		02/01/2013		js
+	1. Added "indent-style" attribute to the element <cl:composed-content> [GPMS-141].
+
+	2.3.0		10/31/2012		js
+	1. Expanded <cl:style highlight=""> enumeration values from 1-4 to 1-6 [GPMS-119].
+
+	2.3		10/24/2012		js
+	1. Updated the schema version to 2.3 [GPMS-117].
+
+	2.2.1		10/05/2012		js
+	1. Added <cl:para> to <cl:math-expr> [GPMS-109].
+
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+
+	2.1.2		08/22/2012		js
+	1. Added <cl:footnote> to <cl:equation> [GPMS-99].
+	2. Replaced extension of "cl:format-mixed-type" with the group "cl:format-mixed-group" [GPMS-99].
+
+	2.1.1		08/09/2012		js
+	1. Added new enumeration list values to the "color" attribute of the <cl:style> element [GPMS-92].
+
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87].
+
+	2.0.11		07/03/2012		js
+	1. Added "suppress" attribute to the element <cl:table-wrapper> [GPMS-84].
+
+	2.0.9		06/20/2012		js
+	1. Added the optional elements cl:simple-meta and cl:metadata-wrapper to cl:chem-struct [GPMS-81].
+	2. Removed the extension base "format-mixed-type" from chem-struct-type model and added cl:format-mixed-group.
+
+	2.0.6		05/14/2012		js
+	1. Replaced "composed-content-model" and <xsd;extension> with <xsd:choice minOccurs="0" maxOccurs="unbounded"> that contains 
+    "cl:format-mixed-group", <xsd:sequence> and <cl:org> [GPMS-75]
+
+	2.0		02/27/2012		js
+	1. Added the attribute group cl:suppress-atts in figure-model, media-model and inline-graphic-model. [GPMS-55]
+	2. Updated the xsd:import path from MathML2 into MathML3 [GPMS-54]
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+
+	1.5.3.0		01/24/2012		js
+	1. Added "cl:link-group" group to cl:composed-content model. [GPMS-39]
+	2. Decomposed "cl:person-info" group and directly use its elements except <cl:uri>.  [GPMS-39]
+
+	1.5.3.0		11/10/2011		js
+	1. Added optional "id-optional" to <cl:math-expr>. [RFC-200].
+	2. Added "overline" to the enumerated list of values for the "styles" attribute of the <cl:style>. [RFC-199].
+
+	1.5.3.0		10/22/2011		js
+	1. Changed "baseline-shift" attribute to enumeration list and externalized it as attribute group so it can be reused. Used it for "inline-graphic". [RFC-182]
+	
+	1.5.3.0		09/26/2011		js
+	1. Replaced <cl:title-group> with <cl:simple-meta> in <cl:math-model>. (updated as per the updated 1.5.2NG schema, Email dtd: Sep 23) [RFC-176].
+
+	NG_1.5.2		05/18/2011		mb
+	1. Added "cl:person-info" group and "cl:org" element to cl:composed-content model. [RFC-129].
+
+	NG_1.5.2		04/14/2011		mb
+	1. Added "cicrled" and "boxed" to the list of stules [RFC-119].
+	2. Updated comments.	
+
+	NG_1.5.2		04/08/2011		wl
+	1) Added "strikethrough" to style enumeration list.
+
+	NG_1.5.2		03/11/2011		wl
+	1)  made media-reference unbounded withint media-object
+	2)  made media-reference a sibling of media object in addition to item 1. 
+	3) media-size attribute to the media-object to handle  page", "full", and "thumbnail image sizes
+
+	NG_1.5.2		03/01/2011		wl
+	1) made identifier local for media-object and inline-graphic
+
+	1.5.2       Version      	CenDoc Production   		 02/11/10	    	      wl
+	======================================================================
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<xsd:annotation>
+		<xsd:documentation>Display, formatting and presentation elements</xsd:documentation>
+	</xsd:annotation>
+	<!-- 
+	============================================================================   
+                    INCLUDES
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                   IMPORTS
+	============================================================================   
+	-->
+	<!--        MATHML NAMESPACE  -->
+	<xsd:import namespace="http://www.w3.org/1998/Math/MathML" schemaLocation="mathml3/mathml3.xsd"/>
+	<!-- 
+	============================================================================   
+                    COMMON  ATTS
+	============================================================================   
+	-->
+	<!--     COLUMNS WIDE   -->
+	<xsd:attributeGroup name="cols-wide-atts">
+		<xsd:annotation>
+			<xsd:documentation>Indicates how many columns wide a graphic should be set for print.  ( "1", "2", "pagewide", etc.).</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="cols-wide" default="1">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="1"/>
+					<xsd:enumeration value="2"/>
+					<xsd:enumeration value="3"/>
+					<xsd:enumeration value="4"/>
+					<xsd:enumeration value="cross-page"/>
+					<xsd:enumeration value="pagewide"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--                    GRAPHIC ATTRIBUTES         -->
+	<xsd:attributeGroup name="graphic-atts">
+		<xsd:annotation>
+			<xsd:documentation>Graphic-dispaly related attributes..</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="asset-id" type="xsd:NMTOKEN" use="optional"/>
+		<xsd:attribute name="height" type="xsd:NMTOKEN">
+			<xsd:annotation>
+				<xsd:documentation>Height of a figure or graphic</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="width" type="xsd:NMTOKEN">
+			<xsd:annotation>
+				<xsd:documentation>Width of a figure or graphic</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="units">
+			<xsd:annotation>
+				<xsd:documentation>Unit of measure for width and height attributes (e.g., pixels, mm, cm)</xsd:documentation>
+			</xsd:annotation>
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="pixel"/>
+					<xsd:enumeration value="inch"/>
+					<xsd:enumeration value="cm"/>
+					<xsd:enumeration value="mm"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="resolution" type="xsd:NMTOKEN">
+			<xsd:annotation>
+				<xsd:documentation>Contains a DPI (dots per inch) value or a trigger value such as "hi-res" or "low-res"</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="media-size" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>Unit of measure for width and height attributes (e.g., pixels, mm, cm)</xsd:documentation>
+			</xsd:annotation>
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="page"/>
+					<xsd:enumeration value="full"/>
+					<xsd:enumeration value="thumbnail"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--          FIGURE  ATTRIBUTES      -->
+	<xsd:attributeGroup name="figure-atts">
+		<xsd:annotation>
+			<xsd:documentation>Reused attributes for figure, media and table elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+	</xsd:attributeGroup>
+	<!--          BASELINE  ATTRIBUTE FOR INLINE ELEMENTS      -->
+	<xsd:attributeGroup name="baseline-att">
+		<xsd:annotation>
+			<xsd:documentation>Reused attribute for inline elements.</xsd:documentation>
+			<xsd:documentation>Defines how this graphic should be shifted vertically in order to properly align with the surrounding text.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="baseline-shift" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="top"/>
+					<xsd:enumeration value="bottom"/>
+					<xsd:enumeration value="middle"/>
+					<xsd:enumeration value="baseline"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!-- 		AUDIO AND VIDEO ATTRIBUTES					 -->
+	<xsd:attributeGroup name="multimedia-atts">
+		<xsd:annotation>
+			<xsd:documentation>Shared attributes for audio and video elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="autoplay" use="optional" fixed="autoplay">
+			<xsd:annotation>
+				<xsd:documentation>When present, the audio/video will automatically start playing as soon as it can do so without stopping.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="controls" use="optional" fixed="controls">
+			<xsd:annotation>
+				<xsd:documentation>When present, specifies that audio/video controls should be displayed (such as a play/pause button etc).
+				This attribute has a form of controls="controls".</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="loop" use="optional" fixed="loop">
+			<xsd:annotation>
+				<xsd:documentation>When present, it specifies that the audio/video will start over again, every time it is finished.
+					This attribute has a form of loop="loop".</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="muted" use="optional" fixed="muted">
+			<xsd:annotation>
+				<xsd:documentation>When present, it specifies that the audio/video output should be muted.
+					This attribute has a form of muted="muted".</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="preload" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>Defines how audio/video file should be loaded when the page loads.</xsd:documentation>
+			</xsd:annotation>
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="auto">
+						<xsd:annotation>
+							<xsd:documentation>The browser should load the entire audio/video file when the page loads</xsd:documentation>
+						</xsd:annotation>
+					</xsd:enumeration>
+					<xsd:enumeration value="metadata">
+						<xsd:annotation>
+							<xsd:documentation>The browser should load only metadata when the page loads.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:enumeration>
+					<xsd:enumeration value="none">
+						<xsd:annotation>
+							<xsd:documentation>The browser should NOT load the audio file when the page loads.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:enumeration>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!-- 
+	============================================================= 
+           ELEMENTS ASSOCIATED WITH FIGURES, GRAPHICS AND TABLE
+	============================================================= 
+	-->
+	<!--                    ALTERNATE TEXT                             -->
+	<xsd:element name="alt-text" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>A short description that can be displayed when a figure, media object, etc. cannot be rendered. 
+			This description can also be read by voice synthesis software for visually disabled users. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CAPTION                                    -->
+	<xsd:element name="caption" type="cl:para-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>A description of a figure, media object, table etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    NOMENCLATURE  MODEL                        -->
+	<xsd:complexType name="nomenclat-model">
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:element ref="cl:para"/>
+			<xsd:element ref="cl:list"/>
+			<xsd:element ref="cl:paired-list"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    NOMENCLATURE                               -->
+	<xsd:element name="nomenclat" type="cl:nomenclat-model">
+		<xsd:annotation>
+			<xsd:documentation>A legend or explanation of the symbols or designations used in a map, chart, or other graphical element inside a figure</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+					AUDIO
+	============================================================= 
+	-->
+	<!-- 			AUDIO STRUCTURE MODEL						      -->
+	<xsd:complexType name="audio-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for audio element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:multimedia-group"/>
+			</xsd:choice>
+			<xsd:element ref="cl:media-reference" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:multimedia-atts"/>
+	</xsd:complexType>
+	<!--                    AUDIO                                     -->
+	<xsd:element name="audio" type="cl:audio-model">
+		<xsd:annotation>
+			<xsd:documentation>Sound, such as music or other audio streams.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+                     CHEMICAL  STRUCTURE
+	============================================================= 
+	-->
+	<!--                    CHEMICAL STRUCTURE MODEL                   -->
+	<xsd:complexType name="chem-struct-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a chemical structure.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:chem-name"/>
+				<xsd:element ref="cl:media-object"/>
+				<xsd:element ref="m:math"/>
+				<xsd:group ref="cl:format-mixed-group"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    CHEMICAL STRUCTURE (DISPLAY)               -->
+	<xsd:element name="chem-struct" type="cl:chem-struct-type">
+		<xsd:annotation>
+			<xsd:documentation>A chemical expression, equation, etc. that is set apart within the text.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CHEMICAL STRUCTURE NAME   MODEL            -->
+	<xsd:complexType name="chem-name-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for chemical name.</xsd:documentation>
+			<xsd:documentation>Attribute "display": Is this part of the visible text, or only used for searching and thus should not be
+                        printed or displayed?  Values include, e.g., "display".</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attribute name="display">
+					<xsd:simpleType>
+						<xsd:restriction base="xsd:NMTOKEN">
+							<xsd:enumeration value="display"/>
+							<xsd:enumeration value="nodisplay"/>
+						</xsd:restriction>
+					</xsd:simpleType>
+				</xsd:attribute>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    CHEMICAL STRUCTURE NAME                    -->
+	<xsd:element name="chem-name" type="cl:chem-name-type">
+		<xsd:annotation>
+			<xsd:documentation>Formal name of a chemical.  Might be used only for search purposes and not for print or display.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+                     FIGURE ELEMENTS
+	============================================================= 
+	-->
+	<!--                    FIGURE  MODEL                              -->
+	<xsd:complexType name="figure-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for containers used to hold and name graphical objects such as photos or graphics.</xsd:documentation>
+			<xsd:documentation>Note: Footnotes at the end of a Figure may or may not be referenced within the figure</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:para-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:heading" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:table-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:nomenclat" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:graphic-atts"/>
+		<xsd:attributeGroup ref="cl:figure-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    FIGURE                                     -->
+	<xsd:element name="figure" type="cl:figure-model">
+		<xsd:annotation>
+			<xsd:documentation>A container for various media objects (illustration, screen capture, diagram, photo, line art, etc.) and related metadata. 
+			A figure may also contain textual elements such as a paragraphs, lists, or tables. </xsd:documentation>
+			<xsd:documentation>Figures may be numbered or unnumbered and frequently contain a descriptive title and or a caption.  
+            A figure title is a phrase or sentence, usually bold or otherwise typographically emphasized, that acts as a heading 
+			for the caption, which is typically a longer, more narrative explanation of the figure. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    FRACTION
+	============================================================================   
+	-->
+	<!--                    FRACTION  MODEL                            -->
+	<xsd:complexType name="fraction-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for fraction element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:numerator"/>
+			<xsd:element ref="cl:denominator"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    FRACTION                                   -->
+	<xsd:element name="fraction" type="cl:fraction-model">
+		<xsd:annotation>
+			<xsd:documentation>A fraction that needs to be constructed for display.  If no typographic action is required for display, 
+			as when using a textual representation such as "1/2" or a character entity, then do not use this element. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    FRACTION: NUMERATOR                        -->
+	<xsd:element name="numerator" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Top portion of a fraction to be constructed for display</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    FRACTION: DENOMINATOR                      -->
+	<xsd:element name="denominator" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Bottom portion of a fraction to be constructed for display</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                  HORIZONTAL RULE
+	============================================================================  
+	-->
+	<!--                    HORIZONTAL RULE  MODEL                     -->
+	<xsd:complexType name="hr-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a horizontal rule element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    HORIZONTAL RULE                            -->
+	<xsd:element name="hr" type="cl:hr-model">
+		<xsd:annotation>
+			<xsd:documentation>Formatting element for a horizontal rule. Since formatting is normally a stylesheet function, 
+			use of this element should be by exception only. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    INLINE GRAPHIC 
+	============================================================================
+	-->
+	<!--                    INLINE GRAPHIC MODEL                    -->
+	<xsd:complexType name="inline-graphic-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for inline graphic element.</xsd:documentation>
+			<xsd:documentation>Attribute "link-target": The filename if the element points directly to the graphic</xsd:documentation>
+			<xsd:documentation>Attribute "scale": The percentage scaling factor (retaining the relative dimensions of the original graphic)
+               Value is an integer. If not specified, value is assumed to be 100 (percent).</xsd:documentation>
+			<xsd:documentation>Attribute "scalefit": Should the graphic be scaled to fit? Values are:
+					1  (True) The graphic is to be scaled (uniformly) to the specified width or depth.
+					0  (False) The graphic will not be scaled to fit (although it may still be scaled by the "scale" attribute).</xsd:documentation>
+			<xsd:documentation>Attribute "baseline-shift": Defines how this graphic should be shifted vertically in order 
+            to properly align with the surrounding text.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:source" minOccurs="0"/>
+			<xsd:element ref="cl:credit-byline" minOccurs="0"/>
+			<xsd:element ref="cl:alt-text" minOccurs="0"/>
+		</xsd:choice>
+		<xsd:attribute name="scale" type="xsd:NMTOKEN">
+			<xsd:annotation>
+				<xsd:documentation>The percentage scaling factor (retaining the relative dimensions of the original graphic). 
+				Value is an integer. If not specified, value is assumed to be 100 (percent).</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="scalefit" type="xsd:NMTOKEN">
+			<xsd:annotation>
+				<xsd:documentation>Indicates if the graphic should be scaled with the following values: 
+					"1" (True) The graphic is to be scaled (uniformly) to the specified width or depth.
+					"0"  (False) The graphic will not be scaled to fit (although it may still be scaled by the "scale" attribute).
+				</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:baseline-att"/>
+		<xsd:attributeGroup ref="cl:link-required-att"/>
+		<xsd:attributeGroup ref="cl:graphic-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:attribute name="id-sequence" type="xsd:string" use="optional"/>
+		<xsd:attribute name="identifier" type="xsd:NMTOKEN"/>
+	</xsd:complexType>
+	<!--                    INLINE GRAPHIC                             -->
+	<xsd:element name="inline-graphic" type="cl:inline-graphic-model">
+		<xsd:annotation>
+			<xsd:documentation>A small graphic such as an icon or a customized  character that is displayed or set inline with the text.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   INLINE MATH                                
+	============================================================================   
+	-->
+	<!--                    INLINE MATH  MODEL                      -->
+	<xsd:complexType name="inline-math-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for inline math  element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:media-object"/>
+			<xsd:group ref="cl:break-group"/>
+			<xsd:group ref="cl:format-group"/>
+			<xsd:element ref="m:math"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    INLINE MATH                                -->
+	<xsd:element name="inline-math" type="cl:inline-math-model">
+		<xsd:annotation>
+			<xsd:documentation>A mathematical expression, equation, formula, etc. that is displayed inline with text.</xsd:documentation>
+			<xsd:documentation>Note:  For mathematics that can be described using ordinary characters such as 
+               a, b, c, and superscript or subscripts, this element may be used, but need not be used.  This element 
+               is required when more complex built-up mathematical expressions are used inline, for example, if it is
+               necessary to use a graphic or enter a special "math" mode for calculation or special typography.</xsd:documentation>
+			<xsd:documentation>See similar element &lt;fraction&gt;. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    LINE BREAK
+	============================================================================   
+	-->
+	<!--                    LINE BREAK                                 -->
+	<xsd:element name="lb">
+		<xsd:annotation>
+			<xsd:documentation>Formatting element tended to force a new line in display or print. Since formatting is normally a stylesheet function, use of this element should be by exception only</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:attributeGroup ref="cl:id-optional-att"/>
+		</xsd:complexType>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+                     LITERAL LAYOUT ELEMENT
+	============================================================= 
+	-->
+	<!--                    LITERAL LAYOUT  MODEL                      -->
+	<xsd:complexType name="literal-layout-model" mixed="true">
+		<xsd:group ref="cl:para-contents-group" minOccurs="0" maxOccurs="unbounded"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+		<xsd:attributeGroup ref="cl:print-line-numbers-atts"/>
+	</xsd:complexType>
+	<!--                    LITERAL LAYOUT                             -->
+	<xsd:element name="literal-layout" type="cl:literal-layout-model">
+		<xsd:annotation>
+			<xsd:documentation>A block of text in which line breaks and whitespace are to be reproduced exactly. 
+			This usually implies a change to a monofont, so that whitespace can be preserved exactly.</xsd:documentation>
+			<xsd:documentation>May be used for program listings, code or pseudo-code, ASCII-graphics, poetry where indentation pattern 
+               matters, man-machine dialogues, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+                     MATHEMATICAL ELEMENTS
+	============================================================= 
+	-->
+	<!--                    MATH MODEL                                 -->
+	<xsd:complexType name="math-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for math.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:equation" maxOccurs="unbounded"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:para"/>
+				<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:cols-wide-atts"/>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    MATH                                       -->
+	<xsd:element name="math-expr" type="cl:math-model">
+		<xsd:annotation>
+			<xsd:documentation>A container that groups a mathematical expression with related metadata and descriptive content. </xsd:documentation>
+			<xsd:documentation>The size of the Math element depends on the relationships between its components, for example, three numbered 
+            Equations in row followed by a list of the variables used in all three, might be a single Math element, if all three were considered a logical unit that should be kept together, or it might the three Math elements followed by a list. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    EQUATION MODEL                             -->
+	<xsd:complexType name="equation-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for mathematical equation.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:format-mixed-group"/>
+			<xsd:element ref="cl:media-object"/>
+			<xsd:element ref="m:math"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    EQUATION                                   -->
+	<xsd:element name="equation" type="cl:equation-model">
+		<xsd:annotation>
+			<xsd:documentation>Container element for a mathematical expression. This does not necessarily mean an "equation" in the strict mathematical          
+			sense; this element may contain any mathematical formula, expression, equation, statement, etc.</xsd:documentation>
+			<xsd:documentation>Mathematics that can be handled as ASCII text, special characters, and typographical styles entered directly,  
+            or it can be expressed as MathML.  All other mathematical expressions, equations, and formulas will be inside graphics. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+                     THE MEDIA ELEMENT
+	============================================================= 
+	-->
+	<!--                    MEDIA MODEL                                -->
+	<xsd:complexType name="media-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for container used to hold multimedia object(s), metadata and references.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:descriptive-media-meta" minOccurs="0"/>
+			<xsd:element ref="cl:media-object" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:media-reference" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:media-components" minOccurs="0"/>
+			<xsd:group ref="cl:media-ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:figure-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    MEDIA MODEL                                -->
+	<xsd:element name="media" type="cl:media-model">
+		<xsd:annotation>
+			<xsd:documentation>A multimedia group.</xsd:documentation>
+			<xsd:documentation>Media element holds a grouping of multi-media objects that may be interchanged depending on the product they are used for, as for example a video clip (used for web) and an image (used for print), that are related to each other and that have the same titles and caption.</xsd:documentation>
+			<xsd:documentation>Metadata and references in this model apply to the whole group of multi-media objects.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--					MEDIA  ENDING  GROUP                   -->
+	<xsd:group name="media-ending-group">
+		<xsd:annotation>
+			<xsd:documentation>Elements that can occur after the figure.
+				Credits and byline are excluded here because they are attached to media object.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:ext-xref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:uri" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:nomenclat" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:ref-note-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:xref" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!--                      MEDIA REFERENCE MODEL                      -->
+	<xsd:complexType name="media-reference-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for multimedia object references.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:credit-byline" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:source" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:composed-content" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    MEDIA REFERENCE ELEMENT                    -->
+	<xsd:element name="media-reference" type="cl:media-reference-model">
+		<xsd:annotation>
+			<xsd:documentation>Multimedia object bibliographic references. Contains credit, byline or bibliographic source references
+			 for a multimedia object </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                     MEDIA  COMPONENT   MODEL                        -->
+	<xsd:element name="media-components" type="cl:media-component-model">
+		<xsd:annotation>
+			<xsd:documentation>A multi-media container.</xsd:documentation>
+			<xsd:documentation>Multi-media container can be used inside with cl:media inside chapter and part openers.</xsd:documentation>
+			<xsd:documentation>The media component holds info for multiple grouped media components that are supportive of background images.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:complexType name="media-component-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for multiple grouped media components.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:media" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:graphic-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attribute name="used">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="ignore"/>
+					<xsd:enumeration value="fix-this"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                     MEDIA  OBJECT   MODEL                        -->
+	<xsd:complexType name="media-object-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for media object element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:media-reference" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:link-required-att"/>
+		<xsd:attributeGroup ref="cl:graphic-atts"/>
+		<xsd:attribute name="id-sequence" type="xsd:string" use="optional"/>
+		<xsd:attribute name="identifier" type="xsd:NMTOKEN"/>
+	</xsd:complexType>
+	<!--                    MULTI-MEDIA OBJECT                         -->
+	<xsd:element name="media-object" type="cl:media-object-model">
+		<xsd:annotation>
+			<xsd:documentation>A multi-media object.</xsd:documentation>
+			<xsd:documentation>Multi-media objects can be used inside Figure, Media or Inline Graphic elements.</xsd:documentation>
+			<xsd:documentation>The media object holds only descriptive metadata and reference (a link) to "real" object.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+		============================================================= 
+					MULTIMEDIA SOURCE
+		============================================================= 
+	-->
+	<!--                MULTIMEDIA RESOURCE MODEL                        -->
+	<xsd:complexType name="multimedia-source-model">
+		<xsd:annotation>
+			<xsd:documentation>Model for multimedia resource.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="media" type="xsd:string" use="optional"/>
+		<xsd:attribute name="src" type="xsd:anyURI" use="required"/>
+		<xsd:attribute name="type" type="xsd:string" use="optional"/>
+	</xsd:complexType>
+	<xsd:element name="multimedia-source" type="cl:multimedia-source-model">
+		<xsd:annotation>
+			<xsd:documentation>Multimedia sources for elements, such as video and audio.
+				Attributes:
+				media - specifies the type of media resource (what media/device the file is optimized for)
+				src - specifies the URL of the media file to play
+				type - specifies the MIME type of the media resource
+			</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                    STYLE
+	============================================================================   
+	-->
+	<!--                    STYLE MODEL                                -->
+	<xsd:complexType name="style-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an emphasized item.</xsd:documentation>
+			<xsd:documentation>Attribute "styles":  Preferred override rendition on print or display, for example "bold" or "italic"</xsd:documentation>
+			<xsd:documentation>Attribute "toggle": The content of this element must stay typographically distinct.  For example, if the Style 
+           element has been used to make a phrase italic but that phrase (in the formatting mechanism such as a stylesheet) is part of 
+           an italicized element, the phrase would still need to be typographically distinct and would thus displayed in a non-italic font inside the larger italic element. Values are:
+                          toggle - This must stay distinct.
+                          notoggle - Don't toggle the fonts.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:phrase-group"/>
+				<xsd:group ref="cl:format-group"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:style-atts"/>
+		<xsd:attribute name="toggle" default="toggle">
+			<xsd:annotation>
+				<xsd:documentation>Indicates the content of the "style" element must stay typographically distinct with value "toggle".  For example, if the "style" element italicizes a phrase, and that phrase is part of an  element italicized by a stylesheet, the phrase would need to be typographically distinct and would thus displayed in a non-italic font. Value "notoggle" indicates contents do not need to be typographically distinct. </xsd:documentation>
+			</xsd:annotation>
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="notoggle"/>
+					<xsd:enumeration value="toggle"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    TYPOGRAPHIC STYLE                 -->
+	<xsd:element name="style" type="cl:style-model">
+		<xsd:annotation>
+			<xsd:documentation>For text that should be printed or displayed as typographically distinct; "style" overrides what is 
+			automatically applied by a stylesheet</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    TYPES OF TYPOGRAPHIC STYLES                -->
+	<xsd:attributeGroup name="style-atts">
+		<xsd:annotation>
+			<xsd:documentation> Names the ways in which text may be made typographically distinct by overriding
+            what is automatically given by the stylesheet </xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="styles" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>Contains enumerated value indicating style (e.g., "bold", "italic", etc.)</xsd:documentation>
+			</xsd:annotation>
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="bold"/>
+					<xsd:enumeration value="bolditalics"/>
+					<xsd:enumeration value="boxed"/>
+					<xsd:enumeration value="circled"/>
+					<xsd:enumeration value="cursive"/>
+					<xsd:enumeration value="doubleunderscore"/>
+					<xsd:enumeration value="italic"/>
+					<xsd:enumeration value="monofont"/>
+					<xsd:enumeration value="overline"/>
+					<xsd:enumeration value="roman"/>
+					<xsd:enumeration value="sanserif"/>
+					<xsd:enumeration value="smallcaps"/>
+					<xsd:enumeration value="smallfont"/>
+					<xsd:enumeration value="strikethrough"/>
+					<xsd:enumeration value="underscore"/>
+					<xsd:enumeration value="other"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="color" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>Contains numeric value (e.g.1-10) indicating the color of the text</xsd:documentation>
+			</xsd:annotation>
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="1"/>
+					<xsd:enumeration value="2"/>
+					<xsd:enumeration value="3"/>
+					<xsd:enumeration value="4"/>
+					<xsd:enumeration value="5"/>
+					<xsd:enumeration value="6"/>
+					<xsd:enumeration value="7"/>
+					<xsd:enumeration value="8"/>
+					<xsd:enumeration value="9"/>
+					<xsd:enumeration value="10"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="highlight" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>Contains numeric value (e.g.1-6) indicating the shading of highlighting of the text</xsd:documentation>
+			</xsd:annotation>
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="1"/>
+					<xsd:enumeration value="2"/>
+					<xsd:enumeration value="3"/>
+					<xsd:enumeration value="4"/>
+					<xsd:enumeration value="5"/>
+					<xsd:enumeration value="6"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!-- 
+	============================================================================   
+                   SUBSCRIPT AND SUPERSCRIPT
+	============================================================================   
+	-->
+	<!--             SUPER / SUBSCRIPT MODEL                       -->
+	<xsd:complexType name="super-subscript-model" mixed="true">
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attribute name="arrange">
+					<xsd:annotation>
+						<xsd:documentation>Indicates whether multiple subscripts or superscripts that apply to the same            
+						character should "stack" (i.e., be placed one above the other) or "stagger" (i.e., be placed consecutively on the same line)</xsd:documentation>
+					</xsd:annotation>
+					<xsd:simpleType>
+						<xsd:restriction base="xsd:NMTOKEN">
+							<xsd:enumeration value="stack"/>
+							<xsd:enumeration value="stagger"/>
+						</xsd:restriction>
+					</xsd:simpleType>
+				</xsd:attribute>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    SUBSCRIPT                                  -->
+	<xsd:element name="subscript" type="cl:super-subscript-model">
+		<xsd:annotation>
+			<xsd:documentation>A number or expression that is set lower than the baseline and slightly smaller. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SUPERSCRIPT                                -->
+	<xsd:element name="superscript" type="cl:super-subscript-model">
+		<xsd:annotation>
+			<xsd:documentation>A number or expression that is set higher than the baseline and slightly smaller. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                    TABLE WRAPPER 
+	============================================================================   
+	-->
+	<!--                    TABLE WRAPPER  MODEL                         -->
+	<xsd:complexType name="table-wrapper-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a structural table and  a information (such as title) that may
+            be associated with a structural table.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:para-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:table" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attribute name="folded">
+			<xsd:annotation>
+				<xsd:documentation>Indicates a table is to be printed in multi-column format, with enumerated values 1-4 indicating number of columns</xsd:documentation>
+			</xsd:annotation>
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="1"/>
+					<xsd:enumeration value="2"/>
+					<xsd:enumeration value="3"/>
+					<xsd:enumeration value="4"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:graphic-atts"/>
+		<xsd:attributeGroup ref="cl:figure-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    TABLE WRAPPER                              -->
+	<xsd:element name="table-wrapper" type="cl:table-wrapper-model">
+		<xsd:annotation>
+			<xsd:documentation>Container for a table and elements associated with the table (title, metadata, list of table notes, legend, etc.)</xsd:documentation>
+			<xsd:documentation>Tables may be numbered or unnumbered and frequently contain a descriptive title (used as a caption) or a legend.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+		============================================================= 
+					TRACK
+		============================================================= 
+	-->
+	<!--                MULTIMEDIA TRACK MODEL                        -->
+	<xsd:complexType name="track-model">
+		<xsd:annotation>
+			<xsd:documentation>Model for multimedia track.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="default" use="optional" fixed="default">
+			<xsd:annotation>
+				<xsd:documentation>Specifies that the track is to be enabled if the user's preferences do not indicate that another track would be more appropriate.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="kind" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="captions">
+						<xsd:annotation>
+							<xsd:documentation>The track defines translation of dialogue and sound effects (suitable for deaf users).</xsd:documentation>
+						</xsd:annotation>
+					</xsd:enumeration>
+					<xsd:enumeration value="chapters">
+						<xsd:annotation>
+							<xsd:documentation>The track defines chapter titles (suitable for navigating the media resource).</xsd:documentation>
+						</xsd:annotation>
+					</xsd:enumeration>
+					<xsd:enumeration value="descriptions">
+						<xsd:annotation>
+							<xsd:documentation>The track defines a textual description of the video content (suitable for blind users).</xsd:documentation>
+						</xsd:annotation>
+					</xsd:enumeration>
+					<xsd:enumeration value="metadata">
+						<xsd:annotation>
+							<xsd:documentation>The track defines content used by scripts. Not visible for the user.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:enumeration>
+					<xsd:enumeration value="subtitles">
+						<xsd:annotation>
+							<xsd:documentation>The track defines subtitles, used to display subtitles in a video.</xsd:documentation>
+						</xsd:annotation>
+					</xsd:enumeration>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="label" type="xsd:string" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>Specifies the title of the text track.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="src" type="xsd:anyURI" use="required">
+			<xsd:annotation>
+				<xsd:documentation>Specifies the URL of the track file.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+		<xsd:attribute name="srclang" type="xsd:string" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>Specifies the language of the track text data (required if kind="subtitles")</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                    TRACK                                    -->
+	<xsd:element name="track" type="cl:track-model">
+		<xsd:annotation>
+			<xsd:documentation>text tracks for multimedia elements (audio and video).</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+		============================================================= 
+					VIDEO
+		============================================================= 
+	-->
+	<!-- 			VIDEO STRUCTURE MODEL								-->
+	<xsd:complexType name="video-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for video element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:multimedia-group"/>
+			</xsd:choice>
+			<xsd:element ref="cl:media-reference" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:multimedia-atts"/>
+		<xsd:attributeGroup ref="cl:graphic-atts"/>
+		<xsd:attribute name="poster" type="xsd:anyURI" use="optional">
+			<xsd:annotation>
+				<xsd:documentation>Specifies an image to be shown while the video is downloading, or until the user hits the play button.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                    VIDEO                                    -->
+	<xsd:element name="video" type="cl:video-model">
+		<xsd:annotation>
+			<xsd:documentation>Video, such as a movie clip or other video streams.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   AUTO GENERATED  GROUPS
+	============================================================================   
+	-->
+	<!--               AUTOTEXT ANCHOR  TYPE                -->
+	<xsd:complexType name="auto-generate-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for auto-generated text, which is a structure that may 
+			be used at most any level.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:group ref="cl:title-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:auto-generate-anchor" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:type-optional-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<xsd:element name="auto-generate" type="cl:auto-generate-type">
+		<xsd:annotation>
+			<xsd:documentation>Placeholder for content that was generated or added by typesetting or other processing.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:element name="auto-generate-anchor">
+		<xsd:annotation>
+			<xsd:documentation>Anchor for linking to auto-generated content.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:complexContent>
+				<xsd:extension base="cl:empty-type">
+					<xsd:attributeGroup ref="cl:type-optional-att"/>
+				</xsd:extension>
+			</xsd:complexContent>
+		</xsd:complexType>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   COMPOSED CONTENT
+	============================================================================   
+	-->
+	<xsd:complexType name="composed-content-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for reference element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:format-mixed-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:sequence>
+				<xsd:element ref="cl:person-name"/>
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:element ref="cl:affiliation"/>
+					<xsd:element ref="cl:credentials"/>
+				</xsd:choice>
+			</xsd:sequence>
+			<xsd:element ref="cl:org" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:link-required-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:indent-style-att"/>
+	</xsd:complexType>
+	<xsd:element name="composed-content" type="cl:composed-content-model">
+		<xsd:annotation>
+			<xsd:documentation>Reference or a citation content that is already formatted and ready for rendering.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:attributeGroup name="indent-style-att">
+		<xsd:attribute name="indent-style" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="hanging"/>
+					<xsd:enumeration value="first-line"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--
+-->
+</xsd:schema>

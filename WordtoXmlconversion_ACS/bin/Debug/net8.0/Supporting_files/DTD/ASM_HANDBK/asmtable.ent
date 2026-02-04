@@ -1,0 +1,240 @@
+<!-- ASMTABLE.ENT:    Formal Public Identifier=
+"-//ASM//DTD ASMTABLE.ENT 19960802 Ver 2.0//EN"
+-->
+
+<!-- ========================================================== -->
+<!--  NAME:      ASM STRUCTURAL TABLE ENTITY (from CALS)        --> 
+<!--                                     (File = ASMTABLE.ENT)  -->
+<!--                                     (Vers = ASM 2.0)       -->
+<!--                                                            -->
+<!--  PART OF:   ASM basic structures(ASM Handbook & other DTDs)-->
+<!--  PURPOSE:   A structural table model for ASM tables        -->
+<!--  CONTENT:   Contains basic table tags from the MIL-M-28001B-->
+<!--             Baseline Tag Set for all elements of a table   -->
+<!--  USED BY:   ASMBASE.ENT (The ASM module for basic elements)-->
+<!--  USED IN:   the 18 volumes of the ASM Handbook Series, the -->
+<!--             4-volume Engineered Materials Series, the one  -->
+<!--             Electronic Materials volume, the Metals Desk   -->
+<!--             Edition, and the ASM Specialty Handbooks       -->
+<!--                                                            -->
+<!--  WARNING:   This is a DTD fragment, NOT A STAND-ALONE DTD! -->
+<!--             This module is referenced by DTDs and other    -->
+<!--             modules through the use of Formal Public       -->
+<!--             Identifiers and/or SYSTEM entity references.   -->
+<!--                  * * *                                     -->
+<!--  SPONSOR:   ASM International                              -->
+<!--  DATE:      ORIG: AUGUST 1994                              -->
+<!--  WRITTEN:   ATLIS Consulting Group (DAL/BTU)               -->
+<!--             6011 Executive Boulevard                       -->
+<!--             Rockville, Maryland  20852                     -->
+<!--             PH: 301-816-4307  FAX: 301-468-6758            --> 
+<!--             acg-sgml@access.digex.com                      -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--                    Change History                          -->
+<!-- NOTE: Structural Changes SHOULD NOT be made to elements in -->
+<!--       this file unless CALS MIL-M-28001x also changes!     -->
+<!--                                                            -->
+<!-- No. REASON for/DESCRIPTION of CHANGE                 DATE  -->
+<!-- ========================================================== -->
+<!--  5. Changed value of label from NMTOKEN to CDATA      06NOV97
+         to allow for numbers and letters in the label att
+
+      4. Added numbered attribute to table to allow for unnumbered
+         tables in figs.                                   05FEB97
+
+      3. Changed content of <table> element to allow for a repeating
+         or group of tgroup+|image+|para+ on the advice of DCL 22NOV96
+
+      2. Added math and other text elements (%text.level;) 02AUG96
+        to content of <entry> (by Mulberry Technologies, Inc.)
+
+      1. Removed %common.atts; from table <row> and <entry>
+         and replaced with an optional id attribute        24JUL96
+-->
+
+<!-- ========================================================== -->
+<!--             ORIGINAL CHANGES FROM STANDARD MIL-M-28001B    -->
+<!--  
+      1.  REMOVED the following ELEMENTS:
+            -  Chart <chart> (as alias for table)
+            -  Entry Table <entrytbl>
+            -  Legend <legend>
+      2.  RENAMED the following ELEMENTS:
+            -  Graphic <graphic> renamed Image <image>
+      3.  Changes to TITLES:
+            -  Short title and parameter entity %titles; were
+               reduced to single element <title>, which is opt.
+            -  Standalone tables are always titled but tables
+               inside figures may not be.  Related element 
+               <inline.table> does not have a title.
+            -  CALS allows <title> before a <tgroup> but NOT 
+               before Image <image>.  Table model altered so all
+               tables may have a title, whatever the content
+      4.  TABLE MODEL CHANGES:
+            -  Element Paragraph <para> added to table model 
+               as an alternative to <tgroup> and <image>
+            -  Opt. Table Description <tdesc> added
+            -  Optional Number <number> added
+            -  Optional Permission Statement <permission> added
+      6.  Change to Attributes:
+            -  %bodyatt; replaced with %Common.Att; (includes ID)
+            -  %secur; attributes have been removed everywhere
+      7.  New Attributes:
+            - Fold: A "fold" attribute has been added to tables 
+              to indicate the print version may/must be divided
+              into balanced vertical sections which are placed 
+              beside each other.
+              (This may be a manual process not 
+              automatically set.)
+            - Second Level Numbering Group Name attribute 
+              called "second.level" was added to
+              provide for autonumbering tables "2a, 2b, 2c, etc."
+              rather than "1, 2, 3". 
+              No is defaul for do not use second.level.
+              Reset  will reset the letter
+              in the second.level to "a" should be used 
+              or elements numbered Xa, where X is an arabic 
+              number.
+              Increase will increment the second.level value
+              from the immediately previous value. It should 
+              be used for elements numbered Xb through Xz,
+              where X is an arabic number.
+              increase.first attribute added 07APR97
+              Increase the value of the arabic number?
+              Default is 1, for yes. Use No for elements
+              numbered Xb to Xz where X is an arabic number
+              that is held the same for the series. 
+           
+                         
+          8.  Names within the model for Entry <entry> have been
+          changed to reflect ASM names, but the basic content of
+          CALS <entry> is intact. Cautions <caution> not allowed
+          within entry. 
+         
+      -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--             FORMATTING STYLES IN ASM TABLES NOT HANDLED    -->
+<!--  
+      1.  Levels of indentation withn the stub row
+      2.  Folded tables (tables with a small number of narrow
+          columns that have been "repeated"  horizontally)
+          NOTE: a "fold" attribute has been provided for the author
+          to indicate when folding is desired.
+
+      Note:"Cross heads" can be handled as simple spanning columns
+ -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--                   CALS TABLE ELEMENT DECLARATIONS          -->
+<!-- ========================================================== -->
+
+<!--                          TABLE                             -->
+<!ELEMENT table        - -   (title?,permission?,tdesc?,
+                             (tgroup+ | image+ | para+)+  )
+                                                     -(table|fig) >
+<!ATTLIST table
+          second.level (no|reset|increase)              "no"
+          increase.first %yesorno;                      "1"
+          numbered     %yesorno;                        "1"
+          label        CDATA                            #IMPLIED
+          fold         NUMBER                           #IMPLIED
+          tabstyle     NMTOKEN                          #IMPLIED
+          tocentry     %yesorno;                        "1"
+          shortentry   %yesorno;                        #IMPLIED
+          frame        (top|bottom|topbot|all|sides|none)     
+                                                        #IMPLIED
+          colsep       %yesorno;                        #IMPLIED
+          rowsep       %yesorno;                        #IMPLIED
+          orient       (port|land)                      #IMPLIED
+          pgwide       %yesorno;                        #IMPLIED
+          %common.atts;                                           >
+
+<!--elem  number        defined in ASMBASE.ENT under Figure(fig)-->
+<!--elem  title         defined ASMBASE.ENT(Misc Struct. Elems) -->
+
+<!--                          TABLE DESCRIPTION                 -->
+<!ELEMENT tdesc        - o    (para+)                             >
+
+<!--                          TABLE GROUP                       -->
+<!ELEMENT tgroup       - o    (colspec*,spanspec*,
+                               thead?,tfoot?,tbody)               >
+<!ATTLIST tgroup
+          cols         NUMBER                           #REQUIRED
+          tgroupstyle  NMTOKEN                          #IMPLIED
+          colsep       %yesorno;                        #IMPLIED
+          rowsep       %yesorno;                        #IMPLIED
+          align        (left|right|center|justify|char) "left"
+          charoff      NUTOKEN                          "50"
+          char         CDATA                            ""        >
+
+<!--                          TABLE COLUMN SPECIFICATION        -->
+<!ELEMENT colspec      - O    EMPTY                               >
+<!ATTLIST colspec
+          colnum       NUMBER                           #IMPLIED
+          colname      NMTOKEN                          #IMPLIED
+          align        (left|right|center|justify|char) #IMPLIED
+          charoff      NUTOKEN                          #IMPLIED
+          char         CDATA                            #IMPLIED
+          colwidth     CDATA                            #IMPLIED
+          colsep       %yesorno;                        #IMPLIED
+          rowsep       %yesorno;                        #IMPLIED  >
+
+<!--                         TABLE SPANNING COLUMN SPECIFICATION-->
+<!ELEMENT spanspec     - O          EMPTY                         >
+<!ATTLIST spanspec             
+          namest       NMTOKEN                          #REQUIRED
+          nameend      NMTOKEN                          #REQUIRED
+          spanname     NMTOKEN                          #REQUIRED
+          align        (left|right|center|justify|char) #IMPLIED
+          charoff      NUTOKEN                          #IMPLIED
+          char         CDATA                            #IMPLIED
+          colsep       %yesorno;                        #IMPLIED
+          rowsep       %yesorno;                        #IMPLIED  >
+
+<!--                          TABLE HEAD                        -->
+<!ELEMENT thead        - o    (colspec*, row+)                    >
+<!ATTLIST thead
+          valign       (top|middle|bottom)              "bottom"  >
+
+<!--                          TABLE FOOT                        -->
+<!ELEMENT tfoot        - o    (colspec*, row+)                    >
+<!ATTLIST tfoot
+          valign       (top|middle|bottom)              "top"     >
+
+<!--                          TABLE BODY                        -->
+<!ELEMENT tbody        - o    (row+)                              >
+<!ATTLIST tbody
+          valign       (top|middle|bottom)              "top"     >
+
+<!--                          TABLE ROW                         -->
+<!ELEMENT row          - o    (entry+)                            >
+<!ATTLIST row     
+          valign       (top|middle|bottom)              #IMPLIED
+          rowsep       %yesorno;                        #IMPLIED
+          id           ID                               #IMPLIED  >
+
+<!--                          TABLE ENTRY (A TABLE CELL)        -->
+<!ELEMENT entry        - o    (#PCDATA |  %text.level; |
+                                %display.in.fig; |
+                                %lists; | break | para)*             >
+<!ATTLIST entry        
+          colname      NMTOKEN                          #IMPLIED
+          namest       NMTOKEN                          #IMPLIED
+          nameend      NMTOKEN                          #IMPLIED
+          spanname     NMTOKEN                          #IMPLIED
+          morerows     NUMBER                           "0"
+          colsep       %yesorno;                        #IMPLIED
+          rowsep       %yesorno;                        #IMPLIED
+          rotate       %yesorno;                        "0"
+          valign       (top|middle|bottom)              #IMPLIED    
+          align        (left|right|center|justify|char) #IMPLIED
+          charoff      NUTOKEN                          #IMPLIED
+          char         CDATA                            #IMPLIED
+          id           ID                               #IMPLIED  >
+
+<!-- ==================  End of DTD Module ==================== -->

@@ -1,0 +1,236 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Correspondence Information</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;corresp&gt;</h1>
+         <h1 class="elementname">Correspondence Information</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Information on how to contact a corresponding author, typically containing the corresponding
+            author's email address, sometimes along with phone and fax numbers. A cross-reference
+            element may point from a <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> to the identifier attribute of <span class="elementtag">&lt;corresp&gt;</span>.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         <p class="para">Validation ensures that each <span class="elementtag">&lt;corresp&gt;</span> has only a single <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a> with <a href="n-8wy0.html"><span class="attrtag">rid</span></a> matching its <a href="n-zur0.html"><span class="attrtag">id</span></a> value.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">
+            Heading is generated for <span class="elementtag">&lt;corresp&gt;</span> element. If there is one <span class="elementtag">&lt;corresp&gt;</span> element, the generated heading is "Corresponding Author". If there are more than
+            one <span class="elementtag">&lt;corresp&gt;</span> element, then the generated heading is "Corresponding Authors"</p>
+         <br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT corresp (#PCDATA | %address.class; |
+%emphasis.class; | %ext-link.class;| %label.class; | %subsup.class;)* &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-ne20.html"><span class="elementname">Address Line</span></a> <a href="n-ne20.html"><span class="elementtag">&lt;addr-line&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-yhe0.html"><span class="elementname">Street Address: in an Address</span></a> <a href="n-yhe0.html"><span class="elementtag">&lt;street-address&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-xu50.html"><span class="elementname">City: in an Address</span></a> <a href="n-xu50.html"><span class="elementtag">&lt;city&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-4de0.html"><span class="elementname">State / Country sub-unit: in an Address</span></a> <a href="n-4de0.html"><span class="elementtag">&lt;state-csu&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-9v80.html"><span class="elementname">Country: in an Address</span></a> <a href="n-9v80.html"><span class="elementtag">&lt;country&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-uis0.html"><span class="elementname">Postal Code: in an Address</span></a> <a href="n-uis0.html"><span class="elementtag">&lt;postal-code&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p5w0.html"><span class="elementname">Fax Number: in an Address</span></a> <a href="n-p5w0.html"><span class="elementtag">&lt;fax&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-vh40.html"><span class="elementname">Organization: in an Address</span></a> <a href="n-vh40.html"><span class="elementtag">&lt;organization&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-etx0.html"><span class="elementname">Institution Name: in an Address</span></a> <a href="n-etx0.html"><span class="elementtag">&lt;institution&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ifs0.html"><span class="elementname">Phone Number: in an Address</span></a> <a href="n-ifs0.html"><span class="elementtag">&lt;phone&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-fqc0.html"><span class="elementname">Bold</span></a> <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a> <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a> <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-di40.html"><span class="elementname">Overline</span></a> <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pe70.html"><span class="elementname">Small Caps</span></a> <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tie0.html"><span class="elementname">Strike Through</span></a> <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hjg0.html"><span class="elementname">Underline</span></a> <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a> <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a> <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pdu0.html"><span class="elementname">Email Address</span></a> <a href="n-pdu0.html"><span class="elementtag">&lt;email&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ekw0.html"><span class="elementname">External Link</span></a> <a href="n-ekw0.html"><span class="elementtag">&lt;ext-link&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-kmg0.html"><span class="elementname">URI</span></a> <a href="n-kmg0.html"><span class="elementtag">&lt;uri&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y5v0.html"><span class="elementname">Label of a Figure, Reference, Etc.</span></a> <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-37c0.html"><span class="elementtag">&lt;author-notes&gt;</span></a> <a href="n-37c0.html"><span class="elementname">Author Note Group</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ar&lt;/journal-id&gt;
+&lt;journal-title&gt;Accounts of Chemical Research&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;Acc. Chem. Res.&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;0001-4842&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;1520-4898&lt;/issn&gt;
+&lt;coden&gt;achre4&lt;/coden&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/accounts"&gt;pubs.acs.org/accounts&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.accounts.5b00214&lt;/doi&gt;
+&lt;document-title&gt;Rheological Characterization of Polysaccharide-Poly(ethylene
+glycol) Star Copolymer Hydrogels&lt;/document-title&gt;
+&lt;contrib-group&gt;
+&lt;contrib contrib-type="author" corresponding="yes" id="ath1"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Victor N.&lt;/given-names&gt;
+&lt;surname&gt;Morozov&lt;/surname&gt;
+&lt;/name&gt;
+&lt;xref rid="cor1"&gt;&lt;/xref&gt;&lt;xref rid="aff1"&gt;&lt;/xref&gt;&lt;xref rid="aff2"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+
+&lt;contrib contrib-type="author" corresponding="yes" id="ath2"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Igor L.&lt;/given-names&gt;
+&lt;surname&gt;Kanev&lt;/surname&gt;
+&lt;/name&gt;
+&lt;xref rid="cor2"&gt;&lt;/xref&gt;&lt;xref rid="aff1"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+
+&lt;aff id="aff1"&gt;&lt;label&gt;&amp;#x2020;&lt;/label&gt;
+&lt;organization&gt;&lt;department&gt;Institut fu&amp;#x308;r Physik&lt;/department&gt;, 
+&lt;institution&gt;Martin-Luther University Halle-Wittenberg&lt;/institution&gt;
+&lt;/organization&gt;, &lt;street-address&gt;Von-Danckelmann-Platz 3&lt;/street-address&gt;
+&lt;postal-code&gt;06120&lt;/postal-code&gt; &lt;city&gt;Halle&lt;/city&gt;, &lt;country&gt;Germany&lt;/country&gt;
+&lt;/aff&gt;
+
+&lt;aff id="aff2"&gt;&lt;label&gt;&amp;#x2021;&lt;/label&gt;
+&lt;organization&gt;
+&lt;department&gt;National Center for Biodefense and Infectious Diseases&lt;/department&gt;, 
+&lt;institution&gt;George Mason University&lt;/institution&gt;&lt;/organization&gt;,  
+&lt;city&gt;Manassas&lt;/city&gt;, &lt;state-csu&gt;Virginia&lt;/state-csu&gt; &lt;postal-code&gt;20110&lt;/postal-code&gt;, &lt;country&gt;United States&lt;/country&gt;
+&lt;/aff&gt;
+&lt;/contrib-group&gt;
+
+&lt;author-notes&gt;
+<strong><span class="focus">&lt;corresp id="cor1"&gt;&lt;label&gt;*&lt;/label&gt;
+Tel: &lt;phone&gt;7-496-773-0623&lt;/phone&gt;. Fax: &lt;fax&gt;7-496-733-0553&lt;/fax&gt;. 
+E-mail: &lt;email&gt;vmorozov@gmu.edu&lt;/email&gt;.
+&lt;/corresp&gt;</span></strong>
+<strong><span class="focus">&lt;corresp id="cor2"&gt;&lt;label&gt;*&lt;/label&gt;
+Tel: &lt;phone&gt;614-447-3600&lt;/phone&gt;. Fax: &lt;fax&gt;614-447-3902&lt;/fax&gt;. 
+E-mail: &lt;email&gt;author@institution.com&lt;/email&gt;.
+&lt;/corresp&gt;</span></strong>
+&lt;/author-notes&gt;
+...
+&lt;history&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;27&lt;/day&gt;&lt;month&gt;06&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;date date-type="accepted"&gt;&lt;day&gt;29&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;date date-type="rev-recd"&gt;&lt;day&gt;23&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;
+&lt;abstract-group&gt;...&lt;/abstract-group&gt;
+&lt;si-group&gt;...&lt;/si-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;ar5b00214&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;ar-2015-002149&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="ar-2015-002149_0009.eps"&gt;&lt;/meta-page-graphic&gt; 
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">docmeta.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

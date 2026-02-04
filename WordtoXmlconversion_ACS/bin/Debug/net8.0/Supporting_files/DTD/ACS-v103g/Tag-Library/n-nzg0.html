@@ -1,0 +1,137 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Verse Form For Poetry</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;verse-group&gt;</h1>
+         <h1 class="elementname">Verse Form For Poetry</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">A song, poem, or verse</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Implementer's Note: No attempt has been made to retain the look or visual form of
+            the
+            original. </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+      </div>
+      <div class="relatedelem">
+         <h2 class="header">Related Elements</h2>
+         <p class="para">Poetry may also be tagged with the <a href="n-gys0.html"><span class="elementtag">&lt;preformat&gt;</span></a> if
+            spacing is critical, but usually poetry should be tagged with the <a href="n-nzg0.html"><span class="elementtag">&lt;verse-group&gt;</span></a> element, which may not preserve the exact indentation but is likely to
+            be displayed in a proportional font.</p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT verse-group ((verse-line | verse-group)+,
+(%display-meta.class;)*) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>One or more of any of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-f2n0.html"><span class="elementname">Line of a Verse</span></a> <a href="n-f2n0.html"><span class="elementtag">&lt;verse-line&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-nzg0.html"><span class="elementname">Verse Form For Poetry</span></a> <a href="n-nzg0.html"><span class="elementtag">&lt;verse-group&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-3q30.html"><span class="elementname">Chemical Name</span></a> <a href="n-3q30.html"><span class="elementtag">&lt;chemical-name&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-mca0.html"><span class="elementname">Database Link</span></a> <a href="n-mca0.html"><span class="elementtag">&lt;db-link&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-rmu0.html"><span class="elementname">Link to Expanded Web Version</span></a> <a href="n-rmu0.html"><span class="elementtag">&lt;expanded&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-z3v0.html"><span class="elementname">Keyword Group</span></a> <a href="n-z3v0.html"><span class="elementtag">&lt;kwd-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a> <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-in40.html"><span class="elementname">Object Permissions</span></a> <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-szs0.html"><span class="elementname">Processing Alert</span></a> <a href="n-szs0.html"><span class="elementtag">&lt;processing-alert&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-akt0.html"><span class="elementname">Special Processing Requests</span></a> <a href="n-akt0.html"><span class="elementtag">&lt;processing-alerts&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ep20.html"><span class="elementtag">&lt;app&gt;</span></a> <a href="n-ep20.html"><span class="elementname">Appendix</span></a>; <a href="n-8yc0.html"><span class="elementtag">&lt;body&gt;</span></a> <a href="n-8yc0.html"><span class="elementname">Body of the Document</span></a>; <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a> <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a>; <a href="n-qt30.html"><span class="elementtag">&lt;change-desc&gt;</span></a> <a href="n-qt30.html"><span class="elementname">Description of Change</span></a>; <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a> <a href="n-zf30.html"><span class="elementname">Chart</span></a>; <a href="n-dqa0.html"><span class="elementtag">&lt;disp-quote&gt;</span></a> <a href="n-dqa0.html"><span class="elementname">Quote, Displayed</span></a>; <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a> <a href="n-e8w0.html"><span class="elementname">Figure</span></a>; <a href="n-q340.html"><span class="elementtag">&lt;named-content&gt;</span></a> <a href="n-q340.html"><span class="elementname">Named Special (Subject) Content</span></a>; <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a> <a href="n-9440.html"><span class="elementname">Notes</span></a>; <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> <a href="n-8z40.html"><span class="elementname">Paragraph</span></a>; <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a> <a href="n-p670.html"><span class="elementname">Scheme</span></a>; <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a> <a href="n-jy70.html"><span class="elementname">Section</span></a>; <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a> <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a>; <a href="n-nzg0.html"><span class="elementtag">&lt;verse-group&gt;</span></a> <a href="n-nzg0.html"><span class="elementname">Verse Form For Poetry</span></a>; <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a> <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...
+&lt;sec id="sec4.2"&gt;
+&lt;head&gt;Buy or Lease?&lt;break/&gt;
+Two Models for Scholarly Information&lt;break/&gt;
+at the End (or the Beginning) of an Era&lt;/head&gt;
+<strong><span class="focus">&lt;verse-group&gt;
+&lt;verse-line&gt;Some say the world will end in fire,&lt;/verse-line&gt;
+&lt;verse-line&gt;Some say in ice.&lt;/verse-line&gt;
+&lt;verse-line&gt;From what I&amp;rsquo;ve tasted of desire&lt;/verse-line&gt;
+&lt;verse-line&gt;I hold with those who favor fire.&lt;/verse-line&gt;
+&lt;verse-line&gt;But if it had to perish twice,&lt;/verse-line&gt;
+&lt;verse-line&gt;I think I know enough of hate&lt;/verse-line&gt;
+&lt;verse-line&gt;To say that for destruction ice&lt;/verse-line&gt;
+&lt;verse-line&gt;Is also great&lt;/verse-line&gt;
+&lt;verse-line&gt;And would suffice.&lt;/verse-line&gt;&lt;object-permissions&gt;&lt;credits&gt;&amp;mdash;Robert Frost &amp;ldquo;Fire and Ice&amp;rdquo;&lt;/credits&gt;&lt;/object-permissions&gt;
+&lt;/verse-group&gt;</span></strong>
+&lt;p&gt;Within living memory, our use of print (static) information has been 
+governed by copyright law and the practices that have evolved around it. 
+Enter electronic information, where publishers deliver it with licenses and 
+new rules, a very different framework from copyright....&lt;/p&gt;
+&lt;/sec&gt;
+
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">para.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

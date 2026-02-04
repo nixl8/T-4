@@ -1,0 +1,273 @@
+#
+# parseConfig.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package parseConfig
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+global $rulename[]
+global $searchString[]
+global $replaceString[]
+global $ruleId[]
+global $functionName[]
+global $houseName[]
+global $houseRule[]
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function parseConfigMethod(){};
+
+
+# ---------------------------------------------------------------------
+# Function: parseRuleName
+#
+# Description:
+#	Reads the config file and populates the rulename arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseRuleName(){
+	
+	local $ruleNameTag[],$ruleNameTemp[]
+	$ruleList = doc_open(get_custom_dir()."\\scripts\\RuleList.xml", 1|16|256)
+	oid_xpath_nodeset(oid_root($ruleList), $ruleNameTag, "*//rulename")
+    $numTags = count($ruleNameTag)
+    for($i=1; $i<=$numTags; $i++) {
+		$ruleNameTemp[$i]=oid_content($ruleNameTag[$i])
+	
+	}
+	$numRules=count($ruleNameTemp)
+	for($i=1; $i<=$numRules; $i++) {
+		$rulename[$i]=$ruleNameTemp[$i]
+	
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: parseSearchString
+#
+# Description:
+#	Reads the config file and populates the searchString arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseSearchString(){
+	local $searchStringTag[],$searchStringTemp[]
+	$ruleList = doc_open(get_custom_dir()."\\scripts\\RuleList.xml", 1|16|256)
+	oid_xpath_nodeset(oid_root($ruleList), $searchStringTag, "*//searchstring")
+        $numTags = count($searchStringTag)
+        for($i=1; $i<=$numTags; $i++) {
+		$searchStringTemp[$i]=oid_content($searchStringTag[$i])
+	
+	}
+	$numRules=count($searchStringTemp)
+	for($i=1; $i<=$numRules; $i++) {
+		$searchString[$i]=$searchStringTemp[$i]
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: parseReplaceString
+#
+# Description:
+#	Reads the config file and populates the replaceString arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseReplaceString(){
+
+	local $replaceStringTag[],$replaceStringTemp[]
+	$ruleList = doc_open(get_custom_dir()."\\scripts\\RuleList.xml", 1|16|256)
+	oid_xpath_nodeset(oid_root($ruleList), $replaceStringTag, "*//replacestring")
+        $numTags = count($replaceStringTag)
+        for($i=1; $i<=$numTags; $i++) {
+		$replaceStringTemp[$i]=oid_content($replaceStringTag[$i])
+	
+	}
+	$numRules=count($replaceStringTemp)
+	for($i=1; $i<=$numRules; $i++) {
+		$replaceString[$i]=$replaceStringTemp[$i]
+	
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: parseRuleId
+#
+# Description:
+#	Reads the config file and populates the ruleId arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseRuleId(){
+	local $ruleIdTag[],$ruleIdTemp[]
+	$ruleList = doc_open(get_custom_dir()."\\scripts\\RuleList.xml", 1|16|256)
+	oid_xpath_nodeset(oid_root($ruleList), $ruleIdTag, "*//ruleid")
+        $numTags = count($ruleIdTag)
+        for($i=1; $i<=$numTags; $i++) {
+		$ruleIdTemp[$i]=oid_content($ruleIdTag[$i])
+	
+	}
+	$numRules=count($ruleIdTemp)
+	for($i=1; $i<=$numRules; $i++) {
+		$ruleId[$i]=$ruleIdTemp[$i]
+	
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: parseFunctionName
+#
+# Description:
+#	Reads the config file and populates the functionName arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseFunctionName(){
+
+	local $functionNameTag[],$functionNameTemp[]
+	$ruleList = doc_open(get_custom_dir()."\\scripts\\RuleList.xml", 1|16|256)
+	oid_xpath_nodeset(oid_root($ruleList), $functionNameTag, "*//functionname")
+    $numTags = count($functionNameTag)
+    for($i=1; $i<=$numTags; $i++) {
+		$functionNameTemp[$i]=oid_content($functionNameTag[$i])
+	
+	}
+	$numRules=count($functionNameTemp)
+	for($i=1; $i<=$numRules; $i++) {
+		$functionName[$i]=$functionNameTemp[$i]
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: parseHouseName
+#
+# Description:
+#	Reads the config file and populates the houseName arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseHouseName(){
+
+	local $houseNameTag[],$houseNameTemp[]
+	$ruleList = doc_open(get_custom_dir()."\\scripts\\RuleList.xml", 1|16|256)
+	oid_xpath_nodeset(oid_root($ruleList), $houseNameTag, "*//housename")
+    $numTags = count($houseNameTag)
+    for($i=1; $i<=$numTags; $i++) {
+		$houseNameTemp[$i]=oid_content($houseNameTag[$i])
+	}
+	$numRules=count($houseNameTemp)
+	for($i=1; $i<=$numRules; $i++) {
+		$houseName[$i]=$houseNameTemp[$i]
+	
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: parseHouseRule
+#
+# Description:
+#	Reads the config file and populates the houseRule arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseHouseRule(){
+
+	local $houseRuleTag[],$houseRuleTemp[]
+	$ruleList = doc_open(get_custom_dir()."\\scripts\\RuleList.xml", 1|16|256)
+	oid_xpath_nodeset(oid_root($ruleList), $houseRuleTag, "*//houserules")
+    $numTags = count($houseRuleTag)
+    for($i=1; $i<=$numTags; $i++) {
+		$houseRuleTemp[$i]=oid_content($houseRuleTag[$i])
+	}
+	$numRules=count($houseRuleTemp)
+	for($i=1; $i<=$numRules; $i++) {
+		$houseRule[$i]=$houseRuleTemp[$i]
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: parseConfigMethod
+#
+# Description:
+#	Invokes methods to parse config file and populate arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function parseConfigMethod(){
+	
+	parseRuleName();
+	parseSearchString()
+	parseReplaceString()
+	parseRuleId()
+	parseFunctionName()
+	parseHouseName()
+	parseHouseRule()
+}
+
+
+

@@ -1,0 +1,187 @@
+<!-- ============================================================= -->
+<!--  MODULE:    List Element Classes                              -->
+<!--  VERSION:   1.03 patch C                                      -->
+<!--  DATE:      August 2010                                       -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite List Class Elements v1.01 20100329//EN"
+     Delivered as file "list.ent"                                  -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Names all elements in the list class. These are   -->
+<!--             all lists except the lists of bibliographic       -->
+<!--             references (citations). Lists are considered      -->
+<!--             to be composed of items.                          -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Default definition of the list class           -->
+<!--             2) Definition List attributes                     -->
+<!--             3) Definition Lists <def-list>                    -->
+<!--             4) Ordinary lists (number, bullet, plain) <l>     -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    DEFINITION LIST                            -->
+<!-- ============================================================= -->
+
+<!ENTITY % def-list-model
+            "(title?, term-head?, def-head?, 
+                         def-item*, def-list*)"                      >
+                         
+<!ENTITY % def-list-atts
+            "id         ID                                #IMPLIED "
+                                                                     >
+
+<!--                    DEFINITION LIST                            -->
+<!ELEMENT  def-list     %def-list-model;                       >
+
+<!--         id         A unique identifier so that the list
+                        may be referenced by an <xref> element     -->
+<!ATTLIST  def-list
+             %def-list-atts;                                         >
+                         
+                         
+<!--                    DEFINITION LIST: TERM HEAD                 -->
+<!--                    Title over the first (term) column of a
+                        two-part list                              -->
+<!ELEMENT  term-head    (#PCDATA %simple-phrase;)*                   >
+
+
+<!--                    DEFINITION LIST: DEFINITION HEAD           -->
+<!--                    Title over the second (definition) column 
+                        of a two-part list                         -->
+<!ELEMENT  def-head     (#PCDATA %simple-phrase;)*                   >
+                         
+                         
+<!--                    DEFINITION LIST: DEFINITION ITEM           -->
+<!--                    A term and definition pair inside a
+                        definition or two-part list               
+                        of a two-part list                         -->
+<!ELEMENT  def-item     (term, def*)                                 >
+<!--         id         Unique identifier so the element may be
+                        referenced                                 -->
+<!ATTLIST  def-item                                
+             id         ID                                 #IMPLIED  >
+
+  
+<!--                    DEFINITION LIST: DEFINITION                -->
+<!--                    Used in two senses:
+                        1) The definition, description, or other
+                        explanation of the word, phrase, or picture
+                        of a 2-part or definition list
+                        2) The definition or expansion of an
+                        abbreviation or acronym                    -->
+<!ELEMENT  def          ((%just-para.class;)+ )                      >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             rid        Points to the identifier of a term,
+                        so that a term and definition may be linked
+                                                                   -->
+<!ATTLIST  def                                
+             rid        IDREFS                             #IMPLIED 
+             id         ID                                 #IMPLIED  >
+
+
+<!--                    DEFINITION LIST: TERM                      -->
+<!--                    The word, phrase, picture, or other noun
+                        being defined or description that occupies
+                        the first column of a definition or 2-part
+                        list and is the subject of the definition or
+                        description.                               -->
+<!ELEMENT  term         (#PCDATA %simple-phrase; | 
+                         %block-math.class; | 
+                         %simple-display.class;)*                    >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             rid        Points to the identifier of a definition,
+                        so that a term and definition may be linked
+                                                                   -->
+<!ATTLIST  term
+             rid        IDREFS                             #IMPLIED 
+             id         ID                                 #IMPLIED  >
+
+
+<!-- ============================================================= -->
+<!--                    LIST ELEMENTS (PARAGRAPH-LEVEL ELEMENTS)   -->
+<!-- ============================================================= -->
+
+
+<!--                    LIST                                       -->
+<!--                    A sequence of short or long items.
+                        Remarks: The "list-type" attribute controls
+                        whether or not a prefix is generated before
+                        each list item (bullets, numbers, etc.). This
+                        attribute can take three values:
+                          label  No prefixes are generated. This is 
+                                 used for ordered lists (numbered and
+                                 lettered lists) where the prefix to 
+                                 each item is tagged as data using 
+                                 the <label> element, for example:
+                                   <label>a.</label>
+                          bullet Prefix character is a bullet, dash,
+                                 or other automatically generated
+                                 indicator of an unordered list
+                          simple No prefix character on the list
+                                 items                             -->
+<!ELEMENT  list         (title?, list-item+)                         >
+<!--         list-type  Determines whether a prefix should be taken
+                        from the <label> attribute or generated by
+                        a formatting application for print or display.
+                        Values are:  
+                          label  No prefixes are generated. The 
+                                 prefix for each item is tagged as 
+                                 data using the <label> element.
+                          bullet Prefix character is a bullet, dash,
+                                 etc. and is automatically generated.
+                          simple No prefix character on list items.
+             id         A unique identifier so that the list
+                        may be referenced by an <xref> element     -->
+<!ATTLIST  list
+             list-type  (bullet | label | simple)          "label"
+             id         ID                                 #IMPLIED  >
+                         
+ 
+<!--                    LIST ITEM                                  -->
+<!--                    One item in an ordinary list, typically
+                        prefixed with a number, bullet, etc. The
+                        prefix character is part of the data,
+                        held in the <label> attribute.             -->
+<!ELEMENT  list-item    (label?, 
+                          (%just-para.class; | %list.class;)+ )      >
+<!--         id         A unique identifier so that the list item
+                        may be referenced by an <xref> element     -->
+<!ATTLIST  list-item
+             id         ID                                 #IMPLIED  >
+             
+
+<!-- ================== End List Class Module ==================== -->

@@ -1,0 +1,238 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Notes</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;notes&gt;</h1>
+         <h1 class="elementname">Notes</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">A container element for the notes that may appear at the end of a document or other
+            defined location. For example, a typical end-of-document note is a "Note Added in
+            Proof". A Note Added in Proof
+            contains late-breaking news items or other material produced while the document was
+            in production, that therefore happened too late to be included in the text of the
+            document. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">In print or display, theses notes typically resemble brief sections with a heading
+            such
+            as "Note Added in Proof".</p>
+         <p class="para">The <a href="n-a9h0.html"><span class="attrtag">notes-type</span></a> attribute can be used to
+            identify the type of note, for example, "conflict-of-interest" or
+            "editors-note".</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-6460.html"><span class="attrtag">applies-to-print</span></a> <a href="n-6460.html"><span class="attrname">Applies to Print</span></a></h5>
+         <h5 class="header"><a href="n-wt60.html"><span class="attrtag">applies-to-web</span></a> <a href="n-wt60.html"><span class="attrname">Applies to Web</span></a></h5>
+         <h5 class="header"><a href="n-af60.html"><span class="attrtag">auto-number</span></a> <a href="n-af60.html"><span class="attrname">auto-number</span></a></h5>
+         <h5 class="header"><a href="n-vg60.html"><span class="attrtag">auto-numbering-enabled</span></a> <a href="n-vg60.html"><span class="attrname">Auto Numbering Enabled</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-nbh0.html"><span class="attrtag">notes-subtype</span></a> <a href="n-nbh0.html"><span class="attrname">Notes Subtype</span></a></h5>
+         <h5 class="header"><a href="n-a9h0.html"><span class="attrtag">notes-type</span></a> <a href="n-a9h0.html"><span class="attrname">Notes Type</span></a></h5>
+         <h5 class="header"><a href="n-73i0.html"><span class="attrtag">numbering-scale</span></a> <a href="n-73i0.html"><span class="attrname">Numbering Scale</span></a></h5>
+         <h5 class="header"><a href="n-v5i0.html"><span class="attrtag">numbering-style</span></a> <a href="n-v5i0.html"><span class="attrname">Numbering Style</span></a></h5>
+         <h5 class="header"><a href="n-k7y0.html"><span class="attrtag">sec-punctuation-style</span></a> <a href="n-k7y0.html"><span class="attrname">Section Punctuation Style</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT notes %sec-opt-title-model; &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-y5v0.html"><span class="elementname">Label of a Figure, Reference, Etc.</span></a> <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-9pw0.html"><span class="elementname">Heading of a Section</span></a> <a href="n-9pw0.html"><span class="elementtag">&lt;head&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-mb70.html"><span class="elementname">Section Metadata</span></a> <a href="n-mb70.html"><span class="elementtag">&lt;sec-meta&gt;</span></a>, zero or one</li>
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-cz20.html"><span class="elementname">Array (Pseudo-Table)</span></a> <a href="n-cz20.html"><span class="elementtag">&lt;array&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-3hc0.html"><span class="elementname">Biography Picture</span></a> <a href="n-3hc0.html"><span class="elementtag">&lt;bio-pic&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a> <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-zf30.html"><span class="elementname">Chart</span></a> <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-sr30.html"><span class="elementname">Chemical Structure (Display)</span></a> <a href="n-sr30.html"><span class="elementtag">&lt;chem-struct&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ry30.html"><span class="elementname">Chemical Structure Wrapper</span></a> <a href="n-ry30.html"><span class="elementtag">&lt;chem-struct-wrapper&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-e8w0.html"><span class="elementname">Figure</span></a> <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-fyw0.html"><span class="elementname">Graphic</span></a> <a href="n-fyw0.html"><span class="elementtag">&lt;graphic&gt;</span></a>
+                           </li>
+                        <li>
+                           	   <a href="n-sft0.html"><span class="elementname">Pull Quote</span></a> <a href="n-sft0.html"><span class="elementtag">&lt;pull-quote&gt;</span></a>
+                           	</li>
+                        <li>
+                           <a href="n-gys0.html"><span class="elementname">Preformatted Text</span></a> <a href="n-gys0.html"><span class="elementtag">&lt;preformat&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ie40.html"><span class="elementname">Formatted Number</span></a> <a href="n-ie40.html"><span class="elementtag">&lt;number&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-p670.html"><span class="elementname">Scheme</span></a> <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-gnf0.html"><span class="elementname">Table Wrapper</span></a> <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-gfn0.html"><span class="elementname">Web Enhanced Object</span></a> <a href="n-gfn0.html"><span class="elementtag">&lt;weo&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-p7v0.html"><span class="elementname">Media Object</span></a> <a href="n-p7v0.html"><span class="elementtag">&lt;media&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-xf40.html"><span class="elementname">Object Group</span></a> <a href="n-xf40.html"><span class="elementtag">&lt;object-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a> <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ata0.html"><span class="elementname">Definition List</span></a> <a href="n-ata0.html"><span class="elementtag">&lt;def-list&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-kxv0.html"><span class="elementname">List</span></a> <a href="n-kxv0.html"><span class="elementtag">&lt;list&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-dqa0.html"><span class="elementname">Quote, Displayed</span></a> <a href="n-dqa0.html"><span class="elementtag">&lt;disp-quote&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-8se0.html"><span class="elementname">Speech</span></a> <a href="n-8se0.html"><span class="elementtag">&lt;speech&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-nzg0.html"><span class="elementname">Verse Form For Poetry</span></a> <a href="n-nzg0.html"><span class="elementtag">&lt;verse-group&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>
+                     <a href="n-jy70.html"><span class="elementname">Section</span></a> <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a>, zero or more</li>
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-7ru0.html"><span class="elementname">End Notes Group</span></a> <a href="n-7ru0.html"><span class="elementtag">&lt;end-notes-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ait0.html"><span class="elementname">Reference List (Bibliographic Reference List)</span></a> <a href="n-ait0.html"><span class="elementtag">&lt;ref-list&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-uec0.html"><span class="elementtag">&lt;back&gt;</span></a> <a href="n-uec0.html"><span class="elementname">Back Matter</span></a>; <a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.cgd.5b00771&lt;/doi&gt;
+&lt;document-title&gt;...&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+...            
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions&gt;...&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+....
+&lt;si-group&gt;
+&lt;si href="cg5b00771_si_001.pdf" id="sifile1"&gt;&lt;/si&gt;
+&lt;si href="cg5b00771_si_002.zip" id="sifile2"&gt;&lt;/si&gt;
+&lt;/si-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;cg5b00771&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;cg-2015-007716&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="cg-2015-007716_0015.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles" si-avail="yes"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;    
+&lt;back&gt;
+<strong><span class="focus">&lt;notes id="notes-1" notes-type="si"&gt;
+&lt;p&gt;The Supporting Information is available free of charge on the 
+&lt;ext-link href="http://pubs.acs.org"&gt;
+ACS Publications website
+&lt;/ext-link&gt;
+at DOI: 
+&lt;ext-link href="http://pubs.acs.org/doi/abs/10.1021/acs.cgd.5b00771"&gt;
+10.1021/acs.cgd.5b00771
+&lt;/ext-link&gt;.
+&lt;list id="silist" list-type="label"&gt;
+&lt;list-item&gt;&lt;p&gt;Plots and ... configurations (&lt;xref rid="sifile1"&gt;PDF&lt;/xref&gt;)&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;DL_POLY input files ... force field (&lt;xref rid="sifile2"&gt;ZIP&lt;/xref&gt;)&lt;/p&gt;&lt;/list-item&gt;
+&lt;/list&gt;
+&lt;/p&gt;
+&lt;/notes&gt;</span></strong>
+
+<strong><span class="focus">&lt;notes id="notes-2" notes-type="author-contributions"&gt;
+&lt;p&gt;The manuscript was written through contributions of all authors.&lt;/p&gt;
+&lt;/notes&gt;</span></strong>
+
+<strong><span class="focus">&lt;notes id="notes-3" notes-type="conflict-of-interest"&gt;
+&lt;p&gt;The
+authors declare no competing financial interest.&lt;/p&gt;
+&lt;/notes&gt;</span></strong>
+
+&lt;ack&gt;
+&lt;p&gt;This work ... EP/I001514&lt;sup&gt;1&lt;/sup&gt;...ACC&lt;/p&gt;
+&lt;/ack&gt;
+
+&lt;ref-list&gt;...&lt;/ref-list&gt;    
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

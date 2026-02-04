@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> License Server </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Concurrent License, FLEXlm License Management, License Server, Licenses	Concurrent LicenseImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('176');expand('194');highlight('7853')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="7813.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="589.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('176');expand('194');highlight('7853')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">License Server</h3>
+<p class="bodytext">This page is a brief outline on how to install and run a License Server for MathFlow.<strong class="specialbold"> The subject is relevant only if you are using concurrent licensing</strong>. If you are not, then you need not be concerned with any of the information below.</p>
+<p class="bodytext">For further information and additional license management software tools, visit <a class="" title="" href="javascript:void(184)" target="_self" onClick="window.open('http://www.globes.com/support/fnp_utilities_download.htm','','toolbar=yes, status=yes, resizable=yes, scrollbars=yes, width=800 ,height=400 ,top=100 ,left=100')">Acresso Software's website</a> (http://www.globes.com/support/fnp_utilities_download.htm).</p>
+<p class="bodyheading2"><br>Installing the License Manager Daemon</p>
+<p class="bodytext">Follow the steps below to set up the License Server:</p>
+<ol class="listnumber"><li class="listnumber">When licensing MathFlow, you should have received a concurrent license file and renamed it <em class="emphasis">dessci.lic</em>.</li><li class="listnumber">In addition, MathFlow requires two special executables for Design Science's License Daemon and FlexNet's License Manager Daemon software:<ul class="listbullet2"><li class="listbullet2">Design Science's License Daemon - named <em class="emphasis">dessci.exe</em> (Windows) or <em class="emphasis">dessci</em> (Solaris / Linux)</li><li class="listbullet2">FlexNet's License Manager Daemon - named <em class="emphasis">lmgrd.exe</em> (Windows) or <em class="emphasis">lmgrd</em> (Solaris / Linux)</li></ul><p class="listcontinue">These executables can be downloaded from the <a class="" title="" href="http://dessci.com/en/support/mathflow/downloads.htm#flexlm_files" target="_blank">Design Science Premium Support website</a> (http://dessci.com/en/support/mathflow/downloads.htm#flexlm_files). Your company ID is required to sign into this site.</p>
+</li><li class="listnumber">Install your License Manager software into a directory of your choice on the appropriate machine.</li><li class="listnumber">Place the Design Science License Daemon (<em class="emphasis">dessci.exe </em>or<em class="emphasis"> dessci</em>), the FlexNet License Manager Daemon (<em class="emphasis">lmgrd.exe </em>or <em class="emphasis">lmgrd</em>) and a copy of the license file (<em class="emphasis">dessci.lic) </em>in the same directory.</li></ol><p class="bodytext">If you are already using a FlexNet license server on the machine you got the License File for, you could keep using it for MathFlow licenses. Note however, the License Manager Daemon should be of a newer version than the FlexNet version MathFlow uses. This is v10.1, so if your FlexNet License Manager is older than that you would still need to install the newer version. Acresso Software recommends that you always use the latest version of their License Manager.</p>
+<p class="bodytext"><br></p>
+<p class="bodyheading2">Starting the License Manager Daemon</p>
+<p class="bodytext">The precise command for actually starting the Daemon depends on your platform. Below is a brief outline, and more details on the License Server Manager can be found in the <a class="" title="" href="javascript:void(2687)" target="_self" onClick="window.open('http://www.globes.com/support/utilities/flexnet_licensing_end_user_guide.pdf','','toolbar=yes, status=yes, resizable=yes, scrollbars=yes, width=800 ,height=400 ,top=100 ,left=100')">FlexNet Licensing End User Guide</a> (http://www.globes.com/support/utilities/flexnet_licensing_end_user_guide.pdf) on Acresso Software's website.</p>
+<p class="bodyheading2b"><br>Windows Platform</p>
+<p class="bodyheading3b"><br>Manually from a command line</p>
+<p class="bodytext">Start lmgrd as an application from a Windows command shell using the following syntax:</p>
+<p class="bodytext"><code class="monospace">C:\flexlm&gt; lmgrd -c dessci.lic -L [+]debug_log_path</code></p>
+<p class="bodytext">- where <em class="emphasis">dessci.lic</em> is the license file you have obtained from Design Science and <em class="emphasis">debug_log_path</em> is the full path to the debug log file. Prepending debug_log_path with the + character appends logging entries. Spaces in pathnames require double quotes around the path.</p>
+<p class="bodyheading3b"><br>As a Windows Service</p>
+<p class="bodytext">To configure a license server as a service, you must have Administrator privileges.</p>
+<ol class="listnumber"><li class="listnumber">Install and run LMTOOLS (see below).</li><li class="listnumber">Click the Configuration using Services radio button, then click the Config Services tab.</li><li class="listnumber">In the Service Name, type the name of the service that you want to define, for example, Design Science License Manager.</li><li class="listnumber">In the Path to the lmgrd.exe file field, enter or browse to lmgrd.exe for this license server.</li><li class="listnumber">In the Path to the license file field, enter or browse to the dessci.lic file.</li><li class="listnumber">In the Path to the debug log file field, enter or browse to the debug log file that this license server writes. Prepending the debug log file name with the + character appends logging entries.</li><li class="listnumber">To save the new Design Science License Manager service, click the Save Service button.</li></ol><p class="bodyheading3b"><br>Manually from LMTOOLS</p>
+<p class="bodytext">A graphical user interface to the license manager tools, called LMTOOLS (originally by Macrovision), can be downloaded as part of the License Server Files package found on the <a class="" title="" href="http://dessci.com/en/support/mathflow/downloads.htm#flexlm_files" target="_blank">Design Science Premium Support website</a> (http://dessci/en/support/mathflow/downloads.htm#flexlm_files).</p>
+<p class="bodytext">Some of the functions LMTOOLS performs include:</p>
+<ul class="listbullet"><li class="listbullet">starting, stopping, and configuring FlexNet license servers</li><li class="listbullet">getting system information, including hostids</li><li class="listbullet">getting server status. </li></ul><p class="bodytext">In order to control the operation of lmgrd from the LMTOOLS user interface, you first must configure it as a license manager service. Follow the procedure outlined above before proceeding. Once the license manager service is configured, lmgrd is launched by starting the service from the LMTOOLS interface:</p>
+<ol class="listnumber"><li class="listnumber">Start LMTOOLS.</li><li class="listnumber">Click the Configuration using Services radio button.</li><li class="listnumber">Select the service name from the list presented in the selection box. In this example, the service name is Design Science License Manager.</li><li class="listnumber">Click the Start/Stop/Reread tab.</li><li class="listnumber">Use the buttons on this panel to stop and start the Design Science License Manager.</li></ol><p class="bodyheading3b"><br>Automatically at System Startup</p>
+<p class="bodytext">Once again, you first must configure it as a license manager service, as described above. Then do the following:</p>
+<ol class="listnumber"><li class="listnumber">With LMTOOLS started and the desired service name selected, click the Config Services tab.</li><li class="listnumber">Make this license manager a Windows service: check the Use Services check box.</li><li class="listnumber">Configure it to start at system startup time by checking the Start Server at Power Up check box. From now on, when the machine is rebooted, this license manager starts automatically as a Windows service.&nbsp;</li></ol><p class="bodyheading2b"><br>Unix Platforms</p>
+<p class="bodytext">The FlexNet License Manager Daemon, <em class="emphasis">lmgrd</em>, is started either manually on the command line or automatically at system startup.</p>
+<p class="bodyheading3b">Manually</p>
+<ol class="listnumber"><li class="listnumber">Start lmgrd from the UNIX command line using the following syntax:<p class="listcontinue"><code class="monospace">lmgrd -c dessci.lic -L [+]debug_log_path</code></p>
+<p class="listcontinue">- where <em class="emphasis">dessci.lic</em> is the license file you have obtained from Design Science and <em class="emphasis">debug_log_path</em> is the full path to the debug log file. Prepending debug_log_path with the + character appends logging entries.</p>
+</li><li class="listnumber">Start lmgrd by a user other than &quot;root&quot;, since processes started by root can introduce security risks. If lmgrd must be started by the root user, use the su command to run lmgrd as a non-privileged user:<p class="listcontinue"><code class="monospace">su username -c &quot;lmgrd -c license_file_list -l debug_log_path&quot;</code></p>
+<p class="listcontinue">- where <em class="emphasis">username</em> is a non-privileged user. You must ensure that the Design Science License Daemon (<em class="emphasis">dessci</em>) has execute permissions for username.</p>
+</li></ol><p class="bodyheading3b"><br>Automatically</p>
+<ol class="listnumber"><li class="listnumber">Edit the appropriate boot script, which may be /etc/rc.boot, /etc/rc.local, /etc/rc2.d/Sxxx, /sbin/rc2.d/Sxxxx, etc.</li><li class="listnumber">Add a line such as this:<p class="listcontinue"><code class="monospace">su username -c &quot;umask 022; lmgrd -c license-path -l log&quot;</code></p>
+<p class="listcontinue">- where <em class="emphasis">username</em>: is a normal, non-root, non-privileged user</p>
+<p class="listcontinue">- l<em class="emphasis">mgrd</em>: is the complete path and file name to the lmgrd binary</p>
+<p class="listcontinue"><em class="emphasis">- license-path</em>: is the complete path and file name (dessci.lic) to the license file</p>
+<p class="listcontinue"><em class="emphasis">- log</em>: is the complete path and file name to the debug log file </p>
+</li></ol><p class="bodytext">Note: This does not start the daemon until you reboot your license server machine.</p>
+<p class="bodytext"></p>
+<p class="bodyheading2">License Server Failover</p>
+<p class="bodytext">If you use concurrent licensing, you may employ a simple mechanism for license server failover. If your primary server machine is unreachable or the license manager software is down, a redundant backup server will continue to administer your license.</p>
+<p class="bodytext">To take advantage of the license server failover mechanism, you will need to request it from <a class="jumptemplate" title="" href="mailto:support@dessci.com" target="_self">Design Science Support</a> (support@dessci.com). We will provide you with two license files: one pointing to the main server and the other pointing to the failover server. These two files need to be copied into each client machine, as well as distributed to their corresponding servers.</p>
+<p class="bodytext">The name (and path) of the second license file should be identical to the first license file, except that it should have &quot;-failover&quot; appended before the file name extension.</p>
+<p class="bodyheading3">Example</p>
+<p class="bodytext">First license file - &quot;c:\licenses\dessci.lic&quot;</p>
+<p class="bodytext">Second license file - &quot;c:\licenses\dessci-failover.lic&quot;</p>
+<p class="bodytext">You have the option of changing the license file names and paths, however please contact <a class="jumptemplate" title="" href="mailto:support@dessci.com" target="_self">Design Science Support</a> (support@dessci.com) for instructions before doing so.</p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="7813.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="589.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('176');expand('194');highlight('7853')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

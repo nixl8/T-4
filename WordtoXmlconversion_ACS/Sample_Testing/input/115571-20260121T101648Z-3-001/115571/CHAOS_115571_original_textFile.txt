@@ -1,0 +1,17 @@
+<p class="No Spacing" aid="1">
+  <b>Piezoelectric Energy Harvesting from Walking Motion of a Passive Biped Robot Model with Flexible Legs</b>
+</p><p class="Normal" aid="2">
+  <b>Masoumeh Safartoobi</b>
+  <sup>
+    <b> (a)</b>
+  </sup>
+  <b>, Morteza Dardel</b>
+  <footnoteref>1</footnoteref>
+  <sup>
+    <b>(a)</b>
+  </sup>
+  <b> and Hamidreza Mohammadi Daniali</b>
+  <sup>
+    <b> (a)</b>
+  </sup>
+</p>

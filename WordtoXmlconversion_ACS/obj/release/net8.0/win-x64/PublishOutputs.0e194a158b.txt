@@ -1,0 +1,14 @@
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\esWordtoXmlconversion.exe
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\esWordtoXmlconversion.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\esWordtoXmlconversion.deps.json
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\esWordtoXmlconversion.runtimeconfig.json
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\esWordtoXmlconversion.pdb
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\Aspose.Words.Pdf2Word.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\Aspose.Words.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\DocumentFormat.OpenXml.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\DocumentFormat.OpenXml.Framework.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\Newtonsoft.Json.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\RestSharp.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\SkiaSharp.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\System.IO.Packaging.dll
+C:\ACP\Projects\WordtoXMLConversion\esWordtoXmlconversion\bin\release\net8.0\win-x64\publish\libSkiaSharp.dll

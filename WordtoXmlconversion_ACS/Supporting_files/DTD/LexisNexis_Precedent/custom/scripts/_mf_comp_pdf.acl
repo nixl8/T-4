@@ -1,0 +1,1124 @@
+#** for v6.0 M020
+
+package _mf_comp_pdf;
+require comp_pdf;
+
+function mathml::is_mathml_doctype() {};
+function mathml::enableMF() {};
+function mathml::normalize_graphics() {};
+function mathml::has_tag() {};
+
+# ---------------------------------------------------------------------
+# Function:	comp_pdf :: pdf_parameter_fixup()
+# 
+# Purpose:	Called by compose::compose_for_type() to perform PDF-specific
+#		parameter modification after the publish dialog has been 
+#	        displayed and closed by the user.
+#
+#		Unlike the dialog function (compose::dialog_for_pdf, above)
+#		this routine is called in both batch and in interactive mode.
+#
+#		This routine handles four cases:
+#		a) local composition using an XSL stylesheet; uses a composer
+#		   pipeline to profile the input document and transform to
+#		   to an XSL-FO document;
+#		b) local composition using a FOSI:  uses a composer pipeline
+#		   only if profiling;
+#
+#		(for cases (a) and (b), the actual transformation from
+#		document to postscript to PDF happens in the post-processing
+#		routine below)
+# 
+#		c) E3 composition:  E3 will return the PDF file.
+#
+#		Normally the output of the content pipeline is an in-memory 
+#		document;
+#		for large documents we may need to write the document to disk
+#		instead, and then read it from disk.
+# 
+# Parameters:	doc:	document being composed
+#		params: associative array of parameters that'll eventually
+#			be passed to the Epic composer or to E3.
+# 
+# Result:	-1:	user abort, error message displayed
+#		0:      internal failure, no error message yet
+#		1:	proceed with composition step
+#		2:	proceed, but skip composition step
+# ---------------------------------------------------------------------
+function comp_pdf::pdf_parameter_fixup( doc, params[] ) {
+
+  local result			= 1;
+  local e3Composition		= params[ compose::P_COMP_E3COMPOSITION ];
+  local interactive		= params[ compose::P_COMP_INTERACTIVE   ];
+
+  # If we're composing a DITA map,  specify the directory to which 
+  # non-DITA entities will be copied.  Ignored for non-DITA-map docs.
+  params[ "dita.linksDirectory" ] = params[ "outputFile" ] . ".ditaLinks";
+  params[ "dita.linksHref"      ] = "." . main::PCS			\
+    . basename( params[ "dita.linksDirectory" ] ) . main::PCS;
+
+  params[ "dita.deleteEmptyLinksDirectory" ] = 1;
+
+  # Set the print engine parameters
+  local rc = compose::setPrintParameters( doc, params );
+
+  if ( rc != 1 ) {
+    return -1;
+  }
+
+  # if we have a mathml-aware doctype, and are not doing E3Composition,
+  # we need to set up licensing and the target parameter (for all 
+  # composition paths). 
+  # E.Tabacman, eduardot@dessci.com 2009/07/09
+  if ( !e3Composition ) {
+   # E.Tabacman, eduardot@dessci.com 2009/05/06
+	# (tallen@oberontech.com 04 MAR 2009)
+	# Moved this code inside the not composing with PE/E3 section as we do not
+	# want to do any MathFlow composition check on the Editor side if the 
+	# Publishing Engine is being used through PE Tie. e3Composition is a little
+	# misleading in that it is only true when PE/E3 is called through PE Tie. If
+	# it is a direct call to PE/E3 through HTTP e3Composition is false even though
+	# the composition is being called through PE/E3. This check and the normalizing
+	# of graphics is moved to comp_dvi.acl in the function comp_dvi::preprocess_cb
+	# if using PE Tie. This also allows for resolution of graphics by PE if a 
+	# preview is performed and allows the Print button on the preview panel to 
+	# work since neither of those processes would hit this functionality. This code
+	# does get executed correctly if a direct call to PE is made through HTTP.
+
+	# if no license has been checked yet, do it now
+    if (mathml::is_mathml_doctype($doc) && (mathml::has_tag($mathml::mathtag[doc_type($doc)],$doc))) { 
+      mathml::enableMF("Composition");
+
+      # (tallen@oberontech.com 04 MAR 2009)
+      # Combined the two ifs into one since they had the same control. Just to reduce the number of calls to mathml::is_mathml_doctype() 
+
+      # to decide resolution for formula images (pdf|draft|screen)
+      # (E.Tabacman, eduardot@dessci.com, 01/28/2003)
+      # checking for a math tag should be smarter, to work with DITA maps, too (math in reference, not doc)  (eduardot@dessci.com 2008/11/13)
+      if (mathml::hasEPSComposition) {
+        params["target"] = "pdf";
+      } else if (mathml::hasDraftComposition) {
+        params["target"] = "draft";
+      } else {
+        # no license for composition
+        params["target"] = "none";
+        if (mathml::alertNoPDFLicense) {
+          response("PDF composition with equations is not currently licensed.\nNo equations will be displayed, or will display incorrectly.");
+          mathml::alertNoPDFLicense = 0;
+        }
+      }
+    } else {
+      params["target"] = "none";
+    }
+   #END CHANGE
+  }
+
+  # If there's no change tracking parameter, supply a default
+  if ( params[ "changetracking" ] == "" ) {
+    params[ "changetracking" ] = compose::setupChangeTracking( doc );
+  }
+  
+  # If we're composing with the Arbortext engine
+  if ( params[ compose::P_STYLESHEET_ENGINE ] != "app" ) {
+
+    # If we're composing locally, make sure we have the things we need.
+    if ( !e3Composition ) {
+
+      # If we're going to produce PDF with Distiller, make sure it's
+      # installed and make sure we have a Postscript printer configured.
+      if ( option( "usedistiller" ) == "on" ) {
+
+	# Exit if distiller not installed
+	if ( _pubpdf::find_distiller() == "" ) {
+	  local msg = agettext( "Option 'usedistiller' is 'on' but Adobe " \
+				. "Acrobat Distiller could not be found."  \
+			      );
+	  compose::set_errmessage( msg, interactive );
+	  return -1;
+	}
+
+	local printer = option( "pdfprinter" );
+	local result = _pubpdf::check_for_ps_printer( printer );
+
+	if ( result != "" ) {
+	  compose::set_errmessage( result, interactive );
+	  return -1;
+	}
+
+	params[ compose::P_COMP_USE_DISTILLER ] = 1;
+      }
+
+      # If we're going to produce PDF with PubPDF, make sure we're
+      # a PE subprocess or a Styler instance.
+      else {
+	if (!_pubpdf::use_pubpdf() ) {
+	  local msg = agettext( "PDF publishing is not available" );
+	  compose::set_errmessage( msg, interactive );
+	  return -1;
+	}
+
+	params[ compose::P_COMP_USE_DISTILLER ] = 0;
+      }
+    }
+
+    # If we're composing with PE, set our use distiller flag to match
+    # the value on the server.
+    else {
+      params[ compose::P_COMP_USE_DISTILLER ] = compconfig::useDistiller();
+    }
+  }   
+
+  # If we're composing with the APP engine and usedistiller=on, warn
+  # the user that we're not going to use distiller.  Don't warn if
+  # we're a PE subprocessor; assume the user knows what he/she's doing.
+  else {
+    local wantDistiller =						\
+      ( !e3Composition && option( "usedistiller" ) == "on" )		\
+	|| ( e3Composition && compconfig::useDistiller() );
+
+    local suppressWarning =						\
+      main::is_e3							\
+      || get_user_property( SUPPRESS_APP_USE_DISTILLER, 0 );		
+
+    if ( wantDistiller && !suppressWarning ) {
+      if ( !interactive ) {
+	local msg = agettext( "Ignoring 'usedistiller' option setting "	\
+			      . "with APP print engine."		\
+			    );
+	compose::warning( msg );
+      }
+      else {
+	# Display warning dialog.  Note that notification routine
+	# may set the user property to suppress future dialogs.
+	local rc = _xmldlg::displayDialog( "printpdfwarnappdistiller",	\
+					   0,				\
+					   "comp_pdf::notifyAppWarn"	\
+					 );
+
+	if ( rc == 0 ) {
+	  return -1;
+	}
+      }
+    }
+    
+    # Don't use distiller with APP
+    params[ compose::P_COMP_USE_DISTILLER ] = 0;
+  }
+
+  # If this operation might use an XSL stylesheet, set parameters
+  # accordingly.
+  if ( params[ "stylesheetType" ] == "xsl" ) {
+
+    # If not composing with E3, create a temporary document or temporary file 
+    # to receive content pipeline output.
+    if ( !e3Composition ) {
+      if ( !compose::setupSerializerParameters( doc, params, 1 ) ) {
+	return -1;
+      }
+    }
+
+    # Translate these filenames using the composer path.  If using E3, 
+    # resolve on E3.
+    params[ "foConfigFile"  ] = "xslprop.xml";
+    params[ "extConfigFile" ] = "extension-cfg.xml";
+
+    local path_keys[];
+
+    path_keys[ "foConfigFile"  ] = 1;
+    path_keys[ "extConfigFile" ] = 1;
+
+    if ( ! e3Composition ) {
+      compose::resolve_path_parameters( path_keys,			\
+					params,				\
+					option( 'composerpath' )	\
+				      );
+    }
+    else {
+      compose::resolve_e3_path_parameters( path_keys,			\
+					   params,			\
+					   'composerpath'		\
+					 );
+    }
+  } 
+
+  # We are either composing using the Arbortext Editor engine with a FOSI
+  # or using APP.  We still might need to run a content pipeline.
+  else {
+    local gotDlm	= ( params[ "dcamSessionId" ] != ""		\
+			    && params[ "dcamSessionId" ] != 0		\
+			  );
+    local gotProfiling	= ( params[ "prof.logicalExpression" ] != "" );
+
+    local gotDita	= ( doc_type_dita( doc )		\
+			    || params[ "ditaProcessing" ] == "true"	\
+			    || params[ "ditaGeneralizeUnstyled" ] != "" \
+			  );
+
+    local gotApp	= ( params[ "stylesheetPrintEngine" ] == "app" );
+
+    local gotReorder	= ( params[ compose::P_CUSTOM_TABLE_DISABLE ]	\
+			    == "false"					\
+			  );
+
+    # We need to run a pipeline, generating a virtual document, if any
+    # of the following conditions is met.
+    local runPipeline = gotDlm || gotProfiling || gotDita || gotApp	\
+			|| gotReorder;
+
+    # If not composing with E3, either set up an empty "virtual document" or
+    # "vdoc" to receive the content pipeline output OR set up to use our 
+    # input document as input to the formatter.  Note that in the latter case 
+    # we must not make any changes to the document prior to formatting it.
+    if ( ! e3Composition ) {
+
+      if ( !runPipeline ) {
+
+	# SPR 2060267:  if the document to be formatted has an associated
+	# window, then we'll do a doc_set() of 'viewchangetracking' (later)
+	# and the formatter will be able to retrieve the correct version of
+	# the document.
+	# 
+	# However, if the document has no window, it'll have no view. In
+	# that case, we need to clone it and apply the change tracking
+	# selector during the clone process.
+
+	# If this document (a) has change tracking and (b) has no associated
+	# window (and, therefore, no associated view), use doc_clone to
+	# apply change tracking.
+	if ( doc_has_change_tracking( doc )				\
+	     && doc_window( doc ) == -1					\
+	   ) {
+	  params[ "docID" ]						\
+	    = doc_clone( doc, 0x02, params[ "changetracking" ] );
+
+	  comp_pdf::trace( "Cloned document '"					\
+		 . doc							\
+		 . "' to document '"					\
+		 . params[ "docID" ]					\
+		 . "' with change tracking '"				\
+		 . params[ "changetracking" ]				\
+		 . "'."							\
+	       );
+	}
+
+	# If this document has no change tracking or it has a window, use
+	# it directly.
+	else {
+	  params[ "docID" ] = doc;
+
+	  comp_pdf::trace( "No change tracking; using doc '"			\
+		 . doc							\
+		 . "' as formatter input document."			\
+	       );
+	}
+
+	# Don't try to read pipeline output from disk; the pipeline won't run
+	params[ "compose.serializePipelineOutput" ] = 0;
+
+	# Don't run the content pipeline.
+	result = 2;
+      }
+
+      # We do need to run the content pipeline.  Create a temporary
+      # document or temporary file to receive the pipeline output.
+      else {
+	if ( !compose::setupSerializerParameters( doc, params, 0 ) ) {
+	  return -1;
+	}
+      }
+    }
+  }
+
+  # If our effective print engine is APP and we don't have an APP config file
+  # selected, supply one.  Only do this if PE composition is off; if 
+  # PE composition is on, supply the default on the server.
+  if ( params[ "stylesheetPrintEngine" ] == "app"			\
+       && params[ "APPConfigFile" ] == ""				\
+     ) {
+    if ( !e3Composition ) {
+      params[ "APPConfigFile" ] =					\
+	main::get_default_appconfigfile( _ssutils::USE_PDF );
+    }
+  }
+
+  # If our effective print engine is APP, delete the PDF config file
+  # parameter; if our effective print engine isn't APP, delete the APP
+  # config file.
+  if ( params[ "stylesheetPrintEngine" ] == "app" ) {
+    delete( params[ "PDFConfigFile" ] );
+  }
+  else {
+    delete( params[ "APPConfigFile" ] );
+  }
+
+  # If our effective print engine is APP...
+  if ( params[ "stylesheetPrintEngine" ] == "app" ) {
+    # ... set the 'convertPI' parameter
+    # to false so APP will see _font and other Pub PIs as PIs rather than
+    # as elements.
+    params[ "convertPI" ] = "false";
+  }
+  
+  
+  # If there's no change tracking parameter, supply a default
+  if ( params[ "changetracking" ] == "" ) {
+    params[ "changetracking" ] = compose::setupChangeTracking( doc );
+  }
+  
+  # Setup graphic transformation.  We used to skip this if we were
+  # the server side of a PE-Tie operation because all conversion was
+  # performed by the client; but as of 6.0 M020 we do the conversions on
+  # the server.
+  if ( params[ "stylesheetPrintEngine" ] == "app" ) {
+    params[ "graphicTransform" ] =					\
+      compose::setupAppGraphicTransform( params[ "graphicTransform" ] );
+
+    # For local composition only, set up a temporary directory to hold
+    # converted graphics.
+    if ( !e3Composition ) {
+      local tempDir = epicutil::temporary_file();
+
+      if ( !epicutil::mkdir_recursive( tempDir ) ) {
+	local msg = "Failed to create temporary graphic directory '"	\
+		    . tempDir						\
+		    . "'.";
+	compose::set_errmessage( msg, interactive );
+	return -1;
+      }
+
+      params[ "graphicsPath" ] = tempDir . main::PCS;
+      params[ "graphicsHref" ] = tempDir . main::PCS;
+    }
+  }
+  else {
+    params[ "graphicTransform" ] =					\
+      compose::setupIvPvGraphicTransform( params[ "graphicTransform" ], 0 );
+  }
+
+  # Warn if we expect to need CreoView and it's not installed.  
+  params[ compose::P_WARN_ON_MISSING_CREOVIEW ] = 1;
+
+  # If we're composing using E3, set up the parameter type array.  
+  if ( e3Composition ) {
+    local parameterTypes[];
+
+    # These are only of local interest
+    parameterTypes[ "compose.serializePipelineOutput"		] = 'local';
+    parameterTypes[ "createDir"					] = 'local';
+    parameterTypes[ "docID"					] = 'local';
+    parameterTypes[ "encodingNumber"				] = 'local';
+    parameterTypes[ "extConfigFile"				] = 'local';
+    parameterTypes[ "foConfigFile"				] = 'local';
+    parameterTypes[ "outputFile"				] = 'local';
+    parameterTypes[ "processingType"				] = 'local';
+    parameterTypes[ "serializedOutputFile"			] = 'local';
+    parameterTypes[ "viewResult"				] = 'local';
+    parameterTypes[ compose::P_COMP_PDFPREVIEW			] = 'local';
+    
+    # queued composition
+    parameterTypes[ "queue"					] = 'http';
+    
+    # Add user id
+    compose::includeUserID(params, parameterTypes);
+
+    # These are files on the server if we're composing with XSL
+    if ( params[ "stylesheetType" ] == "xsl" ) {
+      parameterTypes[ "extConfigFile" ] = 'file';
+      parameterTypes[ "foConfigFile"  ] = 'file';
+    }
+
+    # The stylesheet and PDF config file must be server files.
+    parameterTypes[ "stylesheet"    ] = "file";
+    parameterTypes[ "PDFConfigFile" ] = "file";
+    parameterTypes[ "APPConfigFile" ] = "file";
+
+    # If the server will run the formatter, then pass all set options
+    # that control formatter operations.
+    if ( params[ "stylesheetPrintEngine" ] == "fosi" ) {
+      params[ "e3.clientOptions" ] = comp_dvi::encodeServerFormatOptions();
+    }
+
+    # The source document should be flattened and graphics should be sent
+    # to the server.  No graphic conversion; as of 6.0 M020 the server's
+    # a windows box and can perform every conversion the client can.
+    parameterTypes[ "e3.sourceDocument" ] = "opendoc";
+
+    # Here's the class that should handle type-specific composition
+    # on the E3 server
+    params[ "e3.serverCompositionExtension" ]				\
+      = "com.arbortext.e3c.PdfServerExtension";
+
+    # Here's the class that should handle type-specific composition
+    # on the local machine
+    params[ "e3.clientCompositionExtension" ]				\
+      = "com.arbortext.e3c.PdfExtension";
+
+    # Pass the parameter types as a single entry in the parameter array
+    params[ "e3.parameterTypes" ]					\
+      = epicutil::SerializeKeyed( parameterTypes, '|' );
+
+  }
+  
+  return result;
+}
+
+# ---------------------------------------------------------------------
+# Function:	comp_pdf :: pdf_postprocessing
+# 
+# Purpose:	called from 'compose :: compose_for_type' to perform
+#		PDF-specific clean up after the content pipeline has
+#		been run.
+#
+#		If we're composing using PE, then PE will have
+#		returned a PDF file; we just need to view it.
+#
+#		If we're composing locally, then the content pipeline
+#		was run (if needed); we need to transform the pipeline
+#		output to PDF.
+#
+#		If our 'usedistiller' flag is on, then we'll use the FOSI
+#		engine or APP to produce Postscript, then run Distiller
+#		to produce PDF.
+#
+#		If our 'useDistiller' flag is off, then we'll either use APP
+#		to generate PDF or use the formatter to generate DVI and
+#		PubPDF to translate the DVI to PDF.
+# 
+# Parameters:	doc:		source document being composed
+#		params:		parameters that were passed to the
+#				content pipeline or to E3
+#		interactive:	non-zero if we were called by the GUI
+# 
+# Result:	0:	failure
+#		1:	success
+# ---------------------------------------------------------------------
+function comp_pdf::pdf_postprocessing( doc, params[], interactive ) {
+
+  local result			= 1;
+  local e3Composition		= params[ "compose.e3Composition" ];
+  local msgwin			= -1;
+  local e3Hook			= params[ "e3.dviHookClass" ];
+  local e3ServerComposition	= params[ "e3.serverComposition" ];
+
+  # if we're running interactively, find parent window for messages
+  if ( interactive ) {
+    msgwin = current_window();
+  }
+
+  # If we're composing using E3, then the PDF file was returned by the
+  # server and loaded into params[ "outputFile" ].
+  # Otherwise, we still have work to do.
+  if ( !e3Composition ) {
+    local useDistiller	= params[ compose::P_COMP_USE_DISTILLER ];
+    local save_cc	= "";
+    local save_ops; 
+    local savedoc;
+    local savedPrintStylesheet = "";
+    local ssOption;
+
+    # If we didn't run a content pipeline, then params[ "docId" ] has the
+    # same value as our 'doc' parameter; in that case 
+    # (a) we shouldn't make any changes to this "virtual document"; and 
+    # (b) we shouldn't close it before returning
+    # because it's not a temporary document generated by the pipeline but
+    # the actual user document.
+    local vdocID		= params[ "docID" ];
+
+    # If we ran a content pipeline, and the input document was too large, then
+    # we may have written the pipeline output to disk.  These variables tell
+    # us whether that's so.
+    local serializedPipeline	= params[ "compose.serializePipelineOutput" ];
+    local pipelineOutputFile	= params[ "serializedOutputFile" ];
+
+    # If it's on disk, read it in.
+    if ( serializedPipeline ) {
+      vdocID = compose::openPipelineDoc( doc,				\
+					 pipelineOutputFile,		\
+					 params,			\
+					 interactive			\
+				       );
+      if (vdocID <= 0) {
+	result = 0;
+      }
+    }
+
+    # Whether we just read from it or not, we may have created a temporary
+    # file, just in case we needed it.  Delete it unless we're debugging.
+    if ( pipelineOutputFile ) {
+      compose::removeTemporaryFile( pipelineOutputFile );
+    }
+
+    # If we experienced any errors, exit.  If we created a directory of
+    # graphics, delete it (again, unless we're debugging)
+    if ( result != 1 ) {
+      comp_pdf::deleteIfPresent( params[ "graphicsPath" ] );
+      return result;
+    }
+
+    # At this point, if we ran a content pipeline, 'vdocID' contains
+    # the pipeline output.  We must close it before returning.
+    
+    # If we didn't run a content pipeline, then 'vdocID' will have 
+    # the same value as 'doc', the user's actual input document, 
+    # which we MUST NOT modify or close.
+    if ( !doc_valid( vdocID ) ) {
+      compose::set_errmessage( agettext( "Virtual doc not valid" ),	\
+			       interactive				\
+			     );
+      comp_pdf::deleteIfPresent( params[ "graphicsPath" ] );
+      return 0;
+    }
+
+    # If we're debugging, save the document.
+    compose::saveIntermediateDocument(					\
+	compose::getTraceObject( params ),				\
+	vdocID,								\
+	basename( doc_cache_base( doc ) )				\
+	  . ".vdoc."							\
+	  . doc_kind( vdocID ),						\
+	"content pipeline output"					\
+    );
+
+    # Switch to the pipeline output (or user input) document.
+    savedoc = current_doc( vdocID );
+
+    # If we're composing using the Ann Arbor engine
+    if ( params[ "stylesheetPrintEngine" ] != "app" ) {
+
+      # If we're going to translate using a FOSI
+      if ( params[ "stylesheetType" ] == "fosi") {
+	
+	# We did not run a content pipeline, and we're working with the
+	# user's real input document.  We MUST NOT change it.
+	
+	# SPR 2029013:  don't call normalize_graphics().  The formatter
+	# is capable of fetching graphics from a repository.  Besides,
+	# normalize_graphics() would modify the user's document.
+    # if we are pocessing a document with embedded MathML, we need to replace
+    # the markup with hi-res graphics before doing the FOSI composition
+    # (Robert Miner, robertm@dessci.com, 10/28/2002)
+    if (mathml::is_mathml_doctype() && params["target"]!="none") {
+      if (doc==vdocID) {
+        # clone the user's document so we can modify it
+        vdocID = doc_clone(doc);
+        current_doc(vdocID);
+      }
+      # in case there are file entities included, since if we don't flatten
+      # we end up modifying the file referenced
+      doc_flatten('file',1,vdocID);
+      mathml::normalize_graphics(vdocID,params["target"]);
+    }
+
+	# Get stylesheet (FOSI) name.  Wrap in primes to handle spaces in name.
+	local ss = "'". params[ "stylesheet" ] ."'";	
+
+	# First, if we need to re-export the FOSI, do so.  We don't really
+	# want an XSL stylesheet here, and we won't get one.  But the
+	# side effects of this routine are just what we need.
+        if (_ssutils::_IsStylerPath(params["stylesheet"])) {
+	  compose::getXslFromStylerPath( params[ "stylesheet" ],	\
+				         "print",			\
+				         vdocID,                	\
+                                         'fosi',			\
+					 0,				\
+					 params				\
+				       );
+        }
+
+	# SPR 2064877:  don't set 'fosi' when previewing from styler
+	# SPR 2082354:  DO set 'fosi' other times; if we just set 
+	#		'printstylesheet', and the print FOSI requires
+	#		table models not defined by the editor FOSI,
+	#		custom tables won't print properly.
+	ssOption = ( params[ compose::P_STYLER_PREVIEW ] )		\
+	           ? "printstylesheet"					\
+		   : "fosi";
+
+	savedPrintStylesheet = doc_get( vdocID, "fosi" );
+
+	local ssRc = doc_set( vdocID,					\
+			      ssOption,					\
+			      params[ "stylesheet" ]			\
+			    );
+	if ( ssRc == 0 ) {
+	  local stylesheet = params[ "stylesheet" ];
+	  local warn = varsub( agettext( 'Could not select the FOSI '	\
+				         . '($stylesheet), formatting '	\
+				         . 'may be incorrect.'	\
+				       )				\
+			     );
+	  compose::add_warning( warn, interactive );
+	  comp_pdf::trace( warn );
+	}
+	else {
+	  comp_pdf::trace( "Set '"						\
+		 . ssOption						\
+		 . "' for document '"					\
+		 . vdocID						\
+		 . "' to '"						\
+		 . params[ "stylesheet" ]				\
+		 . "'."							\
+	       );
+	}
+
+	# If there is a change tracking parameter use it to set the trav flags.
+	# SPR 2060267:  this will have no effect if the document has no
+	# window; but we already took care of that case by cloning the
+	# original document.
+	if ( params[ "changetracking" ] != "" ) {
+	  local windowID = doc_window( vdocID );
+	  
+	  if ( windowID != -1 ) {
+	    save_cc = window_get( windowID, "viewchangetracking" );
+
+	    window_set( windowID,					\
+			"viewchangetracking",				\
+			params[ "changetracking" ]			\
+		      );
+
+	    comp_pdf::trace( "Set 'viewchangetracking' for window '"		\
+		   . windowID						\
+		   . "' (document '"					\
+		   . vdocID						\
+		   . "') to '"						\
+		   . window_get( windowID, "viewchangetracking" )	\
+		   . "'."						\
+		 );
+	  }
+	}
+      }
+      
+      # Not a FOSI:  must be XSL.  That means that the content pipeline
+      # has transformed the profiled document into an XSL-FO virtual document.
+      else  {
+	local propreturn = pub_xslfo::preprocess_xslfo_doc( vdocID,	\
+							    msgwin,	\
+							    "",		\
+							    0		\
+							  );
+
+	if ( propreturn != "Ok" ) {
+	  compose::set_errmessage( propreturn, interactive );
+	  doc_close( vdocID );
+	  current_doc( savedoc );
+	  comp_pdf::deleteIfPresent( params[ "graphicsPath" ] );
+	  return 0;
+	}
+
+	save_ops = option( "overlaypagenumbers" );
+	set overlaypagenumbers = off
+      }
+
+      # We now have a document to format.  If we're the server side of a
+      # PE-Tie operation, run the pre-format hook, if any.
+      if ( e3ServerComposition && e3Hook != "" ) {
+	java_static( "com.arbortext.e3c.BaseServerExtension",		\
+		     "runFormatHook",					\
+		     e3Hook,						\
+		     "0",						\
+		     vdocID,						\
+		     ""							\
+		   );
+      }
+    
+      # Save the value of 'APTWATERMARKTEXT' and substitute our own 'watermark'
+      # parameter, if we have one.
+      local saveWatermark = main::APTWATERMARKTEXT;
+
+      if ( params[ "watermark" ] ) {
+	main::APTWATERMARKTEXT = params[ "watermark" ];
+      }
+      else {
+	main::APTWATERMARKTEXT = "";
+      }
+       
+      # We have an in-memory XML document.  If we're using distiller,
+      # compose it to Postscript, then run Distiller to produce PDF.
+      if ( useDistiller ) {      
+
+	# See if we have any special options for print composed
+	local printOptions = params[ "pdf.printOptions" ];
+      
+	# Transform the document to PDF
+	local traceObject = compose::getTraceObject( params );
+	
+	local rc = _pubpdf::publish_pdffile( params[ "outputFile" ],	\
+					     msgwin,			\
+					     current_doc(),		\
+					     "",			\
+					     printOptions,		\
+					     traceObject		\
+					   );
+
+	# If translation to Postscript failed, and there's anything
+	# interesting in main::ERROR, add it to our log (CR 52282).
+	if ( rc == 0 ) {
+	  if (main::ERROR) {
+	    compose::error( main::ERROR );
+	  }
+
+	  result = 0;
+	  local msg = agettext( "Publish to PDF File failed." );
+	  compose::set_errmessage( msg, interactive );
+	}
+
+	# If we're the server side of a PE-Tie operation and we have a hook, 
+	# run the post-format code.  Do this even if the format command failed.
+	if ( e3ServerComposition && e3Hook != "" ) {
+	  java_static( "com.arbortext.e3c.BaseServerExtension",		\
+		       "runFormatHook",					\
+		       e3Hook,						\
+		       "1",						\
+		       vdocID,						\
+		       result						\
+		     );
+	}
+      }
+
+      # Not using distiller:  use format to produce DVI, 
+      # then run PubPDF to translate the DVI to PDF.
+      else {
+	# If we're interactive, print progress message
+	compose::msg( agettext( "Formatting document..." ),		\
+		      params						\
+		    );
+
+	local rc = layout::format( current_doc(), doc, "", 1 );
+
+	if ( rc == 0 ) {
+	  local err = main::ERROR;
+	  local msg = agettext( "Publish to PDF File failed." );
+
+	  compose::msg( msg, params );
+
+	  # include error message from layout::format(), if any; 
+	  # pattern match strips off leading [Annnn].
+	  if ( err ) {
+	    if ( match( err, '^(\[A[0-9]+\] )(.*)' ) ) {
+	      err = match_result( 2 );	
+	    }
+	    
+	    msg .= " " . err;
+	  }
+
+	  compose::set_errmessage( msg, interactive );
+	  result = 0;
+	}
+
+	# If we're the server side of a PE-Tie operation and we have a hook, 
+	# run the post-format code.  Do this even if the format command failed.
+	if ( e3ServerComposition && e3Hook != "" ) {
+	  java_static( "com.arbortext.e3c.BaseServerExtension",		\
+		       "runFormatHook",					\
+		       e3Hook,						\
+		       "1",						\
+		       vdocID,						\
+		       result						\
+		     );
+	}
+
+	# If we have DVI, run PubPDF to produce PDF
+	if ( result == 1 ) {
+	  local dvipath = doc_cache_base( current_doc() ) . ".dvi";
+
+	  # CR 64753:  delete pubpdf log, if any.  Otherwise, errors
+	  # from previous pubpdf runs may be added to the composer log
+	  # as warnings.
+	  local logpath = doc_cache_base( current_doc() ) . ".pdflog";
+
+	  if ( access( logpath, "e" ) ) {
+	    remove_file($logpath);
+	  }
+
+	  compose::msg( agettext( "Generating PDF File..." ),		\
+			params						\
+		      );
+
+	  local pubpdfResult = _pubpdf::run_pubpdf(dvipath, params);
+
+	  result = !pubpdfResult;
+
+	  # Handle failure:
+	  if (!result) {
+	    compose::msg( agettext( "PDF generation failed." ), params );
+	    
+	    compose::fatal( _pubpdf::get_pubpdf_error( pubpdfResult ) );
+
+	    # Load the PubPDF log file into the composer log.
+	    # "1" means load as error(s)
+	    comp_pdf::logpdflog( logpath, 1 );  
+	  }
+	  
+	  # If translation to PDF succeeded, still load PDF log file into
+	  # composer log; "0" means load as warning.
+	  else {
+	    comp_pdf::logpdflog( logpath, 0 );
+	  }
+	}
+      }
+
+      # Restore environment variable
+      main::APTWATERMARKTEXT = saveWatermark;
+
+      # Restore set options
+      if ( params[ "stylesheetType" ] == "xsl" ) {
+	set overlaypagenumbers=$save_ops;
+      }
+
+      if ( save_cc != "" ) {
+	local windowID = doc_window( vdocID );
+
+	window_set( windowID, "viewchangetracking", save_cc );
+
+	comp_pdf::trace( "Restored 'viewchangetracking' setting of window '"	\
+	       . windowID						\
+	       . "' (document '"					\
+	       . vdocID							\
+	       . "') to '"						\
+	       . window_get( windowID, "viewchangetracking" )		\
+	     );
+      }
+
+      if ( params[ "stylesheetType" ] == "fosi") {
+	doc_set( vdocID, ssOption, savedPrintStylesheet );
+
+	comp_pdf::trace( "Restored '"						\
+	       . ssOption						\
+	       . "' setting for document '"				\
+	       . vdocID						\
+	       . "' to '"						\
+	       . savedPrintStylesheet					\
+	       . "'."							\
+	     );
+      }
+    }
+
+    # Not using FOSI engine.  Produce Postscript or PDF using APP.
+    else {
+      local appOutputType = "pdf";
+      local appOutputPath = params[ "outputFile" ];
+
+      # If we're NOT producing output on behalf of comp_print (print composed)
+      # then jiggle the output type if we're supposed to run distiller.
+      if ( !params[ "compose.printUsingAPP" ] ) {
+	if ( useDistiller ) {
+	  appOutputType = "postscript";
+	  local appOutputDir = epicutil::temporary_directory();
+	  appOutputPath = appOutputDir					\
+			  . main::PCS					\
+			  . epicutil::temporary_filename( ".ps" );
+	}
+      }
+      
+      # If we're composing for comp_print (print composed), juggle
+      else {
+	# If printing to a file, produce Postscript
+	if ( params[ "compose.printerForAPP" ] == "" ) {
+	  appOutputType = "postscript";
+	}
+	# If printing to a printer, so instruct APP
+	else {
+	  appOutputType = "print";
+	  appOutputPath = params[ "compose.printerForAPP" ];
+	}
+      }
+		# if we are pocessing a document with embedded MathML, we need to replace
+		# the markup with hi-res graphics before doing the composition
+		# E.Tabacman, eduardot@dessci.com 2009/07/09
+		if (mathml::is_mathml_doctype() && params["target"]!="none") {
+			# in case there are file entities included, since if we don't flatten
+			# we end up modifying the file referenced
+			doc_flatten('file',1,vdocID);
+			mathml::normalize_graphics(vdocID,params["target"]);
+		}
+
+      # If 'debugcomposition' is on OR if we're running as the server
+      # side of a PE composition operation and 'debugcomposition' is
+      # on on the client, generate APP debug information.
+      local appInfoFile = "";
+
+      if ( option( "debugcomposition" ) == "on"				\
+	   || params[ "e3.clientDebugComposition" ] == "1"		\
+	 ) {
+
+	# If we're running as the client side of a PE composition operation
+	# allocate our temporary file in the same directory as our 
+	# output file so it'll get returned to the client.
+	local appTempDir = "";
+
+	if ( params[ "e3.serverComposition" ] ) {
+	  appTempDir = dirname( params[ "outputFile" ] );
+	}
+
+	appInfoFile = epicutil::temporary_file( appTempDir, ".txt" );
+	params[ "APPSavePath" ] = appInfoFile;
+      }
+
+      # parameters are: stylesheet, APPConfigFile, printRange
+      # cropmarks, regmarks, datemark, taggedPDF, 
+      # and, optionally APPSavePath (optional)
+      if ( compose::debug ) {
+	local msg = "Calling APP\n"					\
+	  . "  vdocID = '" . vdocID . "'\n"				\
+	  . "  appOutputType = '" . appOutputType . "'\n"		\
+	  . "  appOutputPath = '" . appOutputPath . "'\n";
+	compose::debug_params( msg, params );
+      }
+      
+      local t1[1], t2[1];
+      if (_debug_flag('9.1')) {
+          times(t1);
+          eval "Starting app_compose" output=*debug;
+      }
+      
+      local save_stylershowunstyled=option('stylershowunstyled')
+      if (!_styler::doingStylerPreview) {
+          set stylershowunstyled=off
+      }
+
+      local rc = app_compose( vdocID, appOutputType, appOutputPath, params );
+
+      set stylershowunstyled=$save_stylershowunstyled
+
+     if (_debug_flag('9.1')) {
+          times(t2);
+          local tdiff = t2[1] - t1[1];
+          eval "<***>\t\t\tapp_compose complete - elapased time: ",  tdiff/100 . '.' . tdiff%100 output=*debug;
+      }
+
+      if ( rc == 0 ) {
+	local msg = agettext( "APP invocation failed." );
+	compose::set_errmessage( msg, interactive );
+	result = 0;
+      }
+
+      # If we got a debug file, save it
+      if ( result > 0							\
+	   && appInfoFile != ""						\
+	   && file_size( appInfoFile ) != 0				\
+	 ) {
+	compose::saveIntermediateFile( compose::getTraceObject( params ),\
+				       appInfoFile,			\
+				       "",				\
+				       "app info file"			\
+				     );
+      }
+
+      # Make sure we got an output file, unless we're printing for
+      # comp_print (print composed )
+      if ( result > 0 && appOutputType != "print" ) {
+	if ( !access( appOutputPath, "r" ) ) {
+	  local msg = agettext( "APP did not produce an output file." );
+	  compose::set_errmessage( msg, interactive );
+	  result = 0;
+	}
+
+	if ( result > 0 && file_size( appOutputPath ) == 0 ) {
+	  local msg = agettext( "APP produced an empty output file." );
+	  compose::set_errmessage( msg, interactive );
+	  result = 0;
+	}
+      }
+
+      # If we didn't produce Postscript or printed output for comp_print,
+      # see if we should distill the output to PDF.
+      if ( result > 0 && !params[ "compose.printUsingAPP" ] ) {
+	if ( useDistiller ) {
+	  local traceObject = compose::getTraceObject( params );
+	
+	  compose::saveIntermediateFile( traceObject,			\
+					 appOutputPath,			\
+					 "application/postscript",	\
+					 "APP postscript output"	\
+				       );
+
+	  compose::msg( agettext( "Generating PDF file..." ), params );
+
+	  compose::info( "Running distiller.  Input = '"		\
+			 . appOutputPath				\
+			 . "' output='"					\
+			 . params[ "outputFile" ]			\
+			 . "'."						\
+		       );
+
+	  local distillerOK =						\
+	    _pubpdf::run_distiller( appOutputPath,			\
+				    params[ "outputFile" ]		\
+				  );
+	  
+	  local savedError = main::ERROR;
+
+	  compose::removeTemporaryFile( appOutputPath );
+
+	  if ( !distillerOK ) {
+	    if ( savedError ) {
+	      compose::error( main::ERROR );
+	    }
+
+	    local msg = agettext( "Publish to PDF File failed." );
+	    compose::set_errmessage( msg, interactive );
+
+	    result = 0;
+	  }
+
+	  if ( result > 0 && !access( params[ "outputFile" ], "r" ) ) {
+	    local msg = agettext( "Distiller did not produce an output file.");
+	    compose::set_errmessage( msg, interactive );
+	    result = 0;
+	  }
+
+	  if ( result > 0 && file_size( params[ "outputFile" ] ) == 0 ) {
+	    local msg = agettext( "Distiller produced an empty output file." );
+	    compose::set_errmessage( msg, interactive );
+	    result = 0;
+	  }
+	}
+      }
+    }
+
+    # If we created a document to hold the content pipeline output, close it.
+    # If we didn't run the pipeline, then DON'T close the document we passed
+    # to the formatter; it's the user's actual document.
+    if ( doc != vdocID ) {
+      doc_close( vdocID );
+    }
+
+    # Restore current document
+    current_doc( savedoc );
+  }
+
+  local viewerOK = 1;
+  local isQueued = params["queue"];
+
+  # TODO:  pop up queued transaction viewer if necessary
+  if( e3Composition							\
+      && params["queue"] == "yes"					\
+      && result == 1							\
+    ) {
+    result = 1;
+  }
+  
+  # If no error so far and user wants to view PDF file, launch viewer
+    if ( result == 1 && params[ "viewResult" ] > 0 ) {
+      local rc = view_pdf( params[ "outputFile" ], msgwin );
+
+      if ( rc ) {
+        # View failed for some reason.  Set this so any status bar
+        # message displayed by view_pdf() isn't overwritten by the
+        # message below.
+        #
+        # We purposefully don't set 'result' to 0 since that would
+        # cause the Composer Log to be displayed and this is really
+        # just an issue with launching the viewer.
+        viewerOK = 0;
+      }
+    }
+
+  # If we're in interactive mode, display completion message
+  compose::msg( agettext( "Publish to PDF File finished."), params );
+  
+  # If we created a temporary directory for graphic conversion, delete it.
+  comp_pdf::deleteIfPresent( params[ "graphicsPath" ] );
+
+  return result;
+}

@@ -1,0 +1,197 @@
+<!-- ============================================================= -->
+<!--  MODULE:    MathML DTD SETUP MODULE                           -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite MathML Setup Module v1.0 20060324//EN"
+     Delivered as file "mathmlsetup.ent"                           -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Provides the organization for using the           -->
+<!--             MathML DTD                                        -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Overrides to standard parameter entities used  -->
+<!--                in the MathML 2.0 DTD                          -->
+<!--             2) Call to MathML 2.0 DTD                         -->
+<!--                                                               -->
+<!-- MODULES REQUIRED:                                             -->
+<!--             1) mathml2.dtd           MathML 2.0 DTD           -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    SET UP FOR THE MathML MODULE               -->
+<!-- ============================================================= -->
+
+
+<!--                    MathML DTD                                 -->
+<!--                    The official version of the MathML 2.0 can 
+                        be found at: http://www.w3.org/TR/MathML2/
+
+                        See also Mathematical Markup Language  
+                        (MathML) Version 2.0
+                       
+                        A. Parsing MathML
+                        A.6 The MathML DTD
+            http://www.w3.org/TR/MathML2/appendixa.html#parsing-dtd
+
+                        A zip file with entity declarations is 
+                        available from
+            http://www.w3.org/TR/MathML2/DTD-MathML-20010221.zip   -->
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITY OVERRIDES FOR MathML 2.0  -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    SET UP W3C XML SCHEMA                      -->
+<!-- ============================================================= -->
+
+
+<!--                    MAKE PREFIX EQUAL "xsi" (same as MathML)   -->
+<!ENTITY % Schema.prefix         
+                        "xsi"                                        >    
+
+<!--                    SET UP NAMESPACE FOR SCHEMA(same as MathML)-->
+<!ENTITY % Schema.xmlns "http://www.w3.org/2001/XMLSchema-instance"  >
+
+
+<!--                    OVER-RIDE MATHML DTD TO MAKE EXPLICIT NS   -->
+<!--                    MathML sets this up but then lets the
+                        attribute be a CDATA one, not the real
+                        namespace URI                              -->
+<!ENTITY % Schema.xmlns.attrib
+     "xmlns:%Schema.prefix;  CDATA          #FIXED '%Schema.xmlns;'" >
+
+
+<!-- ============================================================= -->
+<!--                    SET UP "m" AS THE MATH PREFIX              -->
+<!-- ============================================================= -->
+
+
+<!--                    MAKE MATH PREFIX PARAMETER ENTITY HAPPEN   -->
+<!ENTITY % MATHML.prefixed "INCLUDE"                                 >
+
+
+<!--                    MAKE PREFIX EQUAL "m"                      -->
+<!ENTITY % MATHML.prefix   "m"                                       >
+
+
+<!--                    SET UP "pfx"                               -->
+<![%MATHML.prefixed;[
+<!ENTITY % MATHML.pfx      "%MATHML.prefix;:"                        >
+]]>
+
+
+<!--                    USE "pfx" TO SET THE MATH ELEMENT NAME     -->
+<!ENTITY % math.qname      "%MATHML.pfx;math"                        >
+
+
+<!-- ============================================================= -->
+<!--                    NEW ATTRIBUTES FOR THE MATH ELEMENT        -->
+<!-- ============================================================= -->
+
+
+<!--         alternate-form-of
+                        Where multiple formats of an item (e.g., 
+                        graphic file, media object, chemical 
+                        structure) are available, this attribute 
+                        indicates that a format is a secondary 
+                        one and provides a link to the primary 
+                        format, so that only one format of an 
+                        item is displayed.                         -->
+<!ATTLIST  %math.qname;
+             alternate-form-of
+                        IDREF                              #IMPLIED  >
+
+<!-- ============================================================= -->
+<!--                ACS Extensions into MathML 2.0	               -->
+<!--                								               -->
+<!--                    Inject ACS-namespaced elements into the 
+						common MathMLCharacters model.  The ACS
+						namespaced elements are defiend in 
+						math.ent-->
+<!-- ============================================================= -->
+<!-- Predefine required MathML parameter entities for use below	   -->
+<!ENTITY % mspace.qname         "%MATHML.pfx;mspace" >
+
+<!-- This will add elements to MathML2's %petoken; entity. -->   
+<!ENTITY % petoken  "%mspace.qname; | 
+						%ACS.math-pres-extension-model; ">
+
+
+<!-- ============================================================= -->
+<!--                    CALL THE MATHML ENTITIES                   -->
+<!-- ============================================================= -->
+
+<!--                    MATHML CHARACTER ENTITIES                  -->
+<!--                    Set the "INCLUDE" or "IGNORE" marked section
+                        switch for the MATHML 2.0 DTD. This switch
+                        determines whether the math processing in 
+                        the -%mathml.dtd; module or the
+                        -%xmlspecchars.ent; module in this DTD Suite 
+                        will invoke the sets of special characters 
+                        that are defined AND INVOKED in the
+                        -%xmlspecchars.ent; module.
+                        A value of "IGNORE" turns off the second
+                        invocation from the MathML DTD.            -->
+<!ENTITY % mathml-charent.module 
+                        "IGNORE"                                     >
+
+
+<!--                    MATHML-SPECIFIC CHARACTER ENTITIES         -->
+<!--                    Because the MATHML invocation is canceled
+                        using the parameter enti6ty just defined,
+                        the two external entities below must be
+                        invoked from here, as neither XMLspecchars
+                        nor the MathML DTD will invoke them.       -->
+
+<!--                    New characters defined by MathML           -->
+%ent-mmlextra;
+
+
+<!--                    MathML aliases for characters defined above-->
+%ent-mmlalias;
+
+
+<!-- ============================================================= -->
+<!--                    MathML 2.0 INVOCATION                      -->
+<!-- ============================================================= -->
+
+%mathml.dtd;
+
+
+
+<!-- ================== End MATHML Setup Module ================== -->

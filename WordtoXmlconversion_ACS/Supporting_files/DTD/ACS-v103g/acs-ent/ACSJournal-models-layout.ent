@@ -1,0 +1,173 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD Customize Models Module           -->
+<!--  VERSION:   1.03g                                             -->
+<!--  DATE:      March 2022                                        -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD Customized Models Module v1.03g Layout 20220314//EN"
+Delivered as file "ACSJournal-models-layout.ent"               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD (Layout instance) of the ACS  -->
+<!--             XML DTD Suite                                     -->
+<!--                                                               -->
+<!-- PURPOSE:    To declare the Parameter Entities (PEs) used to   -->
+<!--             over-ride content models or parts of content      -->
+<!--             models when making a new DTD from the modules of  -->
+<!--             the ACS XML DTD Suite.                            -->
+<!--                                                               -->
+<!--             Or-groups within models should use mixes or       -->
+<!--             classes rather than name elements directly.       -->
+<!--                                                               -->
+<!--             Note: Since PEs must be declared before they      -->
+<!--             are used, this module must be called before the   -->
+<!--             content modules that declare elements.            -->
+<!--                                                               -->
+<!-- CONTAINS:   1) PEs that define attribute list or attribute    -->
+<!--                value over-rides                               -->
+<!--             2) PEs that define OR lists of elements to be     -->
+<!--                mixed with #PCDATA in element content models   -->
+<!--                (Such PEs are named "yyy-elements", where "yyy"-->
+<!--                is the name of the primary element whose       -->
+<!--                content model will use the declared PE.)       -->
+<!--             3) PEs that define complete content models.       -->
+<!--                (names ending in the suffix "-model")          -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             March 2010                                       -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+<!-- ============================================================= -->
+<!--                    ATTRIBUTE LIST REPEATS                     -->
+<!-- ============================================================= -->
+
+<!ENTITY % padding.atts  
+                "padding            CDATA                 #IMPLIED"  > 
+                        
+<!-- ============================================================= -->
+<!--                    NEW PARAMETER ENTITIES                     -->
+<!-- ============================================================= -->
+
+<!ENTITY % checksum-att
+            "checksum  CDATA   #IMPLIED">
+
+<!-- ============================================================= -->
+<!--                    ATTRIBUTE LIST OVER-RIDES                  -->
+<!-- ============================================================= -->
+
+<!ENTITY % production-flags-other-atts 
+            "journal-citation-display-style
+                        (acs-titles | acs-no-titles | acs-biochem)
+                        'acs-titles'
+             suppress-items
+                        IDREFS                              #IMPLIED">
+
+<!ENTITY % media-flag-atts
+             "applies-to-print    
+                        (yes | no | pdf-only | print-only) #IMPLIED
+              applies-to-web    
+                        (yes | no)                         #IMPLIED  
+              %checksum-att;" >
+              
+<!ENTITY % other-disp-formula-atts 
+             "%checksum-att;" >
+              
+<!ENTITY % inline-formula-atts 
+             "%checksum-att;" >
+
+<!ENTITY % other-table-wrap-atts-p 
+                "tabstyle           CDATA       #IMPLIED"            >
+
+<!ENTITY % tbl.spacing.atts  
+                "spacing-after      CDATA       #IMPLIED 
+                 spacing-before     CDATA       #IMPLIED "           > 
+<!ENTITY % tbl.padding.atts  
+                "padding            CDATA       #IMPLIED "           > 
+<!ENTITY % tbl.colspec.other.atts
+              "%tbl.spacing.atts;
+               %tbl.padding.atts;"                                   >
+<!ENTITY % tbl.row.other.atts 
+              "%tbl.spacing.atts;
+               %tbl.padding.atts;"                                   >
+<!ENTITY % tbl.entry.other.atts 
+              "%tbl.padding.atts;"                                   >
+<!ENTITY % tbl.tgroup.other.atts
+              "%tbl.padding.atts;"                                   >
+<!ENTITY % tbl.thead.other.atts
+              "%tbl.padding.atts;"                                   >
+<!ENTITY % tbl.tbody.other.atts
+              "%tbl.padding.atts;"                                   >
+<!ENTITY % tbl.table.other.atts
+              "%tbl.padding.atts;"                                   >
+
+
+<!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =   
+               Attribute List Extensions/Additions                    
+  = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = -->
+
+<!ATTLIST  sig-block
+        id      ID          #IMPLIED    >  
+
+<!ATTLIST  byline
+        id      ID          #IMPLIED    >  
+        
+<!ATTLIST  contrib-group
+        id      ID          #IMPLIED    >  
+
+
+<!-- ============================================================= -->
+<!--                    INLINE MIXES TO OVER-RIDE CONTENT MODELS   -->
+<!--                    (ELEMENTS TO BE ADDED TO #PCDATA IN MODELS)-->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    OVER-RIDES OF CONTENT MODELS (FULL MODELS) -->
+<!-- ============================================================= -->
+
+<!ENTITY % back-model   "((%back.class;)*, back-order?)"             >
+
+<!ENTITY % display-prevention-atts
+            "suppress-in-print
+                        (yes | no )                       #IMPLIED"  >
+<!-- ============================================================= -->
+<!--                    NEW CONTENT MODELS               		   -->
+<!-- ============================================================= -->
+                        
+<!ENTITY % title-atts
+            "id         ID                                  #IMPLIED
+             %display-prevention-atts;                              ">
+             
+<!ATTLIST  document-title
+               %title-atts;                                          >
+<!ATTLIST  document-subtitle
+               %title-atts;                                          >
+<!ATTLIST  web-title
+               %title-atts;                                          >
+               
+<!ELEMENT back-order-item
+                     (head?, back-order-item*)                       >
+
+<!ATTLIST back-order-item
+               rid              IDREF           #IMPLIED           
+               content-type     CDATA           #IMPLIED             >
+               
+<!ELEMENT back-order ((back-order-item)+)                            >
+
+<!-- ====== End ACS Journal DTD Content/Attr Customizations ====== -->

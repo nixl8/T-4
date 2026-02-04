@@ -1,0 +1,926 @@
+set changetrackingmarkers=none
+set aliasmap= Precedent-Reference
+set shownamespaceprefix= off
+set outputrecordlength=infinity
+set entityoutputconvert=on
+set writenonasciichar=numref
+set gentextautoupdate=full
+set gentext=on
+set entitylist ="#8364 #176 #169 #8230 #10003 #160 #x2612 #x2613 #x2610 #x2611 #189 #190 #8531 #8532"
+set hidesuppressed=off
+
+############### TABLE FIXES ####################
+
+#---------------------------
+#                           
+# global constants entitylist
+#                           
+#---------------------------
+# Set the following to 1 if you would like to have the debugging menu option avaialable
+global DEBUG = 0;
+global SMART_CT_SELECT = 1;
+global curr_doc = current_doc();
+global g_smart_copy_selection = ''; # saved from SmartCopy to SmartPaste
+# Object used for UUID
+global javaObj = 0;
+global g_saved_options_arr[]; # used by set_option(), restore_option(), restore_all_options()
+
+global cut_selectedtext;
+global BUFFYBUFF = "buffy_buffer";
+
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function addAllCallBacks(){}
+function check_delete_buffer(){};
+function fix_colspec(){};
+function callback_setup() {};
+function dummy(){};
+function disable_debug(){};
+function debug(m){};
+function delete_tag_cb(doc, tagname, op) {};
+function delete_cb(doc, op) {};
+function enable_debug(){};
+
+function atict_removal_cb(doc, op) {};
+function atict_removal_cb_onDestr(doc) {};
+function atict_removal_cb_onSaveAs(doc, filename, ro, savetype, encoding, op){};
+
+function insert_auto_text_element(doc, op, ret) {};
+
+function tablefix_cb(doc, op) {};
+function tablefix_cb_onDestr(doc) {};
+function tablefix_cb_onSaveAs(doc, filename, ro, savetype, encoding, op){};
+
+function fix_namespaces(doc, op) {};
+
+function restore_options(){};
+function restore_all_options(){};
+function removeAllCallBacks(){};
+function set_option(name, value){};
+function toggle_debug(){};
+
+
+# ---------------------------------------------------------------------
+# Function: enable_debug
+#
+# Description:
+#	Enables debug
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function enable_debug()
+{
+    # An error is flagged only if you have set stricterrors = on.
+    # If the stricterrors option is set to off, a warning is displayed
+    # only if you have debug set to 1. Otherwise, no error or warning is given.
+    global _STRICT_ = 0;
+    set stricterrors = on;
+    set debug = 1;
+
+    DEBUG = 1; # enable the debug() function
+}
+
+# ---------------------------------------------------------------------
+# Function: disable_debug
+#
+# Description:
+#	Disables debug
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function disable_debug()
+{
+    delete(_STRICT_);
+    set stricterrors = off;
+    delete(debug);
+    DEBUG = 0;
+}
+
+# ---------------------------------------------------------------------
+# Function: debug
+#
+# Description:
+#	Set the debug
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function debug(m)
+{
+    if (DEBUG)
+    {
+        local c = caller(1);
+        c = substr(c, index(c, '::') + 2); # get rid of leading package name
+        m = c . '(): ' . m;
+        # the undocumented output specification "*debug"
+        # is used all over the place in Arbortext ACL
+        eval m output=*debug; # no space before the equal sign!
+    }
+}
+
+# ---------------------------------------------------------------------
+# Function: toggle_debug
+#
+# Description:
+#	Toggles between debug and not to debug
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function toggle_debug()
+{
+    if (DEBUG)
+    {
+        disable_debug();
+    }
+    else
+    {
+        enable_debug();
+    }
+}
+
+# ---------------------------------------------------------------------
+# Function: addAllCallBacks
+#
+# Description:
+#	Add all the callbacks
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function addAllCallBacks()
+{
+	local ret = 0;
+
+
+	
+	#ON SAVE CALLBACKS
+	#ret = doc_add_callback(current_doc(), 'save', 'atict_removal_cb')
+	#if (ret == 0) 
+	#{
+	#	response("add callback failed for atict_removal_cb");
+	#	debug("atict_removal_cb failed");
+	#}
+	#else
+	#{
+	#	debug("add callback for atict_removal_cb");
+	#}
+	
+	ret = doc_add_callback(current_doc(), 'save', 'tablefix_cb')
+	if (ret == 0) 
+	{
+		response("add callback failed for tablefix_cb");
+		debug("tablefix_cb failed");
+	}
+	else
+	{
+		debug("add callback for tablefix_cb");
+	}
+	
+	
+	#ON SAVEAS CALLBACKS
+	#ret = doc_add_callback(current_doc(), 'saveas', 'atict_removal_cb_onSaveAs')
+	#if (ret == 0) 
+	#{
+	#	response("add callback failed for atict_removal_cb_onSaveAs");
+	#	debug("atict_removal_cb_onSaveAs failed");
+	#}
+	#else
+	#{
+	#	debug("add callback for save atict_removal_cb_onSaveAs");
+	#}
+	ret = doc_add_callback(current_doc(), 'saveas', 'tablefix_cb_onSaveAs')
+	if (ret == 0) 
+	{
+		response("add callback failed for tablefix_cb_onSaveAs");
+		debug("tablefix_cb_onSaveAs failed");
+	}
+	else
+	{
+		debug("add callback for save tablefix_cb_onSaveAs");
+	}
+	
+	
+	#ON DESTROY CALLBACKS
+	#ret = doc_add_callback(current_doc(), 'destroy', 'atict_removal_cb_onDestr')
+	#if (ret == 0) 
+	#{
+	#	response("add callback failed for atict_removal_cb_onDestr");
+	##	debug("atict_removal_cb_onDestr failed");
+	#}
+	#else
+	#{
+	#	debug("add callback for saveas atict_removal_cb_onDestr");
+	#}
+	ret = doc_add_callback(current_doc(), 'destroy', 'tablefix_cb_onDestr')
+	if (ret == 0) 
+	{
+		response("add callback failed for tablefix_cb_onDestr");
+		debug("tablefix_cb_onDestr failed");
+	}
+	else
+	{
+		debug("add callback for saveas tablefix_cb_onDestr");
+	}
+	
+	
+	ret = doc_add_callback(current_doc(), 'save', 'fix_namespaces')
+	if (ret == 0) 
+	{
+		response("add callback failed for fix_namespaces");
+		debug("fix_namespaces failed");
+	}
+	else
+	{
+		debug("add callback for fix_namespaces");
+	}
+	
+	#INSERT ELEMENT CALLBACKS
+	#doc_add_callback(current_doc(), 'insert_tag', 'disable_attrs');
+	#doc_add_callback(current_doc(), 'insert_tag_after', 'insert_auto_text_element');
+	
+
+	#ret = doc_add_callback(current_doc(), 'insert_tag_after', 'insert_auto_text_element')
+	#if (ret == 0) 
+	#{
+	#	response("add callback failed for insert_auto_text_element");
+	#	debug("insert_auto_text_element failed");
+	#}
+	#else
+	#{
+	#	debug("add callback for insert_auto_text_element");
+		#response("It worked");
+		
+	#}
+	
+	
+	
+}
+
+# ---------------------------------------------------------------------
+# Function: atict_removal_cb
+#
+# Description:
+#	removes atict elements (user[multiple] and info if:
+#	atict:info tracking=”off” AND
+#	no other <atict:element> is present in the document 
+#	EXCEPT atict:user and atict:info
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+
+function atict_removal_cb(doc, op) {
+debug("atict fix function");
+current_oid = oid_caret()
+$doc = current_doc() ;
+
+# only continue if there is NO change tracking within the document.
+
+if ( !doc_has_change_tracking( $doc ) ) {
+
+  # only continue if Change Tracking is not turned on.
+
+  if ( doc_get( $doc, "changetracking" ) == '0' ) {
+
+    # find any atict:info tags
+
+    oid_find_children( oid_root( $doc ), $atiOids, 'atict:info' ) ;
+
+    # for each tag found, delete it.
+
+    for ( $i in $atiOids ) {
+
+      oid_select( $atiOids[ $i ], 1, 1, 1 ) ;
+
+      delete_mark ;
+
+    }
+
+    # find any atict:user tags.
+
+    oid_find_children( oid_root( $doc ), $atiOids, 'atict:user' ) ;
+
+    # for each tag found, delete it.
+
+    for ( $i in $atiOids ) {
+
+      oid_select( $atiOids[ $i ], 1, 1, 1 ) ;
+
+      delete_mark ;
+
+    }
+
+  }
+
+}
+
+}
+
+function atict_removal_cb_onSaveAs(doc, filename, ro, savetype, encoding, op){
+debug("atict fix function");
+current_oid = oid_caret()
+$doc = current_doc() ;
+
+# only continue if there is NO change tracking within the document.
+
+if ( !doc_has_change_tracking( $doc ) ) {
+
+  # only continue if Change Tracking is not turned on.
+
+  if ( doc_get( $doc, "changetracking" ) == '0' ) {
+
+    # find any atict:info tags
+
+    oid_find_children( oid_root( $doc ), $atiOids, 'atict:info' ) ;
+
+    # for each tag found, delete it.
+
+    for ( $i in $atiOids ) {
+
+      oid_select( $atiOids[ $i ], 1, 1, 1 ) ;
+
+      delete_mark ;
+
+    }
+
+    # find any atict:user tags.
+
+    oid_find_children( oid_root( $doc ), $atiOids, 'atict:user' ) ;
+
+    # for each tag found, delete it.
+
+    for ( $i in $atiOids ) {
+
+      oid_select( $atiOids[ $i ], 1, 1, 1 ) ;
+
+      delete_mark ;
+
+    }
+
+  }
+
+}
+}
+
+function atict_removal_cb_onDestr(doc) {
+debug("atict fix function");
+current_oid = oid_caret()
+$doc = current_doc() ;
+
+# only continue if there is NO change tracking within the document.
+
+if ( !doc_has_change_tracking( $doc ) ) {
+
+  # only continue if Change Tracking is not turned on.
+
+  if ( doc_get( $doc, "changetracking" ) == '0' ) {
+
+    # find any atict:info tags
+
+    oid_find_children( oid_root( $doc ), $atiOids, 'atict:info' ) ;
+
+    # for each tag found, delete it.
+
+    for ( $i in $atiOids ) {
+
+      oid_select( $atiOids[ $i ], 1, 1, 1 ) ;
+
+      delete_mark ;
+
+    }
+
+    # find any atict:user tags.
+
+    oid_find_children( oid_root( $doc ), $atiOids, 'atict:user' ) ;
+
+    # for each tag found, delete it.
+
+    for ( $i in $atiOids ) {
+
+      oid_select( $atiOids[ $i ], 1, 1, 1 ) ;
+
+      delete_mark ;
+
+    }
+
+  }
+
+}
+}
+
+
+
+# ---------------------------------------------------------------------
+# Function: tablefix_cb_onSaveAs
+#
+# Description:
+#	table clean-up script for COLSPEC0 and coldwiths if missing
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+
+
+function tablefix_cb_onSaveAs(doc, filename, ro, savetype, encoding, op)
+{
+current_oid = oid_caret()
+
+##fix for the colspec (cols vs COLSPEC1)
+xpath_nodeset($myEntry,"//lnb-prec:table/lnb-prec:tgroup[1]/lnb-prec:tbody[1]/lnb-prec:row[1]/lnb-prec:entry"); 
+for ($value in $myEntry) 
+{ 	
+	#response($myArray[$value]);
+	goto_oid($myEntry[$value]);
+	tbl_model_operation(2, tbl_oid_cell(oid_caret()), "col%d", 1);
+}
+
+##fix for colspec - colwidth
+xpath_nodeset($myColspecs,"//lnb-prec:colspec");
+for($value in $myColspecs)
+{
+	##checks for colwidth
+	if (oid_attr($myColspecs[$value], 'colwidth') == '' || oid_attr($myColspecs[$value], 'colwidth') == null)
+	{
+	
+	oid_modify_attr($myColspecs[$value], 'colwidth', '1.00*');
+	}
+	else
+	{
+	
+	}
+}
+goto_oid(current_oid);
+debug("tablefix ON SAVEAS DONE!");
+}
+
+
+# ---------------------------------------------------------------------
+# Function: fix_namespaces
+#
+# Description:
+#	adds namespaces if they are missing from a document
+#   removes namespaces that are not relevant
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+
+function fix_namespaces(doc, op)
+{
+current_oid = oid_caret()
+
+if (oid_attr(oid_root(), 'xmlns:core') == '')
+{
+	oid_modify_attr(oid_root(), 'xmlns:core', 'http://www.lexisnexis.com/namespace/sslrp/core');
+}
+
+if (oid_attr(oid_root(), 'xmlns:lnb-prec-cp') == '')
+{
+	oid_modify_attr(oid_root(), 'xmlns:lnb-prec-cp', 'http://www.lexisnexis.com/namespace/uk/precedent-cp');
+}
+
+if (oid_attr(oid_root(), 'xmlns:header') == '')
+{
+	oid_modify_attr(oid_root(), 'xmlns:header', 'http://www.lexisnexis.com/namespace/uk/header');
+}
+
+if (oid_attr(oid_root(), 'xmlns:lnci') == '')
+{
+	oid_modify_attr(oid_root(), 'xmlns:lnci', 'http://www.lexisnexis.com/namespace/common/lnci');
+}
+
+if (oid_attr(oid_root(), 'xmlns:lnb-prec') == '')
+{
+	oid_modify_attr(oid_root(), 'xmlns:lnb-prec', 'http://www.lexisnexis.com/namespace/uk/precedent');
+}
+
+if (oid_attr(oid_root(), 'xmlns:lnb') != '')
+{
+	oid_delete_attr(oid_root(), 'xmlns:lnb');
+}
+
+if (oid_attr(oid_root(), 'xmlns:kh') != '')
+{
+	oid_delete_attr(oid_root(), 'xmlns:kh');
+}
+
+if (oid_attr(oid_root(), 'xmlns:tr') != '')
+{
+	oid_delete_attr(oid_root(), 'xmlns:tr');
+}
+
+if (oid_attr(oid_root(), 'xmlns:fn') != '')
+{
+	oid_delete_attr(oid_root(), 'xmlns:fn');
+}
+
+
+goto_oid(current_oid);
+}
+
+
+
+function tablefix_cb(doc, op)
+{
+current_oid = oid_caret()
+
+##fix for the colspec (cols vs COLSPEC1)
+xpath_nodeset($myEntry,"//lnb-prec:table/lnb-prec:tgroup[1]/lnb-prec:tbody[1]/lnb-prec:row[1]/lnb-prec:entry"); 
+for ($value in $myEntry) 
+{ 	
+	#response($myArray[$value]);
+	goto_oid($myEntry[$value]);
+	tbl_model_operation(2, tbl_oid_cell(oid_caret()), "col%d", 1);
+}
+
+##fix for colspec - colwidth
+xpath_nodeset($myColspecs,"//lnb-prec:colspec");
+for($value in $myColspecs)
+{
+	##checks for colwidth
+	if (oid_attr($myColspecs[$value], 'colwidth') == '' || oid_attr($myColspecs[$value], 'colwidth') == null)
+	{
+	
+	oid_modify_attr($myColspecs[$value], 'colwidth', '1.00*');
+	}
+	else
+	{
+	
+	}
+}
+goto_oid(current_oid);
+debug("tablefix ON SAVE DONE!");
+crossref_utils::validate_IDs();
+}
+
+function tablefix_cb_onDestr(doc)
+{
+current_oid = oid_caret()
+
+##fix for the colspec (cols vs COLSPEC1)
+xpath_nodeset($myEntry,"//lnb-prec:table/lnb-prec:tgroup[1]/lnb-prec:tbody[1]/lnb-prec:row[1]/lnb-prec:entry"); 
+for ($value in $myEntry) 
+{ 	
+	#response($myArray[$value]);
+	goto_oid($myEntry[$value]);
+	tbl_model_operation(2, tbl_oid_cell(oid_caret()), "col%d", 1);
+}
+
+##fix for colspec - colwidth
+xpath_nodeset($myColspecs,"//lnb-prec:colspec");
+for($value in $myColspecs)
+{
+	##checks for colwidth
+	if (oid_attr($myColspecs[$value], 'colwidth') == '' || oid_attr($myColspecs[$value], 'colwidth') == null)
+	{
+	
+	oid_modify_attr($myColspecs[$value], 'colwidth', '1.00*');
+	}
+	else
+	{
+	
+	}
+}
+goto_oid(current_oid);
+debug("tablefix ON DESTROY DONE!");
+}
+
+
+
+
+
+
+
+
+# ---------------------------------------------------------------------
+# Function: removeAllCallBacks
+#
+# Description:
+#	Remoces all the callbacks
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeAllCallBacks()
+{
+	doc_remove_callback(current_doc(), 'save','tablefix_cb')
+	doc_remove_callback(current_doc(), 'saveas','tablefix_cb_onSaveAs')
+	doc_remove_callback(current_doc(), 'destroy','tablefix_cb_onDestr')
+	#doc_remove_callback(current_doc(), 'save','atict_removal_cb')
+	#doc_remove_callback(current_doc(), 'saveas','atict_removal_cb_onSaveAs')
+	#doc_remove_callback(current_doc(), 'destroy','atict_removal_cb_onDestr')
+}
+
+# ---------------------------------------------------------------------
+# Function: set_option
+#
+# Description:
+#	Sets ATI environmental options
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function set_option(name, value)
+{
+    g_saved_options_arr[name] = option(name);
+    set $name = $value;
+}
+
+
+
+
+# ---------------------------------------------------------------------
+# Function: delete_cb
+#
+# Description:
+#	Delete callback
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function delete_cb(doc, op) 
+{
+	debug("delete_cb");
+	if ( op == 2 ) 
+	{
+		if(check_delete_buffer())
+		{
+			# Delete the selected markup
+			dm;
+		}
+
+		return -1;
+	}
+}
+
+
+# ---------------------------------------------------------------------
+# Function: callback_setup
+#
+# Description:
+#	Removes the callbacks then add all the callbacks to be safe.
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function callback_setup() 
+{
+	debug("callback_setup");
+	
+	# Remove all the callbacks before inserting 
+	removeAllCallBacks();
+	
+	# Now add callback required.
+	addAllCallBacks()
+}
+
+# ---------------------------------------------------------------------
+# Function: check_delete_buffer
+#
+# Description:
+#	Checks the user delete buffer to make sure that there are no references
+#   XRefs
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function check_delete_buffer()
+{
+	local clauses[]
+	local xref_id_arr[]
+	local xref_id_attr_list[]
+	
+	local xref_id_val = 0;
+	local clause_id_val = 0;
+	local ret = 1;
+	
+	local curr_doc = current_doc()
+	
+	cut_selectedtext = main::selection
+	
+	debug("Cut_selectedtext $cut_selectedtext");
+	
+	#Firstly build an associative list of xrefs with IDs
+	debug("About to find all xref and put into an associative arry.")
+	if(oid_find_children(oid_null(), xref_id_arr, "lnb-prec:xref"))
+	{
+		debug("Looking for xrefs.")
+		for(j in xref_id_arr)
+		{
+			xref_id_val = oid_attr(xref_id_arr[j], "id-ref");
+			xref_id_attr_list[xref_id_val] = 1;
+			debug("Get xref id attribute = $xref_id_val")
+		}
+	}
+	
+	debug("Set up a word buffer...")
+	# Create a local buffer to work on the selection
+	local work_doc = buffer_create(BUFFYBUFF, public_id(curr_doc));
+
+	if(!work_doc)
+	{
+		response("A work_doc could not be created!")
+		return 0;
+	}
+	
+	# Set the current doc to buffer
+	current_doc(work_doc);
+
+	# Now insert the selected text from main doc
+	insert_buffer($cut_selectedtext,1,BUFFYBUFF)
+	
+	# Start at the top oid so we dont get the can't find message
+	goto_oid(oid_first());
+
+	# Find xrefs that may have the same id ref as the user selection
+	debug("About to find all clause with an id attribute..")
+	if(oid_find_child_attrs(oid_null(), clauses, "id"))
+	{
+		for(j in clauses)
+		{
+			clause_id_val = oid_attr(clauses[j], "id");
+			debug("Get clause id attribute = $clause_id_val")
+			if(xref_id_attr_list[clause_id_val])
+			{
+				response("You can not delete as there is a reference to id = $clause_id_val. Please delete associated references first.")
+				ret = 0;
+			}
+		}
+	}
+	
+	# Set back to edit doc
+	current_doc(curr_doc);	
+
+	db "$BUFFYBUFF"
+	return ret;
+}
+
+
+
+# ---------------------------------------------------------------------
+# Function: set_option
+#
+# Description:
+#	Sets environmental options
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+# Parameters:
+# name: the name of the option to be set
+# value: the value to be set
+function set_option(name, value)
+{
+    g_saved_options_arr[name] = option(name);
+    set $name = $value;
+}
+
+# ---------------------------------------------------------------------
+# Function: restore_option
+#
+# Description:
+#	Restores the environmental options
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+# Parameters:
+# name: the name of the option to restore
+function restore_option(name)
+{
+    if (defined(g_saved_options_arr[name]))
+    {
+        local saved_value = g_saved_options_arr[name];
+        set $name = $saved_value; # TODO: check main::ERROR
+        delete(g_saved_options_arr[name]);
+    }
+    else
+    {
+        error("option $name not saved");
+    }
+}
+
+# ---------------------------------------------------------------------
+# Function: restore_all_options
+#
+# Description:
+#	Put the options back to as the user set them
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function restore_all_options()
+{
+    local name;
+    for (name in g_saved_options_arr)
+    {
+        restore_option(name);
+    }
+}
+
+
+
+callback_setup();
+############### END OF TABLE FIXES ####################
+
+

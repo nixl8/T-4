@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--                                                                        -->
+<!--  VERSION: 2.4							    -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        broad-term-meta.xsd                                    -->
+<!--  DESCRIPTION:   Schema for broad metadata elements                     -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                   LAST UPDATED (last feed from ATLAS)
+	======================================================================
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3.5		05/14/2013		js
+	1. Added new broad term values "Activity overview ", "Primary source " and "Primary source activity" [GPMS-161].
+
+	2.3		10/25/2012		js / mb
+	1. Updated the schema version to 2.3 [GPMS-117].
+	2. Added new broad term value "Screenplay" [GPMS-118].
+
+	2.2.0		09/26/2012		js
+	1. Added new broad term values "Biographical note", "Historical note", "Item note" and "Technical note" [GPMS-108].
+
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+
+	2.0.7		05/25/2012		js
+	1. Added new broad term "Logical argument" [GPMS-78].
+
+	2.0.1		03/14/2012		js
+	1. Removed duplicate "Collaborative activity" from cl:broad-term-type [GPMS-65]
+
+	2.0		03/02/2012		js
+	1. Added new broad term "Wide table" [GPMS-60].
+
+	2.0		02/27/2012		js
+	1. Arranged the following items in alphabetic order. "Itemization sidebar", "Summary"  [GPMS-56].
+
+	2.0		02/24/2012		js
+	1. Added new broad term "Course information" [GPMS-51].
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+
+	1.5.3.0		02/02/2012		mb
+	1. Added new broad term "Course overview" [GPMS-37].
+	
+	1.5.3.0		01/05/2012		js
+	1. Added new broad term "Sidenote" [GPMS-33].
+
+	1.5.3.0		12/27/2011		js
+	Updated the broad-term-type enumeration values [JIRA ID: GPMS-28].
+
+	1.5.3.0		11/23/2011		js
+	Added new broad term value "Unstyled table" [JIRA ID: GPMS-3]
+	
+	1.5.3.0		09/22/2011		js
+	Updtaed the broad-term-type enumeration values based on the updated list (Email dtd: 09/21/2011)
+
+	NG_1.5.2	08/09/2011		mb
+	1. Removed "Student Activity" from broad-term metadata list.  [RFC-164].
+	2. Updated comments.
+
+	NG_1.5.2	02/11/2010		wl
+	Added term Comprehensive Index
+
+	NG_1.5.2	11/21/2011		wl
+	Added additional terms for NG and merged narrow term with broad term.
+
+	NG_1.5.2	12/09/2010		wl
+	Added terms for dependent sidebar and independent sidebar 
+	
+	====================================================================== 
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<!-- 
+	============================================================================   
+                    INCLUDES
+	============================================================================   
+	-->
+	<!--
+	============================================================================
+                  BROAD  METADATA  TERM
+	============================================================================
+	-->
+	<xsd:element name="broad-term" type="cl:broad-term-type" substitutionGroup="cl:metadata-term">
+		<xsd:annotation>
+			<xsd:documentation>Descriptive metadata - Atlas controlled broad term element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+     ============================================================================
+                  BROAD METADATA  TERM  TYPE
+     ============================================================================
+   -->
+	<xsd:complexType name="broad-term-type">
+		<xsd:annotation>
+			<xsd:documentation>Atlas list of narrow descriptive metadata terms.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:restriction base="cl:metadata-term-type">
+				<xsd:enumeration value="About the author"/>
+				<xsd:enumeration value="About the editor"/>
+				<xsd:enumeration value="About the illustrator"/>
+				<xsd:enumeration value="Acknowledgements"/>
+				<xsd:enumeration value="Activity"/>
+				<xsd:enumeration value="Activity overview"/>
+				<xsd:enumeration value="Addendum"/>
+				<xsd:enumeration value="Additional resources"/>
+				<xsd:enumeration value="Advisory board"/>
+				<xsd:enumeration value="Afterword"/>
+				<xsd:enumeration value="Ancillary material"/>
+				<xsd:enumeration value="Appendix"/>
+				<xsd:enumeration value="Author index"/>
+				<xsd:enumeration value="Author statement"/>
+				<xsd:enumeration value="Back cover"/>
+				<xsd:enumeration value="Back flyleaf"/>
+				<xsd:enumeration value="Behavioral/Personality assessment"/>
+				<xsd:enumeration value="Bibliography"/>
+				<xsd:enumeration value="Biographical note"/>
+				<xsd:enumeration value="Biography"/>
+				<xsd:enumeration value="Brief biography"/>
+				<xsd:enumeration value="Brief contents"/>
+				<xsd:enumeration value="Case study"/>
+				<xsd:enumeration value="Chapter"/>
+				<xsd:enumeration value="Chapter appendix"/>
+				<xsd:enumeration value="Chapter endnotes"/>
+				<xsd:enumeration value="Chapter exercises"/>
+				<xsd:enumeration value="Chapter key terms"/>
+				<xsd:enumeration value="Chapter objectives"/>
+				<xsd:enumeration value="Chapter overview"/>
+				<xsd:enumeration value="Chapter questions"/>
+				<xsd:enumeration value="Chapter summary"/>
+				<xsd:enumeration value="Chapter topic"/>
+				<xsd:enumeration value="Checklist"/>
+				<xsd:enumeration value="Chronology"/>
+				<xsd:enumeration value="City overview"/>
+				<xsd:enumeration value="Clinical skill overview"/>
+				<xsd:enumeration value="Collaborative activity"/>
+				<xsd:enumeration value="Color insert"/>
+				<xsd:enumeration value="Company overview"/>
+				<xsd:enumeration value="Comprehensive index"/>
+				<xsd:enumeration value="Constitution"/>
+				<xsd:enumeration value="Content outline"/>
+				<xsd:enumeration value="Contributors"/>
+				<xsd:enumeration value="Copyright page"/>
+				<xsd:enumeration value="Corrections"/>
+				<xsd:enumeration value="Country overview"/>
+				<xsd:enumeration value="County overview"/>
+				<xsd:enumeration value="Course information"/>
+				<xsd:enumeration value="Course overview"/>
+				<xsd:enumeration value="Cover"/>
+				<xsd:enumeration value="Credits statement"/>
+				<xsd:enumeration value="Critical essay"/>
+				<xsd:enumeration value="Critical thinking activity"/>
+				<xsd:enumeration value="Culture overview"/>
+				<xsd:enumeration value="Current events activity"/>
+				<xsd:enumeration value="Curriculum standards"/>
+				<xsd:enumeration value="Decade overview"/>
+				<xsd:enumeration value="Dedication"/>
+				<xsd:enumeration value="Definition"/>
+				<xsd:enumeration value="Dependent sidebar"/>
+				<xsd:enumeration value="Disclaimer"/>
+				<xsd:enumeration value="Discussion"/>
+				<xsd:enumeration value="Disease/Disorder overview"/>
+				<xsd:enumeration value="Drug overview"/>
+				<xsd:enumeration value="Editorial board"/>
+				<xsd:enumeration value="Endnotes"/>
+				<xsd:enumeration value="Era overview"/>
+				<xsd:enumeration value="Errata"/>
+				<xsd:enumeration value="Essay"/>
+				<xsd:enumeration value="Evaluation tool"/>
+				<xsd:enumeration value="Event overview"/>
+				<xsd:enumeration value="Excerpt"/>
+				<xsd:enumeration value="Exercises"/>
+				<xsd:enumeration value="Exercise answers"/>
+				<xsd:enumeration value="Experiment activity"/>
+				<xsd:enumeration value="Figuring tool"/>
+				<xsd:enumeration value="Filmography"/>
+				<xsd:enumeration value="Foreword"/>
+				<xsd:enumeration value="Form"/>
+				<xsd:enumeration value="Frequently asked questions"/>
+				<xsd:enumeration value="Front cover"/>
+				<xsd:enumeration value="Front flyleaf"/>
+				<xsd:enumeration value="Frontispiece"/>
+				<xsd:enumeration value="Genealogical table"/>
+				<xsd:enumeration value="Geographic overview"/>
+				<xsd:enumeration value="Glossary"/>
+				<xsd:enumeration value="Half title page"/>
+				<xsd:enumeration value="Historical note"/>
+				<xsd:enumeration value="Independent sidebar"/>
+				<xsd:enumeration value="Index"/>
+				<xsd:enumeration value="Industry overview"/>
+				<xsd:enumeration value="Inside back cover"/>
+				<xsd:enumeration value="Inside front cover"/>
+				<xsd:enumeration value="Instructors guide"/>
+				<xsd:enumeration value="Interactive sidebar"/>
+				<xsd:enumeration value="International organization overview"/>
+				<xsd:enumeration value="Introduction"/>
+				<xsd:enumeration value="Item note"/>
+				<xsd:enumeration value="Itemization sidebar"/>
+				<xsd:enumeration value="Landmark overview"/>
+				<xsd:enumeration value="Language arts activity"/>
+				<xsd:enumeration value="Law overview"/>
+				<xsd:enumeration value="Learning objectives"/>
+				<xsd:enumeration value="Learning unit"/>
+				<xsd:enumeration value="Lecture"/>
+				<xsd:enumeration value="Lesson plan"/>
+				<xsd:enumeration value="List of abbreviations"/>
+				<xsd:enumeration value="List of articles"/>
+				<xsd:enumeration value="List of illustrations"/>
+				<xsd:enumeration value="List of maps"/>
+				<xsd:enumeration value="List of organizations"/>
+				<xsd:enumeration value="List of tables"/>
+				<xsd:enumeration value="Logical argument"/>
+				<xsd:enumeration value="Market overview"/>
+				<xsd:enumeration value="Math activity"/>
+				<xsd:enumeration value="Medical assessment"/>
+				<xsd:enumeration value="Medical condition overview"/>
+				<xsd:enumeration value="Medical procedure overview"/>
+				<xsd:enumeration value="Medical test"/>
+				<xsd:enumeration value="Movie review"/>
+				<xsd:enumeration value="Name index"/>
+				<xsd:enumeration value="Named entity overview"/>
+				<xsd:enumeration value="Narrative sidebar"/>
+				<xsd:enumeration value="National curriculum standards"/>
+				<xsd:enumeration value="National organization overview"/>
+				<xsd:enumeration value="Notes"/>
+				<xsd:enumeration value="Nursing care plan"/>
+				<xsd:enumeration value="Occupation overview"/>
+				<xsd:enumeration value="Organization overview"/>
+				<xsd:enumeration value="Part"/>
+				<xsd:enumeration value="Part overview"/>
+				<xsd:enumeration value="Part summary"/>
+				<xsd:enumeration value="Performance assessment"/>
+				<xsd:enumeration value="Permission statement"/>
+				<xsd:enumeration value="Planning tool"/>
+				<xsd:enumeration value="Play explanation"/>
+				<xsd:enumeration value="Poem explanation"/>
+				<xsd:enumeration value="Preface"/>
+				<xsd:enumeration value="Primary source"/>
+				<xsd:enumeration value="Primary source activity"/>
+				<xsd:enumeration value="Procedure overview"/>
+				<xsd:enumeration value="Professional standards"/>
+				<xsd:enumeration value="Province overview"/>
+				<xsd:enumeration value="Quotation"/>
+				<xsd:enumeration value="Recommended readings"/>
+				<xsd:enumeration value="Regional, state, or local organization overview"/>
+				<xsd:enumeration value="Relevancy activity"/>
+				<xsd:enumeration value="Research activity"/>
+				<xsd:enumeration value="Reteaching activity"/>
+				<xsd:enumeration value="Reviewers"/>
+				<xsd:enumeration value="Science activity"/>
+				<xsd:enumeration value="Screenplay"/>
+				<xsd:enumeration value="Sidenote"/>
+				<xsd:enumeration value="Social studies activity"/>
+				<xsd:enumeration value="Sources"/>
+				<xsd:enumeration value="Spotlight essay"/>
+				<xsd:enumeration value="Staff page"/>
+				<xsd:enumeration value="Standards"/>
+				<xsd:enumeration value="State curriculum standards"/>
+				<xsd:enumeration value="State overview"/>
+				<xsd:enumeration value="Statistical data"/>
+				<xsd:enumeration value="Statistical table"/>
+				<xsd:enumeration value="Student activity"/>
+				<xsd:enumeration value="Study guide"/>
+				<xsd:enumeration value="Study questions"/>
+				<xsd:enumeration value="Subject Index"/>
+				<xsd:enumeration value="Summary"/>
+				<xsd:enumeration value="Supplemental topics"/>
+				<xsd:enumeration value="Survey"/>
+				<xsd:enumeration value="Table of contents"/>
+				<xsd:enumeration value="Teacher tool"/>
+				<xsd:enumeration value="Technical note"/>
+				<xsd:enumeration value="Test"/>
+				<xsd:enumeration value="Test results report"/>
+				<xsd:enumeration value="Testimonial"/>
+				<xsd:enumeration value="Timeline"/>
+				<xsd:enumeration value="Timeline event"/>
+				<xsd:enumeration value="Title index"/>
+				<xsd:enumeration value="Title page"/>
+				<xsd:enumeration value="Topic overview"/>
+				<xsd:enumeration value="Treaty overview"/>
+				<xsd:enumeration value="Unstyled table"/>
+				<xsd:enumeration value="User guide"/>
+				<xsd:enumeration value="Website list"/>
+				<xsd:enumeration value="Website listing"/>
+				<xsd:enumeration value="Website overview"/>
+				<xsd:enumeration value="Wide table"/>
+				<xsd:enumeration value="Work overview"/>
+			</xsd:restriction>
+		</xsd:simpleContent>
+	</xsd:complexType>
+</xsd:schema>

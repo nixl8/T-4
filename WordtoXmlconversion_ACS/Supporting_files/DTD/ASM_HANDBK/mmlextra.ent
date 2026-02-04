@@ -1,0 +1,134 @@
+
+<!--
+     File mmlextra.ent produced by the XSL script mmldtd.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to 
+     David Carlisle <davidc@nag.co.uk>.
+
+     The numeric character values assigned to each entity
+     (should) match either official Unicode assignments
+     or assignments provisionally allocated by the
+     Unicode Consortium based on the characters in the `STIX'
+     propsal for mathematics. Note that these assignments
+     have not been ratified by the corresponding ISO
+     committee and thus should be considered liable to
+     change.
+
+-->
+
+<!ENTITY af               SDATA "[af]" ><!--short form of &ApplyFunction; -->
+<!ENTITY ApplyFunction    SDATA "[ApplyFunction]" ><!--character showing function application in presentation tagging -->
+<!ENTITY Assign           SDATA "[Assign]" ><!--assignment operator -->
+<!ENTITY CapitalDifferentialD SDATA "[CapitalDifferentialD]" ><!--D for use in differentials, e.g., within integrals -->
+<!ENTITY Cayleys          SDATA "[Cayleys]" ><!--the non-associative ring of octonions or Cayley numbers -->
+<!ENTITY complexes        SDATA "[complexes]" ><!--the field of complex numbers -->
+<!ENTITY Cross            SDATA "[Cross]" ><!--cross or vector product -->
+<!ENTITY dd               SDATA "[dd]" ><!--short form of &DifferentialD; -->
+<!ENTITY DD               SDATA "[DD]" ><!--short form of CapitalDifferentialD -->
+<!ENTITY DifferentialD    SDATA "[DifferentialD]" ><!--d for use in differentials, e.g., within integrals -->
+<!ENTITY DownArrowBar     SDATA "[DownArrowBar]" ><!--down arrow to bar -->
+<!ENTITY DownBreve        SDATA "[DownBreve]" ><!--breve, inverted (non-spacing) -->
+<!ENTITY DownLeftRightVector SDATA "[DownLeftRightVector]" ><!--left-down-right-down harpoon -->
+<!ENTITY DownLeftTeeVector SDATA "[DownLeftTeeVector]" ><!--left-down harpoon from bar -->
+<!ENTITY DownLeftVectorBar SDATA "[DownLeftVectorBar]" ><!--left-down harpoon to bar -->
+<!ENTITY DownRightTeeVector SDATA "[DownRightTeeVector]" ><!--right-down harpoon from bar -->
+<!ENTITY DownRightVectorBar SDATA "[DownRightVectorBar]" ><!--right-down harpoon to bar -->
+<!ENTITY DownTeeArrow     SDATA "[DownTeeArrow]" ><!--alias for mapstodown -->
+<!ENTITY ee               SDATA "[ee]" ><!--short form of &ExponentialE; -->
+<!ENTITY EmptySmallSquare SDATA "[EmptySmallSquare]" ><!--empty small square -->
+<!ENTITY EmptyVerySmallSquare SDATA "[EmptyVerySmallSquare]" ><!--empty small square -->
+<!ENTITY Equal            SDATA "[Equal]" ><!--two consecutive equal signs -->
+<!ENTITY expectation      SDATA "[expectation]" ><!--expectation (operator) -->
+<!ENTITY exponentiale     SDATA "[exponentiale]" ><!--base of the Napierian logarithms -->
+<!ENTITY ExponentialE     SDATA "[ExponentialE]" ><!--e use for the exponential base of the natural logarithms -->
+<!ENTITY FilledSmallSquare SDATA "[FilledSmallSquare]" ><!--filled small square -->
+<!ENTITY FilledVerySmallSquare SDATA "[FilledVerySmallSquare]" ><!--filled very small square -->
+<!ENTITY Fouriertrf       SDATA "[Fouriertrf]" ><!--Fourier transform -->
+<!ENTITY GreaterGreater   SDATA "[GreaterGreater]" ><!--alias for GT -->
+<!ENTITY HilbertSpace     SDATA "[HilbertSpace]" ><!--Hilbert space -->
+<!ENTITY HorizontalLine   SDATA "[HorizontalLine]" ><!--short horizontal line  -->
+<!ENTITY ic               SDATA "[ic]" ><!--short form of  &InvisibleComma; -->
+<!ENTITY ii               SDATA "[ii]" ><!--short form of &ImaginaryI; -->
+<!ENTITY ImaginaryI       SDATA "[ImaginaryI]" ><!--i for use as a square root of -1 -->
+<!ENTITY imagline         SDATA "[imagline]" ><!--the geometric imaginary line -->
+<!ENTITY integers         SDATA "[integers]" ><!--the ring of integers -->
+<!ENTITY InvisibleComma   SDATA "[InvisibleComma]" ><!--used as a separator, e.g., in indices -->
+<!ENTITY InvisibleTimes   SDATA "[InvisibleTimes]" ><!--marks multiplication when it is understood without a mark -->
+<!ENTITY it               SDATA "[it]" ><!--short form of &InvisibleTimes; -->
+<!ENTITY Laplacetrf       SDATA "[Laplacetrf]" ><!--Laplace transform -->
+<!ENTITY larrb            SDATA "[larrb]" ><!--leftwards arrow to bar -->
+<!ENTITY LeftArrowBar     SDATA "[LeftArrowBar]" ><!--alias for larrb -->
+<!ENTITY LeftDownTeeVector SDATA "[LeftDownTeeVector]" ><!--down-left harpoon from bar -->
+<!ENTITY LeftDownVectorBar SDATA "[LeftDownVectorBar]" ><!--down-left harpoon to bar -->
+<!ENTITY LeftRightVector  SDATA "[LeftRightVector]" ><!--left-up-right-up harpoon -->
+<!ENTITY LeftTeeArrow     SDATA "[LeftTeeArrow]" ><!--alias for mapstoleft -->
+<!ENTITY LeftTeeVector    SDATA "[LeftTeeVector]" ><!--left-up harpoon from bar -->
+<!ENTITY LeftTriangleBar  SDATA "[LeftTriangleBar]" ><!--not left triangle, vertical bar -->
+<!ENTITY LeftUpDownVector SDATA "[LeftUpDownVector]" ><!--up-left-down-left harpoon -->
+<!ENTITY LeftUpTeeVector  SDATA "[LeftUpTeeVector]" ><!--up-left harpoon from bar -->
+<!ENTITY LeftUpVectorBar  SDATA "[LeftUpVectorBar]" ><!--up-left harpoon to bar -->
+<!ENTITY LeftVectorBar    SDATA "[LeftVectorBar]" ><!--left-up harpoon to bar -->
+<!ENTITY LessLess         SDATA "[LessLess]" ><!--alias for Lt -->
+<!ENTITY mapstodown       SDATA "[mapstodown]" ><!--downwards arrow from bar -->
+<!ENTITY mapstoleft       SDATA "[mapstoleft]" ><!--leftwards arrow from bar -->
+<!ENTITY mapstoup         SDATA "[mapstoup]" ><!--upwards arrow from bar -->
+<!ENTITY Mellintrf        SDATA "[Mellintrf]" ><!--Mellin transform -->
+<!ENTITY naturals         SDATA "[naturals]" ><!--the semi-ring of natural numbers -->
+<!ENTITY nbump            SDATA "[nbump]" ><!--not bumpy equals -->
+<!ENTITY nbumpe           SDATA "[nbumpe]" ><!--not bumpy single equals -->
+<!ENTITY NegativeMediumSpace SDATA "[NegativeMediumSpace]" ><!--space of width -4/18 em -->
+<!ENTITY NegativeThickSpace SDATA "[NegativeThickSpace]" ><!--space of width -5/18 em -->
+<!ENTITY NegativeThinSpace SDATA "[NegativeThinSpace]" ><!--space of width -3/18 em -->
+<!ENTITY NegativeVeryThinSpace SDATA "[NegativeVeryThinSpace]" ><!--space of width -1/18 em -->
+<!ENTITY nesim            SDATA "[nesim]" ><!--not equal or similar -->
+<!ENTITY NewLine          SDATA "[NewLine]" ><!--force a line break; line feed -->
+<!ENTITY NoBreak          SDATA "[NoBreak]" ><!--never break line here -->
+<!ENTITY NotCupCap        SDATA "[NotCupCap]" ><!--alias for &nasymp; -->
+<!ENTITY NotEqualTilde    SDATA "[NotEqualTilde]" ><!--alias for  &nesim; -->
+<!ENTITY NotHumpDownHump  SDATA "[NotHumpDownHump]" ><!--alias for &nbump; -->
+<!ENTITY NotHumpEqual     SDATA "[NotHumpEqual]" ><!--alias for &nbumpe; -->
+<!ENTITY NotLeftTriangleBar SDATA "[NotLeftTriangleBar]" ><!--not left triangle, vertical bar -->
+<!ENTITY NotNestedGreaterGreater SDATA "[NotNestedGreaterGreater]" ><!--not double greater-than sign -->
+<!ENTITY NotNestedLessLess SDATA "[NotNestedLessLess]" ><!--not double less-than sign -->
+<!ENTITY NotRightTriangleBar SDATA "[NotRightTriangleBar]" ><!--not vertical bar, right triangle -->
+<!ENTITY NotSquareSubset  SDATA "[NotSquareSubset]" ><!--square not subset -->
+<!ENTITY NotSquareSuperset SDATA "[NotSquareSuperset]" ><!--negated set-like partial order operator -->
+<!ENTITY NotSucceedsTilde SDATA "[NotSucceedsTilde]" ><!--not succeeds or similar -->
+<!ENTITY OverBar          SDATA "[OverBar]" ><!--over bar -->
+<!ENTITY OverBrace        SDATA "[OverBrace]" ><!--over brace  -->
+<!ENTITY OverBracket      SDATA "[OverBracket]" ><!--over bracket -->
+<!ENTITY OverParenthesis  SDATA "[OverParenthesis]" ><!--over parenthesis -->
+<!ENTITY planckh          SDATA "[planckh]" ><!--the ring (skew field) of quaternions -->
+<!ENTITY Poincareplane    SDATA "[Poincareplane]" ><!--the Poincare upper half-plane -->
+<!ENTITY primes           SDATA "[primes]" ><!--the prime natural numbers -->
+<!ENTITY Product          SDATA "[Product]" ><!--alias for &prod -->
+<!ENTITY quaternions      SDATA "[quaternions]" ><!--the ring (skew field) of quaternions -->
+<!ENTITY rarrb            SDATA "[rarrb]" ><!--leftwards arrow to bar -->
+<!ENTITY rationals        SDATA "[rationals]" ><!--the field of rational numbers -->
+<!ENTITY realine          SDATA "[realine]" ><!--the geometric real line -->
+<!ENTITY reals            SDATA "[reals]" ><!--the field of real numbers -->
+<!ENTITY RightArrowBar    SDATA "[RightArrowBar]" ><!--alias for rarrb -->
+<!ENTITY RightDownTeeVector SDATA "[RightDownTeeVector]" ><!--down-right harpoon from bar -->
+<!ENTITY RightDownVectorBar SDATA "[RightDownVectorBar]" ><!--down-right harpoon to bar -->
+<!ENTITY RightTeeVector   SDATA "[RightTeeVector]" ><!--right-up harpoon from bar -->
+<!ENTITY RightTriangleBar SDATA "[RightTriangleBar]" ><!--vertical bar, right triangle -->
+<!ENTITY RightUpDownVector SDATA "[RightUpDownVector]" ><!--up-right-down-right harpoon -->
+<!ENTITY RightUpTeeVector SDATA "[RightUpTeeVector]" ><!--up-right harpoon from bar -->
+<!ENTITY RightUpVectorBar SDATA "[RightUpVectorBar]" ><!--up-right harpoon to bar -->
+<!ENTITY RightVectorBar   SDATA "[RightVectorBar]" ><!--up-right harpoon to bar -->
+<!ENTITY RoundImplies     SDATA "[RoundImplies]" ><!--round implies -->
+<!ENTITY RuleDelayed      SDATA "[RuleDelayed]" ><!--rule-delayed (colon right arrow) -->
+<!ENTITY ShortDownArrow   SDATA "[ShortDownArrow]" ><!--short down arrow -->
+<!ENTITY ShortUpArrow     SDATA "[ShortUpArrow]" ><!--short up arrow  -->
+<!ENTITY Tab              SDATA "[Tab]" ><!--tabulator stop; horizontal tabulation -->
+<!ENTITY ThickSpace       SDATA "[ThickSpace]" ><!--space of width 5/18 em -->
+<!ENTITY UnderBar         SDATA "[UnderBar]" ><!--combining low line -->
+<!ENTITY UnderBrace       SDATA "[UnderBrace]" ><!--under brace  -->
+<!ENTITY UnderBracket     SDATA "[UnderBracket]" ><!--under bracket -->
+<!ENTITY UpArrowBar       SDATA "[UpArrowBar]" ><!--up arrow to bar -->
+<!ENTITY UpTeeArrow       SDATA "[UpTeeArrow]" ><!--Alias mapstoup -->
+<!ENTITY VerticalLine     SDATA "[VerticalLine]" ><!--short vertical line  -->
+<!ENTITY VerticalSeparator SDATA "[VerticalSeparator]" ><!--vertical separating operator -->
+<!ENTITY zeetrf           SDATA "[zeetrf]" ><!--zee transform -->
+<!ENTITY ZeroWidthSpace   SDATA "[ZeroWidthSpace]" ><!--zero width space -->

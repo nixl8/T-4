@@ -1,0 +1,237 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD Customize Content and             -->
+<!--             Attributes Module                                 -->
+<!--  VERSION:   1.02                                              -->
+<!--  DATE:      October 2006                                      -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD Customize Content and Attributes Module v1.02 20061031//EN"
+Delivered as file "ACSJournal-models.ent"                          -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD of the ACS XML DTD Suite          -->
+<!--                                                               -->
+<!-- PURPOSE:    To declare the Parameter Entities (PEs) used to   -->
+<!--             over-ride content models or parts of content      -->
+<!--             models when making a new DTD from the modules of  -->
+<!--             the ACS XML DTD Suite.                            -->
+<!--                                                               -->
+<!--             Or-groups within models should use mixes or       -->
+<!--             classes rather than name elements directly.       -->
+<!--                                                               -->
+<!--             Note: Since PEs must be declared before they      -->
+<!--             are used, this module must be called before the   -->
+<!--             content modules that declare elements.            -->
+<!--                                                               -->
+<!-- CONTAINS:   1) PEs that define attribute list or attribute    -->
+<!--                value over-rides                               -->
+<!--             2) PEs that define OR lists of elements to be     -->
+<!--                mixed with #PCDATA in element content models   -->
+<!--                (Such PEs are named "yyy-elements", where "yyy"-->
+<!--                is the name of the primary element whose       -->
+<!--                content model will use the declared PE.)       -->
+<!--             3) PEs that define complete content models.       -->
+<!--                (names ending in the suffix "-model")          -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                           (BTU) v1.02 (2006-10-31)
+
+8.  Added %auto-numbering-atts; to %sec-atts; (thus adding 
+    news attributes that control automatic numbering) 
+7.  Updated version number, date, and formal public identifier 
+    for module
+
+
+                                                v1.01 (2006-08-01)
+6.  Modified PE %sec-meta-model; to include <related-document>
+    element
+
+5.  Created new over-ride PE %citation-model; for <citation> 
+    element; new PE includes former content model for <citation>
+    and adds <note> element
+
+4.  Added PEs %sec-numbering-att; and %sec-number-att; to %sec-atts; 
+    (thus adding two new attributes, "auto-numbering-enabled" and 
+    "auto-number")
+
+3.  Created new PE %subsidiary-text-att; and added the new PE to 
+    %p-atts; and % sec-atts; (thus adding a new attribute 
+    "subsidiary-text")
+
+2.  Module name changed from "ACSjournal-models.ent" 
+    to "ACSJournal-models.ent"
+
+1.  Updated version number, date, and formal public identifier 
+    for module to "v1.01 20060801".
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    ATTRIBUTE LIST OVER-RIDES                  -->
+<!-- ============================================================= -->
+
+
+<!--                    PROCESSING CODES              			  -->
+<!--         			proc-code a code to name the type of processing       
+						 required. This is intended to be the machine-
+						 processable version of the information. The element
+						 content contains the human-readable version. -->
+<!ENTITY % proc-code-attrs
+             "proc-code  CDATA   #IMPLIED "							>
+
+<!--                    SUBSIDIARY TEXT ATTRIBUTE                  -->
+<!--                    Indicates whether subsidiary text exists,
+                        for example, for the content of a Paragraph
+                        <p> or Section <sec>
+                        Values are:
+                          yes   Subsidiary text exists
+                          no    No subsidiary text exists          -->
+<!ENTITY % subsidiary-text-att   
+            "subsidiary-text
+                        (yes | no)                        #IMPLIED"  >
+
+
+<!--                    PARAGRAPH ATTRIBUTES                       -->
+<!--                    Attribute list for the Paragraph <p> element
+                        in a journal article <document>            -->
+<!ENTITY % p-atts                                                
+            "id        ID                                  #IMPLIED
+             %proc-code-attrs;
+             info-type (%info-types;)                      #IMPLIED
+             %subsidiary-text-att;"                                  >
+
+
+<!--                    SECTION ATTRIBUTES                         -->
+<!--                    Attribute list for Section <sec> element
+                        in a journal article <document>            -->
+<!ENTITY % sec-atts   
+            "id         ID                               #REQUIRED
+             info-type  (%info-types;)                    #IMPLIED
+             disp-level CDATA                             #IMPLIED
+             spotlight  (spotlight | nospot)              'nospot'
+             %auto-numbering-atts;
+             %subsidiary-text-att;
+             space-saving  
+                        (yes | no )                           'no'"  >
+
+
+<!-- ============================================================= -->
+<!--                    INLINE MIXES TO OVER-RIDE CONTENT MODELS   -->
+<!--                    (ELEMENTS TO BE ADDED TO #PCDATA IN MODELS)-->
+<!-- ============================================================= -->
+                          
+
+<!--                    INSIDE TABLE CELL ELEMENTS                 -->
+<!--                    Mixed with #PCDATA inside a table cell, the
+                        <entry> element in the OASIS CALS table model.
+                        This PE will be used as the %paracon;
+                        Parameter Entity.
+                        ####### Usage Alert #######
+                        Design Note: Inside cell is an exception, an
+                        inline mix that does not start with an OR
+                        bar. This is because is used within the
+                        PE -%Flow.mix;, which is an inline mix
+                        defined in the course of the XHTML Table DTD,
+                        a DTD not under control of the ACS DTD Suite. 
+                        Adds %named-content.class; to default 
+                        paragraph elements.                        -->
+<!ENTITY % inside-cell  "%block-math.class; | %break.class; | 
+                         %citation.class; | %emphasis.class; |
+                         %ext-link.class; | %inline-display.class; |
+                         %inline-math.class; | %list.class; |
+                         %named-content.class; | %phrase.class; | 
+                         %simple-display.class; | 
+                         %simple-link.class; |  %subsup.class; |
+                         %tie-bar.class;"                            >
+
+
+<!--                    DEFAULT PARAGRAPH ELEMENTS                 -->
+<!--                    Elements to be mixed with data characters
+                        inside a Paragraph <p> element
+                        Adds %named-content.class; to default 
+                        paragraph elements.                        -->
+<!ENTITY % p-elements   " | %block-display.class; |
+                         %block-math.class; | %citation.class; | 
+                         %emphasis.class; | %ext-link.class; | 
+                         %inline-display.class; | %inline-math.class;| 
+                         %list.class; | %named-content.class; |
+                         %phrase.class; | %rest-of-para.class; | 
+                         %simple-link.class; | %subsup.class; | 
+                         %tech-display.class; | %tie-bar.class; |
+                         %db-link.class;"     >
+
+
+
+<!-- ============================================================= -->
+<!--                    OVER-RIDES OF CONTENT MODELS (FULL MODELS) -->
+<!-- ============================================================= -->
+
+
+<!--                    CITATION ELEMENT MODEL                     -->
+<!--                    The content model for the <citation> element,
+                        the loose ("unstructured") citation model  -->
+<!ENTITY % citation-model   
+                        "(#PCDATA | %emphasis.class; | 
+                         %label.class; | %references.class; | 
+                         %subsup.class; | note | %xref.class;)*"     >
+
+
+<!--                    SECTION METADATA MODEL                     -->
+<!--                    Complete content model for the <sec-meta>
+                        element                                    -->
+<!ENTITY % sec-meta-model
+                        "(contrib-group*, kwd-group*, product*,
+                         spotlight-teaser?, expanded?, live-change*,
+                         related-document*, %processing-alerts.class;)"  >
+
+<!-- ============================================================= -->
+<!--                    NEW CONTENT MODELS               		   -->
+<!-- ============================================================= -->
+
+
+<!--                    ACS STYLE                            	   -->
+<!--                    A generic facility to allow specific styling
+						to be applied.							   --> 
+
+<!ENTITY % ACS.style-model   
+                        " %p-elements; "     			>
+<!ENTITY % ACS.style-atts   
+                        "class        CDATA                    #IMPLIED
+						 style        CDATA                    #IMPLIED
+						 id           ID                       #IMPLIED" >
+                        
+<!ELEMENT  style   		(#PCDATA %ACS.style-model;)*              >
+<!--         class, style, and id:  standard CSS attributes.       -->
+
+<!ATTLIST  style	    %ACS.style-atts;		    			   >
+
+
+
+<!-- ================== End ACS Journal DTD Content/Attr 
+                        Customizations                    ======== -->

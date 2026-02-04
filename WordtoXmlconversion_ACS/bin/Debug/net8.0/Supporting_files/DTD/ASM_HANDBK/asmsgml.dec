@@ -1,0 +1,135 @@
+<!SGML "ISO 8879:1986"
+
+-- ============================================ --
+--        SGML Declaration for ASM DTDs         --
+--             ASM International 1994           --
+-- ============================================ --
+
+CHARSET
+       BASESET 
+       "ISO 646-1983//CHARSET International Reference Version
+(IRV)//ESC 2/5 4/0"
+
+     DESCSET
+                0    9   UNUSED
+       9    2   9
+         11    2   UNUSED
+         13    1   13
+         14   18   UNUSED
+         32   95   32
+        127    1   UNUSED
+
+     BASESET
+        "ISO Registration Number 109//CHARSET ECMA-94
+Right Part of Latin Alphabet Nr. 3//ESC 2/13 4/3"
+
+     DESCSET
+    128         32   UNUSED
+    160          5   32
+    165          1   UNUSED
+    166         88   38
+    254          1   127
+    255          1   UNUSED
+
+-- ============================================ --
+CAPACITY
+        SGMLREF
+
+     TOTALCAP      160000
+     ELEMCAP        50000
+     ENTCAP         50000
+     ENTCHCAP       50000
+     GRPCAP         60000
+
+     SCOPE        DOCUMENT
+
+-- ============================================ --
+SYNTAX
+     SHUNCHAR NONE
+
+     BASESET
+         "ISO 646-1983//CHARSET
+International Reference Version 
+(IRV)//ESC 2/5 4/0"
+
+     DESCSET    0  128   0
+
+     FUNCTION
+         RE        13
+         RS        10
+         SPACE     32
+         TAB        SEPCHAR      9
+
+     NAMING
+         LCNMSTRT   ""
+         UCNMSTRT   ""
+--added ":" to name characters --
+         LCNMCHAR   ":-."
+         UCNMCHAR   ":-."
+         NAMECASE
+      GENERAL    YES
+      ENTITY     NO
+DELIM      
+         GENERAL    SGMLREF
+         SHORTREF   NONE
+
+NAMES    SGMLREF
+
+QUANTITY SGMLREF    
+--increased qunatities <256 to 256--
+      ATTCNT     256
+      ENTLVL     256
+      GRPCNT     256
+      GRPGTCNT   256
+      GRPLVL     256
+      LITLEN    2048
+      NAMELEN    256
+      TAGLEN    4000
+      TAGLVL     256
+
+-- ============================================ --
+
+FEATURES
+  MINIMIZE
+   DATATAG        NO
+   OMITTAG        YES
+   RANK           NO
+   SHORTTAG       NO
+
+  LINK
+   SIMPLE         NO
+   IMPLICIT       NO
+   EXPLICIT       NO
+
+  OTHER
+   CONCUR         NO
+   SUBDOC         NO
+   FORMAL         YES
+
+-- ============================================ --
+
+--  Current Application Information             -- 
+    APPINFO     NONE
+
+--  Soon to be needed Application Information   -- 
+--  APPINFO     "HyTime"                        -- 
+
+-- =======  end of SGML Declaration  ========== --
+
+>
+
+<!-- ========================================================== 
+-->
+<!--                    HYTIME PROCESSING INSTRUCTIONS          -->
+<!-- ========================================================== 
+-->
+
+<?HyTime  VERSION "ISO/IEC 10744:1992" HYQCNT=32                  >
+<?HyTime  MODULE   base
+                   context desctext dvlist exidrefs HyLex
+                   lextype refctl                                 >
+<?HyTime  MODULE   locs    multloc HyQ query                      >
+<?HyTime  MODULE   links                                          >
+
+
+<!-- ================ End HyTime Declarations ================= -->

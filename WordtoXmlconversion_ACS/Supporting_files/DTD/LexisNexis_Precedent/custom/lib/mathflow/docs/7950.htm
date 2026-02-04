@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Arbortext Publishing Engine </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Arbortext Publishing EngineImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('227');expand('226');highlight('7950')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="240.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="264.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('227');expand('226');highlight('7950')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Arbortext Publishing Engine</h3>
+<p class="bodytext">Arbortext Publishing Engine (formerly Enterprise E-Content Engine (E3)) is a publishing server that automatically converts XML to multiple types of media&#0151;Web, print, PDF, HTML Help, wireless and more. MathFlow is seamlessly integrated with most of Publishing Engine's uses. However, since no interactive dialogs can be used from Publishing Engine, and since the output often involves many files, there are some special steps to take for using MathFlow with Publishing Engine's default 'convert' function when generating HTML.</p>
+<p class="bodyheading2"><br>Rendering Variables</p>
+<p class="bodytext">The first issue is that MathFlow allows for three different kinds of rendering for mathematical formulas when generating HTML:</p>
+<ul class="listbullet"><li class="listbullet">Images</li><li class="listbullet">MathPlayer (Design Science's MathML plug-in for Internet Explorer 6.0+)</li><li class="listbullet">Universal Math StyleSheet (umss)</li></ul><p class="bodytext">To indicate which kind of output you want from Arbortext Publishing Engine, you have to assign the corresponding value to the variable <em class="emphasis">$mathml::e3HTMLOutput</em> in the <code class="monospace">&lt;custom-path&gt;/scripts/mathml_user.acl</code> file, for example:</p>
+<p class="bodytext"><code class="monospace">$mathml::e3HTMLOutput = </code><code class="monospace">&quot;umss&quot;;</code></p>
+<p class="bodytext">Valid values are <em class="emphasis">images </em>(default)<em class="emphasis">, mathplayer</em> or <em class="emphasis">umss</em>. You'll need to create the <em class="emphasis">mathml_user.acl</em> file if it does not yet exist.</p>
+<p class="bodyheading2"><br>Format Options</p>
+<p class="bodytext">In addition, the request URL should pass some specific options, depending on the desired rendering format of <em class="emphasis">images, mathplayer</em> or <em class="emphasis">umss:</em></p>
+<ol class="listnumber"><li class="listnumber">images - Since this output contains several files, you should pass a zip-output=yes pair to the request URL. Also, the files will get copied to a directory (inside the zip file) called according to the value given to zip-graph-dir (for example, zip-graph-dir=external_files). Note that this directory name should <em class="emphasis">not</em> include a dot (it throws off the javascript). In particular, the default scheme (filename.files) does not work, so this option is also required.<p class="listcontinue">Example (will vary depending on user/system configuration):</p>
+<p class="listcontinue">http://localhost:8080/e3/servlet/e3?file=$aptpath/custom/doctypes/<br>axdocbook_math/demo.xml&amp;type=html&amp;zip-output=yes&amp;zip-graph-dir=external_files&amp;f=convert</p>
+</li><li class="listnumber">mathplayer - This is the simplest of the three cases; no special considerations are required. But remember, the output file only works for IE6+MathPlayer.<p class="listcontinue">Example:</p>
+<p class="listcontinue">http://localhost:8080/e3/servlet/e3?file=$aptpath/custom/doctypes/<br>axdocbook_math/demo.xml&amp;type=html&amp;f=convert</p>
+</li><li class="listnumber">umss - In addition to the considerations for images, if one wants to use umss output, it is important to also add to the request zip-root=&lt;fname&gt;.xml. The output should actually be an xml file (not html), so the name of the file could be anything, but the extension should be .xml.<p class="listcontinue">Example:</p>
+<p class="listcontinue">http://localhost:8080/e3/servlet/e3?file=$aptpath/custom/doctypes/<br>axdocbook_math/demo.xml&amp;type=html&amp;zip-output=yes&amp;zip-graph-dir=<br>external_files&amp;zip-root=e3out.xml&amp;f=convert</p>
+</li></ol><table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="240.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="264.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('227');expand('226');highlight('7950')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

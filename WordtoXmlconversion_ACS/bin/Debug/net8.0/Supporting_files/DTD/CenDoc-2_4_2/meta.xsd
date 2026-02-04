@@ -1,0 +1,1164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                              -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        meta.xsd                                               -->
+<!--  DESCRIPTION:   Schema for metadata elements                           -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                           CHANGE HISTORY
+	======================================================================
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3.1		11/05/2012		js
+	1. Externalized content model for <cl:cip-data> [GPMS-122].
+
+	2.3		10/24/2012		js
+	1. Updated the schema version to 2.3 [GPMS-117].
+	
+	2.2.2		10/12/2012		js
+	1. Allowed cl:note as a child of cl:title  [GPMS-110].
+	2. Replaced extension of "format-mixed-type" with "format-mixed-group" in <cl:title>.
+
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+	
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87].
+
+	2.0.8		06/07/2012		js
+	1. Added the attribute "type" in <cl:trademark-notice> [GPMS-79].
+	2. Created new complex type element cl:trademark-notice-model and copied the content from cl:format-mixed-type.
+
+	2.0		02/20/2012		js
+	1. Added new element <cl:cover> to <cl:doc-meta> [GPMS-53]
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+
+	1.5.3.0		01/25/2012		mb
+	1. Added cl:link-group to <cl:label> [GPMS-40]
+	
+	1.5.3.0		01/05/2012		js
+	1. Added the elements <cl:run-time-info>, <cl:asset-info>, <cl:asset-type>, <cl:asset-server>, and <cl:asset-path> [GPMS-31]
+
+	1.5.3.0		12/16/2011	js
+	1. Replaced the elements <cl:footnote> and <cl:uri> with <cl:link-group> in base-title-model.[GPMS-21]
+
+	1.5.3.0		12/01/2011	js
+	1. Defined the elements <cl:court> and <cl:reporter>.[GPMS-5]
+
+	1.5.3.0		08/31/2011	js
+	1.	Added the element 'reviewer' in meta-model block 
+	2. Complex type element 'reviewer-model' and REVIEWER block are added
+
+	NG_1.5.2		05/17/2011	mb
+	1. Updated "cl:contributor-model" and "cl:creator-model": [RFC-129]
+		a. Added "cl:composed-content" to choices within "cl:contributor-model"
+		b. Changed occurrence of choice to unbounded
+	2. Updated comments.
+
+	NG_1.5.2		12/17/2010 	wl
+	Added new element ordinal to label to handle numbering and lettering of sections
+	
+	NG_1.5.2 		11/22/10		wl
+	added identifier and link attributes to all titles that use base-title-model for NG
+
+	1.5.2_NG       Version      	CenDoc Production   		 11/10/10	    	      wl   
+	======================================================================
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<xsd:annotation>
+		<xsd:documentation>Metadata Elements</xsd:documentation>
+	</xsd:annotation>
+	<!-- 
+	============================================================================   
+					INCLUDES
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                   PRESENTATION  METADATA 
+	============================================================================   
+	-->
+	<!--           PRESENTATION  METADATA  MODEL                      -->
+	<xsd:complexType name="presentation-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a presentation metadata.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:element ref="cl:styled-item" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:styled-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--            STYLED  ITEM   MODEL                             -->
+	<xsd:complexType name="styled-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a styled item.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="idrefs" type="xsd:NMTOKENS"/>
+		<xsd:attribute name="style-ref" type="xsd:NMTOKEN"/>
+	</xsd:complexType>
+	<!--            STYLED  ITEM                                -->
+	<xsd:element name="styled-item" type="cl:styled-item-model">
+		<xsd:annotation>
+			<xsd:documentation>A link between item that requires a special styling and a style.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--            STYLED  GROUP  MODEL                             -->
+	<xsd:complexType name="styled-group-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a styled group.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="xpath" type="xsd:string"/>
+		<xsd:attribute name="style-ref" type="xsd:NMTOKEN"/>
+	</xsd:complexType>
+	<!--            STYLED  GROUP                                -->
+	<xsd:element name="styled-group" type="cl:styled-group-model">
+		<xsd:annotation>
+			<xsd:documentation>A link between a group of items that requires a special styling and a style.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================================   
+                    REUSED  COMPONENTS
+   ============================================================================   
+   -->
+	<xsd:complexType name="meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a document metadata.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:title"/>
+			<xsd:element ref="cl:subtitle" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:alt-title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:variant-title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:contributor" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:creator" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:reviewer" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:pub-date" minOccurs="0"/>
+			<xsd:element ref="cl:copyright-year" minOccurs="0"/>
+			<xsd:element ref="cl:edition" minOccurs="0"/>
+			<xsd:element ref="cl:edition-label" minOccurs="0"/>
+			<xsd:element ref="cl:volume-num" minOccurs="0"/>
+			<xsd:element ref="cl:part-num" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:isbn" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:issn" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:lccn" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:doi" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:all-rights-reserved" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:cip-data" minOccurs="0"/>
+				<xsd:element ref="cl:branding" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:legal-notice" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:permission-notice" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:stock-number" minOccurs="0"/>
+				<xsd:element ref="cl:trademark-notice" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:description" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:source" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:relation" minOccurs="0"/>
+				<xsd:element ref="cl:coverage" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:notice-to-reader" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:international-line" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:affiliated-publisher-line" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:website-info" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:format" minOccurs="0"/>
+				<xsd:element ref="cl:abstr" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:discipline" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:user-prefix" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:difficulty" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:category" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:country-of-manufacture" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:print-impression-line" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:more-information" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:custom-meta" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:cover" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   SECTION  META  MODEL       -->
+	<xsd:complexType name="complex-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a complex metadata.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:variant-title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:contributor" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:creator" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:label" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    SECTION   META                             -->
+	<xsd:element name="complex-meta" type="cl:complex-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Generic metadata element reused in part, chapter or section models</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   SIMPLE  META  MODEL       -->
+	<xsd:complexType name="simple-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a simple metadata.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:alt-text" minOccurs="0"/>
+			<xsd:element ref="cl:label" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    SECTION   META                             -->
+	<xsd:element name="simple-meta" type="cl:simple-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Generic metadata element reused by structural elements like dialog, verse, figure, table etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    ABSTRACT
+	============================================================================   
+	-->
+	<!--                    ABSTRACT                                   -->
+	<xsd:element name="abstr" type="cl:para-type">
+		<xsd:annotation>
+			<xsd:documentation>A brief summary of the content of the document.</xsd:documentation>
+			<xsd:documentation>Note: This is a Dublin Core element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   AFFILIATED PUBLISHER LINE
+	============================================================================   
+	-->
+	<!--                    AFFILIATED PUBLISHER LINE                                   -->
+	<xsd:element name="affiliated-publisher-line" type="cl:para-type">
+		<xsd:annotation>
+			<xsd:documentation>Contains the information about the affiliated publisher ( i.e represented in Canada by Nelson Education, Ltd.)</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   ALL RIGHTS RESERVED
+	============================================================================   
+	-->
+	<!--                   ALL RIGHTS RESERVED                                   -->
+	<xsd:element name="all-rights-reserved" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Contains the legal information or all rights reserved information</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   BRANDING
+	============================================================================   
+	-->
+	<!--                    BRANDING  MODEL                            -->
+	<xsd:complexType name="branding-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a branding element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:element ref="cl:publisher-name" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:publisher-op-co" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:publisher-location" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:imprint" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:series-name" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:special-branding" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    BRANDING                                   -->
+	<xsd:element name="branding" type="cl:branding-model">
+		<xsd:annotation>
+			<xsd:documentation>Provides a container element for information that establishes the branding for this
+			document, for example, series data for material published in a series, or publisher information that names 
+			the organization(s) responsible for the publishing of this document</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    PUBLISHER NAME                             -->
+	<xsd:element name="publisher-name" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>The entity responsible for making the document available in this form.  
+			Contains information such as the name of the publishing house, printing impression, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    PUBLISHER OPERATING COMPANY                -->
+	<xsd:element name="publisher-op-co" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Contains information such as printing impression or printing location for the operating company, 
+			within a larger publishing company, that publishes this material </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    PUBLISHER LOCATION  MODEL                  -->
+	<xsd:complexType name="publisher-location-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a publisher location element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:group ref="cl:address-group" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    PUBLISHER LOCATION                         -->
+	<xsd:element name="publisher-location" type="cl:publisher-location-model">
+		<xsd:annotation>
+			<xsd:documentation>Contains location of the publisher.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    IMPRINT                                    -->
+	<xsd:element name="imprint" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>COntains imprint information.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SERIES NAME                                -->
+	<xsd:element name="series-name" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Name or title of the series or multi-volume set in which this document is published.
+			The series and volume elements are only used when document is published as part of a series.  The series name gives the title
+			of the entire series.  The volume number tells which volume this document is within the series.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SPECIAL BRANDING                           -->
+	<xsd:element name="special-branding" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Additional branding information, such as whether a document has been published in conjunction with 
+			a university.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                  		 CATEGORY
+	============================================================================   
+	-->
+	<!--                    CATEGORY  MODEL                         -->
+	<xsd:complexType name="category-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a category element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:category-type" minOccurs="0"/>
+			<xsd:element ref="cl:category" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attribute name="level" type="xsd:string"/>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    CATEGORY                                   -->
+	<xsd:element name="category" type="cl:category-model">
+		<xsd:annotation>
+			<xsd:documentation>Multi-level, nested category of the chapter/section/sidebar, e.g. (exercise ( written (conceptual) ) ).</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CATEGORY TYPE                              -->
+	<xsd:element name="category-type" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Description of the category.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    			CIP DATA 
+	============================================================================   
+	-->
+	<!--                    CIP DATA  MODEL                         -->
+	<xsd:complexType name="cip-data-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for cataloging in publication data.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:literal-layout" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--                    CIP DATA                                   -->
+	<xsd:element name="cip-data" type="cl:cip-data-model">
+		<xsd:annotation>
+			<xsd:documentation>Gives cataloging in publication information.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   		    COPYRIGHT YEAR  
+	============================================================================   
+	-->
+	<!--                    COPYRIGHT YEAR                                   -->
+	<xsd:element name="copyright-year" type="xsd:string">
+		<xsd:annotation>
+			<xsd:documentation>"Official" copyright year.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   			COVER  
+	============================================================================   
+	-->
+	<!--                    COVER                           -->
+	<xsd:element name="cover" type="cl:figure-model">
+		<xsd:annotation>
+			<xsd:documentation>Material to be printed on or related to the cover of a publication. Multiple 'cover' elements may be used 
+			to hold material for the inside and outside front and back covers, the spine, dust jackets, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                                 CREATOR  AND CONTRIBUTOR
+	============================================================================  
+	-->
+	<!--                    CREATOR  MODEL                          -->
+	<xsd:complexType name="creator-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a creator  element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:group ref="cl:person-info"/>
+				<xsd:element ref="cl:org"/>
+				<xsd:element ref="cl:composed-content"/>
+			</xsd:choice>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:footnote"/>
+				<xsd:element ref="cl:footnote-ref"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attribute name="rank"/>
+	</xsd:complexType>
+	<!--                    CREATOR                                    -->
+	<xsd:element name="creator" type="cl:creator-model">
+		<xsd:annotation>
+			<xsd:documentation>Person or organization primarily responsible for creating the intellectual
+			content of the document or chapter, for example, an author.</xsd:documentation>
+			<xsd:documentation>Note that information concerning the creator of visual material such as a table, figure, or
+			graphic is not tagged in as great a granularity (for example, the surname is not tagged) and is recorded in the 
+			&lt;photo-credit&gt; element or inside the &lt;credit-source&gt; for the structure.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CONTRIBUTOR  MODEL                       -->
+	<xsd:complexType name="contributor-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a contributor element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:group ref="cl:person-info"/>
+				<xsd:element ref="cl:org"/>
+				<xsd:element ref="cl:composed-content"/>
+			</xsd:choice>
+			<xsd:element ref="cl:role" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:footnote"/>
+				<xsd:element ref="cl:footnote-ref"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attribute ref="cl:rank"/>
+	</xsd:complexType>
+	<!--                    CONTRIBUTOR                                -->
+	<xsd:element name="contributor" type="cl:contributor-model">
+		<xsd:annotation>
+			<xsd:documentation>Person or organization not specified in a Creator element who, while not the primary source of the content, 
+			has made significant intellectual contributions to the content, for example, editor, illustrator, or sponsor.</xsd:documentation>
+			<xsd:documentation>Note: The &lt;role&gt; element may be used to specify the type of contribution, for example Sponsor, 
+			Developmental Editor, Cover Design, Production Editor, etc.</xsd:documentation>
+			<xsd:documentation>Note:  If a person plays more than one role, this calls for a second &lt;contributor&gt; element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ROLE OF THE CONTRIBUTOR                    -->
+	<xsd:element name="role" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Used to specify the type of contribution made by a &lt;contributor&gt;, for example Sponsor,
+			Editor, Developmental Editor, Cover Design, Illustrator, Production Editor, etc.</xsd:documentation>
+			<xsd:documentation>Note:  If a person plays more than one role, this calls for a second &lt;contributor&gt; element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--     RANK OF CREATOR AND CONTRIBUTOR ATTRIBUTE -->
+	<xsd:attribute name="rank" type="xsd:positiveInteger">
+		<xsd:annotation>
+			<xsd:documentation> Rank is used to determine a sorting order of the creator and contributors.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:attribute>
+	<xsd:complexType name="reviewer-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a contributor element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:choice>
+				<xsd:group ref="cl:person-info"/>
+				<xsd:element ref="cl:org"/>
+			</xsd:choice>
+			<xsd:element ref="cl:role" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:footnote"/>
+				<xsd:element ref="cl:footnote-ref"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attribute ref="cl:rank"/>
+	</xsd:complexType>
+	<!-- REVIEWER -->
+	<xsd:element name="reviewer" type="cl:reviewer-model">
+		<xsd:annotation>
+			<xsd:documentation>person or organization reponsible for reviewing the content of the document.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    COUNTRY OF MANUFACTURE 
+	============================================================================   
+	-->
+	<xsd:element name="country-of-manufacture" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Used on the copyright page to capture information related to where it was printed (i.e Printed in the United States of America) </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                    COVERAGE 
+	============================================================================   
+	-->
+	<!--                    COVERAGE                                   -->
+	<xsd:element name="coverage" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>The temporal or spatial extent of the intellectual content of this document. 
+			Temporal coverage refers to what the content is about rather than when the content was created or made available 
+			(the  latter belongs in the Publication Date element).  Temporal coverage is typically specified using named time periods 
+			(e.g., Neolithic) or the same date/time format as recommended for the Publication Date element. Spatial coverage refers 
+			to the physical region (e.g., celestial sector) described by the content, and is usually expressed using place names 
+			(e.g., New York City) or coordinates (e.g., longitude and latitude).</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                     CUSTOM  METADATA 
+	============================================================================   
+	-->
+	<!--                    CUSTOM  METADATA  MODEL                    -->
+	<xsd:complexType name="custom-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a custom metadata.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:meta-field"/>
+			<xsd:element ref="cl:meta-value"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    CUSTOM  METADATA                           -->
+	<xsd:element name="custom-meta" type="cl:custom-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>User-defined, auxiliary metadata field. It can be used for special cases only,
+			for non-standard or very product-specific metadata.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CUSTOM  METADATA  FIELD NAME                         -->
+	<xsd:element name="meta-field" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Custom metadata field name.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CUSTOM  METADATA  FIELD VALUE                         -->
+	<xsd:element name="meta-value" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Custom metadata field value.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   SYSTEM  METADATA 
+	============================================================================   
+	-->
+	<!--                   SYSTEM  META  MODEL                          -->
+	<xsd:complexType name="system-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for system-meta.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:run-time-info" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    RUN  TIME  INFO  MODEL                          -->
+	<xsd:complexType name="run-time-info-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for run-time-info.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:asset-info" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    RUN TIME INFO                           -->
+	<xsd:element name="run-time-info" type="cl:run-time-info-model">
+		<xsd:annotation>
+			<xsd:documentation>Run-time metadata for media assets associated with the document.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ASSET INFO MODEL                          -->
+	<xsd:complexType name="asset-info-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a Asset Info.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:asset-type"/>
+			<xsd:element ref="cl:asset-server"/>
+			<xsd:element ref="cl:asset-path"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                    ASSET INFO                           -->
+	<xsd:element name="asset-info" type="cl:asset-info-model">
+		<xsd:annotation>
+			<xsd:documentation>Run-time metadata for a specific type of media asset</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ASSET TYPE                           -->
+	<xsd:element name="asset-type" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>System-generated label or name identifying the media asset type</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ASSET SERVER                           -->
+	<xsd:element name="asset-server" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>System-generated label or name for the media server</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ASSET PATH                           -->
+	<xsd:element name="asset-path" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>System path where media assets reside.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    DESCRIPTION
+	============================================================================   
+	-->
+	<!--                    DESCRIPTION   MODEL                     -->
+	<xsd:complexType name="description-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a description element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type"/>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    DESCRIPTION                                -->
+	<xsd:element name="description" type="cl:description-model">
+		<xsd:annotation>
+			<xsd:documentation>A textual description of the content of the chapter, section, graphic, or document.  This can be like 
+			an abstract in the case of a document or a textual summary of content and intent in the case of a chapter.</xsd:documentation>
+			<xsd:documentation> For a visual element such as Figure or Graphic, the Description is intended as a longer 
+			description of the Figure, Graphic, etc. than is provided by the &lt;alt-text&gt; element.  The Description can 
+			be used to summarize the essence or main point of the graphic, so that this description can be provided via 
+			voice synthesis or similar means to the visually impaired reader.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   DIFFICULTY
+	============================================================================   
+	-->
+	<!--                    DIFFICULTY  MODEL                       -->
+	<xsd:complexType name="difficulty-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a difficulty  element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    DIFFICULTY                                 -->
+	<xsd:element name="difficulty" type="cl:difficulty-model">
+		<xsd:annotation>
+			<xsd:documentation> Difficulty of the chapter/section, e.g. simple, intermediate, challenging etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   DIGITAL OBJECT IDENTIFIER
+	============================================================================   
+	-->
+	<!--                    DIGITAL OBJECT IDENTIFIER                  -->
+	<xsd:element name="doi" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Registered digital object identifier.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    DISCIPLINE 
+	============================================================================   
+	-->
+	<!--                    DISCIPLINE  MODEL                       -->
+	<xsd:complexType name="discipline-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a discipline element.</xsd:documentation>
+			<xsd:documentation>Attribute "level": Indicate current level when multi-level, nested disciplines are used.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:discipline-type" minOccurs="0"/>
+			<xsd:element ref="cl:discipline" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attribute name="level" type="xsd:string"/>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    DISCIPLINE                                 -->
+	<xsd:element name="discipline" type="cl:discipline-model">
+		<xsd:annotation>
+			<xsd:documentation>Multi-level, nested Discipline of the chapter/section, e.g. "psychology", "music", "languages, ancient, latin" etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DISCIPLINE TYPE                            -->
+	<xsd:element name="discipline-type" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Description of the discipline.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                    EDITION 
+	============================================================================   
+	-->
+	<!--                    EDITION                                      -->
+	<xsd:element name="edition" type="cl:positive-integer-type">
+		<xsd:annotation>
+			<xsd:documentation>The edition number of the work.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                    EDITION  LABEL
+	============================================================================   
+	-->
+	<!--                    EDITION  LABEL                                    -->
+	<xsd:element name="edition-label" type="xsd:string">
+		<xsd:annotation>
+			<xsd:documentation>The edition label which follows edition ( i.e. Enhanced) </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    FORMAT
+	============================================================================  
+	-->
+	<!--                    FORMAT                                -->
+	<xsd:element name="format" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>The data format and, optionally, dimensions (e.g., size, duration) of  the document, chapter, etc. 
+			that is being described.  The format may be used to identify the software and possibly hardware that might be 
+			needed to display or operate the content resource.</xsd:documentation>
+			<xsd:documentation>Note: (For the sake of interoperability, the Dublin core specification suggests that formats 
+			should be selected from an enumerated list which is currently under development in the workshop series.
+			That is not possible at this time, as the values are not available.</xsd:documentation>
+			<xsd:documentation>Note: This is a Dublin Core element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   INTERNATIONAL LINE
+	============================================================================   
+	-->
+	<!--                    INTERNATIONAL LINE                                -->
+	<xsd:element name="international-line" type="cl:para-type">
+		<xsd:annotation>
+			<xsd:documentation>Contains the international information</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                     INTERNATIONAL STANDARD BOOK NUMBER (ISBN)
+	============================================================================   
+	-->
+	<!--        ISBN  MODEL                -->
+	<xsd:complexType name="isbn-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an isbn  element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="length" type="xsd:integer" use="optional"/>
+		<xsd:attribute name="product-type" type="xsd:string" use="optional"/>
+	</xsd:complexType>
+	<!--                    INTERNATIONAL STANDARD BOOK NUMBER (ISBN) -->
+	<xsd:element name="isbn" type="cl:isbn-model">
+		<xsd:annotation>
+			<xsd:documentation>Registered ISBN number.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   INTERNATIONAL STANDARD SERIAL NUMBER (ISSN)
+	============================================================================   
+	-->
+	<!--            INTERNATIONAL STANDARD SERIAL NUMBER (ISSN)     -->
+	<xsd:complexType name="issn-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an issn element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:complexType>
+	<xsd:element name="issn" type="cl:issn-model">
+		<xsd:annotation>
+			<xsd:documentation>Registered ISSN number.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    LABEL  
+	============================================================================   
+	-->
+	<xsd:complexType name="label-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for mixed-type elements containing styling components.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:ordinal" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--                    LABEL                                   -->
+	<xsd:element name="label" type="cl:label-type">
+		<xsd:annotation>
+			<xsd:documentation>Explicit text of a label that is added to the title of a repeating type of a section or sidebar, e.g. "On the Web".</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ORDINAL                                   -->
+	<xsd:element name="ordinal" type="xsd:string">
+		<xsd:annotation>
+			<xsd:documentation>The number for figures, tables, etc. used in cases when it can’t be auto-generated.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   LEGAL  CITATION COMPONENTS
+	============================================================================   
+	-->
+	<!--                    COURT  MODEL                         -->
+	<xsd:complexType name="court-type" mixed="true">
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    COURT                           -->
+	<xsd:element name="court" type="cl:court-type">
+		<xsd:annotation>
+			<xsd:documentation>Full or abbreviated court name that decided the legal case.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--              REPORTER  MODEL                          -->
+	<xsd:complexType name="reporter-type" mixed="true">
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                 REPORTER                               -->
+	<xsd:element name="reporter" type="cl:reporter-type">
+		<xsd:annotation>
+			<xsd:documentation>The volume number of the "reporter" book in which legal case is published.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   LEGAL NOTICE
+	============================================================================   
+	-->
+	<!--                    LEGAL NOTICE                               -->
+	<xsd:element name="legal-notice">
+		<xsd:annotation>
+			<xsd:documentation> Statement of legal obligation, requirement, warranty, etc.  if such information is not merely an artifact of print
+             but should accompany the document in all electronic forms.  May contain trademark, legal formalities, notice to the reader, etc.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType>
+			<xsd:choice>
+				<xsd:element ref="cl:para" minOccurs="0"/>
+				<xsd:element ref="cl:all-rights-reserved" minOccurs="0"/>
+			</xsd:choice>
+		</xsd:complexType>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                 LIBRARY OF CONGRESS CONTROL NUMBER (LCCN)
+	============================================================================   
+	-->
+	<!--     LIBRARY OF CONGRESS CONTROL NUMBER (LCCN)    -->
+	<xsd:complexType name="lccn-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an library of congress control number element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:complexType>
+	<xsd:element name="lccn" type="cl:lccn-model">
+		<xsd:annotation>
+			<xsd:documentation>Unique identifier in the process of cataloging</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+				MORE INFORMATION
+	============================================================================   
+	-->
+	<!--                    MORE INFORMATION                              -->
+	<xsd:element name="more-information" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Used on the copyright page to capture information related to the 
+			For More Information section</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+		    NOTICE TO READER
+	============================================================================   
+	-->
+	<xsd:element name="notice-to-reader" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Used on the copyright page to capture information related to the 
+					information specifically for the reader</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    PARENT  ISBN
+	============================================================================   
+	-->
+	<!--                    ISBN OF PARENT DOCUMENT                    -->
+	<xsd:element name="parent-isbn" type="cl:isbn-model">
+		<xsd:annotation>
+			<xsd:documentation> Registered ISBN number of the parent document.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    PART NUMBER
+	============================================================================   
+	-->
+	<!--                    PART NUMBER WITHIN A SERIES                -->
+	<xsd:element name="part-num" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Number (other than volume) of this document within its series, e.g. "Volume 2 Part 1".</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   PERMISSION  NOTICE
+	============================================================================   
+	-->
+	<!--                    PERMISSION  NOTICE                               -->
+	<xsd:element name="permission-notice" type="cl:para-type">
+		<xsd:annotation>
+			<xsd:documentation> Statement of the terms and conditions of use of this document or any additional 
+			materials related to this document.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+		   PRINT IMPRESSION LINE
+	============================================================================   
+	-->
+	<xsd:element name="print-impression-line" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Used on the copyright page to capture information related to the 
+			printing number and year (i.e 1 2 3 4 5 6 7 09 08 07 06 05 )</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   PUBLICATION  DATE
+	============================================================================   
+	-->
+	<!--                    PUBLICATION  DATE                           -->
+	<xsd:element name="pub-date" type="cl:calendar-date-model">
+		<xsd:annotation>
+			<xsd:documentation>A date associated with the creation or availability of the document.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    RELATION
+	============================================================================   
+	-->
+	<!--                    RELATION  MODEL                     -->
+	<xsd:complexType name="relation-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a relation element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:uri"/>
+			<xsd:element ref="cl:doi"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    RELATION                                   -->
+	<xsd:element name="relation" type="cl:relation-model">
+		<xsd:annotation>
+			<xsd:documentation>An identifier of an external resource and its relationship to the present content. 
+			This element may be used to express linkages among related resources, for example, to describe 
+			the document from which a chapter to be published separately has been taken.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    STOCK NUMBER
+	============================================================================   
+	-->
+	<!--                STOCK NUMBER                                 -->
+	<xsd:element name="stock-number" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Gives the stock number for the document </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    TITLES
+	============================================================================   
+	-->
+	<!--              BASE  TITLE  MODEL                               -->
+	<xsd:complexType name="base-title-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a title element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:format-mixed-group"/>
+			<xsd:element ref="cl:note"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    TITLE                                      -->
+	<xsd:element name="title" type="cl:base-title-model">
+		<xsd:annotation>
+			<xsd:documentation>The title of a document such as book or the principle title of a chapter, part or section.
+			Depending on the hierarchical level of the these may display as titles or A-Heads, B-Heads etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SUBTITLE                                   -->
+	<xsd:element name="subtitle" type="cl:base-title-model">
+		<xsd:annotation>
+			<xsd:documentation>The subordinate title of a work such as a book or a chapter</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ALTERNATIVE TITLE                          -->
+	<xsd:element name="alt-title">
+		<xsd:annotation>
+			<xsd:documentation>An abbreviated or otherwise modified version of the title, when a different
+			version is needed for use in a Table of Contents, running head, etc.  Used for the display system 
+			and does not print or display as part of the ordinary text.</xsd:documentation>
+			<xsd:documentation>Attribute "role": Reasons for the alternative title, for example, "running head", 
+			"window title", "ToC entry" etc.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType mixed="true">
+			<xsd:complexContent mixed="true">
+				<xsd:extension base="cl:base-title-model">
+					<xsd:attribute name="role" type="xsd:string"/>
+				</xsd:extension>
+			</xsd:complexContent>
+		</xsd:complexType>
+	</xsd:element>
+	<!--                    VARIANT TITLE                          -->
+	<xsd:element name="variant-title">
+		<xsd:annotation>
+			<xsd:documentation>A translated or otherwise modified version of the title.
+			This title is used for print and it shows as part of the ordinary text. </xsd:documentation>
+			<xsd:documentation>Attribute "type": variant title type, eg. translated, transliterated. </xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexType mixed="true">
+			<xsd:complexContent mixed="true">
+				<xsd:extension base="cl:base-title-model">
+					<xsd:attribute name="type" type="xsd:NMTOKEN"/>
+				</xsd:extension>
+			</xsd:complexContent>
+		</xsd:complexType>
+	</xsd:element>
+	<!--                    SOURCE TITLE                               -->
+	<xsd:element name="source-title" type="cl:base-title-model">
+		<xsd:annotation>
+			<xsd:documentation>A title of a book, journal, conference proceedings, etc. that is the source of
+               the cited article/essay/chapter etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   TRADEMARK NOTICE
+	============================================================================   
+	-->
+	<!--              TRADEMARK NOTICE MODEL                               -->
+	<xsd:complexType name="trademark-notice-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for trademark-notice element</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attribute name="type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:normalizedString">
+					<xsd:enumeration value="third party"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                    TRADEMARK NOTICE                           -->
+	<xsd:element name="trademark-notice" type="cl:trademark-notice-model">
+		<xsd:annotation>
+			<xsd:documentation>A trademark statement that must appearwith a document for example,
+			a list of all trademarks mentioned in the document.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   USER PREFIX
+	============================================================================   
+	-->
+	<!--                    USER PREFIX                                -->
+	<xsd:complexType name="user-prefix-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an user prefix  element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attributeGroup ref="cl:link-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    USER PREFIX                                -->
+	<xsd:element name="user-prefix" type="cl:user-prefix-model">
+		<xsd:annotation>
+			<xsd:documentation>Default user of the chapter/section, e.g. "student-solo", "student-group","instructor" etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   VOLUME NUMBER
+	============================================================================   
+	-->
+	<!--                  VOLUME NUMBER WITHIN A SERIES             -->
+	<xsd:element name="volume-num" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>Number of this document within its series.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   WEBSITE INFORMATION 
+	============================================================================   
+	-->
+	<!--                    WEBSITE INFO                           -->
+	<xsd:element name="website-info" type="cl:para-type">
+		<xsd:annotation>
+			<xsd:documentation>Contains the website of the publishers</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+</xsd:schema>

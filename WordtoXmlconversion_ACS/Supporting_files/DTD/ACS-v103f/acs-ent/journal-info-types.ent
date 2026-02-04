@@ -1,0 +1,171 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal Information Types for Sections        -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal Information Types for Sections v1.0 20060324//EN"
+Delivered as file "journal-info-types.ent"                         -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD of the ACS XML DTD Suite          -->
+<!--                                                               -->
+<!-- PURPOSE:    To name values for the "info-types" attribute     -->
+<!--             that can be used, for example, on the <sec>       -->
+<!--             element to provide information classing for       -->
+<!--             sections and similar elements. This classing      -->
+<!--             is used for enhanced retrieval and reuse.         -->
+<!--                                                               -->
+<!--             This Parameter Entity has been made into a        -->
+<!--             separate module for ease of maintenance.          -->
+<!--                                                               -->
+<!-- CONTAINS:   1) A single Parameter Entity that provides the    -->
+<!--                values for the "info-type" attribute,          -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             March 2006                                        -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    ATTRIBUTE VALUE OVER-RIDES                 -->
+<!-- ============================================================= -->
+
+
+<!--                    INFORMATION TYPES                          -->
+<!--                    A flag used to indicate the type or class of 
+                        information in, for example, a section, SI,
+                        paragraph, or named-content phrase. The 
+                        information type (such as materials or 
+                        experimental data) provides information 
+                        classing for the parent element that can be 
+                        used for retrieval, reuse, special 
+                        formatting, etc.
+                        The attribute values are defined in this 
+                        separate module (%journal-info-types.ent;) 
+                        for ease of maintenance. Current values 
+                        include:
+                          conclusion    Conclusion (related           
+                                          value "conclusion-
+                                          discussion")           
+                          conclusion-discussion  
+                                         Conclusion/discussion 
+                                           (related values 
+                                           "conclusion" and 
+                                           "discussion")  
+                          data-analysis   Data Analysis  
+                          discussion      Discussion (related 
+                                             value 
+                                             "conclusion-discussion")
+                          experimental-data  
+                                          Experimental Data such as 
+                                          test results
+                          experimental-proc  
+                                          Experimental Procedures
+                          introduction    Introduction           
+                          materials       Materials information that
+                                          is not one of the specified
+                                          specific materials types
+                          materials-apparatus    
+                                          Materials-apparatus 
+                          materials-bio-entities 
+                                          Materials-biological 
+                                            entities           
+                          materials-bio-species  
+                                          Materials-biological 
+                                            species           
+                          materials-reagents     
+                                          Materials-reagents, 
+                                            compounds  
+                          methods         Methods 
+                          methods-analytical     
+                                           Method-analytical  
+                          methods-computat Method-computational 
+                          methods-data-collection 
+                                           Method-data collection 
+                          methods-gen-synth      
+                                          Method-general synthesis
+                          methods-samp-prep      
+                                           Method-sample preparation
+                          methods-specific-synth 
+                                          Method-specific compound 
+                                            synthesis            
+                          results          Results           
+                          results-discussion
+                                           Results and Discussion
+                                           combined (related values
+                                           "Results" and "Discussion"
+                          results-bio-activity   
+                                           Results-biological activity
+                          results-compound-id    
+                                           Results-compound identity
+                          results-compound-purity  
+                                           Results-compound purity 
+                          results-compound-struct  
+                                           Results-compound structure
+                          results-molec-org 
+                                           Results-molecular 
+                                            organization and topology
+                          results-new-methods    
+                                           Results-new methods    
+                          results-phys-constants   
+                                           Results-physical constants
+                                                                   
+                          Summary          Summary of findings     -->
+<!ENTITY % info-types  "conclusion              | 
+                        conclusion-discussion   |  
+                        data-analysis           |         
+                        discussion              |        
+                        experimental-data       | 
+                        experimental-proc       |  
+                        introduction            | 
+                        materials               |  
+                        materials-apparatus     |    
+                        materials-bio-entities  | 
+                        materials-bio-species   |  
+                        materials-reagents      |     
+                        methods                 | 
+                        methods-analytical      |   
+                        methods-computat        |
+                        methods-data-collection | 
+                        methods-gen-synth       |     
+                        methods-samp-prep       |      
+                        methods-specific-synth  | 
+                        results                 |         
+                        results-and-discssion   | 
+                        results-bio-activity    |   
+                        results-compound-id     |   
+                        results-compound-purity |  
+                        results-compound-struct | 
+                        results-molec-org       | 
+                        results-new-methods     |    
+                        results-phys-constants  |
+                        summary"                                     >
+
+                                                                                                                                                         
+<!-- ================== End ACS Journal Info Types =============== -->

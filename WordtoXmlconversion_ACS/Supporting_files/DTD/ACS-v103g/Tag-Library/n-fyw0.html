@@ -1,0 +1,146 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Graphic</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;graphic&gt;</h1>
+         <h1 class="elementname">Graphic</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">An external file that holds a picture, illustration, digital photo, etc., usually
+            as some form
+            of binary object (for example, a TIF or EPS format file). The "content" of the <span class="elementtag">&lt;graphic&gt;</span> element is not the object, but merely optional information about the
+            object. The <a href="n-b8r0.html"><span class="attrtag">href</span></a> attribute points to the
+            object. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Elements within the <span class="elementtag">&lt;graphic&gt;</span>, such as
+            <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a>, should always be used at the highest
+            possible level of containment, in other words, if a <span class="elementtag">&lt;graphic&gt;</span> is inside a Figure, the <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a> should be part of the Figure, not part of the <span class="elementtag">&lt;graphic&gt;</span>. Elements such as <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a>
+            should only be used inside <span class="elementtag">&lt;graphic&gt;</span> when a standalone
+            graphic requires them. Similarly, the <a href="n-pti0.html"><span class="attrtag">position</span></a> attribute
+            should not be used on a <span class="elementtag">&lt;graphic&gt;</span> that is inside a
+            larger display container such as a Figure.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-6460.html"><span class="attrtag">applies-to-print</span></a> <a href="n-6460.html"><span class="attrname">Applies to Print</span></a></h5>
+         <h5 class="header"><a href="n-wt60.html"><span class="attrtag">applies-to-web</span></a> <a href="n-wt60.html"><span class="attrname">Applies to Web</span></a></h5>
+         <h5 class="header"><a href="n-jcd0.html"><span class="attrtag">content-type</span></a> <a href="n-jcd0.html"><span class="attrname">Content Type</span></a></h5>
+         <h5 class="header"><a href="n-tad0.html"><span class="attrtag">cover</span></a> <a href="n-tad0.html"><span class="attrname">Cover Graphic</span></a></h5>
+         <h5 class="header"><a href="n-s5r0.html"><span class="attrtag">graphic-type</span></a> <a href="n-s5r0.html"><span class="attrname">Graphic Type</span></a></h5>
+         <h5 class="header"><a href="n-b8r0.html"><span class="attrtag">href</span></a> <a href="n-b8r0.html"><span class="attrname">Href (Linking Mechanism)</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-pti0.html"><span class="attrtag">position</span></a> <a href="n-pti0.html"><span class="attrname">Position</span></a></h5>
+         <h5 class="header"><a href="n-fgi0.html"><span class="attrtag">pre-labeled</span></a> <a href="n-fgi0.html"><span class="attrname">Pre-Labeled Object</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT graphic %graphic-model; &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-bu30.html"><span class="elementname">Caption of a Figure, Table, Etc.</span></a> <a href="n-bu30.html"><span class="elementtag">&lt;caption&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3q30.html"><span class="elementname">Chemical Name</span></a> <a href="n-3q30.html"><span class="elementtag">&lt;chemical-name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-mca0.html"><span class="elementname">Database Link</span></a> <a href="n-mca0.html"><span class="elementtag">&lt;db-link&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-rmu0.html"><span class="elementname">Link to Expanded Web Version</span></a> <a href="n-rmu0.html"><span class="elementtag">&lt;expanded&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-z3v0.html"><span class="elementname">Keyword Group</span></a> <a href="n-z3v0.html"><span class="elementtag">&lt;kwd-group&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a> <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-in40.html"><span class="elementname">Object Permissions</span></a> <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-szs0.html"><span class="elementname">Processing Alert</span></a> <a href="n-szs0.html"><span class="elementtag">&lt;processing-alert&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-akt0.html"><span class="elementname">Special Processing Requests</span></a> <a href="n-akt0.html"><span class="elementtag">&lt;processing-alerts&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pdu0.html"><span class="elementname">Email Address</span></a> <a href="n-pdu0.html"><span class="elementtag">&lt;email&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ekw0.html"><span class="elementname">External Link</span></a> <a href="n-ekw0.html"><span class="elementtag">&lt;ext-link&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-kmg0.html"><span class="elementname">URI</span></a> <a href="n-kmg0.html"><span class="elementtag">&lt;uri&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-9gu0.html"><span class="elementname">Digital Object Identifier</span></a> <a href="n-9gu0.html"><span class="elementtag">&lt;doi&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y5v0.html"><span class="elementname">Label of a Figure, Reference, Etc.</span></a> <a href="n-y5v0.html"><span class="elementtag">&lt;label&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ep20.html"><span class="elementtag">&lt;app&gt;</span></a> <a href="n-ep20.html"><span class="elementname">Appendix</span></a>; <a href="n-8yc0.html"><span class="elementtag">&lt;body&gt;</span></a> <a href="n-8yc0.html"><span class="elementname">Body of the Document</span></a>; <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a> <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a>; <a href="n-qt30.html"><span class="elementtag">&lt;change-desc&gt;</span></a> <a href="n-qt30.html"><span class="elementname">Description of Change</span></a>; <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a> <a href="n-zf30.html"><span class="elementname">Chart</span></a>; <a href="n-sr30.html"><span class="elementtag">&lt;chem-struct&gt;</span></a> <a href="n-sr30.html"><span class="elementname">Chemical Structure (Display)</span></a>; <a href="n-ry30.html"><span class="elementtag">&lt;chem-struct-wrapper&gt;</span></a> <a href="n-ry30.html"><span class="elementname">Chemical Structure Wrapper</span></a>; <a href="n-4n80.html"><span class="elementtag">&lt;cover-stub&gt;</span></a> <a href="n-4n80.html"><span class="elementname">Cover Stub</span></a>; <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a> <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a>; <a href="n-dqa0.html"><span class="elementtag">&lt;disp-quote&gt;</span></a> <a href="n-dqa0.html"><span class="elementname">Quote, Displayed</span></a>; <a href="n-4hu0.html"><span class="elementtag">&lt;entry&gt;</span></a> <a href="n-4hu0.html"><span class="elementname">Table Entry (OASIS Table Model)</span></a>; <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a> <a href="n-e8w0.html"><span class="elementname">Figure</span></a>; <a href="n-zxw0.html"><span class="elementtag">&lt;floats-wrap&gt;</span></a> <a href="n-zxw0.html"><span class="elementname">Floats Wrapper</span></a>; <a href="n-q340.html"><span class="elementtag">&lt;named-content&gt;</span></a> <a href="n-q340.html"><span class="elementname">Named Special (Subject) Content</span></a>; <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a> <a href="n-9440.html"><span class="elementname">Notes</span></a>; <a href="n-xf40.html"><span class="elementtag">&lt;object-group&gt;</span></a> <a href="n-xf40.html"><span class="elementname">Object Group</span></a>; <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> <a href="n-8z40.html"><span class="elementname">Paragraph</span></a>; <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a> <a href="n-p670.html"><span class="elementname">Scheme</span></a>; <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a> <a href="n-jy70.html"><span class="elementname">Section</span></a>; <a href="n-y5e0.html"><span class="elementtag">&lt;sig-block&gt;</span></a> <a href="n-y5e0.html"><span class="elementname">Signature Block</span></a>; <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a> <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a>; <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a> <a href="n-gnf0.html"><span class="elementname">Table Wrapper</span></a>; <a href="n-2pf0.html"><span class="elementtag">&lt;term&gt;</span></a> <a href="n-2pf0.html"><span class="elementname">Definition List: Term</span></a>; <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a> <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;...&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1"&gt;&lt;label&gt;1&lt;/label&gt;&lt;head&gt;Introduction&lt;/head&gt;
+&lt;p&gt;... and abasic sites (&lt;xref rid="sch1"&gt;Scheme &lt;xref rid="sch1"&gt;&lt;/xref&gt;&lt;/xref&gt;). 
+DNA nicks originate...induce a similar reaction.&lt;/p&gt;
+&lt;scheme id="sch1" position="float"&gt;
+&lt;label&gt;1&lt;/label&gt;
+&lt;caption&gt;&lt;title&gt;Nucleotide Fragmentation in DNA&lt;/title&gt;&lt;/caption&gt;
+<strong><span class="focus">&lt;graphic href="cr0404646-sc1" id="gr1" position="float"/&gt;</span></strong>
+&lt;/scheme&gt;
+&lt;p&gt;Many processes cause the ...the side chain of AFR residue Arg38 stabilizes
+the adenine ring in a different orientation.&lt;/p&gt;
+<strong><span class="focus">&lt;graphic href="zz7012345_005.tif" id="gr5" position="anchor"&gt;<strong><span class="focus">&lt;/graphic&gt;</span></strong></span></strong>
+&lt;p&gt;AFR catalyzes the reduction of a carbonyl function to an alcohol function which
+....    
+&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">display.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

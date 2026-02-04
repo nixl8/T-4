@@ -1,0 +1,17 @@
+<!--
+	mathmlTransformer Definition
+-->
+
+  <FilterDef  id="mathmlTransformer"
+              adapterClass="com.arbortext.epic.saxfilter.DefaultFilterAdapter"
+              filterClass="webeq3.epic.MathMLFilter"
+              type="transformer">
+    <Label>MathML Transformer</Label>
+    <Documentation>Transforms any &lt;math> ... &lt;/math> tag into an image,
+    suitable for printing or viewing on screen</Documentation>
+    <Parameter id="mathmlTransformer.target" name="target" required="no">
+      <Label>Target</Label>
+      <Documentation>Screen or pdf, changes resolution of images generated
+      </Documentation>
+    </Parameter>
+  </FilterDef>

@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Overview </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Overview, Properties	Math Properties - OverviewImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('660');expand('7752');expand('194');highlight('7787')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="660.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="667.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('660');expand('7752');expand('194');highlight('7787')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h4 class="heading4">Overview</h4>
+<p class="bodytext">This tutorial will cover working with properties in equations. This tutorial assumes that the reader already knows how to work with MathFlow Editor. If not, please go through the <a id="h7710" class="jumptemplate" title="Using MathFlow Editor" href="675.htm" target="_self">MathFlow Editor Tutorial</a>.</p>
+<p class="bodytext">Entering an equation into MathFlow Editor is pretty straightforward, but in the days of slick advertising and the Internet, a simple equation may not be what you want. You may want to spice up the equation a bit by setting properties on part or all of the equation. These properties may result in stylistic changes, such as making part of the equation red, or in making the whole equation a bit bigger than normal. These changes may also carry semantic information, for instance by making a vector bold.</p>
+<p class="bodytext">Properties are fairly easy to set, but mastery of them can be difficult. The biggest issue with using properties is in deciding how the properties behave. In the following sections we'll cover the various types of properties and how best to use them.</p>
+<p class="bodyheading2"><br>Sticky vs. Non-sticky Properties</p>
+<p class="bodytext">Properties come in 2 &quot;flavors&quot;: sticky and non-sticky. In general, the only place the difference between these two types of properties becomes apparent is when a user cuts part of an equation and pastes it somewhere else. Sticky properties are named thus because they 'stick' to the characters they are applied to. So, if you have applied sticky parameters to part of an equation and you cut and paste it somewhere else, the properties will still be stuck to those characters. Non-sticky characters are not attached to the characters themselves, instead, they are applied to a part of an equation. If you paste something into that part, it will pick up the properties. If you cut something out of that part of the equation and paste it somewhere else, it will lose the properties. Consider this example.</p>
+<table width="422" cellpadding="2" cellspacing="0" border="0" style="border-collapse:collapse">
+<tr align="left" valign="top">
+<td rowspan="2" width="138"><p class="bodytext"><img src="661.gif" alt="" height="52px" width="96px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+<td width="284"><p class="bodytext">sticky properties:<img src="662.gif" alt="" height="40px" width="101px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td width="284"><p class="bodytext">non-sticky properties:<img src="663.gif" alt="" height="38px" width="111px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+</tr>
+
+</table>
+<p class="bodytext">The type of properties you use depends on your own personal preferences. In general, it is better to use sticky attributes if you are changing a single character. Use non-sticky attributes if you are changing a part of an equation. The reason for this is to minimize the size of the MathML that is output from the equation. Because sticky attributes are applied to each character, they make the source code for the equation much larger if they are applied to many different characters.</p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="660.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="667.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('660');expand('7752');expand('194');highlight('7787')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

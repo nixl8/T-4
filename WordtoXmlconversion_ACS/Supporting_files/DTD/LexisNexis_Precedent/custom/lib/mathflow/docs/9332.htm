@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Linebreak Attibutes dialog </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Linebreak Attibutes dialogImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('610');expand('7778');highlight('9332')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8406.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="631.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('610');expand('7778');highlight('9332')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Linebreak Attibutes dialog</h3>
+<p class="bodytext">The Linebreak Attributes dialog allows you to control MathML 3 linebreaking and indentation attributes.</p>
+<p class="bodyheading3">Linebreak attributes</p>
+<table width="666" cellpadding="2" cellspacing="0" border="0" style="border-collapse:collapse">
+<tr>
+<td width="144" height="0"></td>
+<td width="366" height="0"></td>
+<td width="156" height="0"></td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" width="144"><p class="bodytext"><strong class="specialbold">Attribute</strong></p>
+</td>
+<td style = "border:1px solid #010101;" width="366"><p class="bodytext"><strong class="specialbold">Values</strong></p>
+</td>
+<td style = "border:1px solid #010101;" width="156"><p class="bodytext"><strong class="specialbold">Default</strong></p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="144"><p class="bodytext">linebreak</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="366"><p class="bodytext">&quot;auto&quot; | &quot;newline&quot; | &quot;nobreak&quot; | &quot;goodbreak&quot; | &quot;badbreak&quot;</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="156"><p class="bodytext">auto</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" colspan="2" width="522"><p class="bodytext">Specifies the desirability of a linebreak occurring at this operator: the default &quot;auto&quot; indicates the renderer should use its default linebreaking algorithm to determine whether to break; &quot;newline&quot; is used to force a linebreak; For automatic linebreaking, &quot;nobreak&quot; forbids a break; &quot;goodbreak&quot; suggests a good position; &quot;badbreak&quot; suggests a poor position. </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="144"><p class="bodytext">lineleading</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="366"><p class="bodytext"><em class="emphasis">length</em></p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="156"><p class="bodytext"><em class="emphasis">inherited</em> (100%)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" colspan="2" width="522"><p class="bodytext">Specifies the amount of vertical space to use after a linebreak. For tall lines, it is often clearer to use more leading at linebreaks. Rendering agents are free to choose an appropriate default. </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="144"><p class="bodytext">linebreakstyle</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="366"><p class="bodytext">&quot;before&quot; | &quot;after&quot; | &quot;duplicate&quot; | &quot;infixlinebreakstyle&quot; </p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="156"><p class="bodytext"><em class="emphasis">set by dictionary</em> (before)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" colspan="2" width="522"><p class="bodytext">Specifies whether a linebreak occurs 'before' or 'after' the operator when a linebreaks occur on this operator; or whether the operator is duplicated. &quot;before&quot; causes the operator to appear at the beginning of the new line (but possibly indented); &quot;after&quot; causes it to appear at the end of the line before the break. &quot;duplicate&quot; places the operator at both positions. &quot;infixlinebreakstyle&quot; uses the value that has been specified for infix operators. This value (one of &quot;before&quot;, &quot;after&quot; or &quot;duplicate&quot;) can be specified by the application or bound by mstyle (&quot;before&quot; corresponds to the most common style of linebreaking). </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="144"><p class="bodytext">linebreakmultchar</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="366"><p class="bodytext"><em class="emphasis">string</em></p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="156"><p class="bodytext">inherited (&amp;InvisibleTimes;)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" colspan="2" width="522"><p class="bodytext">Specifies the character used to make an &amp;InvisibleTimes; operator visible at a linebreak. For example, <code class="monospace">linebreakmultchar</code>=&quot;&amp;#xB7;&quot; would make the multiplication visible as a center dot. </p>
+</td>
+</tr>
+
+</table>
+<p class="bodyheading3">Indentation attributes</p>
+<table width="666" cellpadding="2" cellspacing="0" border="0" style="border-collapse:collapse">
+<tr>
+<td width="210" height="0"></td>
+<td width="276" height="0"></td>
+<td width="180" height="0"></td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" width="210"><p class="bodytext"><strong class="specialbold">Attribute</strong></p>
+</td>
+<td style = "border:1px solid #010101;" width="276"><p class="bodytext"><strong class="specialbold">Values</strong></p>
+</td>
+<td style = "border:1px solid #010101;" width="180"><p class="bodytext"><strong class="specialbold">Default</strong></p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="210"><p class="bodytext">indentalign</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="276"><p class="bodytext">&quot;left&quot; | &quot;center&quot; | &quot;right&quot; | &quot;auto&quot; | &quot;id&quot;</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="180"><p class="bodytext"><em class="emphasis">inherited</em> (auto)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" colspan="2" width="456"><p class="bodytext">Specifies the positioning of lines when linebreaking takes place within an <code class="monospace">mrow</code>. </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="210"><p class="bodytext">indentshift</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="276"><p class="bodytext"><em class="emphasis">length</em></p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="180"><p class="bodytext"><em class="emphasis">inherited</em> (0)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" colspan="2" width="456"><p class="bodytext">Specifies an additional indentation offset relative to the position determined by <code class="monospace">indentalign</code>. </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="210"><p class="bodytext">indenttarget</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="276"><p class="bodytext"><em class="emphasis">idref</em></p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="180"><p class="bodytext"><em class="emphasis">inherited</em> (none)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" colspan="2" width="456"><p class="bodytext">Specifies the id of another element whose horizontal position determines the position of indented lines when <code class="monospace">indentalign</code>=&quot;id&quot;. Note that the identified element may be outside of the current <code class="monospace">math </code>element, allowing for inter-expression alignment, or may be within invisible content such as <code class="monospace">mphantom</code>; it must appear before being referenced, however. This may lead to an id being unavailable to a given renderer; in such cases, the <code class="monospace">indentalign </code>should revert to &quot;auto&quot;. </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="210"><p class="bodytext">indentalignfirst</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="276"><p class="bodytext">&quot;left&quot; | &quot;center&quot; | &quot;right&quot; | &quot;auto&quot; | &quot;id&quot; | &quot;indentalign&quot;</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="180"><p class="bodytext"><em class="emphasis">inherited</em> (indentalign)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" colspan="2" width="456"><p class="bodytext">Specifies the indentation style to use for the first line of a formula; the value &quot;indentalign&quot; (the default) means to indent the same way as used for the general line. </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="210"><p class="bodytext">indentshiftfirst</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="276"><p class="bodytext"><em class="emphasis">length</em> | &quot;indentshift&quot; </p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="180"><p class="bodytext"><em class="emphasis">inherited</em> (indentshift)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" colspan="2" width="456"><p class="bodytext">Specifies the offset to use for the first line of a formula; the value &quot;indentshift&quot; (the default) means to use the same offset as used for the general line. </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="210"><p class="bodytext">indentalignlast</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="276"><p class="bodytext">&quot;left&quot; | &quot;center&quot; | &quot;right&quot; | &quot;auto&quot; | &quot;id&quot; | &quot;indentalign&quot;</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="180"><p class="bodytext">inherited (indentalign)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" colspan="2" width="456"><p class="bodytext">Specifies the indentation style to use for the last line when a linebreak occurs within a given <code class="monospace">mrow</code>; the value &quot;indentalign&quot; (the default) means to indent the same way as used for the general line. When there are exactly two lines, the value of this attribute should be used for the second line in preference to <code class="monospace">indentalign</code>. </p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" rowspan="2" width="210"><p class="bodytext">indentshiftlast</p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="276"><p class="bodytext"><em class="emphasis">length</em> | &quot;indentshift&quot; </p>
+</td>
+<td valign=middle style = "border:1px solid #010101;" width="180"><p class="bodytext">inherited (indentshift)</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td valign=middle style = "border:1px solid #010101;" colspan="2" width="456"><p class="bodytext">Specifies the offset to use for the last line when a linebreak occurs within a given <code class="monospace">mrow</code>; the value &quot;indentshift&quot; (the default) means to indent the same way as used for the general line. When there are exactly two lines, the value of this attribute should be used for the second line in preference to <code class="monospace">indentshift</code>. </p>
+</td>
+</tr>
+
+</table>
+<p class="bodytext"><strong class="specialbold">See also:</strong><br><a id="h9335" class="jumptemplate" title="Line Breaking Preferences" href="9333.htm" target="_self">Line Breaking Preferences</a></p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8406.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="631.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('610');expand('7778');highlight('9332')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Index Entry Group</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;index-entry-group&gt;</h1>
+         <h1 class="elementname">Index Entry Group</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Wrapper containing a set of index entries associated with a document, where each entry
+            names
+            an author of the document</p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT index-entry-group (index-entry-author)*
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">
+               <a href="n-4ax0.html"><span class="elementname">Index Entry Author</span></a> <a href="n-4ax0.html"><span class="elementtag">&lt;index-entry-author&gt;</span></a>, zero or more</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...
+&lt;document-meta&gt;
+...
+&lt;contrib-group&gt;
+&lt;contrib id="contrib1"&gt;
+&lt;name&gt;&lt;given-names&gt;John&lt;/given-names&gt;
+&lt;initials&gt;T.&lt;/initials&gt;
+&lt;surname&gt;Smith&lt;/surname&gt;&lt;/name&gt;
+&lt;/contrib&gt;
+&lt;contrib id="contrib2" corresponding="yes" membership="acs"&gt;
+&lt;name&gt;&lt;given-names&gt;Te.-Wai&lt;/given-names&gt;
+&lt;surname&gt;Shui-Fen&lt;/surname&gt;&lt;/name&gt;
+&lt;/contrib&gt;
+&lt;/contrib-group&gt;
+&lt;pub-date&gt;&lt;month&gt;July&lt;/month&gt;&lt;year&gt;2006&lt;/year&gt;&lt;/pub-date&gt;
+&lt;history&gt;
+&lt;date date-type="received"&gt;
+&lt;day&gt;05&lt;/day&gt;
+&lt;month&gt;01&lt;/month&gt;
+&lt;year&gt;2006&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;
+&lt;permissions&gt;
+&lt;copyright-year&gt;2006&lt;/copyright-year&gt;
+&lt;/permissions&gt;
+<strong><span class="focus">&lt;index-entry-group&gt;
+&lt;index-entry-author rid="contrib1"&gt;
+&lt;name&gt;
+&lt;surname&gt;Smith&lt;/surname&gt;
+&lt;initials&gt;J.T.&lt;/initials&gt;
+&lt;/name&gt;
+&lt;/index-entry-author&gt;
+&lt;index-entry-author rid="contrib2"&gt;
+&lt;name&gt;
+&lt;surname&gt;Shui-Fen&lt;/surname&gt;
+&lt;initials&gt;Te.-W.&lt;/initials&gt;
+&lt;/name&gt;
+&lt;/index-entry-author&gt;
+&lt;/index-entry-group&gt;</span></strong>
+...
+&lt;/document-meta&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">docmeta.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

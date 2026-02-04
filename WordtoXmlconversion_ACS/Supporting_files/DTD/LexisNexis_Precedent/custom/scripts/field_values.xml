@@ -1,0 +1,584 @@
+<values>
+    
+    <!-- This file contains rules for matching strings inside 
+         <field> contents, with one rule per <pair>. The string in <match> 
+         is a regular expression in XPath 2 and used in a matches()
+         expression in the calling XQuery. A match means that the
+         corresponding <value> is used to populate the <field>
+         element's @type attribute in the bulk update. -->
+    
+    <!-- <Exact> matches have no qualifiers negating the match. Mostly,
+         they'll define an exact string, or something the field starts
+         with. For example, the first rule below is handled as follows:
+    
+          matches(.,'^name$')
+    
+         Here, the context is the <field> contents. -->
+    
+    <exact>
+        <!-- Name -->
+        <pair>
+            <match>^name$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^insert name$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^insert company name$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^insert name of company$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^name of company$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^insert name of Customer company$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^insert name of Supplier company$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^insert reseller company name$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^insert supplier company name$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^initials and surname$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^full name$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^print name$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^name of judge$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^Insert name or, if a solicitor, the name of firm$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^Insert name or, if a legal representative, the name of firm$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>&#x2019;s name$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^parties$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^original landlord$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^trustee in bankruptcy$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^declarant$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^seller$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^buyer$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^co-owner$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^debtor$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^lender$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^borrower$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^deputy$</match>
+            <value>name</value>
+        </pair>
+        <pair>
+            <match>^rentcharge owner$</match>
+            <value>name</value>
+        </pair>
+        
+        <!-- Number -->
+        <pair>
+            <match>^number$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert number$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert no[\.]?$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert paragraph number$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert percentage$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^[0-9]+$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert year$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert value$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^state number$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^state number, eg 2$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert telephone number$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert article number$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert figure$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert facsimile no$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^insert nominal amount$</match>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>^year$</match>
+            <value>number</value>
+        </pair>
+        
+        <!-- Date -->
+        <pair>
+            <match>^date$</match>
+            <value>date</value>
+        </pair>
+        <pair>
+            <match>^insert date$</match>
+            <value>date</value>
+        </pair>
+        <pair>
+            <match>^date of commencement of term$</match>
+            <value>date</value>
+        </pair>
+        
+        <!-- Address -->
+        <pair>
+            <match>^address$</match>
+            <value>address</value>
+        </pair>
+        <pair>
+            <match>^insert address$</match>
+            <value>address</value>
+        </pair>
+        <pair>
+            <match>^postal address or description$</match>
+            <value>address</value>
+        </pair>
+        <pair>
+            <match>^insert postal address$</match>
+            <value>address</value>
+        </pair>
+        <pair>
+            <match>^insert registered office address$</match>
+            <value>address</value>
+        </pair>
+        <pair>
+            <match>&#x2019;s address$</match>
+            <value>address</value>
+        </pair>
+        <pair>
+            <match>&#x2019;s registered office address$</match>
+            <value>address</value>
+        </pair>
+        
+        <!-- Jurisdiction -->
+        <pair>
+            <match>^England and Wales$</match>
+            <value>jurisdiction</value>
+        </pair>
+        <!--<pair>
+            <match>England</match>
+            <value>jurisdiction</value>
+        </pair>-->
+        <pair>
+            <match>^insert relevant jurisdiction of the Company$</match>
+            <value>jurisdiction</value>
+        </pair>
+        <pair>
+            <match>^insert the Company’s jurisdiction of incorporation$</match>
+            <value>jurisdiction</value>
+        </pair>
+        <pair>
+            <match>^insert jurisdiction</match>
+            <value>jurisdiction</value>
+        </pair>
+        <pair>
+            <match>^insert country of incorporation$</match>
+            <value>jurisdiction</value>
+        </pair>
+        <pair>
+            <match>insert place of incorporation</match>
+            <value>jurisdiction</value>
+        </pair>
+        <pair>
+            <match>^insert relevant jurisdiction$</match>
+            <value>jurisdiction</value>
+        </pair>
+        
+        <!-- Company number -->
+        <pair>
+            <match>^company registration number$</match>
+            <value>company_number</value>
+        </pair>
+        <pair>
+            <match>^company number$</match>
+            <value>company_number</value>
+        </pair>
+        <pair>
+            <match>^insert company number$</match>
+            <value>company_number</value>
+        </pair>
+        <pair>
+            <match>^insert company['’]s registered number$</match>
+            <value>company_number</value>
+        </pair>
+        <pair>
+            <match>^insert company registration number$</match>
+            <value>company_number</value>
+        </pair>
+        <pair>
+            <match>^insert company or LLP number$</match>
+            <value>company_number</value>
+        </pair>
+        <pair>
+            <match>^insert company[\s]*/[\s]*LLP number$</match>
+            <value>company_number</value>
+        </pair>
+        
+    </exact>
+    
+    
+    
+    <!-- Editor-specific matches -->
+    
+    <editor>
+        <!-- EF&P-specific matches -->
+        <pair editor="efp">
+            <match>^...$</match>
+            <value>number</value>
+        </pair>
+        <pair editor="efp">
+            <match>^insert year after anticipated final year of generation$</match>
+            <value>number</value>
+        </pair>        
+        <pair editor="efp">
+            <match>^tenant under the lease$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^chargee$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^supplier$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^contractor$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^customer$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^producer$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^title owner$</match>
+            <value>name</value>
+        </pair>
+
+        <pair editor="efp">
+            <match>^assignee$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^landlord$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^occupier$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^proprietors$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^tenant$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^owner$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^trustees of the club$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^landlord$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^occupier$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^manager$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^developer$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^bank$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^owner$</match>
+            <value>name</value>
+        </pair>
+        
+
+
+        <pair editor="efp">
+            <match>^percentage$</match>
+            <value>number</value>
+        </pair>
+        <pair editor="efp">
+            <match>^insert number of shares in the Company held by the Sellers$</match>
+            <value>number</value>
+        </pair>
+        <pair editor="efp">
+            <match>^names of the partners who are to take the lease being not more than 4 in number$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^guarantor for the original tenant$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^original tenant$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^names of the partners who are to take the lease being not more than 4 in number$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^second partner$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^first partner$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^incoming partner and existing partners$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^incoming partner$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^first existing partner$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^proprietor of charge$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^new partner$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^second continuing partner$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^outgoing partner and continuing partners$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^outgoing partner$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^partner 1$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^partner 2$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^partner 3$</match>
+            <value>name</value>
+        </pair>
+        <pair editor="efp">
+            <match>^partner 4$</match>
+            <value>name</value>
+        </pair>   
+        
+        <!-- LooseLeaf-specific matches -->
+        <pair editor="looseleaf">
+            <match>^£...$</match>
+            <value>number</value>
+        </pair>   
+        <pair editor="looseleaf">
+            <match>^...$</match>
+            <value>number</value>
+        </pair>
+        <pair editor="looseleaf">
+            <match>^..$</match>
+            <value>number</value>
+        </pair>
+        <pair editor="looseleaf">
+            <match>^insert figures without further explanation$</match>
+            <value>number</value>
+        </pair>
+        
+    </editor>
+    
+    
+    <!-- "Fuzzy" matches are really exact matches (of field contents) with
+          a qualifier negating the match. For example, the first rule below
+          translates to this:
+          
+          matches(.,'(^name)|(^insert name)') and not(matches(.,'(date)|(number)|(address)'))
+          
+          with the context being the <field> contents. -->
+    
+    <fuzzy>
+        <!-- Name -->
+        <pair>
+            <match>(name)|(^insert name)|(^insert new name)|(^insert the name)</match>
+            <not>(date)|(number)|(address)|(where)|(named)</not>
+            <value>name</value>
+        </pair>
+        
+        <!-- Address -->
+        <pair>
+            <match>(address)|(^insert address)</match>
+            <not>(date)|(number)|(name)</not>
+            <value>address</value>
+        </pair>
+        
+        <!-- Number -->
+        <pair>
+            <match>(^amount)|(^insert amount)</match>
+            <not>(and)</not>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>(number)|(^insert number)</match>
+            <not>(date)|(address)|(name)|(numbered)|(information)|(company)|(description)</not>
+            <value>number</value>
+        </pair>
+        <pair>
+            <match>(^sum($|\s))|(^insert sum)</match>
+            <not>(and)</not>
+            <value>number</value>
+        </pair>
+        
+        <!-- Company number -->
+        <pair>
+            <match>^insert company or LLP number$</match>
+            <not>(and)</not>
+            <value>company_number</value>
+        </pair>
+        
+        <!-- Date -->
+        <pair>
+            <match>(date)|(^insert date)</match>
+            <not>(name)|(number)|(address)|(time)</not>
+            <value>date</value>
+        </pair>
+        
+    </fuzzy>
+    
+    
+    <context>
+        <!-- Number -->
+        <pair>
+            <match>£</match>
+            <value>number</value>
+        </pair>
+        
+        <!-- Company number -->
+        <pair>
+            <match>company (registration )?number</match>
+            <value>company_number</value>
+        </pair>
+        <pair>
+            <match>company (registration )?no[\.]?</match>
+            <value>company_number</value>
+        </pair>
+    </context>
+    
+</values>

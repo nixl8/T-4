@@ -1,0 +1,805 @@
+#
+# tdcp_dlg.acl (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+# Author John Morin - 14/06/2016
+#
+# Provides a menu driven dialog box that allows the user to select which terms, document class terms ans parties they would like to mark-up
+
+package tdcp_dlg;
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+autoload _xmldlg::getDialog()           _xmldlg;
+autoload _xmldlg::processDialog()       _xmldlg;
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+global TERMCLOSE = "TermClose";
+global DCCLOSE = "DCClose";
+global PARTYCLOSE = "PartyClose";
+global TERMOK = "TermOkButton";
+global PARTYOK = "PartyOkButton";
+global DCOK = "DCOkButton";
+global TERMALL = "TermApplyToAllButton";
+global PARTYALL = "PartyApplyToAllButton";
+global DCALL = "DCApplyToAllButton";
+global TERMS_LIST = "TermsList";
+global DC_LIST = "DCList";
+global PARTIES_LIST = "PartiesList";
+global TERM_CASE_SENSITIVE = "TermCaseSensitive";
+global DC_CASE_SENSITIVE = "DCCaseSensitive";
+global PARTY_CASE_SENSITIVE = "PartyCaseSensitive";
+global CASE_SENSITIVE_STATUS;
+global DC_CASE_SENSITIVE_STATUS;
+global PARTY_CASE_SENSITIVE_STATUS;
+global GLOBAL_TERM_ARR[]; # hold all the defined terms
+global GLOBAL_TERM_OID_ARR[]; # terms oid
+global GLOBAL_PARTY_ARR[]; # hold all the defined terms
+global GLOBAL_PARTY_OID_ARR[]; # terms oid
+global GLOBAL_DC_ARR[]; # hold all the defined terms
+global GLOBAL_DC_OID_ARR[]; # terms oid
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+
+function control_clicked_callback(win, dlgitem, event, data, appdata){};
+function close_dialog(win){};
+function hookup_dialog_widgets(win){};
+function load_dialog(title){};
+function launch_dialog(){};
+function populate_dialog(win){};
+function update_buttons(win){};
+function window_notify(win, dlgitem, event, data, appdata){};
+function replace_single(term, dlgitem){};
+function sort_terms_length(){};
+function sort_dc_length(){};
+function sort_party_length(){};
+function replace_terms_specialchars(terms_string){};
+
+###
+# close_dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: close the specified dialog window
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS: None
+#
+# 
+function close_dialog(win)
+{
+	# want the window to be destroyed
+	window_destroy(win);
+	return -1;
+}
+
+###
+# Button pressed callback
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: The popup callback for buttons on screen. 
+#
+#  RETURNS: 0
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function control_clicked_callback(win, dlgitem, event, data, appdata)
+{
+	local total_replace_count = 0;
+
+	if (event == "ITEM_CHANGED")
+	{
+		update_buttons(win);
+		local replace_count;
+		local total_replace_count;
+		if (dlgitem == PARTYCLOSE || dlgitem == TERMCLOSE || dlgitem == DCCLOSE)
+		{
+			# user requested to close the dialog
+			close_dialog(win);
+		}
+		
+		if (dlgitem == TERMS_LIST)
+		{
+			# user requested to close the dialog
+			dlgitem_get_select_array(win,TERMS_LIST,select_arr)
+			#response(GLOBAL_TERM_OID_ARR[select_arr[1]]);
+			oid_select(GLOBAL_TERM_OID_ARR[select_arr[1]],0,1,1);
+			scroll_to_oid(GLOBAL_TERM_OID_ARR[select_arr[1]]);
+		}
+		if (dlgitem == DC_LIST)
+		{
+			# user requested to close the dialog
+			dlgitem_get_select_array(win,DC_LIST,select_arr)
+			#response(GLOBAL_DC_OID_ARR[select_arr[1]]);
+			oid_select(GLOBAL_DC_OID_ARR[select_arr[1]],0,1,1);
+			scroll_to_oid(GLOBAL_DC_OID_ARR[select_arr[1]]);
+		}
+		if (dlgitem == PARTIES_LIST)
+		{
+			# user requested to close the dialog
+			dlgitem_get_select_array(win,PARTIES_LIST,select_arr)
+			#response(GLOBAL_PARTY_OID_ARR[1]);
+			oid_select(GLOBAL_PARTY_OID_ARR[select_arr[1]],0,1,1);
+			scroll_to_oid(GLOBAL_PARTY_OID_ARR[select_arr[1]]);
+		}
+		if (dlgitem == TERMOK)
+		{
+			terms_list = dlgitem_get_select_array(win, TERMS_LIST, terms_list_arr);
+			selected_term_count = count(terms_list_arr);
+			if (selected_term_count > 1)
+			{
+				for (i=1;i<=selected_term_count;i++)
+				{
+					catch(replace_count = replace_single(dlgitem_get_list_at(win, TERMS_LIST, terms_list_arr[i]),dlgitem),1);
+					total_replace_count = total_replace_count+replace_count;
+				}
+			}
+			else
+			{
+				# user requests to mark-up a single term
+				catch(total_replace_count = replace_single(dlgitem_get_list_at(win, TERMS_LIST, dlgitem_get_value(win, TERMS_LIST)),dlgitem),1);
+			}
+			response(total_replace_count . " Terms marked up");
+		}
+		if (dlgitem == PARTYOK)
+		{
+			# user requests to mark-up a single party term
+			#response(dlgitem_get_value(win, PARTIES_LIST))
+			party_list = dlgitem_get_select_array(win, PARTIES_LIST, party_list_arr);
+			selected_party_count = count(party_list_arr);
+			if (selected_party_count > 1)
+			{
+				for (i=1;i<=selected_party_count;i++)
+				{
+					catch(replace_count = replace_single(dlgitem_get_list_at(win, PARTIES_LIST, party_list_arr[i]),dlgitem),1);
+					total_replace_count = total_replace_count+replace_count;
+				}
+			}
+			else
+			{
+				catch(total_replace_count = replace_single(dlgitem_get_list_at(win, PARTIES_LIST, dlgitem_get_value(win, PARTIES_LIST)),dlgitem),1);
+			}
+			response(total_replace_count . " Terms marked up");
+		}
+		if (dlgitem == DCOK)
+		{
+			# user requests to mark-up a single document class term
+			doc_class_list = dlgitem_get_select_array(win, DC_LIST, dc_list_arr);
+			selected_dc_count = count(dc_list_arr);
+			if (selected_dc_count > 1)
+			{
+				for (i=1;i<=selected_dc_count;i++)
+				{
+					catch(replace_count = replace_single(dlgitem_get_list_at(win, DC_LIST, dc_list_arr[i]),dlgitem),1);
+					total_replace_count = total_replace_count+replace_count;
+				}
+			}
+			else
+			{
+				catch(total_replace_count = replace_single(dlgitem_get_list_at(win, DC_LIST, dlgitem_get_value(win, DC_LIST)),dlgitem),1);
+			}
+			response(total_replace_count . " Terms marked up");
+		}
+		if (dlgitem == TERMALL)
+		{
+			# user requests to mark-up a all terms
+			
+			for (i=1;i<count(GLOBAL_TERM_ARR)+1;i++)
+			{
+				catch(replace_count = replace_single(GLOBAL_TERM_ARR[i],dlgitem),1);
+				#response(replace_count)
+				total_replace_count = total_replace_count+replace_count;
+			}
+			response(total_replace_count . " Terms marked up");
+		}
+		if (dlgitem == DCALL)
+		{
+			# user requests to mark-up a all terms
+			
+			for (i=1;i<count(GLOBAL_DC_ARR)+1;i++)
+			{
+				catch(replace_count = replace_single(GLOBAL_DC_ARR[i],dlgitem),1);
+				total_replace_count = total_replace_count+replace_count;
+			}
+			response(total_replace_count . " Terms marked up");
+		}
+		if (dlgitem == PARTYALL)
+		{
+			# user requests to mark-up a all terms
+			
+			for (i=1;i<count(GLOBAL_PARTY_ARR)+1;i++)
+			{
+				catch(replace_count = replace_single(GLOBAL_PARTY_ARR[i],dlgitem),1);
+				total_replace_count = total_replace_count+replace_count;
+			}
+			response(total_replace_count . " Terms marked up");
+		}
+		if (dlgitem == TERM_CASE_SENSITIVE )
+		{
+			CASE_SENSITIVE_STATUS = dlgitem_get_value($win, "TermCaseSensitive");
+		}
+		if (dlgitem == DC_CASE_SENSITIVE )
+		{
+			DC_CASE_SENSITIVE_STATUS = dlgitem_get_value($win, "DCCaseSensitive");
+		}
+		if (dlgitem == PARTY_CASE_SENSITIVE )
+		{
+			PARTY_CASE_SENSITIVE_STATUS = dlgitem_get_value($win, "PartyCaseSensitive");
+		}
+	}
+	
+	return 0;
+}
+
+###
+# Populate dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Populates the reference type dropdown list
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function populate_dialog(win)
+{
+    # fill the terms listbox with defined terms
+	local arr[];
+
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:term[ancestor::lnb-prec:definition][not(@class='document-class')][not(ancestor::lnb-prec:text)]/text()")
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		GLOBAL_TERM_ARR[i] = replace_terms_specialchars(trim(oid_content($arr[$i]))).'#'.$arr[$i];
+	}
+
+	sort_terms_length();
+	
+	for ($i=1;$i<count(GLOBAL_TERM_ARR)+1;$i++)
+	{
+		GLOBAL_TERM_OID_ARR[i] = substr(GLOBAL_TERM_ARR[i],index(GLOBAL_TERM_ARR[i],"#")+1,length(GLOBAL_TERM_ARR[i]));
+		GLOBAL_TERM_ARR[i] = substr(GLOBAL_TERM_ARR[i],1,index(GLOBAL_TERM_ARR[i],"#")-1);
+		#response(GLOBAL_TERM_OID_ARR[1]);
+	}
+
+	dlgitem_set_list_array(win, TERMS_LIST, GLOBAL_TERM_ARR);
+	
+	
+	
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:party[@class='defining']")
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		GLOBAL_PARTY_ARR[i] = replace_terms_specialchars(trim(oid_content($arr[$i]))).'#'.$arr[$i];
+	}
+
+	sort_party_length();
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		GLOBAL_PARTY_OID_ARR[i] = substr(GLOBAL_PARTY_ARR[i],index(GLOBAL_PARTY_ARR[i],"#")+1,length(GLOBAL_PARTY_ARR[i]));
+		GLOBAL_PARTY_ARR[i] = substr(GLOBAL_PARTY_ARR[i],1,index(GLOBAL_PARTY_ARR[i],"#")-1);
+		#response(GLOBAL_PARTY_OID_ARR[1]);
+	}
+
+	dlgitem_set_list_array(win, PARTIES_LIST, GLOBAL_PARTY_ARR);	
+	
+	
+	
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:term[@class='document-class']")
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		GLOBAL_DC_ARR[i] = replace_terms_specialchars(trim(oid_content($arr[$i]))).'#'.$arr[$i];
+	}
+
+	sort_dc_length();
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		GLOBAL_DC_OID_ARR[i] = substr(GLOBAL_DC_ARR[i],index(GLOBAL_DC_ARR[i],"#")+1,length(GLOBAL_DC_ARR[i]));
+		GLOBAL_DC_ARR[i] = substr(GLOBAL_DC_ARR[i],1,index(GLOBAL_DC_ARR[i],"#")-1);
+		#response(GLOBAL_DC_OID_ARR[1]);
+	}
+
+	dlgitem_set_list_array(win, DC_LIST, GLOBAL_DC_ARR);
+}
+
+###
+# Hooks for dialog widgets
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Add the hooks for the buttons and widgets for the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function hookup_dialog_widgets(win) 
+{
+	# hookup the link buttons
+	dlgitem_add_callback(win, TERMCLOSE, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, DCCLOSE, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, PARTYCLOSE, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, TERMOK, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, PARTYOK, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, DCOK, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, TERMALL, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, DCALL, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, PARTYALL, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, TERM_CASE_SENSITIVE, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, DC_CASE_SENSITIVE, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, PARTY_CASE_SENSITIVE, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, TERMS_LIST, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, DC_LIST, "tdcp_dlg::control_clicked_callback");
+	dlgitem_add_callback(win, PARTIES_LIST, "tdcp_dlg::control_clicked_callback");
+}
+
+###
+# load dialog
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: The main function to load the popup dialog. This uses standard XUI.
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function load_dialog(title)
+{
+	local win = _xmldlg::getDialog('', 0x001|0x002, -1, 'tdcp.xml')
+	# if it loaded
+	if (win > 0) 
+	{
+		# set up the window callbacks
+		window_set(win, "title", title);
+
+		hookup_dialog_widgets(win);
+
+		local geom = window_get(win, 'geometry')
+		if (match(geom, '^([^x]+)x(.*)'))
+		{
+			local w = match_result(1) + 120
+			geom = w.'x'.match_result(2)
+			window_set(win, 'geometry', geom)
+		}
+
+	} # end if it loaded
+	# return the window id
+	return win;
+}
+
+###
+# launch dialog
+#  
+#
+#  PARAMETERS: Nothing
+#
+#  DESCRIPTION: MAIN Internal function to load and launch the following three dialogs:
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+# 
+function launch_dialog()
+{
+	#Re-read Config file for the menu items..
+
+    local win = load_dialog("Terms handling");
+    if (win <= 0) 
+	{
+        error("Could not open the panel.\n" . main::ERROR);
+        return;
+    }
+
+    populate_dialog(win);
+
+	update_buttons(win);
+
+   _xmldlg::processDialog(win, 'tdcp_dlg::window_notify')
+}
+
+###
+# Update Buttons
+#  
+#
+#  PARAMETERS:win
+#
+#  DESCRIPTION: Highlights and deactivates the buttond on the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:
+#
+# 
+function update_buttons(win)
+{
+
+}
+
+###
+# window_notify
+#  
+#
+#  PARAMETERS:
+#	win = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: Handles the windows notifications
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function window_notify(win, dlgitem, event, data, appdata)
+{
+	if (event == 'WINDOW_FOCUSED')
+	{
+
+	}
+}
+
+###
+# replace_single
+#  
+#
+#  PARAMETERS:
+#	term = the term to be found
+#
+#  DESCRIPTION: Finds all the terms in the body of the document and wraps then in <term></term>
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: John Morin
+#
+#  REVISIONS:None
+#
+# 
+function replace_single(term, dlgitem)
+{
+	# Remove strange apostrophe characters from terms
+	gsub("'","&apos;",term);
+
+	StartOfDocument;
+	
+	local parent_names;
+	local parent_names_arr[];
+	local parent_name;
+	local replace_count = 0;
+	local cs_status;
+	term = trim(term);
+	#response(CASE_SENSITIVE_STATUS);
+			if (dlgitem == "PartyOkButton" || dlgitem == "PartyApplyToAllButton")
+			{
+				if (PARTY_CASE_SENSITIVE_STATUS == 0)
+				{
+					cs_status = 0x0100|0x0040|0x0200|0x0008;
+				}
+				else
+				{
+					cs_status = 0x0100|0x0040|0x0200|0x0008|0x0002;
+				}
+			}
+			if (dlgitem == "DCOkButton" || dlgitem == "DCApplyToAllButton")
+			{
+				if (DC_CASE_SENSITIVE_STATUS == 0)
+				{
+					cs_status = 0x0100|0x0040|0x0200|0x0008;
+				}
+				else
+				{
+					cs_status = 0x0100|0x0040|0x0200|0x0008|0x0002;
+				}
+			}
+			if (dlgitem == "TermOkButton" || dlgitem == "TermApplyToAllButton")
+			{
+				if (CASE_SENSITIVE_STATUS == 0)
+				{
+					cs_status = 0x0100|0x0040|0x0200|0x0008;
+				}
+				else
+				{
+					cs_status = 0x0100|0x0040|0x0200|0x0008|0x0002;
+				}
+			}
+	
+	# response(dlgitem   . '    ' .term . '    ' . cs_status);
+	while (find(term, cs_status, "lnb-prec:text")==1)
+	{
+		
+		#response(oid_content(oid_caret(),2));
+		parent_names = context_string();
+		gsub('\)','',$parent_names);
+		gsub('\(','#',$parent_names);
+		split($parent_names,$parent_names_arr,"#");
+		#response($parent_names);
+		if ($parent_names_arr[count($parent_names_arr)] == "")
+		{
+			parent_name = $parent_names_arr[count($parent_names_arr)-1];
+		}
+		else
+		{
+			parent_name = $parent_names_arr[count($parent_names_arr)];
+		}
+		
+		if (oid_content(oid_caret(),2) == "<lnb-prec:party>")
+		{
+			# Do nothing
+		}
+		else if (oid_content(oid_caret(),2) == "<lnb-prec:term>")
+		{
+			# Do nothing		
+		}
+		else if (oid_content(oid_caret(),2) == "<lnb-prec:term class=&quot;referring&quot;>")
+		{
+			#response("Referring Term!");
+			# Do nothing		
+		}
+		else if (index($parent_names,"lnb-prec:inclusion")!=0)
+		{
+			# Do nothing
+		}
+		else if (oid_content(oid_caret(),2) == "<lnb-prec:mini-summary>")
+		{
+			#response("Mini Summary Term");
+			# Do nothing
+		}
+		else
+		{
+			# response("Success");
+		
+			if (dlgitem == "PartyOkButton" || dlgitem == "PartyApplyToAllButton")
+			{
+				if (oid_attr(oid_caret(),"class")=="referring")
+				{				
+				# Do nothing
+				}
+				else if (oid_attr(oid_caret(),"class")=="defining")
+				{
+				# Do nothing
+				}
+				else
+				{
+				catch(success = insert_tag("lnb-prec:party"),1);
+				}
+				if (success == 1)
+				{
+					replace_count = replace_count+1;
+				}
+			}
+			if (dlgitem == "DCOkButton" || dlgitem == "DCApplyToAllButton")
+			{
+				catch(success = insert_tag("lnb-prec:term"),1);
+				#response(oid_attr(oid_caret(),"class"));
+				if (oid_attr(oid_caret(),"class")=="referring")
+				{				
+				# Do nothing
+				}
+				else if (oid_attr(oid_caret(),"class")=="defining")
+				{
+				# Do nothing
+				}
+				else
+				{
+				catch(modify_attr("class","document-class"),1);				
+				}
+				
+				if (success == 1)
+				{
+					replace_count = replace_count+1;
+				}
+			}
+			if (dlgitem == "TermOkButton" || dlgitem == "TermApplyToAllButton")
+			{
+				if (oid_attr(oid_caret(),"class")=="referring")
+				{				
+				# Do nothing
+				}
+				else if (oid_attr(oid_caret(),"class")=="defining")
+				{
+				# Do nothing
+				}
+				else
+				{
+				catch(success = insert_tag("lnb-prec:term"),1);
+				}
+				if (success == 1)
+				{
+					replace_count = replace_count+1;
+				}
+			}
+		}
+	}
+	return($replace_count);
+}
+
+###
+# sort_terms
+#  
+#
+#  PARAMETERS:
+#	terms = array of all terms in the document
+#
+#  DESCRIPTION: Sorts all the terms in the array by length
+#
+#  RETURNS: array of all terms in the document sorted by length, longest first
+#
+#  AUTHOR: John Morin
+#
+#  REVISIONS:None
+#
+# 
+function sort_terms_length()
+{
+	local temp_arr[];
+	local len;
+	local str_len;
+	local pos;
+	local blanks;
+
+	while (count(temp_arr) < count(GLOBAL_TERM_ARR))
+	{	
+		len = 0;	
+		pos = 0;	
+
+		for (i=1;i<count(GLOBAL_TERM_ARR)+1;i++) 	
+		{	
+			str_len = (length(GLOBAL_TERM_ARR[i]));	
+			if (str_len > len)	
+			{	
+				len = str_len;	
+				pos = i;	
+			}	
+		}
+		temp_arr[count(temp_arr)+1] = GLOBAL_TERM_ARR[pos];
+		GLOBAL_TERM_ARR[pos] = "";
+	}	
+
+	for (i=1;i<count(temp_arr)+1;i++) 	
+	{	
+		GLOBAL_TERM_ARR[i] = temp_arr[i];	
+	}	
+
+}
+
+function sort_dc_length()
+{
+	local temp_arr[];
+	local len;
+	local str_len;
+	local pos;
+	local blanks;
+
+	while (count(temp_arr) < count(GLOBAL_DC_ARR))
+	{	
+		len = 0;	
+		pos = 0;	
+
+		for (i=1;i<count(GLOBAL_DC_ARR)+1;i++) 	
+		{	
+			str_len = (length(GLOBAL_DC_ARR[i]));	
+			if (str_len > len)	
+			{	
+				len = str_len;	
+				pos = i;	
+			}	
+		}
+		temp_arr[count(temp_arr)+1] = GLOBAL_DC_ARR[pos];
+		GLOBAL_DC_ARR[pos] = "";
+	}	
+
+	for (i=1;i<count(temp_arr)+1;i++) 	
+	{	
+		GLOBAL_DC_ARR[i] = temp_arr[i];	
+	}	
+
+}
+
+function sort_party_length()
+{
+	local temp_arr[];
+	local len;
+	local str_len;
+	local pos;
+	local blanks;
+
+	while (count(temp_arr) < count(GLOBAL_PARTY_ARR))
+	{	
+		len = 0;	
+		pos = 0;	
+
+		for (i=1;i<count(GLOBAL_PARTY_ARR)+1;i++) 	
+		{	
+			str_len = (length(GLOBAL_PARTY_ARR[i]));	
+			if (str_len > len)	
+			{	
+				len = str_len;	
+				pos = i;	
+			}	
+		}
+		temp_arr[count(temp_arr)+1] = GLOBAL_PARTY_ARR[pos];
+		GLOBAL_PARTY_ARR[pos] = "";
+	}	
+
+	for (i=1;i<count(temp_arr)+1;i++) 	
+	{	
+		GLOBAL_PARTY_ARR[i] = temp_arr[i];	
+	}	
+
+}
+
+
+
+function replace_terms_specialchars(terms_string)
+{
+
+	# Put the string back together again
+	local resultStr = $terms_string . " ";
+	# Remove double spaces
+	while (index(resultStr,"  ")!=0) {
+		gsub("  ",' ',$resultStr)
+	}
+	
+	# Change the character codes to the real characters
+	gsub("&#x2014\\;",'-',$resultStr)
+	gsub("&#x2018;","'",$resultStr)
+	gsub("&#x2019;","'",$resultStr)
+	gsub("&apos;","'",$resultStr)
+	# 08/10/2015 - J M £ character
+	gsub("&#xa3;","£",$resultStr) 
+	gsub("&#x2026;","...",$resultStr)
+	
+	return resultStr
+}

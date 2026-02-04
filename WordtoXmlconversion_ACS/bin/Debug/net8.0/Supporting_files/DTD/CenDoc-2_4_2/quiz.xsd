@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                    -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        quiz.xsd                                               -->
+<!--  DESCRIPTION:   Schemas for IMSQTI replacement                         -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+     ======================================================================
+                                 CHANGE HISTORY
+     ======================================================================
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3.3		02/01/2013		js
+	1. Added the attribute "suppress" with the element <cl:quiz>  [GPMS-140].
+
+	2.3.1		11/05/2012		js
+	1. Allowed cl:format-group in <cl:numbering>  [GPMS-121].
+
+	2.3		10/24/2012		js
+	1. Created the content model <cl:material-model> [GPMS-116].
+	2. Replaced 'type="cl:quiz-component-model"' into 'type="cl:material-model"' in element <cl:material> [GPMS-116].
+	3. Removed the element <cl:material> from <cl:quiz-content-group>.
+	4. Changed the occurrences of "choice" to 1-unboudded and add a reference to 
+	   element <cl:material> within a "choice" for the below models [GPMS-116]:
+		-quiz-model
+		-question-section-model
+		-multiple-choice-model
+		-true-false-model
+		-fill-in-blank-model
+		-matching-model
+		-short-answer-model
+		-essay-model
+		-logically-grouped-model
+	5. Updated the schema version to 2.3 [GPMS-117].
+
+	2.2		09/17/2012		mb
+	1. Created new model for <cl:fib-sub-item> with structure matching <cl:fib-item>. 
+	2.2		09/17/2012		js
+	1. Added <cl:fib-sub-item> child to <cl:fib-item>  [GPMS-103].
+	2. Updated the schema version to 2.2.
+	
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87].
+
+	2.0.1		03/14/2012		js
+	1. Added <cl:question-meta> as optional child of <cl:sub-item> [GPMS-64].
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+	
+	1.5.3.0		12/08/2011		js
+		1. Added <cl:rationale> element as an optional child to <cl:fib-item> [GPMS-8]
+	
+	1.5.3.0		10/28/2011		js
+		1. Element <cl:numbering> was changed to unbounded.
+				New “numbering-model” that has optional attributes was added and used for <cl:numbering>.  [RFC-195] 
+
+	1.5.3.0		08/30/2011		mb
+		2. Added <cl:answer> element as an optional child to <cl:essay-item>. [RFC-168]
+		1. Updated comments. 
+
+											js	
+	1.	Element quiz-content-group under question-section-model is changed as 'unbounded'
+
+	1.5.2       Version      	CenDoc Production   		 02/11/10	    	      wl
+
+	03/06/09 (v1.5)	
+		1) added the element auto-generate to mc-item-model
+
+	10/27/08  adjusted the complexContent fib-response-model to mixed="true"  
+
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<xsd:annotation>
+		<xsd:documentation>Quiz Schema - IMSQTI replacement.</xsd:documentation>
+	</xsd:annotation>
+	<!-- 
+	============================================================================   
+                    INCLUDES
+	============================================================================   
+	-->
+	<!--
+	============================================================================   
+                   COMMON  MODELS
+	============================================================================   
+	-->
+	<!--                  QUIZ  CONTENT   MODEL                              -->
+	<xsd:complexType name="quiz-component-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for textual components of the quiz.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    QUIZ  CONTENT  MODEL                              -->
+	<xsd:group name="quiz-content-group">
+		<xsd:annotation>
+			<xsd:documentation>Textual components that can be included in the quiz.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:objectives" minOccurs="0"/>
+			<xsd:element ref="cl:instructions" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:group>
+	<!--                    QUESTION  METADATA  MODEL                              -->
+	<xsd:complexType name="question-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Basic metadata elements that can be assigned at the question level.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:difficulty" minOccurs="0"/>
+			<xsd:element ref="cl:page-reference" minOccurs="0"/>
+			<xsd:element ref="cl:numbering" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                   QUESTION  METADATA                        -->
+	<xsd:element name="question-meta" type="cl:question-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Question-related metadata</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   QUIZ  METADATA   MODEL                     -->
+	<xsd:complexType name="quiz-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Basic metadata elements that can be assigned at the quiz or quiz sections level.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:question-meta-model">
+				<xsd:sequence>
+					<xsd:group ref="cl:title-group" minOccurs="0"/>
+					<xsd:element ref="cl:label" minOccurs="0"/>
+				</xsd:sequence>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                   QUIZ  METADATA                        -->
+	<xsd:element name="quiz-meta" type="cl:quiz-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Quiz-related metadata</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   PAGE REFERENCE                     -->
+	<xsd:element name="page-reference" type="cl:xref-model">
+		<xsd:annotation>
+			<xsd:documentation>Reference to the page(s) that cover material related to the quiz, quiz section or question.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    NUMBERING                            -->
+	<xsd:element name="numbering" type="cl:numbering-model">
+		<xsd:annotation>
+			<xsd:documentation>Numbering metadata.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               -->
+	<xsd:complexType name="numbering-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Optional numbering attributes:
+				role - "manual" for manual override or "style" for specific numbering style applied across items; 
+				target-node - XPath the node to which the style applies
+				start-value - when numbering must start with a specific value. 
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:format-mixed-group"/>
+		</xsd:choice>
+		<xsd:attribute name="role" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:enumeration value="manual"/>
+					<xsd:enumeration value="style"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="target-node" type="xsd:string" use="optional"/>
+		<xsd:attribute name="start-value" type="xsd:string" use="optional"/>
+	</xsd:complexType>
+	<!-- 
+	============================================================================   
+                   COMMON  COMPONENTS
+	============================================================================
+	-->
+	<!--                    OBJECTIVES                    -->
+	<xsd:element name="objectives" type="cl:quiz-component-model">
+		<xsd:annotation>
+			<xsd:documentation>The objective for the quiz or question section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    INSTRUCTION                    -->
+	<xsd:element name="instructions" type="cl:quiz-component-model">
+		<xsd:annotation>
+			<xsd:documentation>Description of how to attempt the questions.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    MATERIAL  MODEL                    -->
+	<xsd:complexType name="material-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for quiz, section or item material.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:excerpt" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    MATERIAL                    -->
+	<xsd:element name="material" type="cl:material-model">
+		<xsd:annotation>
+			<xsd:documentation>introductory material pertaining to a quiz or a section of questions.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    QUESTION                    -->
+	<xsd:element name="question" type="cl:quiz-component-model">
+		<xsd:annotation>
+			<xsd:documentation>Question stem text.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ANSWER                    -->
+	<xsd:element name="answer" type="cl:quiz-component-model">
+		<xsd:annotation>
+			<xsd:documentation>Correct answer to the question or sub-question.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    RATIONALE                    -->
+	<xsd:element name="rationale" type="cl:quiz-component-model">
+		<xsd:annotation>
+			<xsd:documentation>Rationale (or explanation) for the correct answer.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    FEEDBACK   MODEL                    -->
+	<xsd:complexType name="feedback-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a feedback element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:quiz-component-model">
+				<xsd:attribute name="feedback-type" type="xsd:string"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    FEEDBACK                    -->
+	<xsd:element name="feedback" type="cl:feedback-model">
+		<xsd:annotation>
+			<xsd:documentation>Feedback provided to the user.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CHOICE  MODEL                    -->
+	<xsd:complexType name="choice-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a multiple choice element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:quiz-component-model">
+				<xsd:sequence>
+					<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+					<xsd:element ref="cl:rationale" minOccurs="0"/>
+				</xsd:sequence>
+				<xsd:attribute name="correct" type="xsd:boolean"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                CHOICE                    -->
+	<xsd:element name="choice" type="cl:choice-model">
+		<xsd:annotation>
+			<xsd:documentation>One choice among (potentially) multiple options.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                RESPONSE   MODEL               -->
+	<xsd:complexType name="response-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for response.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:choice" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    RESPONSE                    -->
+	<xsd:element name="response" type="cl:response-model">
+		<xsd:annotation>
+			<xsd:documentation>Response set to TF or MC questions.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                CHOICE  ITEM  MODEL                    -->
+	<xsd:complexType name="choice-base-model">
+		<xsd:annotation>
+			<xsd:documentation>Base model for single choice item.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:choice"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:rationale" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    MATCH  ITEM   MODEL                 -->
+	<xsd:complexType name="match-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Model for single choice within a matchitem.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:choice-base-model">
+				<xsd:attribute name="match" type="xsd:string" use="required"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                     MATCH  ITEM                    -->
+	<xsd:element name="match-item" type="cl:match-item-model">
+		<xsd:annotation>
+			<xsd:documentation>One item (usually in a list) to match (usually another item in a seperate list).</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    MATCHING SET   MODEL                              -->
+	<xsd:complexType name="match-set-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for response.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:match-item" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    MATCHING QUESTION                    -->
+	<xsd:element name="match-question" type="cl:match-set-model">
+		<xsd:annotation>
+			<xsd:documentation>Match question.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    MATCHING  RESPONSE                    -->
+	<xsd:element name="match-response" type="cl:match-set-model">
+		<xsd:annotation>
+			<xsd:documentation>Match response.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   QUIZ
+	============================================================================  
+	-->
+	<!--                    QUIZ  MODEL                              -->
+	<xsd:complexType name="quiz-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for quiz.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:group ref="cl:quiz-content-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:question-section" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    QUIZ                               	-->
+	<xsd:element name="quiz" type="cl:quiz-model">
+		<xsd:annotation>
+			<xsd:documentation>Quiz wrapper for multiple question sections.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   QUESTION  SECTIONS
+	============================================================================   
+	-->
+	<!--                    QUESTION SECTION  MODEL                              -->
+	<xsd:complexType name="question-section-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for question section.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:quiz-content-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:essay-section" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:fill-in-blank-section" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:logically-grouped-section" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:matching-section" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:multiple-choice-section" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:short-answer-section" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:true-false-section" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    QUESTION  SECTION            -->
+	<xsd:element name="question-section" type="cl:question-section-model">
+		<xsd:annotation>
+			<xsd:documentation>The grouping of questions within a quiz.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                   MULTIPLE_CHOICE  QUESTIONS
+	============================================================================   
+	-->
+	<!--                   MULTIPLE CHOICE SECTION  MODEL                              -->
+	<xsd:complexType name="multiple-choice-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for multiple choice question section.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:group ref="cl:quiz-content-group" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:mc-item" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   MULTIPLE CHOICE SECTION                                -->
+	<xsd:element name="multiple-choice-section" type="cl:multiple-choice-model">
+		<xsd:annotation>
+			<xsd:documentation>Multiple choice questions section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   MULTIPLE CHOICE QUESTION  MODEL                              -->
+	<xsd:complexType name="mc-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for multiple choice question.
+			Structure (feedback and rationale are optional, all other components required):
+				<mc-item>
+					<question>?</question>
+					<response>
+						<choice>A</choice>
+						<feedback/>
+						<rationale/>
+						<choice correct="Yes">B</choice>
+						<feedback/>
+						<rationale/>
+						<choice>C</choice>
+						<feedback/>
+						<rationale/>
+					</response>
+					<feedback/>
+				</mc-item>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question"/>
+			<xsd:element ref="cl:response"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   MULTIPLE CHOICE  QUESTION                              -->
+	<xsd:element name="mc-item" type="cl:mc-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Multiple choice question.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   TRUE-FALSE  QUESTIONS
+	============================================================================   
+	-->
+	<!--                  TRUE-FALSE SECTION  MODEL                              -->
+	<xsd:complexType name="true-false-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for true-false question section.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:group ref="cl:quiz-content-group" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:tf-item" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   TRUE-FALSE  SECTION                                -->
+	<xsd:element name="true-false-section" type="cl:true-false-model">
+		<xsd:annotation>
+			<xsd:documentation>True-false questions section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   TRUE-FALSE QUESTION  MODEL                              -->
+	<xsd:complexType name="tf-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for true-false question.
+			Structure (feedback and rationale are optional, all other components required):
+				<tf-item>
+					<question>?</question>
+					<response>
+						<choice>True</choice>
+						<feedback/>
+						<rationale/>
+						<choice correct="true">False</choice>
+						<feedback/>
+						<rationale/>
+					</response>
+					<feedback/>
+				</tf-item>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question"/>
+			<xsd:element ref="cl:response"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:rationale" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  TRUE-FALSE QUESTION                              -->
+	<xsd:element name="tf-item" type="cl:tf-item-model">
+		<xsd:annotation>
+			<xsd:documentation>True-false question.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   FILL-IN-BLANK  QUESTIONS
+	============================================================================   
+	-->
+	<!--                  FIB SECTION  MODEL                              -->
+	<xsd:complexType name="fill-in-blank-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for fill-in-blank question section.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:group ref="cl:quiz-content-group" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:fib-item" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   FIB SECTION                                -->
+	<xsd:element name="fill-in-blank-section" type="cl:fill-in-blank-model">
+		<xsd:annotation>
+			<xsd:documentation>Fill-in-blank questions section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 FILL-IN-BLANK QUESTION  MODEL                              -->
+	<xsd:complexType name="fib-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for fib question.
+			Structure (feedback, rationale and fib-sub-item optional, all other components required):
+				<fib-item>
+					<question>
+						<para>  ...... <fib-response>_____</fib-response>  .... </para>
+					</question>
+					<feedback/>
+					<rationale/>
+					<fib-sub-item/>
+				</fib-item>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:rationale" minOccurs="0"/>
+			<xsd:element ref="cl:fib-sub-item" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  FILL-IN-BLANK QUESTION                              -->
+	<xsd:element name="fib-item" type="cl:fib-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Fill-in-blank item.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    FILL-IN-BLANK  RESPONSE   MODEL            -->
+	<xsd:complexType name="fib-response-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for fib response.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attribute name="length" type="xsd:positiveInteger"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                  FILL-IN-BLANK  RESPONSE                             -->
+	<xsd:element name="fib-response" type="cl:fib-response-model">
+		<xsd:annotation>
+			<xsd:documentation>FIB response that should be replaced by prompt.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SUB-FILL-IN-BLANK QUESTION                    -->
+	<xsd:element name="fib-sub-item" type="cl:sub-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Sub Fill-in-blank item.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 FILL-IN-BLANK SUB ITEM MODEL                          -->
+	<xsd:complexType name="fib-sub-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for separate sub-item in FIB question</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:rationale" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!-- 
+	============================================================================   
+                   MATCHING  QUESTIONS
+	============================================================================  
+	-->
+	<!--                  MATCHING SECTION  MODEL                              -->
+	<xsd:complexType name="matching-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for matching question section.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:group ref="cl:quiz-content-group" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:matching-item" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   MATCHING  SECTION                                -->
+	<xsd:element name="matching-section" type="cl:matching-model">
+		<xsd:annotation>
+			<xsd:documentation>Match questions section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 MATCHING QUESTION  MODEL                              -->
+	<xsd:complexType name="matching-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for matching question.
+			Structure (feedback and rationale are optional, all other components required):
+				<match-item>
+					<question>?</question>
+					<match-question>
+						<choice>A</choice>
+						<feedback/>
+						<rationale/>
+						<choice>B</choice>
+						<feedback/>
+						<rationale/>
+					</match-question>
+					<match-response>
+						<choice match="B">C</choice>
+						<feedback/>
+						<rationale/>
+						<choice match="A">D</choice>
+						<feedback/>
+						<rationale/>
+					</match-response>
+					<feedback/>
+				</match-item>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question"/>
+			<xsd:element ref="cl:match-question"/>
+			<xsd:element ref="cl:match-response"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  MATCHING QUESTION                              -->
+	<xsd:element name="matching-item" type="cl:matching-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Matching item.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   SHORT ANSWER  QUESTIONS
+	============================================================================  
+	-->
+	<!--                  SHORT ANSWER SECTION  MODEL                              -->
+	<xsd:complexType name="short-answer-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for short answer question section.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:group ref="cl:quiz-content-group" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:sa-item" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   SHORT ANSWER  SECTION                                -->
+	<xsd:element name="short-answer-section" type="cl:short-answer-model">
+		<xsd:annotation>
+			<xsd:documentation>Short answer questions section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   SHORT ANSWER  QUESTION  MODEL                              -->
+	<xsd:complexType name="sa-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for short answer question.
+			Short answer question containing simple question (feedback and rationale are optional, all other components required):
+				<sa-item>
+					<question>?</question>
+					<answer>...</answer>
+					<feedback/>
+					<rationale/>
+				</sa-item>
+			Short answer question containing sub-items (feedback and rationale are optional, all other components required):
+				<sa-item>
+					<sub-item>
+						<question>?</question>
+						<answer>...</answer>
+						<feedback/>
+						<rationale/>
+					</sub-item>
+					<sub-item>
+						<question>?</question>
+						<answer>...</answer>
+						<feedback/>
+						<rationale/>
+					</sub-item>
+				</sa-item>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question"/>
+			<xsd:choice>
+				<xsd:sequence>
+					<xsd:element ref="cl:answer" minOccurs="0"/>
+					<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+					<xsd:element ref="cl:rationale" minOccurs="0"/>
+				</xsd:sequence>
+				<xsd:element ref="cl:sub-item" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  SHORT ANSWER QUESTION                              -->
+	<xsd:element name="sa-item" type="cl:sa-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Short answer question.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   SHORT ANSWER  SUB-QUESTION  MODEL                              -->
+	<xsd:complexType name="sub-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for short answer sub-question.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question"/>
+			<xsd:element ref="cl:answer" minOccurs="0"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:rationale" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  SHORT ANSWER SUB-QUESTION                              -->
+	<xsd:element name="sub-item" type="cl:sub-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Short answer sub-question.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                   ESSAY  QUESTIONS
+	============================================================================   
+	-->
+	<!--                  ESSAY SECTION  MODEL                              -->
+	<xsd:complexType name="essay-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for essay question section.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:group ref="cl:quiz-content-group" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:essay-item" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   ESSAY SECTION                                -->
+	<xsd:element name="essay-section" type="cl:essay-model">
+		<xsd:annotation>
+			<xsd:documentation>Essay questions section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   ESSAY QUESTION  MODEL                              -->
+	<xsd:complexType name="essay-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for essay question.
+			Structure (feedback, rationale and answer are optional, question required):
+				<essay-item>
+					<question>?</question>
+					<answer>.....</answer>
+					<feedback/>
+					<rationale/>
+				</essay-item>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question"/>
+			<xsd:element ref="cl:answer" minOccurs="0"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:rationale" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  ESSAY QUESTION                              -->
+	<xsd:element name="essay-item" type="cl:essay-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Essay question.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                   LOGICALLY  GROUPED  QUESTIONS
+	============================================================================
+	-->
+	<!--       LOGICALLY GROUPED SECTION  MODEL                 -->
+	<xsd:complexType name="logically-grouped-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for logically-grouped question section.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:quiz-meta" minOccurs="0"/>
+			<xsd:group ref="cl:quiz-content-group" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:lg-question"/>
+				<xsd:element ref="cl:lg-item" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:material" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    LOGICALLY GROUPED   SECTION                                -->
+	<xsd:element name="logically-grouped-section" type="cl:logically-grouped-model">
+		<xsd:annotation>
+			<xsd:documentation>Logically grouped questions section.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                  LOGICALLY GROUPED  QUESTION  MODEL                              -->
+	<xsd:complexType name="lg-question-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for question occuring before logically-grouped items.
+			Structure (feedback and rationale are optional, all other components required):
+				<lg-question>
+					<match-response>
+						<choice>A</choice>
+						<choice>B</choice>
+					</match-response>
+				</lg-question>
+				<lg-item>
+					<question>?</question>
+					<answer>A</answer>
+					<feedback/>
+					<rationale/>
+				</lg-item>
+				<lg-item>
+					<question>?</question>
+					<answer>A</answer>
+					<feedback/>
+					<rationale/>
+				</lg-item>
+				<lg-item>
+					<question>?</question>
+					<answer>B</answer>
+					<feedback/>
+					<rationale/>
+				</lg-item>
+			</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:quiz-component-model">
+				<xsd:choice>
+					<xsd:element ref="cl:match-response" minOccurs="0"/>
+				</xsd:choice>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                  LOGICALLY GROUPED  QUESTION                               -->
+	<xsd:element name="lg-question" type="cl:lg-question-model">
+		<xsd:annotation>
+			<xsd:documentation>Question occuring before logically-grouped items.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                  LOGICALLY GROUPED  ITEM  MODEL                              -->
+	<xsd:complexType name="logically-grouped-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for one question from logical group.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:question-meta" minOccurs="0"/>
+			<xsd:element ref="cl:question" minOccurs="0"/>
+			<xsd:element ref="cl:answer" minOccurs="0"/>
+			<xsd:element ref="cl:feedback" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:rationale" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                   LOGICALLY GROUPED  ITEM                              -->
+	<xsd:element name="lg-item" type="cl:logically-grouped-item-model">
+		<xsd:annotation>
+			<xsd:documentation>Logically grouped item.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+-->
+</xsd:schema>

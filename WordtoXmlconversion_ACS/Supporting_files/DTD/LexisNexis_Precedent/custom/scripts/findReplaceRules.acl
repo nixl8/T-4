@@ -1,0 +1,732 @@
+#
+# findReplaceRules.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+package findReplaceRules
+
+# ---------------------------------------------------------------------
+# Function: convertDoubleQuoteToSingle
+#
+# Description:
+#	Converts Double quotes to Single Quotes
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function convertDoubleQuoteToSingle($searchString,$replaceString){
+	
+	
+
+	#Search from start of the document in forward direction
+	#Replace Opening double quote only when it is preceeded by blank or single clsing quote or double closing quote.
+	
+	goto_oid(oid_first())
+	$lastQuote = ""
+	$selectedText = ""
+	
+	while(find("[‘“’”]",0x0004|0x0100|0x0040|0x0200|0x0008)){
+		$selectedText = selection_markup(current_doc(),0x100)
+		mark begin 		
+		forward_char(1)
+		mark end
+		$aposSelectedText = selection_markup(current_doc(),0x100)
+		if($aposSelectedText == "\’s" || $aposSelectedText == "&#x2019;s"){
+			clear_mark
+			forward_char(1)
+		}else{
+		 if($selectedText == "\“" || $selectedText == "&#x201c;" )
+			{
+				if($lastQuote == "" || $lastQuote == "&#x2019;" || $lastQuote == "\’" || $lastQuote == "\”" || $lastQuote == "&#x201d;" ) {	
+					forward_char(-2)
+					replace("\“","\‘",0x0100);	
+				}
+			}		
+			$lastQuote = $selectedText;
+			clear_mark
+			forward_char(1)
+		}	
+	}
+	
+	#Search from end of the document in reverse direction
+	#Replace Opening double quote only when it is preceeded by blank or single clsing quote or double closing quote.
+	goto_oid(oid_root(),-1)
+	$lastQuote = ""
+	while(find("[‘“’”]",0x0004|0x0100|0x0040|0x0200|0x0001|0x0008)){
+		$selectedText = selection_markup(current_doc(),0x100)
+		mark begin 	;		
+		forward_char(2);		
+		mark end;
+		$aposSelectedText = selection_markup(current_doc(),0x100)
+		if($aposSelectedText == "\’s" || $aposSelectedText == "&#x2019;s"){
+			clear_mark
+			forward_char(-2)			
+		}else{
+			if( $selectedText == "\”" || $selectedText == "&#x201d;" )
+			{	
+				if($lastQuote == "" || $lastQuote == "&#x2018;" || $lastQuote == "\‘" || $lastQuote == "\“" || $lastQuote == "&#x201c;"){	
+					forward_char(-2)
+					replace("\”","\’",0x0100);				
+				}
+			}		
+			$lastQuote = $selectedText;
+			clear_mark
+			forward_char(-2)			
+		}
+	}
+
+}
+
+# ---------------------------------------------------------------------
+# Function: convertSingleQuoteToDouble
+#
+# Description:
+#	Converts Single Quotes to Double
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function convertSingleQuoteToDouble($searchString,$replaceString)
+{
+		
+	goto_oid(oid_first())
+	while(find("[‘“][^‘“’”]+[‘][^‘“’”]+[’][^‘“’”]+[’”]",0x004|0x0400)==1){
+		local p1
+		oid = selection_start(p1)
+		pos = oid_caret_pos(oid)
+		goto_oid(oid,pos)
+		forward_char(-1)
+		replace("\’","\”",0x0001|0x0100)
+		replace("\‘","\“",0x0001|0x0100)
+	}
+	
+}
+
+# ---------------------------------------------------------------------
+# Function: convertStraightQuoteToSmart
+#
+# Description:
+#	convert Straight quotes to Smart quotes
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function convertStraightQuoteToSmart($searchString,$replaceString){
+	
+	#Opening Single Quotes at start of sentence/para
+	goto_oid(oid_first())
+    while(find("'",0x0100|0x0040)){
+		clear_mark
+		$currentOID = oid_current_tag();
+		forward_char(-2)
+		$newOID = oid_current_tag();
+		if($currentOID != $newOID){
+			forward_char(-1)
+			replace("'","‘")
+		}else{
+			forward_char(2)	
+		}
+				
+	}
+	
+	#Opening Closing Quotes at start of sentence/para
+	goto_oid(oid_first())
+	while(find("\"",0x0100|0x0040)){
+		clear_mark
+		$currentOID = oid_current_tag();
+		forward_char(-2)
+		$newOID = oid_current_tag();		
+		if($currentOID != $newOID){
+			forward_char(-1)
+			replace("\"","“")			
+		}else{
+			forward_char(2)	
+		}	
+	}
+	
+	#Closing Single quotes at end of sentence/para
+	goto_oid(oid_first())
+    while(find("'",0x0100|0x0040)){
+		clear_mark
+		$currentOID = oid_current_tag();
+		forward_char(2)
+		$newOID = oid_current_tag();
+		if($currentOID != $newOID){
+			forward_char(1)
+			replace("'","’",0x0001)
+		}else{
+			forward_char(-2)	
+		}
+				
+	}
+	
+	#Closing Double quotes at end of sentence/para
+	goto_oid(oid_first())
+	while(find("\"",0x0100|0x0040)){
+		clear_mark
+		$currentOID = oid_current_tag();
+		forward_char(2)
+		$newOID = oid_current_tag();		
+		if($currentOID != $newOID){
+			forward_char(1)
+			replace("\"","”",0x0001)			
+		}else{
+			forward_char(-2)	
+		}	
+	}
+	
+	
+	
+	goto_oid(oid_first())
+    #Opening Single Quote
+    replace("[ ]['][ ]","#‘#",0x0004|0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(",'",",‘",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(".'",".‘",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("!'","!‘",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(":'",":‘",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(";'",";‘",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(" '"," ‘",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("-'","-‘",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("—'","—‘",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("“'","“‘",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("‘'","‘‘",0x2000|0x0100)
+    
+    #Opening Double Quote
+    goto_oid(oid_first())
+    replace("[ ][\"][ ]","#“#",0x0004|0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(",\"",",“",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(".\"",".“",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("!\"","!“",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(":\"",":“",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(";\"",";“",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace(" \""," “",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("-\"","-“",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("—\"","—“",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("“\"","““",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("‘\"","‘“",0x2000|0x0100)
+ 	
+    #Closing Single Quote			
+    goto_oid(oid_first())
+    replace("',","’,",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("'.","’.",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("'!","’!",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("':","’:",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("';","’;",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("' ","’ ",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("'-","’-",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("'—","’—",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("'s","’s",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("'’","’’",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("'”","’”",0x2000|0x0100)
+	
+	goto_oid(oid_first())
+    replace("#‘#"," ' ",0x2000|0x0100)
+	
+    #Closing Double Quote
+    goto_oid(oid_first())
+    replace("\",","”,",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("\".","”.",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("\"!","”!",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("\":","”:",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("\";","”;",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("\" ","” ",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("\"-","”-",0x2000|0x0100)
+    goto_oid(oid_first())
+    replace("\"—","”—",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("\"”","””",0x2000|0x0100)
+	goto_oid(oid_first())
+    replace("\"’","”’",0x2000|0x0100)
+    goto_oid(oid_first())
+	replace("#“#"," \" ",0x2000|0x0100)
+
+	
+}
+
+
+# ---------------------------------------------------------------------
+# Function: replaceDoubleSpace
+#
+# Description:
+#	Replaces double spaces in document with single spaces
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function replaceDoubleSpace($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0004|0x2000|0xb32)
+	
+}
+
+# ---------------------------------------------------------------------
+# Function: removeSpaceBeforeFullStop
+#
+# Description:
+#	Removes Space Before Full Stop
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeSpaceBeforeFullStop($searchString,$replaceString)
+{
+		
+	
+	goto_oid(oid_first())
+    replace("...","###",0x2000|0x0100)
+
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0004|0x2000|0x0100)
+	
+	goto_oid(oid_first())
+	replace("###","...",0x2000|0x0100)
+
+}
+
+# ---------------------------------------------------------------------
+# Function: removeSpaceBeforeComma
+#
+# Description:
+#	Removes Space Before comma
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeSpaceBeforeComma($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0004|0x2000)
+}
+
+# ---------------------------------------------------------------------
+# Function: removeSpaceBeforeSemicolon
+#
+# Description:
+#	Removes Space Before Semicolon
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeSpaceBeforeSemicolon($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0004|0x2000)
+}
+
+# ---------------------------------------------------------------------
+# Function: removeSpaceBeforeColon
+#
+# Description:
+#	Remove Space Before Colon
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeSpaceBeforeColon($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0004|0x2000)
+}
+
+# ---------------------------------------------------------------------
+# Function: removeSpaceAfterOpeningBracket
+#
+# Description:
+#	Remove Space after Opening Bracket
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeSpaceAfterOpeningBracket($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	
+	while(find("( ",0x0400)){
+		replace(" ","",0x0004|0x0001)
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: removeSpaceBeforeClosingBracket
+#
+# Description:
+#	Remove Space before Closing Bracket
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeSpaceBeforeClosingBracket($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0004|0x2000)
+}
+
+# ---------------------------------------------------------------------
+# Function: spaceAfterOPeningQuote
+#
+# Description:
+#	Space after opening quote mark
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function spaceAfterOPeningQuote($searchString,$replaceString)
+{
+	
+	set entityinputconvert=on
+	set entityoutputconvert=on
+	set writenonasciichar=entref
+	
+	goto_oid(oid_first())
+	while(find("‘ ",0x0400)){
+		replace(" ","",0x0004|0x0001)
+	}
+	
+	goto_oid(oid_first())
+	while(find("“ ",0x0400)){
+		replace(" ","",0x0004|0x0001)
+	}
+		
+}
+
+# ---------------------------------------------------------------------
+# Function: spaceBeforeClosingQuote
+#
+# Description:
+#	Space before Closing Quote
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function spaceBeforeClosingQuote($searchString,$replaceString)
+{
+	
+	
+	set entityinputconvert=on
+	set entityoutputconvert=on
+	set writenonasciichar=char
+	goto_oid(oid_first())
+	replace("[ ]+’","’",0x0004|0x2000)
+	replace("[ ]+”","”",0x0004|0x2000)
+	
+}
+
+# ---------------------------------------------------------------------
+# Function: replaceHyphenToEnDashInNumbers
+#
+# Description:
+#	Replace Hyphen between range of numbers with En-dash
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function replaceHyphenToEnDashInNumbers($searchString,$replaceString)
+{
+	set entityinputconvert=on
+	set entityoutputconvert=on
+	set writenonasciichar=char
+	goto_oid(oid_first())
+	while(find("[0-9*]-[0-9*]",0x0004|0x0100)==1){
+		replace("-","–",0x4000|0x0100)
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: replaceEmDashWithEnDash
+#
+# Description:
+#	Replace Em dash between range of numbers with En-dash
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function replaceEmDashWithEnDash($searchString,$replaceString)
+{
+	set entityinputconvert=on
+	set entityoutputconvert=on
+	set writenonasciichar=char
+	goto_oid(oid_first())
+	while(find("[0-9*]—[0-9*]",0x0004|0x0100)==1){
+		replace("—","–",0x4000|0x0100)
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: replaceCountyCourt
+#
+# Description:
+#	Replace county court to County Court
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function replaceCountyCourt($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0002|0x0100|0x2000|0x0004|0x0010)
+}
+
+# ---------------------------------------------------------------------
+# Function: replaceMagistratesCourt
+#
+# Description:
+#	Replace magistates court with magistrates’ court
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function replaceMagistratesCourt($searchString,$replaceString)
+{
+	set entityinputconvert=on
+	set entityoutputconvert=on
+	set writenonasciichar=char
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0002|0x0100|0x2000|0x0010)
+}
+
+# ---------------------------------------------------------------------
+# Function: replaceEg
+#
+# Description:
+#	Replace e.g. with Eg
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function replaceEg($searchString,$replaceString)
+{
+	set entityinputconvert=on
+	set entityoutputconvert=on
+	set writenonasciichar=char
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0002|0x0100|0x2000|0x0010)	
+}
+
+# ---------------------------------------------------------------------
+# Function: replaceIe
+#
+# Description:
+#	Replace i.e. with Ie
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function replaceIe($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0002|0x0100|0x2000|0x0010)
+}
+
+# ---------------------------------------------------------------------
+# Function: replaceMemberState
+#
+# Description:
+#	Replace member state with Member State (exception member states)
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function replaceMemberState($searchString,$replaceString)
+{
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0002|0x0100|0x2000|0x0010|0x0008)
+	
+}
+
+# ---------------------------------------------------------------------
+# Function: removeHttp
+#
+# Description:
+#	Remove http:// within the document even from the tags
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeHttp($searchString,$replaceString)
+{
+	
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x0002|0x0100|0x2000|0x0008)
+	for (o = oid_first(); o != oid_last(); o = oid_forward(o)) {
+        if($o != oid_null()){
+            local attrList[]
+            oid_attr_list(o, $attrList)
+            for ($attrName in $attrList) {
+                $attrValue = $attrList[$attrName]; 
+                $isNameSpace= match($attrName,"xmlns") || match($attrValue,"namespace")
+                $isHttp=match($attrValue,"http://")
+                if($isNameSpace == 0 && $isHttp != 0){
+                    gsub("http://", "", $attrValue, $newAttrValue)
+                    oid_modify_attr($o, $attrName, $newAttrValue)
+                }
+            }
+        }                              
+    }
+}
+
+# ---------------------------------------------------------------------
+# Function: removeFullStop
+#
+# Description:
+#	Replace Double full stop with Single full stop (exception ellipses)
+#	
+#
+# Parameters:
+#	searchString, replaceString
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function removeFullStop($searchString,$replaceString)
+{
+	
+	goto_oid(oid_first())
+    replace("...","###",0x2000|0x0100)
+	
+	
+	goto_oid(oid_first())
+	replace($searchString,$replaceString,0x2000|0x0100)
+	
+	
+	goto_oid(oid_first())
+	replace("###","...",0x2000|0x0100)
+	
+}

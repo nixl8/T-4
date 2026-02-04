@@ -1,0 +1,135 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Ditto</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;ditto&gt;</h1>
+         <h1 class="elementname">Ditto</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Indicates that information should be assumed from the referenced citation</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para"><span class="elementtag">&lt;ditto&gt;</span> can only replace an element if the one preceding it in the order has been replaced
+            as well. For example, if <a href="n-pae0.html"><span class="elementtag">&lt;source&gt;</span></a> is present, then <a href="n-aku0.html"><span class="elementtag">&lt;ditto&gt;</span></a> cannot be used in place of <a href="n-hk60.html"><span class="elementtag">&lt;year&gt;</span></a>.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         <p class="para">Validations require that <a href="n-4ay0.html"><span class="attrtag">replaces-tag</span></a> is set to one of the defined values for every <span class="elementtag">&lt;ditto&gt;</span> element. Validations require that the <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a> element containing <span class="elementtag">&lt;ditto&gt;</span> elements has the <a href="n-fxi0.html"><span class="attrtag">parent-citation</span></a> attribute set.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Empty</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-4ay0.html"><span class="attrtag">replaces-tag</span></a> <a href="n-4ay0.html"><span class="attrname">Replaces Tag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT ditto EMPTY &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">This is an EMPTY element</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a> <a href="n-y820.html"><span class="elementname">ACS Strict Journal Reference - Titles</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.accounts.5b00214&lt;/doi&gt;
+&lt;document-title&gt;How Does Water Wet a Surface?&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+...
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions open-access="no"&gt;...&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;...&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;
+&lt;notes id="notes-1" notes-type="conflict-of-interest"&gt;&lt;p&gt;The authors
+declare no competing financial interest.&lt;/p&gt;&lt;/notes&gt;
+...
+&lt;ref-list auto-number="yes" auto-numbering-enabled="on"&gt;
+&lt;ref id="ref1"&gt;
+&lt;acs-titles id="ref1cit1"&gt;&lt;label&gt;a&lt;/label&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Andersen&lt;/surname&gt;&lt;initials&gt;S. M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Lundt&lt;/surname&gt;&lt;initials&gt;I.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Marcussen&lt;/surname&gt;&lt;initials&gt;J.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Yu&lt;/surname&gt;&lt;initials&gt;S.&lt;/initials&gt;&lt;/acs-cite-author&gt;&lt;etal/&gt;
+&lt;article-title&gt;1,5-Anhydro-d-fructose; a versatile chiral building block: Biochemistry 
+and chemistry&lt;/article-title&gt;&lt;source&gt;Carbohydr. Res.&lt;/source&gt;&lt;year&gt;2002&lt;/year&gt;
+&lt;volume&gt;337&lt;/volume&gt;&lt;fpage&gt;873&lt;/fpage&gt;&lt;lpage&gt;890&lt;/lpage&gt;
+&lt;/acs-titles&gt;
+&lt;acs-titles id="ref1cit2"&gt;&lt;label&gt;b&lt;/label&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Sandersen&lt;/surname&gt;&lt;initials&gt;T. N.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Bundt&lt;/surname&gt;&lt;initials&gt;J.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Marcus&lt;/surname&gt;&lt;initials&gt;K.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;We&lt;/surname&gt;&lt;initials&gt;T.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;1,5-Anhydro-l-fructose; a unversatile chiral building unblock: 
+Biochemistry&lt;/article-title&gt;&lt;source&gt;Carbohydr. Res.&lt;/source&gt;&lt;year&gt;2001&lt;/year&gt;
+&lt;volume&gt;1037&lt;/volume&gt;&lt;fpage&gt;8730&lt;/fpage&gt;&lt;lpage&gt;8900&lt;/lpage&gt;
+&lt;/acs-titles&gt;
+&lt;acs-titles id="ref1cit3" parent-citation="ref1cit2"&gt;&lt;label&gt;c&lt;/label&gt;
+<strong><span class="focus">&lt;ditto replaces-tag="acs-cite-author"&gt;&lt;/ditto&gt;</span></strong><strong><span class="focus">&lt;ditto replaces-tag="source"&gt;
+&lt;/ditto&gt;</span></strong>&lt;year&gt;2002&lt;/year&gt;&lt;volume&gt;1038&lt;/volume&gt;&lt;fpage&gt;1023&lt;/fpage&gt;&lt;lpage&gt;1032&lt;/lpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+
+&lt;ref id="ref2"&gt;
+&lt;acs-titles id="cit2"&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Cabrera-Sanfelix&lt;/surname&gt;&lt;initials&gt;P.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Sanchez-Portal&lt;/surname&gt;&lt;initials&gt;D.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Mugarza&lt;/surname&gt;&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Shimizu&lt;/surname&gt;&lt;initials&gt;T. K.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Salmeron&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Arnau&lt;/surname&gt;&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Water Adsorption on O(2 &amp;#xd7; 2)/Ru(0001): STM Experiments and 
+First-Principles Calculations&lt;/article-title&gt;&lt;source&gt;Phys. Rev. B: Condens. Matter 
+Mater. Phys.&lt;/source&gt;&lt;year&gt;2007&lt;/year&gt;&lt;volume&gt;76&lt;/volume&gt;&lt;fpage&gt;205438&lt;/fpage&gt;
+&lt;doi added-from="ae-tool" suppress-in-print="yes"&gt;10.1103/PhysRevB.76.205438&lt;/doi&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+...
+&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

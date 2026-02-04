@@ -1,0 +1,4 @@
+# this file is no longer in use by mathflow;
+# its contents have been moved to <custom>/init/mathml_init.acl
+# 10/20/2003, Eduardo Tabacman, eduardot@dessci.com
+package mathml;

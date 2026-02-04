@@ -1,0 +1,80 @@
+#** for v6.0 M020
+
+package _mf_comp_dvi;
+require comp_dvi;
+
+function mathml::preprocessor() {};
+
+# ---------------------------------------------------------------------
+# Function:	comp_dvi :: preprocess_cb
+# 
+# Purpose:	Called from 'compose :: compose_for_type' just before
+#		the composition content pipeline is created.
+# 
+# Parameters:	doc:		document being composed
+#		params:		parameter overrides for pipeline
+#		interactive:	non-zero if we were called from the GUI
+# 
+# Result:	-2:	error, message has been supplied
+#		1:	success, keep composing
+# ---------------------------------------------------------------------
+function comp_dvi::preprocess_cb( doc, params[], interactive ) {
+  # If we're composing with E3, fail if the server isn't of a type
+  # that we, the client, can work with
+  local e3Composition   = params[ "compose.e3Composition" ];
+
+  # E.Tabacman, eduardot@dessci.com, 2009/05/06
+  # (from tallen@oberontech.com 04 MAR 2009)
+  # Added call to replace graphics before creating DVI file
+  # to support PE Tie.
+  mathml::preprocessor( doc, params );
+  
+  if ( !e3Composition ) {
+
+    # Exit if no print composer license.
+    if ( catch( init_feature( _feature::FEATURE_PRINTPUBLISHING ), 1 ) ) {
+      compose::set_errmessage( main::ERROR, interactive );
+      return -2;
+    }
+
+    return 1;
+  }
+
+  # compose_for_type has already checked that we have compconfig
+  # data describing the E3 server.
+
+  # Exit if client and server can't work together
+  local rc = compconfig::checkCrossPlatform();
+
+  if ( rc != "ok" ) {
+    compose::set_errmessage( rc, interactive );
+    return -2;
+  }
+
+  # Exit if doctype not defined on E3 server
+  rc = compconfig::checkDoctypeInstalled( doc );
+
+  if ( rc != "ok" ) {
+    compose::set_errmessage( rc, interactive );
+    return -2;
+  }
+
+  # Exit if no composer (.ccf) file defined
+  rc = compconfig::checkComposerInstalled( doc, "pdf" );
+
+  if ( rc != "ok" ) {
+    compose::set_errmessage( rc, interactive );
+    return -2;
+  }
+
+  # Exit if this doctype has no stylesheets defined for printed output
+  rc = compconfig::checkStylesheetInstalled( doc, "print" );
+
+  if ( rc != "ok" ) {
+    compose::set_errmessage( rc, interactive );
+    return -2;
+  }
+
+  return 1;
+}
+

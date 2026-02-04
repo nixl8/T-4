@@ -1,0 +1,89 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Attribute: Processing Relationship Type</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="attrtag">processing-relationship-type</h1>
+         <h1 class="attrname">Processing Relationship Type</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Describes the processing relationship between this document and another document</p>
+      </div>
+      <div class="attrvalueinfo">
+         <h2 class="header">Attribute Values</h2>
+         <div class="attrvalues">
+            <h4 class="header"><span class="headerlabel">In Element</span></h4>
+            <h5 class="heading"><a href="n-c3t0.html"><span class="elementtag">&lt;processing-relationship&gt;</span></a> <a href="n-c3t0.html"><span class="elementname">Processing Relationship</span></a></h5>
+            <table class="attrtable">
+               <tr>
+                  <th class="attrvalue">Value</th>
+                  <th class="attrmeaning">Meaning</th>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">after</td>
+                  <td class="attrmeaning">This document must be published in an issue that is published after the issue in which
+                     the
+                     related document is published.</td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">back-to-back</td>
+                  <td class="attrmeaning">Companion documents which must be published back to back, and where sequence does
+                     not
+                     matter (If sequence matters, the document that must appear second will have a "<tt>sequenced-after</tt>" value.)</td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">before</td>
+                  <td class="attrmeaning">This document must be published in an issue that is published before the issue in
+                     which the
+                     related document is published.</td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">cross-posted-in</td>
+                  <td class="attrmeaning">For a document (such as a news article) published in multiple journals, points to
+                     the other
+                     publications of the document</td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">news-feature</td>
+                  <td class="attrmeaning">This news article must be published with that feature, and vice versa.</td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">re-purposed-from</td>
+                  <td class="attrmeaning">Document this one is re-purposed from, typically for news articles that are re-written
+                     to
+                     appear in another journal. This would point from the revised document to the original.
+                     </td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">same-issue</td>
+                  <td class="attrmeaning">This document must be published in the same issue but not necessarily back to back
+                     with
+                     another. </td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">sequenced-after</td>
+                  <td class="attrmeaning">This document must be published, in the same issue, immediately following the document
+                     being pointed to. Strings of documents that must be published in sequence can be built
+                     by identify
+                     the previous document in the sequence in each document to be sequenced. </td>
+               </tr>
+               <tr>
+                  <td class="attrrestrict" colspan="2"><b>Restriction: </b>This attribute must be specified if the element is used.</td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

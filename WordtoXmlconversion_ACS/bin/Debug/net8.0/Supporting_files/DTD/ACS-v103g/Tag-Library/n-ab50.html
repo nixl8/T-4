@@ -1,0 +1,244 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Contributor Group</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;contrib-group&gt;</h1>
+         <h1 class="elementname">Contributor Group</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Wrapper element for information concerning a grouping of contributors</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Must contain at least one contributor. Note See Doc level validation for all authors.</p>
+         
+         <p class="para">Delivery: Not currently validated at conversion</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">
+            
+            <h3>Punctuation within and between author names, including between multiple CAF
+               symbols:</h3>
+            <br class="linebrk"> 
+            <strong>Example XML:</strong><br class="linebrk"> 
+            <br class="linebrk">  &lt;document-title&gt;Rheological Characterization of Polysaccharide-Poly(ethylene glycol)
+            Star Copolymer Hydrogels&lt;/document-title&gt;<br class="linebrk">  &lt;contrib-group&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;contrib aff-type="academic"&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt;&lt;given-names&gt;Nori&lt;/given-names&gt;
+            &lt;surname&gt;Yamaguchi&lt;/surname&gt;&lt;/name&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;xref rid="<font style="BACKGROUND-COLOR: FF55FF">afn1</font>"/&gt;&lt;/contrib&gt;<br class="linebrk">  &nbsp;&nbsp;&nbsp;&nbsp;&lt;contrib
+            aff-type="academic"&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt;&lt;given-names&gt;Byeong-Seok&lt;/given-names&gt;
+            &lt;surname&gt;Chae&lt;/surname&gt;&lt;/name&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;xref rid="<font style="BACKGROUND-COLOR: FF55FF">afn2</font>"/&gt;&lt;/contrib&gt;<br class="linebrk">  &nbsp;&nbsp;&nbsp;&nbsp;&lt;contrib id="<font style="BACKGROUND-COLOR: FF55FF">ath-03</font>"&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt;&lt;given-names&gt;Kristi L.&lt;/given-names&gt;
+            &lt;surname&gt;Kiick&lt;/surname&gt;&lt;/name&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;xref rid="<font style="BACKGROUND-COLOR: FF55FF">ath-03</font>"&gt;*&lt;/xref&gt;&lt;xref rid="<font style="BACKGROUND-COLOR: FF55FF">afn1</font>"/&gt;&lt;xref rid="<font style="BACKGROUND-COLOR: FF55FF">afn3</font>"/&gt;&lt;/contrib&gt;<br class="linebrk">  &nbsp;&nbsp;&nbsp;&nbsp;&lt;contrib aff-type="academic"
+            corresponding="yes"&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;name&gt;&lt;given-names&gt;Eric M.&lt;/given-names&gt;
+            &lt;surname&gt;Furst&lt;/surname&gt;&lt;/name&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;xref rid="<font style="BACKGROUND-COLOR: FF55FF">correspaddr</font>"/&gt;&lt;xref rid="<font style="BACKGROUND-COLOR: FF55FF">afn2</font>"/&gt;&lt;/contrib&gt;<br class="linebrk"> <br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;aff id="<font style="BACKGROUND-COLOR: FF55FF">afn1</font>"&gt;&lt;label&gt;<font style="BACKGROUND-COLOR: FFFF00">&amp;#2021;</font>&lt;/label&gt;&lt;organization&gt;&lt;institute&gt;Delaware Biotechnology Institute&lt;/institute&gt;&lt;/organization&gt;...&lt;/aff&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;aff id="<font style="BACKGROUND-COLOR: FF55FF">afn2</font>"&gt;&lt;label&gt;<font style="BACKGROUND-COLOR: FFFF00">&amp;sect;</font>&lt;/label&gt;&lt;organization&gt;&lt;department&gt;Department of Chemical Engineering&lt;/department&gt;,...&lt;/organization&gt;...<br class="linebrk">  &lt;/aff&gt;<br class="linebrk"> 
+            &lt;/contrib-group&gt;<br class="linebrk">  &lt;author-notes&gt;<br class="linebrk">  &nbsp;&nbsp;&nbsp;&nbsp;&lt;corresp
+            id="<font style="BACKGROUND-COLOR: FF55FF">correspaddr</font>"&gt;&lt;label&gt;<font style="BACKGROUND-COLOR: FFFF00">*</font>&lt;/label&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font style="BACKGROUND-COLOR: FFFF00">Tel.:
+               </font>&lt;phone&gt;(302) 831-0102&lt;/phone&gt;<font style="BACKGROUND-COLOR: FFFF00">.</font><br class="linebrk">  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font style="BACKGROUND-COLOR: FFFF00">Fax: </font>&lt;fax&gt;(302) 831-1048&lt;/fax&gt;<font style="BACKGROUND-COLOR: FFFF00">.</font><br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font style="BACKGROUND-COLOR: FFFF00">E-mail:
+               </font>&lt;email&gt;furst@che.udel.edu&lt;/email&gt;<font style="BACKGROUND-COLOR: FFFF00">.</font><br class="linebrk">  &nbsp;&nbsp;&nbsp;&nbsp;&lt;/corresp&gt;<br class="linebrk"> 
+            &lt;/author-notes&gt;<br class="linebrk"> ...
+            <br class="linebrk"> 
+            <br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;notes id="<font style="BACKGROUND-COLOR: FF55FF">afn3</font>" notes-type="author-present-addresses"&gt;&lt;label&gt;<font style="BACKGROUND-COLOR: FFFF00">&amp;#2020;</font>&lt;/label&gt;
+            <p xmlns:mtl="http://www.mulberrytech.com/taglib" xmlns:xsd="http://www.w3.org/2000/10/XMLSchema">Harvard University...</p>&lt;/notes&gt;<br class="linebrk">  
+            <br class="linebrk"> 
+            <br class="linebrk"> 
+            <strong>Example Rendered:</strong><br class="linebrk"> 
+            <br class="linebrk">  Rheological Characterization of Polysaccharide-Poly(ethylene glycol) Star Copolymer
+            Hydrogels<br class="linebrk"> 
+            <br class="linebrk">  Nori<font style="BACKGROUND-COLOR: 55FFFF"> </font>Yamaguchi<font style="BACKGROUND-COLOR: 55FFFF">,</font><font style="BACKGROUND-COLOR: 55FF55">†</font><font style="BACKGROUND-COLOR: 55FFFF"> </font>Byeong-Seok<font style="BACKGROUND-COLOR: 55FFFF"> </font>Chae<font style="BACKGROUND-COLOR: 55FFFF">,</font><font style="BACKGROUND-COLOR: 55FF55">§</font><font style="BACKGROUND-COLOR: 55FFFF"> </font>Kristi L.<font style="BACKGROUND-COLOR: 55FFFF"> </font>Kiick<font style="BACKGROUND-COLOR: 55FFFF">,</font><font style="BACKGROUND-COLOR: 55FF55">*</font><font style="BACKGROUND-COLOR: 55FFFF">,</font><font style="BACKGROUND-COLOR: 55FF55">†</font><font style="BACKGROUND-COLOR: 55FFFF">,</font><font style="BACKGROUND-COLOR: 55FF55">‡</font><font style="BACKGROUND-COLOR: 55FFFF"> and </font>Eric M.<font style="BACKGROUND-COLOR: 55FFFF"> </font>Furst<font style="BACKGROUND-COLOR: 55FF55">*</font><font style="BACKGROUND-COLOR: 55FFFF">,</font><font style="BACKGROUND-COLOR: 55FF55">§</font><br class="linebrk"> 
+            <br class="linebrk"> 
+            <font style="BACKGROUND-COLOR: FFFF00">†</font>Delaware Biotechnology Institute...<br class="linebrk"> 
+            <font style="BACKGROUND-COLOR: FFFF00">§</font>Department of Chemical Engineering, ...<br class="linebrk"> 
+            <br class="linebrk"> 
+            <font style="BACKGROUND-COLOR: 55FF55">Corresponding Author</font>
+            <font style="BACKGROUND-COLOR: FFFF00">*Tel.: </font>(302)
+            831-0102<font style="BACKGROUND-COLOR: FFFF00">. Fax: </font>(302) 831-1048<font style="BACKGROUND-COLOR: FFFF00">. E-mail: </font>furst@che.udel.edu<font style="BACKGROUND-COLOR: FFFF00">.</font><br class="linebrk"> 
+            <br class="linebrk"> 
+            <br class="linebrk"> 
+            <font style="BACKGROUND-COLOR: 55FF55">Present Addresses</font>
+            <font style="BACKGROUND-COLOR: FFFF00">‡</font>Harvard University<br class="linebrk"> </p>
+         <br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-sn60.html"><span class="attrtag">auto-punctuate</span></a> <a href="n-sn60.html"><span class="attrname">Automatic Punctuation</span></a></h5>
+         <h5 class="header"><a href="n-n3d0.html"><span class="attrtag">contrib-type</span></a> <a href="n-n3d0.html"><span class="attrname">Contributor Type</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> <a href="n-k9y0.html"><span class="attrname">Suppress in Print Flag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT contrib-group (contrib+, (%contrib-info.class;)* )
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-iy50.html"><span class="elementname">Contributor</span></a> <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a>, one or more</li>
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-en20.html"><span class="elementname">Address/Contact Information</span></a> <a href="n-en20.html"><span class="elementtag">&lt;address&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-7d20.html"><span class="elementname">Affiliation</span></a> <a href="n-7d20.html"><span class="elementtag">&lt;aff&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-qdc0.html"><span class="elementname">Biography</span></a> <a href="n-qdc0.html"><span class="elementtag">&lt;bio&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-p9t0.html"><span class="elementname">Role or Function Title of Contributor</span></a> <a href="n-p9t0.html"><span class="elementtag">&lt;role&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-pdu0.html"><span class="elementname">Email Address</span></a> <a href="n-pdu0.html"><span class="elementtag">&lt;email&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ekw0.html"><span class="elementname">External Link</span></a> <a href="n-ekw0.html"><span class="elementtag">&lt;ext-link&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-m640.html"><span class="elementname">On Behalf Of</span></a> <a href="n-m640.html"><span class="elementtag">&lt;on-behalf-of&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-kmg0.html"><span class="elementname">URI</span></a> <a href="n-kmg0.html"><span class="elementtag">&lt;uri&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-7mn0.html"><span class="elementname">X(cross) Reference</span></a> <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-jz20.html"><span class="elementtag">&lt;article-stub&gt;</span></a> <a href="n-jz20.html"><span class="elementname">Article Stub</span></a>; <a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a>; <a href="n-mb70.html"><span class="elementtag">&lt;sec-meta&gt;</span></a> <a href="n-mb70.html"><span class="elementname">Section Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ar&lt;/journal-id&gt;
+&lt;journal-title&gt;Accounts of Chemical Research&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;Acc. Chem. Res.&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;0001-4842&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;1520-4898&lt;/issn&gt;
+&lt;coden&gt;achre4&lt;/coden&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/accounts"&gt;pubs.acs.org/accounts&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.accounts.5b00214&lt;/doi&gt;
+&lt;document-title&gt;Rheological Characterization of Polysaccharide-Poly(ethylene
+glycol) Star Copolymer Hydrogels&lt;/document-title&gt;
+<strong><span class="focus">&lt;contrib-group&gt;
+&lt;contrib contrib-type="author" corresponding="yes" id="ath1"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Victor N.&lt;/given-names&gt;
+&lt;surname&gt;Morozov&lt;/surname&gt;
+&lt;/name&gt;
+&lt;xref rid="cor1"&gt;&lt;/xref&gt;&lt;xref rid="aff1"&gt;&lt;/xref&gt;&lt;xref rid="aff2"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+
+&lt;contrib contrib-type="author" corresponding="yes" id="ath2"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Igor L.&lt;/given-names&gt;
+&lt;surname&gt;Kanev&lt;/surname&gt;
+&lt;/name&gt;
+&lt;xref rid="cor2"&gt;&lt;/xref&gt;&lt;xref rid="aff1"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+
+&lt;aff id="aff1"&gt;&lt;label&gt;&amp;#x2020;&lt;/label&gt;
+&lt;organization&gt;&lt;department&gt;Institut fu&amp;#x308;r Physik&lt;/department&gt;, 
+&lt;institution&gt;Martin-Luther University Halle-Wittenberg&lt;/institution&gt;
+&lt;/organization&gt;, &lt;street-address&gt;Von-Danckelmann-Platz 3&lt;/street-address&gt;
+&lt;postal-code&gt;06120&lt;/postal-code&gt; &lt;city&gt;Halle&lt;/city&gt;, &lt;country&gt;Germany&lt;/country&gt;
+&lt;/aff&gt;
+
+&lt;aff id="aff2"&gt;&lt;label&gt;&amp;#x2021;&lt;/label&gt;
+&lt;organization&gt;
+&lt;department&gt;National Center for Biodefense and Infectious Diseases&lt;/department&gt;, 
+&lt;institution&gt;George Mason University&lt;/institution&gt;&lt;/organization&gt;,  
+&lt;city&gt;Manassas&lt;/city&gt;, &lt;state-csu&gt;Virginia&lt;/state-csu&gt; &lt;postal-code&gt;20110&lt;/postal-code&gt;, &lt;country&gt;United States&lt;/country&gt;
+&lt;/aff&gt;
+&lt;/contrib-group&gt;</span></strong>
+
+&lt;author-notes&gt;
+&lt;corresp id="cor1"&gt;&lt;label&gt;*&lt;/label&gt;
+Tel: &lt;phone&gt;7-496-773-0623&lt;/phone&gt;. Fax: &lt;fax&gt;7-496-733-0553&lt;/fax&gt;. 
+E-mail: &lt;email&gt;vmorozov@gmu.edu&lt;/email&gt;.
+&lt;/corresp&gt;
+&lt;corresp id="cor2"&gt;&lt;label&gt;*&lt;/label&gt;
+Tel: &lt;phone&gt;614-447-3600&lt;/phone&gt;. Fax: &lt;fax&gt;614-447-3902&lt;/fax&gt;. 
+E-mail: &lt;email&gt;author@institution.com&lt;/email&gt;.
+&lt;/corresp&gt;
+&lt;/author-notes&gt;
+...
+&lt;history&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;27&lt;/day&gt;&lt;month&gt;06&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;date date-type="accepted"&gt;&lt;day&gt;29&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;date date-type="rev-recd"&gt;&lt;day&gt;23&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;
+&lt;abstract-group&gt;...&lt;/abstract-group&gt;
+&lt;si-group&gt;...&lt;/si-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;ar5b00214&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;ar-2015-002149&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="ar-2015-002149_0009.eps"&gt;&lt;/meta-page-graphic&gt; 
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

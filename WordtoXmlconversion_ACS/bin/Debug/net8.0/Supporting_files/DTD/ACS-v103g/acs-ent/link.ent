@@ -1,0 +1,345 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Link Element Classes                              -->
+<!--  VERSION:   1.02                                              -->
+<!--  DATE:      October 2006                                      -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Link Class Elements v1.02 20061031//EN"
+     Delivered as file "link.ent"                                  -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Names all elements in the link class. These are   --> 
+<!--             elements that are links (internal or external)    -->
+<!--             by definition, such as URLs <uri> and             -->
+<!--             Cross(X)-references <xref>.                       -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Default definitions of the link classes        -->
+<!--             2) Default definitions for attribute values       -->
+<!--             3) Default definitions for attribute lists        -->
+<!--             4) Models for the link class elements, first      -->
+<!--             internal links then external links                -->
+<!--             (alphabetically)                                  -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+                                                 v1.02 (2006-10-31)
+5.  Added <anchor> element, to identify place in text that floating
+    structures should appear near. 
+4.  Updated version number, date, and formal public identifier 
+    for module
+
+     =============================================================
+
+                                                 v1.01 (2006-08-01)
+3.  Created new attribute "primary-float-target" for <xref>
+    element
+2.  Added the following attributes to the <xref> and <bibref-group> 
+    elements (via %reference-atts;)
+    - added-from
+    - suppress-in-print
+    - ref-style
+1.  Updated version number, date, and formal public identifier 
+    for module
+                                                                   -->
+                                                                   
+
+<!-- ============================================================= -->
+<!--                    INTERNAL LINKS                             -->
+<!-- ============================================================= -->
+
+
+<!--                    FOOTNOTE                                   -->
+<!--                    Additional information concerning material in
+                        a particular location in the text. This
+                        material is not considered to be part of the 
+                        body of the text, but in addition to or a 
+                        commentary on the body. 
+                          Footnote placement: Footnotes may be 
+                        displayed at the bottom of a printed page or 
+                        in a list at the end of the document. 
+                        Footnotes that are embedded in the body of the
+                        document will appear at the bottom of the
+                        page where they are first referenced, 
+                        footnotes placed in the <end-note-group>
+                        at the end of the document will appear there.
+                        It is possible to have both footnotes and 
+                        end-notes (footnotes in the <end-note-group>)
+                        in a document. Figure captions, scheme 
+                        captions, chart captions, table captions, 
+                        and table cells may have their own footnotes, 
+                        with a separate number or symbol system from 
+                        the footnotes that attach to the document as 
+                        a whole. Such notes are displayed at the 
+                        bottom of the figure, scheme, chart, or table 
+                        rather than at the bottom of the page or the 
+                        end of the document. 
+                          All footnotes must be referenced by an 
+                        <xref> element, at the location where the 
+                        footnote symbol is to appear. 
+                        Remarks: A reference (pointer) to a
+                        Footnote <fn> is made with the X(Cross)
+                        Reference element.
+                          Remarks: Footnote <label>s are considered to
+                        be data and are almost always present.
+                        If there is no label for a <fn>, it 
+                        will be <xref>ed as usual, and placed
+                        on the page based on the location of the
+                        first <xref> to it, but there will be no
+                        symbol/label displayed either where it is 
+                        <xref>ed or where the <fn> is displayed.
+                          Remarks: Footnotes of all types can contain
+                        footnotes, for example, a bottom of the page 
+                        footnote can reference another note at the 
+                        bottom of the same page. Footnotes may 
+                        contain tables, equations, and graphics; 
+                        they may not contain figures or schemes. 
+                        Footnotes may contain citations.           -->
+<!ELEMENT  fn           ((%label.class;)?, 
+                         (%just-para.class; | %citation.class;)+ )   >
+<!--         id         Unique identifier for the element. A cross-
+                        reference will point to this ID.           -->
+<!ATTLIST  fn
+             id         ID                                 #REQUIRED > 
+
+
+<!--                    TARGET OF AN INTERNAL LINK                 -->
+<!--                    May be placed anywhere within textual 
+                        material such as a paragraph to provide a
+                        location (anchor) to which a cross reference
+                        can point                                  -->
+<!ELEMENT  target       (#PCDATA)                                    >
+<!--         id         Unique identifier so the element may be
+                        referenced
+             target-type
+                        Indicates the kind of <target> that has 
+                        been created, i.e., describes the reason 
+                        why some portion of text has been 
+                        designated for cross-references purposes   -->
+<!ATTLIST  target
+             id         ID                                #IMPLIED
+             target-type
+                        CDATA                             #REQUIRED  >
+
+  
+<!--                    X(CROSS) REFERENCE                         -->
+<!--                    Used for any kind of internal document
+                        referencing. The content of the reference 
+                        (if present) will be displayed as the link.
+                        This element may be used to point to 
+                        anything that has an "id".                 -->
+<!ELEMENT  xref         (#PCDATA %just-rendition; | xref)*                  >
+<!--         rid        Points to the identifier of a boxed-text, 
+                        figure, footnote, table, etc. (creating a 
+                        link)                                     
+             added-from Source for the additional material.
+                        Used to mark text that was not part of an
+                        original article as authored but that was
+                        added during processing as an enhancement.
+                        Remarks: The first use of this element will 
+                        be to mark elements within citations that 
+                        have been added programmatically from 
+                        external sources such as CrossRef.
+                        Remarks: This attribute should only be used
+                        in the positive, to mark content added
+                        during processing and name its source.
+             suppress-in-print
+                        Should this element in this citation be
+                        printed in the print issue? Particularly
+                        page-strapped journals shorten citations
+                        to save space by not displaying, for
+                        example, the article title in the <citation>.
+                        Values are:
+                          yes   Suppress this element in print or
+                                display; do not show this content
+                          no    Show this content in print or display
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text
+             primary-float-target
+                        A single word (no spaces) that contains only
+                        the characters allowed in XML names:
+                        lower case alphabetical, upper case 
+                        alphabetical, 0-9, colon, period, hyphen, and
+                        underscore.                                -->
+<!ATTLIST  xref
+             rid        IDREFS                             #REQUIRED    
+             %reference-atts;                                       
+             primary-float-target
+                        NMTOKEN                            #IMPLIED  >
+
+
+<!-- ============================================================= -->
+<!--                    INTERNAL LINKS: BIBLIOGRAPHIC REFERENCES   -->
+<!-- ============================================================= -->
+             
+
+<!--                    BIBLIOGRAPHIC X-REFERENCE GROUP            -->
+<!--                    Container for a group of <bibref>s in the 
+                        text of a document as well as for any words,
+                        characters such as dashes, or punctuation such
+                        as commas that is associated with the 
+                        references. 
+                        Remarks: A <bibref> is an internal 
+                        cross-reference that points to a reference 
+                        <ref> in a bibliographic reference list <
+                        ref-list> (or, more rarely, when there are
+                        multiple <citation>s within a single <ref>,
+                        to a <citation> in a <ref-list>).
+                          In print, <bibref>s typically display as
+                        the superscripted number of the reference 
+                        (or, rarely, the citation) being cited.
+                        Remarks: When more than one <bibref> appears 
+                        at the same place in the text they must
+                        be handled differently in print and for web
+                        display. In print, only the numbers of the
+                        first and last of a set of sequential 
+                        references are displayed, with punctuation 
+                        between them. Similarly, in print, <bibref>s
+                        to non-sequential references may be separated
+                        by punctuation. In web displays, links to 
+                        all of the references cited may be shown, 
+                        and the punctuation may be different or not
+                        displayed at all. 
+                          In order to make formatting <bibref>s 
+                        automatable, both as traditionally printed
+                        and as ACS may want to show them on the Web, 
+                        groups of <bibref>s, including all punctuation
+                        used in print, should be enclosed in a
+                        <bibref-group>. Any <bibref>s that don't 
+                        show in print should be empty elements in 
+                        the XML, while those that do show will 
+                        contain the number (or other string)
+                        that is displayed. Thus, for example, if the 
+                        print displays as
+                             8-12
+                        The <bibref-group> would contain a <bibref>
+                        to reference 8 with the content "8", empty
+                        <bibref>s referencing references 9, 10, and
+                        11, an ndash, and a <bibref> to reference 
+                        12 with the content "12".                  -->
+<!ELEMENT  bibref-group (#PCDATA | bibref)*                          >
+<!--         added-from Source for the additional material.
+                        Used to mark text that was not part of an
+                        original article as authored but that was
+                        added during processing as an enhancement.
+                        Remarks: The first use of this element will be
+                        to mark elements within citations that have
+                        been added programmatically from external
+                        sources such as CrossRef.
+                        Remarks: This attribute should only be used
+                        in the positive, to mark content added
+                        during processing and name its source.
+             suppress-in-print
+                        Should this element in this citation be
+                        printed in the print issue? Particularly
+                        page-strapped journals shorten citations
+                        to save space by not displaying, for
+                        example, the article title in the <citation>.
+                        Values are:
+                          yes   Suppress this element in print or
+                                display; do not show this content
+                          no    Show this content in print or display
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->             
+
+<!ATTLIST  bibref-group
+             %reference-atts;                         >              
+
+<!--                    BIBLIOGRAPHIC X-REFERENCE                  -->
+<!--                    A location or some words within the text of a
+                        document that cite a document that is
+                        described in the reference list. (In other
+                        words, this element is used to link from 
+                        the text to a <ref> in a <ref-list> (or, more
+                        rarely when a <ref> contains multiple 
+                        citations) to link to a <citation> within
+                        a <ref> in a <ref-list>.)
+                        Remarks: For print or display, the content
+                        of the references is usually generated, in 
+                        the style appropriate to the specific journal.
+                        For a few journals, however, the content is 
+                        data and will taken from the content of the
+                        <bibref> element. If this element is
+                        empty, then content should be generated. If
+                        the element has content, that content should
+                        be used as the label of the reference.
+                          The "suppress-in-print" attribute may be
+                        used to suppress the display of a particular
+                        reference. This is typically used in places
+                        where multiple references are cited, for
+                        example, (6-9). In such a case, the
+                        electronic representation (and therefore the
+                        XML should show 4 references: 6, 7, 8, and 
+                        9, but only 6 and 9 would be printed.      -->
+<!ELEMENT  bibref       (#PCDATA %just-rendition;)*                  >
+<!--         rid        Points to the identifier of a bibliographic
+                        reference, creating a link. (More rarely, 
+                        when a <ref> contains multiple citations) 
+                        this element may point to a <citation>
+             added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text -->
+<!ATTLIST  bibref
+             rid        IDREFS                           #REQUIRED
+             %reference-atts;                                        >
+
+<!--                    ANCHOR                                     -->
+<!--                    Identifies a place in text that a floating 
+                        structure (such as a graphic with position=
+                        float) should be positioned near.          -->
+<!ELEMENT  anchor       EMPTY                                        >
+<!--         rid        Points to the identifier(s) of floating 
+                        structure(s) that should be positioned near 
+                        the location of this anchor.               -->
+<!ATTLIST  anchor
+             rid        IDREFS                           #IMPLIED    >
+
+
+
+<!-- ================== End Link Class Module ==================== -->

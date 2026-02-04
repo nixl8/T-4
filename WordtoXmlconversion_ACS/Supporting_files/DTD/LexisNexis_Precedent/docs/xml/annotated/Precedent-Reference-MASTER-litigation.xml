@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="UTF-8"?><!--Arbortext, Inc., 1988-2013, v.4002--><?Pub Inc?><?xml-model href="//DEV/DataModelling/Physical/Schematron/editorial/main/precedents/Precedent-Reference.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron" ?><!-- 
+	Litigation Precedent XML Instance
+	
+	An exemplar document that's intended to serve as an overview to the way that the grammar expressed in Precedent-Reference.(xsd|rnc) is expected to be used to mark-up a Litigation Precedent or Standalone Clause document.
+	
+	Note: This document contains some references to title and sentence case.  For the purposes of this document, title case means that the first letter of each WORD is capitalised and sentence case means that the first letter of each SENTENCE is capitalised.
+--><lnb-prec:precedent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:a="http://relaxng.org/ns/compatability/annotations/1.0" xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci" xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp" xmlns:header="http://www.lexisnexis.com/namespace/uk/header" xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent" xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core" xsi:schemaLocation="http://www.lexisnexis.com/namespace/uk/precedent \\Voyager\Templates\Schemas\KnowHow\Precedents_DEV\Precedent-Reference.xsd">
+
+	<!--   
+		Precedent cover (optional).    
+		
+		VERIFY: Do litigation documents have a cover page?
+		VERIFY: Are the components the same?
+	-->
+	<lnb-prec-cp:front word-display="yes" word-toc="yes">
+		
+		<!--   
+			Precedent Cover Date   
+			
+			Note: This is not expected to contain a date until the precedent document is actually used  
+		-->
+		<lnb-prec:date>
+			<lnb-prec:field type="ins">insert date here</lnb-prec:field>
+		</lnb-prec:date>
+		
+		<!--   
+			Precedent Number 
+			
+			Note: This is optional but is required for sources that have a Print requirement  
+		-->
+		<lnb-prec:block class="prec_no">
+			<lnb-prec:text>Precedent Number</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<!--   
+			Amendments Summary   
+			
+			Note: this an optional history of significant amendments to the content.   
+			
+			Note: this is also known as the "last updated date" (even though it grows to be more than a single date). 
+			
+			Note: moves from the cover into the head (currency-statement) on conversion into New Lexis Rosetta XML.    
+		-->
+		<lnb-prec:block class="amendments-summary">
+			<lnb-prec:text>Editorial Master Precedent: 01/2014. Amended 01/2014 to specify optional nature of amendments history. Last amended 02/2014 to provide more detailed notes on use.</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<!--   
+			Precedent cover document title   
+		-->
+		<lnb-prec:title>
+			<lnb-prec:text>Title of precedent</lnb-prec:text>
+		</lnb-prec:title>
+		
+		<!--   
+			Precedent cover document Alternative-title    
+			
+			Note: A Precedent may have several Alternative-titles of type formal, popular and acronym.  
+		-->
+		<lnb-prec:alttitle type="formal">
+			<lnb-prec:text>Alternative Title</lnb-prec:text>
+		</lnb-prec:alttitle>
+		<lnb-prec:alttitle type="popular">
+			<lnb-prec:text>Second Alternative Title</lnb-prec:text>
+		</lnb-prec:alttitle>
+		<lnb-prec:alttitle type="acronym">
+			<lnb-prec:text>T A T (Third Alternative Title)</lnb-prec:text>
+		</lnb-prec:alttitle>
+		
+		<!--   
+			Precedent cover document sub-title    
+			
+			Note: A single cover page may have several sub-titles.  
+		-->
+		<lnb-prec:subtitle>Sub-title of precedent</lnb-prec:subtitle>
+		
+		<!--   
+			Precedent Paragraph Numbers     
+			
+			Note: This is optional but is required for sources that have a Print requirement  
+		-->
+		<lnb-prec:block class="pnum">
+			<lnb-prec:text align="right"><lnb-prec:em class="bf">[Paragraph Number]</lnb-prec:em></lnb-prec:text>
+		</lnb-prec:block>
+		
+		<!--   
+			Precedent Cover Parties     
+			
+			Note: *no* numbering for party-items on cover-page 
+		-->
+		<lnb-prec:party-group class="litigation">
+			
+			<!--
+				Party Item: Claimants
+			-->
+			<lnb-prec:party-item id="ukContentItemed0ff2d1-ba6f-4207-9d0d-3498cb1e7f2a">
+				
+				<lnb-prec:party-group>
+					
+					<!--
+						Party Item: Claimant 1
+					-->
+					<lnb-prec:party-item id="ukContentItemed0ff2d1-ba6f-4207-9d0d-3498cb1e7f3a">
+						<lnb-prec:block>
+							<lnb-prec:text>A.B.</lnb-prec:text>
+						</lnb-prec:block>
+						<lnb-prec:block>
+							<lnb-prec:text>(a child by F. B. her litigation friend)</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:party-item>
+					<!-- End of Party Item: Claimant 1 -->
+					
+					<!--
+						Party Item: Claimant 2
+					-->
+					<lnb-prec:party-item id="ukContentItemed0ff2d1-ba6f-4207-9d0d-3498cb1e7f3b">
+						<lnb-prec:block>
+							<lnb-prec:text>C.D.</lnb-prec:text>
+						</lnb-prec:block>
+						<lnb-prec:block>
+							<lnb-prec:text>(another child by F. B. her litigation friend)</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:party-item>
+					<!-- End of Party Item: Claimant 2 -->
+					
+				</lnb-prec:party-group>
+				
+				<!--
+					Party Shortname
+					
+					Where the shortname for this group of parties is defined.
+				-->
+				<lnb-prec:block>
+					<lnb-prec:text><lnb-prec:party>Claimants</lnb-prec:party></lnb-prec:text>
+				</lnb-prec:block>
+				
+			</lnb-prec:party-item>		
+			<!-- End of Party Item: Claimants -->
+			
+			<!--
+				Party Item: Defendants
+			-->
+			<lnb-prec:party-item id="ukContentItem593810f2-4ed3-41d4-b865-685b41a7bfb6">
+				
+				<lnb-prec:party-group>
+					
+					<!--
+						Party Item: Defendant 1
+					-->
+					<lnb-prec:party-item id="ukContentItem593810f2-4ed3-41d4-b865-685b41a7bfa6">
+						<lnb-prec:block>
+							<lnb-prec:text align="center">C.D.</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:party-item>
+					<!-- End of Party Item: Defendant 1 -->
+					
+				</lnb-prec:party-group>
+				<!-- End of Party Item: Defendants -->
+				
+				<!--
+					Party Shortname
+					
+					Where the shortname for this group of parties is defined.
+				-->
+				<lnb-prec:block>
+					<lnb-prec:text>
+						<lnb-prec:party>Defendant</lnb-prec:party>
+					</lnb-prec:text>
+				</lnb-prec:block>
+				
+			</lnb-prec:party-item>
+			
+		</lnb-prec:party-group>
+		
+	</lnb-prec-cp:front>
+	<!-- End of Precedent cover page -->
+	
+	
+	<!-- 
+		Precedent Front
+		
+		VERIFY: Do litigation documents have a front?
+		VERIFY: Are the components the same?
+	-->
+	<lnb-prec:precedent-front>
+		
+		<!-- 
+			Introduction to the Precedent
+			
+			Note: There is a drive to standardise the text used within this paragraph but adherence to the standard text is not mandatory.
+			
+			Note: The agreed standard text varies between sub-models of Precedent, eg. Agreement, Deed, Letter, etc.
+			
+			Note: The final document used a client is expected to contain only one introduction but the source document may contain alternatives.  These should marked-up using our normal conventions for alternatives.
+			
+			Note: The introduction is likely to contain a reference to what kind of document this is, marked-up using term/@class="document-class".  The text within the term element should be written in title case.
+			
+			Note: The lead-in or lead-out of to the introduction may require special formatting (currently expected to be displayed by products in ALL CAPS).  These are marked-up using the phrase element.  The text within a phrase element should be entered in sentence case.
+		-->
+		<lnb-prec:block class="introduction">
+			<lnb-prec:text><lnb-prec:phrase>This <lnb-prec:term class="document-class">Agreement</lnb-prec:term></lnb-prec:phrase> is made on <lnb-prec:field type="ins">date</lnb-prec:field></lnb-prec:text>
+		</lnb-prec:block>
+
+		<!-- 
+			Party Group
+			
+			This is where the parties that are associated with this Precedent are formally defined.  
+			
+			VERIFY: Is it likely that a party-group in a litigation document will ever have a party title?
+			VERIFY: Will it be a problem if a party-group in a litigation document is automatically given a party title with the value "Parties"?
+			
+			Note: @class = 'litigation' required if no other means of identifying the sub-type of the document as being a litigation document.
+		-->				
+		<lnb-prec:party-group class="litigation">
+			
+			<!--
+				Party Item: Claimants
+			-->
+			<lnb-prec:party-item id="ukContentItemed0ff2d1-ba6f-4207-9d0d-3498cb1e7f2b">
+				
+				<lnb-prec:party-group>
+					
+					<!--
+						Party Item: Claimant 1
+					-->
+					<lnb-prec:party-item id="ukContentItemed0ff2d1-ba6f-4207-9d0d-3498cb1e7f3c">
+						<lnb-prec:block>
+							<lnb-prec:text>A.B.</lnb-prec:text>
+						</lnb-prec:block>
+						<lnb-prec:block>
+							<lnb-prec:text>(a child by F. B. her litigation friend)</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:party-item>
+					<!-- End of Party Item: Claimant 1 -->
+					
+					<!--
+						Party Item: Claimant 2
+					-->
+					<lnb-prec:party-item id="ukContentItemed0ff2d1-ba6f-4207-9d0d-3498cb1e7f3d">
+						<lnb-prec:block>
+							<lnb-prec:text>C.D.</lnb-prec:text>
+						</lnb-prec:block>
+						<lnb-prec:block>
+							<lnb-prec:text>(another child by F. B. her litigation friend)</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:party-item>
+					<!-- End of Party Item: Claimant 2 -->
+												
+				</lnb-prec:party-group>				
+				
+				<!--
+						Party Shortname
+					
+						Where the shortname for this group of parties is defined.
+					-->
+				<lnb-prec:block>
+					<lnb-prec:text><lnb-prec:party>Claimants</lnb-prec:party></lnb-prec:text>
+				</lnb-prec:block>
+				
+				<lnb-prec:block>
+					<lnb-prec:text><lnb-prec:field type="alt" alt-key="0001" alt-connector="or">Executors</lnb-prec:field><lnb-prec:field type="alt" alt-key="0001" alt-connector="or">Administrators</lnb-prec:field> of the estate of X.Y. deceased</lnb-prec:text>
+				</lnb-prec:block>
+			
+			</lnb-prec:party-item>		
+			<!-- End of Party Item: Claimants -->
+			
+			<!--
+				Party Item: Defendants
+			-->
+			<lnb-prec:party-item id="ukContentItem593810f2-4ed3-41d4-b865-685b41a7bfbe">
+				
+				<lnb-prec:party-group>
+					
+					<!--
+						Party Item: Defendant 1
+					-->
+					<lnb-prec:party-item id="ukContentItem593810f2-4ed3-41d4-b865-685b41a7bfaf">
+						<lnb-prec:block>
+							<lnb-prec:text align="center">C.D.</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:party-item>
+					<!-- End of Party Item: Defendant 1 -->
+					
+				</lnb-prec:party-group>
+				<!-- End of Party Item: Defendants -->
+				
+				<!--
+				Party Shortname
+				
+					Where the shortname for this group of parties is defined.
+				-->
+				<lnb-prec:block>
+					<lnb-prec:text>
+						<lnb-prec:party>Defendant</lnb-prec:party>
+					</lnb-prec:text>
+				</lnb-prec:block>
+				
+			</lnb-prec:party-item>
+			
+		</lnb-prec:party-group>
+		<!-- End of Party Group -->
+		
+		
+		
+		<!--  
+			Recitals   
+			
+			Background information about the Precedent. 
+			
+			VERIFY: Does a litigation precedent have a recitals (or background) section?
+		-->
+		<lnb-prec:background>
+			
+			<!--  
+				Recitals Title  
+				
+				Note: the title should be entered in title case.
+			-->
+			<lnb-prec:title>
+				<lnb-prec:text>Recitals</lnb-prec:text>
+			</lnb-prec:title>
+			
+			<!-- 
+				Clause Group: Level 1 
+				
+				This structure represents an ordered list.  By default, it is numbered.
+				
+				Note: The agreed numbering system for clauses in Recitals is different to the general numbering system agreed for clauses in general.
+				Note: The @number-type for a level-1 recital clause group is "upperalpha".
+			-->
+			<lnb-prec:clause-group number-type="upperalpha">
+				
+				<!-- 
+					Clause: Level 1 
+				-->
+				<lnb-prec:clause id="ukContentItem2ddcf78e-3c77-47f5-b5b7-1754fb88cbdd">
+				
+					<!-- 
+						Clause Title
+					-->
+					<lnb-prec:title>
+						<lnb-prec:text>Level-1 recital heading</lnb-prec:text>
+					</lnb-prec:title>
+					<!-- End of Clause Title -->
+					
+					<!-- 
+						Block of Content 
+					-->
+					<lnb-prec:block>
+						<lnb-prec:text>Level-1 recital text.</lnb-prec:text>
+					</lnb-prec:block>
+					<!-- End of Block of Content -->
+					
+					<!-- 
+						Clause Group: Level 2 
+						
+						Note: The agreed numbering system for clauses in Recitals is different to the general numbering system agreed for clauses in general.
+						Note: The @number-type for a level-2 recital clause group is "loweralpha".
+					-->
+					<lnb-prec:clause-group number-type="loweralpha">
+						
+						<!--
+							Clause: Level 2
+						-->
+						<lnb-prec:clause id="ukContentItem4c26baab-851c-42d7-bfa1-2f05bf02b06e">
+							<lnb-prec:title>
+								<lnb-prec:text>Level-2 recital heading</lnb-prec:text>
+							</lnb-prec:title>
+							<lnb-prec:block>
+								<lnb-prec:text>Level-2 recital text.</lnb-prec:text>
+							</lnb-prec:block>
+						</lnb-prec:clause>
+						<!-- End of Clause: Level 2 -->
+												
+						<!--
+							Clause: Level 2
+						-->
+						<lnb-prec:clause id="ukContentItembb4f591c-b72d-41e0-bb1b-067de45ad2c4">
+							<?yourstyle Custom Title for Laytons in YourStyle ?>
+							<lnb-prec:block>
+								<lnb-prec:text>Level-2 recital text.</lnb-prec:text>
+							</lnb-prec:block>
+							
+							<!--
+								Clause Group: Level 3
+								
+								Note: The agreed numbering system for clauses in Recitals is different to the general numbering system agreed for clauses in general.
+								Note: The @number-type for a level-3 recital clause group is "lowerroman".
+							-->
+							<lnb-prec:clause-group number-type="lowerroman">
+								
+								<!--
+									Clause: Level 3
+								-->
+								<lnb-prec:clause id="ukContentItem8e44aff8-24a2-4009-829b-e8172034f508">
+									<lnb-prec:title>
+										<lnb-prec:text>Level-3 recital heading</lnb-prec:text>
+									</lnb-prec:title>
+									<lnb-prec:block>
+										<lnb-prec:text>Level-3 recital text.</lnb-prec:text>
+									</lnb-prec:block>
+								</lnb-prec:clause>
+								<!-- End of Clause: Level 3 -->
+								
+							</lnb-prec:clause-group>
+							<!-- End of Clause Group: Level 3 -->
+							
+						</lnb-prec:clause>
+						<!-- End of Clause: Level 2 -->
+						
+					</lnb-prec:clause-group>
+					<!-- End of Clause Group: Level 2 -->
+					
+				</lnb-prec:clause>
+				<!-- End of Clause: Level 1 -->
+								
+				<!-- 
+					Drafting Note 
+					
+					For the Level-1 Recitals clause group. 
+				-->
+				<lnb-prec:inclusion id="ukContentItem64b0d54d-cc07-42bc-a58a-bc0408e9d6e0">
+					<lnb-prec:title>
+						<lnb-prec:text>Recitals</lnb-prec:text>
+					</lnb-prec:title>
+					<lnb-prec:block>
+						<lnb-prec:text>The purpose of recitals is to explain the background to and purpose of the agreement. They do not include substantive provisions or obligations and are not binding unless they are specifically stated to be incorporated in the main body of the agreement. They often state what is obvious from the title or from the first few clauses of an agreement, in which case the parties may agree to omit them.</lnb-prec:text>
+						<lnb-prec:text>The drafter should repeat the alphabetisation for each individual recital as required.</lnb-prec:text>
+					</lnb-prec:block>
+				</lnb-prec:inclusion>
+				<!-- End of Drafting Note -->
+				
+			</lnb-prec:clause-group>
+			<!-- End of Clause Group: Level 1 -->
+			
+		</lnb-prec:background>		
+		<!-- End of Recitals -->
+		
+	</lnb-prec:precedent-front>
+	<!-- End of Precedent Front -->
+	
+	
+	<!--  
+		Precedent Body
+		
+		Note: Excluding the mini-summary, this is usually equivalent to the operative part of the document.
+	-->
+	<lnb-prec:body>
+		
+		<!-- 
+			Mini-summary
+			
+			VERIFY: Do litigation documents have a mini-summary?
+		-->
+		<lnb-prec:mini-summary>The mini-summary is a short (400 characters, including spaces) summary for the purpose of displaying a summary in search results.</lnb-prec:mini-summary>
+		<!-- End of mini-summary. -->
+		
+				
+		<!-- 
+		Prayer Clause Group: Level-1
+		
+			VERIFY: Does a court form *always* have a prayer?
+		-->
+		<lnb-prec:clause-group class="prayer" number-type="number">
+			
+			<!--
+				Ingress
+								
+				VERIFY: Does a prayer *always* have an ingress?
+				VERIFY: Is the value of the ingress *always* "And the Claimant claims"?			
+				VERIFY: Why is "And" emphasised?
+				VERIFY: Is "Claimant" a reference to a party?
+			-->
+			<lnb-prec:block>
+				<lnb-prec:text>And the <lnb-prec:party>Claimants</lnb-prec:party> claims</lnb-prec:text>
+			</lnb-prec:block>
+			
+			<!-- 
+				Prayer Clause: Level-1
+				
+				VERIFY: Is it going to be a problem for any of the products that the clauses in this level-1 clause-group don't have titles? (Usually required for the ToC).
+			-->
+			<lnb-prec:clause id="ukContentItem8570da8b-b43d-4686-825a-29d2187dfee6">
+				
+				<lnb-prec:block>
+					<lnb-prec:text>An order that the Defendant cause or cause to be effected the following works,</lnb-prec:text>
+				</lnb-prec:block>
+				
+				<!-- 
+					Prayer Clause Group: Level-2
+				-->
+				<lnb-prec:clause-group number-type="loweralpha">
+					
+					<!-- 
+						Prayer Clause: Level-2
+					-->
+					<lnb-prec:clause id="ukContentItem8570da8b-b43d-4686-825a-29d2187dfef6">
+						<lnb-prec:block>
+							<lnb-prec:text>the repair of the fabric of the main roof, including the rafter structure and the replacement of any faulty roof tiles or roofing felt;</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:clause>
+					
+					<!-- 
+						Prayer Clause: Level-2
+					-->				
+					<lnb-prec:clause id="ukContentItem8570da8b-b43d-4686-825a-29d2187dfeg6">
+						<lnb-prec:block>
+							<lnb-prec:text>the repair of the flat roof, including replacement of the roof covering;</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:clause>
+					
+					<!-- 
+						Prayer Clause: Level-2
+					-->
+					<lnb-prec:clause id="ukContentItem8570da8b-b43d-4686-825a-29d2187dfeh6">
+						<lnb-prec:block>
+							<lnb-prec:text>the replacement of the water tank;</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:clause>
+					
+					<!-- 
+						Prayer Clause: Level-2
+					-->
+					<lnb-prec:clause id="ukContentItem8570da8b-b43d-4686-825a-29d2187dfei6">
+						<lnb-prec:block>
+							<lnb-prec:text>(Continue as appropriate).</lnb-prec:text>
+						</lnb-prec:block>
+					</lnb-prec:clause>
+				</lnb-prec:clause-group>
+			</lnb-prec:clause>
+			
+			<!-- 
+				Prayer Clause: Level-1
+			-->
+			<lnb-prec:clause id="ukContentItem8570da8b-b43d-4686-825a-29d2187dfee7">
+				<lnb-prec:block>
+					<lnb-prec:text>damages; and</lnb-prec:text>
+				</lnb-prec:block>
+			</lnb-prec:clause>
+			
+			<!-- 
+				Prayer Clause: Level-1
+			-->
+			<lnb-prec:clause id="ukContentItem8570da8b-b43d-4686-825a-29d2187dfee8">
+				<lnb-prec:block>
+					<lnb-prec:text>interest thereon persuant to Section 35A of the Supreme Court Act 1981.</lnb-prec:text>
+				</lnb-prec:block>
+			</lnb-prec:clause>
+			
+		</lnb-prec:clause-group>
+
+		
+		<!-- 
+			Statement of Truth Section: Level-1
+			
+			Note: Optional component.
+		-->
+		<lnb-prec:party-signature class="statement-of-truth">
+			
+			<!--
+			Title
+			
+				Note: The value of this title must always be "Statement of Truth"
+			-->
+			<lnb-prec:title>
+				<lnb-prec:text>Statement of Truth</lnb-prec:text>
+			</lnb-prec:title>
+			
+			
+			<!--
+				Declaration.
+			
+				Note: Required component.
+			-->	
+			<lnb-prec:block>
+				<lnb-prec:text><lnb-prec:field alt-key="0001" type="alt">I believe</lnb-prec:field><lnb-prec:field alt-key="0001" type="alt">The <lnb-prec:party>Claimants</lnb-prec:party> believes</lnb-prec:field> that the facts stated in this <lnb-prec:field type="alt" alt-key="0002" alt-connector="or">section (and any continuation sheets)</lnb-prec:field><lnb-prec:field type="alt" alt-key="0002" alt-connector="or">Particulars of Claim</lnb-prec:field> are true.</lnb-prec:text>
+			</lnb-prec:block>
+			<!-- End of Declaration. -->
+			
+			
+			<!--
+				Proxy Authorisation.
+			-->
+			<lnb-prec:block type="opt">
+				<lnb-prec:text>I am duly authorised by <lnb-prec:party>Claimants</lnb-prec:party> to sign this Statement.</lnb-prec:text>
+			</lnb-prec:block>
+			<!-- End of Proxy Authorisation. -->
+			
+			<!-- 
+				Signee's Name.
+				
+				Note: Required component.
+			-->
+			<lnb-prec:block>
+				<lnb-prec:text>Full name ………</lnb-prec:text>
+				<!--new field type for ellipses??-->
+			</lnb-prec:block>
+			<!-- End of name of the Signee's Name. -->
+			
+			<!-- 
+				Claimant's Legal Representative's Contact Details.
+			-->
+			<lnb-prec:block type="opt">
+				<lnb-prec:text>Name of <lnb-prec:party>Claimants</lnb-prec:party>’s legal representative’s firm ………</lnb-prec:text>
+			</lnb-prec:block>
+			<!-- End of Claimant's Legal Representative's Contact Details -->
+			
+			<!--
+				Signee's Signature.
+				
+				Note: Required component.
+			-->
+			<lnb-prec:block>
+				<lnb-prec:text>
+					<lnb-prec:field type="ins">Signature</lnb-prec:field>
+				</lnb-prec:text>
+			</lnb-prec:block>
+			<!-- End of Signee's Signature -->
+			
+			<!--
+				Signee's Relationship to the Claimant.
+				
+				Note: Required component.
+			-->
+			<lnb-prec:block>
+				<lnb-prec:text>
+					<lnb-prec:field type="alt" alt-key="b2" alt-connector="or"><lnb-prec:party>Claimants</lnb-prec:party></lnb-prec:field><lnb-prec:field type="alt" alt-key="b2" alt-connector="or">Litigation Friend</lnb-prec:field><lnb-prec:field type="alt" alt-key="b2" alt-connector="or">Legal Representative</lnb-prec:field>
+				</lnb-prec:text>
+			</lnb-prec:block>
+			<!-- End of Signee's Relationship to the Claimant. -->
+			
+			<!--
+				Signee's Role
+				
+				Note: Only required if signee is a proxy.
+			-->
+			<lnb-prec:block type="opt">
+				<lnb-prec:text>Position or office held ……… (if signing on behalf of a firm or a company)</lnb-prec:text>
+			</lnb-prec:block>
+			<!-- End of Signee's Role -->
+			
+		</lnb-prec:party-signature>
+		<!-- End of the Statement of Truth -->
+		
+		
+		<lnb-prec:block>
+			<lnb-prec:text>Signed: ………</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block>
+			<lnb-prec:text><lnb-prec:field>insert role</lnb-prec:field></lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block>
+			<lnb-prec:text>Dated: ………</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block type="opt">
+			<lnb-prec:text>Position or office held: ………</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block>
+			<lnb-prec:text>Applicant&apos;s address to which documents about this application should be sent</lnb-prec:text>
+		</lnb-prec:block>
+		<lnb-prec:block>
+			<lnb-prec:text>………</lnb-prec:text>
+		</lnb-prec:block>
+		<lnb-prec:block>
+			<lnb-prec:text>………</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block type="opt">
+			<lnb-prec:text>Phone No: ………</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block type="opt">
+			<lnb-prec:text>Fax No: ………</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block type="opt">
+			<lnb-prec:text>Dx No: ………</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block type="opt">
+			<lnb-prec:text>Ref No: ………</lnb-prec:text>
+		</lnb-prec:block>
+		
+		<lnb-prec:block type="opt">
+			<lnb-prec:text>Email Address: ………</lnb-prec:text>
+		</lnb-prec:block>
+
+	</lnb-prec:body>
+	<!-- End of Precedent Body -->
+	
+	<!-- 
+		Attachments
+	-->
+	<lnb-prec:attachments>
+		
+		<!-- 
+			Schedule
+			
+			VERIFY: Do litigation Precedents have schedules?  Yes.
+		-->
+		<lnb-prec:attachment class="schedule" id="ukContentItem82cf3fa3-c265-423c-96d2-42945cf26220"/>
+	
+		<!--  
+			Appendix 
+			
+			VERIFY: Do litigation Precedents have appendices?  Yes, but they're called "Annex" in Atkins
+		-->
+		<lnb-prec:attachment class="appendix" id="ukContentItemfc01c7c5-0441-4525-a461-74b483248b8b"/>
+	
+		
+	</lnb-prec:attachments>	
+	<!-- End of Attachments -->
+
+	
+	<!--  
+		Drafting Note
+	-->
+	<lnb-prec:inclusion id="ukContentItem5ea505b2-cdc6-4a94-bd14-a310b235ad40">
+		<lnb-prec:title>
+			<lnb-prec:text>Drafting notes for whole document — title</lnb-prec:text>
+		</lnb-prec:title>
+		<lnb-prec:block>
+			<lnb-prec:text>This agreement is a long form share purchase agreement recording the terms and conditions of a sale and purchase of the entire issued share capital of a private limited company (incorporated in England and Wales) to a corporate entity (also incorporated in England and Wales). It is prepared on the basis that the drafter is acting on behalf of the buyer.</lnb-prec:text>
+		</lnb-prec:block>
+	</lnb-prec:inclusion>
+	<!-- End of Drafting Note -->
+	
+	
+</lnb-prec:precedent><!-- End of Precedent Document -->

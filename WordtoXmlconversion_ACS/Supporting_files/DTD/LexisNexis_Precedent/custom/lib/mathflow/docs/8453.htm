@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Creating a New Encoding </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Creating a New EncodingImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8453')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8452.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="8454.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8453')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h6 class="heading6">Creating a New Encoding</h6>
+<p class="bodytext">Creating a new font encoding is easy, but a bit tedious. Font encodings are defined using a text file that is placed in the same directory as the MathFlow DLL. For an example of what this file should look like, see Font encoding example.</p>
+<p class="bodytext"></p>
+<p class="bodytext">The filename should follow these rules:</p>
+<p class="bodytext"></p>
+<ul class="listbullet2"><li class="listbullet2">It must be unique within the directory that contains the MathFlow DLL </li><li class="listbullet2">It should end with an .enc extension </li><li class="listbullet2">It should be indicative of the name of the encoding (or identical to it). </li><li class="listbullet2">The first line of the encoding file defines the name of the encoding. Here is an example: <p class="listcontinue2"><code class="monospace">FontEncoding, 1.0, Byte, Symbol</code></p>
+</li></ul><p class="bodytext"></p>
+<p class="bodytext">Your encoding file's first line must start with exactly &quot;FontEncoding, 1.0&quot;, which identifies this file as a font encoding file whose version number is 1.0. The rest of the line consists of either Byte or Word. This means that the MTCode value will be either two or four hexadecimal characters. For example, if you use Byte, then a MTCode value is expressed as &quot;AE&quot; (without the quotes). If you use Word, then that same number must be expressed as &quot;00AE&quot;. The last part of this line is the name of your encoding. So for example, instead of &quot;Symbol&quot; you should use the name of your encoding (which is also what the name of the file should be, followed by .enc). The name of an encoding should be alphanumeric characters without any spaces or punctuation and starting with a letter (e.g. DatapageMath3). </p>
+<p class="bodytext"></p>
+<p class="bodytext">Any blank lines are ignored. Any line that starts with # is a comment. For example: </p>
+<p class="listcontinue2"><code class="monospace"># Purpose: Symbol font encoding</code></p>
+<p class="bodytext"></p>
+<p class="bodytext">The rest of the file must contain lines that define the characters in the encoding. For example, </p>
+<p class="listcontinue2"><code class="monospace">28,226E,NOT LESS-THAN</code></p>
+<p class="bodytext"></p>
+<p class="bodytext">The three fields are (from left to right): </p>
+<p class="bodytext"></p>
+<ul class="listbullet2"><li class="listbullet2">The position within the font as a hexadecimal value. This is shown in the MathType Insert Symbol dialog for the selected character in the Font position readout to the right of the character grid. </li><li class="listbullet2">The MTCode (Unicode) value that uniquely defines a character. You can get this by using MathType Insert Symbol dialog to find the character in another font, then reading the value in the Unicode readout to the right of the character grid. Alternatively, you can find it in either MTCode Encoding Tables or the Font Encoding Tables. </li><li class="listbullet2">A human readable character description. This does not define the character's description but it must match the description in the MTCode tables. This redundant information helps avoid many errors. </li></ul><p class="bodytext"></p>
+<p class="note"><strong class="menuoptions">Note:</strong> These lines must be in order by the position in the font (the first field).</p>
+<p class="bodytext"></p>
+<p class="bodytext"></p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8452.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="8454.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('8443');expand('8440');expand('8422');expand('724');expand('4622');highlight('8453')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

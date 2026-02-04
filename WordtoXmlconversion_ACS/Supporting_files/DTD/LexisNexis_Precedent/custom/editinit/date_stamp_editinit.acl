@@ -1,0 +1,47 @@
+#
+# date_stamp_editinit.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package date_stamp_editinit;
+
+source date_stamp_dlg
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function init()
+{
+	
+	if (doc_type() == 'resourceSet')
+	{
+	local menu_bar_name = "Datestamp";
+		local menu_bar_name_sub = "Manage date stamps";
+			  
+		if (!menu_exists('.$menu_bar_name') )
+		{
+
+			menu_add -menu -before .Help $menu_bar_name;			  
+			menu_add ".$menu_bar_name." "$menu_bar_name_sub" -cmd {date_stamp_dlg::load_dialog()};
+
+		}
+
+		
+	}
+
+}
+
+init();

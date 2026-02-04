@@ -1,0 +1,94 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Contributor Metadata</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;contrib-meta&gt;</h1>
+         <h1 class="elementname">Contributor Metadata</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Provides additional, non-displayable metadata regarding the contributor.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">The element components for providing unique identifier(s) to components like authors,
+            contributors, affiliations, institutions, etc.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT contrib-meta ((%external-identifier.class;)+)
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-6cw0.html"><span class="elementname">External Identifier</span></a> <a href="n-6cw0.html"><span class="elementtag">&lt;external-id&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> <a href="n-iy50.html"><span class="elementname">Contributor</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...
+&lt;contrib-group&gt;
+&lt;contrib id="ath1"&gt;
+    &lt;name&gt;
+        &lt;given-names&gt;Tresfore M.&lt;/given-names&gt;
+        &lt;surname&gt;Dambe&lt;/surname&gt;
+    &lt;/name&gt;
+    &lt;xref rid="aff1"/&gt;
+    &lt;xref rid="afn4"/&gt;
+    &lt;xref rid="afn1"/&gt;
+    <strong><span class="focus">&lt;contrib-meta&gt;
+        &lt;external-id id_type="paragon-plus" id_value="2910710" source-system="pplus-validated"/&gt;
+        &lt;external-id id_type="orcid" id_value="http://orcid.org/0000-0002-0809-6575" source-system="pplus-validated"/&gt;
+    &lt;/contrib-meta&gt;</span></strong>
+&lt;/contrib&gt;
+&lt;contrib id="ath2"&gt;
+    &lt;name&gt;
+        &lt;given-names&gt;Annette M.&lt;/given-names&gt;
+        &lt;surname&gt;Kühn&lt;/surname&gt;
+    &lt;/name&gt;
+    &lt;xref rid="aff2"/&gt;
+    &lt;xref rid="afn2"/&gt;
+&lt;/contrib&gt;
+&lt;/contrib-group&gt;
+            ...
+
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,533 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Default Element Classes Module                    -->
+<!--  VERSION:   1.02                                              -->
+<!--  DATE:      October 2006                                      -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD Default Element Classes Module v1.03 20100329//EN"
+Delivered as file "default-classes.ent"                            -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    To declare the Parameter Entities (PEs) used to   -->
+<!--             define the default element classes. Classes are   -->
+<!--             OR-groups of elements that are defined together   -->
+<!--             to be used in mixes and in Element Declarations.  -->
+<!--                                                               -->
+<!--             Note: Since PEs must be declared before they      -->
+<!--             are used, this module must be called before all   -->
+<!--             content modules that declare elements, and after  -->
+<!--             the class customization module (if any).          -->
+<!--                                                               -->
+<!-- CONTAINS:   PEs that define the element classes to be used    -->
+<!--             in the ACS XML DTD Suite modules                  -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+                                          (BTU) v1.02 (2006-10-31)
+6.  Added <etal> to %references.class;
+5.  Added <anchor> to %simple-link-class; to allow objects to 
+    float to specific places in text
+4.  Updated version number, date, and formal public identifier 
+    for module
+
+     =============================================================
+
+                                                v1.01 (2006-08-01)
+3.  Added <number> element to the following PEs:
+    - %block-display.class;
+    - %simple-display.class;
+    - %simple-intable-display.class;
+2.  Added <role> element to PE %contrib-info.class;
+1.  Updated version number, date, and formal public identifier 
+    for module
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    CLASSES FOR COMMON ELEMENTS (%common.ent;) -->
+<!-- ============================================================= -->
+
+
+<!--                    ADDRESS CLASS ELEMENTS                     -->
+<!--                    Potential element components of an address;
+                        not a proper class                         -->
+<!ENTITY % address.class
+                        "addr-line | country | fax | 
+                         institution | phone"                        >
+
+<!--                    DEPARTMENT/OFFICE CLASS ELEMENTS           -->
+<!--                    Potential element components of an address;
+                        not a proper class                         -->
+<!ENTITY % dept-office.class
+                        "department"                                 >
+
+<!--                    CITATION CLASS ELEMENTS                    -->
+<!--                    Reference to an external document, as used 
+                        within, for example, the text of a 
+                        paragraph                                  -->
+<!ENTITY % citation.class   
+                        "citation"                                   >
+
+
+<!--                    IDENTIFIER CLASS ELEMENTS                  -->
+<!--                    DOIs or other identifier for a non-document 
+                        element such as an <abstract> or a <figure>.
+                                                                   -->
+<!ENTITY % id.class     "doi"                                        >
+
+
+<!--                    LABEL CLASS                                -->
+<!--                    The label element, used to hold the number
+                        or character of a labeled object such as a
+                        table or footnote                          -->
+<!ENTITY % label.class  "label"                                      >
+
+
+<!--                    NAMES CLASS                                -->
+<!--                    The elements used to name the personal names
+                        for individuals and the collaboration names
+                        for groups                                 -->
+<!ENTITY % name.class   "collab | name"                              >
+
+
+<!--                    PERSONAL NAMES CLASS                       -->
+<!--                    The element components of a person's name,
+                        for the name of a contributor              -->
+<!ENTITY % person-name.class
+                        "given-names | initials | middle-names |
+                         prefix | surname | suffix"                  >
+
+<!--                    EXTERNAL IDENTIFIER CLASS                  -->
+<!--                    The element components for providing 
+                        unique identifier(s) to components like 
+                        authors, contributors, affiliations, 
+                        institutions, etc.                         -->
+<!ENTITY % external-identifier.class
+                        "external-id"                                >
+
+
+<!-- ============================================================= -->
+<!--                    DOCUMENT METADATA CLASSES %docmeta.ent;    -->
+<!-- ============================================================= -->
+
+
+<!--                    JUST-AFFILIATION CLASS                     -->
+<!--                    Sometimes all the contributor information
+                        (used in %contrib-info.class; is not wanted,
+                        merely the affiliation <aff>.              -->
+<!ENTITY % aff.class    "aff"                                        >
+
+
+<!--                    CONTRIBUTOR INFORMATION                    -->
+<!--                    Metadata about a contributor               -->
+<!ENTITY % contrib-info.class
+                        "address | aff | bio | role | email | 
+                         ext-link |  on-behalf-of | uri | xref"      >
+   
+
+<!--                    CONFERENCE CLASS                           -->
+<!--                    The element components of the description
+                        of a conference; not a proper class        -->
+<!ENTITY % conference.class   
+                        "conf-date | conf-name | conf-num | 
+                         conf-loc | conf-sponsor | conf-theme |
+                         conf-acronym"                               >
+
+
+<!--                    CORRESPONDING AUTHOR CLASS                 -->
+<!--                    Elements associated with the corresponding
+                        author                                     -->
+<!ENTITY % corresp.class
+                        "corresp"                                    >
+
+
+<!--                    DATE PARTS CLASS ELEMENTS                  -->
+<!--                    Components of date-style elements          -->
+<!ENTITY % date-parts.class   
+                        "day | month | season | year"                >
+
+
+<!--                    KEYWORD CLASS ELEMENTS                     -->
+<!--                    Keywords and any keyword-synonyms          -->
+<!ENTITY % kwd.class    "kwd"                                        >
+
+
+<!-- ============================================================= -->
+<!--                    BACK MATTER CLASSES (%backmatter.ent;)     -->
+<!-- ============================================================= -->
+
+
+<!--                    BACK MATTER CLASS                          -->
+<!--                    Ancillary elements, typically used in the
+                        back matter of a document, section, etc.   -->
+<!ENTITY % back.class   "ack | app | bio | def-list | 
+                         end-notes-group | notes | ref-list"                           >
+
+
+<!--                    SECTION BACK MATTER CLASS                  -->
+<!--                    Ancillary elements, typically used in the
+                        back matter of a section, etc.             -->
+<!ENTITY % sec-back.class   
+                        "end-notes-group |  ref-list"                >
+
+
+<!-- ============================================================= -->
+<!--                    DISPLAY CLASSES                            -->
+<!-- ============================================================= -->
+
+
+<!--                    DISPLAY CLASS ELEMENTS                     -->
+<!--                    Graphical or other image-related elements.
+                        The display elements may occur within 
+                        the text of a table cell or paragraph
+                        although they are typically at the same 
+                        hierarchical level as a paragraph.         -->
+<!ENTITY % block-display.class
+                        "array | bio-pic | boxed-text | chart | chem-struct |
+                         chem-struct-wrapper | fig |  graphic | pull-quote |
+                         preformat | number | scheme | table-wrap | 
+                         weo | media | object-group"                         >
+
+
+<!--                    CAPTION DISPLAY ELEMENTS                   -->
+<!--                    Basic figure display elements              -->
+<!ENTITY % caption.class
+                        "caption"                                    >
+                        
+                        
+<!--                    CHEM-STRUCTURE DISPLAY ELEMENTS            -->
+<!--                    The Display Class elements allowed inside
+                        a chemical structure or similar element    -->
+<!ENTITY % chem-struct-display.class
+                        "array |  graphic | weo | media | preformat"         >
+
+
+<!--                    OBJECT ELEMENT BACK MATTER ELEMENTS        -->
+<!--                    Miscellaneous stuff at the end of a display
+                        object such as a figure or a boxed text
+                        element such as a sidebar                  -->
+<!ENTITY % display-meta.class
+                        "chemical-name | db-link | kwd-group | 
+                         object-permissions "                        >
+
+
+<!--                    INLINE DISPLAY CLASS ELEMENTS              -->
+<!--                    Non-block display elements that set or
+                        display inline with the text               -->
+<!ENTITY % inline-display.class
+                        "inline-graphic | private-char"              >
+                            
+
+<!--                    MOST BASIC DISPLAY ELEMENTS                -->
+<!--                    Just the few display elements that are
+                        simple display objects: a picture, a line
+                        drawing, a signature                       -->
+<!ENTITY % just-base-display.class
+                        "graphic"                                    >
+                            
+
+<!--                    SIMPLE DISPLAY ELEMENTS                    -->
+<!--                    The simplest and most basic of the Display
+                        Class elements, which may be allowed in many
+                        places, for example, inside other Display
+                        Class elements or inside the cell of a
+                        Table                                      -->
+<!ENTITY % simple-display.class
+                        "array | chem-struct | graphic | weo | 
+                         media | preformat | number"                         >
+
+
+<!--                    SIMPLE TABLE DISPLAY ELEMENTS              -->
+<!--                    Very similar to the simple-display.class, but
+                        Table Wrappers <table-wrap> should contain
+                        <table>s not arrays.                       -->
+<!ENTITY % simple-intable-display.class
+                        "chem-struct | disp-formula | graphic | 
+                         weo | media | preformat | number"                   >
+   
+
+<!-- ============================================================= -->
+<!--                    FORMAT CLASSES (%format.ent;)              -->
+<!-- ============================================================= -->
+
+
+<!--                    FORCED BREAK FORMATTING CLASS ELEMENTS     -->
+<!--                    Element to force a formatting break such as
+                        a line break                               -->
+<!ENTITY % break.class  "break"                                      >
+
+
+<!--                    EMPHASIS/RENDITION ELEMENTS                -->
+<!--                    Elements concerning with marking the location
+                        of typographical emphasis (highlighting)
+                        DTD Design Note: There are no emphasis
+                        elements for <fractur>, <openface> (black
+                        board), <script>, etc. because this DTD
+                        recommends the use of the STIX extensions
+                        to accomplish these.                       -->
+<!ENTITY % emphasis.class   
+                        "bold | italic | monospace | overline | 
+                         sc | strike | underline |
+                         keep-together | x"                          >
+
+
+<!--                    UP/DOWN RENDITION ELEMENTS                 -->
+<!--                    Typographic elements that appear above or
+                        below the baseline                         -->
+<!ENTITY % subsup.class "sub | sup"                                  >
+
+
+<!--                    TIE BAR CLASS                              -->
+<!--                    The <tie-bar-start> and <tie-bar-end> 
+                        elements, used in pairs, cause the display of
+                        a horizontal square brace above the letters
+                        that the element contains. This has been
+                        made into its own class to restrict the
+                        usage to most, but not all, of the places
+                        where inline math may be used.             -->
+<!ENTITY % tie-bar.class
+                        "tie-bar-end | tie-bar-start"                >
+
+
+<!-- ============================================================= -->
+<!--                    LINK CLASSES (%link.ent;)                  -->
+<!-- ============================================================= -->
+
+
+<!--                    DATABASE LINK CLASS ELEMENTS               -->
+<!--                    Link elements that link to external databases
+                        such as GenBank and SwissProt              -->
+<!ENTITY % db-link.class   
+                        "db-link"                                    >
+
+
+<!--                    EXTERNAL LINK CLASS ELEMENTS               -->
+<!--                    Link elements that link to objects that are
+                        external to the document, such as URLs <uri> 
+                                                                   -->
+<!ENTITY % ext-link.class   
+                        "email | ext-link | uri"                     >
+
+
+<!--                    FOOTNOTE LINKS CLASS                       -->
+<!--                    Only the most basic, internal links        -->
+<!ENTITY % fn.class     "fn"                                         >
+
+
+<!--                    SIMPLE LINKS/CROSS-REFERENCES CLASS        -->
+<!--                    The smaller and simpler linking elements
+                        that might be inside, for example, a
+                        Keyword <kwd>                              -->
+<!ENTITY % simple-link.class   
+                        "anchor | bibref | bibref-group | fn | 
+                         target | xref"                              >
+
+
+<!--                    JUST A CROSS REFERENCE CLASS               -->
+<!--                    No footnotes allowed, just <xref>s
+                        and <bibref>s                              -->
+<!ENTITY % xref.class   "bibref | bibref-group | xref"               >
+       
+
+<!-- ============================================================= -->
+<!--                    LIST CLASSES (%list.ent;)                  -->
+<!-- ============================================================= -->
+
+
+<!--                    LIST CLASS ELEMENTS                        -->
+<!--                    All the types of lists that may occur 
+                        as part of the text, therefore excluding
+                        Bibliographic Reference Lists <ref-list>   -->
+<!ENTITY % list.class   "def-list | list"                            >
+
+
+<!-- ============================================================= -->
+<!--                    MATH CLASSES (%math.ent;)                  -->
+<!-- ============================================================= -->
+
+
+<!--                    MATHEMATICAL EXPRESSIONS AND FORMULAE 
+                        CLASS ELEMENTS                             -->
+<!ENTITY % block-math.class
+                        "disp-formula"                               >
+
+
+<!--                    INLINE MATHEMATICAL EXPRESSIONS MIX CLASS 
+                        ELEMENTS                                   -->
+<!ENTITY % inline-math.class
+                        "inline-formula"                             >
+
+
+<!--                    MATHEMATICAL EXPRESSIONS                   
+                        MathML coding for use in mathematical
+                        expressions                                -->
+<!ENTITY % math.class   "m:math"                                     >
+
+
+<!--                    TECHNICAL DISPLAY CLASS                    -->
+<!--                    Pointers to the files for technical display
+                        files such as MathML, TeX, and CML         -->
+<!ENTITY % tech-display.class   
+                        "tech-disp-file"                             >
+
+
+<!-- ============================================================= -->
+<!--                    PARAGRAPH CLASSES (%para.ent;)             -->
+<!-- ============================================================= -->
+
+
+<!--                    REST OF PARAGRAPH CLASS                    -->
+<!--                    Information for the reader that is at the
+                        same structural level as a Paragraph.
+                        Contains all paragraph-level objects that are
+                        not also used inside tables and excepting
+                        also the paragraph element itself          -->
+<!ENTITY % rest-of-para.class   
+                        "disp-quote | speech | verse-group"          >
+
+
+<!--                    IN TABLE PARAGRAPH CLASS                   -->
+<!--                    The simpler of the paragraph-level elements
+                        that might be found inside a table cell    -->
+<!ENTITY % intable-para.class                                   
+                        "disp-quote | speech | verse-group"          >
+
+
+<!--                    JUST PARAGRAPH CLASS                       -->
+<!--                    To hold the Paragraph element, alone.      -->
+<!ENTITY % just-para.class   
+                        "p"                                          >
+
+
+<!-- ============================================================= -->
+<!--                    PHRASE CLASSES (%phrase.ent;)              -->
+<!-- ============================================================= -->
+
+
+<!--                    NAMED CONTENT CLASS ELEMENTS               -->
+<!--                    Used within a paragraph or a table cell to
+                        identify the sentences that constitute one
+                        of the named information types, such as
+                        "materials", "discussion", or "results". The
+                        types are named using the "info-type"
+                        attribute.                                 -->
+<!ENTITY % named-content.class 
+                        "named-content"                              >
+
+
+<!--                    PHRASE CLASS ELEMENTS                      -->
+<!--                    Small inline elements, that surround a word
+                        or phrase in the text because the subject
+                        (content) should be identified as something
+                        special or different                       -->
+<!ENTITY % phrase.class "caution | chemical-name | chemical-process |
+                         db-info-avail | genus-species | institution |
+                         name | product-name  "                      >
+
+
+<!-- ============================================================= -->
+<!--                    REFERENCES CLASSES (%references.ent;)      -->
+<!-- ============================================================= -->
+
+
+<!--                    BIBLIOGRAPHIC REFERENCE (CITATION) CLASS   -->
+<!--                    The elements that may be included inside a
+                        Citation (bibliographic reference)         -->
+<!ENTITY % references.class
+                        "access-date | article-title | collab | 
+                         conf-date | conf-loc | conf-name | day |
+                         db-info-avail | doi | edition | 
+                         elocation-id | email |  etal |
+                         ext-link | fpage |  gov | isbn | 
+                         issn | issue | lpage | month | name | 
+                         patent | person-group | pub-id | 
+                         publisher-loc | publisher-name | season | 
+                         series | source | std | time-stamp | 
+                         uri | volume | year"                        >
+                         
+
+<!-- ============================================================= -->
+<!--                    SECTION CLASS (%section.ent;)              -->
+<!-- ============================================================= -->
+
+
+<!--                    SECTION CLASS ELEMENTS                     -->
+<!--                    Information for the reader that is at the
+                        same structural level as a Section, which is
+                        a headed structure full of smaller elements
+                        such as paragraphs.                        -->
+<!ENTITY % sec.class    "sec"                                        >
+
+<!-- ============================================================= -->
+<!--                    FLOATS CLASS (%section.ent;)              -->
+<!-- ============================================================= -->
+
+
+<!--                    FLOATS CLASS ELEMENTS                     -->
+<!--                    Information for the reader that is at the
+                        same structural level as a Section, which is
+                        a headed structure full of smaller elements
+                        such as paragraphs.                        -->
+<!ENTITY % floats-display.class
+                        "boxed-text | bio| bio-pic | chart | 
+                         chem-struct-wrapper |disp-formula | fig | 
+                         graphic | media | pull-quote | scheme | 
+                         table-wrap | object-group"              >
+
+<!-- ============================================================= -->
+<!--                    TABLE MODEL CLASSES                        -->
+<!-- ============================================================= -->
+                            
+
+<!--                    JUST TABLE CLASS                           -->
+<!--                    To include just a table <tale-wrap> 
+                        element                                    -->
+<!ENTITY % just-table.class
+                        "table-wrap"                                 >
+
+
+<!--                    TABLE CLASS ELEMENTS                       -->
+<!--                    Elements that will be used to contain the
+                        rows and columns inside the Table Wrapper 
+                        element <table-wrap>.  The following elements 
+                        can be set up for inclusion:
+                          XHTML Table Model    table               -->
+<!ENTITY % table.class  "table"                                      >
+                            
+
+<!--                    TABLE FOOT CLASS                           -->
+<!--                    Elements to include at the end of a table
+                        in the table.                              -->
+<!ENTITY % table-foot.class
+                        "table-wrap-foot"                            >
+                            
+              
+<!-- ================== End ACS XML Suite Default Classes  ======= -->

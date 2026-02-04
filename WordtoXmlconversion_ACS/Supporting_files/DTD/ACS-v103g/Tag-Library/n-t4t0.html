@@ -1,0 +1,123 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Production Flags</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;production-flags&gt;</h1>
+         <h1 class="elementname">Production Flags</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Used to create "flags", such as indicators in the Table of Contents, that describe
+            information relating to a document, for example, the presence of Supporting Information,
+            or
+            information used to flag other processing actions</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Source: Attribute <a href="n-zbr0.html"><span class="attrtag">journal-citation-display-style</span></a> is set pre-edit from variant table stored in DOTS. Attributes <a href="n-any0.html"><span class="attrtag">si-avail</span></a> and <a href="n-gxj0.html"><span class="attrtag">weo-avail</span></a> are set to "yes" if SI or WEO files are present in DOTS for the document; these should
+            be verified and updated if necessary during editing.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Empty</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-a660.html"><span class="attrtag">award-link</span></a> <a href="n-a660.html"><span class="attrname">Award Link</span></a></h5>
+         <h5 class="header"><a href="n-b660.html"><span class="attrtag">award-name</span></a> <a href="n-b660.html"><span class="attrname">Award Name</span></a></h5>
+         <h5 class="header"><a href="n-tad0.html"><span class="attrtag">cover</span></a> <a href="n-tad0.html"><span class="attrname">Cover Graphic</span></a></h5>
+         <h5 class="header"><a href="n-bjd0.html"><span class="attrtag">editorial</span></a> <a href="n-bjd0.html"><span class="attrname">Editorial Flag</span></a></h5>
+         <h5 class="header"><a href="n-xqr0.html"><span class="attrtag">internal-toc</span></a> <a href="n-xqr0.html"><span class="attrname">Internal ToC</span></a></h5>
+         <h5 class="header"><a href="n-zbr0.html"><span class="attrtag">journal-citation-display-style</span></a> <a href="n-zbr0.html"><span class="attrname">Journal Citation Display Style</span></a></h5>
+         <h5 class="header"><a href="n-msh0.html"><span class="attrtag">MathML-config-version</span></a> <a href="n-msh0.html"><span class="attrname">MathML Version Number</span></a></h5>
+         <h5 class="header"><a href="n-uvi0.html"><span class="attrtag">peer-reviewed</span></a> <a href="n-uvi0.html"><span class="attrname">Peer Reviewed</span></a></h5>
+         <h5 class="header"><a href="n-7hi0.html"><span class="attrtag">print-web</span></a> <a href="n-7hi0.html"><span class="attrname">Print-Web Publication</span></a></h5>
+         <h5 class="header"><a href="n-any0.html"><span class="attrtag">si-avail</span></a> <a href="n-any0.html"><span class="attrname">Supporting Information Available Flag</span></a></h5>
+         <h5 class="header"><a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> <a href="n-k9y0.html"><span class="attrname">Suppress in Print Flag</span></a></h5>
+         <h5 class="header"><a href="n-gxj0.html"><span class="attrtag">weo-avail</span></a> <a href="n-gxj0.html"><span class="attrname">WEO Available Flag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT production-flags EMPTY &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">This is an EMPTY element</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-pkt0.html"><span class="elementtag">&lt;processing-meta&gt;</span></a> <a href="n-pkt0.html"><span class="elementname">Processing Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;je&lt;/journal-id&gt;
+&lt;journal-title&gt;Journal of Chemical &amp;amp; Engineering Data&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;J. Chem. Eng. Data&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;0021-9568&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;1520-5134&lt;/issn&gt;
+&lt;coden&gt;jceaax&lt;/coden&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/jced"&gt;pubs.acs.org/jced&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.jced.5b00240&lt;/doi&gt;
+&lt;document-title&gt;Solubility of Hexane in aqueous solutions of 
+methyldiethanolamine (MDEA)&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;...&lt;/author-notes&gt;
+&lt;history&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;12&lt;/day&gt;&lt;month&gt;03&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;date date-type="accepted"&gt;&lt;day&gt;29&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;
+&lt;permissions open-access="no"&gt;
+&lt;copyright-holder&gt;American Chemical Society&lt;/copyright-holder&gt;
+&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;
+&lt;abstract&gt;&lt;p&gt;This paper presents new experimental solubility data of...MDEA.&lt;/p&gt;&lt;/abstract&gt;
+&lt;abstract-graphic href="je-2015-00240m_0006.tif" id="abs1"&gt;&lt;/abstract-graphic&gt;
+&lt;toc-graphic href="je-2015-00240m_0005.tif" id="tgr1"&gt;&lt;/toc-graphic&gt;
+&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;je5b00240&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;je-2015-00240m&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="je-2015-00240m_0012.eps"&gt;&lt;/meta-page-graphic&gt;
+<strong><span class="focus">&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles" si-avail="yes"&gt;&lt;/production-flags&gt;</span></strong>
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">journal-processing.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

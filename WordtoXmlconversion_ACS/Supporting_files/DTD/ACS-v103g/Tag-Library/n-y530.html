@@ -1,0 +1,137 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Line Break</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;break&gt;</h1>
+         <h1 class="elementname">Line Break</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Defined to allow the user to specify an explicit (non machine-generated) linebreak.
+            This
+            element is restricted to a very few contexts, for example, inside <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>s and inside table cells <a href="n-4hu0.html"><span class="elementtag">&lt;entry&gt;</span></a>.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">In most cases, the same effect that <span class="elementname">Line Break</span>
+            creates can be achieved, with much less potential damage to displays created with
+            other display
+            tools, by using the <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> element. For this
+            reason, use of <span class="elementname">Line Break</span> is discouraged, and use of
+            <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> is encouraged when automatic line flow
+            is unacceptable.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Empty</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT break EMPTY &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">This is an EMPTY element</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-7d20.html"><span class="elementtag">&lt;aff&gt;</span></a> <a href="n-7d20.html"><span class="elementname">Affiliation</span></a>; <a href="n-q2c0.html"><span class="elementtag">&lt;article-title&gt;</span></a> <a href="n-q2c0.html"><span class="elementname">Article Title</span></a>; <a href="n-6830.html"><span class="elementtag">&lt;byline&gt;</span></a> <a href="n-6830.html"><span class="elementname">Byline</span></a>; <a href="n-sr30.html"><span class="elementtag">&lt;chem-struct&gt;</span></a> <a href="n-sr30.html"><span class="elementname">Chemical Structure (Display)</span></a>; <a href="n-wda0.html"><span class="elementtag">&lt;department&gt;</span></a> <a href="n-wda0.html"><span class="elementname">Department Name: in an Address</span></a>; <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a> <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a>; <a href="n-dau0.html"><span class="elementtag">&lt;document-subtitle&gt;</span></a> <a href="n-dau0.html"><span class="elementname">Document Subtitle</span></a>; <a href="n-r4u0.html"><span class="elementtag">&lt;document-title&gt;</span></a> <a href="n-r4u0.html"><span class="elementname">Document Title</span></a>; <a href="n-4hu0.html"><span class="elementtag">&lt;entry&gt;</span></a> <a href="n-4hu0.html"><span class="elementname">Table Entry (OASIS Table Model)</span></a>; <a href="n-9pw0.html"><span class="elementtag">&lt;head&gt;</span></a> <a href="n-9pw0.html"><span class="elementname">Heading of a Section</span></a>; <a href="n-45t0.html"><span class="elementtag">&lt;product&gt;</span></a> <a href="n-45t0.html"><span class="elementname">Product Information</span></a>; <a href="n-y5e0.html"><span class="elementtag">&lt;sig-block&gt;</span></a> <a href="n-y5e0.html"><span class="elementname">Signature Block</span></a>; <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a> <a href="n-74g0.html"><span class="elementname">Title</span></a>; <a href="n-84n0.html"><span class="elementtag">&lt;web-title&gt;</span></a> <a href="n-84n0.html"><span class="elementname">Web Title</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+...&lt;table-wrap id="t1"&gt;&lt;label&gt;Table 1.&lt;/label&gt; 
+&lt;caption&gt;&lt;title&gt;Enzyme ... [the words in the table title]&lt;/title&gt;&lt;/caption&gt;
+  &lt;table frame="none"&gt;
+  &lt;tgroup cols="10"&gt;
+    &lt;colspec colname="col1" align="center"/&gt;
+    &lt;colspec colname="col2" align="center"/&gt;
+    &lt;colspec colname="col3" align="center"/&gt;
+    &lt;colspec colname="col4" align="center"/&gt;
+    &lt;colspec colname="col5" align="center"/&gt;
+    &lt;colspec colname="col6" align="center"/&gt;
+    &lt;colspec colname="col7" align="center"/&gt;
+    &lt;colspec colname="col8" align="center"/&gt;
+    &lt;colspec colname="col9" align="center"/&gt;
+    &lt;colspec colname="col10" align="center"/&gt;
+    &lt;thead&gt;
+      &lt;row valign="bottom"&gt;
+        &lt;entry namest="col1" nameend="col3"&gt;&lt;/entry&gt;
+        &lt;entry namest="col4" nameend="col10" rowsep="1"&gt;MIC&lt;sub&gt;99, 
+          &lt;/sub&gt;&amp;mu;g ml&lt;sup&gt;-1&lt;/sup&gt;(&amp;mu;M) &lt;xref rid="t1fnd"&gt;d&lt;/xref&gt;
+        &lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row rowsep="1" valign="top"&gt;
+        &lt;entry&gt;Compound&lt;xref rid="t1fna"&gt;a&lt;/xref&gt;&lt;/entry&gt;
+        &lt;entry&gt;IC&lt;sub&gt;50&lt;/sub&gt;(nM)&lt;xref rid="t1fnb"&gt;b&lt;/xref&gt;&lt;/entry&gt;
+        &lt;entry&gt;K&lt;sub&gt;i&lt;/sub&gt;&amp;prime;(nM)&lt;xref rid="t1fnc"&gt;c&lt;/xref&gt;&lt;/entry&gt;
+        &lt;entry&gt;H37&lt;sub&gt;Rv&lt;/sub&gt;&lt;/entry&gt;
+        &lt;entry&gt;H37&lt;sub&gt;Rv&lt;/sub&gt;&lt;xref rid="t1fne"&gt;e&lt;/xref&gt;<strong><span class="focus">&lt;break/&gt;</span></strong>
+           pMH29:&lt;italic&gt;inh&lt;bold&gt;A&lt;/bold&gt;&lt;/italic&gt;&lt;/entry&gt;
+       &lt;entry&gt;W210&lt;/entry&gt;
+       &lt;entry&gt;TN857&lt;/entry&gt;
+       &lt;entry&gt;NHN20&lt;/entry&gt;
+       &lt;entry&gt;HN335&lt;/entry&gt;
+       &lt;entry&gt;NH382&lt;/entry&gt;
+      &lt;/row&gt;    
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;row rowsep="0"&gt;
+      &lt;entry&gt;Triclosan&lt;/entry&gt;
+      &lt;entry&gt;1000&amp;plusmn;100&lt;/entry&gt;
+      &lt;entry&gt;220&amp;plusmn;20&lt;/entry&gt;
+      &lt;entry&gt;12.5&amp;plusmn;0&lt;/entry&gt;
+      &lt;entry&gt;33.3&amp;plusmn;12,9&lt;/entry&gt;
+      &lt;entry&gt;14.7&amp;plusmn;3.8&lt;/entry&gt;
+      &lt;entry&gt;12.5&amp;plusmn;0&lt;/entry&gt;
+      &lt;entry&gt;12.5&amp;plusmn;0&lt;/entry&gt;
+      &lt;entry&gt;18.8&amp;plusmn;6.3&lt;/entry&gt;
+      &lt;entry&gt;12.5&amp;plusmn;0&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry colname="col4"&gt;(43.1&amp;plusmn;0)&lt;/entry&gt;
+        &lt;entry colname="col5"&gt;(115&amp;plusmn;45)&lt;/entry&gt;
+        &lt;entry colname="col6"&gt;(50.8&amp;plusmn;13)&lt;/entry&gt;
+        &lt;entry colname="col7"&gt;(43.1&amp;plusmn;0)&lt;/entry&gt;
+        &lt;entry colname="col8"&gt;(43.1&amp;plusmn;0)&lt;/entry&gt;
+        &lt;entry colname="col9"&gt;(64.9&amp;plusmn;21.7)&lt;/entry&gt;
+        &lt;entry colname="col10"&gt;(43.1&amp;plusmn;0)&lt;/entry&gt;
+      &lt;/row&gt;
+    &lt;/tbody&gt; 
+  &lt;/tgroup&gt;
+&lt;/table&gt;
+&lt;table-wrap-foot&gt;
+   &lt;fn id="t1fna"&gt;&lt;label&gt;a&lt;/label&gt;&lt;p&gt;Footnote a&lt;/p&gt;&lt;/fn&gt;
+   &lt;fn id="t1fnb"&gt;&lt;label&gt;b&lt;/label&gt;&lt;p&gt;Footnote b&lt;/p&gt;&lt;/fn&gt;
+   &lt;fn id="t1fnc"&gt;&lt;label&gt;c&lt;/label&gt;&lt;p&gt;Footnote c&lt;/p&gt;&lt;/fn&gt;
+   &lt;fn id="t1fnd"&gt;&lt;label&gt;d&lt;/label&gt;&lt;p&gt;Footnote d&lt;/p&gt;&lt;/fn&gt;
+   &lt;fn id="t1fne"&gt;&lt;label&gt;e&lt;/label&gt;&lt;p&gt;Footnote e&lt;/p&gt;&lt;/fn&gt;          
+&lt;/table-wrap-foot&gt;
+&lt;/table-wrap&gt;...
+
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">format.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

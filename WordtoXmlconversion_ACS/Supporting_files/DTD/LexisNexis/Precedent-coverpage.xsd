@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.lexisnexis.com/namespace/uk/precedent-cp">
+  <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-Reference.xsd"/>
+  <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  <!--
+    
+    This file is part of the  LexisNexis Precedent schema. 
+    
+    	#LN:	This precedent-coverpage.rnc file provides elements for use by LexisNexis internal conversion applications. 
+      #LN:	This rnc file incorporates a number of basic coverpage elements into the Precedents schema. 
+    
+    
+    
+    VERSION HISTORY
+    
+    LexisNexis UK Data Architect: Hannah Clement, 15 March 2010
+    
+    MR 09/11/12 : removed lnb-prec-cp:list-group from the cover-page
+    
+  -->
+  <!--
+    LN: The following is an LexisNexis generic Precedent front coverpage element set. 
+    LN: 		           
+  -->
+  <xs:element name="front">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element minOccurs="0" ref="lnb-prec:date"/>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+               <xs:element ref="lnb-prec:block"/>
+               <xs:element ref="lnb-prec:party-group"/>
+               <xs:element ref="lnb-prec:horizontal-rule"/>
+            </xs:choice>
+            <xs:element ref="lnb-prec:title"/>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="lnb-prec:alttitle"/>
+            <xs:element minOccurs="0" maxOccurs="unbounded" ref="lnb-prec:subtitle"/>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+               <xs:element ref="lnb-prec:block"/>
+               <xs:element ref="lnb-prec:party-group"/>
+               <xs:element ref="lnb-prec:horizontal-rule"/>
+            </xs:choice>
+         </xs:sequence>
+         <xs:attributeGroup ref="lnb-prec-cp:coverpage-front.attlist"/>
+      </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="coverpage-front.attlist">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec-cp:front.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec-cp:front.word.display.attribute"/>
+      <xs:attributeGroup ref="lnb-prec-cp:front.word.toc.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="front.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="front.word.display.attribute">
+      <xs:attributeGroup ref="lnb-prec-cp:word-display"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="front.word.toc.attribute">
+      <xs:attributeGroup ref="lnb-prec-cp:word-toc"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="word-display">
+      <xs:attribute name="word-display" default="yes">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="yes"/>
+               <xs:enumeration value="no"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  <!-- KM 2012-08-20 (XMLCR20110808-0001): Added @word-toc attrib implying coverpage contributing auto-generated word toc -->
+  <xs:attributeGroup name="word-toc">
+      <xs:attribute name="word-toc">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="yes"/>
+               <xs:enumeration value="no"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  <!--
+    LN: The following is an LexisNexis generic Precedent back coverpage element set. 
+    LN: 		           
+  -->
+  <xs:element name="back">
+      <xs:complexType>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element ref="lnb-prec:block"/>
+            <xs:element ref="lnb-prec:horizontal-rule"/>
+         </xs:choice>
+         <xs:attributeGroup ref="lnb-prec-cp:coverpage-back.attlist"/>
+      </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="coverpage-back.attlist">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec-cp:back.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="back.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+</xs:schema>

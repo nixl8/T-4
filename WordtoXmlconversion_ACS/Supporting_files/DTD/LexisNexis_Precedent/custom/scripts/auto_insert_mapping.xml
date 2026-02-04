@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<markups>
+    <markup elementname="topicalTextComponent" xmlns:pg="urn:x-lexisnexis:content:practicalguidance:mastering:globaleditorial:1" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:x-lexisnexis:content:metadata:mastering:globaleditorial:1" xmlns:default="urn:x-lexisnexis:content:default:mastering:globaleditorial:1">
+        <pg:topicalTextComponentInformation><dc:identifier meta:identifierScheme='ECHo'></dc:identifier></pg:topicalTextComponentInformation><default:heading><default:title></default:title></default:heading><pg:body></pg:body>
+    </markup>
+    <markup elementname="ref:link" xmlns:ref="urn:x-lexisnexis:content:reference:mastering:globaleditorial:1">
+       <ref:marker><?Pub Tag template?>Insert Website Name Here<?Pub /template?></ref:marker><ref:locator><ref:locatorKey><ref:keyName name="URL"/><ref:keyValue value="INSERT ADDRESS HERE"/></ref:locatorKey></ref:locator>
+    </markup>
+    <markup elementname="default:listItem" xmlns:default="urn:x-lexisnexis:content:default:mastering:globaleditorial:1">
+        <default:p></default:p>
+    </markup>
+</markups>

@@ -1,0 +1,88 @@
+
+<!--
+     File isocyr1.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+<!ENTITY Acy              "AMP#x00410;" ><!--=capital A, Cyrillic -->
+<!ENTITY acy              "AMP#x00430;" ><!--=small a, Cyrillic -->
+<!ENTITY Bcy              "AMP#x00411;" ><!--=capital BE, Cyrillic -->
+<!ENTITY bcy              "AMP#x00431;" ><!--=small be, Cyrillic -->
+<!ENTITY CHcy             "AMP#x00427;" ><!--=capital CHE, Cyrillic -->
+<!ENTITY chcy             "AMP#x00447;" ><!--=small che, Cyrillic -->
+<!ENTITY Dcy              "AMP#x00414;" ><!--=capital DE, Cyrillic -->
+<!ENTITY dcy              "AMP#x00434;" ><!--=small de, Cyrillic -->
+<!ENTITY Ecy              "AMP#x0042D;" ><!--=capital E, Cyrillic -->
+<!ENTITY ecy              "AMP#x0044D;" ><!--=small e, Cyrillic -->
+<!ENTITY Fcy              "AMP#x00424;" ><!--=capital EF, Cyrillic -->
+<!ENTITY fcy              "AMP#x00444;" ><!--=small ef, Cyrillic -->
+<!ENTITY Gcy              "AMP#x00413;" ><!--=capital GHE, Cyrillic -->
+<!ENTITY gcy              "AMP#x00433;" ><!--=small ghe, Cyrillic -->
+<!ENTITY HARDcy           "AMP#x0042A;" ><!--=capital HARD sign, Cyrillic -->
+<!ENTITY hardcy           "AMP#x0044A;" ><!--=small hard sign, Cyrillic -->
+<!ENTITY Icy              "AMP#x00418;" ><!--=capital I, Cyrillic -->
+<!ENTITY icy              "AMP#x00438;" ><!--=small i, Cyrillic -->
+<!ENTITY IEcy             "AMP#x00415;" ><!--=capital IE, Cyrillic -->
+<!ENTITY iecy             "AMP#x00435;" ><!--=small ie, Cyrillic -->
+<!ENTITY IOcy             "AMP#x00401;" ><!--=capital IO, Russian -->
+<!ENTITY iocy             "AMP#x00451;" ><!--=small io, Russian -->
+<!ENTITY Jcy              "AMP#x00419;" ><!--=capital short I, Cyrillic -->
+<!ENTITY jcy              "AMP#x00439;" ><!--=small short i, Cyrillic -->
+<!ENTITY Kcy              "AMP#x0041A;" ><!--=capital KA, Cyrillic -->
+<!ENTITY kcy              "AMP#x0043A;" ><!--=small ka, Cyrillic -->
+<!ENTITY KHcy             "AMP#x00425;" ><!--=capital HA, Cyrillic -->
+<!ENTITY khcy             "AMP#x00445;" ><!--=small ha, Cyrillic -->
+<!ENTITY Lcy              "AMP#x0041B;" ><!--=capital EL, Cyrillic -->
+<!ENTITY lcy              "AMP#x0043B;" ><!--=small el, Cyrillic -->
+<!ENTITY Mcy              "AMP#x0041C;" ><!--=capital EM, Cyrillic -->
+<!ENTITY mcy              "AMP#x0043C;" ><!--=small em, Cyrillic -->
+<!ENTITY Ncy              "AMP#x0041D;" ><!--=capital EN, Cyrillic -->
+<!ENTITY ncy              "AMP#x0043D;" ><!--=small en, Cyrillic -->
+<!ENTITY numero           "AMP#x02116;" ><!--=numero sign -->
+<!ENTITY Ocy              "AMP#x0041E;" ><!--=capital O, Cyrillic -->
+<!ENTITY ocy              "AMP#x0043E;" ><!--=small o, Cyrillic -->
+<!ENTITY Pcy              "AMP#x0041F;" ><!--=capital PE, Cyrillic -->
+<!ENTITY pcy              "AMP#x0043F;" ><!--=small pe, Cyrillic -->
+<!ENTITY Rcy              "AMP#x00420;" ><!--=capital ER, Cyrillic -->
+<!ENTITY rcy              "AMP#x00440;" ><!--=small er, Cyrillic -->
+<!ENTITY Scy              "AMP#x00421;" ><!--=capital ES, Cyrillic -->
+<!ENTITY scy              "AMP#x00441;" ><!--=small es, Cyrillic -->
+<!ENTITY SHCHcy           "AMP#x00429;" ><!--=capital SHCHA, Cyrillic -->
+<!ENTITY shchcy           "AMP#x00449;" ><!--=small shcha, Cyrillic -->
+<!ENTITY SHcy             "AMP#x00428;" ><!--=capital SHA, Cyrillic -->
+<!ENTITY shcy             "AMP#x00448;" ><!--=small sha, Cyrillic -->
+<!ENTITY SOFTcy           "AMP#x0042C;" ><!--=capital SOFT sign, Cyrillic -->
+<!ENTITY softcy           "AMP#x0044C;" ><!--=small soft sign, Cyrillic -->
+<!ENTITY Tcy              "AMP#x00422;" ><!--=capital TE, Cyrillic -->
+<!ENTITY tcy              "AMP#x00442;" ><!--=small te, Cyrillic -->
+<!ENTITY TScy             "AMP#x00426;" ><!--=capital TSE, Cyrillic -->
+<!ENTITY tscy             "AMP#x00446;" ><!--=small tse, Cyrillic -->
+<!ENTITY Ucy              "AMP#x00423;" ><!--=capital U, Cyrillic -->
+<!ENTITY ucy              "AMP#x00443;" ><!--=small u, Cyrillic -->
+<!ENTITY Vcy              "AMP#x00412;" ><!--=capital VE, Cyrillic -->
+<!ENTITY vcy              "AMP#x00432;" ><!--=small ve, Cyrillic -->
+<!ENTITY YAcy             "AMP#x0042F;" ><!--=capital YA, Cyrillic -->
+<!ENTITY yacy             "AMP#x0044F;" ><!--=small ya, Cyrillic -->
+<!ENTITY Ycy              "AMP#x0042B;" ><!--=capital YERU, Cyrillic -->
+<!ENTITY ycy              "AMP#x0044B;" ><!--=small yeru, Cyrillic -->
+<!ENTITY YUcy             "AMP#x0042E;" ><!--=capital YU, Cyrillic -->
+<!ENTITY yucy             "AMP#x0044E;" ><!--=small yu, Cyrillic -->
+<!ENTITY Zcy              "AMP#x00417;" ><!--=capital ZE, Cyrillic -->
+<!ENTITY zcy              "AMP#x00437;" ><!--=small ze, Cyrillic -->
+<!ENTITY ZHcy             "AMP#x00416;" ><!--=capital ZHE, Cyrillic -->
+<!ENTITY zhcy             "AMP#x00436;" ><!--=small zhe, Cyrillic -->

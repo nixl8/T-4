@@ -1,0 +1,107 @@
+#
+# File:     quantum_editinit.acl
+# Location: custom/editinit
+# Author:   Philip Hodder
+# Contact:  philip.hodder@lexisnexis.co.uk
+# Date:     2016-08-12
+#
+# Change Log:
+#
+
+package quantum_editinit;
+
+#----------------
+#
+#  include files
+#
+#----------------
+
+source quantum_dlg;
+source quantum_utils;
+
+#--------------------------------
+#
+# function declarations
+#
+#--------------------------------
+
+function init(){};
+
+global _STRICT_ = 1;
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise
+#
+# ---------------------------------------------------------------------
+
+function init()
+{
+	if (doc_type() == 'sch_casereport')
+	{
+		local menu_bar_name = "Quantum";
+
+		if ( !menu_exists('.$menu_bar_name') )
+		{
+			menu_add -menu -before .Help $menu_bar_name;
+			menu_add ".$menu_bar_name." "Show Quantum Dialog"					-cmd {quantum_dlg::load_dialog();};
+			menu_add ".$menu_bar_name." "Update Quantum Dialog"					-cmd {quantum_dlg::update_dialog();};
+			menu_add ".$menu_bar_name." "" -separator;
+			menu_add ".$menu_bar_name." "Add Authoring Judge" 					-cmd {quantum_dlg::add_authoring_judges();};
+			menu_add ".$menu_bar_name." "Add Legal Representative (Claimant)" 	-cmd {quantum_dlg::add_legal_representative("claimant");};
+			menu_add ".$menu_bar_name." "Add Legal Representative (Defendant)" 	-cmd {quantum_dlg::add_legal_representative("defendant");};
+			menu_add ".$menu_bar_name." "Add Party Details" 					-cmd {quantum_dlg::add_party_details();};
+			menu_add ".$menu_bar_name." "Add Report Event Information" 			-cmd {quantum_dlg::add_report_event_information();};
+			menu_add ".$menu_bar_name." "Add Report Provider (Person)"			-cmd {quantum_dlg::add_report_provider_person();};
+			menu_add ".$menu_bar_name." "Add Report Provider Contact Details"	-cmd {quantum_dlg::add_report_provider_contact_details();};
+			menu_add ".$menu_bar_name." "Add Report Provider (Organization)"	-cmd {quantum_dlg::add_report_provider_organization();};
+			menu_add ".$menu_bar_name." "" -separator;
+			menu_add ".$menu_bar_name." "Add Court Jurisdiction" 				-cmd {quantum_dlg::add_court_jurisdiction();};
+			menu_add ".$menu_bar_name." "Add Provision Date" 					-cmd {quantum_dlg::add_provision_date();};
+			menu_add ".$menu_bar_name." "" -separator;
+			menu_add ".$menu_bar_name." "Add Injury Infections" 				-cmd {quantum_dlg::add_injury_infections();};
+			menu_add ".$menu_bar_name." "Add Primary Injury Duration" 			-cmd {quantum_dlg::add_injury_duration("primary");};
+			menu_add ".$menu_bar_name." "Update All Primary Injury Durations" 	-cmd {quantum_dlg::update_all_injury_durations("primary");};
+			menu_add ".$menu_bar_name." "Add Secondary Injury" 					-cmd {quantum_dlg::add_secondary_injury();};
+			menu_add ".$menu_bar_name." "Add Secondary Injury Classification" 	-cmd {quantum_dlg::add_secondary_injury_classification();};
+			menu_add ".$menu_bar_name." "Add Secondary Injury Duration" 		-cmd {quantum_dlg::add_injury_duration("secondary");};
+			menu_add ".$menu_bar_name." "Update All Secondary Injury Durations" -cmd {quantum_dlg::update_all_injury_durations("secondary");};
+			menu_add ".$menu_bar_name." "" -separator;
+			menu_add ".$menu_bar_name." "Apply Editorial Fixes" 				-cmd {quantum_dlg::apply_editorial_fixes();};
+			menu_add ".$menu_bar_name." "Add Metadata" 							-cmd {quantum_dlg::add_metadata();};
+			menu_add ".$menu_bar_name." "Update Metadata" 						-cmd {quantum_dlg::update_doc_metadata(current_doc(), 2);};
+			menu_add ".$menu_bar_name." "Remove Comments" 						-cmd {quantum_utils::remove_comments();};
+			menu_add ".$menu_bar_name." "" -separator;
+			menu_add ".$menu_bar_name." "Convert to Clinical Negligence" 		-cmd {quantum_dlg::convert_to_clinical_negligence();};
+			menu_add ".$menu_bar_name." "Convert to Non-Clinical Negligence" 	-cmd {quantum_dlg::convert_to_non_clinical_negligence();};
+			menu_add ".$menu_bar_name." "" -separator;
+			menu_add ".$menu_bar_name." "Insert Submission Form Details" 		-cmd {quantum_dlg::insert_submission_form_details("");};
+			menu_add ".$menu_bar_name." "Batch Process Submission Forms" 		-cmd {quantum_dlg::batch_process_submission_forms();};
+        }
+
+		# set message location to statusbar only
+		set -local messagelocation=statusbar
+
+		# make sure £ signs are displayed properly in the dialog
+		set -local writenonasciichar=entref
+
+		# various symbols in the symbol dropdown
+		set -local entitylist ="#8364 #176 #169 #8230 #10003 #160 #x2612 #x2613 #x2610 #x2611"
+
+		# attach callback for saving a file
+		doc_add_callback(current_doc(), "save", "quantum_dlg::update_doc_metadata");
+		doc_add_callback(current_doc(), "saveas", "quantum_dlg::update_doc_metadata");
+	}
+
+	return 1;
+}
+
+init();

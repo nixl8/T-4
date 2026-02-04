@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.w3.org/XML/1998/namespace">
+  <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-Reference.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+  <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+  <xs:attribute name="space">
+      <xs:simpleType>
+         <xs:restriction base="xs:token">
+            <xs:enumeration value="default"/>
+            <xs:enumeration value="preserve"/>
+         </xs:restriction>
+      </xs:simpleType>
+  </xs:attribute>
+  <xs:attribute name="lang" type="xs:string"/>
+  <xs:attribute name="base" type="xs:anyURI"/>
+</xs:schema>

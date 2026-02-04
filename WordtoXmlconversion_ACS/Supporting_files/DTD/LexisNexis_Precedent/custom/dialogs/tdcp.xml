@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2013, v.4002-->
+<!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN"
+ "xui.dtd" [
+<!ENTITY % xuidlgStrings PUBLIC "-//Arbortext//ENTITIES XUI XML 1.0//EN" "">
+%xuidlgStrings;
+]>
+<window dock="none" id="window-1-14231772">
+<groupbox orient="vertical">
+<tabbox selection="termspanel">
+<tabpanel id="termspanel" label="Terms" orient="vertical">
+<listbox id="TermsList" sorted="false" type="multiple"></listbox>
+<separator/>
+<groupbox pack="start">
+<checkbox id="TermCaseSensitive" checked="true" label="Case sensitive"></checkbox>
+</groupbox>
+<separator/>
+<groupbox>
+<button id="TermOkButton" label="Apply to Selected" type="accept"></button>
+<button id="TermApplyToAllButton" label="Apply to all"></button>
+<button id="TermClose" label="Close" type="cancel"></button>
+</groupbox>
+</tabpanel>
+<tabpanel id="dcpanel" label="Document Class Terms" orient="vertical">
+<listbox id="DCList" sorted="true" type="single"></listbox>
+<separator/>
+<groupbox pack="start">
+<checkbox id="DCCaseSensitive" checked="true" label="Case sensitive"></checkbox>
+</groupbox>
+<separator/>
+<groupbox>
+<button id="DCOkButton" label="Apply to Selected" type="accept"></button>
+<button id="DCApplyToAllButton" label="Apply to all"></button>
+<button id="DCClose" label="Close" type="cancel"></button>
+</groupbox>
+</tabpanel>
+<tabpanel id="partypanel" label="Parties" orient="vertical">
+<listbox id="PartiesList" sorted="true" type="multiple"></listbox>
+<separator/>
+<groupbox pack="start">
+<checkbox id="PartyCaseSensitive" checked="true" label="Case sensitive">
+</checkbox>
+</groupbox>
+<separator/>
+<groupbox>
+<button id="PartyOkButton" label="Apply to Selected" type="accept"></button>
+<button id="PartyApplyToAllButton" label="Apply to all"></button>
+<button id="PartyClose" label="Close" type="cancel"></button>
+</groupbox>
+</tabpanel>
+</tabbox>
+</groupbox>
+</window>

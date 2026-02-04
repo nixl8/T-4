@@ -1,0 +1,667 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Tag Library Introduction</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="intro">
+         <h1 class="header">General Introduction</h1>
+         <p class="para">As part of an effort to create applications through which information can be shared
+            and reused
+            across ACS publications, the ACS has developed a document architecture for journal
+            content. This Tag
+            Library describes the elements and attributes that have been created to support the
+            structures
+            contained within or associated with journal material. This model described here was
+            developed from
+            specific modeling requirements determined during a Document Analysis Workshop held
+            in October
+            2005.</p>
+         <p class="para">The rest of this introduction describes:</p>
+         <ul class="bullist">
+            <li>
+               <a href="n-q200.html#doc-model">ACS Document Models</a>
+               </li>
+            <li>
+               <a href="n-q200.html#doc-unit">Document as the Managed Unit</a>
+               </li>
+            <li>
+               <a href="n-q200.html#doc-struct">The Structure of an ACS "Document"</a>
+               </li>
+            <li>
+               <a href="n-q200.html#mod-design">Model Design Principles</a>
+               
+               <ul class="bullist">
+                  <li>
+                     <a href="n-q200.html#unimodel">Unified Model</a>
+                     </li>
+                  <li>
+                     <a href="n-q200.html#model-princip">Principles of the XML Modeling</a>
+                     </li>
+                  <li>
+                     <a href="n-q200.html#modular">Modular Suite Design</a>
+                     </li>
+                  <li>
+                     <a href="n-q200.html#nlm-mod">Use of the NLM Journal Publishing DTD</a>
+                     </li>
+               </ul>
+               </li>
+            <li>
+               <a href="n-q200.html#howto">How To Read This Tag Library</a>
+               
+               <ul class="bullist">
+                  <li>
+                     <a href="n-q200.html#terms">Terms and Definitions</a>
+                     </li>
+                  <li>
+                     <a href="n-q200.html#tagset">Learn the Tag Set</a>
+                     </li>
+                  <li>
+                     <a href="n-q200.html#structure">Structure of This Tag Library</a>
+                     </li>
+                  <li>
+                     <a href="n-q200.html#typog">Tag Library Typographic Conventions</a>
+                     </li>
+               </ul>
+               </li>
+            <li>
+               <a href="n-q200.html#other-features">Other Features of the ACS Document Model</a>
+               
+               <ul class="bullist">
+                  <li>
+                     <a href="n-q200.html#live-doc">Enabling the Living Document</a>
+                     </li>
+               </ul>
+               </li>
+         </ul>
+         <hr class="hrule">
+         <div class="section"><a name="doc-model"></a><h2 class="header">ACS Document Models</h2>
+            <p class="para">Two types of documents have been modeled and are described in this Tag Library. 
+               <ul class="bullist">
+                  <li>"Document" ─ The main model describes a content component of a journal such
+                     as a research article, feature article, or new story. The scope of that model is all
+                     the content of
+                     a document, such as a research article, that is part of the technical or editorial
+                     content of a
+                     printed or online journal. The model for such a document includes the full text and
+                     graphical
+                     content of the document, metadata (data about the document) that needs to travel with
+                     the document,
+                     the links to external resources that need to travel with the document, as well as
+                     any auxiliary
+                     material (such as list of cited references, acknowledgments, appendices, and pointers
+                     to supporting
+                     information such as animations and datasets) that is associated with the document
+                     and stored in the
+                     document's XML instance.</li>
+                  <li>"Issue Stub" ─ A supporting model structure has been built for issue-specific
+                     material. Most of the content of a journal is directly related to a document (document
+                     title,
+                     document contents, corresponding author, Table of Contents synopsis of a document)
+                     or is better
+                     handled in applications other than an XML document. However, there a few items of
+                     information
+                     related to a particular issue of a journal that are not associated with a specific
+                     document inside
+                     that issue, for example, cover description and cover art when those are not tied to
+                     any one
+                     document, thematic issue keywords, and material for a print Table of Contents that
+                     does not have any
+                     other expression in the issue, such as a Table of Contents pointer to an online-only
+                     news
+                     story.</li>
+               </ul>
+            </p>
+         </div>
+         <hr class="hrule">
+         <div class="section"><a name="doc-unit"></a><h2 class="header">Document as the Managed Unit</h2>
+            <p class="para">The XML model for a "document" is not limited to technical material and research
+               articles, but covers other contents of a journal such as feature stories, news briefs,
+               letters,
+               commentaries, communications, additions and corrections, and perspectives. Although
+               these documents
+               go through different life cycles and production processing, for example, some undergo
+               rigorous
+               peer-review and some do not, all can be modeled using the same XML model. By design,
+               this model also
+               works for editorial content such as Instructions to Authors, Ethical Guidelines, and
+               Editorials as
+               well as special document types such as Obituaries, Chemical Profiles, Historical Notes,
+               Nanosecond
+               essays, and Technical Notes. </p>
+            <p class="para">The top-level document element for the major XML model is named "document" rather
+               than a more descriptive name such as "article" because of the wide variety of journal
+               material modeled in this single XML architecture. The <a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a> will be the managed unit for this XML architecture. Research articles,
+               feature stories, news briefs, and editorials are thus all examples of documents. In
+               current
+               processing, such documents are called "manuscripts" before they are published, and
+               are
+               most assigned manuscript numbers at that time. After publication, such material has
+               been called
+               article, letter, feature, communication, etc. The more generic word "document" is
+               intended
+               to accommodate all these materials at all stages of the life cycle.</p>
+            <p class="para">This architecture also sets up a smaller subsidiary unit called "Issue Stub" that
+               will act as an XML wrapper for the issue-specific material that is not tied to a particular
+               document
+               and would thus have no home in a completely document-centric XML repository. </p>
+            <hr class="hrule">
+            <div class="section"><a name=""></a><h2 class="header">Not Included by Design</h2>
+               <p class="para">Calendars, other lists of events, meeting announcements, and other ephemera have not
+                  been
+                  given explicit semantic or structural models; when needed in XML form, such material
+                  will be
+                  constructed as ordinary documents, comprised of paragraphs, lists, sections, etc.
+                  with no particular
+                  semantic structures.</p>
+               <p class="para">Since this is an XML model for journal articles (and similar materials), rather than
+                  for
+                  complete journals, there is no overarching model for a collection of documents. Therefore
+                  the
+                  following material has not been modeled:
+                  <ul class="bullist">
+                     <li>Display advertising for products or companies; and</li>
+                     <li>Job search or classified advertising.</li>
+                  </ul>
+               </p>
+            </div>
+         </div>
+         <hr class="hrule">
+         <div class="section"><a name="doc-struct"></a><h2 class="header">The Structure of an ACS "Document"</h2>
+            <p class="para">The ACS XML model defines a document that is a top-level component of a journal such
+               as a
+               research article, a book or product review, or a feature article. Each such document
+               is composed of
+               at least two components, which must appear in the following order:
+               <ul class="bullist">
+                  <li>Metadata (required). The <a href="n-qjv0.html"><span class="elementtag">&lt;metadata&gt;</span></a> element
+                     contains the bibliographic, linking, and any processing information about a document,
+                     for example,
+                     the title of a research article, the journal in which it appears, the date and issue
+                     of publication
+                     for that issue of that journal, a copyright statement, etc. The <a href="n-qjv0.html"><span class="elementtag">&lt;metadata&gt;</span></a> contains both content-style metadata (such as the document title) that
+                     appears in the print publication or on the website and processing metadata (such as
+                     a running head
+                     title) that is intended for use by ACS staff during publication production.</li>
+                  <li>Body of the document (required). The body of the document (such as a research article)
+                     is the
+                     main textual and graphic content of the document. This usually consists of paragraphs
+                     and sections,
+                     which may themselves contain figures, tables, schemes, etc.</li>
+                  <li>Back matter for the document (optional). If present, the document back matter contains
+                     information that is ancillary to the main text, such as a list of cited references
+                     or an
+                     appendix.</li>
+               </ul>
+               </p>
+         </div>
+         <hr class="hrule">
+         <div class="section"><a name="mod-design"></a><h2 class="header">Model Design Principles</h2>
+            <hr class="hrule">
+            <div class="section"><a name="unimodel"></a><h2 class="header">Unified Model</h2>
+               <p class="para">The ACS journals and web pages exhibit a wide variety of content types, sources of
+                  material,
+                  and types of processing.
+                  <ul class="bullist">
+                     <li>Content for ACS journals comes from multiple sources. Content may be unsolicited contributed
+                        (as are most research articles), solicited material (such as most feature articles,
+                        perspectives,
+                        and reviews), produced by an editor (for example, editorials and perspectives), or
+                        written by
+                        in-house staff (as are most news briefs). </li>
+                     <li> Some material is peer-reviewed using external subject matter expert reviewers; some
+                        material
+                        is checked only by in-house editors.</li>
+                     <li>Some journal materials have unique features, for example, feature articles include
+                        deks and
+                        editorials may have signature blocks. In particular, the magazine-style A-pages and
+                        the conventional
+                        research article pages may have very different components and styles. </li>
+                     <li>The metadata for a journal component varies from initial submission through peer review,
+                        editing, publication, and archiving.</li>
+                     <li>Current journal processes have evolved over the years and current content may not
+                        be
+                        structured or formatted in exactly the same way as the historical backfile.</li>
+                  </ul>
+               </p>
+               <p class="para">These differences in document processing, content and metadata structures, and year
+                  of
+                  publication (historical backfile versus current) have been melded into a single XML
+                  model for
+                  journal content. None of the life cycle or content type distinctions have been made
+                  into different
+                  models for these types of content (although the type of article can be captured using
+                  the
+                  <a href="n-n6h0.html"><span class="attrtag">msc-type</span></a> attribute on the <span class="elementtag">&lt;document-id&gt;</span> element). Any content that cannot be expected to be present at initial
+                  submission has been made optional, even if it might be logically required later in
+                  the life-cycle,
+                  with the single exception that every document must contain either a <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a> or a <a href="n-84n0.html"><span class="elementtag">&lt;web-title&gt;</span></a>.</p>
+            </div>
+            <hr class="hrule">
+            <div class="section"><a name="model-princip"></a><h2 class="header">Principles of the XML Modeling</h2>
+               <p class="para">The following design principles informed the creation of the XML model.
+                  <ul class="bullist">
+                     <li>Since the model must cover different processing stages, documents with unique features,
+                        and
+                        work with the backfile of older material as well as with current practice, the model
+                        is descriptive
+                        of current practice not prescriptive to drive that practice. </li>
+                     <li>The model has been designed so that an XML document tagged according to it will contain
+                        all of
+                        the published content of the document, even content that may have been generated by
+                        some editorial
+                        or authoring tool, for example content such as the labels "Figure 1", "Table 4",
+                        and the number prefixes of items in numbered lists. There are a very few exceptions
+                        to this, where
+                        content is generated on display. These are: 
+                        <div class="deflist">
+                           <table class="deflisttable">
+                              <tr class="row1">
+                                 <td class="dterm">
+                                    <p>Corresponding author indicator</p>
+                                 </td>
+                                 <td class="ddef">
+                                    <p class="para">The * that indicates that this person is the (or one of the) corresponding author(s)
+                                       on a
+                                       document is generated on display when the value of <a href="n-q5d0.html"><span class="attrtag">corresponding</span></a> on <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> is "<tt>yes</tt>".</p>
+                                 </td>
+                              </tr>
+                              <tr class="row0">
+                                 <td class="dterm">
+                                    <p>bullets</p>
+                                 </td>
+                                 <td class="ddef">
+                                    <p class="para">A bullet is generated to mark the start of every <a href="n-wvv0.html"><span class="elementname">List Item</span></a> in a <a href="n-kxv0.html"><span class="elementname">List</span></a> of
+                                       <a href="n-bxh0.html"><span class="attrname">Type of List</span></a> "bullet".</p>
+                                 </td>
+                              </tr>
+                              <tr class="row1">
+                                 <td class="dterm">
+                                    <p>Citation punctuation</p>
+                                 </td>
+                                 <td class="ddef">
+                                    <p class="para">In the journal-specific ACS citation types (<a href="n-yb00.html"><span class="elementtag">&lt;acs-no-titles&gt;</span></a>, <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a>, and
+                                       <a href="n-kh00.html"><span class="elementtag">&lt;acs-biochem&gt;</span></a>), but not in the general purpose
+                                       <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a>, punctuation and spacing are generated on
+                                       display.</p>
+                                 </td>
+                              </tr>
+                              <tr class="row0">
+                                 <td class="dterm">
+                                    <p>Reference to a Citation</p>
+                                 </td>
+                                 <td class="ddef">
+                                    <p class="para"><a href="n-jfc0.html"><span class="elementname">Reference Callout</span></a>s are <em>usually</em> empty, and the reference numbers they point to are generated on display. In rare
+                                       cases, where Harvard-style citations callouts are used, the text of the callout is
+                                       in the XML. For
+                                       details, see <a href="n-jfc0.html"><span class="elementname">Reference Callout</span></a>.</p>
+                                 </td>
+                              </tr>
+                           </table>
+                        </div>
+                        </li>
+                     <li>The markup is rich enough to support both HTML and print. That is, while the model
+                        does not
+                        include elements specific to any particular display application, it contains metadata
+                        elements,
+                        processing flag elements, and display-specific elements such as typographic emphasis
+                        that can be
+                        used to convert the tagged XML into HTML or XHTML according to a variety of designs
+                        or that allow
+                        pages to be formatted based on the XML.</li>
+                  </ul>
+                  </p>
+            </div>
+            <hr class="hrule">
+            <div class="section"><a name="modular"></a><h2 class="header">Modular Suite Design</h2>
+               <p class="para">Both models have been constructed using a set of XML DTD "modules", each of which
+                  is
+                  a separate physical file. No module is an entire DTD by itself, but these modules
+                  can be combined
+                  into a number of different DTDs. Modules are primarily intended for programmer maintenance;
+                  all the
+                  elements of the same "type" (class) are stored together and a given DTD call in these
+                  pieces. Since both the ACS Journal DTD and the ACS Issue Stub DTD have both been built
+                  from these
+                  modules, the Tag Library will describe the elements, attributes, and XML entities
+                  used in both DTDs
+                  and in the modules of the ACS XML DTD Suite.</p>
+               <p class="para">There are many advantages to such a modular approach. The smaller units are written
+                  once,
+                  maintained in one place, and used in many different document models. This means that
+                  an element used
+                  by both models (and any future models), such as the <a href="n-tet0.html"><span class="elementtag">&lt;publisher-name&gt;</span></a> element, will have the same structure and meaning in both models.
+                  There is no need to defined and maintain the same elements twice. This makes it much
+                  easier to keep
+                  lower level structures consistent across document types, while allowing for any real
+                  differences
+                  between types that analysis identifies. There are other production advantages as well,
+                  including:
+                  <ul class="bullist">
+                     <li>A document model for a new function (such as a book model or magazine model) or a
+                        new
+                        publication type can be built quickly, since most of the necessary components will
+                        already be
+                        defined in the modular Suite.</li>
+                     <li>Editorial and production personnel can bring the experience gained on one tagging
+                        project
+                        directly to the next with very little loss or retraining.</li>
+                     <li>Software customized for the tag set (such as authoring applications, typesetting,
+                        content
+                        management systems, and electronic display tools) can be written once, shared among
+                        projects, and
+                        modified only for real distinctions.</li>
+                  </ul>
+               </p>
+            </div>
+            <hr class="hrule">
+            <div class="section"><a name="nlm-mod"></a><h2 class="header">Use of the NLM Journal Publishing DTD</h2>
+               <p class="para">This ACS journal XML DTD Suite was developer using the National Library of Medicine
+                  (NLM)
+                  Publishing DTD and the modules of the NLM Archiving and Interchange DTD Suite as a
+                  starting place
+                  for convenience, consistency, and speed of DTD development. The ACS XML DTD Suite
+                  uses the same
+                  modularization and parameter entity extension mechanisms as the NLM journal DTDs because
+                  this is
+                  current best practice in an environment in which multiple sets of DTDs are expected,
+                  and ACS is
+                  likely to want additional DTDs. The ACS XML models have been informed by the NLM ones,
+                  but not
+                  written as either a subset of or s strict superset of the NLM models. While a very
+                  few lower level
+                  structures have been used without modification, all top-level structures, metadata,
+                  and the overall
+                  organization are all ACS-specific, based on material developed in the requirements
+                  workshop.</p>
+            </div>
+         </div>
+         <hr class="hrule">
+         <div class="section"><a name="howto"></a><h2 class="header">How to Read This Tag Library</h2>
+            <hr class="hrule">
+            <div class="section"><a name="terms"></a><h2 class="header">Terms and Definitions</h2>
+               <div class="deflist">
+                  <table class="deflisttable">
+                     <tr class="row1">
+                        <td class="dterm">
+                           <p>Element</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para"> Elements are nouns, like "<span class="elementname">Document Title</span>" and "<span class="elementname">Abstract</span>", that represent
+                              components of journal documents. Elements are used to build both the content of the
+                              document and the
+                              accompanying metadata (data <em>about</em> the document).</p>
+                        </td>
+                     </tr>
+                     <tr class="row0">
+                        <td class="dterm">
+                           <p>Attribute</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">Attributes describe facts about an element, for example, the element <span class="elementtag">&lt;kwd&gt;</span> takes an attribute that names who assigned the keywords to the
+                              document (for example, the author, an ACS editor, or a professional indexing service)
+                              and the
+                              element <span class="elementtag">&lt;graphic&gt;</span> takes an attribute that names a
+                              pointer to an external file that contains the image. Each attribute has a name for
+                              use in a tagged
+                              document (e.g., <span class="attrtag">kwd-assigner</span>), a longer more
+                              reader-friendly name (e.g., <span class="attrname">Keyword Assigner</span>) and one or
+                              more values (e.g., "<tt>author</tt>", "<tt>editor</tt>", "<tt>indexer</tt>", or "<tt>marketing</tt>").</p>
+                        </td>
+                     </tr>
+                     <tr class="row1">
+                        <td class="dterm">
+                           <p>Metadata</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">Metadata is data <em>about</em> the data, for example, bibliographic
+                              information or keywords. The distinction is between metadata elements, which <em>describe</em> a document (such as the name of the journal in which the document was published
+                              or the publication date), versus content elements, which contain the textual and graphical
+                              content
+                              of the document (such as paragraph or section).</p>
+                        </td>
+                     </tr>
+                  </table>
+               </div>
+            </div>
+            <hr class="hrule">
+            <div class="section"><a name="tagset"></a><h2 class="header">Learn the Tag Set</h2>
+               <p class="para">This Tag Library describes the elements and attributes that may be used to tag ACS
+                  journal
+                  material. How you use the documentation will depend on what you need to learn about
+                  the modules and
+                  the DTD. While this material is intended primarily for persons who want to tag documents
+                  according
+                  to the ACS models, production personnel who need to maintain the models can also use
+                  this to get a
+                  close look at the elements, how structures are formed, and to see how specific XML
+                  elements and
+                  attribute are defined. There is separate documentation for developers and the people
+                  who will be
+                  maintaining the model.</p>
+               <p class="para">If you want to learn about the elements and the attributes in the ACS Suite so that
+                  you can
+                  tag documents according to this model, convert documents from another XML model into
+                  this one, or
+                  learn how the journal article model is constructed, here is a good way to start.
+                  <ul class="bullist">
+                     <li>Read the Tag Library General Introduction, taking particular note of the next section
+                        which
+                        describes the structure of the Tag Library, so you will know what resources are available.</li>
+                     <li>Next, if you do not know the symbols used in the Document Hierarchy diagrams section,
+                        read the
+                        "<a href="n-weu2.html#nearfar-key">Key to the Near &amp; Far
+                           Diagrams</a>".</li>
+                     <li>Once you know the symbols, scan the Document Hierarchy diagrams to get a good sense
+                        of the
+                        top-level elements (<a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a> and <a href="n-wgx0.html"><span class="elementtag">&lt;issue-stub&gt;</span></a>) and what can be inside each.</li>
+                     <li>Find what is inside an <a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a> (Inside a
+                        <a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a>, there can only be <a href="n-qjv0.html"><span class="elementname">Metadata</span></a> followed by a <a href="n-8yc0.html"><span class="elementtag">&lt;body&gt;</span></a> followed by optional <a href="n-uec0.html"><span class="elementtag">&lt;back&gt;</span></a>.)
+                        Now what is inside each of the three large pieces of a document, then keep working
+                        your way down.
+                        </li>
+                     <li>Next. choose an element from one of the diagrams. Then look that element up in the
+                        Elements
+                        Section to find the full name of the element, its definition, usage notes, what content
+                        is allowed
+                        inside it, where it may be used, and any attributes it takes (and whether they are
+                        required or
+                        optional). Then look up one of the attributes to find its full name, usage notes,
+                        and potential
+                        values.).</li>
+                  </ul>
+               </p>
+            </div>
+            <hr class="hrule">
+            <div class="section"><a name="structure"></a><h2 class="header">Structure of This Tag Library</h2>
+               <p class="para">This Tag Library contains the following sections:</p>
+               <div class="deflist">
+                  <table class="deflisttable">
+                     <tr class="row1">
+                        <td class="dterm">
+                           <p>Introduction</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">This introduction to the contents of this Tag Library, to the design philosophy and
+                              intended
+                              usage of ACS tag set, and to the current XML models that have been built from the
+                              tag set.</p>
+                        </td>
+                     </tr>
+                     <tr class="row0">
+                        <td class="dterm">
+                           <p>Elements Section</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">Descriptions of the elements used in the ACS XML models. This section contains many
+                              element
+                              descriptions, listed in alphabetical order by tag name. (Note: Each element has two
+                              names: a
+                              "tag name" (more formally called an element-type name) that is used in tagged documents,
+                              the DTDs, and by the software, and a friendlier "element name" (typically longer)
+                              that
+                              provides a fuller, more descriptive name for the benefit of human readers. For example,
+                              a tag name
+                              might be<a href="n-dqa0.html"><span class="elementtag">&lt;disp-quote&gt;</span></a> with the corresponding element
+                              name<a href="n-dqa0.html"><span class="elementname">Quote, Displayed</span></a> or a tag name might be<a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> with the corresponding element name<a href="n-8z40.html"><span class="elementname">Paragraph</span></a>.</p>
+                        </td>
+                     </tr>
+                     <tr class="row1">
+                        <td class="dterm">
+                           <p>Attributes Section</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">Descriptions of the attributes in the ACS XML models. Like elements, attributes also
+                              have two
+                              names: a shorter machine-readable one and a (usually longer) human-readable one. Attributes
+                              are
+                              listed in order by the shorter machine-readable names, for example, the attribute
+                              short
+                              name<a href="n-dmr0.html"><span class="attrtag">kwd-assigner</span></a> instead of the more informal, easier
+                              to read: <a href="n-dmr0.html"><span class="attrname">Keyword Assigner</span></a>.</p>
+                        </td>
+                     </tr>
+                     <tr class="row0">
+                        <td class="dterm">
+                           <p>Parameter Entity Section</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">
+                              <em>(For Implementors Only)</em> Names and describes the Parameter Entities
+                              used in the ACS Suite modules.</p>
+                        </td>
+                     </tr>
+                     <tr class="row1">
+                        <td class="dterm">
+                           <p>Context Table</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">A listing of where each element is allowed to be used. All elements from all the ACS
+                              DTDs are
+                              listed in a simple alphabetical list</p>
+                           <p class="para">The Context Table is formatted in two columns: 1) the first column lists an element's
+                              tag
+                              name, and 2) the second column lists the tag names of all the elements in which the
+                              first element
+                              may occur. </p>
+                           <p class="para">For example, if the first column contains the body element<a href="n-3te0.html"><span class="elementtag">&lt;spine-title&gt;</span></a> and the second column contains only the element <a href="n-hfg0.html"><span class="elementtag">&lt;title-group&gt;</span></a>, this means that the<a href="n-3te0.html"><span class="elementtag">&lt;spine-title&gt;</span></a> (<a href="n-3te0.html"><span class="elementname">Spine Title</span></a>) element
+                              may only be used inside an <a href="n-hfg0.html"><span class="elementtag">&lt;title-group&gt;</span></a>
+                              (<a href="n-hfg0.html"><span class="elementname">Title Group</span></a>) element.</p>
+                           <p class="para">Most elements may be used inside more than one other element. For example, the
+                              element<a href="n-z280.html"><span class="elementtag">&lt;copyright-holder&gt;</span></a> (<a href="n-z280.html"><span class="elementname">Copyright Holder(s)</span></a>) may be used inside the<a href="n-dts0.html"><span class="elementtag">&lt;permissions&gt;</span></a> and <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a> elements.</p>
+                           <p class="para">Note: These Context Table listings (which list <em>where</em> an
+                              element may be used) are the inverse of the content definition that is given as a
+                              part of each
+                              element description, which lists what can be <em>inside</em> the named
+                              element.</p>
+                        </td>
+                     </tr>
+                     <tr class="row0">
+                        <td class="dterm">
+                           <p>Document Hierarchy Diagrams</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">Tree-like graphical representations of the content of many elements. This can be a
+                              fast visual
+                              way to determine the structure of a document or of any element within a document.</p>
+                        </td>
+                     </tr>
+                     <tr class="row1">
+                        <td class="dterm">
+                           <p>Index By Tag Name</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">Index of element descriptions, alphabetically by tag name (element-type name)</p>
+                        </td>
+                     </tr>
+                     <tr class="row0">
+                        <td class="dterm">
+                           <p>Index By Element Name</p>
+                        </td>
+                        <td class="ddef">
+                           <p class="para">Index of element descriptions, alphabetically by element name (the longer, more descriptive
+                              name)</p>
+                        </td>
+                     </tr>
+                  </table>
+               </div>
+            </div>
+            <hr class="hrule">
+            <div class="section"><a name="typog"></a><h2 class="header">Tag Library Typographic Conventions</h2>
+               <table xmlns:mtl="http://www.mulberrytech.com/taglib" xmlns:xsd="http://www.w3.org/2000/10/XMLSchema" frame="hsides">
+                  <colgroup span="1">
+                     <col span="1" width="10%">
+                     <col span="1" width="90%">
+                  </colgroup>
+                  <tbody>
+                     <tr>
+                        <td colspan="1" rowspan="1">
+                           <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>
+                           </td>
+                        <td colspan="1" rowspan="1">The tag name of an element (Written in lower case with the entire name
+                           surrounded by "&lt; &gt;")</td>
+                     </tr>
+                     <tr>
+                        <td colspan="1" rowspan="1">
+                           <a href="n-8z40.html"><span class="elementname">Paragraph</span></a>
+                           </td>
+                        <td colspan="1" rowspan="1">The element name (long descriptive name of an element) or the
+                           descriptive name of an attribute (Written in title case, that is, with important words
+                           capitalized,
+                           and the words separated by spaces)</td>
+                     </tr>
+                     <tr>
+                        <td colspan="1" rowspan="1">
+                           <em>must not</em>
+                           </td>
+                        <td colspan="1" rowspan="1">Emphasis to stress a point</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+         </div>
+         <hr class="hrule">
+         <div class="section"><a name="other-features"></a><h2 class="header">Other Features of the ACS Document Model</h2>
+            <hr class="hrule">
+            <div class="section"><a name="live-doc"></a><h2 class="header">Enabling the Living Document </h2>
+               <p class="para">The provisionally-named "living document" concept is an extension to current journal
+                  publishing to allow continuing publication on a topic when progress in the research
+                  area warrants.
+                  This is not Wikipedia-like material to which anyone can contribute, but copyrighted
+                  material
+                  extending or updating earlier ACS-published research. A living document starts as
+                  ordinary material
+                  such as research article. After initial publication, additional research or new findings
+                  prompt one
+                  or more of the authors to write a new document, based on the original. The new document
+                  will be a
+                  new an unique entity, assigned new metadata including a new manuscript number and
+                  with potentially
+                  new or different author(s). Such a new document will be created from the older document
+                  by the
+                  additions and deletions of material; a living document may version several times as
+                  the research
+                  develops, each one a new and separate document. This XML model has been designed to
+                  support living
+                  documents as they are envisioned at this time. There are element and attribute structures
+                  that
+                  support "extensions" and "revisions" of previous documents. At the whole
+                  document level, there is a general change history describing the additions and deletions
+                  of the
+                  document as well as the rationale for the document reissue and detailed explanations
+                  are possible at
+                  the level of section and other structural objects.</p>
+            </div>
+         </div>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

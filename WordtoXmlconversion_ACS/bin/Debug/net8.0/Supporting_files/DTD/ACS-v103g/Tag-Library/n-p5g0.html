@@ -1,0 +1,135 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Tie-Bar End</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;tie-bar-end&gt;</h1>
+         <h1 class="elementname">Tie-Bar End</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">A milestone element that marks the end of a tie-bar. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">A milestone element is part of a pair of elements that identify the start and end
+            of some 
+            type of common treatment for the text between them. These are used in the tag set
+            rather than an
+            element that can contain the text when the starts and ends may need to overlap, 
+            since tags cannot overlap in well-formed XML.</p>
+         <p class="para">
+            <a href="n-cag0.html"><span class="elementname">Tie-Bar Start</span></a> and <span class="elementname">Tie-Bar End</span> are milestone elements used to surround text that is to be flagged
+            with an above-the-line or below-the-line ornament which resembles a horizontal square
+            bracket. The
+            <a href="n-cag0.html"><span class="elementname">Tie-Bar Start</span></a> element is placed just before the
+            first character that should be marked with the tie-bar. The <a href="n-p5g0.html"><span class="elementname">Tie-Bar End</span></a> element is placed just before the last character that is to be
+            marked with the tie-bar. The two elements must be used in pairs (one start and one
+            end), although
+            this cannot be enforced by XML parsers. The reason these elements mark locations in
+            the text rather
+            than enclosing the content to be marked with a tie-bar is that a common use of a tie-bar
+            marks a
+            single text character as the end of one tie-bar (for example, an above-the-line bar)
+            and also marks
+            that same character as the start of the next tie-bar (for example, a below the line
+            tie-bar). If a
+            single <tt>&lt;tie-bar&gt;</tt> element were to surround the tied content, this
+            arrangement would violate the overlap rules for well-formed XML. </p>
+         <p class="para">Position: The tie-bar ornament may be placed above or below the characters it modifies;
+            the
+            <a href="n-pti0.html"><span class="attrtag">position</span></a> attribute controls whether it displays above
+            or below the line of text. </p>
+         <p class="para">Text Content: The <span class="elementname">Tie-Bar End</span> element is
+            <tt>EMPTY</tt>; it marks a location in the text. The <a href="n-cag0.html"><span class="elementname">Tie-Bar Start</span></a> element may also be <tt>EMPTY</tt> to mark a text location. </p>
+         <p class="para">If, however, there is content within the <a href="n-cag0.html"><span class="elementname">Tie-Bar Start</span></a>, the tie-bar is to be broken in the middle of the horizontal line
+            and the text content is centered in the space between the two halves of the tie-bar
+            bar. In print,
+            tie-bars are not necessarily set on a single line, but can break across lines of text.
+            Pairs of
+            tie-bar milestones may nest. </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Empty</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-8wy0.html"><span class="attrtag">rid</span></a> <a href="n-8wy0.html"><span class="attrname">Reference ID</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT tie-bar-end EMPTY &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">This is an EMPTY element</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-b220.html"><span class="elementtag">&lt;ACS:tie-bar-start&gt;</span></a> <a href="n-b220.html"><span class="elementname">ACS Tie Bar Start</span></a>; <a href="n-q2c0.html"><span class="elementtag">&lt;article-title&gt;</span></a> <a href="n-q2c0.html"><span class="elementname">Article Title</span></a>; <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a> <a href="n-fqc0.html"><span class="elementname">Bold</span></a>; <a href="n-ux30.html"><span class="elementtag">&lt;caution&gt;</span></a> <a href="n-ux30.html"><span class="elementname">Caution</span></a>; <a href="n-3q30.html"><span class="elementtag">&lt;chemical-name&gt;</span></a> <a href="n-3q30.html"><span class="elementname">Chemical Name</span></a>; <a href="n-n930.html"><span class="elementtag">&lt;chemical-process&gt;</span></a> <a href="n-n930.html"><span class="elementname">Chemical Process</span></a>; <a href="n-ct80.html"><span class="elementtag">&lt;cover-desc&gt;</span></a> <a href="n-ct80.html"><span class="elementname">Cover Description</span></a>; <a href="n-xh80.html"><span class="elementtag">&lt;credits&gt;</span></a> <a href="n-xh80.html"><span class="elementname">Credits</span></a>; <a href="n-nua0.html"><span class="elementtag">&lt;def-head&gt;</span></a> <a href="n-nua0.html"><span class="elementname">Definition List: Definition Head</span></a>; <a href="n-97a0.html"><span class="elementtag">&lt;dek&gt;</span></a> <a href="n-97a0.html"><span class="elementname">Dek</span></a>; <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a> <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a>; <a href="n-dau0.html"><span class="elementtag">&lt;document-subtitle&gt;</span></a> <a href="n-dau0.html"><span class="elementname">Document Subtitle</span></a>; <a href="n-r4u0.html"><span class="elementtag">&lt;document-title&gt;</span></a> <a href="n-r4u0.html"><span class="elementname">Document Title</span></a>; <a href="n-4hu0.html"><span class="elementtag">&lt;entry&gt;</span></a> <a href="n-4hu0.html"><span class="elementname">Table Entry (OASIS Table Model)</span></a>; <a href="n-9pw0.html"><span class="elementtag">&lt;head&gt;</span></a> <a href="n-9pw0.html"><span class="elementname">Heading of a Section</span></a>; <a href="n-c2x0.html"><span class="elementtag">&lt;hot-news-description&gt;</span></a> <a href="n-c2x0.html"><span class="elementname">Hot News Description</span></a>; <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a> <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a>; <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a> <a href="n-49x0.html"><span class="elementname">Keep Together</span></a>; <a href="n-pgv0.html"><span class="elementtag">&lt;meta-value&gt;</span></a> <a href="n-pgv0.html"><span class="elementname">Metadata Data Value for Custom Metadata</span></a>; <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a> <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a>; <a href="n-q340.html"><span class="elementtag">&lt;named-content&gt;</span></a> <a href="n-q340.html"><span class="elementname">Named Special (Subject) Content</span></a>; <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a> <a href="n-di40.html"><span class="elementname">Overline</span></a>; <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> <a href="n-8z40.html"><span class="elementname">Paragraph</span></a>; <a href="n-uas0.html"><span class="elementtag">&lt;paper-of-week-blurb&gt;</span></a> <a href="n-uas0.html"><span class="elementname">Paper of the Week Blurb</span></a>; <a href="n-zgs0.html"><span class="elementtag">&lt;plain-language-summary&gt;</span></a> <a href="n-zgs0.html"><span class="elementname">Plain Language Summary</span></a>; <a href="n-sft0.html"><span class="elementtag">&lt;pull-quote&gt;</span></a> <a href="n-sft0.html"><span class="elementname">Pull Quote</span></a>; <a href="n-p9t0.html"><span class="elementtag">&lt;role&gt;</span></a> <a href="n-p9t0.html"><span class="elementname">Role or Function Title of Contributor</span></a>; <a href="n-mc70.html"><span class="elementtag">&lt;rss-description&gt;</span></a> <a href="n-mc70.html"><span class="elementname">RSS Description</span></a>; <a href="n-i470.html"><span class="elementtag">&lt;run-head-title&gt;</span></a> <a href="n-i470.html"><span class="elementname">Running Head Title</span></a>; <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a> <a href="n-pe70.html"><span class="elementname">Small Caps</span></a>; <a href="n-ufe0.html"><span class="elementtag">&lt;spotlight-teaser&gt;</span></a> <a href="n-ufe0.html"><span class="elementname">Spotlight Teaser</span></a>; <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a> <a href="n-tie0.html"><span class="elementname">Strike Through</span></a>; <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a> <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a>; <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a> <a href="n-y2f0.html"><span class="elementname">Subscript</span></a>; <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a> <a href="n-qaf0.html"><span class="elementname">Superscript</span></a>; <a href="n-7sf0.html"><span class="elementtag">&lt;synopsis&gt;</span></a> <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>; <a href="n-2pf0.html"><span class="elementtag">&lt;term&gt;</span></a> <a href="n-2pf0.html"><span class="elementname">Definition List: Term</span></a>; <a href="n-vzf0.html"><span class="elementtag">&lt;term-head&gt;</span></a> <a href="n-vzf0.html"><span class="elementname">Definition List: Term Head</span></a>; <a href="n-cag0.html"><span class="elementtag">&lt;tie-bar-start&gt;</span></a> <a href="n-cag0.html"><span class="elementname">Tie-Bar Start</span></a>; <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a> <a href="n-74g0.html"><span class="elementname">Title</span></a>; <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a> <a href="n-hjg0.html"><span class="elementname">Underline</span></a>; <a href="n-98n0.html"><span class="elementtag">&lt;web-abstract&gt;</span></a> <a href="n-98n0.html"><span class="elementname">Web Abstract</span></a>; <a href="n-84n0.html"><span class="elementtag">&lt;web-title&gt;</span></a> <a href="n-84n0.html"><span class="elementname">Web Title</span></a>; <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a> <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Examples</h2>
+         <div class="taggedex">
+            <h3 class="header">Example 1</h3>
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;...&lt;abstract-group&gt;
+&lt;abstract&gt;
+&lt;p&gt;...C(NMe&lt;sub&gt;2&lt;/sub&gt;)&lt;sub&gt;2&lt;/sub&gt; gave rise to the formation of
+[Cp(CO)&lt;sub&gt;2&lt;/sub&gt;&lt;tie-bar-start position="above" id="tie2"/&gt;W-As=C(4-EtC&lt;sub&gt;6&lt;/sub&gt;H&lt;sub&gt;4&lt;/sub&gt;)
+-O-&lt;tie-bar-start position="below" id="tie3"/&gt;P<strong><span class="focus">&lt;tie-bar-end rid="tie2"/&gt;</span></strong>-O-C(4-EtC&lt;sub&gt;6&lt;/sub&gt;H
+&lt;sub&gt;4&lt;/sub&gt;)=As-C<strong><span class="focus">&lt;tie-bar-end rid="tie3"/&gt;</span></strong>(SiMe&lt;sub&gt;3&lt;/sub&gt;)&lt;sub&gt;2&lt;/sub&gt;] ...&lt;/p&gt;
+&lt;/abstract&gt;
+&lt;/abstract-group&gt;
+&lt;/document-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;&lt;p&gt;...
+typical for the coordinative W-P bonds&lt;bibref-group&gt;&lt;bibref rid="ref7"/&gt;
+&lt;bibref rid="ref8" suppress-in-print="yes"/&gt;&amp;ndash;&lt;bibref rid="ref8"&gt;&lt;/bibref&gt;
+&lt;/bibref-group&gt; [e.g., 2.385(2) Å in Cp(CO)2&lt;tie-bar-start position="above" id="tie12"/&gt;
+WCH&lt;sub&gt;2&lt;/sub&gt;P<strong><span class="focus">&lt;tie-bar-end rid="tie12"/&gt;</span></strong>(Ph)N(SiMe&lt;sub&gt;3&lt;/sub&gt;)&lt;sub&gt;2&lt;/sub&gt;].&lt;bibref rid="ref8"/&gt; 
+This novel chelating ligand...&lt;/p&gt;&lt;/body&gt;...
+&lt;/document&gt;
+</pre>
+         </div>
+         <div class="taggedex">
+            <h3 class="header">Example 2</h3>
+            <pre class="taggedtext">
+&lt;fig id="fig3"&gt;
+&lt;label&gt;3&lt;/label&gt;
+&lt;caption&gt;
+&lt;p&gt;A Tiebar &lt;tie-bar-start id="tb1" position="above"&gt;a&lt;/tie-bar-start&gt; test in a title
+<strong><span class="focus">&lt;tie-bar-end rid="tb1" /&gt;</span></strong>as a macrolide.&lt;/p&gt;
+&lt;/caption&gt;
+&lt;graphic id="gr6" href="graphic-006"/&gt;
+&lt;/fig&gt;
+
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">format.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

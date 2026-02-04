@@ -1,0 +1,175 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Description of Change</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;change-desc&gt;</h1>
+         <h1 class="elementname">Description of Change</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Narrative description of a changes made in this version of a document that is being
+            corrected
+            or amended or is versioning as a Living Document. For additions and corrections, this
+            change
+            description acts as a small document. At the whole document level for Living Documents,
+            there will
+            be a general change history describing the additions and deletions to the entire document
+            as well as
+            the rationale for the document reissue and the level of changes (new research, additional
+            sources,
+            etc.). For each component removed or added to Living Document, there should also be
+            a textual
+            explanation of the rationale for the individual addition or deletion. Deleted paragraphs
+            and
+            sections will not be retained in the new, updated Living Document, but there will
+            be a <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a> element that describes a deletion on the structure
+            (element) that contained the original deleted structure. E.g., if a list is deleted,
+            a <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a> within the section that contained the list will
+            describe the deletion.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT change-desc (title?, (%para-level;)*,
+(%sec.class;)*) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-74g0.html"><span class="elementname">Title</span></a> <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, zero or one</li>
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-cz20.html"><span class="elementname">Array (Pseudo-Table)</span></a> <a href="n-cz20.html"><span class="elementtag">&lt;array&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-3hc0.html"><span class="elementname">Biography Picture</span></a> <a href="n-3hc0.html"><span class="elementtag">&lt;bio-pic&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a> <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-zf30.html"><span class="elementname">Chart</span></a> <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-sr30.html"><span class="elementname">Chemical Structure (Display)</span></a> <a href="n-sr30.html"><span class="elementtag">&lt;chem-struct&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ry30.html"><span class="elementname">Chemical Structure Wrapper</span></a> <a href="n-ry30.html"><span class="elementtag">&lt;chem-struct-wrapper&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-e8w0.html"><span class="elementname">Figure</span></a> <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-fyw0.html"><span class="elementname">Graphic</span></a> <a href="n-fyw0.html"><span class="elementtag">&lt;graphic&gt;</span></a>
+                           </li>
+                        <li>
+                           		<a href="n-sft0.html"><span class="elementname">Pull Quote</span></a> <a href="n-sft0.html"><span class="elementtag">&lt;pull-quote&gt;</span></a>
+                           	</li>
+                        <li>
+                           <a href="n-gys0.html"><span class="elementname">Preformatted Text</span></a> <a href="n-gys0.html"><span class="elementtag">&lt;preformat&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ie40.html"><span class="elementname">Formatted Number</span></a> <a href="n-ie40.html"><span class="elementtag">&lt;number&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-p670.html"><span class="elementname">Scheme</span></a> <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-gnf0.html"><span class="elementname">Table Wrapper</span></a> <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-gfn0.html"><span class="elementname">Web Enhanced Object</span></a> <a href="n-gfn0.html"><span class="elementtag">&lt;weo&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-p7v0.html"><span class="elementname">Media Object</span></a> <a href="n-p7v0.html"><span class="elementtag">&lt;media&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-xf40.html"><span class="elementname">Object Group</span></a> <a href="n-xf40.html"><span class="elementtag">&lt;object-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a> <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ata0.html"><span class="elementname">Definition List</span></a> <a href="n-ata0.html"><span class="elementtag">&lt;def-list&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-kxv0.html"><span class="elementname">List</span></a> <a href="n-kxv0.html"><span class="elementtag">&lt;list&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-dqa0.html"><span class="elementname">Quote, Displayed</span></a> <a href="n-dqa0.html"><span class="elementtag">&lt;disp-quote&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-8se0.html"><span class="elementname">Speech</span></a> <a href="n-8se0.html"><span class="elementtag">&lt;speech&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-nzg0.html"><span class="elementname">Verse Form For Poetry</span></a> <a href="n-nzg0.html"><span class="elementtag">&lt;verse-group&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>
+                     <a href="n-jy70.html"><span class="elementname">Section</span></a> <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-g720.html"><span class="elementtag">&lt;add-correct&gt;</span></a> <a href="n-g720.html"><span class="elementname">Addition/Correction</span></a>; <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a> <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/jp0404854&lt;/doi&gt;
+&lt;document-title&gt;Correction to "New Metal-N-H System Composed of Mg(NH2)2 and LiH 
+for Hydrogen Storage"
+&lt;/document-title&gt;
+&lt;history&gt;
+&lt;date-group&gt;&lt;date date-type="asap"&gt;
+&lt;day&gt;27&lt;/day&gt;&lt;month&gt;07&lt;/month&gt;&lt;year&gt;2004&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Published on Web 07/27/2004&lt;/display-date&gt;&lt;/date-group&gt;&lt;/history&gt;
+&lt;add-correct&gt;
+&lt;previous prev-doi="10.1021/jp048002j"/&gt;
+<strong><span class="focus">&lt;change-desc&gt;&lt;p&gt;Page 8763. When this Article was published on the Web on 6/9/2004 
+(ASAP) and in the July 1 issue (Vol.108, No. 26), author Haiyan Leng was 
+incorrectly identified as "Haiyan Y. Leng". &lt;/p&gt;
+&lt;/change-desc&gt;</span></strong>
+&lt;/add-correct&gt;
+&lt;/document-meta&gt;...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

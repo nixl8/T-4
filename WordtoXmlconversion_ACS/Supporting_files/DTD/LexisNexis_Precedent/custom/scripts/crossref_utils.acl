@@ -1,0 +1,1623 @@
+#
+# crossref_utils.acl (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+
+package crossref_utils;
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+require crossref_dlg;
+
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+# Set the following to 1 if you would like to have the debugging menu option avaialable
+global DEBUG = 0;
+global SMART_CT_SELECT = 1;
+global curr_doc = current_doc();
+global g_smart_copy_selection = ''; # saved from SmartCopy to SmartPaste
+# Object used for UUID
+global javaObj = 0;
+global g_saved_options_arr[]; # used by set_option(), restore_option(), restore_all_options()
+global begpos;
+global endpos;
+
+global cut_selectedtext;
+global BUFFYBUFF = "buffy_buffer";
+
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function addAllCallBacks(){}
+function check_delete_buffer(){};
+function callback_setup() {};
+function dummy(){};
+function disable_debug(){};
+function debug(m){};
+function delete_tag_cb(doc, tagname, op) {};
+function delete_cb(doc, op) {};
+function enable_debug(){};
+function getUUID(oid){};
+function insert_tag_after_cb(doc, tagname, op) {};
+function restore_options(){};
+function restore_all_options(){};
+function removeAllCallBacks(){};
+function set_option(name, value){};
+function toggle_debug(){};
+function validate_single_ID(oid){};
+function validate_IDs(){};
+function get_real_selection_oid(){};
+function getGentextText(lineOid){};
+
+# ---------------------------------------------------------------------
+# Function: enable_debug
+#
+# Description:
+#	Enables debug
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function enable_debug()
+{
+    # An error is flagged only if you have set stricterrors = on.
+    # If the stricterrors option is set to off, a warning is displayed
+    # only if you have debug set to 1. Otherwise, no error or warning is given.
+    global _STRICT_ = 1;
+    set stricterrors = on;
+    set debug = 1;
+
+    DEBUG = 1; # enable the debug() function
+}
+
+# ---------------------------------------------------------------------
+# Function: disable_debug
+#
+# Description:
+#	Disables debug
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function disable_debug()
+{
+    delete(_STRICT_);
+    set stricterrors = off;
+    delete(debug);
+    DEBUG = 0;
+}
+
+# ---------------------------------------------------------------------
+# Function: debug
+#
+# Description:
+#	Set the debug
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function debug(m)
+{
+    if (DEBUG)
+    {
+        local c = caller(1);
+        c = substr(c, index(c, '::') + 2); # get rid of leading package name
+        m = c . '(): ' . m;
+        # the undocumented output specification "*debug"
+        # is used all over the place in Arbortext ACL
+        eval m output=*debug; # no space before the equal sign!
+    }
+}
+
+# ---------------------------------------------------------------------
+# Function: toggle_debug
+#
+# Description:
+#	Toggles between debug and not to debug
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function toggle_debug()
+{
+    if (DEBUG)
+    {
+        disable_debug();
+    }
+    else
+    {
+        enable_debug();
+    }
+}
+
+# ---------------------------------------------------------------------
+# Function: addAllCallBacks
+#
+# Description:
+#	Add all the callbacks
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function addAllCallBacks()
+{
+	local ret = 0;
+
+	ret = doc_add_callback(current_doc(), 'insert_tag', "PREPEND")
+	if (ret == 0) 
+	{
+		response("add callback failed for insert_tag")
+	}
+	else
+	{
+		debug("add callback for insert_tag");
+	}
+	
+}
+
+# ---------------------------------------------------------------------
+# Function: set_option
+#
+# Description:
+#	Sets ATI environmental options
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function set_option(name, value)
+{
+    g_saved_options_arr[name] = option(name);
+    set $name = $value;
+}
+
+# ---------------------------------------------------------------------
+# Function: insert_tag_after_cb
+#
+# Description:
+#	Insert tag callback
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function insert_tag_after_cb(doc, tagname, op) 
+{
+	# RVB - 13032012 - Needed to change to insert_tag_after as insert_tag did not cater for alias
+	debug("insert_tag_after_cb tag name = $tagname");
+	if ( op == 2 ) 
+	{
+		if(tagname != ""  || tagname != null)
+		{
+			# RVB - 13032012 - Added configurable tag insertion. Used to be clause only.
+			local markup = trim(_crossref_config::GLOBAL_VARS['VALIDATE_MARKUP_LIST']);
+			local n, marr[], marr2[]
+			split(trim($markup),marr,',');
+
+			for(n in marr)
+			{
+				# Grab the tagname from the alias tag
+				split(trim($marr[$n]),marr2,':');
+				debug("Loop configured insert_tag_after_cb marr = $marr2[2]");
+				if(tagname == marr2[2])
+				{	
+					# We will insert this particular tag so return -1 as notto let Epic insert it.
+					debug("Found configured insert_tag_after_cb tag name = $tagname");
+					oid_modify_attr(oid_current_tag(), "id", getUUID(oid_current_tag()))
+					return 0;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
+# ---------------------------------------------------------------------
+# Function: delete_tag_cb
+#
+# Description:
+#	Delete tag callback
+#	Checks to see if there are any dependancy xrefs
+#	for the VALIDATE_MARKUP_LIST array as defined in the configuration file
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function delete_tag_cb(doc, tagname, op) 
+{
+	debug("delete_tag_cb tag name = $tagname");
+	if ( op == 2 ) 
+	{
+		if(tagname != ""  || tagname != null)
+		{
+			local markup = trim(_crossref_config::GLOBAL_VARS['VALIDATE_MARKUP_LIST']);
+			local n, marr[], marr2[]
+			split(trim($markup),marr,',');
+
+			for(n in marr)
+			{
+				# Grab the tagname from the alias tag
+				split(trim($marr[$n]),marr2,':');
+				debug("Loop configured insert_tag_after_cb marr = $marr2[2]");
+				if(tagname == marr2[2])
+				{	
+					if(check_delete_buffer())
+					{
+						# Delete the selected markup
+						dm;
+					}
+				}
+			}
+		}
+		return -1;
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: delete_cb
+#
+# Description:
+#	Delete callback
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function delete_cb(doc, op) 
+{
+	debug("delete_cb");
+	if ( op == 2 ) 
+	{
+		if(check_delete_buffer())
+		{
+			# Delete the selected markup
+			dm;
+		}
+
+		return -1;
+	}
+}
+
+
+# ---------------------------------------------------------------------
+# Function: callback_setup
+#
+# Description:
+#	Removes the callbacks then add all the callbacks to be safe.
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function callback_setup() 
+{
+	debug("callback_setup");
+	
+	# Remove all the callbacks before inserting 
+	removeAllCallBacks();
+	
+	# Now add callback required.
+	addAllCallBacks()
+
+	# Validate IDs on elements inserted.
+	validate_IDs();	
+}
+
+# ---------------------------------------------------------------------
+# Function: check_delete_buffer
+#
+# Description:
+#	Checks the user delete buffer to make sure that there are no references
+#   XRefs
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function check_delete_buffer()
+{
+	local clauses[]
+	local xref_id_arr[]
+	local xref_id_attr_list[]
+	
+	local xref_id_val = 0;
+	local clause_id_val = 0;
+	local ret = 1;
+	
+	local curr_doc = current_doc()
+	
+	cut_selectedtext = main::selection
+	
+	debug("Cut_selectedtext $cut_selectedtext");
+	
+	#Firstly build an associative list of xrefs with IDs
+	debug("About to find all xref and put into an associative arry.")
+	if(oid_find_children(oid_null(), xref_id_arr, "lnb-prec:xref"))
+	{
+		debug("Looking for xrefs.")
+		for(j in xref_id_arr)
+		{
+			xref_id_val = oid_attr(xref_id_arr[j], "id-ref");
+			xref_id_attr_list[xref_id_val] = 1;
+			debug("Get xref id attribute = $xref_id_val")
+		}
+	}
+	
+	debug("Set up a word buffer...")
+	# Create a local buffer to work on the selection
+	local work_doc = buffer_create(BUFFYBUFF, public_id(curr_doc));
+
+	if(!work_doc)
+	{
+		response("A work_doc could not be created!")
+		return 0;
+	}
+	
+	# Set the current doc to buffer
+	current_doc(work_doc);
+
+	# Now insert the selected text from main doc
+	insert_buffer($cut_selectedtext,1,BUFFYBUFF)
+	
+	# Start at the top oid so we dont get the can't find message
+	goto_oid(oid_first());
+
+	# Find xrefs that may have the same id ref as the user selection
+	debug("About to find all clause with an id attribute..")
+	if(oid_find_child_attrs(oid_null(), clauses, "id"))
+	{
+		for(j in clauses)
+		{
+			clause_id_val = oid_attr(clauses[j], "id");
+			debug("Get clause id attribute = $clause_id_val")
+			if(xref_id_attr_list[clause_id_val])
+			{
+				response("You can not delete as there is a reference to id = $clause_id_val. Please delete associated references first.")
+				ret = 0;
+			}
+		}
+	}
+	
+	# Set back to edit doc
+	current_doc(curr_doc);	
+
+	db "$BUFFYBUFF"
+	return ret;
+}
+
+
+
+# ---------------------------------------------------------------------
+# Function: set_option
+#
+# Description:
+#	Sets environmental options
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+# Parameters:
+# name: the name of the option to be set
+# value: the value to be set
+function set_option(name, value)
+{
+    g_saved_options_arr[name] = option(name);
+    set $name = $value;
+}
+
+# ---------------------------------------------------------------------
+# Alternative Content
+function alternative()
+{
+    macro_run('MakeAlt');
+}
+
+function alt_select()
+	{
+		altkey = generate_id(doc=0, oid=oid_null(), attrName='alt-key', text = 'alt', flags = 0x001);
+		groupkey = generate_id(doc=0, oid=oid_null(), attrName='grouping-key', text = 'group', flags = 0x001);
+	
+		local p1, p2;
+		local doc_selection_start_oid = selection_start(p1, doc);
+		local doc_selection_end_oid = selection_end(p2, doc);
+		doc_selection_start_oid = get_real_selection_oid(doc, doc_selection_start_oid, p1, 1);
+		doc_selection_end_oid = get_real_selection_oid(doc, doc_selection_end_oid, p2, 0);
+		local second = oid_next($doc_selection_start_oid);
+		local third = oid_next($second);
+		local fourth = oid_next($third);
+		local fifth = oid_next($fourth);
+		local sixth = oid_next($fifth);
+		local seventh = oid_next($sixth);
+		local eighth = oid_next($seventh);
+		local ninth = oid_next($eighth);
+		local tenth = oid_next($ninth);
+		local eleventh = oid_next($tenth);
+		local twelth = oid_next($eleventh);
+		local thirteenth = oid_next($twelth);
+		local fourteenth = oid_next($thirteenth);
+		
+		if (oid_attr($doc_selection_start_oid, "alt-key")!="")
+		{
+		
+		$choice=response("The selection already contains Alternatives.\n Would you like to group these Alternatives or remove the Alternatives?","Group","Remove")
+
+		if($choice==1)
+		{
+			oid_modify_attr($doc_selection_start_oid, "grouping-key", $groupkey);
+
+			if($second==$doc_selection_end_oid)
+				{oid_modify_attr($second, "grouping-key", $groupkey);}
+			if($third==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($third, "grouping-key", $groupkey);}
+			if($fourth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($fourth, "grouping-key", $groupkey);}
+			if($fifth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($fifth, "grouping-key", $groupkey);}
+			if($sixth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($sixth, "grouping-key", $groupkey);}
+			if($seventh==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($seventh, "grouping-key", $groupkey);}
+			if($eighth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($eighth, "grouping-key", $groupkey);}			
+			if($ninth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($ninth, "grouping-key", $groupkey);}			
+			if($tenth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($tenth, "grouping-key", $groupkey);}			
+			if($eleventh==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($eleventh, "grouping-key", $groupkey);}			
+			if($twelth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($twelth, "grouping-key", $groupkey);}			
+			if($thirteenth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($thirteenth, "grouping-key", $groupkey);}			
+			if($fourteenth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "grouping-key", $groupkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "grouping-key", $groupkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "grouping-key", $groupkey);
+				 oid_modify_attr($fourteenth, "grouping-key", $groupkey);}			
+		}
+		if($choice==2)
+		{
+
+			oid_delete_attr($doc_selection_start_oid, "alt-key");
+			oid_delete_attr($doc_selection_start_oid, "grouping-key");
+
+			if($second==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");}
+			if($third==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");}
+			if($fourth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");}
+			if($fifth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");}
+			if($sixth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");}
+			if($seventh==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");
+				 oid_delete_attr($seventh, "alt-key");
+				 oid_delete_attr($seventh, "grouping-key");}		 
+			if($eighth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");
+				 oid_delete_attr($seventh, "alt-key");
+				 oid_delete_attr($seventh, "grouping-key");		 
+				 oid_delete_attr($eighth, "alt-key");
+				 oid_delete_attr($eighth, "grouping-key");}		 
+			if($ninth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");
+				 oid_delete_attr($seventh, "alt-key");
+				 oid_delete_attr($seventh, "grouping-key");		 
+				 oid_delete_attr($eighth, "alt-key");
+				 oid_delete_attr($eighth, "grouping-key");		 
+				 oid_delete_attr($ninth, "alt-key");
+				 oid_delete_attr($ninth, "grouping-key");}		 
+			if($tenth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");
+				 oid_delete_attr($seventh, "alt-key");
+				 oid_delete_attr($seventh, "grouping-key");		 
+				 oid_delete_attr($eighth, "alt-key");
+				 oid_delete_attr($eighth, "grouping-key");		 
+				 oid_delete_attr($ninth, "alt-key");
+				 oid_delete_attr($ninth, "grouping-key");
+				 oid_delete_attr($tenth, "alt-key");
+				 oid_delete_attr($tenth, "grouping-key");}		 
+			if($eleventh==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");
+				 oid_delete_attr($seventh, "alt-key");
+				 oid_delete_attr($seventh, "grouping-key");		 
+				 oid_delete_attr($eighth, "alt-key");
+				 oid_delete_attr($eighth, "grouping-key");		 
+				 oid_delete_attr($ninth, "alt-key");
+				 oid_delete_attr($ninth, "grouping-key");
+				 oid_delete_attr($tenth, "alt-key");
+				 oid_delete_attr($tenth, "grouping-key");
+				 oid_delete_attr($eleventh, "alt-key");
+				 oid_delete_attr($eleventh, "grouping-key");}		 
+			if($twelth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");
+				 oid_delete_attr($seventh, "alt-key");
+				 oid_delete_attr($seventh, "grouping-key");		 
+				 oid_delete_attr($eighth, "alt-key");
+				 oid_delete_attr($eighth, "grouping-key");		 
+				 oid_delete_attr($ninth, "alt-key");
+				 oid_delete_attr($ninth, "grouping-key");
+				 oid_delete_attr($tenth, "alt-key");
+				 oid_delete_attr($tenth, "grouping-key");
+				 oid_delete_attr($eleventh, "alt-key");
+				 oid_delete_attr($eleventh, "grouping-key");
+				 oid_delete_attr($twelth, "alt-key");
+				 oid_delete_attr($twelth, "grouping-key");}		 
+			if($thirteenth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");
+				 oid_delete_attr($seventh, "alt-key");
+				 oid_delete_attr($seventh, "grouping-key");		 
+				 oid_delete_attr($eighth, "alt-key");
+				 oid_delete_attr($eighth, "grouping-key");		 
+				 oid_delete_attr($ninth, "alt-key");
+				 oid_delete_attr($ninth, "grouping-key");
+				 oid_delete_attr($tenth, "alt-key");
+				 oid_delete_attr($tenth, "grouping-key");
+				 oid_delete_attr($eleventh, "alt-key");
+				 oid_delete_attr($eleventh, "grouping-key");
+				 oid_delete_attr($twelth, "alt-key");
+				 oid_delete_attr($twelth, "grouping-key");
+				 oid_delete_attr($thirteenth, "alt-key");
+				 oid_delete_attr($thirteenth, "grouping-key");}		 
+			if($fourteenth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "alt-key");
+				 oid_delete_attr($second, "grouping-key");
+				 oid_delete_attr($third, "alt-key");
+				 oid_delete_attr($third, "grouping-key");
+				 oid_delete_attr($fourth, "alt-key");
+				 oid_delete_attr($fourth, "grouping-key");
+				 oid_delete_attr($fifth, "alt-key");
+				 oid_delete_attr($fifth, "grouping-key");
+				 oid_delete_attr($sixth, "alt-key");
+				 oid_delete_attr($sixth, "grouping-key");
+				 oid_delete_attr($seventh, "alt-key");
+				 oid_delete_attr($seventh, "grouping-key");		 
+				 oid_delete_attr($eighth, "alt-key");
+				 oid_delete_attr($eighth, "grouping-key");		 
+				 oid_delete_attr($ninth, "alt-key");
+				 oid_delete_attr($ninth, "grouping-key");
+				 oid_delete_attr($tenth, "alt-key");
+				 oid_delete_attr($tenth, "grouping-key");
+				 oid_delete_attr($eleventh, "alt-key");
+				 oid_delete_attr($eleventh, "grouping-key");
+				 oid_delete_attr($twelth, "alt-key");
+				 oid_delete_attr($twelth, "grouping-key");
+				 oid_delete_attr($thirteenth, "alt-key");
+				 oid_delete_attr($thirteenth, "grouping-key");
+				 oid_delete_attr($fourteenth, "alt-key");
+				 oid_delete_attr($fourteenth, "grouping-key");}		 
+		}
+		}
+		else
+		{
+			oid_modify_attr($doc_selection_start_oid, "alt-key", $altkey);
+
+			if($second==$doc_selection_end_oid)
+				{oid_modify_attr($second, "alt-key", $altkey);}
+			if($third==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($third, "alt-key", $altkey);}
+			if($fourth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($fourth, "alt-key", $altkey);}
+			if($fifth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($fifth, "alt-key", $altkey);}
+			if($sixth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($sixth, "alt-key", $altkey);}
+			if($seventh==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($seventh, "alt-key", $altkey);}			
+			if($eighth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($eighth, "alt-key", $altkey);}			
+			if($ninth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($ninth, "alt-key", $altkey);}			
+			if($tenth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($tenth, "alt-key", $altkey);}			
+			if($eleventh==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($eleventh, "alt-key", $altkey);}			
+			if($twelth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($twelth, "alt-key", $altkey);}			
+			if($thirteenth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($thirteenth, "alt-key", $altkey);}			
+			if($fourteenth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "alt-key", $altkey);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "alt-key", $altkey);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "alt-key", $altkey);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "alt-key", $altkey);
+				 oid_modify_attr($fourteenth, "alt-key", $altkey);}			
+		}
+		ShowGentext;
+	}
+
+# ---------------------------------------------------------------------
+# Insert
+function insert()
+{
+    macro_run('MakeInsert');
+}
+# ---------------------------------------------------------------------
+# Optional Content
+function optional()
+{
+    macro_run('MakeOptional');
+}
+
+function optional_select()
+	{
+		key = generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001);
+	
+		local p1, p2;
+		local doc_selection_start_oid = selection_start(p1, doc);
+		local doc_selection_end_oid = selection_end(p2, doc);
+		doc_selection_start_oid = get_real_selection_oid(doc, doc_selection_start_oid, p1, 1);
+		doc_selection_end_oid = get_real_selection_oid(doc, doc_selection_end_oid, p2, 0);
+		local second = oid_next($doc_selection_start_oid);
+		local third = oid_next($second);
+		local fourth = oid_next($third);
+		local fifth = oid_next($fourth);
+		local sixth = oid_next($fifth);
+		local seventh = oid_next($sixth);
+		local eighth = oid_next($seventh);
+		local ninth = oid_next($eighth);
+		local tenth = oid_next($ninth);
+			
+			#response("Selection Start: ",$doc_selection_start_oid);
+			#response("Selection End: ",$doc_selection_end_oid);
+
+		if (oid_attr($doc_selection_start_oid, "opt-key")!="")
+		{
+		
+			oid_delete_attr($doc_selection_start_oid, "opt-key");
+
+			if($second==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");}
+			if($third==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");
+				 oid_delete_attr($third, "opt-key");}
+			if($fourth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");
+				 oid_delete_attr($third, "opt-key");
+				 oid_delete_attr($fourth, "opt-key");}
+			if($fifth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");
+				 oid_delete_attr($third, "opt-key");
+				 oid_delete_attr($fourth, "opt-key");
+				 oid_delete_attr($fifth, "opt-key");}
+			if($sixth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");
+				 oid_delete_attr($third, "opt-key");
+				 oid_delete_attr($fourth, "opt-key");
+				 oid_delete_attr($fifth, "opt-key");
+				 oid_delete_attr($sixth, "opt-key");}
+			if($seventh==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");
+				 oid_delete_attr($third, "opt-key");
+				 oid_delete_attr($fourth, "opt-key");
+				 oid_delete_attr($fifth, "opt-key");
+				 oid_delete_attr($sixth, "opt-key");
+				 oid_delete_attr($seventh, "opt-key");}		 
+			if($eighth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");
+				 oid_delete_attr($third, "opt-key");
+				 oid_delete_attr($fourth, "opt-key");
+				 oid_delete_attr($fifth, "opt-key");
+				 oid_delete_attr($sixth, "opt-key");
+				 oid_delete_attr($seventh, "opt-key");
+				 oid_delete_attr($eighth, "opt-key");}		 
+			if($ninth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");
+				 oid_delete_attr($third, "opt-key");
+				 oid_delete_attr($fourth, "opt-key");
+				 oid_delete_attr($fifth, "opt-key");
+				 oid_delete_attr($sixth, "opt-key");
+				 oid_delete_attr($seventh, "opt-key");
+				 oid_delete_attr($eighth, "opt-key");
+				 oid_delete_attr($ninth, "opt-key");}		 
+			if($tenth==$doc_selection_end_oid)
+				{oid_delete_attr($second, "opt-key");
+				 oid_delete_attr($third, "opt-key");
+				 oid_delete_attr($fourth, "opt-key");
+				 oid_delete_attr($fifth, "opt-key");
+				 oid_delete_attr($sixth, "opt-key");
+				 oid_delete_attr($seventh, "opt-key");
+				 oid_delete_attr($eighth, "opt-key");
+				 oid_delete_attr($ninth, "opt-key");
+				 oid_delete_attr($tenth, "opt-key");}		 
+		
+		}
+		else
+		{
+			oid_modify_attr($doc_selection_start_oid, "opt-key", $key);
+
+			if($second==$doc_selection_end_oid)
+				{oid_modify_attr($second, "opt-key", $key);}
+			if($third==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next($doc_selection_start_oid), "opt-key", $key);
+				 oid_modify_attr($third, "opt-key", $key);}
+			if($fourth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "opt-key", $key);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "opt-key", $key);
+				 oid_modify_attr($fourth, "opt-key", $key);}
+			if($fifth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "opt-key", $key);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "opt-key", $key);
+				 oid_modify_attr($fifth, "opt-key", $key);}
+			if($sixth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "opt-key", $key);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "opt-key", $key);
+				 oid_modify_attr($sixth, "opt-key", $key);}
+			if($seventh==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "opt-key", $key);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "opt-key", $key);
+				 oid_modify_attr($seventh, "opt-key", $key);}		 			
+			if($eighth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "opt-key", $key);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "opt-key", $key);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "opt-key", $key);
+				 oid_modify_attr($eighth, "opt-key", $key);}		 			
+			if($ninth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "opt-key", $key);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "opt-key", $key);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "opt-key", $key);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "opt-key", $key);
+				 oid_modify_attr($ninth, "opt-key", $key);}		 			
+			if($tenth==$doc_selection_end_oid)
+				{oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))))), "opt-key", $key);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))))), "opt-key", $key);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))))), "opt-key", $key);
+				oid_modify_attr(oid_next(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid))))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next(oid_next($doc_selection_start_oid)))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next(oid_next($doc_selection_start_oid))), "opt-key", $key);
+				 oid_modify_attr(oid_next(oid_next($doc_selection_start_oid)), "opt-key", $key);
+				 oid_modify_attr(oid_next($doc_selection_start_oid), "opt-key", $key);
+				 oid_modify_attr($tenth, "opt-key", $key);}		 			
+		}
+			
+	}
+
+
+# ---------------------------------------------------------------------
+# Insert Party Term
+function party()
+{
+    macro_run('InsertParty');
+}
+
+# ---------------------------------------------------------------------
+# Document Class Term Insert
+function docterm()
+{
+    macro_run('InsertDocTerm');
+}
+
+# ---------------------------------------------------------------------
+# Function: restore_option
+#
+# Description:
+#	Restores the environmental options
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+# Parameters:
+# name: the name of the option to restore
+function restore_option(name)
+{
+    if (defined(g_saved_options_arr[name]))
+    {
+        local saved_value = g_saved_options_arr[name];
+        set $name = $saved_value; # TODO: check main::ERROR
+        delete(g_saved_options_arr[name]);
+    }
+    else
+    {
+        error("option $name not saved");
+    }
+}
+
+# ---------------------------------------------------------------------
+# Function: restore_all_options
+#
+# Description:
+#	Put the options back to as the user set them
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function restore_all_options()
+{
+    local name;
+    for (name in g_saved_options_arr)
+    {
+        restore_option(name);
+    }
+}
+
+# ---------------------------------------------------------------------
+# Function: getUUID
+#
+# Description:
+#	Call a java routine to and returns UUID
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function getUUID(oid)
+{
+	local ret = 0;
+	local prec_val = trim(_crossref_config::GLOBAL_VARS['PRECEEDING_ID_VALUE']);
+
+	#if( javaObj )
+	#{
+		#message 'Generating UUID...';
+		gsub('\(','',oid);
+		gsub('\)','',oid);
+		gsub(',','',oid);
+		ret = time() . '-' . oid;
+		ret = $prec_val . $ret;
+		# Do error checking here
+		#message ' ';
+	#}
+#else 
+	#{
+	#	response( 'There was an error while creating the Java object. Ensure the java_contructor has been executed.' );
+	#}
+	
+	return ret;
+}
+
+# ---------------------------------------------------------------------
+# Function: getOPTKEY
+#
+# Description:
+#	Call a java routine to and returns Opt-Key
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function getOPTKEY()
+{
+	local ret = 0;
+	local prec_val = trim(_crossref_config::GLOBAL_VARS['PRECEEDING_OPTKEY_VALUE']);
+
+	if( javaObj )
+	{
+		#message 'Generating OPTKEY...';
+		ret = java_instance( javaObj, 'createUUID' );
+		ret = $prec_val . $ret
+		# Do error checking here
+		#message ' ';
+	}
+	else 
+	{
+		response( 'There was an error while creating the Java object. Ensure the java_contructor has been executed.' );
+	}
+	
+	return ret;
+}
+
+
+
+# ---------------------------------------------------------------------
+# Function: validate_IDs
+#
+# Description:
+#	Validates and sets ID on clause upon loading
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function validate_IDs()
+{	
+	local arr[]
+	local marr[]
+	
+	debug("In validate_IDs()")
+	
+	local markup = trim(_crossref_config::GLOBAL_VARS['VALIDATE_MARKUP_LIST']);
+
+	split(trim($markup),marr,',');
+
+	for(n in marr)
+	{
+		if(oid_find_children(oid_null(), arr, $marr[$n]))
+		{
+			for(j in arr)
+			{
+				if(validate_single_ID(arr[j]))
+				{
+					debug("About to assign $marr[$n] id attribute.")
+					oid_modify_attr(arr[j], "id", getUUID(arr[j]))
+				}
+				else
+				{
+					debug("Existing $marr[$n] id attribute found: $id_val . No need to assign ID")
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------
+# Function: fixup_party()
+#
+# Description:
+#	Identifies Defining Party Markup
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+
+function fixup_party()
+{	
+	local arr[]
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:party-group//lnb-prec:em/lnb-prec:party")
+	
+	
+		for(i in $arr)
+		{
+			if(oid_attr($arr[i], 'class')=='')
+			{
+				oid_modify_attr($arr[i], "class","defining");
+				oid_delete_tag(oid_parent($arr[i]));
+			}
+		}
+		
+}
+
+
+# ---------------------------------------------------------------------
+# Function: fixup_objects()
+#
+# Description:
+#	Adds Mode and Server attributes to the lnb-prec:object element
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+
+function fixup_objects()
+{	
+	local arr[]
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:object")
+	
+	
+		for(i in $arr)
+		{
+			if(oid_attr($arr[i], 'type')=='pdf')
+			{
+				oid_modify_attr($arr[i], "mode", "hyperlinked");
+				oid_modify_attr($arr[i], "server", "fgms");
+			}
+		}
+}
+
+
+# ---------------------------------------------------------------------
+# Function: fixup_fields()
+#
+# Description:
+#	Validates Alt Opt and Ins Markup
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+
+function fixup_fields()
+{	
+	local arr[]
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:field")
+	
+	
+		for(i in $arr)
+		{
+			if(oid_attr($arr[i], 'type')=='ins')
+			{
+				oid_delete_attr($arr[i], 'type');
+			}
+			if(oid_attr($arr[i], 'type')=='alt')
+			{
+				oid_delete_attr($arr[i], 'type');
+			}
+			if(oid_attr($arr[i], 'type')=='opt')
+			{
+				oid_delete_attr($arr[i], 'type');
+				oid_modify_attr($arr[i], "opt-key", generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001));
+			}
+		}
+		
+}
+
+
+# ---------------------------------------------------------------------
+# Function: fixup_opts()
+#
+# Description:
+#	Validates Alt and Opt Block Level Markup
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+
+function fixup_opts()
+{	
+	local arr[]
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:clause")
+	
+	
+		for(i in $arr)
+		{
+			if(oid_attr($arr[i], 'type')=='opt')
+			{
+				oid_delete_attr($arr[i], 'type');
+				oid_modify_attr($arr[i], "opt-key", generate_id(doc=0, oid=oid_null(), attrName='opt-key', text = 'opt', flags = 0x001));
+			}
+			if(oid_attr($arr[i], 'type')=='alt')
+			{
+				oid_delete_attr($arr[i], 'type');
+			}
+		}
+}
+
+# ---------------------------------------------------------------------
+# Function: fixup_objects()
+#
+# Description:
+#	Adds Mode and Server attributes to the lnb-prec:object element
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+
+function fixup_objects()
+{	
+	local arr[]
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//lnb-prec:object")
+	
+	
+		for(i in $arr)
+		{
+			if(oid_attr($arr[i], 'type')=='pdf')
+			{
+				oid_modify_attr($arr[i], "mode", "hyperlinked");
+				oid_modify_attr($arr[i], "server", "fgms");
+			}
+		}
+}
+
+
+
+# ---------------------------------------------------------------------
+# Function: validate_single_ID
+#
+# Description:
+#	This function will set the "id" attributes
+#	
+#
+#
+# Parameters:
+#	oid	- OID of tag for which the folder path needs to be set.
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function validate_single_ID(oid)
+{	
+	local badID = 0;
+	local id_attr = oid_id_attr_name(oid);
+	local id_val = oid_attr(oid, id_attr);
+	
+	debug("id_val = $id_val")
+	
+	if (id_val == "" || id_val == null)
+	{
+		badID = 1;
+	}
+
+	return badID;
+}
+
+# Function gets the real oid that is selected.
+#
+# Parameters:
+#	doc			The document that contains the selection
+#	oid			Selected oid
+#	pos			Position of selected oid
+#	start		If 1, start of selection passed in. Otherwise, end
+#
+# Returns:
+#	result_oid	The selected oid or oid_null() if invalid parameters
+#
+function get_real_selection_oid(doc, oid, pos, start, includeComments=0)
+{
+	local result_oid = oid_null();
+	if ( ! doc_valid(doc) || ! oid_valid(oid)) {
+		return result_oid;
+	}
+
+	local commentFlag = includeComments?0x10:0
+	if (start) {
+		goto_oid(oid, pos);
+		if (looking_at('<.*>', doc)) {
+				# If looking at a begin tag, move inside to get
+				# its OID.
+				forward_char(1);
+			}
+
+		result_oid = oid_caret(doc, 0x4+commentFlag);
+		while (oid_valid(result_oid) && oid_is_gentext(result_oid)) {
+			# Step out of gentext.
+			result_oid = oid_parent(result_oid);
+		}
+
+	} else {
+		goto_oid(oid, pos);
+
+		if (looking_at('<.*>', doc)) {
+				# If looking at a begin tag, move inside to get
+				# its OID.
+				forward_char(-1);
+			}
+
+		result_oid = oid_caret(doc, 0x4+commentFlag);
+	}
+
+	return result_oid;
+}
+
+###
+# Get the Gentext Number function
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Gets the selected Gentext number from the user selected
+#  reference dropdown to be prepended to the content list. This is screen gentext 
+#  as produced by the screen FOSI.
+#
+#  RETURNS: The Gentext of text
+#
+#  AUTHOR: 
+#
+#  REVISIONS: 
+#	10/06/2015 - John Morin
+#	Modified the detection location of the genText value to allow multi element strings
+#	Split the text into an array using < and > to split.
+#	Iterate though array and ignore any string that starts with ? and empty strings
+#	What's left is the genText or nothing same as before
+#	18/10/2015 - John Morin
+#	Initialse genText at start of function to overwrite previous value
+#	Reurn null instead of 0 when no genText is generated
+function getGentextText(lineOid)
+{
+	local xx
+
+	# Initialise getText to prevent the value from the previous call to this function
+	# being used when no genText is genereated in the current pass
+	# 08/10/2015 - JM
+	genText = ""
+	
+	if(oid_valid($lineOid))
+	{
+		# Gentext reference ID is always grandparent
+		xx = oid_gentext(oid_parent(oid_parent($lineOid)))
+	}
+	else
+	{
+		xx = "##"
+	}
+
+	# Added functionality - 10/06/2015 - JM
+	# Split the text into an array using < and >
+	split($xx,$arr,"<>")
+	
+	# Loop through the array to find the genText
+	for ($str in $arr)
+	{
+		if (substr($arr[$str],1,1)!="?" && substr($arr[$str],1,1)!="")
+		# Ignore strings starting with ? and empty strings
+		{
+			# Got it!
+			genText=$arr[$str]
+		}
+	}
+
+	if(genText)
+	{
+		return genText
+	}
+# The next else used to return 0 which is included the text in the selection window
+# when no number is avaialble, e.g. Manually Numbered (Third Party) Schedules this 0 is not required
+# Changed to return null
+# JM - 08/10/2015
+	else
+	{
+		return
+	}
+}

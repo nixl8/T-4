@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                              -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        narrow-term-meta.xsd                                               -->
+<!--  DESCRIPTION:   Schema for narrow metadata elements                          -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                   LAST UPDATED (last feed from ATLAS)
+	======================================================================
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3		10/24/2012		js
+	1. Updated the schema version to 2.3 [GPMS-117].
+	
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+	
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87].
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+	
+	     Last Updated: 	  05/01/08	    mb/wl
+		11.11.2010  removed all terms and pulled them into broad-term-meta.xsd
+	====================================================================== 
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<!-- 
+	============================================================================   
+                    INCLUDES
+	============================================================================   
+	-->
+	<!--
+	============================================================================
+                  NARROW  METADATA  TERM
+	============================================================================
+	-->
+	<xsd:element name="narrow-term" type="cl:narrow-term-type" substitutionGroup="cl:metadata-term">
+		<xsd:annotation>
+			<xsd:documentation>Descriptive metadata - Atlas controlled narrow term element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================
+                  NARROW  METADTA  TERM  TYPE
+	============================================================================
+	-->
+	<xsd:complexType name="narrow-term-type">
+		<xsd:annotation>
+			<xsd:documentation>Atlas list of narrow descriptive metadata terms.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:restriction base="cl:metadata-term-type">
+				<xsd:enumeration value="do not populate"/>
+			</xsd:restriction>
+		</xsd:simpleContent>
+	</xsd:complexType>
+</xsd:schema>

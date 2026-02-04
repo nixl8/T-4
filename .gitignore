@@ -1,0 +1,5 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/WordtoXmlconversion_ACS/bin/Debug/net8.0/Supporting_files/AIQuery.json

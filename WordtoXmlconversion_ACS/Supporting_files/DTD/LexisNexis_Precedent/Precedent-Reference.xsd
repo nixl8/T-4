@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci">
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-precedent.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+   <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+   <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+</xs:schema>

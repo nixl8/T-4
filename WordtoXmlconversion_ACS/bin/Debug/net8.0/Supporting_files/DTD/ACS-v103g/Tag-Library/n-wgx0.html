@@ -1,0 +1,103 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Issue Stub Model</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;issue-stub&gt;</h1>
+         <h1 class="elementname">Issue Stub Model</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Top-level (document element) to hold issue- related information that is not specific
+            to any
+            given article (document) and therefore cannot be stored inside an article (Note: Journal-level
+            and
+            special-issue keywords are the exception, as they can be repeated with the keywords
+            of each
+            individual article in the journal or issue.)</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-wyd0.html"><span class="attrtag">dtd-version</span></a> <a href="n-wyd0.html"><span class="attrname">DTD Version</span></a></h5>
+         <h5 class="header"><a href="n-e6j0.html"><span class="attrtag">xmlns:m</span></a> <a href="n-e6j0.html"><span class="attrname">MathML Namespace Declaration</span></a></h5>
+         <h5 class="header"><a href="n-sdj0.html"><span class="attrtag">xmlns:xlink</span></a> <a href="n-sdj0.html"><span class="attrname">XLink Namespace Declaration</span></a></h5>
+         <h5 class="header"><a href="n-xrj0.html"><span class="attrtag">xmlns:xsi</span></a> <a href="n-xrj0.html"><span class="attrname">XML Schema Namespace Declaration</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT issue-stub (journal-meta, issue-stub-meta,
+cover-stub?, article-stub* ) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-gyx0.html"><span class="elementname">Journal Metadata</span></a> <a href="n-gyx0.html"><span class="elementtag">&lt;journal-meta&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wnx0.html"><span class="elementname">Issue Stub Metadata Model</span></a> <a href="n-wnx0.html"><span class="elementtag">&lt;issue-stub-meta&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-4n80.html"><span class="elementname">Cover Stub</span></a> <a href="n-4n80.html"><span class="elementtag">&lt;cover-stub&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-jz20.html"><span class="elementname">Article Stub</span></a> <a href="n-jz20.html"><span class="elementtag">&lt;article-stub&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This top-level element may not be contained in any other elements.</h3>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+<strong><span class="focus">&lt;issue-stub dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;es&lt;/journal-id&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;ACS&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;/journal-meta&gt;
+&lt;issue-stub-meta&gt;
+&lt;volume&gt;39&lt;/volume&gt;&lt;issue&gt;17&lt;/issue&gt;
+&lt;special-issue&gt;Charles R. O'Melia Tribute&lt;/special-issue&gt;
+&lt;/issue-stub-meta&gt;
+&lt;cover-stub&gt;
+&lt;cover-desc&gt;Freelance artist Anthony Fernandez took artistic license with a 
+figure from a classic O'Melia paper. The cover depicts ... &lt;/cover-desc&gt;
+&lt;graphic href="http://pubs.acs.org/subscribe/journals/esthag-a/39/i17/toc/esthag_090105_big2.jpg"&gt;&lt;/graphic&gt;
+&lt;/cover-stub&gt;
+&lt;article-stub&gt;
+&lt;document-title&gt;Meetings calendar: &lt;/document-title&gt;
+&lt;synopsis&gt;An up-to-date listing of environmental conferences and 
+workshops is available free at &lt;uri&gt;http://pubs.acs.org/est&lt;/uri&gt;.&lt;/synopsis&gt;
+&lt;/article-stub&gt;
+&lt;/issue-stub&gt;</span></strong>
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">ACSJournal-stubWrapper.dtd</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

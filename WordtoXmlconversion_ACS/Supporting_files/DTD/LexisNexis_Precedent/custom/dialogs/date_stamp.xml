@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2013, v.4002-->
+<!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN"
+ "xui.dtd" [
+<!ENTITY % xuidlgStrings PUBLIC "-//Arbortext//ENTITIES XUI XML 1.0//EN" "">
+%xuidlgStrings;
+]>
+<?Pub Inc?>
+<window dock="none" enabledocking="none" focus="CloseButton" id="Fields"
+modal="false" title="Insert date stamp">
+<groupbox orient="vertical">
+<groupbox>
+<box orient="vertical">
+<label control="SourceList" label="Source"/>
+<combobox id="SourceList" sorted="true" type="dropdownlist">
+<listitem appdata="ACF" label="Atkins"/>
+<listitem appdata="EFP" label="EF&amp;P"/></combobox>
+</box>
+<box orient="vertical">
+<label control="VolumeText" label="Volume"/>
+<textbox id="VolumeText" wantreturn="true">
+<value></value>
+</textbox>
+</box>
+<box orient="vertical">
+<label control="MonthList" label="Month"/>
+<combobox id="MonthList" type="dropdownlist">
+<listitem appdata="01" label="January"/>
+<listitem appdata="02" label="February"/>
+<listitem appdata="03" label="March"/>
+<listitem appdata="04" label="April"/>
+<listitem appdata="05" label="May"/>
+<listitem appdata="06" label="June"/>
+<listitem appdata="07" label="July"/>
+<listitem appdata="08" label="August"/>
+<listitem appdata="09" label="September"/>
+<listitem appdata="10" label="October"/>
+<listitem appdata="11" label="November"/>
+<listitem appdata="12" label="December"/></combobox>
+</box>
+<box orient="vertical">
+<label control="YearList" label="Year"/>
+<combobox id="YearList" type="dropdownlist">
+<listitem appdata="2016" label="2016"/>
+<listitem appdata="2017" label="2017"/>
+<listitem appdata="2018" label="2018"/>
+<listitem appdata="2019" label="2019"/>
+<listitem appdata="2020" label="2020"/>
+<listitem appdata="2021" label="2021"/>
+<listitem appdata="2022" label="2022"/>
+<listitem appdata="2023" label="2023"/>
+<listitem appdata="2024" label="2024"/>
+<listitem appdata="2025" label="2025"/>
+<listitem appdata="2026" label="2026"/>
+<listitem appdata="2027" label="2027"/>
+<listitem appdata="2028" label="2028"/>
+<listitem appdata="2029" label="2029"/>
+<listitem appdata="2030" label="2030"/>
+<listitem appdata="2031" label="2031"/>
+<listitem appdata="2032" label="2032"/>
+<listitem appdata="2033" label="2033"/>
+<listitem appdata="2034" label="2034"/>
+<listitem appdata="2035" label="2035"/>
+<listitem appdata="2036" label="2036"/>
+<listitem appdata="2037" label="2037"/>
+<listitem appdata="2038" label="2038"/>
+<listitem appdata="2039" label="2039"/>
+<listitem appdata="2040" label="2040"/>
+<listitem appdata="2041" label="2041"/>
+<listitem appdata="2042" label="2042"/>
+<listitem appdata="2043" label="2043"/>
+<listitem appdata="2044" label="2044"/>
+<listitem appdata="2045" label="2045"/>
+<listitem appdata="2046" label="2046"/>
+<listitem appdata="2047" label="2047"/>
+<listitem appdata="2048" label="2048"/>
+<listitem appdata="2049" label="2049"/>
+<listitem appdata="2050" label="2050"/></combobox><?Pub Caret -1?>
+</box>
+</groupbox>
+<separator/>
+<textbox id="DateStampText" readonly="true" resize="both">
+<value></value>
+</textbox>
+<separator/>
+<groupbox>
+<button id="OKButton" label="OK"></button>
+<button id="CloseButton" label="Close" type="cancel"></button>
+</groupbox>
+</groupbox>
+</window>

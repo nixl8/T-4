@@ -1,0 +1,155 @@
+<!-- Formal Public Identifier:
+"-//ASM//DTD ASMINDEX.ENT 19960802 Ver 2.0//EN"
+-->
+
+<!-- ========================================================== -->
+<!--  NAME:      ASM INDEX ELEMENTS                             -->
+<!--               (Main Entry, Sub Entry, See, and See Also)   -->
+<!--                                      (File = ASMINDEX.ENT) -->
+<!--                                      (Vers = ASM 2.0)      -->
+<!--                                                            -->
+<!--  PART OF:   ASM Handbook Series DTDs                       -->
+<!--  PURPOSE:   Common Source for all elements used to         -->
+<!--             generate a 4-level index.  Index terms are     -->
+<!--             inserted into the text, as part of the text    -->
+<!--             flow, but NOT as words in the text itself.     -->
+<!--             (That is, an Index Entry does not surround     -->
+<!--             words in the text, an Index Entry is in        -->
+<!--             addition to words in the text.)                -->
+<!--  CONTENT:   Contains:                                      -->
+<!--                1.  4-level Index Entries                   -->
+<!--                2.  See and See Also (use) Entries          -->
+<!--                                                            -->
+<!--  WARNING:   This is a DTD fragment, NOT A STAND-ALONE DTD! -->
+<!--             This module is referenced by DTDs and other    -->
+<!--             modules through the use of Formal Public       -->
+<!--             Identifiers and/or SYSTEM entity references.   -->
+<!--                  * * *                                     -->
+<!--  SPONSOR:   ASM International                              -->
+<!--  DATE:      ORIG: August 1996                              -->
+<!--  WRITTEN:   Mulberry Technologies, Inc. (DAL/BTU/MRH)      -->
+<!--             6010 Executive Boulevard                       -->
+<!--             Rockville, Maryland  20852                     -->
+<!--             PH: 301-231-6930  FAX: 301-231-6935            -->
+<!--             info@mulberrytech.com                          -->
+<!-- ========================================================== -->
+
+<!--             Change History                                 -->
+<!-- ========================================================== -->
+
+
+<!-- ========================================================== -->
+<!--                  INDEX ELEMENT (text.level element)        -->
+<!-- ========================================================== -->
+ 
+<!--                          INDEX ENTRY 1 (Main Entry; Top Level)
+                              An index entry may be placed almost
+                              anywhere in text (See also fixed
+                              position element Index Range Entry.)
+                              and is used to generate an index
+                              automatically. The element does
+                              NOT surround existing text, but
+                              inserts new words for the index.
+-->
+<!ELEMENT   indx1       - -   (main.term, indx2?)                 >
+<!ATTLIST   indx1
+             --                A book may have more than 1 index
+                               if so, this names the index for 
+                               which this is an entry           --
+            index       NMTOKENS                     #IMPLIED
+             --                Is this entry printed in a hardcopy
+                               index?  Default is Yes, print it --
+            print       %yesorno;                    "1"          >
+ 
+<!--                          INDEX ENTRY 2 (First Sub Entry)   -->
+<!ELEMENT   indx2       - -   (sub.term, indx3?)                  >
+ 
+<!--                          INDEX ENTRY 3 (Second Sub Entry)  -->
+<!ELEMENT   indx3       - -   (sub.term, indx4?)                  >
+ 
+<!--                          INDEX ENTRY 4 (Third Sub Entry)   -->
+<!ELEMENT   indx4       - -   (sub.term)                          >
+
+
+<!--                          MAIN ENTRY TERM                   -->
+<!ELEMENT   main.term   - O   (#PCDATA | %text.level;)*           >
+<!ATTLIST   main.term
+             --                Is this term a keyword in the 
+                               Metals Index controlled vocab?   --
+            metadex     %yesorno;                    #IMPLIED     >
+
+ 
+<!--                          SUB ENTRY TERM                    -->
+<!ELEMENT   sub.term    - O   (#PCDATA | %text.level;)*           >
+<!ATTLIST   sub.term
+             --                Is this term a keyword in the 
+                               Metals Index controlled vocab?   --
+            metadex     %yesorno;                    #IMPLIED     >
+
+
+
+<!-- ========================================================== -->
+<!--                          INDEX RANGE ENTRY                 -->
+<!-- ========================================================== -->
+<!--                          An index entry used in fixed spots
+                              in text, usually at the beginning of
+                              a section.  (See also non-fixed
+                              element Index Floating Entry.)
+                              This element contains words which
+                              are used to generate an index
+                              automatically. The element does NOT
+                              surround existing text, but inserts
+                              new words for the index.
+-->
+<!ELEMENT   indx.range.entry
+                        - -   (main.term, indx2?)                >
+<!ATTLIST   indx.range.entry
+             --                A book may have more than 1 index
+                               if so, this names the index for 
+                               which this is an entry           --
+            index       NMTOKENS                     #IMPLIED
+             --                Is this entry printed in a hardcopy
+                               index?  Default is Yes, print it --
+            print       %yesorno;                    "1"          >
+ 
+ 
+<!-- ========================================================== -->
+<!--                          INDEX SEE ENTRY (Top Level)       -->
+<!-- ========================================================== -->
+<!--                          An index cross reference entry used
+                              almost anywhere in text to mention
+                              related index terms a user should
+                              consider. There are two forms, see
+                              and seealso, distinguished by the
+                              attribute "see.type".  A see also
+                              provides related information in the
+                              form "term1 see also term2".  A "see"
+                              reference may be used almost anywhere
+                              in text to direct the user to a term
+                              in the index from a non-preferred
+                              term.  This is phrased as "term1
+                              use term2" or "term1 see term2".
+-->
+<!ELEMENT   indx.see     - -  (see.from, see.to+)                 >
+<!ATTLIST   indx.see
+             --                Is this a See or See Also term? --
+            see.type    (see | seealso)              "seealso"  
+             --                A book may have more than 1 index
+                               if so, this names the index for 
+                               which this is a see entry       --
+            index       NMTOKENS                     #IMPLIED
+             --                Is this entry printed in a hardcopy
+                               index?  Default is Yes, print it --
+            print       %yesorno;                    "1"          >
+
+
+ 
+<!--                          INDEX SEE TO (Main Entry)         -->
+<!ELEMENT   see.to      - -   (main.term, indx2?)                 >
+
+
+<!--                          INDEX SEE FROM (Main Entry)       -->
+<!ELEMENT   see.from    - -   (main.term, indx2?)                 >
+
+<!-- ===============   END OF ASMINDEX ENTITY  ================ -->
+

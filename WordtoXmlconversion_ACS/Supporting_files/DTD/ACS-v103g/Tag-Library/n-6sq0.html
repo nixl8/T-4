@@ -1,0 +1,47 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Parameter entity: Module to Name the Modules</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="petag">%modules.ent;</h1>
+         <h1 class="pename">Module to Name the Modules</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Declares all the external modules that are part of the modular ACS XML DTD Suite.
+            Thus, this
+            module does NOT declare itself, the journal-specific module-of-modules, or the journal-DTD-specific
+            class, mix, or model over-ride modules. These modules are declared in the journal-specific
+            module of
+            modules. Since this module declares but does not invoke modules, this DTD invokes
+            the modules it
+            uses by referencing the external Parameter Entities that are defined in the Module
+            of Modules. To
+            include a set of elements (such as all the lists or the linking elements) the Module
+            of Modules
+            defines the external Parameter Entities for the module(s) that contain the lists or
+            links
+            declarations and then the DTD references that entity.</p>
+      </div>
+      <div class="contentmodel">
+         <h2 class="header">Declaration</h2>
+         <pre class="contentdesc">&lt;!ENTITY % modules.ent PUBLIC "-//ACS//DTD ACS XML DTD Suite
+Module of Modules v1.02 20061031//EN" "modules.ent" &gt;</pre>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">ACSJournal-v102.dtd</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Back Matter</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;back&gt;</h1>
+         <h1 class="elementname">Back Matter</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Ancillary or supporting material not included as part of the main textual content
+            of a journal
+            document, for example, appendices, acknowledgments, and references.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">
+            Headings are generated for many elements in <span class="elementname">Back Matter</span>. Generated headings are noted on element pages.</p>
+         <br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT back %back-model; &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any one of:
+               <ul class="bullist">
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-yd00.html"><span class="elementname">Acknowledgments</span></a> <a href="n-yd00.html"><span class="elementtag">&lt;ack&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ep20.html"><span class="elementname">Appendix</span></a> <a href="n-ep20.html"><span class="elementtag">&lt;app&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-qdc0.html"><span class="elementname">Biography</span></a> <a href="n-qdc0.html"><span class="elementtag">&lt;bio&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-xf40.html"><span class="elementname">Object Group</span></a> <a href="n-xf40.html"><span class="elementtag">&lt;object-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ata0.html"><span class="elementname">Definition List</span></a> <a href="n-ata0.html"><span class="elementtag">&lt;def-list&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-7ru0.html"><span class="elementname">End Notes Group</span></a> <a href="n-7ru0.html"><span class="elementtag">&lt;end-notes-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-9440.html"><span class="elementname">Notes</span></a> <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ait0.html"><span class="elementname">Reference List (Bibliographic Reference List)</span></a> <a href="n-ait0.html"><span class="elementtag">&lt;ref-list&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a> <a href="n-u2u0.html"><span class="elementname">Document</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;...&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+<strong><span class="focus">&lt;back&gt;
+&lt;notes id="notes-1" notes-type="author-present-addresses"&gt;...&lt;/notes&gt; 
+&lt;notes id="notes-2" notes-type="si"&gt;...&lt;/notes&gt; 
+&lt;notes id="notes-3" notes-type="conflict-of-interest"&gt;&lt;p&gt;The authors declare 
+competing financial interest.&lt;/p&gt;&lt;/notes&gt;
+
+&lt;def-list display-style="2-col" id="dl1"&gt;
+&lt;title&gt;Abbreviations&lt;/title&gt;
+&lt;def-list display-style="2-col"&gt;&lt;title&gt;Recommended Use&lt;/title&gt;
+&lt;def-item&gt;&lt;term&gt;&amp;alpha;&lt;/term&gt;&lt;def&gt;&lt;p&gt;observed optical rotation in 
+degrees&lt;/p&gt;&lt;/def&gt;&lt;/def-item&gt;
+&lt;def-item&gt;&lt;term&gt;Å&lt;/term&gt;&lt;def&gt;&lt;p&gt;angstrom&lt;/p&gt;&lt;/def&gt;&lt;/def-item&gt;
+&lt;def-item&gt;&lt;term&gt;Ac&lt;/term&gt;&lt;def&gt;&lt;p&gt;acetyl&lt;/p&gt;&lt;/def&gt;&lt;/def-item&gt; 
+&lt;def-item&gt;&lt;term&gt;acac&lt;/term&gt;&lt;def&gt;&lt;p&gt;acetylacetonate&lt;/p&gt;&lt;/def&gt;&lt;/def-item&gt;
+&lt;/def-list&gt;
+&lt;def-list display-style="2-col"&gt;&lt;title&gt;Acronyms&lt;/title&gt;
+&lt;def-item&gt;&lt;term&gt;IDH&lt;/term&gt;&lt;def&gt;&lt;p&gt;NAD&lt;sup&gt;+&lt;/sup&gt;-specific isocitrate 
+dehydrogenase&lt;/p&gt;&lt;/def&gt;&lt;/def-item&gt;
+&lt;def-item&gt;&lt;term&gt;ICD&lt;/term&gt;&lt;def&gt;&lt;p&gt;&lt;italic&gt;E. coli&lt;/italic&gt; NADP&lt;sup&gt;+&lt;/sup&gt;... 
+dehydrogenase&lt;/p&gt;&lt;/def&gt;&lt;/def-item&gt;
+&lt;def-item&gt;&lt;term&gt;DTT&lt;/term&gt;&lt;def&gt;&lt;p&gt;dithiothreitol&lt;/p&gt;&lt;/def&gt;&lt;/def-item&gt;
+&lt;def-item&gt;&lt;term&gt;PDB&lt;/term&gt;&lt;def&gt;&lt;p&gt;Protein Data Bank&lt;/p&gt;&lt;/def&gt;&lt;/def-item&gt;
+&lt;/def-list&gt;
+&lt;/def-list&gt;
+ 
+&lt;app id="app1"&gt; 
+&lt;head&gt;Appendix A&lt;/head&gt; 
+&lt;sec id="app1-sec1" space-saving="no" spotlight="nospot"&gt; 
+&lt;head&gt;Free Energy Derivatives&lt;/head&gt; 
+&lt;p&gt;In this Appendix, expressions for the free energy... 
+&lt;disp-formula break-style="operator" id="eqA.1" label-style="right-bottom" 
+position="anchor"&gt;...&lt;/disp-formula&gt; 
+where the only...&lt;/p&gt; 
+&lt;p&gt;...&lt;/p&gt; 
+&lt;/sec&gt; 
+&lt;/app&gt; 
+&lt;app id="app2"&gt; 
+&lt;head&gt;Appendix B&lt;/head&gt; 
+&lt;sec id="app2-sec1" space-saving="no" spotlight="nospot"&gt; 
+&lt;head&gt;Valence Bond Potentials&lt;/head&gt; 
+&lt;p&gt;...&lt;/p&gt; 
+&lt;p&gt;...&lt;/p&gt; 
+&lt;/sec&gt; 
+&lt;/app&gt; 
+&lt;ref-list&gt;...&lt;/ref-list&gt;
+&lt;/back&gt;</span></strong>
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">ACSJournal-v103.dtd</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

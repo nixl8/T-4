@@ -1,0 +1,35 @@
+
+<!--
+     File isodia.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+<!ENTITY acute            "AMP#x000B4;" ><!--=acute accent -->
+<!ENTITY breve            "AMP#x002D8;" ><!--=breve -->
+<!ENTITY caron            "AMP#x002C7;" ><!--=caron -->
+<!ENTITY cedil            "AMP#x000B8;" ><!--=cedilla -->
+<!ENTITY circ             "AMP#x002C6;" ><!--circumflex accent -->
+<!ENTITY dblac            "AMP#x002DD;" ><!--=double acute accent -->
+<!ENTITY die              "AMP#x000A8;" ><!--=dieresis -->
+<!ENTITY dot              "AMP#x002D9;" ><!--=dot above -->
+<!ENTITY grave            "AMP#x00060;" ><!--=grave accent -->
+<!ENTITY macr             "AMP#x000AF;" ><!--=macron -->
+<!ENTITY ogon             "AMP#x002DB;" ><!--=ogonek -->
+<!ENTITY ring             "AMP#x002DA;" ><!--=ring -->
+<!ENTITY tilde            "AMP#x002DC;" ><!--=tilde -->
+<!ENTITY uml              "AMP#x000A8;" ><!--=umlaut mark -->

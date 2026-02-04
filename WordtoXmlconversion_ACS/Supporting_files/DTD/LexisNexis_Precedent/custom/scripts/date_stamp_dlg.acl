@@ -1,0 +1,311 @@
+#
+# date_stamp_dlg.acl (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+
+package date_stamp_dlg;
+
+global gDlg
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+autoload _xmldlg::getDialog()           _xmldlg;
+autoload _xmldlg::processDialog()       _xmldlg;
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+global CLOSE = "CloseButton";
+global OK = "OKButton";
+global SOURCE_LIST = "SourceList";
+global VOLUME_TEXT = "VolumeText";
+global MONTH_LIST = "MonthList";
+global YEAR_LIST = "YearList";
+global DATE_STAMP_TEXT = "DateStampText";
+global prec_source;
+global prec_volume;
+global month;
+global year;
+global datestamp;
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function close_dialog(gDlg){};
+function load_dialog(){};
+function hookup_dialog_widgets(gDlg){};
+function control_clicked_callback(gDlg, dlgitem, event, data, appdata){};
+function update_buttons(gDlg){};
+function update_datestamp() {};
+function reset_dlg() {};
+
+###
+# close_dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: close the specified dialog window
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS: None
+#
+# 
+function close_dialog(gDlg)
+{
+	# want the window to be destroyed
+	reset_dlg();
+	window_destroy(gDlg);
+	return -1;
+}
+
+###
+# load dialog
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: The main function to load the popup dialog. This uses standard XUI.
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function load_dialog()
+{
+	# Assume failure
+	local nSuccess = 0;
+	
+			# Load the XML doc containing the dialog description and create a
+			# dialog from it.  The doc will be deleted when the window is deleted.
+			local xuidlgdocpath = get_custom_dir() . "\\dialogs\\date_stamp.xml";
+			local xuidoc = doc_open(xuidlgdocpath);
+			gDlg = window_create('xui', 0x001|0x002, xuidoc);
+			#response("Testing");
+			# If creation of dialog succeeded, init it.
+			if (gDlg >= 0)
+			{
+				# Show the dialog
+				hookup_dialog_widgets(gDlg);
+				reset_dlg();
+				dlgitem_set(gDlg, OK, "ACTIVE", 0);
+				window_show(gDlg, 1);
+			}else{
+				error("Error: Find - failed to load dialog.")
+			}
+    
+
+   # Done - return success or failure
+   return nSuccess;
+}
+###
+# Hooks for dialog widgets
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Add the hooks for the buttons and widgets for the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function hookup_dialog_widgets(gDlg) 
+{
+	# hookup the dialog controls
+	dlgitem_add_callback(gDlg, CLOSE, "date_stamp_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, OK, "date_stamp_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, SOURCE_LIST, "date_stamp_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, VOLUME_TEXT, "date_stamp_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, MONTH_LIST, "date_stamp_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, YEAR_LIST, "date_stamp_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, DATE_STAMP_TEXT, "date_stamp_dlg::control_clicked_callback");
+
+}
+
+###
+# Button pressed callback
+#  
+#
+#  PARAMETERS:
+#	gDlg = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: The popup callback for buttons on screen. 
+#
+#  RETURNS: 0
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function control_clicked_callback(gDlg, dlgitem, event, data, appdata)
+{
+	# response(dlgitem . "  " . event . "  " . data);
+	if (event == "ITEM_CHANGED")
+	{
+		if (dlgitem == CLOSE)
+		{
+			# user requested to close the dialog
+			close_dialog(gDlg);
+		}
+		if (dlgitem == OK)
+		{
+			# user requests apply the date stamp
+			# datestamp = prec_source . " " . prec_volume . ":" . month . "/" . year . ".";
+			# <lnb-prec:block class="amendments-summary">
+			# 	<lnb-prec:text align="center">
+			# 		<lnb-prec:em class="it">ACF 14: 02/2014</lnb-prec:em>
+			# 	</lnb-prec:text>
+			update_datestamp();
+		}
+		if (data == "SELECT")
+		{
+			if (dlgitem == SOURCE_LIST)
+			{
+				# user changed the source
+				prec_source = dlgitem_get_appdata_at(gDlg, SOURCE_LIST, dlgitem_get(gDlg, SOURCE_LIST, "VALUE"));
+				update_buttons(gDlg);
+			}
+			if (dlgitem == MONTH_LIST)
+			{
+				# user changed the month
+				month = dlgitem_get_appdata_at(gDlg, MONTH_LIST, dlgitem_get(gDlg, MONTH_LIST, "VALUE"));
+				update_buttons(gDlg);
+			}
+			if (dlgitem == YEAR_LIST)
+			{
+				# user changed the year
+				year = dlgitem_get_appdata_at(gDlg, YEAR_LIST, dlgitem_get(gDlg, YEAR_LIST, "VALUE"));
+				update_buttons(gDlg);
+			}
+		}
+		else
+		{
+			if (dlgitem == VOLUME_TEXT)
+			{
+				prec_volume = trim(dlgitem_get(gDlg, VOLUME_TEXT, "TITLE"));
+				update_buttons(gDlg);
+			}
+		}
+	}
+
+	return 0;
+}
+
+###
+# Update Buttons
+#  
+#
+#  PARAMETERS:win
+#
+#  DESCRIPTION: Highlights and deactivates the buttons on the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:
+#
+# 
+function update_buttons(gDlg)
+{
+	datestamp = prec_source . " " . prec_volume . ": " . month . "/" . year;
+	if (prec_source == "" || prec_volume == "" || month == "" || year == "")
+	{
+		dlgitem_set(gDlg, OK, "ACTIVE", 0);
+	}
+	else
+	{
+		dlgitem_set(gDlg, OK, "ACTIVE", 1);		
+		dlgitem_set(gDlg, DATE_STAMP_TEXT, "TITLE", datestamp);		
+	}
+
+}
+
+###
+# update_datestamp
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: Update the amendments summary to the string entered in the dialog
+#
+#  RETURNS: 
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function update_datestamp()
+{
+	local arr[];
+
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//*[@class='amendments-summary']");
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		goto_oid($arr[i]);
+		oid_delete($arr[i]);
+		insert_tag("lnb-prec:block");
+		modify_attr("class","amendments-summary");
+		insert_tag("lnb-prec:text");
+		modify_attr("align","center");
+		insert_tag("lnb-prec:em");
+		modify_attr("class","it");
+		insert_string(datestamp);
+	}
+	
+		reset_dlg();
+		close_dialog(gDlg);
+
+	response(count($arr) . " Amendment Summaries Changed");
+		
+}
+
+###
+# reset_dlg
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: Clearsnall the controls in the dialog
+#
+#  RETURNS: 
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function reset_dlg()
+{
+	dlgitem_select_list_at(gDlg,SOURCE_LIST,0);
+	dlgitem_select_list_at(gDlg,MONTH_LIST,0);
+	dlgitem_select_list_at(gDlg,YEAR_LIST,0);
+	dlgitem_set(gDlg,VOLUME_TEXT,"TITLE","");
+	dlgitem_set(gDlg,DATE_STAMP_TEXT,"TITLE","");
+	dlgitem_set(gDlg, OK, "ACTIVE", 0);
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Cover Date</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;cover-date&gt;</h1>
+         <h1 class="elementname">Cover Date</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Cover date of the issue. The cover date is set like a model date on an automobile.
+            Depending
+            on the journal, this might be a monthly date, a bi-weekly date, a season, or a specific
+            calendar
+            day. This not the actual mailing date. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">All of the history date types except the <span class="elementname">Cover Date</span> are identified by the <a href="n-uud0.html"><span class="attrname">Date Type</span></a> attribute on the <a href="n-5b80.html"><span class="elementname">Date</span></a> element. The
+            <span class="elementname">Cover Date</span> is a separate element because it needs a
+            different model.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Date Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT cover-date %date-flex-model; &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>Optionally any one of:
+                     <ul class="bullist">
+                        <li>The following, in order:
+                           <ul class="bullist">
+                              <li>
+                                 <a href="n-5z80.html"><span class="elementname">Day</span></a> <a href="n-5z80.html"><span class="elementtag">&lt;day&gt;</span></a>, zero or one</li>
+                              <li>
+                                 <a href="n-kk40.html"><span class="elementname">Month</span></a> <a href="n-kk40.html"><span class="elementtag">&lt;month&gt;</span></a>, zero or one</li>
+                           </ul>
+                           </li>
+                        <li>
+                           <a href="n-ay70.html"><span class="elementname">Season</span></a> <a href="n-ay70.html"><span class="elementtag">&lt;season&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>
+                     <a href="n-hk60.html"><span class="elementname">Year</span></a> <a href="n-hk60.html"><span class="elementtag">&lt;year&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-nzw0.html"><span class="elementtag">&lt;history&gt;</span></a> <a href="n-nzw0.html"><span class="elementname">History: Document History</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.102/bm0500042&lt;/doi&gt;
+&lt;document-title&gt;Rheological Characterization of Polysaccharide-Poly(ethylene
+glycol) Star Copolymer Hydrogels&lt;/document-title&gt;
+&lt;contrib-group&gt;
+&lt;contrib aff-type="academic"&gt;
+&lt;name&gt;&lt;given-names&gt;Nori&lt;/given-names&gt; &lt;surname&gt;Yamaguchi&lt;/surname&gt;&lt;/name&gt;...
+&lt;pub-date&gt;&lt;day&gt;25&lt;/day&gt;&lt;month&gt;05&lt;/month&gt;&lt;year&gt;2005&lt;/year&gt;&lt;/pub-date&gt;
+&lt;volume&gt;6&lt;/volume&gt;&lt;issue&gt;4&lt;/issue&gt;
+&lt;fpage&gt;1931&lt;/fpage&gt;&lt;lpage&gt;1940&lt;/lpage&gt;
+&lt;history&gt;
+<strong><span class="focus">&lt;cover-date&gt;
+&lt;month&gt;July&lt;/month&gt;
+&lt;year&gt;2005&lt;/year&gt;
+&lt;/cover-date&gt;</span></strong>
+&lt;date-group&gt;
+&lt;date date-type="received"&gt;
+&lt;day&gt;03&lt;/day&gt;&lt;month&gt;01&lt;/month&gt;&lt;year&gt;2005&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Received January 3, 2005&lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;date-group&gt;
+&lt;date date-type="rev-recd"&gt;
+&lt;day&gt;04&lt;/day&gt;&lt;month&gt;04&lt;/month&gt;&lt;year&gt;2005&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Revised Manuscript Received April 4, 2005&lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;date-group&gt;
+&lt;date date-type="asap"&gt;
+&lt;day&gt;28&lt;/day&gt;&lt;month&gt;05&lt;/month&gt;&lt;year&gt;2005&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Published on Web 05/28/2005&lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;/history&gt;
+&lt;permissions&gt;
+    &lt;copyright-statement&gt;&amp;copy;2006 American Chemical Society&lt;/copyright-statement&gt;
+    &lt;copyright-year&gt;2006&lt;/copyright-year&gt;
+    &lt;copyright-holder&gt;American Chemical Society&lt;/copyright-holder&gt;
+    &lt;ccc-price&gt;59.00&lt;/ccc-price&gt;
+&lt;/permissions&gt;
+&lt;abstract-group&gt;
+&lt;abstract&gt;
+&lt;p&gt;Binding interactions between low molecular weight heparin 
+(LMWH) and heparin-binding peptides (HBP) have been applied 
+as a strategy for the assembly of hydrogels that are capable 
+of sequestering growth factors and delivering ... &lt;/p&gt;
+&lt;/abstract&gt;
+&lt;/abstract-group&gt;
+&lt;si-group&gt;...&lt;/si-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta&gt;...&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Title Group</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;title-group&gt;</h1>
+         <h1 class="elementname">Title Group</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Contains the processing titles (as opposed to the actual document title) for a document,
+            for
+            example, an abbreviated title to be used in the Table of Contents or running head</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">run-head-author and title in title group is conditional (allowed) based on journal</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT title-group (run-head-author?, run-head-title?,
+paper-of-week-head?, cover-title?, spine-title?, ascii-title?) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-aw70.html"><span class="elementname">Running Head Author</span></a> <a href="n-aw70.html"><span class="elementtag">&lt;run-head-author&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-i470.html"><span class="elementname">Running Head Title</span></a> <a href="n-i470.html"><span class="elementtag">&lt;run-head-title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-wvs0.html"><span class="elementname">Paper of the Week Headline</span></a> <a href="n-wvs0.html"><span class="elementtag">&lt;paper-of-week-head&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-8680.html"><span class="elementname">Cover Title</span></a> <a href="n-8680.html"><span class="elementtag">&lt;cover-title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-3te0.html"><span class="elementname">Spine Title</span></a> <a href="n-3te0.html"><span class="elementtag">&lt;spine-title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-w4c0.html"><span class="elementname">ASCII Title</span></a> <a href="n-w4c0.html"><span class="elementtag">&lt;ascii-title&gt;</span></a>, zero or one</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-pkt0.html"><span class="elementtag">&lt;processing-meta&gt;</span></a> <a href="n-pkt0.html"><span class="elementname">Processing Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;document-title&gt;NMR Structures of Damaged DNA&lt;/document-title&gt;
+...&lt;/document-meta&gt;
+&lt;processing-meta&gt;
+&lt;document-id id-system="old-9"&gt;cr0404646&lt;/document-id&gt;
+&lt;document-type-name&gt;Review&lt;/document-type-name&gt;
+<strong><span class="focus">&lt;title-group&gt;
+&lt;run-head-author&gt;Lukin and de los Santos&lt;/run-head-author&gt;
+&lt;run-head-title&gt;NMR Structures of Damaged DNA&lt;/run-head-title&gt;
+&lt;/title-group&gt;</span></strong>
+&lt;production-flags peer-reviewed="peer-reviewed" print-web="print-web"/&gt;
+&lt;byline&gt;Mark Lukin and Carlos de los Santos&lt;sup&gt;*&lt;/sup&gt;&lt;/byline&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

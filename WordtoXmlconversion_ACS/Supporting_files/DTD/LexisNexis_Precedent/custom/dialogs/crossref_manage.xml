@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2013, v.4002-->
+<!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN"
+ "xui.dtd" [
+<!ENTITY % xuidlgStrings PUBLIC "-//Arbortext//ENTITIES XUI XML 1.0//EN" "">
+%xuidlgStrings;
+]>
+<?Pub Inc?>
+<window dock="right" enabledocking="right" focus="RefreshButton"
+id="window-1-14231772">
+<groupbox orient="vertical">
+<treecontrol id="ClauseTree" type="normal"></treecontrol>
+<groupbox>
+<textbox hidden="true">
+<value></value>
+</textbox>
+<button id="CloseButton" label="Close" type="cancel"></button>
+<button id="RefreshButton" label="Refresh"></button>
+<textbox hidden="true">
+<value></value>
+</textbox><?Pub Caret -2?>
+</groupbox>
+</groupbox>
+</window>

@@ -1,0 +1,526 @@
+# ##############################################################################
+# File    : ipmt5.acl
+# Created : 08/27/2001 by Mark Lambert (mlambert@arbortext.com)
+# 
+# Description : This ACL package provides ACL access to the COM interface
+#            of MS Word 97 or higher   and shows how to instantiate 
+#           pre- and post-process hooks
+#
+#           to enable the hooks call this file's function:
+#           ipmt5::init();
+#
+#           from pubrc or right before the return statement
+#           in Epic-path\packages\tools\intrchng::init()
+#
+#           This specific package is designed to exercise
+#           the MathType 5 SDK, during import
+#
+#
+# ##############################################################################
+package ipmt5
+
+# ---------------------------- Requires and Autoloads --------------------------
+
+# ----------------------------- Forward Declarations ---------------------------
+function ipmt5::init()   {}
+function ipmt5::attach() {}
+function ipmt5::quit()   {}
+function ipmt5::detach() {}
+function ipmt5::openFile() {}
+function ipmt5::saveDoc()  {}
+function ipmt5::saveAsDoc()   {}
+function ipmt5::makeAppVisible() {}
+function ipmt5::updateFields() {}
+function ipmt5::post_export() {}
+function ipmt5::post_export_mathtype5_conversion() {}
+function ipmt5::pre_import() {}
+function ipmt5::pre_import_mathtype5_conversion() {}
+function ipmt5::post_import() {}
+function strip_tags() {}
+function strip_comments() {}
+
+# ------------------------------ Global Constants ------------------------------
+global hWord = 0;    # handle to MS Word "Application" Object
+global hDocuments = 0;  # handle to the MS Word "Documents" Object
+global hActiveDoc = 0;  # handle to the MS Word "Document" Object
+global debug_level = 0;
+global temp_filename;
+
+function init()
+# ------------------------------------------------------------------------------
+# Function    : init 
+# 
+# Description : add any import/export pre/post processing hooks
+# 
+# Returns     : void
+# ------------------------------------------------------------------------------
+{
+   # we add the import/export hooks to the client only...
+   if (!main::is_e3) {
+	   if( ipmt5::debug_level > 0)
+	   {
+		  response( "adding preimporthook");
+	   }
+	   add_hook("preimporthook","ipmt5::pre_import");
+
+	   if( ipmt5::debug_level > 0)
+	   {
+		  response( "adding postimporthook");
+	   }
+	   add_hook("postimporthook","ipmt5::post_import");
+	   if( ipmt5::debug_level > 0)
+	   {
+		  response( "adding postexporthook");
+	   }
+	   add_hook("postexporthook","ipmt5::post_export");
+   }
+}  
+
+# ------------------------------------------------------------------------------
+# Function    : attach
+# 
+# Description : Initialize a COM attachment to "Word.Application"
+# 
+# Returns     : handle to COM 'Application' object on success, 0 otherwise
+# ------------------------------------------------------------------------------
+function attach()
+{
+   hWord = com_attach("Word.Application");
+   if( !hWord)
+   {
+      response( "Cannot attach to Word.Application");
+   }
+   return hWord;
+}  
+
+# ------------------------------------------------------------------------------
+# Function    : detach
+# 
+# Description : Detach COM handle from "Word.Application"
+#           Note: this does not shut down the Word Application
+#           It merely releases Epic's COM connection to it.
+# 
+# Returns     : handle to COM 'Application' object on success, 0 otherwise
+# ------------------------------------------------------------------------------
+function detach()
+{
+   local bSuccess = 0;
+   if( hWord)
+   {
+      bSuccess = com_release( hWord);
+      if( !bSuccess)
+      {
+         response( "Cannot release handle to MS Word app");
+      }
+   }
+   else
+   {
+      response( "Calling ipmt5::detach() with invalid handle");
+   }
+   return bSuccess;
+}
+
+# ------------------------------------------------------------------------------
+# Function    : quit
+# 
+# Description : Quits Word, if given a valid COM handle or
+#           if the global variable, hWord, is valid 
+#           Detaches the COM attachment as well
+# 
+# Returns     : handle to COM 'Application' object on success, 0 otherwise
+# ------------------------------------------------------------------------------
+function quit( comHandle = 0)
+{
+   if( comHandle == 0)
+   {
+      comHandle = hWord;
+   }
+   if( comHandle)
+   {
+      # -1 = wdSaveChanges from Word VBA help
+      result = com_call( hWord, "Quit", -1)
+      detach();
+   }
+}
+
+# ------------------------------------------------------------------------------
+# Function    : openFile
+# 
+# Description : Opens the specified file in Word
+# 
+# Returns     : handle to COM 'Document' object on success, 0 otherwise
+# ------------------------------------------------------------------------------
+function openFile( filename = "")
+{
+   if( hWord)
+   {
+      hDocuments = com_prop_get( hWord, "Documents");
+      if( hDocuments)
+      {
+         hActiveDoc = com_call( hDocuments, "Open", filename);
+      }
+   }
+}
+
+# ------------------------------------------------------------------------------
+# Function    : makeAppVisible
+# 
+# Description : Makes Word a visible App
+#           com_attach() does not necessarily bring a COM application
+#           to the foreground nor make it visible.
+# 
+# Returns     : void
+# ------------------------------------------------------------------------------
+function makeAppVisible( bVisible = -1)
+{
+   if( hWord)
+   {
+      com_prop_put( hWord, "Visible", bVisible);
+   }
+}  
+
+# ------------------------------------------------------------------------------
+# Function    : saveAsDoc
+# 
+# Description : Save the Word doc specified in the arg,
+#           or use hActiveDoc() by default
+#           Note:  This function detaches Epic from the Word application
+#           but leaves Word up and running.
+# 
+# Returns     : void
+# ------------------------------------------------------------------------------
+function saveAsDoc( hDoc = 0, filename = "")
+{
+   if( filename == "")
+   {
+      response( "ACL error:  saveAsDoc has no filename arg");
+      return;
+   }
+   if( hDoc == 0)
+   {
+      hDoc = hActiveDoc;
+   }
+   if( hDoc > 0)
+   {
+      if( ipmt5::debug_level > 0)
+      {
+         response( "SaveAs: " . filename);
+      }
+      # hWordFormat should be WdSaveFormat.WdWordFormat for .doc format.
+      local hWordFormat = 1;
+      com_call( hDoc, "SaveAs", filename, hWordFormat);
+   }
+}  
+
+# ------------------------------------------------------------------------------
+# Function    : post_import
+# 
+# Description : High-level function which serves as an import post process
+#           to update modify PCDATA to math markup
+
+# 
+# Returns     : void
+# ------------------------------------------------------------------------------
+function post_import( doc )
+{
+   if (!$mathml::hasWordImport) { # no license for wordImport
+      if( ipmt5::debug_level > 0) {
+         response("no wordimport?");
+      }
+     return 0;   
+   }
+   # check to see if we are using interchange
+   if(defined("intrchng::") && count(intrchng::hook_argv) > 0){
+      if (defined("intrchng::") && intrchng::hook_argv[2] != 0) {  # if not Word, skip post-import
+        return 0;   
+      }
+   } else {
+      # make sure that the doc that is passed in, is the current doc.
+      # we do this because without it being set, the entity substitution
+      # will not occur.
+      current_doc(doc);
+   }
+
+   if( ipmt5::debug_level > 0) {
+      response( caller() . filename);
+   }
+   local attr="remap";
+   local attval="MathType5 import";
+   local k, arr[];
+   
+   # locate all equation tags using the remap attval "MathType5 import"
+   oid_find_child_attrs( oid_null(), arr, attr, attval );
+
+   if( ipmt5::debug_level > 0) {
+      response("number of remap found = ".count($arr));
+   }
+
+   # traverse equations
+   for(k in arr)
+   {
+      local o=arr[$k];
+
+      # remove the remap attr
+      oid_delete_attr(o, attr);
+
+      # extract the tag contents
+      local string=oid_content(oid_child(o));
+
+      # replace lt entities with < 
+      gsub("&lt;", "<", string); 
+
+      # replace &amp; with & 
+      gsub('&amp;', '\&', string); 
+
+      # strip comments from the contents
+      strip_comments($string);
+
+      if( ipmt5::debug_level > 0) {
+	 response("processed content = $string");
+      }
+
+      # replace tag content with transformed content in doc
+      oid_select(o);
+      delete_mark;
+      goto_oid(o);
+      insert($string);
+   }
+   # In Epic 5.2, we need to make sure that the callback is set
+   # properly for the newly imported document
+   if($mathml::epicversion >= "5.2"){
+   	  doc_add_callback(doc,'save','mathml::save_no_attr');
+   }
+   # remove temp file
+   remove_file -f "$temp_filename";
+   # save the file to update the display
+   save;
+}
+
+
+# ------------------------------------------------------------------------------
+# Function    : pre_import
+# 
+# Description : High-level function which serves as an import pre-process
+#
+#           Note:  This function detaches Epic from the Word application
+#           but leaves Word up and running.
+# 
+# Returns     : void
+# ------------------------------------------------------------------------------
+function pre_import( arr[] )
+{   
+   if (!$mathml::hasWordImport) { # no license for wordImport
+     return 0;   
+   }
+   
+   if( ipmt5::debug_level > 0)
+   {
+         response( caller(0));
+   }
+   
+   # check to see if we are using interchange
+   if(defined("intrchng::") && count(intrchng::hook_argv) > 0){
+      if (defined("intrchng::") && intrchng::hook_argv[2] != 0) {  # if not Word, skip pre-import
+         return 0;   
+      }
+      local empty[];
+      return pre_import_mathtype5_conversion(empty);
+   } else {
+      # we are using new import/export features
+      return pre_import_mathtype5_conversion(arr);
+   }
+   
+}
+
+function pre_import_mathtype5_conversion( arr[])
+{
+   local filename
+   # get import source doc 
+   if(defined("intrchng::") && count(intrchng::hook_argv) > 0){
+      # interchange
+      filename = intrchng::hook_argv[1];
+   } else {
+      # new import/export
+      filename = arr[1];
+   }
+   
+   if( ipmt5::debug_level > 0)
+   {
+      response( "refreshing file: " . filename);
+   }
+   # attach to Word app
+   attach();
+
+   # make Word visible ( for now)
+   # to prevent Word from coming to the desktop
+   # comment out the line below
+   # makeAppVisible();
+
+   # open import's source doc
+   openFile( filename);
+
+   # create a new temp file name for transformation
+   filename = filename . "_temp.doc";
+   if( ipmt5::debug_level > 0)
+   {
+      response( "new filename: " . filename);
+   }
+
+   # the line below (our VBA macro),
+   # works its way down into MathType VBA code
+   value = catch(com_call( hWord, "Run", "ATIMathType.Import.ImportEquations"));
+   if (value == 1) { # if error
+     quit();         # quit word
+     return -1;      # cancel import
+   }
+
+   # save the temp doc
+   saveAsDoc( hActiveDoc, filename);
+
+   # detach Word app
+   # detach();
+   # or comment out detach() and uncomment the line below
+   # to both detach and quit the Word Application
+   quit();
+
+   # reset the hook's arg 1, 
+   # so import will use the newly-created temp doc
+   if(defined("intrchng::") && count(intrchng::hook_argv) > 0){
+      intrchng::hook_argv[1] = filename;
+   } else {
+      arr[1] = filename;
+   }
+   # remember the temp file name for deleting in post_import
+   temp_filename = filename;
+   # return 1 to signal, we have changed an import arg
+   return 1;
+}  
+
+# ------------------------------------------------------------------------------
+# Function    : post_export
+# 
+# Description : High-level function which serves as an export post-process
+# 
+# Returns     : void
+# ------------------------------------------------------------------------------
+function post_export( filename )
+{   
+   if (!$mathml::hasWordImport) { # no license for wordImport
+     return 0;   
+   }
+   
+   if( ipmt5::debug_level > 0)
+   {
+         response( caller(0));
+   }
+   
+	post_export_mathtype5_conversion(filename);   
+}
+
+function post_export_mathtype5_conversion(filename)
+{  
+   if( ipmt5::debug_level > 0)
+   {
+      response( "refreshing file: " . filename);
+   }
+   # attach to Word app
+   attach();
+
+   # make Word visible ( for now)
+   # to prevent Word from coming to the desktop
+   # comment out the line below
+   # makeAppVisible();
+
+   # open export's source doc
+   openFile( filename);
+
+   # the line below (our VBA macro),
+   # works its way down into MathType VBA code
+   value = catch(com_call( hWord, "Run", "ATIMathType.Export.ExportEquations"));
+   if (value == 1) { # if error
+     quit();         # quit word
+     return -1;      # cancel export
+   }
+
+   # save the temp doc
+   saveAsDoc( hActiveDoc, filename);
+
+   # detach Word app
+   # detach();
+   # or comment out detach() and uncomment the line below
+   # to both detach and quit the Word Application
+   quit();
+}  
+
+# ------------------------------ Local Utility Functions ------------------------------
+
+
+#--------------------------------------------------------------------
+# Function Name:  strip_tags
+#
+# Description:  removes all tags from a string
+#
+# Inputs:       string
+#
+# Returns:  sting - indirectly
+#--------------------------------------------------------------------
+function strip_tags( &string ) {
+
+   local si, ei; # start index/end index
+   local ss, es; # start string/end string
+   local new_string;
+
+   while(index( string, "<") > 0)
+   {
+      si=index( string, "<");
+      ei=index( string, ">");
+      if(ei < si)
+      {
+         ss=substr(string, 1, ei);
+         es=substr(string, ei+1);
+         new_string .= ss;
+         string = es;
+      }
+      else
+      {
+         if(si > 1) { ss=substr(string, 1, si-1); }
+         else { ss=""; }
+         es=substr(string, ei+1);
+         new_string .= ss;
+         string = es;
+      }
+   }
+   string=new_string;
+   # response(caller() . "\n\nstring: $string")
+
+}
+
+#--------------------------------------------------------------------
+# Function Name:  strip_comments
+#
+# Description:  removes all comment tags from a string
+#
+# Inputs:       string
+#
+# Returns:  sting - indirectly
+#--------------------------------------------------------------------
+function strip_comments( &string ) {
+
+   local si, ei; # start index/end index
+   local ss, es; # start string/end string
+   local new_string;
+
+   while(index( string, "<!-") > 0)
+   {
+      si=index( string, "<!-");
+      ei=index( string, "->");
+      if(si > 1) { ss=substr(string, 1, si-1); }
+      else { ss=""; }
+      es=substr(string, ei+2);
+      string=ss.es;
+   }
+   # response(caller() . "\n\nstring: $string")
+}
+
+init();
+         

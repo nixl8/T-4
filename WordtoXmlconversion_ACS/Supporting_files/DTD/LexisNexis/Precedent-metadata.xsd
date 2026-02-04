@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.lexisnexis.com/namespace/uk/header">
+  <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-Reference.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+  <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  <!--
+    
+    This file is part of the  LexisNexis Precedent schema. 
+    
+    	#LN:	This lnb-metadata.rnc file provides elements for use by LexisNexis internal conversion applications. 
+      #LN:	This rnc file incorporates a number of basic metadata elements into the Precedents schema. 
+    
+    
+    
+    VERSION HISTORY
+    
+    LexisNexis UK Data Architect: Hannah Clement, 28 January 2008
+    
+  -->
+  <!--
+    LN: The following is an LexisNexis generic Precedent metadata element set. 
+    LN: The name attribute should contain a descriptive name for the metadata-item 
+    LN: The value attribute should contain the metadata.
+    LN: The name and value attributes are CDATA which allows for any new metadata to be added without a schema change
+  -->
+  <xs:element name="metadata-item">
+      <xs:complexType>
+         <xs:attributeGroup ref="header:metadata-item.attlist"/>
+      </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="metadata-item.attlist">
+      <xs:annotation>
+         <xs:documentation/>
+      </xs:annotation>
+      <xs:attributeGroup ref="header:metadata-item.class.attribute"/>
+      <xs:attributeGroup ref="header:metadata-item.name.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="metadata-item.class.attribute">
+      <xs:attribute name="name" use="required" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="metadata-item.name.attribute">
+      <xs:attribute name="value" use="required" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:element name="metadata">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element maxOccurs="unbounded" ref="header:metadata-item"/>
+         </xs:sequence>
+         <xs:attributeGroup ref="lnb-prec:metadata.attlist"/>
+      </xs:complexType>
+  </xs:element>
+</xs:schema>

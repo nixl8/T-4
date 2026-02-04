@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.cengage.com/CNOW/1"
+	targetNamespace="http://www.cengage.com/CNOW/1" elementFormDefault="unqualified" version="1.0 dev">
+	<xs:annotation>
+		<xs:documentation>CNOW Enumeration Lists v. 1.0</xs:documentation>
+	</xs:annotation>
+	<!--================================================================================
+        CHANGE HISTORY
+        v.1.0 dev       05/09/2016      mb
+        Verified, cleaned and reorganized. 
+        
+        v.1.0         04/26/2016      John Suresh
+        1.  Initial draft.
+        ================================================================================-->
+		
+	<xs:simpleType name="dnd-list">
+		<xs:annotation>
+			<xs:documentation>Required attributes for DnD item type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="dndinitial"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="essay-list">
+		<xs:annotation>
+			<xs:documentation>Required attributes for Essay item type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="essaycorrect"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="fitb-list">
+		<xs:annotation>
+			<xs:documentation>Required attributes for FITB item type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="specification"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="hotspot-list">
+		<xs:annotation>
+			<xs:documentation>Required attributes for Hotspot item type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="hotspotinitial"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="matching-list">
+		<xs:annotation>
+			<xs:documentation>Required attributes for matching item type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="randomizecolumns"/>
+			<xs:enumeration value="matchingmode"/>
+			<xs:enumeration value="correctlines"/>
+			<xs:enumeration value="left1"/>
+			<xs:enumeration value="right1"/>
+			<xs:enumeration value="left2"/>
+			<xs:enumeration value="right2"/>
+			<xs:enumeration value="left3"/>
+			<xs:enumeration value="right3"/>
+			<xs:enumeration value="left4"/>
+			<xs:enumeration value="right4"/>
+			<xs:enumeration value="left5"/>
+			<xs:enumeration value="right5"/>
+			<xs:enumeration value="left6"/>
+			<xs:enumeration value="right6"/>
+			<xs:enumeration value="left7"/>
+			<xs:enumeration value="right7"/>
+			<xs:enumeration value="left8"/>
+			<xs:enumeration value="right8"/>
+			<xs:enumeration value="left9"/>
+			<xs:enumeration value="right9"/>
+			<xs:enumeration value="left10"/>
+			<xs:enumeration value="right10"/>
+			<xs:enumeration value="left11"/>
+			<xs:enumeration value="right11"/>
+			<xs:enumeration value="left12"/>
+			<xs:enumeration value="right12"/>
+			<xs:enumeration value="left13"/>
+			<xs:enumeration value="right13"/>
+			<xs:enumeration value="left14"/>
+			<xs:enumeration value="right14"/>
+			<xs:enumeration value="left15"/>
+			<xs:enumeration value="right15"/>
+			<xs:enumeration value="left16"/>
+			<xs:enumeration value="right16"/>
+			<xs:enumeration value="left17"/>
+			<xs:enumeration value="right17"/>
+			<xs:enumeration value="left18"/>
+			<xs:enumeration value="right18"/>
+			<xs:enumeration value="left19"/>
+			<xs:enumeration value="right19"/>
+			<xs:enumeration value="left20"/>
+			<xs:enumeration value="right20"/>
+			<xs:enumeration value="left21"/>
+			<xs:enumeration value="right21"/>
+			<xs:enumeration value="left22"/>
+			<xs:enumeration value="right22"/>
+			<xs:enumeration value="left23"/>
+			<xs:enumeration value="right23"/>
+			<xs:enumeration value="left24"/>
+			<xs:enumeration value="right24"/>
+			<xs:enumeration value="left25"/>
+			<xs:enumeration value="right2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="mc-list">
+		<xs:annotation>
+			<xs:documentation>Required attributes for MC item type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="choice1"/>
+			<xs:enumeration value="rejoinder1"/>
+			<xs:enumeration value="score1"/>
+			<xs:enumeration value="choice2"/>
+			<xs:enumeration value="rejoinder2"/>
+			<xs:enumeration value="score2"/>
+			<xs:enumeration value="choice3"/>
+			<xs:enumeration value="rejoinder3"/>
+			<xs:enumeration value="score3"/>
+			<xs:enumeration value="choice4"/>
+			<xs:enumeration value="rejoinder4"/>
+			<xs:enumeration value="score4"/>
+			<xs:enumeration value="choice5"/>
+			<xs:enumeration value="rejoinder5"/>
+			<xs:enumeration value="score5"/>
+			<xs:enumeration value="choice6"/>
+			<xs:enumeration value="rejoinder6"/>
+			<xs:enumeration value="score6"/>
+			<xs:enumeration value="choice7"/>
+			<xs:enumeration value="rejoinder7"/>
+			<xs:enumeration value="score7"/>
+			<xs:enumeration value="choice8"/>
+			<xs:enumeration value="rejoinder8"/>
+			<xs:enumeration value="score8"/>
+			<xs:enumeration value="choice9"/>
+			<xs:enumeration value="rejoinder9"/>
+			<xs:enumeration value="score9"/>
+			<xs:enumeration value="choice10"/>
+			<xs:enumeration value="rejoinder10"/>
+			<xs:enumeration value="score10"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="text-highlighter-list">
+		<xs:annotation>
+			<xs:documentation>Required attributes for True/False item type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="text"/>
+			<xs:enumeration value="thcorrect1"/>
+			<xs:enumeration value="thcorrect2"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="TF-list">
+		<xs:annotation>
+			<xs:documentation>Required attributes for True/False item type.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="correctchoice"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<!--       SHARED LISTS        -->
+	
+	<xs:simpleType name="shared-enumeration-list">
+		<xs:annotation>
+			<xs:documentation>List of metadata terms in "name" attribute</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="correct"/>
+			<xs:enumeration value="geyserVersion"/>
+			<xs:enumeration value="hints"/>
+			<xs:enumeration value="narrative"/>
+			<xs:enumeration value="prompt"/>
+			<xs:enumeration value="question"/>
+			<xs:enumeration value="overallrejoinder"/>
+			<xs:enumeration value="rejoinder"/>
+			<xs:enumeration value="height"/>
+			<xs:enumeration value="width"/>
+		</xs:restriction>
+	</xs:simpleType>
+	
+	<xs:simpleType name="correct-list">
+		<xs:annotation>
+			<xs:documentation>o The "correct#{n}" property is used to define the correct answers for fields in accounting and
+				fill-in-the-blank problems. The "n" variable stands for the index of the field and it all depends on how many
+				fields are authored within an item.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="correct1"/>
+			<xs:enumeration value="correct2"/>
+			<xs:enumeration value="correct3"/>
+			<xs:enumeration value="correct4"/>
+			<xs:enumeration value="correct5"/>
+			<xs:enumeration value="correct6"/>
+			<xs:enumeration value="correct7"/>
+			<xs:enumeration value="correct8"/>
+			<xs:enumeration value="correct9"/>
+			<xs:enumeration value="correct10"/>
+			<xs:enumeration value="correct11"/>
+			<xs:enumeration value="correct12"/>
+			<xs:enumeration value="correct13"/>
+			<xs:enumeration value="correct14"/>
+			<xs:enumeration value="correct15"/>
+			<xs:enumeration value="correct16"/>
+			<xs:enumeration value="correct17"/>
+			<xs:enumeration value="correct18"/>
+			<xs:enumeration value="correct19"/>
+			<xs:enumeration value="correct20"/>
+			<xs:enumeration value="correct21"/>
+			<xs:enumeration value="correct22"/>
+			<xs:enumeration value="correct23"/>
+			<xs:enumeration value="correct24"/>
+			<xs:enumeration value="correct25"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

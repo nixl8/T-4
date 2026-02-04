@@ -1,0 +1,889 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN" "xui.dtd" [
+  <!ENTITY % xuidlgStrings PUBLIC "-//Arbortext//ENTITIES XUI XML 1.0//EN" "" >%xuidlgStrings;
+]>
+<?Pub Inc?><window id="quantumClassificationDialog" dock="right" enabledocking="right" modal="false" orient="vertical" title="Quantum Classification" windowname="quantumClassification" focus="claimTypeApplyButton"><tabbox selection="claimType" id="classificationTabs"><tabpanel id="claimType" label="Claim Type" orient="vertical"><groupbox label="Select Claim Type" scroll="vertical"><spacer height="2" resize="none"/><listbox sorted="true" width="300" type="multiple" id="claimTypeMultiple">
+
+      <listitem label="Abuse Claims"/>
+      <listitem label="Accidents Abroad"/>
+      <listitem label="Accidents Caused by Animals"/>
+      <listitem label="Accidents on the Highway"/>
+      <listitem label="Accidents on Water"/>
+      <listitem label="Aviation Accidents and Incidents"/>
+      <listitem label="Claims Against Public Authorities and the State"/>
+      <listitem label="Clinical Negligence"/>
+      <listitem label="Criminal Injury"/>
+      <listitem label="Dental Negligence"/>
+      <listitem label="Employers' Liability"/>
+      <listitem label="Fatal Accidents"/>
+      <listitem label="Food Safety"/>
+      <listitem label="Military Claims"/>
+      <listitem label="Occupational Disease/Medical Conditions"/>
+      <listitem label="Occupiers' Liability"/>
+      <listitem label="Product Liability"/>
+      <listitem label="Psychiatric and Occupational Stress"/>
+      <listitem label="Public Liability"/>
+      <listitem label="Road Traffic Accident"/>
+      <listitem label="Sport/Leisure"/>
+      <listitem label="Trips and Slips"/>
+      <listitem label="Vicarious Liability"/>
+
+   </listbox></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="claimTypeApplyButton" label="Apply" type="accept"/></box></tabpanel><tabpanel id="courtLocation" label="Court Location" orient="vertical"><groupbox label="Select Court Location" scroll="vertical"><spacer height="2" resize="none"/><listbox sorted="true" width="300" type="single" id="courtLocationList">
+
+      <listitem label="Ashford"/>
+      <listitem label="Bridgwater"/>
+      <listitem label="Dewsbury"/>
+      <listitem label="Haywards Heath"/>
+      <listitem label="Hemel Hempstead"/>
+      <listitem label="Hitchin"/>
+      <listitem label="Holywell"/>
+      <listitem label="Keighley"/>
+      <listitem label="Pontefract"/>
+      <listitem label="Pontypool"/>
+      <listitem label="Rawtenstall"/>
+      <listitem label="Rugby"/>
+      <listitem label="Stockton-on-Tees"/>
+      <listitem label="Tamworth"/>
+      <listitem label="Trowbridge"/>
+      <listitem label="Aberdeen"/>
+      <listitem label="Abergavenny"/>
+      <listitem label="Aberystwyth"/>
+      <listitem label="Accrington"/>
+      <listitem label="Aldershot"/>
+      <listitem label="Alton"/>
+      <listitem label="Amersham"/>
+      <listitem label="Andover"/>
+      <listitem label="Ashton-Under-Lyne"/>
+      <listitem label="Aylesbury"/>
+      <listitem label="Ayr"/>
+      <listitem label="Banbury"/>
+      <listitem label="Barnsley"/>
+      <listitem label="Barnstaple"/>
+      <listitem label="Barrow in Furness"/>
+      <listitem label="Barry"/>
+      <listitem label="Basildon"/>
+      <listitem label="Basingstoke"/>
+      <listitem label="Bath"/>
+      <listitem label="Battersea"/>
+      <listitem label="Bedford"/>
+      <listitem label="Bedlington"/>
+      <listitem label="Berwick upon Tweed"/>
+      <listitem label="Beverley"/>
+      <listitem label="Bexleyheath"/>
+      <listitem label="Bicester"/>
+      <listitem label="Birkenhead"/>
+      <listitem label="Birmingham"/>
+      <listitem label="Blackburn"/>
+      <listitem label="Blackpool"/>
+      <listitem label="Blackwood"/>
+      <listitem label="Bodmin"/>
+      <listitem label="Bolton"/>
+      <listitem label="Bootle"/>
+      <listitem label="Boston"/>
+      <listitem label="Bournemouth"/>
+      <listitem label="Bracknell"/>
+      <listitem label="Bradford"/>
+      <listitem label="Brecon"/>
+      <listitem label="Brentford"/>
+      <listitem label="Bridgend"/>
+      <listitem label="Bridlington"/>
+      <listitem label="Brighton"/>
+      <listitem label="Bristol"/>
+      <listitem label="Bromley"/>
+      <listitem label="Burnley"/>
+      <listitem label="Burton upon Trent"/>
+      <listitem label="Bury"/>
+      <listitem label="Bury St Edmunds"/>
+      <listitem label="Buxton"/>
+      <listitem label="Caernarfon"/>
+      <listitem label="Caerphilly"/>
+      <listitem label="Camberwell Green"/>
+      <listitem label="Cambridge"/>
+      <listitem label="Cannock"/>
+      <listitem label="Canterbury"/>
+      <listitem label="Cardiff"/>
+      <listitem label="Carlisle"/>
+      <listitem label="Carmarthen"/>
+      <listitem label="Central Milton Keynes"/>
+      <listitem label="Chatham"/>
+      <listitem label="Chelmsford"/>
+      <listitem label="Cheltenham"/>
+      <listitem label="Chester"/>
+      <listitem label="Chesterfield"/>
+      <listitem label="Chester-le-Street"/>
+      <listitem label="Chichester"/>
+      <listitem label="Chippenham"/>
+      <listitem label="Chorley"/>
+      <listitem label="Colchester"/>
+      <listitem label="Consett"/>
+      <listitem label="Corby"/>
+      <listitem label="Coventry"/>
+      <listitem label="Crawley"/>
+      <listitem label="Crewe"/>
+      <listitem label="Croydon"/>
+      <listitem label="Cwmbran"/>
+      <listitem label="Darlington"/>
+      <listitem label="Dartford"/>
+      <listitem label="Denbigh"/>
+      <listitem label="Derby"/>
+      <listitem label="Dolgellau"/>
+      <listitem label="Doncaster"/>
+      <listitem label="Dorchester"/>
+      <listitem label="Dover"/>
+      <listitem label="Dudley"/>
+      <listitem label="Dundee"/>
+      <listitem label="Durham"/>
+      <listitem label="Ealing"/>
+      <listitem label="Eastbourne"/>
+      <listitem label="Edinburgh"/>
+      <listitem label="Edmonton"/>
+      <listitem label="Epsom"/>
+      <listitem label="Exeter"/>
+      <listitem label="Fareham"/>
+      <listitem label="Feltham"/>
+      <listitem label="Fleetwood"/>
+      <listitem label="Folkestone"/>
+      <listitem label="Gateshead"/>
+      <listitem label="Glasgow"/>
+      <listitem label="Gloucester"/>
+      <listitem label="Grantham"/>
+      <listitem label="Great Yarmouth"/>
+      <listitem label="Grimsby"/>
+      <listitem label="Guildford"/>
+      <listitem label="Halifax"/>
+      <listitem label="Hamilton"/>
+      <listitem label="Harlesden"/>
+      <listitem label="Harlow"/>
+      <listitem label="Harrogate"/>
+      <listitem label="Harrow"/>
+      <listitem label="Hartlepool"/>
+      <listitem label="Hastings"/>
+      <listitem label="Haverfordwest"/>
+      <listitem label="Hayes"/>
+      <listitem label="Hereford"/>
+      <listitem label="Hertford"/>
+      <listitem label="High Wycombe"/>
+      <listitem label="Hinckley"/>
+      <listitem label="Holborn"/>
+      <listitem label="Holyhead"/>
+      <listitem label="Horsham"/>
+      <listitem label="Hove"/>
+      <listitem label="Huddersfield"/>
+      <listitem label="Huntingdon"/>
+      <listitem label="Ilford"/>
+      <listitem label="Inverness"/>
+      <listitem label="Ipswich"/>
+      <listitem label="Isles of Scilly"/>
+      <listitem label="Isleworth"/>
+      <listitem label="Jersey"/>
+      <listitem label="Kendal"/>
+      <listitem label="Kettering"/>
+      <listitem label="Kidderminster"/>
+      <listitem label="King's Lynn"/>
+      <listitem label="Kingston-upon-Hull"/>
+      <listitem label="Kingston-upon-Thames"/>
+      <listitem label="Knutsford"/>
+      <listitem label="Lancaster"/>
+      <listitem label="Leamington Spa"/>
+      <listitem label="Leeds"/>
+      <listitem label="Leicester"/>
+      <listitem label="Lewes"/>
+      <listitem label="Leyland"/>
+      <listitem label="Lincoln"/>
+      <listitem label="Liverpool"/>
+      <listitem label="LLandridod Wells"/>
+      <listitem label="Llandudno"/>
+      <listitem label="Llanelli"/>
+      <listitem label="Llangefni"/>
+      <listitem label="London"/>
+      <listitem label="Loughborough"/>
+      <listitem label="Lowestoft"/>
+      <listitem label="Lowgate"/>
+      <listitem label="Luton"/>
+      <listitem label="Macclesfield"/>
+      <listitem label="Maidenhead"/>
+      <listitem label="Maidstone"/>
+      <listitem label="Manchester"/>
+      <listitem label="Mansfield"/>
+      <listitem label="Margate"/>
+      <listitem label="Merthyr Tydfil"/>
+      <listitem label="Middlesbrough"/>
+      <listitem label="Mold"/>
+      <listitem label="Morpeth"/>
+      <listitem label="Moulton Park"/>
+      <listitem label="Neath"/>
+      <listitem label="Newbury"/>
+      <listitem label="Newcastle-under-Lyme"/>
+      <listitem label="Newcastle-upon-Tyne"/>
+      <listitem label="Newport (Gwent)"/>
+      <listitem label="Newport (Isle of Wight)"/>
+      <listitem label="Newton Abbot"/>
+      <listitem label="Newton Aycliffe"/>
+      <listitem label="North Shields"/>
+      <listitem label="Northallerton"/>
+      <listitem label="Northampton"/>
+      <listitem label="Norwich"/>
+      <listitem label="Nottingham"/>
+      <listitem label="Nuneaton"/>
+      <listitem label="Oldbury"/>
+      <listitem label="Oldham"/>
+      <listitem label="Ormskirk"/>
+      <listitem label="Oxford"/>
+      <listitem label="Peterborough"/>
+      <listitem label="Peterlee"/>
+      <listitem label="Plymouth"/>
+      <listitem label="Pontypridd"/>
+      <listitem label="Poole"/>
+      <listitem label="Port Talbot"/>
+      <listitem label="Portsmouth"/>
+      <listitem label="Prestatyn"/>
+      <listitem label="Preston"/>
+      <listitem label="Putney"/>
+      <listitem label="Reading"/>
+      <listitem label="Redditch"/>
+      <listitem label="Redhill"/>
+      <listitem label="Rhyl"/>
+      <listitem label="Richmond"/>
+      <listitem label="Romford"/>
+      <listitem label="Rotherham"/>
+      <listitem label="Rugeley"/>
+      <listitem label="Runcorn"/>
+      <listitem label="Sale"/>
+      <listitem label="Salford"/>
+      <listitem label="Salisbury"/>
+      <listitem label="Scarborough"/>
+      <listitem label="Scunthorpe"/>
+      <listitem label="Sevenoaks"/>
+      <listitem label="Sheffield"/>
+      <listitem label="Shrewsbury"/>
+      <listitem label="Skegness"/>
+      <listitem label="Skipton"/>
+      <listitem label="Slough"/>
+      <listitem label="Snaresbrook"/>
+      <listitem label="South Shields"/>
+      <listitem label="Southampton"/>
+      <listitem label="Southend-on-Sea"/>
+      <listitem label="Southport"/>
+      <listitem label="Southwark"/>
+      <listitem label="Spalding"/>
+      <listitem label="St. Albans"/>
+      <listitem label="St. Helens"/>
+      <listitem label="Stafford"/>
+      <listitem label="Staines"/>
+      <listitem label="Stevenage"/>
+      <listitem label="Stirling"/>
+      <listitem label="Stockport"/>
+      <listitem label="Stoke-on-Trent"/>
+      <listitem label="Stourbridge"/>
+      <listitem label="Stroud"/>
+      <listitem label="Sunderland"/>
+      <listitem label="Sutton"/>
+      <listitem label="Swansea"/>
+      <listitem label="Swindon"/>
+      <listitem label="Taunton"/>
+      <listitem label="Telford"/>
+      <listitem label="Torquay"/>
+      <listitem label="Tottenham"/>
+      <listitem label="Truro"/>
+      <listitem label="Tunbridge Wells"/>
+      <listitem label="Uxbridge"/>
+      <listitem label="Wakefield"/>
+      <listitem label="Walsall"/>
+      <listitem label="Walthamstow"/>
+      <listitem label="Warrington"/>
+      <listitem label="Watford"/>
+      <listitem label="Wellingborough"/>
+      <listitem label="Welshpool"/>
+      <listitem label="Weston-Super-Mare"/>
+      <listitem label="Weymouth"/>
+      <listitem label="Wigan"/>
+      <listitem label="Wimbledon"/>
+      <listitem label="Winchester"/>
+      <listitem label="Wolverhampton"/>
+      <listitem label="Wood Green"/>
+      <listitem label="Woolwich"/>
+      <listitem label="Worcester"/>
+      <listitem label="Workington"/>
+      <listitem label="Worksop"/>
+      <listitem label="Worthing"/>
+      <listitem label="Wrexham"/>
+      <listitem label="Yeovil"/>
+      <listitem label="York"/>
+   </listbox></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="courtLocationApplyButton" label="Apply" type="accept"/></box></tabpanel><tabpanel id="courtType" label="Court Type" orient="vertical"><groupbox label="Select Court Type" scroll="vertical"><spacer height="2" resize="none"/><listbox sorted="true" width="300" type="single" id="courtTypeList">
+
+      <listitem label="Criminal Injuries Compensation Board"/>
+      <listitem label="Appeal from Reinstatement Committee"/>
+      <listitem label="Appointed Person"/>
+      <listitem label="Arbitration"/>
+      <listitem label="Arches Court"/>
+      <listitem label="Assembly of Judges and Others to Advise the Queen"/>
+      <listitem label="Assistant Comptroller"/>
+      <listitem label="Assizes"/>
+      <listitem label="Attorney-General"/>
+      <listitem label="Bail Court"/>
+      <listitem label="Bankruptcy High Court"/>
+      <listitem label="Belfast City Commission"/>
+      <listitem label="Belfast Recorder's Office"/>
+      <listitem label="Board of Trade"/>
+      <listitem label="Boards of Appeal of the Office for Harmonization in the Internal Market"/>
+      <listitem label="Canterbury Appeal Tribunal"/>
+      <listitem label="Central Arbitration Committee"/>
+      <listitem label="Certification Officer"/>
+      <listitem label="Chancery Division"/>
+      <listitem label="Chancery Division (Companies Court)"/>
+      <listitem label="Circuit Court"/>
+      <listitem label="Civil Procedure Rule Committee"/>
+      <listitem label="Civil Service Tribunal"/>
+      <listitem label="Commissary Court"/>
+      <listitem label="Committee of Privileges"/>
+      <listitem label="Company Names Tribunal"/>
+      <listitem label="Competition Appeal Tribunal"/>
+      <listitem label="Comptroller-General"/>
+      <listitem label="Conciliation and Arbitration Service"/>
+      <listitem label="Consistory Court"/>
+      <listitem label="Copyright Tribunal"/>
+      <listitem label="Cornwall Single Court"/>
+      <listitem label="County Court"/>
+      <listitem label="County Court (Bankruptcy)"/>
+      <listitem label="Court Martial Appeal Court"/>
+      <listitem label="Court of Appeal"/>
+      <listitem label="Court of Appeal in Chancery"/>
+      <listitem label="Court of Appeal of Guernsey"/>
+      <listitem label="Court of Appeal of Jersey"/>
+      <listitem label="Court of Appeal, Civil Division"/>
+      <listitem label="Court of Appeal, Criminal Division"/>
+      <listitem label="Court of Chancery"/>
+      <listitem label="Court of Chivalry"/>
+      <listitem label="Court of Common Bench"/>
+      <listitem label="Court of Common Pleas"/>
+      <listitem label="Court of Crown Pleas"/>
+      <listitem label="Court of Divorce and Matrimonial Causes"/>
+      <listitem label="Court of Ecclesiastical Causes Reserved"/>
+      <listitem label="Court of Equity"/>
+      <listitem label="Court of Exchequer"/>
+      <listitem label="Court of First Instance, EC"/>
+      <listitem label="Court of Judicature of Northern Ireland"/>
+      <listitem label="Court of Justice of the European Communities"/>
+      <listitem label="Court of Justice of the European Union"/>
+      <listitem label="Court of King's Bench"/>
+      <listitem label="Court of Passage"/>
+      <listitem label="Court of Peculiars"/>
+      <listitem label="Court of Probate"/>
+      <listitem label="Court of Protection"/>
+      <listitem label="Court of Queen's Bench"/>
+      <listitem label="Court of Railway Commission"/>
+      <listitem label="Court of Referees"/>
+      <listitem label="Court of Review"/>
+      <listitem label="Court of Session"/>
+      <listitem label="Court of Session (Inner House)"/>
+      <listitem label="Court of Session (Outer House)"/>
+      <listitem label="Court of Star Chamber"/>
+      <listitem label="Court of the Archdeacon"/>
+      <listitem label="Court of Wards"/>
+      <listitem label="Courts-Martial Appeal Court"/>
+      <listitem label="Criminal Injuries Compensation Authority"/>
+      <listitem label="Crown Cases Reserved"/>
+      <listitem label="Crown Court"/>
+      <listitem label="Crown Office"/>
+      <listitem label="Data Protection Tribunal"/>
+      <listitem label="Design Registry"/>
+      <listitem label="Disciplinary Tribunal"/>
+      <listitem label="District Registry"/>
+      <listitem label="Divorce Registry"/>
+      <listitem label="Ecclesiastical Commissioners"/>
+      <listitem label="Ecclesiastical Court"/>
+      <listitem label="Election Court"/>
+      <listitem label="Election Divisional Court"/>
+      <listitem label="Employment Appeal Tribunal"/>
+      <listitem label="Employment Appeal Tribunal, Scotland"/>
+      <listitem label="Employment Tribunal"/>
+      <listitem label="English court pre-dating November 1874"/>
+      <listitem label="European Commission"/>
+      <listitem label="European Commission of Human Rights"/>
+      <listitem label="European Court of Human Rights"/>
+      <listitem label="European Parliament"/>
+      <listitem label="European Patent Office"/>
+      <listitem label="European Patent Office Boards of Appeal"/>
+      <listitem label="Exchequer Chamber"/>
+      <listitem label="Exchequer Chamber in Equity"/>
+      <listitem label="Exchequer Division"/>
+      <listitem label="Fair Employment Tribunal, Northern Ireland"/>
+      <listitem label="Family Court"/>
+      <listitem label="Family Division"/>
+      <listitem label="Financial Services and Markets Tribunal"/>
+      <listitem label="General Agreement on Tariffs and Trade Panel"/>
+      <listitem label="General Commissioners"/>
+      <listitem label="General Court of the European Union"/>
+      <listitem label="High Court"/>
+      <listitem label="High Court of Delegates"/>
+      <listitem label="High Court of Justice of the Isle of Man "/>
+      <listitem label="High Court of Justice of the Isle of Man (Chancery Division)"/>
+      <listitem label="High Court of Justice of the Isle of Man (Common Law Division)"/>
+      <listitem label="High Court of Justice of the Isle of Man (Staff of Government Division)"/>
+      <listitem label="High Court of Justiciary, Scotland"/>
+      <listitem label="House of Lords"/>
+      <listitem label="Immigration Appeal Adjudicator"/>
+      <listitem label="Immigration Appeal Tribunal"/>
+      <listitem label="Industrial Tribunal"/>
+      <listitem label="Information Tribunal"/>
+      <listitem label="Intellectual Property and Enterprise Court "/>
+      <listitem label="Intellectual Property Office"/>
+      <listitem label="Investigatory Powers Tribunal"/>
+      <listitem label="Isle of Man VAT Tribunal"/>
+      <listitem label="King's Bench Division"/>
+      <listitem label="Land Registry"/>
+      <listitem label="Lands Tribunal"/>
+      <listitem label="Lands Tribunal for Scotland"/>
+      <listitem label="Leasehold Valuation Tribunal"/>
+      <listitem label="Light Railway Commissioners"/>
+      <listitem label="London Tribunal Centre"/>
+      <listitem label="Lord Chancellor's Court"/>
+      <listitem label="Lord Keeper"/>
+      <listitem label="Lords Commissioners"/>
+      <listitem label="Lyon Court"/>
+      <listitem label="Magistrates' Court"/>
+      <listitem label="Monopolies and Mergers Commission"/>
+      <listitem label="National Industrial Relations Court"/>
+      <listitem label="National Insurance Commissioner"/>
+      <listitem label="Nisi Prius"/>
+      <listitem label="Northern Ireland Assizes"/>
+      <listitem label="Northern Ireland Chancery Division"/>
+      <listitem label="Northern Ireland Court of Appeal"/>
+      <listitem label="Northern Ireland Crown Court"/>
+      <listitem label="Northern Ireland Family Division"/>
+      <listitem label="Northern Ireland High Court"/>
+      <listitem label="Northern Ireland King's Bench Division"/>
+      <listitem label="Northern Ireland Lands Tribunal"/>
+      <listitem label="Northern Ireland Magistrate's Court"/>
+      <listitem label="Northern Ireland Queen's Bench Division"/>
+      <listitem label="Northern Ireland Recorder's Court"/>
+      <listitem label="Northern Ireland Supreme Court of Judicature"/>
+      <listitem label="Northern Ireland Taxing Office"/>
+      <listitem label="Office of Fair Trading"/>
+      <listitem label="Patent County Court"/>
+      <listitem label="Patent Office"/>
+      <listitem label="Patents Appeal Tribunal"/>
+      <listitem label="Patents Court"/>
+      <listitem label="Pensions Ombudsman"/>
+      <listitem label="Plants Variety Office"/>
+      <listitem label="Police Court"/>
+      <listitem label="Prerogative Court of Canterbury"/>
+      <listitem label="Privy Council"/>
+      <listitem label="Probate, Divorce &amp; Admiralty Division"/>
+      <listitem label="Quarter Sessions"/>
+      <listitem label="Queen's Bench Division"/>
+      <listitem label="Queen's Bench Division (Administrative Court)"/>
+      <listitem label="Queen's Bench Division (Admiralty Court)"/>
+      <listitem label="Queen's Bench Division (Commercial Court)"/>
+      <listitem label="Queen's Bench Division (Divisional Court)"/>
+      <listitem label="Queen's Bench Division (Election Court)"/>
+      <listitem label="Queen's Bench Division (Mercantile Court)"/>
+      <listitem label="Queen's Bench Division (Official Referee's Court)"/>
+      <listitem label="Queen's Bench Division (Planning Court)"/>
+      <listitem label="Queen's Bench Division (Technology and Construction Court)"/>
+      <listitem label="Railway and Canal Commission"/>
+      <listitem label="Railway Rates Tribunal"/>
+      <listitem label="Registered Designs Appeal Tribunal"/>
+      <listitem label="Registration Appeal Court"/>
+      <listitem label="Rent Assessment Committee"/>
+      <listitem label="Rent Assessment Panel"/>
+      <listitem label="Restrictive Practices Court"/>
+      <listitem label="Restrictive Practices Tribunal"/>
+      <listitem label="Road and Rail Traffic Appeal Tribunal"/>
+      <listitem label="Rolls Court"/>
+      <listitem label="Royal Court of Guernsey "/>
+      <listitem label="Royal Court of Jersey"/>
+      <listitem label="Royal Court of Jersey (Probate Division)"/>
+      <listitem label="Royal Court of Jersey (Samedi Division)"/>
+      <listitem label="Scots Land Valuation Appeal Court"/>
+      <listitem label="Scottish Exchequer Court"/>
+      <listitem label="Scottish Land Court"/>
+      <listitem label="Secretary of State for Trade"/>
+      <listitem label="Senior Court Costs Office"/>
+      <listitem label="Senior Courts"/>
+      <listitem label="Sheriff Court"/>
+      <listitem label="Social Security Commissioner"/>
+      <listitem label="Solicitor General"/>
+      <listitem label="Special Commissioners"/>
+      <listitem label="Superintending Examiner"/>
+      <listitem label="Supreme Court"/>
+      <listitem label="Supreme Court Costs Office"/>
+      <listitem label="Supreme Court Taxing Office"/>
+      <listitem label="Taxing Office"/>
+      <listitem label="Trade Mark Opposition Board"/>
+      <listitem label="Trade Marks Registry"/>
+      <listitem label="Tribunal"/>
+      <listitem label="UK First-tier Tribunal"/>
+      <listitem label="UK First-tier Tribunal (Criminal Injuries Compensation)"/>
+      <listitem label="UK First-Tier Tribunal (General Regulatory)"/>
+      <listitem label="UK First-Tier Tribunal (Health, Education and Social Care)"/>
+      <listitem label="UK First-Tier Tribunal (Immigration and Asylum)"/>
+      <listitem label="UK First-Tier Tribunal (Property)"/>
+      <listitem label="UK First-Tier Tribunal (Social Entitlement)"/>
+      <listitem label="UK First-Tier Tribunal (Tax)"/>
+      <listitem label="UK First-Tier Tribunal (War Pensions and Armed Forces Compensation)"/>
+      <listitem label="UK First-tier Tribunal, Information Rights Chamber"/>
+      <listitem label="UK Upper Tribunal"/>
+      <listitem label="UK Upper Tribunal (Administrative Appeals Chamber)"/>
+      <listitem label="UK Upper Tribunal (Immigration and Asylum Chamber)"/>
+      <listitem label="UK Upper Tribunal (Lands Tribunal)"/>
+      <listitem label="UK Upper Tribunal (Tax and Chancery Chamber)"/>
+      <listitem label="University Visitor"/>
+      <listitem label="Vacation Court"/>
+      <listitem label="Valuation Tribunal"/>
+      <listitem label="Valuations Officer"/>
+      <listitem label="VAT and Duties Tribunal"/>
+      <listitem label="VAT Tribunal"/>
+      <listitem label="Vice Chancellor's Court"/>
+      <listitem label="Visitors to the Inns of Court"/>
+
+   </listbox></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="courtTypeApplyButton" label="Apply" type="accept"/></box></tabpanel><tabpanel id="resolutionMethod" label="Resolution Method" orient="vertical"><groupbox label="Select Resolution Method" scroll="vertical"><spacer height="2" resize="none"/><listbox sorted="true" width="300" type="single" id="resolutionMethodList">
+
+      <listitem label="Out of Court" appdata="outOfCourt"/>
+      <listitem label="Court" appdata="court"/>
+      <listitem label="Court Approved" appdata="courtApproved"/>
+
+   </listbox></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="resolutionMethodApplyButton" label="Apply" type="accept"/></box></tabpanel><tabpanel id="clinicalNegligence" label="Clinical Negligence" orient="vertical"><groupbox label="Select Clinical Negligence" scroll="vertical"><spacer height="2" resize="none"/><treecontrol id="clinicalNegligenceTree">
+    
+      <treenode label="Diagnosis" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Misdiagnosis" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Delayed Diagnosis" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Failure to Diagnose" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+    
+      <treenode label="Treatment" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Negligent Treatment" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Incorrect Treatment" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Inadequate Treatment" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Delay in Treatment" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Negligent Post-op Treatment" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Prescribing Error" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Dispensing Error" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+    
+      <treenode label="Surgery/Procedure" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Negligent Performance Of Surgery" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Failed Prosthesis" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Laser Hair Removal" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Negligent Performance Of Procedure" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+    
+      <treenode label="Failure to Refer" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Failure to Refer" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+    
+      <treenode label="Consent" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Inadequate Consent" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Lack Of Consent" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Failure To Obtain Informed Consent" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+    
+      <treenode label="Labour/Delivery" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Labour/Delivery" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+    
+      <treenode label="Dental" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Dental" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+   </treecontrol></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="clinicalNegligenceApplyButton" label="Apply" type="accept"/></box></tabpanel><tabpanel id="primaryInjuries" label="Primary Injuries" orient="vertical"><groupbox label="Select Primary Injuries" scroll="vertical"><spacer height="2" resize="none"/><treecontrol id="primaryInjuriesTree">
+
+      <treenode label="Orthopaedic Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Achilles Tendon" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Ankle Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Arm Amputation" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Arm Injuries (not inc. Amputation)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Back Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Elbow Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Finger and Thumb Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Foot Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Hand Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Hand-arm Vibration Syndrome (HAVS)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Knee Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Leg Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Neck Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Pelvis and Hip Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Shoulder Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Toe Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Work Related Upper Limb Disorders" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Wrist Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Head Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Brain Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Cranial Fracture" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Epilepsy" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Minor Head Injury" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Tongue Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Minor Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Complete Recovery Within 28 Days" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Complete Recovery Within 3 Months" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Complete Recovery Within 7 Days" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Chronic Pain" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Complex Regional Pain Syndrome (CRPS)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Pain Disorders (General)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries Affecting the Senses" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Deafness" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Impaired Taste and/or Smell" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Injuries Affecting Sight" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Tinnitus" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Dermatitis" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Dermatitis" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Facial Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Facial Disfigurement" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Tooth Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries Resulting in Death" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Full Awareness" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Full Awareness (Followed by Unconsciousness)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Immediate Unconsciousness (Death after 6 Weeks)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Immediate Unconsciousness (Death within 1 Week)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Immediate Unconsciousness (Death within 6 Weeks)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Neonatal Death" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Damage to Hair" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Hair Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries Involving Paralysis" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Hemiplegia" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Paraplegia" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Tetraplegia" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries to Internal Organs" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Asbestos Related Disease" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Asthma" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Bladder" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Bowels" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Chest Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Digestive System" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Hernia" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Kidney" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Liver" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Lung Disease" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Reproductive System" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Spleen" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries Affecting the Nervous System" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Nerve Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Scarring to Other Parts of the Body" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Burn Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Non-facial Scarring (not inc. burns)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Psychiatric and Psychological Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Post Traumatic Stress Disorder" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Psychiatric Damage (General)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Sexual Abuse" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+   </treecontrol></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="primaryInjuriesApplyButton" label="Apply" type="accept"/></box></tabpanel><tabpanel id="secondaryInjuries" label="Secondary Injuries" orient="vertical"><groupbox label="Select Secondary Injuries" scroll="vertical"><spacer height="2" resize="none"/><treecontrol id="secondaryInjuriesTree">
+
+      <treenode label="Orthopaedic Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Achilles Tendon" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Ankle Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Arm Amputation" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Arm Injuries (not inc. Amputation)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Back Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Elbow Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Finger and Thumb Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Foot Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Hand Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Hand-arm Vibration Syndrome (HAVS)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Knee Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Leg Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Neck Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Pelvis and Hip Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Shoulder Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Toe Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Work Related Upper Limb Disorders" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Wrist Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Head Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Brain Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Cranial Fracture" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Epilepsy" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Minor Head Injury" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Tongue Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Minor Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Complete Recovery Within 28 Days" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Complete Recovery Within 3 Months" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Complete Recovery Within 7 Days" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Chronic Pain" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Complex Regional Pain Syndrome (CRPS)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Pain Disorders (General)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries Affecting the Senses" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Deafness" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Impaired Taste and/or Smell" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Injuries Affecting Sight" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Tinnitus" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Dermatitis" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Dermatitis" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Facial Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Facial Disfigurement" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Tooth Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries Resulting in Death" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Full Awareness" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Full Awareness (Followed by Unconsciousness)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Immediate Unconsciousness (Death after 6 Weeks)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Immediate Unconsciousness (Death within 1 Week)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Immediate Unconsciousness (Death within 6 Weeks)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Neonatal Death" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Damage to Hair" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Hair Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries Involving Paralysis" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Hemiplegia" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Paraplegia" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Tetraplegia" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries to Internal Organs" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Asbestos Related Disease" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Asthma" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Bladder" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Bowels" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Chest Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Digestive System" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Hernia" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Kidney" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Liver" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Lung Disease" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Reproductive System" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Spleen" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Injuries Affecting the Nervous System" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Nerve Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Scarring to Other Parts of the Body" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Burn Injuries" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Non-facial Scarring (not inc. burns)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+
+      <treenode label="Psychiatric and Psychological Damage" checkstate="unchecked" checkstyle="checkbox" expanded="true">
+        <treenode label="Post Traumatic Stress Disorder" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Psychiatric Damage (General)" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+        <treenode label="Sexual Abuse" checkstate="unchecked" checkstyle="checkbox" expanded="true"/>
+      </treenode>
+   </treecontrol></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="secondaryInjuriesApplyButton" label="Apply" type="accept"/></box></tabpanel><tabpanel id="duration" label="Durations" orient="vertical"><groupbox label="Enter Injury Durations" orient="vertical" pack="stretch" scroll="vertical"><grid columns=""><spacer height="2" resize="none"/><groupbox label="Primary Injuries:" id="primaryInjury-duration-dialog" pack="spread" orient="vertical" childrensize="equalwidth"><box orient="vertical" pack="start" id="primaryInjury-1"><label height="16" fontweight="bold" backgroundcolor="white" label="" id="primaryInjury-1-name"/><textbox id="primaryInjury-1-duration"><value/></textbox></box><spacer height="8" resize="none"/><box orient="vertical" pack="start" id="primaryInjury-2"><label height="16" fontweight="bold" backgroundcolor="white" label="" id="primaryInjury-2-name"/><textbox id="primaryInjury-2-duration"><value/></textbox></box><spacer height="8" resize="none"/><box orient="vertical" pack="start" id="primaryInjury-3"><label height="16" fontweight="bold" backgroundcolor="white" label="" id="primaryInjury-3-name"/><textbox id="primaryInjury-3-duration"><value/></textbox></box><spacer height="8" resize="none"/><box orient="vertical" pack="start" id="primaryInjury-4"><label height="16" fontweight="bold" backgroundcolor="white" label="" id="primaryInjury-4-name"/><textbox id="primaryInjury-4-duration"><value/></textbox></box><spacer height="8" resize="none"/><box orient="vertical" pack="start" id="primaryInjury-5"><label height="16" fontweight="bold" backgroundcolor="white" label="" id="primaryInjury-5-name"/><textbox id="primaryInjury-5-duration"><value/></textbox></box><spacer height="8" resize="none"/><box orient="horizontal"><button id="durationsPrimaryPrevButton" label="Prev" type="accept"/><button id="durationsPrimaryNextButton" label="Next" type="accept"/></box></groupbox><spacer height="5" resize="none"/><groupbox label="Secondary Injuries:" id="secondaryInjury-duration-dialog" pack="spread" orient="vertical" childrensize="equalwidth"><box orient="vertical" pack="start" id="secondaryInjury-1"><label height="16" fontweight="bold" backgroundcolor="white" label="" id="secondaryInjury-1-name"/><textbox id="secondaryInjury-1-duration"><value/></textbox></box><spacer height="8" resize="none"/><box orient="vertical" pack="start" id="secondaryInjury-2"><label height="16" fontweight="bold" backgroundcolor="white" label="" id="secondaryInjury-2-name"/><textbox id="secondaryInjury-2-duration"><value/></textbox></box><spacer height="8" resize="none"/><box orient="vertical" pack="start" id="secondaryInjury-3"><label height="16" fontweight="bold" backgroundcolor="white" label="" id="secondaryInjury-3-name"/><textbox id="secondaryInjury-3-duration"><value/></textbox></box><spacer height="8" resize="none"/><box orient="horizontal"><button id="durationsSecondaryPrevButton" label="Prev" type="accept"/><button id="durationsSecondaryNextButton" label="Next" type="accept"/></box></groupbox></grid></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="durationsApplyButton" label="Apply" type="accept"/></box></tabpanel><tabpanel id="awards" label="Awards" orient="vertical"><groupbox label="Enter Award Amounts" orient="vertical" pack="stretch" scroll="vertical"><grid columns=""><spacer height="2" resize="none"/><box orient="vertical" pack="start"><label label="General Damages:"/><spacer height="2" resize="none"/><textbox id="award"><value>0.00</value></textbox></box><spacer height="20" resize="none"/><box orient="vertical" pack="start"><label label="Total Damages:"/><spacer height="2" resize="none"/><textbox id="totalAward"><value>0.00</value></textbox></box><spacer height="20" resize="none"/><box orient="vertical" pack="start"><label label="Award Date Retail Price Index:"/><spacer height="2" resize="none"/><textbox id="awardDateRPI"><value>100.00</value></textbox><box orient="horizontal"><button id="awardsUpdateRPIButton" label="Update RPI" type="accept"/></box></box></grid></groupbox><spacer height="10" resize="none"/><box orient="horizontal"><button id="awardsApplyButton" label="Apply" type="accept"/></box></tabpanel></tabbox><script  ev:event="windowload" type="application/x-javascript"> 
+            function handleTreeEvent(e) 
+            {
+                try
+                {
+                    if ( e.type.equals('DOMAttrModified') ) 
+                    {
+                        if (treeInUse == 1) 
+                        {
+                            return;
+                        }
+                        
+                        treeInUse = 1;
+                        
+                        var myParent = e.target.parentNode;
+                        var children = e.target.getChildNodes();
+
+                        if (children.getLength() &gt; 0) 
+                        {
+                            // parent node was clicked
+                            if (e.target.getAttribute("checkstate").equals("unchecked")) 
+                            {
+                                // if parent is unchecked, set all children to unchecked
+                                for (var i=children.getLength()-1; i &gt;= 0; i--)
+                                {
+                                    children.item(i).setAttribute("checkstate", "unchecked");
+                                }
+                            }
+                            else
+                            {
+                                // if parent is checked, set all children to checked (user can change this later if needed)
+                                for (var i=children.getLength()-1; i &gt;= 0; i--)
+                                {
+                                    children.item(i).setAttribute("checkstate", "checked");
+                                }
+                            }
+                        }
+                        else
+                        {
+                            // child node was clicked
+                            var checkCount = 0;
+                            var siblings = myParent.getChildNodes();
+                
+                            for (var i=siblings.getLength()-1; i &gt;= 0; i--)
+                            {
+                                if (siblings.item(i).getAttribute("checkstate").equals("checked")) 
+                                {
+                                    checkCount++;
+                                }
+                            }
+            
+                            if (checkCount == 0) 
+                            {
+                                // if no child nodes are checked, uncheck the parent
+                                myParent.setAttribute("checkstate","unchecked");
+                            }
+                            else
+                            {
+                                // if at least one child node is selected, check the parent
+                                myParent.setAttribute("checkstate","checked");
+                            }
+                        }
+                        
+                        treeInUse = 0;
+                    }
+                }
+                catch(err)
+                {
+                    // try/catch block to ignore random occurances of exception "A30158 the java method has thrown an exception" exceptions 
+                }
+            }
+            
+            // set up initial event handlers
+            var xuiwin = Application.event.target; 
+            var xuidoc = xuiwin.dialogView.document;
+
+            var treeInUse = 0;
+            
+            // set up tree handlers
+            var treeEventHandler = { handleEvent: handleTreeEvent };
+            var treeListener = Packages.org.w3c.dom.events.EventListener(treeEventHandler);
+            
+            var tree = Application.event.target.dialogView.document.getElementById('clinicalNegligenceTree');
+            tree.addEventListener('DOMAttrModified', treeListener, false); 
+            
+            tree = Application.event.target.dialogView.document.getElementById('primaryInjuriesTree');
+            tree.addEventListener('DOMAttrModified', treeListener, false); 
+
+            tree = Application.event.target.dialogView.document.getElementById('secondaryInjuriesTree');
+            tree.addEventListener('DOMAttrModified', treeListener, false); 
+        </script></window>

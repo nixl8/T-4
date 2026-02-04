@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.lexisnexis.com/namespace/sslrp/core">
+   <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-precedent.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+   <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+   <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <xs:complexType name="core.contribs">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>XI INCLUDE</p>
+            <p>This section includes xi:include elements into the application.</p>
+            <p>LEXISNEXIS CUSTOMISATION - The 'core' module is for generic LexisNexis</p>
+            <p>elements - mark-up used across other LN schemas</p>
+            <p>LN: Create new element contribs for accreditations.</p>
+            <p>LN: each contributor will be in a seperate contrib element</p>
+         </xs:documentation>
+         <xs:documentation/>
+      </xs:annotation>
+    
+      <xs:sequence>
+         <xs:element name="contribs" type="core:contribsType"/>
+      </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="contribsType">
+      <xs:choice>
+        <xs:element maxOccurs="unbounded" name="contrib" type="core:contribType"/>
+        <xs:element maxOccurs="unbounded" ref="xi:include"/>
+      </xs:choice>
+    </xs:complexType>
+  
+  <xs:complexType name="contribType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LN: Create new element contrib for each contributor.</p>
+            <p>LN: the standardised text for each contributor will be in a seperate XML file referenced by xi:Include</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+        <xs:extension base="core:core.inline.contrib">
+            <xs:attributeGroup ref="core:core.contrib.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:complexType name="core.inline.contrib" mixed="true">
+      <xs:group minOccurs="0"
+                maxOccurs="unbounded"
+                ref="core:core.inline.contrib.inner"/>
+  </xs:complexType>
+  <xs:group name="core.inline.contrib.inner">
+      <xs:sequence>
+         <xs:choice minOccurs="0">
+            <xs:element name="url" type="core:urlType"/>
+            <xs:element name="em" type="core:emType"/>
+            <xs:element name="person" type="core:personType"/>
+            <xs:element name="company" type="core:companyType"/>
+         </xs:choice>
+      </xs:sequence>
+  </xs:group>
+  <xs:attributeGroup name="core.contrib.attlist">
+      <xs:attributeGroup ref="core:core.common.attributes"/>
+      <xs:attributeGroup ref="core:core.standard.class"/>
+      <xs:attributeGroup ref="core:core.role.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="core.role.attribute">
+      <xs:attribute name="role" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="author"/>
+               <xs:enumeration value="editor"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  <xs:complexType name="emType">
+      <xs:complexContent>
+        <xs:extension base="core:core.inline.content">
+            <xs:attributeGroup ref="core:core.em.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:attributeGroup name="core.em.attlist">
+      <xs:attributeGroup ref="core:core.common.attributes"/>
+      <xs:attributeGroup ref="core:core.em.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="core.em.class.attribute">
+      <xs:attribute name="class" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="bf"/>
+               <xs:enumeration value="it"/>
+               <xs:enumeration value="ro"/>
+               <xs:enumeration value="ib"/>
+               <xs:enumeration value="un"/>
+               <xs:enumeration value="bu"/>
+               <xs:enumeration value="iu"/>
+               <xs:enumeration value="biu"/>
+               <xs:enumeration value="su"/>
+               <xs:enumeration value="sb"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  <xs:complexType name="urlType">
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+            <xs:attributeGroup ref="core:core.url.attlist"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  <xs:attributeGroup name="core.url.attlist">
+      <xs:attributeGroup ref="core:core.common.attributes"/>
+      <xs:attributeGroup ref="core:core.url.type.attribute"/>
+      <xs:attributeGroup ref="core:core.url.address.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="core.url.address.attribute">
+      <xs:attribute name="address" use="required" type="xs:anyURI"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="core.url.type.attribute">
+      <xs:attribute name="type" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="http"/>
+               <xs:enumeration value="https"/>
+               <xs:enumeration value="ftp"/>
+               <xs:enumeration value="mailto"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  <xs:complexType name="personType">
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+            <xs:attributeGroup ref="core:core.person.attlist"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  <xs:attributeGroup name="core.person.attlist">
+      <xs:attributeGroup ref="core:core.common.attributes"/>
+      <xs:attributeGroup ref="core:core.standard.class"/>
+  </xs:attributeGroup>
+  <xs:complexType name="companyType">
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+            <xs:attributeGroup ref="core:core.company.attlist"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  <xs:attributeGroup name="core.company.attlist">
+      <xs:attributeGroup ref="core:core.common.attributes"/>
+      <xs:attributeGroup ref="core:core.standard.class"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="core.standard.class">
+    
+      <xs:attribute name="class" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="core.common.attributes">
+      <xs:attributeGroup ref="core:core.id.attributes"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="core.id.attributes">
+      <xs:attribute name="id" type="xs:ID"/>
+  </xs:attributeGroup>
+  <xs:complexType name="core.inline.content" mixed="true">
+    
+      <xs:group minOccurs="0"
+                maxOccurs="unbounded"
+                ref="core:core.inline.content.inner"/>
+  </xs:complexType>
+  <xs:group name="core.inline.content.inner">
+      <xs:sequence>
+         <xs:choice minOccurs="0">
+            <xs:element name="em" type="core:emType"/>
+            <xs:element name="url" type="core:urlType"/>
+         </xs:choice>
+      </xs:sequence>
+  </xs:group>
+</xs:schema>

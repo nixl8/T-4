@@ -1,0 +1,51 @@
+<!DOCTYPE article [
+<!-- Formal Public Identifier:
+"-//ASM//DTD ARTICLE.DTD 19960802 Ver 2.0//EN"
+-->
+<!-- ========================================================== -->
+<!--  NAME:        ASM Handbook Article DTD                     -->
+<!--                                   (File = ARTICLE.DTD)     -->
+<!--                                    (Vers = ASM 2.0)        -->
+<!--                                                            --> 
+<!--  PART OF:       ASM Handbook Series DTDs                   -->
+<!--  PURPOSE:   Stand-alone DTD for creating and editing an    --> 
+<!--             article in an ASM handbook.                    -->
+<!--             Articles are included within the eighteen      -->
+<!--             volumes of the ASM Handbook Series, the        -->
+<!--             4-volume Engineered Materials Series, the one  -->
+<!--             Electronic Materials volume, and the Specialty -->
+<!--             Handbooks                                      -->
+<!--                                                            -->
+<!--  CONTENT:  This standalone DTD contains the top level      --> 
+<!--            Article model; The actual element models are    -->
+<!--            contained in ARTICLE.ENT                        -->
+<!--                                                            -->
+<!--  WARNING:  This is a modular DTD.  It references other     -->
+<!--            DTD modules through the use of Formal Public    -->
+<!--            Identifiers and/or SYSTEM entity references.    -->
+<!--            TO USE THIS DTD YOU MUST make the proper        --> 
+<!--            FORMAL or SYSTEM pathname connection!!!!!!      -->
+<!--              * * *                                         -->
+<!--  SPONSOR:       ASM International                          -->
+<!--  DATE:  ORIG:   August 1994                                -->
+<!--  WRITTEN:       ATLIS Consulting Group (DAL/BTU)           -->
+<!--                 6011 Executive Boulevard                   -->
+<!--                 Rockville, Maryland  20852                 -->
+<!--                 PH: 301-816-4307  FAX: 301-468-6758        --> 
+<!--                 acg-sgml@access.digex.com                  -->
+<!-- ========================================================== -->
+<!-- ========================================================== -->
+<!--          Change History                                    -->
+<!--                                                            -->
+<!-- No. REASON for/DESCRIPTION of CHANGE                 DATE  -->
+<!-- ========================================================== -->
+<!--   1 Capitalized Ver in public identifier         98.01.28  -->
+<!-- ========================================================== -->
+<!--           MODULARIZATION ENTITIES for DTD MODULES          -->
+<!-- ========================================================== -->
+<!--             ASM ARTICLE ENTITY                             -->
+<!ENTITY % ARTICLE PUBLIC
+"-//ASM//DTD ARTICLE.ENT 19960930 Ver 3.0//EN" >
+ %ARTICLE; 
+<!-- =============  End of Article DTD  =====================   -->
+ ] >

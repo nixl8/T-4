@@ -1,0 +1,166 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Issue DTD-Specific Modules                    -->
+<!--  VERSION:   1.03g                                             -->
+<!--  DATE:      March 2022                                        -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Issue DTD-Specific Modules v1.00 20110215//EN"
+Delivered as file "ACSIssue-modules.ent"              -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD (Production instance) of the ACS  -->
+<!--             XML DTD Suite                                     -->
+<!--                                                               -->
+<!-- PURPOSE:    To name any modules created explicitly for this   -->
+<!--             ACS Journal DTD, that is, journal-specific and    -->
+<!--             thus not present in the full ACS XML DTD Suite    -->
+<!--                                                               -->
+<!-- CONTAINS:   1)  Full external Parameter Entity declarations   -->
+<!--                 for all DTD-specific modules (Note: the       -->
+<!--                 modules are declared here but referenced in   -->
+<!--                 -called from- the ACS Journal DTD.)           -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             March 21010                                       -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    CUSTOMIZATION MODULES DECLARED             -->
+<!-- ============================================================= -->
+
+<!--                    DTD-SPECIFIC CLASS CUSTOMIZATIONS MODULE   -->
+<!--                    Set up the Parameter Entities and element
+                        class definitions that will be used to
+                        over-ride some element classes in the
+                        DTD Suite.                                 -->
+<!ENTITY % ACSJournal-classes-production.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD Customize Classes Module v1.03g 20220314//EN"
+"ACSJournal-classes-production.ent"   >
+
+<!--                    DTD-SPECIFIC MODELS/ATTRIBUTES CUSTOMIZATIONS 
+                        MODULE                                     -->
+<!--                    Set up the Parameter Entities for element-
+                        specific element groups, complete content 
+                        models, and attribute list and value over-
+                        rides. These PEs will over-ride selected
+                        content models and attribute lists from the
+                        ACS XML DTD Suite for the ACS Journal DTD. -->
+<!ENTITY % ACSJournal-models-production.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD Customized Models Module v1.03g Production 20220314//EN"
+"ACSJournal-models-production.ent"                                >
+
+<!ENTITY % ACSJournal-models-layout.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD Customized Models Module v1.03g Layout 20220314//EN"
+"ACSJournal-models-layout.ent"                               >
+
+
+<!--                    DTD-SPECIFIC CLASS CUSTOMIZATIONS MODULE   -->
+<!--                    Set up the Parameter Entities and element
+                        class definitions that will be used to
+                        over-ride some element classes in the
+                        DTD Suite.                                 -->
+<!ENTITY % ACSJournal-modules.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD-Specific Modules v1.03 20100329//EN"
+"ACSJournal-modules.ent"                                              >
+
+
+
+<!--                    DTD-SPECIFIC CLASS CUSTOMIZATIONS MODULE   -->
+<!--                    Set up the Parameter Entities and element
+                        class definitions that will be used to
+                        over-ride some element classes in the
+                        DTD Suite.                                 -->
+<!ENTITY % ACSJournal-classes.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD Customize Classes Module v1.01 20060801//EN"
+"ACSJournal-classes.ent"                                             >
+
+
+<!--                    DTD-SPECIFIC MIX CUSTOMIZATIONS MODULE     -->
+<!--                    Set up the Parameter Entities and element
+                        mix definitions that will be used to
+                        over-ride some element mixes in the DTD
+                        Suite.                                     -->
+<!ENTITY % ACSJournal-mixes.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD Customize Mixes Module v1.01 20060801//EN"
+"ACSJournal-mixes.ent"                                               >
+
+
+<!--                    DTD-SPECIFIC MODELS/ATTRIBUTES CUSTOMIZATIONS 
+                        MODULE                                     -->
+<!--                    Set up the Parameter Entities for element-
+                        specific element groups, complete content 
+                        models, and attribute list and value over-
+                        rides. These PEs will over-ride selected
+                        content models and attribute lists from the
+                        ACS XML DTD Suite for the ACS Journal DTD. -->
+<!ENTITY % ACSJournal-models.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD Customize Content and Attributes Module v1.02 20061031//EN"
+"ACSJournal-models.ent"                                              >
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL INFORMATION TYPE ATTRIBUTE VALUES  -->
+<!-- ============================================================= -->
+
+
+<!--                    JOURNAL INFORMATION TYPES FOR SECTIONS     -->
+<!--                    Information classing attribute values for the
+                        "info-type" element, used, for example, on
+                        sections to indicate the type of material
+                        contained                                  -->
+<!ENTITY % journal-info-types.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal Information Types for Sections v1.0 20060324//EN" 
+"journal-info-types.ent"                                             >
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL PROCESSING-METADATA ELEMENTS       -->
+<!-- ============================================================= -->
+
+
+<!--                    JOURNAL PROCESSING-METADATA MODULE         -->
+<!--                    Processing metadata elements used on the
+                        journal model in the journal DTD           -->
+<!ENTITY % journal-processing.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD Processing Elements v1.03g 20220314//EN"
+"journal-processing.ent"                                             >
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE VALUES    -->
+<!-- ============================================================= -->
+
+
+<!--                    ARTICLE TYPES                              -->
+<!--                    Copied from NLM Journal Publishing DTD v2.3.
+                                                                   -->
+<!ENTITY % nlm-article-types.ent
+                        PUBLIC  
+"-//ACS//DTD ACS XML DTD Suite NLM Article Types v1.03g 20220314//EN"
+"nlm-article-types.ent"                                             >
+
+<!-- =================== End ACS Journal DTD Module of Modules === -->

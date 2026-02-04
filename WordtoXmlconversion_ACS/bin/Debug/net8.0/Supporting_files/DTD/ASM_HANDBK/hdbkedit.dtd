@@ -1,0 +1,208 @@
+<!-- HANDBK.DTD     Formal Public Identifier=
+"-//ASM//DTD HANDBK.DTD 19960930 Ver 3.0//EN"
+-->
+
+<!-- ========================================================== -->
+<!--  NAME:      ASM Handbook DTD                               -->
+<!--                                       (File = HANDBK.DTD)  -->
+<!--                                       (Vers = ASM 3.0)     -->
+<!--                                                            -->
+<!--  PART OF:   ASM Handbook Series DTDs                       -->
+<!--  PURPOSE:   Stand-alone DTD for creating and editing an    -->
+<!--             entire handbbook volume.                       -->
+<!--             Books produced according to this DTD include   -->
+<!--             the 18 volumes of the ASM Handbook Series, the -->
+<!--             4-volume Engineered Materials Series, the one  -->
+<!--             Electronic Materials volume, the Metals Desk   -->
+<!--             Edition, and the ASM Specialty Handbooks       -->
+<!--  CONTENT:   This standalone DTD contains the top level     -->
+<!--             handbook model and some handbook elements.     -->
+<!--             Elements for an article are defined in         -->
+<!--             ARTICLE.ENT.  Elements shared with articles and-->
+<!--             other DTDs are contained in ASMBASE.ENT        -->
+<!--                                                            -->
+<!--  WARNING:   This is a modular DTD.  It references other    -->
+<!--             DTD modules through the use of Formal Public   -->
+<!--             Identifiers and/or SYSTEM entity references.   -->
+<!--             TO USE THIS DTD YOU MUST make the proper       -->
+<!--             FORMAL or SYSTEM pathname connection!!!!!!     -->
+<!--                  * * *                                     -->
+<!--  SPONSOR:   ASM International                              -->
+<!--  DATE:      ORIG: August 1994                              -->
+<!--  WRITTEN:   ATLIS Consulting Group (DAL/BTU)               -->
+<!--             6011 Executive Boulevard                       -->
+<!--             Rockville, Maryland  20852                     -->
+<!--             PH: 301-816-4307  FAX: 301-468-6758            -->
+<!--             acg-sgml@access.digex.com                      -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--                    Change History                          -->
+<!--                                                            -->
+<!-- No. REASON for/DESCRIPTION of CHANGE                 DATE  -->
+
+<!--1. Took common.atts off of div.info to remove the           -->
+<!--   required id                                       27SEP96-->
+<!--2. Created <hdbkedit> for Xyvision system editable          -->
+<!--   chunk requirement                                 27SEP96-->
+<!--3. Changed the access.no attribute for handbook.info        -->
+<!--   to optional instead of required                   30SEP96-->
+<!--4. Added the hdbkout element for exporting data from        --> 
+<!--   system                                            24OCT96-->     
+<!--5. Changed div.chair to div.chair.display in the div.info   --> 
+<!--   element                                           12MAY98-->     
+<!--6. Made hdbkedit element tags optional               04APR02-->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--           MODULARIZATION ENTITIES for DTD MODULES          -->
+<!-- ========================================================== -->
+
+<!--                    ASM ARTICLE ENTITY                      -->
+<!ENTITY % ARTICLE.ENT PUBLIC    
+"-//ASM//DTD ARTICLE.ENT 19960930 Ver 3.0//EN"                    >
+
+%ARTICLE.ENT; 
+
+
+<!-- ========================================================== -->
+<!--                    THE ARTICLE ELEMENTS                    -->
+<!-- ========================================================== -->
+
+
+<!ELEMENT handbk   o o  (handbook.info,front,
+                         ((article+,div*) | div+),fig.div?,rear?)
+                                                       +(%float;) > 
+<!ATTLIST handbk
+            --          Unique Identifier for the handbook      --
+            ID          ID                            #REQUIRED 
+            --          Accession Number (human generated)      --
+            access.no   CDATA                         #IMPLIED 
+            --          Status (of the handbook itself)         --
+            status      (draft | final)               #REQUIRED 
+            --          Print/display author/reviewer notes
+                        The default is yes, print them          --
+            show.notes  %yesorno;                     "1" 
+            --          Language Code of the language in which
+                        the article is written.  Codes from
+                        ISO 639                                 --
+           lang         CDATA                         "EN"        > 
+
+<!ELEMENT hdbkout - -  (div|article|front|rear)                   >
+
+<!ELEMENT hdbkedit O O  (div|article|div.info|handbook.info|
+                        front|rear)                               >
+
+<!--elem article        is defined in ARTICLE.ENT               -->
+
+<!-- ========================================================== -->
+<!--                    HANDBOOK INFORMATION (the metadata)     -->
+<!-- ========================================================== -->
+
+
+<!ELEMENT handbook.info
+                   - -  (title,title.toc?,title.search?,
+                         title.head?, copyright, series?,vol.no?, 
+                         create.date?,revise.date*)               >
+
+<!-- all parts of handbook.info are defined in ASMBASE.ENT as part
+     of the Administrative Elements                             -->
+
+<!-- ========================================================== -->
+<!--                    HANDBOOK FRONT MATTER                   -->
+<!--                    (Front Matter articles are prefaces,    -->
+<!--                    introductions, reviewer lists, etc.)    -->
+<!-- ========================================================== -->
+
+<!ELEMENT front    - -  (summary.toc.locat?,detailed.toc.locat,
+                         article*)                                >
+
+<!--                     SUMMARY TABLE of CONTENTS LOCATION     -->
+<!ELEMENT summary.toc.locat
+                   - O   EMPTY                                    >
+<!ATTLIST summary.toc.locat
+             --               Indicates the number of levels to 
+                              print (top only = 1, etc.)        --
+            levels    NUMBER                           "1"  
+             --                Common Attributes                --
+            %common.atts;                                         > 
+
+<!--elem article        is defined in ARTICLE.ENT (Preface,etc.)-->
+
+<!--                     DETAILED TABLE of CONTENTS LOCATION    -->
+<!ELEMENT detailed.toc.locat
+                   - O   EMPTY                                    >
+<!ATTLIST detailed.toc.locat
+             --               Indicates the number of levels to 
+                              print (top only = 1, etc.)        --
+            levels    NUMBER                           #IMPLIED  
+             --                Common Attributes                --
+            %common.atts;                                         > 
+
+<!-- ========================================================== -->
+<!--                    HANDBOOK DIVISIONS                      -->
+<!-- ========================================================== -->
+
+<!ELEMENT div      - -  (div.info,(%para.level;)*,article*,div*,
+                         fig.div?)                                >
+
+<!--elem para (paragraph)defined in ASMBASE.ENT(General Elems)  -->
+<!--elem article        is defined in ARTICLE.ENT               -->
+
+<!-- ========================================================== -->
+<!--                    DIVISION INFORMATION                    -->
+<!-- ========================================================== -->
+
+<!ELEMENT div.info - -  (designator?,title,title.toc?,
+                         title.search?,title.head?,copyright?,
+                         div.chair.display*,
+                         summary.toc.locat?,detailed.toc.locat?)  >
+                         
+
+<!--elem title          is defined in ASMBASE.ENT (7.Misc Elems)-->
+<!--elem title.toc      is defined in ASMBASE.ENT (7.Misc Elems)-->
+<!--elem title.search   is defined in ASMBASE.ENT (7.Misc Elems)-->
+<!--elem title.head     is defined in ASMBASE.ENT (7.Misc Elems)-->
+<!--elem copyright      is defined in ASMBASE.ENT (Admin Elems) -->
+<!--elem div.chair.display  is defined in ASMBASE.ENT (Admin Elems) -->
+<!--elem detail.toc.locat   is defined above in FRONT MATTER    -->
+<!--elem summary.toc.locat  is defined above in FRONT MATTER    -->
+        
+<!--                     DIVISION DESIGNATOR -section, part, etc-->
+<!ELEMENT designator 
+                   - O   (#PCDATA)                                >
+
+<!-- ========================================================== -->
+<!--                    FIGURE DIVISION                         -->
+<!-- ========================================================== -->
+
+<!ELEMENT fig.div   - -  (designator?,title?,title.toc?,
+                         title.search?,title.head?,copyright?,
+                         div.chair+,
+                         (article |fig.div.toc | fig | fig.grp)+ )>
+<!ATTLIST fig.div        %common.atts;                            >
+
+<!--elem title          is defined in ASMBASE.ENT (7.Misc Elems)-->
+<!--elem title.toc      is defined in ASMBASE.ENT (7.Misc Elems)-->
+<!--elem title.search   is defined in ASMBASE.ENT (7.Misc Elems)-->
+<!--elem title.head     is defined in ASMBASE.ENT (7.Misc Elems)-->
+<!--elem copyright      is defined in ASMBASE.ENT (Admin Elems) -->
+<!--elem div.chair      is defined in ASMBASE.ENT (Admin Elems) -->
+<!--elem article        is defined in ARTICLE.ENT               -->
+<!--elem figure (fig)   is defined in ASMBASE.ENT(Display Elems)-->
+<!--elem figure group   is defined in ASMBASE.ENT(Display Elems)-->
+
+<!--                     FIGURE DIVISION TABLE OF CONTENTS      -->
+<!ELEMENT fig.div.toc
+                   - -   (title,(%para.level;)*)                  >
+
+<!-- ========================================================== -->
+<!--                    HANDBOOK REAR MATTER                    -->
+<!-- ========================================================== -->
+
+<!ELEMENT rear     - -  (article+)                                >
+
+<!--elem article        is defined in ARTICLE.ENT               -->
+ 
+<!-- =============  End of HANDBOOK DTD  =====================  -->
+

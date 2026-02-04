@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--***NOTE***
+*This schema is a wrapper only and is provided to enable correct parsing of the schema by Arbortext.*
+*This schema is AUTOMATICALLY GENERATED and should NOT be edited!*
+--><xs:schema xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.lexisnexis.com/namespace/uk/precedent-core">
+   <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-Reference.xsd"/>
+   <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+   <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+</xs:schema>

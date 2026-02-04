@@ -1,0 +1,100 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Addition/Correction</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;add-correct&gt;</h1>
+         <h1 class="elementname">Addition/Correction</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Description of the changes made in an addition/correction. Additions and corrections
+            are
+            privileged links. Unlike other relationship links, addition and correction links point
+            both to the
+            document as a whole (using the <a href="n-hni0.html"><span class="attrtag">prev-doi</span></a> attribute of
+            the <a href="n-gqs0.html"><span class="elementtag">&lt;previous&gt;</span></a> element) and, when related to something
+            in the body of the document, to the location of the error or omission (using the <a href="n-46i0.html"><span class="attrtag">prev-loc</span></a> attribute of the <a href="n-gqs0.html"><span class="elementtag">&lt;previous&gt;</span></a> element. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Links to <span class="elementname">Addition/Correction</span> will be stored only in the
+            newer document, but displayed bi-directionally; that is there will be links from the
+            original
+            material to the addition and correction as well as from the Addition and Correction
+            to the original
+            document.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT add-correct (previous+, change-desc)
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-gqs0.html"><span class="elementname">Link to Previous Version</span></a> <a href="n-gqs0.html"><span class="elementtag">&lt;previous&gt;</span></a>, one or more</li>
+                  <li>
+                     <a href="n-qt30.html"><span class="elementname">Description of Change</span></a> <a href="n-qt30.html"><span class="elementtag">&lt;change-desc&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a>; <a href="n-fke0.html"><span class="elementtag">&lt;si&gt;</span></a> <a href="n-fke0.html"><span class="elementname">Supporting Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/jp0404854&lt;/doi&gt;
+&lt;document-title&gt;Correction to "New Metal-N-H System Composed of Mg(NH2)2 and LiH 
+for Hydrogen Storage"
+&lt;/document-title&gt;
+&lt;history&gt;
+&lt;date-group&gt;&lt;date date-type="asap"&gt;
+&lt;day&gt;27&lt;/day&gt;&lt;month&gt;07&lt;/month&gt;&lt;year&gt;2004&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Published on Web 07/27/2004&lt;/display-date&gt;&lt;/date-group&gt;&lt;/history&gt;
+<strong><span class="focus">&lt;add-correct&gt;
+&lt;previous prev-doi="10.1021/jp048002j"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Page 8763. When this Article was published on the Web on 6/9/2004 
+(ASAP) and in the July 1 issue (Vol.108, No. 26), author Haiyan Leng was 
+incorrectly identified as "Haiyan Y. Leng". &lt;/p&gt;
+&lt;/change-desc&gt;
+&lt;/add-correct&gt;</span></strong>
+&lt;/document-meta&gt;...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

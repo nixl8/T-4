@@ -1,0 +1,116 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Floats Wrapper</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;floats-wrap&gt;</h1>
+         <h1 class="elementname">Floats Wrapper</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">This container element is just a wrapper to hold the floating objects that occur within
+            an
+            article. Some publishers like to collect all these floating objects (figures, tables,
+            text boxes,
+            graphics, etc.) together at the end rather than interspersing them throughout the
+            various parts of
+            the document where they are referenced. As such, the element is not part of the narrative
+            flow of an
+            article, it holds article resources.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">The current <span class="elementtag">&lt;floats-wrap&gt;</span> element was copied from
+            the <a href="http://dtd.nlm.nih.gov/archiving/tag-library/2.3/index.html" target="_new">NLM
+               Archiving DTD v2.3</a>, and may change after additional analysis. </p>
+         <p class="para">This element was added to allow placement of floating objects together at the end
+            of the document. At some stages of the workflow,
+            this placement may be preferred; for example, at initial conversion from the original
+            author-supplied content, it may be desirable to match the placement of objects 
+            in the author's original work. Currently, the expectation is that prior to intial
+            composition the objects will be moved into the main body of the document or possible
+            into appendices to appear near their anchor points (the <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a> or <a href="n-qj20.html"><span class="elementtag">&lt;anchor&gt;</span></a> serving as target for their placement for display). After the objects are removed
+            from <span class="elementtag">&lt;floats-wrap&gt;</span>, the element should be removed from the XML.
+            </p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT floats-wrap %floats-wrap-model; &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a> <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a></li>
+                  <li>
+                     <a href="n-qdc0.html"><span class="elementname">Biography</span></a> <a href="n-qdc0.html"><span class="elementtag">&lt;bio&gt;</span></a></li>
+                  <li>
+                     <a href="n-3hc0.html"><span class="elementname">Biography Picture</span></a> <a href="n-3hc0.html"><span class="elementtag">&lt;bio-pic&gt;</span></a></li>
+                  <li>
+                     <a href="n-zf30.html"><span class="elementname">Chart</span></a> <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a></li>
+                  <li>
+                     <a href="n-ry30.html"><span class="elementname">Chemical Structure Wrapper</span></a> <a href="n-ry30.html"><span class="elementtag">&lt;chem-struct-wrapper&gt;</span></a></li>
+                  <li>
+                     <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a> <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a></li>
+                  <li>
+                     <a href="n-e8w0.html"><span class="elementname">Figure</span></a> <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a></li>
+                  <li>
+                     <a href="n-fyw0.html"><span class="elementname">Graphic</span></a> <a href="n-fyw0.html"><span class="elementtag">&lt;graphic&gt;</span></a></li>
+                  <li>
+                     <a href="n-p7v0.html"><span class="elementname">Media Object</span></a> <a href="n-p7v0.html"><span class="elementtag">&lt;media&gt;</span></a></li>
+                  <li>
+                     <a href="n-sft0.html"><span class="elementname">Pull Quote</span></a> <a href="n-sft0.html"><span class="elementtag">&lt;pull-quote&gt;</span></a></li>
+                  <li>
+                     <a href="n-p670.html"><span class="elementname">Scheme</span></a> <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a></li>
+                  <li>
+                     <a href="n-gnf0.html"><span class="elementname">Table Wrapper</span></a> <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a></li>
+                  <li>
+                     <a href="n-xf40.html"><span class="elementname">Object Group</span></a> <a href="n-xf40.html"><span class="elementtag">&lt;object-group&gt;</span></a></li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a> <a href="n-u2u0.html"><span class="elementname">Document</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;…
+   &lt;metadata&gt;…&lt;/metadata&gt;
+   &lt;body&gt;…&lt;/body&gt;
+   &lt;back&gt;…&lt;/back&gt;
+   <strong><span class="focus">&lt;floats-wrap&gt;
+      &lt;chart&gt;…&lt;/chart&gt;
+      &lt;fig&gt;…&lt;/fig&gt;
+      &lt;graphic&gt;…&lt;/graphic&gt;
+      &lt;scheme&gt;…&lt;/scheme&gt;
+      &lt;table-wrap&gt;…&lt;/table-wrap&gt;
+   &lt;/floats-wrap&gt;</span></strong>
+&lt;/document&gt;
+
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">section.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,3807 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.lexisnexis.com/namespace/uk/precedent">
+   <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+   <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+   <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  
+  
+  
+  
+    <xs:element name="shared-note" type="lnb-prec:shared-noteType">
+        <xs:annotation>
+            <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+                <p>LEXISNEXIS CUSTOMISATION - ADD SHARED NOTE ELEMENT</p>
+            </xs:documentation>
+        </xs:annotation>
+    </xs:element>
+  
+  <xs:complexType name="shared-noteType">
+      <xs:complexContent>
+        <xs:extension base="lnb-prec:sharedNoteContent">
+            <xs:attributeGroup ref="lnb-prec:sharedNoteAttributes"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:complexType name="sharedNoteContent">
+      <xs:annotation>
+         <xs:documentation> sharedNoteContent represents the content model of a note element.</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="title" type="lnb-prec:titleType"/>
+         <xs:element minOccurs="0" maxOccurs="unbounded" ref="header:metadata"/>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="shared-note-section" type="lnb-prec:shared-note-sectionType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+            <xs:element name="shared-note-list" type="lnb-prec:shared-note-listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:complexType>
+  <xs:attributeGroup name="sharedNoteAttributes">
+      <xs:annotation>
+         <xs:documentation>sharedNoteAttributes represents the attributes of a note element.
+ Extend using sharedNoteExtensionAttributes</xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:common.number.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:sharedNote.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:orient.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="sharedNote.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  <xs:complexType name="shared-note-sectionType">
+      <xs:complexContent>
+        <xs:extension base="lnb-prec:sharedNoteSectionContent">
+            <xs:attributeGroup ref="lnb-prec:sharedNoteSectionAttributes"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:complexType name="sharedNoteSectionContent">
+      <xs:annotation>
+         <xs:documentation>sharedNoteSectionContent</xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="title" type="lnb-prec:titleType"/>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="shared-note-list" type="lnb-prec:shared-note-listType"/>
+            <xs:element name="shared-note-subsection" type="lnb-prec:shared-note-subsectionType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:complexType>
+    <xs:complexType name="shared-note-subsectionType">
+        <xs:complexContent>
+            <xs:extension base="lnb-prec:sharedNoteSubSectionContent">
+                <xs:attributeGroup ref="lnb-prec:sharedNoteSectionAttributes"/>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+    <xs:complexType name="sharedNoteSubSectionContent">
+        <xs:annotation>
+            <xs:documentation>sharedNoteSubSectionContent</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="title" type="lnb-prec:titleType"/>
+            <xs:choice maxOccurs="unbounded">
+                <xs:element name="block" type="lnb-prec:blockType"/>
+                <xs:element name="shared-note-list" type="lnb-prec:shared-note-listType"/>
+                <xs:element name="list" type="lnb-prec:listType"/>
+            </xs:choice>
+            <xs:element minOccurs="0"
+                maxOccurs="unbounded"
+                name="inclusion"
+                type="lnb-prec:inclusionType"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:attributeGroup name="sharedNoteSectionAttributes">
+      <xs:annotation>
+         <xs:documentation>sharedNoteSectionAttributes is copied from item.attributes but redefined here
+in order to allow for further overrides without modification to any other pattern</xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:sharedNoteclassAttribute"/>
+      <xs:attributeGroup ref="lnb-prec:common.number.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:stop-contents.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="sharedNoteclassAttribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="da-spanType">
+      <xs:complexContent>
+        <xs:extension base="lnb-prec:automationSpanContent">
+            <xs:attributeGroup ref="lnb-prec:automationSpanAttributes"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:complexType name="automationSpanContent" mixed="true">
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+         <xs:group ref="lnb-prec:inline.content"/>
+         <xs:element name="party" type="lnb-prec:partyType"/>
+         <xs:element name="term" type="lnb-prec:termType"/>
+      </xs:choice>
+  </xs:complexType>
+  <xs:attributeGroup name="automationSpanAttributes">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:automationSpanClassAttribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="automationSpanClassAttribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+   <xs:annotation>
+      <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+         <p>This Precedent-econtracts.rnc file contains all element definitions for</p>
+         <p>the Precedent schema that are not included from another namespace.</p>
+         <p>This file is a complete copy of the eContracts-core.rnc</p>
+         <p>We have gone beyond the limitations of customisation allowed on the eContracts schema</p>
+         <p>Therefore this is no longer an eContracts schema</p>
+         <p>We have applied our own namespace and the Precedent-reference.rnc is used to completely</p>
+         <p>customise the schema for LexisNexis content</p>
+      </xs:documentation>
+   </xs:annotation>
+  
+  
+  
+  
+  
+  
+  
+  
+  <xs:attributeGroup name="contract-front.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>CONTRACT</p>
+            <p>CONTRACT-FRONT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:contract-front.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:contract-front.attlist.extensions"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="contract-front.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="date-blockType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>DATE-BLOCK</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group minOccurs="0"
+                maxOccurs="unbounded"
+                ref="lnb-prec:text.content.inner"/>
+      <xs:attributeGroup ref="lnb-prec:date-block.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="date-block.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="partiesType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>PARTIES</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:element maxOccurs="unbounded" name="party" type="lnb-prec:partyType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:parties.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="parties.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:parties.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="parties.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="partyType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>PARTY</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="person-record" type="lnb-prec:person-recordType"/>
+        <xs:element name="term" type="lnb-prec:termType"/>
+        <xs:element name="field" type="lnb-prec:fieldType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:party.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="party.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:party.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="party.class.attribute">
+      <xs:attribute name="class">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="defining"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="person-recordType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>PERSON-RECORD</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="name" type="lnb-prec:nameType"/>
+        <xs:element name="address" type="lnb-prec:addressType"/>
+        <xs:element name="field" type="lnb-prec:fieldType"/>
+        <xs:element name="term" type="lnb-prec:termType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:person-record.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="person-record.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:person-record.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:person-record.party-id.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="person-record.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="person-record.party-id.attribute">
+      <xs:attribute name="party-id" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="background.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>BACKGROUND</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="bodyType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>BODY</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:body.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:body.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="body.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="back.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>BACK</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="attachmentsType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ATTACHMENTS</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded"
+                     name="attachment"
+                     type="lnb-prec:attachmentType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:attachments.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="attachments.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:attachment.numbering.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="attachmentType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ATTACHMENT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="subtitle"
+                     type="lnb-prec:subtitleType"/>
+         <xs:choice minOccurs="0">
+            <xs:group ref="lnb-prec:attachment.doctypes"/>
+            <xs:group ref="lnb-prec:attachment.structure.model"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:attachment.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:attributeGroup name="metadata.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>METADATA</p>
+            <p>LN: Added required @type attribute to define type of metadata.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="type" use="required" type="xs:NMTOKEN"/>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="title.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TITLE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:element name="subtitle" type="lnb-prec:subtitleType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>SUBTITLE</p>
+         </xs:documentation>
+      </xs:annotation>
+    
+  </xs:element>
+   <xs:complexType mixed="true" name="subtitleType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>SUBTITLE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:subtitle.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="subtitle.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="item.reuse.modelType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ITEM</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:item.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:clause.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="item.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:item.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:common.number.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:stop-contents.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:item.attlist.extensions"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="item.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="block.numbering.attributes">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>BLOCK</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:block.number.type"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="block.class.attribute">
+      <xs:attribute name="class">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="introduction"/>
+               <xs:enumeration value="operative-part"/>
+               <xs:enumeration value="prayer"/>
+               <xs:enumeration value="testimonium"/>
+               <xs:enumeration value="litigation"/>
+               <xs:enumeration value="amendments-summary"/>
+               <xs:enumeration value="pnum"/>
+               <xs:enumeration value="prec_no"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="block.item.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ITEM (LIST ITEM) ATTRIBUTES</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:block.item.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:common.number.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:block.item.attlist.extensions"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="block.item.class.attribute">
+      <xs:attribute name="class">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="introduction"/>
+               <xs:enumeration value="operative-part"/>
+               <xs:enumeration value="prayer"/>
+               <xs:enumeration value="testimonium"/>
+               <xs:enumeration value="litigation"/>
+               <xs:enumeration value="amendments-summary"/>
+               <xs:enumeration value="pnum"/>
+               <xs:enumeration value="prec_no"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="textType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TEXT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group minOccurs="0"
+                maxOccurs="unbounded"
+                ref="lnb-prec:text.content.inner"/>
+      <xs:attributeGroup ref="lnb-prec:text.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="text.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:text.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:text.textflow.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:text.xmlspace.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:text.attlist.extensions"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="text.textflow.attribute">
+      <xs:attribute name="textflow">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="runon"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="text.xmlspace.attribute">
+      <xs:attribute ref="xml:space" default="default"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="inclusionType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>INCLUSION</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:inclusion.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:inclusion.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="inclusion.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:inclusion.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:common.number.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:inclusion.align.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:orient.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="inclusion.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="inclusion.align.attribute">
+      <xs:attribute name="align" type="lnb-prec:ShortAlignment"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="ClearEnumValues">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="left"/>
+         <xs:enumeration value="right"/>
+         <xs:enumeration value="both"/>
+      </xs:restriction>
+  </xs:simpleType>
+  <xs:attributeGroup name="inclusion.width.attribute">
+      <xs:attribute name="width" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="definition.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>DEFINITION</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:definition.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:definition.attlist.extensions"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="definition.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="inline-definitionType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>INLINE-DEFINITION</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group minOccurs="0"
+                maxOccurs="unbounded"
+                ref="lnb-prec:text.content.inner"/>
+    </xs:complexType>
+  
+  <xs:complexType mixed="true" name="termsType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TERMS</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:group ref="lnb-prec:inline.content"/>
+        <xs:element name="term" type="lnb-prec:termType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:terms.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="terms.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="term.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TERM</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:term.class.attribute"/>
+      <xs:attribute name="abbreviation" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="term.class.attribute">
+      <xs:attribute name="class">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="document-class"/>
+               <xs:enumeration value="referring"/>
+               <xs:enumeration value="defining"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="nameType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>NAME</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group minOccurs="0" maxOccurs="unbounded" ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:name.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="name.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:name.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="name.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="addressType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ADDRESS</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group minOccurs="0" maxOccurs="unbounded" ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:address.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="address.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:address.class.attribute"/>
+  </xs:attributeGroup>
+  
+  <xs:element name="date" type="lnb-prec:dateType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>DATE</p>
+         </xs:documentation>
+      </xs:annotation>
+    
+  </xs:element>
+   <xs:complexType mixed="true" name="dateType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>DATE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group minOccurs="0" maxOccurs="unbounded" ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:date.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="date.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:date.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="date.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="noteType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>NOTE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded" name="block" type="lnb-prec:blockType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:note.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="note.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:note.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:common.number.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="note.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="note-in-lineType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>NOTE-IN-LINE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:note-in-line.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="note-in-line.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:note-in-line.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="note-in-line.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="field.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>FIELD</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:field.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:field.label.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:field.name.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:field.type.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:field.source.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:field.action.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:field.length.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:field.attlist.extensions"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="field.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="field.label.attribute">
+      <xs:attribute name="label" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="field.name.attribute">
+      <xs:attribute name="name" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="field.source.attribute">
+      <xs:attribute name="source" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="field.length.attribute">
+      <xs:attribute name="length" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="object.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>OBJECT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:object.mode.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:object.server.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:object.type.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:object.scale.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:object.rotate.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:object.attlist.extensions"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="object.scale.attribute">
+      <xs:attribute name="scale" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="object.rotate.attribute">
+      <xs:attribute name="rotate" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="object.attlist.extensions">
+      <xs:attribute name="form-type">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="fillable"/>
+               <xs:enumeration value="non-fillable"/>
+               <xs:enumeration value="filled-example"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="data">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>DATA</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="data" type="lnb-prec:dataType"/>
+      </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="dataType">
+      <xs:simpleContent>
+        <xs:extension base="lnb-prec:data.content">
+            <xs:attributeGroup ref="lnb-prec:data.attlist"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  <xs:attributeGroup name="data.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:data.src.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:data.height.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:data.width.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="data.height.attribute">
+      <xs:attribute name="height" type="xs:integer"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="data.width.attribute">
+      <xs:attribute name="width" type="xs:integer"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="fallbackType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>FALLBACK</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:group ref="lnb-prec:inline.content.inner"/>
+        <xs:element name="object" type="lnb-prec:objectType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:fallback.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="fallback.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="reference.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>REFERENCE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:reference.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:reference.href.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:reference.print-url.attribute"/>
+      <xs:attribute name="destination-type" type="xs:string"/>
+      <xs:attribute name="destination-lang" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="reference.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="reference.href.attribute">
+      <xs:attribute name="href" type="xs:anyURI"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="reference.print-url.attribute">
+      <xs:attribute name="print-url" type="xs:boolean"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="citation.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>CITATION</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="phrase.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>PHRASE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:phrase.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="phrase.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="conditionalType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>CONDITIONAL</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:conditional.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="conditional.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="em.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>EM (EMPAHSIS)</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:em.class.attribute"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="statutory-emType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>STATUTORY-EM (STATUTORY EMPAHSIS)</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:statutory-em.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="statutory-em.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:statutory-em.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="statutory-em.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="strikeType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>STRIKE (STRIKETHROUGH)</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:strike.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="strike.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="subType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>SUB (SUBSCRIPT)</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:sub.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="sub.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="supType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>SUP (SUPERSCRIPT)</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:sup.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="sup.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="tableType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TABLE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:element maxOccurs="unbounded" name="tgroup" type="lnb-prec:tgroupType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:table.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="table.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:orient.attribute"/>
+      <xs:attribute name="frame" default="all">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="top"/>
+               <xs:enumeration value="bottom"/>
+               <xs:enumeration value="topbot"/>
+               <xs:enumeration value="all"/>
+               <xs:enumeration value="sides"/>
+               <xs:enumeration value="none"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="colsep" type="xs:boolean"/>
+      <xs:attribute name="rowsep" type="xs:boolean"/>
+      <xs:attribute name="pgwide" type="xs:boolean"/>
+      <xs:attribute name="summary" type="xs:string"/>
+      <xs:attribute name="title" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="tgroupType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TGROUP</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="colspec"
+                     type="lnb-prec:colspecType"/>
+         <xs:element minOccurs="0" name="thead" type="lnb-prec:theadType"/>
+         <xs:element name="tbody" type="lnb-prec:tbodyType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:tgroup.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="tgroup.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attribute name="cols" use="required" type="xs:NMTOKEN"/>
+      <xs:attribute name="colsep" default="1" type="xs:boolean"/>
+      <xs:attribute name="rowsep" default="1" type="xs:boolean"/>
+      <xs:attribute name="align" default="left" type="lnb-prec:TableAlign"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="colspecType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>COLSPEC</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:colspec.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="colspec.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attribute name="colnum" type="xs:NMTOKEN"/>
+      <xs:attribute name="colname" type="xs:NMTOKEN"/>
+      <xs:attribute name="colwidth" type="xs:string"/>
+      <xs:attribute name="colsep" default="1" type="xs:boolean"/>
+      <xs:attribute name="rowsep" default="1" type="xs:boolean"/>
+      <xs:attribute name="align" type="lnb-prec:TableAlign"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="theadType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>THEAD</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded" name="row" type="lnb-prec:rowType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:thead.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="thead.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attribute name="valign" default="middle" type="lnb-prec:TableValign"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="tbodyType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TBODY</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded" name="row" type="lnb-prec:rowType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:tbody.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="tbody.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attribute name="valign" default="middle" type="lnb-prec:TableValign"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="rowType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ROW</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded" name="entry" type="lnb-prec:entryType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:row.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="row.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attribute name="rowsep" type="xs:boolean"/>
+      <xs:attribute name="valign" type="lnb-prec:TableValign"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="entryType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ENTRY</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+        <xs:extension base="lnb-prec:entry.model">
+            <xs:attributeGroup ref="lnb-prec:entry.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:complexType name="entry.model">
+      <xs:group minOccurs="0" maxOccurs="unbounded" ref="lnb-prec:entry.elements"/>
+  </xs:complexType>
+  <xs:attributeGroup name="entry.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attribute name="colname" type="xs:NMTOKEN"/>
+      <xs:attribute name="namest" type="xs:NMTOKEN"/>
+      <xs:attribute name="nameend" type="xs:NMTOKEN"/>
+      <xs:attribute name="morerows" default="0" type="xs:NMTOKEN"/>
+      <xs:attribute name="colsep" type="xs:boolean"/>
+      <xs:attribute name="rowsep" type="xs:boolean"/>
+      <xs:attribute name="align" type="lnb-prec:TableAlign"/>
+      <xs:attribute name="valign" type="lnb-prec:TableValign"/>
+      <xs:attribute name="is-row-header" type="xs:boolean"/>
+      <xs:attribute name="abbreviation" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  <xs:simpleType name="TableValign">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TABLE ALIGNMENT PATTERNS</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="top"/>
+         <xs:enumeration value="middle"/>
+         <xs:enumeration value="bottom"/>
+      </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TableAlign">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="left"/>
+         <xs:enumeration value="right"/>
+         <xs:enumeration value="center"/>
+         <xs:enumeration value="justify"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  
+  <xs:complexType name="signatory-groupType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>PARTY SIGNATURE</p>
+            <p>SIGNATORY-GROUP</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="block"
+                     type="lnb-prec:blockType"/>
+         <xs:element maxOccurs="unbounded"
+                     name="signatory-record"
+                     type="lnb-prec:signatory-recordType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:signatory-group.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="signatory-group.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:signatory-group.align-records.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:signatory-group.brace.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="signatory-group.align-records.attribute">
+      <xs:attribute name="align-records"
+                    type="lnb-prec:signatory-group.align-records.values"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="signatory-group.align-records.values">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="horizontal"/>
+         <xs:enumeration value="vertical"/>
+      </xs:restriction>
+  </xs:simpleType>
+  <xs:attributeGroup name="signatory-group.brace.attribute">
+      <xs:attribute name="brace" type="lnb-prec:signatory-group.brace.values"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="signatory-group.brace.values">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="block-only"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:complexType name="signatory-recordType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>SIGNATORY-RECORD</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="block"
+                     type="lnb-prec:blockType"/>
+         <xs:choice>
+            <xs:element name="signatory-record" type="lnb-prec:signatory-recordType"/>
+            <xs:choice>
+               <xs:sequence>
+                  <xs:element maxOccurs="unbounded"
+                              name="signatory"
+                              type="lnb-prec:signatoryType"/>
+                  <xs:element minOccurs="0"
+                              maxOccurs="unbounded"
+                              name="witness"
+                              type="lnb-prec:witnessType"/>
+               </xs:sequence>
+               <xs:sequence>
+                  <xs:element maxOccurs="unbounded" name="witness" type="lnb-prec:witnessType"/>
+                  <xs:element name="signatory" type="lnb-prec:signatoryType"/>
+               </xs:sequence>
+            </xs:choice>
+        </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="block"
+                     type="lnb-prec:blockType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:signatory-record.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="signatory-record.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:signatory-record.align-signatory-witness.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:signatory-record.brace.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="signatory-record.align-signatory-witness.attribute">
+      <xs:attribute name="align-signatory-witness"
+                    type="lnb-prec:align-signatory-witness.values"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="align-signatory-witness.values">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="horizontal"/>
+         <xs:enumeration value="vertical"/>
+      </xs:restriction>
+  </xs:simpleType>
+  <xs:attributeGroup name="signatory-record.brace.attribute">
+      <xs:attribute name="brace" type="lnb-prec:brace.values"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="brace.values">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="block-only"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:complexType name="signatoryType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>SIGNATORY</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="signature-line" type="lnb-prec:signature-lineType"/>
+        <xs:element name="block" type="lnb-prec:blockType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:signatory.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="signatory.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:signatory.person-record-id.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="signatory.person-record-id.attribute">
+      <xs:attribute name="person-record-id" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="witnessType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>WITNESS</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="signature-line" type="lnb-prec:signature-lineType"/>
+        <xs:element name="block" type="lnb-prec:blockType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:witness.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="witness.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="signature-lineType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>SIGNATURE-LINE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="text" type="lnb-prec:textType"/>
+        <xs:element name="field" type="lnb-prec:fieldType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:signature-line.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="signature-line.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:group name="tight.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>DOCUMENT STRUCTURE CONTENT MODEL PATTERNS</p>
+            <p>Tight structure model</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+         <xs:choice minOccurs="0">
+            <xs:sequence maxOccurs="unbounded">
+               <xs:element name="block" type="lnb-prec:blockType"/>
+               <xs:element minOccurs="0"
+                           maxOccurs="unbounded"
+                           name="inclusion"
+                           type="lnb-prec:inclusionType"/>
+            </xs:sequence>
+            <xs:sequence>
+               <xs:element name="clause">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element minOccurs="0" ref="header:metadata"/>
+                        <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+                        <xs:group ref="lnb-prec:item.structure.model"/>
+                     </xs:sequence>
+                     <xs:attributeGroup ref="lnb-prec:clause.attlist"/>
+                  </xs:complexType>
+               </xs:element>
+               <xs:element minOccurs="0"
+                           maxOccurs="unbounded"
+                           name="inclusion"
+                           type="lnb-prec:inclusionType"/>
+            </xs:sequence>
+         </xs:choice>
+      </xs:sequence>
+  </xs:group>
+  
+  <xs:group name="standard.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>Standard structure model</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+         <xs:sequence minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element minOccurs="0"
+                        maxOccurs="unbounded"
+                        name="inclusion"
+                        type="lnb-prec:inclusionType"/>
+         </xs:sequence>
+         <xs:sequence>
+            <xs:element name="clause">
+               <xs:complexType>
+                  <xs:sequence>
+                     <xs:element minOccurs="0" ref="header:metadata"/>
+                     <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+                     <xs:group ref="lnb-prec:item.structure.model"/>
+                  </xs:sequence>
+                  <xs:attributeGroup ref="lnb-prec:clause.attlist"/>
+               </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0"
+                        maxOccurs="unbounded"
+                        name="inclusion"
+                        type="lnb-prec:inclusionType"/>
+         </xs:sequence>
+      </xs:sequence>
+  </xs:group>
+  
+  <xs:group name="loose.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>Loose structure model</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="inclusion" type="lnb-prec:inclusionType"/>
+            <xs:element name="clause" type="lnb-prec:clauseType"/>
+         </xs:choice>
+      </xs:sequence>
+  </xs:group>
+  
+  <xs:group name="inline.content">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>TEXT LEVEL AND INLINE CONTENT PATTERNS</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:group minOccurs="0"
+                   maxOccurs="unbounded"
+                   ref="lnb-prec:inline.content.inner"/>
+      </xs:sequence>
+  </xs:group>
+  <xs:group name="text.content">
+      <xs:sequence>
+         <xs:group minOccurs="0"
+                   maxOccurs="unbounded"
+                   ref="lnb-prec:text.content.inner"/>
+      </xs:sequence>
+  </xs:group>
+  <xs:group name="text.content.inner">
+      <xs:choice>
+         <xs:group ref="lnb-prec:inline.content.inner"/>
+         <xs:element name="object" type="lnb-prec:objectType"/>
+         <xs:element name="term" type="lnb-prec:termType"/>
+         <xs:element name="phrase" type="lnb-prec:phraseType"/>
+         <xs:element name="note" type="lnb-prec:noteType"/>
+         <xs:element name="note-in-line" type="lnb-prec:note-in-lineType"/>
+         <xs:element name="name" type="lnb-prec:nameType"/>
+         <xs:element name="address" type="lnb-prec:addressType"/>
+         <xs:element name="date" type="lnb-prec:dateType"/>
+         <xs:element name="party" type="lnb-prec:partyType"/>
+         <xs:element name="person-record" type="lnb-prec:person-recordType"/>
+         <xs:element name="inline-definition" type="lnb-prec:inline-definitionType"/>
+      </xs:choice>
+  </xs:group>
+  
+  
+  <xs:attributeGroup name="common.attributes">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>STANDARD ATTRIBUTE DEFINITIONS</p>
+            <p>COMMON ATTRIBUTES PATTERN</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:id.attributes"/>
+      <xs:attribute ref="xml:lang"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="id.attributes">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ID ATTRIBUTE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="id" type="xs:ID"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="standard.class">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>CLASS ATTRIBUTE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="class" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="common.number.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>NUMBER ATTRIBUTE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="number" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="condition.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>CONDITIONAL ATTRIBUTES PATTERN</p>
+            <p>CONDITION ATTRIBUTE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="condition" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="stop-contents.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>STOP-CONTENTS ATTRIBUTE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="stop-contents">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="below"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  <xs:attributeGroup name="orient.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>ORIENT ATTRIBUTE</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="orient">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="portrait"/>
+               <xs:enumeration value="landscape"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:simpleType name="ShortAlignment">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>STANDARD TYPE DEFINITIONS</p>
+            <p>SHORTALIGNMENT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="left"/>
+         <xs:enumeration value="center"/>
+         <xs:enumeration value="right"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:simpleType name="LongAlignment">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LONGALIGNMENT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="left"/>
+         <xs:enumeration value="center"/>
+         <xs:enumeration value="right"/>
+         <xs:enumeration value="justify"/>
+      </xs:restriction>
+  </xs:simpleType>
+   <xs:annotation>
+      <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+         <p>this version: 6.5.0</p>
+         <p>The Precedent Reference Schema is derived from the OASIS eContracts Schema.</p>
+         <p>The Precedent-Reference.rnc file is the main file that defines the</p>
+         <p>Precedent Reference schema. This is an umbrella file for the schema that</p>
+         <p>serves two purposes:</p>
+         <p>(a) it contains statements to include the other files that</p>
+         <p>provide element definitions for all elements found in</p>
+         <p>the eContracts schema.</p>
+         <p>(b) it has been used to make customizations of the Precedent-econtracts.rnc</p>
+         <p>which is a copy of the eContracts-core.rnc.</p>
+         <p>CUSTOMISATIONS</p>
+         <p>All customisations of the Precedent-econtracts.rnc have been made</p>
+         <p>so that this schema can be used by authors to manually mark-up content.</p>
+         <p>1) Simplify the eContracts mark-up by removing elements</p>
+         <p>2) Restrict content models</p>
+         <p>3) replace elements that are reused for different purposes with uniquely named elements</p>
+         <p>to avoid confusion and enable restriction.</p>
+         <p>VERSIONS AND MODIFICATIONS of LEXISNEXIS additions</p>
+         <p>Note: versioning only started on 23/11/2011 all amendments made prior to</p>
+         <p>this date will be in Version 1.0</p>
+         <p>23/11/2011 - Major Change - backwards incompatible</p>
+         <p>Version 2.0</p>
+         <p>Changed element lnb-prec:info to lnb-prec:head</p>
+         <p>Changed namespace and prefix of lnb-prec:contribs/lnb-prec:contrib to</p>
+         <p>core:contribs/core:contrib</p>
+         <p>Removed lnb-prec:contribs/lnb-prec:contrib from precedent-reference.rnc</p>
+         <p>Added new Precedent-core.rnc and created new core:contribs element and children</p>
+         <p>The reason for this change was to make the contribs mark-up compatible across</p>
+         <p>knowhow.dtd and practical guidance so they can all use the same mark-up</p>
+         <p>24/04/2012 - minor change - backwards compatible</p>
+         <p>Version 2.1</p>
+         <p>Added new element lnb-prec:mini-summary to lnb-prec:body</p>
+         <p>Author accreditations markup added (via XInclude); see declaration for</p>
+         <p>core.contribs</p>
+         <p>10/05/2012 - minor change - backwards compatible</p>
+         <p>Version 2.2</p>
+         <p>Added new element lnb-prec:related-content to lnb-prec:precedent</p>
+         <p>Added extra values to lnb-prec:object attribute type</p>
+         <p>Added new attribute form-type to lnb-prec:object</p>
+         <p>20/08/2012 - minor change - backwards compatible (KM - XMLCR20110808-0001)</p>
+         <p>Version 2.3</p>
+         <p>Added @word-toc attrib implying coverpage contributing auto-generated word toc</p>
+         <p>19/09/2012 - minor change - backwards compatible (KM - XMLCR20120918-0001)</p>
+         <p>Version 2.4</p>
+         <p>Overrding field mark-up to now also allow xref</p>
+         <p>05/11/2012 - Major Change - backwards incompatible (MR - XMLCR20120220-0001)</p>
+         <p>Version 3.0</p>
+         <p>Make element clause-group 'number-type' attribute required</p>
+         <p>09/11/2012 - major change - backwards incompatible (MR - XMLCR20121105-0001)</p>
+         <p>Version 4.0</p>
+         <p>Remove the lnb-prec-cp:list-group markup - prerequesite for the list-reword</p>
+         <p>(introducing generic lists for the whole orecedent document)</p>
+         <p>19/11/2012 - minor change - backwards compatible (MR - XMLCR20121119-0001)</p>
+         <p>Version 4.1</p>
+         <p>Step 2 of the list-rework for the PSL Precedent - introducing</p>
+         <p>lnb-prec:list on the BODY level and anywhere in the lnb-prec:inclusion</p>
+         <p>19/11/2012 - minor change - backwards compatible (MR - XMLCR20121119-0001)</p>
+         <p>Version 4.1</p>
+         <p>Step 2 of the list-rework for the PSL Precedent - introducing</p>
+         <p>lnb-prec:list on the BODY level and anywhere in the lnb-prec:inclusion</p>
+         <p>POSTPONED #</p>
+         <p>22/11/2012 - minor change - backwards compatible (MR - XMLCR20121122-0001)</p>
+         <p>Version x</p>
+         <p>Add optional @type attribute for the root element - lnb-prec:precedent</p>
+         <p>/POSTPONED #</p>
+         <p>22/11/2012 - minor change - backwards compatible (MR - XMLCR20121122-0002)</p>
+         <p>Version 4.2</p>
+         <p>Add optional @class attribute value ('caps') for the emphasis element</p>
+         <p>lnb-prec:em class='caps'</p>
+         <p>22/11/2012 - minor change - backwards compatible (MR - XMLCR20121126-0001)</p>
+         <p>Version 4.3</p>
+         <p>Add optional @type attribute (with values "ins" | "opt") for the</p>
+         <p>lnb-prec:field element, also allow for nested field mark-up</p>
+         <p>30/11/2012 - major change - backwards incompatible (MR - XMLCR20121130-0001)</p>
+         <p>Version 5.0</p>
+         <p>Removing @number-type 'manual' value from the clause-group</p>
+         <p>POSTPONED #</p>
+         <p>18/12/2012 - minor change - backwards compatible (MR - XMLCR20121115-0001)</p>
+         <p>Version X</p>
+         <p>add 'schedule', 'appendix', 'part' to the @type attribute for the lnb-prec:xref</p>
+         <p>POSTPONED #</p>
+         <p>POSTPONED #</p>
+         <p>18/12/2012 - minor change - backwards compatible (MR - XMLCR20121218-0001)</p>
+         <p>Version X</p>
+         <p>introducing new lnb-prec:part element for lnb-prec:attachment</p>
+         <p>POSTPONED #</p>
+         <p>06/02/2013 - minor change - backwards compatible (MR - XMLCR20130206-0001)</p>
+         <p>Version 5.1</p>
+         <p>allowing lnb-prec:term within lnb-prec:field mark-up</p>
+         <p>POSTPONED #</p>
+         <p>06/02/2013 - major change - backwards incompatible (MR - XMLCR20121217-0001)</p>
+         <p>Version X</p>
+         <p>Remove clause-group from precedent-front</p>
+         <p>POSTPONED #</p>
+         <p>POSTPONED #</p>
+         <p>06/02/2013 - major change - backwards incompatible (MR - XMLCR20120124-0001)</p>
+         <p>Version X</p>
+         <p>Remove clause-group @number-type="none"</p>
+         <p>POSTPONED #</p>
+         <p>26/03/2013 - minor change - backwards compatible (MR - XMLCR20130326-0001)</p>
+         <p>Version 5.2</p>
+         <p>allowing lnb-prec:term within lnb-prec:table-def-text</p>
+         <p>26/03/2013 - minor change - backwards compatible (MR - XMLCR20130326-0002)</p>
+         <p>Version 5.3</p>
+         <p>allowing lnb-prec:list inside of table entries (lnb-prec:entry)</p>
+         <p>07/07/2015 - major change - backwards compatible (JM - XMLCR20150707-0001)</p>
+         <p>Version 5.3</p>
+         <p>allowing lnb-prec:note-list inside of drafting notes (lnb-prec:entry) and lnb-prec:note-listitem inside of lnb-prec:notelist</p>
+         <p>07/07/2015 - major change - backwards compatible (JM - XMLCR20150714-0001)</p>
+         <p>Version 5.3</p>
+         <p>allowing lnb-prec:field inside of party (lnb-prec:party)</p>
+         <p>15/07/2015 - major change - backwards incomaptible (AN - XXXXX)</p>
+         <p>Version 5.XXX</p>
+         <p>add manual-numbering attribute to lnb-prec:attachment</p>
+         <p>18/07/2015 - minor change - backwards compatible (AN - XMLRC20150601-0001)</p>
+         <p>Version 5.XXX</p>
+         <p>Reverted lnb-prec:field/@type attr declaration back to xsd:string</p>
+         <p>24/08/2015 - major change - backwards compatible (AN - XXXXX)</p>
+         <p>Version 5.XXX</p>
+         <p>Added ContentChoice.attlist to party-group attribute list</p>
+         <p>04/09/2015 - Eagle hack, to be reverted (AN)</p>
+         <p>Eagle hack: ennumerated @type and @action for Eagle release. To be reverted for Fox!</p>
+         <p>23/02/2016 - minor change - backwards compatible (JM - XXXX)</p>
+         <p>Allowed @class with value = 'defining' on lnb-prec:party</p>
+         <p>23/11/2016 - (NG) minor change - modified metadata on the prcedent element</p>
+         <p>changing the model from metadata?, metadata? to support DocBuilder</p>
+         <p>(see PBI 140325 in TFS and CR 2016-11-22T114826-GIBSONNX)</p>
+         <p>23/11/2016 - (NG) shared notes - updated content model to support shared drafting</p>
+         <p>notes as defined at http://ca.lns.lnuksand.co.uk/precedents/spikes/global-drafting-notes.html</p>
+         <p>06/12/2016 - minor change - backwards compatible (JM - XXXX)</p>
+         <p>Allowed @class with value = 'https' on lnb-prec:url</p>
+         <p>13/12/2016 - (NG) Document automation span (automationSpan) pattern added to replace</p>
+         <p>the invalid use of emphasis.</p>
+      </xs:documentation>
+   </xs:annotation>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <xs:attributeGroup name="item.attlist.extensions">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LN METADATA</p>
+            <p>This section includes LexisNexis metadata elements into the application.</p>
+            <p>End of modifications to Precedent-metadata</p>
+            <p>LN COVERPAGE</p>
+            <p>This section includes LexisNexis coverpage elements into the application.</p>
+            <p>End of modifications to Precedent-coverpage</p>
+            <p>LN CITATION</p>
+            <p>This section includes LexisNexis citation elements into the application.</p>
+            <p>End of modifications to Precedent-lnci</p>
+            <p>CORE</p>
+            <p>This section includes elements under the LexisNexis core namespace into</p>
+            <p>the application.</p>
+            <p>End of modifications to Precedent-core</p>
+            <p>INCLUDE Precedents shared notes</p>
+            <p>INCLUDE Precedents automation markup</p>
+            <p>item.attlist extension to add the Alternative and Optional Attributes</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="emType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>EM (EMPAHSIS)</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:group ref="lnb-prec:inline.content"/>
+        <xs:element name="party" type="lnb-prec:partyType"/>
+        <xs:element name="term" type="lnb-prec:termType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:em.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:group name="block.level.elements">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - MODIFY header:metadata ELEMENT CONTENT MODEL</p>
+            <p>LEXISNEXIS CUSTOMISATION - ADDITION OF LIST ELEMENT INTO DEFINITIONS</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice>
+         <xs:element name="table" type="lnb-prec:tableType"/>
+         <xs:element name="definition" type="lnb-prec:definitionType"/>
+         <xs:element name="horizontal-rule" type="lnb-prec:horizontal-ruleType"/>
+         <xs:element name="text" type="lnb-prec:textType"/>
+      </xs:choice>
+   </xs:group>
+  <xs:attributeGroup name="definition.attlist.extensions">
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:complexType mixed="true" name="fieldType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - MODIFY field ELEMENT CONTENT MODEL</p>
+            <p>Override the field element.</p>
+            <p>XMLCR20120918-0001 KM 19-09-2012</p>
+            <p>overrding field mark-up to now also allow xref</p>
+            <p>XMLCR20121126-0001 MR 26-11-2012</p>
+            <p>nested field, @type attribute (MR - XMLCR20121126-0001)</p>
+            <p>added term to list of valid child elements</p>
+            <p>added em to list of valid child elements</p>
+            <p>reverted @type declaration back to xsd:string</p>
+            <p>Eagle hack: ennumerated @type and @action for Eagle release. To be reverted for Fox!</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence minOccurs="0" maxOccurs="unbounded">
+         <xs:element minOccurs="0" name="field" type="lnb-prec:fieldType"/>
+         <xs:element minOccurs="0" name="xref" type="lnb-prec:xrefType"/>
+         <xs:element minOccurs="0" name="em" type="lnb-prec:emType"/>
+         <xs:element minOccurs="0" name="term" type="lnb-prec:termType"/>
+         <xs:element minOccurs="0" name="party" type="lnb-prec:partyType"/>
+         <xs:element minOccurs="0" name="phrase" type="lnb-prec:phraseType"/>
+         <xs:element minOccurs="0"
+                     name="inline-definition"
+                     type="lnb-prec:inline-definitionType"/>
+         <xs:element minOccurs="0" name="da-span" type="lnb-prec:da-spanType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:field.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="field.type.attribute">
+      <xs:attribute name="type">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="name"/>
+               <xs:enumeration value="date"/>
+               <xs:enumeration value="company_number"/>
+               <xs:enumeration value="number"/>
+               <xs:enumeration value="address"/>
+               <xs:enumeration value="jurisdiction"/>
+               <xs:enumeration value="text"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="field.action.attribute">
+      <xs:attribute name="action">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="true"/>
+               <xs:enumeration value="false"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="field.attlist.extensions">
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.alt-key.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.grouping-key.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.alt-connector.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.opt-key.attribute"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:complexType name="contractType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ACTIVATE DOCUMENT LEVEL INCLUSION</p>
+            <p>Override the Contract root element.</p>
+            <p>The following is an LexisNexis customisation of the contract element,</p>
+            <p>Change element name to precedent</p>
+            <p>Allow for inclusion at document level.</p>
+            <p>Adding the child inclusion to the element set</p>
+            <p>Remove title element as it belongs in the coverpage mark-up.</p>
+            <p>Adding the child head to the element set - 07/04/2011</p>
+            <p>Adding the child related-content to the element set - 10/05/2012</p>
+            <p>Overwrite contract.attlist.extensions to add contract.type.attribute - 22/11/2012 (XMLCR20121122-0001)</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+        <xs:extension base="lnb-prec:precedent.content">
+            <xs:attributeGroup ref="lnb-prec:contract.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:attributeGroup name="contract.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:contract.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:orient.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="contract.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  
+  
+  <xs:complexType name="backgroundType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>commented out as change was postponed - XMLCR20121122-0001</p>
+            <p>contract.attlist.extensions = contract.type.attribute</p>
+            <p>LEXISNEXIS CUSTOMISATION - CHANGE BACKGROUND ELEMENT CONTENT MODEL</p>
+            <p>Override the item.reuse.model.</p>
+            <p>LN: Change the item.reuse.model to lnb-main.structure.model</p>
+            <p>LN: This change adds new elements and restricts the content model.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:lnb-main.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:background.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:complexType name="precedent-frontType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - CHANGE CONTRACT-FRONT ELEMENT CONTENT MODEL</p>
+            <p>Override the contract-front content model.</p>
+            <p>LN: Change element name to precedent-front</p>
+            <p>LN: Add element clause-group to content model</p>
+            <p>LN: This element replaces the block element with attribute number-type.</p>
+            <p>LN: Added new element party-group (uses same structure as clause group and can be coverted to clause-group for backwards compatibility)</p>
+            <p>LN: New part-group element replaces the parties mark-up.</p>
+            <p>LN: parties mark-up removed from content model</p>
+            <p>LN: If inclusion added to contract-front you should replace (block | clause-group)+</p>
+            <p>LN: with lnb-item.structure.model</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Add new top-type attribute to contract-front</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice>
+            <xs:element minOccurs="0" name="date-block" type="lnb-prec:date-blockType"/>
+            <xs:choice maxOccurs="unbounded">
+               <xs:element name="block" type="lnb-prec:blockType"/>
+               <xs:element name="party-group" type="lnb-prec:party-groupType"/>
+               <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+               <xs:element name="list" type="lnb-prec:listType"/>
+            </xs:choice>
+        </xs:choice>
+         <xs:element minOccurs="0" name="background" type="lnb-prec:backgroundType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:contract-front.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="contract-front.attlist.extensions">
+      <xs:attributeGroup ref="lnb-prec:contract-front.type"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:group name="body.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - CHANGE BODY ELEMENT CONTENT MODEL</p>
+            <p>Override the body.structure.model.</p>
+            <p>LN: Change the loose.structure.model to lnb-main.structure.model</p>
+            <p>LN: This change adds new elements and restricts the content model.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="mini-summary" type="lnb-prec:mini-summaryType"/>
+         <xs:group minOccurs="0" ref="lnb-prec:lnb-main.structure.model"/>
+      </xs:sequence>
+  </xs:group>
+  
+  <xs:complexType name="precedent-backType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - CHANGE BACK ELEMENT NAME</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:choice>
+               <xs:choice>
+                  <xs:element name="block" type="lnb-prec:blockType"/>
+                  <xs:element name="main-section" type="lnb-prec:main-sectionType"/>
+                  <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+                  <xs:element name="list" type="lnb-prec:listType"/>
+                  <xs:element name="party-signature" type="lnb-prec:party-signatureType"/>
+               </xs:choice>
+               <xs:element name="inclusion" type="lnb-prec:inclusionType"/>
+            </xs:choice>
+            <xs:element name="date-block" type="lnb-prec:date-blockType"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:back.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:group name="back.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT BACK ELEMENT CONTENT MODEL</p>
+            <p>Override the back.structure.model.</p>
+            <p>LN: Change the back.structure.model to lnb-main.structure.model</p>
+            <p>LN: This change adds new elements and restricts the content model.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:group ref="lnb-prec:lnb-main.structure.model"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:complexType name="clauseType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - CHANGE ITEM ELEMENT NAME</p>
+            <p>Override the item element.</p>
+            <p>LN: Change element name to clause</p>
+            <p>LN: The name item was used in the eContracts schema</p>
+            <p>LN: because the element was used for more than one purpose.</p>
+            <p>LN: In this schema the item element is only used for clauses</p>
+            <p>LN: Therefore we changed the name to reflect it's purpose.</p>
+            <p>LN: Replaced item.attlist with more specific clause.attlist</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:item.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:clause.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:group name="attachment.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT ATTACHMENT ELEMENT CONTENT MODEL</p>
+            <p>Override the attachment attachment.structure.model.</p>
+            <p>LN: Change the attachment.structure.model to lnb-main.structure.model</p>
+            <p>LN: This change adds new elements and restricts the content model.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:group ref="lnb-prec:lnb-attachment.structure.model"/>
+      </xs:sequence>
+  </xs:group>
+  <xs:group name="attachment.doctypes">
+      <xs:sequence>
+         <xs:group ref="lnb-prec:lnb-attachment.doctypes"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:group name="item.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT ITEM ELEMENT CONTENT MODEL</p>
+            <p>Override the item item.structure.model.</p>
+            <p>LN: Change the item.structure.model to lnb-item.structure.model</p>
+            <p>LN: This change adds new elements and restricts the content model.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:group ref="lnb-prec:lnb-item.structure.model"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:element name="block" type="lnb-prec:blockType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT BLOCK ELEMENT CONTENT MODEL</p>
+            <p>Override the block element</p>
+            <p>LN: This change restricts the content model by forcing inclusion to always appear last.</p>
+            <p>LN: and removes the item and definition elements from within block.</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Added Horizontal rule element</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+    
+  </xs:element>
+   <xs:complexType name="blockType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT BLOCK ELEMENT CONTENT MODEL</p>
+            <p>Override the block element</p>
+            <p>LN: This change restricts the content model by forcing inclusion to always appear last.</p>
+            <p>LN: and removes the item and definition elements from within block.</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Added Horizontal rule element</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:group maxOccurs="unbounded" ref="lnb-prec:block.level.elements"/>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:block.item.attlist"/>
+    </xs:complexType>
+  
+  <xs:attributeGroup name="block.item.attlist.extensions">
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:group name="inclusion.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT INCLUSION ELEMENT CONTENT MODEL</p>
+            <p>Override the loose.structure.model</p>
+            <p>LN: This change restricts the content model by removing inclusion as child</p>
+            <p>LN: Adding clause-group which is the LN version of block element with number-type attribute applied</p>
+            <p>LN: This only allows blocks, clauses, list-groups and not-lists within inclusion.</p>
+            <p>LN: References-block container element added for excerpts and further reading links in drafting notes. Requested by Nachum on behalf of the KH lawyers 08/09/2009</p>
+            <p>LN: Restricted to only one clause-group</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="references-block" type="lnb-prec:references-blockType"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+            <xs:element name="note-list" type="lnb-prec:note-listType"/>
+         </xs:choice>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:element name="title" type="lnb-prec:titleType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT TITLE ELEMENT CONTENT MODEL</p>
+            <p>Override the title element</p>
+            <p>LN: This change restricts the title content model to allow only one text element.</p>
+            <p>LN: This change was requested by Nachum on behalf of the KH lawyers, to help standardise their content 27/04/2009</p>
+            <p>LN: Added inclusion to list of child elements.</p>
+         </xs:documentation>
+      </xs:annotation>
+    
+  </xs:element>
+   <xs:complexType name="titleType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT TITLE ELEMENT CONTENT MODEL</p>
+            <p>Override the title element</p>
+            <p>LN: This change restricts the title content model to allow only one text element.</p>
+            <p>LN: This change was requested by Nachum on behalf of the KH lawyers, to help standardise their content 27/04/2009</p>
+            <p>LN: Added inclusion to list of child elements.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="text" type="lnb-prec:textType"/>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:title.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:complexType name="objectType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT OBJECT ELEMENT CONTENT MODEL</p>
+            <p>Override the object element</p>
+            <p>LN: This change removes the fallback element from the content model.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+        <xs:extension base="lnb-prec:data">
+            <xs:attributeGroup ref="lnb-prec:object.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  
+  
+  <xs:attributeGroup name="object.type.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT OBJECT ELEMENT ATTRIBUTE CONTENT MODEL</p>
+            <p>Override the object element</p>
+            <p>LN: This change makes the type attribute required.</p>
+            <p>LN: This change sets defined attribute values rather than CDATA</p>
+            <p>LN: Values for Excel and Powerpoint added</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="type">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="word-doc"/>
+               <xs:enumeration value="pdf"/>
+               <xs:enumeration value="image"/>
+               <xs:enumeration value="excel"/>
+               <xs:enumeration value="powerpoint"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="object.mode.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT OBJECT ELEMENT ATTRIBUTE CONTENT MODEL</p>
+            <p>LN: This change adds the mode attribute.</p>
+            <p>LN: Values for hyperlinked and inline added.</p>
+         </xs:documentation>
+         <xs:documentation>Override the object element</xs:documentation>
+      </xs:annotation>
+    
+      <xs:attribute name="mode">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="hyperlinked"/>
+               <xs:enumeration value="inline"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="object.server.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT OBJECT ELEMENT ATTRIBUTE CONTENT MODEL</p>
+            <p>LN: This change adds the server attribute.</p>
+            <p>LN: Values for fgms and echo added.</p>
+         </xs:documentation>
+         <xs:documentation>Override the object element</xs:documentation>
+      </xs:annotation>
+    
+      <xs:attribute name="server">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="fgms"/>
+               <xs:enumeration value="echo"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="data.src.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT DATA ELEMENT ATTRIBUTE CONTENT MODEL</p>
+            <p>Override the data element</p>
+            <p>LN: This change makes the src attribute required.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="src" use="required" type="xs:string"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:simpleType name="data.content">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - LOOSEN DATA ELEMENT to include text</p>
+            <p>Override the data element</p>
+            <p>LN: This change allows text within the Data element.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:restriction base="xs:string"/>
+  </xs:simpleType>
+  
+  
+  <xs:complexType mixed="true" name="referenceType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - REMOVE ELEMENT FROM REFERENCE CONTENT MODEL</p>
+            <p>Override the reference content model</p>
+            <p>LN: To remove element: citation</p>
+            <p>LN: We removed the citation element as we no longer mark-up a cite through a reference element</p>
+            <p>LN: This appeared to be unnecessary extra tagging.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group maxOccurs="unbounded" ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:reference.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:group name="inline.content.inner">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - CHANGE INLINE CONTENT PATTERNS</p>
+            <p>Override the inline content patterns</p>
+            <p>LN: To remove elements: reference, statutory-em, strike, sub, sup</p>
+            <p>LN: To add existing element citation</p>
+            <p>LN: To include new elements: margin-note, xref and url</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice minOccurs="0">
+            <xs:element name="margin-note" type="lnb-prec:margin-noteType"/>
+            <xs:element ref="lnci:cite"/>
+            <xs:element name="url" type="lnb-prec:urlType"/>
+            <xs:element name="em" type="lnb-prec:emType"/>
+            <xs:element name="field" type="lnb-prec:fieldType"/>
+            <xs:element name="strike" type="lnb-prec:strikeType"/>
+            <xs:element name="xref" type="lnb-prec:xrefType"/>
+            <xs:element name="da-span" type="lnb-prec:da-spanType"/>
+         </xs:choice>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:attributeGroup name="block.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - REMOVE BLOCK ELEMENT ATTRIBUTES</p>
+            <p>Override the block element attributes</p>
+            <p>LN: This change removes the block.numbering.attributes from the block element.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:block.class.attribute"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:complexType name="citationType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - CHANGE CITATION MARK-UP TO GENERIC LN MARK-UP</p>
+            <p>Override the citation element completely and replace with LN generic cite mark-up</p>
+            <p>LN: This change changes the name and namespace of the citation element.</p>
+            <p>LN: removes the inline.content content model and replaces with new element lnci:content</p>
+            <p>LN: removes all attributes and replaces with LN generic ones</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+        <xs:extension base="lnci:content">
+            <xs:attributeGroup ref="lnci:cite.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  
+  
+  <xs:attributeGroup name="em.class.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT EM CLASS ATTRIBUTE</p>
+            <p>LN: Restrict em class attribute to set values.</p>
+            <p>'bf' = bold</p>
+            <p>'it' = italic</p>
+            <p>'ro' = roman</p>
+            <p>'ib' = italic, bold</p>
+            <p>'un' = underline</p>
+            <p>'bu' = bold, underline</p>
+            <p>'iu' = italic, underline</p>
+            <p>'biu' = bold, italic, underline</p>
+            <p>'su' = superscript</p>
+            <p>'sb' = subscript</p>
+            <p>Add 'caps' to the emphasis class - MR (XMLCR20121122-0002)</p>
+            <p>'caps' = capital</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="class" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="bf"/>
+               <xs:enumeration value="it"/>
+               <xs:enumeration value="ro"/>
+               <xs:enumeration value="ib"/>
+               <xs:enumeration value="un"/>
+               <xs:enumeration value="bu"/>
+               <xs:enumeration value="iu"/>
+               <xs:enumeration value="biu"/>
+               <xs:enumeration value="su"/>
+               <xs:enumeration value="sb"/>
+               <xs:enumeration value="caps"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="text.class.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT TEXT CLASS ATTRIBUTE</p>
+            <p>LN: Restrict text class attribute to set values.</p>
+            <p>LN: These values will be used to indicate that the text is a floating heading</p>
+            <p>LN: The eContracts schema does not support floating heading so this is our work around</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="class">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="non-structural-hd1"/>
+               <xs:enumeration value="non-structural-hd2"/>
+               <xs:enumeration value="non-structural-hd3"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="text.attlist.extensions">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD ALIGNMENT ATTRIBUTE TO TEXT ATTRIBUTE EXTENSIONS</p>
+            <p>LN: This change adds alignment to the text attribute to support alignment of front and back sheets.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:text.align.attribute"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="address.class.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT ADDRESS CLASS ATTRIBUTE</p>
+            <p>LN: Restrict address class attribute to set values.</p>
+            <p>LN: These values will be used to indicate the part of the address that is being marked-up</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="class" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="address.line"/>
+               <xs:enumeration value="postalcode"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:simpleType name="ListItemNumberTypes">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT NUMBER-TYPE ATTRIBUTE</p>
+            <p>LN: We have change the number-type attribute from optional to required</p>
+            <p>LN: removal of the 'manual' value for number-type</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="none"/>
+         <xs:enumeration value="disc"/>
+         <xs:enumeration value="line"/>
+         <xs:enumeration value="number"/>
+         <xs:enumeration value="loweralpha"/>
+         <xs:enumeration value="upperalpha"/>
+         <xs:enumeration value="lowerroman"/>
+         <xs:enumeration value="upperroman"/>
+      </xs:restriction>
+  </xs:simpleType>
+  <xs:attributeGroup name="block.number.type">
+      <xs:attribute name="number-type"
+                    use="required"
+                    type="lnb-prec:ListItemNumberTypes"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="attachment.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - MODIFY ATTACHMENT ATTRIBUTE LIST</p>
+            <p>Override the attachment attlist</p>
+            <p>LN: Change the attachment.attlist to include a required class attribute</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:common.number.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:attachment.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:orient.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:stop-contents.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:attachment.numbering.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="attachment.class.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT ATTACHMENT CLASS ATTRIBUTE</p>
+            <p>Override the attachment.class.attribute</p>
+            <p>LN: This change was requested so that the difference between schedules and appendices could be identified for the UKDEG template.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="class" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="schedule"/>
+               <xs:enumeration value="appendix"/>
+               <xs:enumeration value="attestation-clause"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="attachment.numbering.attributes">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD MANUAL NUMBERING ATTRIBUTE</p>
+            <p>Override the attachment.numbering.attributes pattern</p>
+            <p>LN: This was required to handle the manual numbering of schedule class attachments.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="manual-numbering" type="xs:boolean"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:group name="entry.elements">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - CHANGE ENTRY CONTENT MODEL</p>
+            <p>LN: We have changed the item.reuse.model to clause-group</p>
+            <p>LN: Added new element table-definition to support definitions in tables</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Allowing lnb-prec:list to remove clause-group disc in the future (MR - XMLCR20130326-0002)</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="table-definition" type="lnb-prec:table-definitionType"/>
+            <xs:element name="signature-line" type="lnb-prec:signature-lineType"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:complexType mixed="true" name="termType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - MODIFICATION TO ELEMENT TERM</p>
+            <p>Override the term element to make inline content optional</p>
+            <p>LN: remove: href, print-url and extensions attributes.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group minOccurs="0" ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:term.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:complexType mixed="true" name="phraseType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - MODIFICATION TO ELEMENT PHRASE</p>
+            <p>Override the phrase element to add term and party child elements</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:group ref="lnb-prec:inline.content"/>
+        <xs:element name="term" type="lnb-prec:termType"/>
+        <xs:element name="party" type="lnb-prec:partyType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:phrase.attlist"/>
+    </xs:complexType>
+  
+  <xs:complexType name="party-signatureType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - OVERRIDE ELEMENT party-signature</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:element maxOccurs="unbounded" name="block" type="lnb-prec:blockType"/>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:party-signature.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="party-signature.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:party-signature.class.attribute"/>
+  </xs:attributeGroup>
+  
+  
+  
+  <xs:complexType name="def-listType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LNB NEW ELEMENTS #</p>
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT DEF-LIST</p>
+            <p>LN: Added new element def-list which is to support ordered lists in the definitions.</p>
+            <p>LN: Added values for number-type attribute required for definition sub list only.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded"
+                     name="def-listitem"
+                     type="lnb-prec:def-listitemType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:def-list.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="def-list.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:block.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:def-list.numbering.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="def-list.numbering.attributes">
+      <xs:attributeGroup ref="lnb-prec:def-list.number.type"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="def-list.number.type">
+      <xs:attribute name="number-type"
+                    type="lnb-prec:DefLisItemNumberTypes"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="DefLisItemNumberTypes">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="loweralpha"/>
+         <xs:enumeration value="lowerroman"/>
+         <xs:enumeration value="upperalpha"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  
+  <xs:complexType name="def-listitemType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT DEF-LISTITEM</p>
+            <p>ELEMENT REFLECTS DEF-LISTITEM MARK-UP</p>
+            <p>LN: There has to be at least one block child element.</p>
+            <p>LN: First child element has to be a block.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="block" type="lnb-prec:blockType"/>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="def-list" type="lnb-prec:def-listType"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:complexType name="note-listType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT NOTE-LIST</p>
+            <p>LN: Added new element note-list which is to support ordered lists in the drafting notes (inclusion).</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded"
+                     name="note-listitem"
+                     type="lnb-prec:note-listitemType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:note-list.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="note-list.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:block.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  
+    <xs:attributeGroup name="shared-note-list.attlist">
+        <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+        <xs:attributeGroup ref="lnb-prec:shared-note-list.numbering.attributes"/>        
+        <xs:attributeGroup ref="lnb-prec:block.class.attribute"/>
+        <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+    </xs:attributeGroup>
+    
+
+    <xs:attributeGroup name="shared-note-list.numbering.attributes">
+        <xs:attributeGroup ref="lnb-prec:shared-note-list.number.type"/>
+    </xs:attributeGroup>
+    <xs:attributeGroup name="shared-note-list.number.type">
+        <xs:attribute name="number-type" default="default"
+            type="lnb-prec:SNLisItemNumberTypes"/>
+    </xs:attributeGroup>
+    <xs:simpleType name="SNLisItemNumberTypes">
+        <xs:restriction base="xs:token">
+            <xs:enumeration value="default" />
+            <xs:enumeration value="number"/>
+            <xs:enumeration value="none"/>
+            <xs:enumeration value="loweralpha"/>
+            <xs:enumeration value="lowerroman"/>
+            <xs:enumeration value="upperalpha"/>
+            <xs:enumeration value="upperroman"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+  <xs:complexType name="note-listitemType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT NOTE-LISTITEM</p>
+            <p>ELEMENT REFLECTS NOTE-LISTITEM MARK-UP</p>
+            <p>LN: There has to be at least one block child element.</p>
+            <p>LN: First child element has to be a block.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="block" type="lnb-prec:blockType"/>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="note-list" type="lnb-prec:note-listType"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+  
+    <xs:complexType name="shared-note-listType">
+        <xs:annotation>
+            <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+                <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT NOTE-LIST</p>
+                <p>LN: Added new element note-list which is to support ordered lists in the drafting notes (inclusion).</p>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded"
+                name="shared-note-listitem"
+                type="lnb-prec:shared-note-listitemType"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="lnb-prec:shared-note-list.attlist"/>
+    </xs:complexType>
+    
+    
+    <xs:complexType name="shared-note-listitemType">
+        <xs:annotation>
+            <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+                <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT NOTE-LISTITEM</p>
+                <p>ELEMENT REFLECTS NOTE-LISTITEM MARK-UP</p>
+                <p>LN: There has to be at least one block child element.</p>
+                <p>LN: First child element has to be a block.</p>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
+                <xs:element name="block" type="lnb-prec:blockType"/>
+                <xs:element name="shared-note-list" type="lnb-prec:shared-note-listType"/>
+            </xs:choice>
+        </xs:sequence>
+        <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+    
+    
+  <xs:complexType name="headType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT head.</p>
+            <p>LN: Create new element info for information about the precedent such as accreditation</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+        <xs:extension base="core:core.contribs">
+            <xs:attributeGroup ref="lnb-prec:head.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:attributeGroup name="head.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="xmlbase.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ATTRIBUTE XML:BASE</p>
+            <p>LN: for elements that are called in by xi:include</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute ref="xml:base"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:complexType name="main-sectionType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT main-section.</p>
+            <p>REPLACEMENT FOR ITEM ELEMENT</p>
+            <p>Override the item element with main-section when it's activated by the body element</p>
+            <p>LN: Replace the item element with new element main-section</p>
+            <p>LN: Replacement element main-section has the same function as the item element but has stricter content model</p>
+            <p>LN: and a unique name to ensure it is used in the correct structural context</p>
+            <p>LN: Change the content model of the item.structure.model to lnb-main-section.structure.model:</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:lnb-main-section.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+      <xs:attribute name="restart" default="true">
+        <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="true"/>
+               <xs:enumeration value="false"/>
+            </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  
+    <xs:complexType name="partType">
+        <xs:annotation>
+            <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+                <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT part.</p>
+                <p>REPLACEMENT FOR MAIN-SECTION ELEMENT IN ATTACHMENT</p>
+                <p>Override the item element with main-section when it's activated by the body element</p>
+                <p>LN: Replace the item element with new element main-section</p>
+                <p>LN: Replacement element main-section has the same function as the item element but has stricter content model</p>
+                <p>LN: and a unique name to ensure it is used in the correct structural context</p>
+                <p>LN: Change the content model of the item.structure.model to lnb-main-section.structure.model:</p>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element minOccurs="0" ref="header:metadata"/>
+            <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+            <xs:group ref="lnb-prec:lnb-main-section.structure.model"/>
+        </xs:sequence>
+        <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+        <xs:attribute name="restart" default="true">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="true"/>
+                    <xs:enumeration value="false"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+    </xs:complexType>
+    
+  <xs:complexType name="sub-sectionType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT sub-section.</p>
+            <p>REPLACEMENT FOR ITEM ELEMENT</p>
+            <p>Override the item element with sub-section when it's activated by the body element</p>
+            <p>LN: Replace the item element with new element main-section</p>
+            <p>LN: Replacement element sub-section has the same function as the item element but has stricter content model</p>
+            <p>LN: and a unique name to ensure it is used in the correct structural context</p>
+            <p>LN: Change the content model of the item.structure.model to lnb-sub-section.structure.model:</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:lnb-sub-section.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:complexType name="sub-section2Type">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT sub-section2.</p>
+            <p>REPLACEMENT FOR ITEM ELEMENT</p>
+            <p>Override the item element with sub-section2 when it's activated by the body element</p>
+            <p>LN: Replace the item element with new element main-section</p>
+            <p>LN: Replacement element sub-section2 has the same function as the item element but has stricter content model</p>
+            <p>LN: and a unique name to ensure it is used in the correct structural context</p>
+            <p>LN: Change the content model of the item.structure.model to lnb-sub-section2.structure.model:</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:lnb-sub-section2.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:complexType name="sub-section3Type">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT sub-section3.</p>
+            <p>REPLACEMENT FOR ITEM ELEMENT</p>
+            <p>Override the item element with sub-section3 when it's activated by the body element</p>
+            <p>LN: Replace the item element with new element sub-section3</p>
+            <p>LN: Replacement element main-section has the same function as the item element but has stricter content model</p>
+            <p>LN: and a unique name to ensure it is used in the correct structural context</p>
+            <p>LN: Change the content model of the item.structure.model to lnb-sub-section3.structure.model:</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:lnb-sub-section3.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:complexType name="sub-section4Type">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT sub-section4.</p>
+            <p>REPLACEMENT FOR ITEM ELEMENT</p>
+            <p>Override the item element with sub-section4 when it's activated by the body element</p>
+            <p>LN: Replace the item element with new element sub-section4</p>
+            <p>LN: Replacement element main-section has the same function as the item element but has stricter content model</p>
+            <p>LN: and a unique name to ensure it is used in the correct structural context</p>
+            <p>LN: Change the content model of the item.structure.model to lnb-sub-section4.structure.model:</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:lnb-sub-section4.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:group name="lnb-main.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT CONTENT MODEL REPLACES</p>
+            <p>item.structure.model WHEN ACTIVATED BY body.structure.model</p>
+            <p>Override the item.structure.model when it's activated by the body element</p>
+            <p>LN: Changing the content model of the item.structure.model enables us to:</p>
+            <p>LN: Re-name the 'item' element to 'main-section'.</p>
+            <p>LN: Add new element 'clause-group'</p>
+            <p>LN: Restrict the use of the elements:</p>
+            <p>LN: The Inclusion element must always come last to ensure consistency.</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="main-section" type="lnb-prec:main-sectionType"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+            <xs:element name="party-signature" type="lnb-prec:party-signatureType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:group name="lnb-main-section.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT CONTENT MODEL REPLACES</p>
+            <p>item.structure.model WHEN ACTIVATED BY main-section</p>
+            <p>Override the item.structure.model when it's activated by the main-section element</p>
+            <p>LN: Changing the content model of the item.structure.model enables us to:</p>
+            <p>LN: Re-name the 'item' element to 'sub-section'.</p>
+            <p>LN: Add new element 'clause-group'</p>
+            <p>LN: Restrict the use of the elements:</p>
+            <p>LN: The Inclusion element must always come last to ensure consistency.</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="sub-section" type="lnb-prec:sub-sectionType"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:group name="lnb-sub-section.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT CONTENT MODEL REPLACES</p>
+            <p>item.structure.model WHEN ACTIVATED BY sub-section</p>
+            <p>Override the item.structure.model when it's activated by the sub-section element</p>
+            <p>LN: Changing the content model of the item.structure.model enables us to:</p>
+            <p>LN: Re-name the 'item' element to 'sub-section2'.</p>
+            <p>LN: Add new element 'clause-group'</p>
+            <p>LN: Restrict the use of the elements:</p>
+            <p>LN: The Inclusion element must always come last to ensure consistency.</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="sub-section2" type="lnb-prec:sub-section2Type"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:group name="lnb-sub-section2.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT CONTENT MODEL REPLACES</p>
+            <p>item.structure.model WHEN ACTIVATED BY sub-section2</p>
+            <p>Override the item.structure.model when it's activated by the sub-section2 element</p>
+            <p>LN: Changing the content model of the item.structure.model enables us to:</p>
+            <p>LN: Re-name the 'item' element to 'sub-section3'.</p>
+            <p>LN: Add new element 'clause-group'</p>
+            <p>LN: Restrict the use of the elements:</p>
+            <p>LN: The Inclusion element must always come last to ensure consistency.</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="sub-section3" type="lnb-prec:sub-section3Type"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:group name="lnb-sub-section3.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT CONTENT MODEL REPLACES</p>
+            <p>item.structure.model WHEN ACTIVATED BY sub-section3</p>
+            <p>Override the item.structure.model when it's activated by the sub-section3 element</p>
+            <p>LN: Changing the content model of the item.structure.model enables us to:</p>
+            <p>LN: Re-name the 'item' element to 'sub-section4'.</p>
+            <p>LN: Add new element 'clause-group'</p>
+            <p>LN: Restrict the use of the elements:</p>
+            <p>LN: The Inclusion element must always come last to ensure consistency.</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="sub-section4" type="lnb-prec:sub-section4Type"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:group name="lnb-sub-section4.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT CONTENT MODEL REPLACES</p>
+            <p>item.structure.model WHEN ACTIVATED BY sub-section4</p>
+            <p>Override the item.structure.model when it's activated by the sub-section4 element</p>
+            <p>LN: Changing the content model of the item.structure.model enables us to:</p>
+            <p>LN: Re-name the 'item' element to 'main-section'.</p>
+            <p>LN: Add new element 'clause-group'</p>
+            <p>LN: Restrict the use of the elements:</p>
+            <p>LN: The Inclusion element must always come last to ensure consistency.</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:complexType name="clause-groupType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT CLAUSE-GROUP</p>
+            <p>REPLACEMENT FOR BLOCK ELEMENT THAT GROUPS CLAUSES</p>
+            <p>LN: Added new element clause-group which is a replacement for the block element.</p>
+            <p>LN: We have replaced the block element with clause-group so that the number type attribute can be required</p>
+            <p>LN: We have also restricted the content model so that only items and inclusions can appear within the clause-group.</p>
+            <p>LN: The new clause-group element has the same attributes as the original block element</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Added type attribute.</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="clause" type="lnb-prec:clauseType"/>
+        </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:clause-group.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="clause-group.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:block.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:block.numbering.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:element name="party-group" type="lnb-prec:party-groupType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT PARTY-GROUP</p>
+            <p>REPLACEMENT FOR PARTIES ELEMENT ELEMENT REFLECTS CLAUSE GROUP MARK-UP</p>
+            <p>LN: Added new element party-group which is a replacement for the parties element.</p>
+            <p>LN: the parties element does not fit our content sturture it is to strict.</p>
+            <p>LN: in our content and the UK DEG template parties are numbered like clauses</p>
+            <p>LN: we have copied the clause-group content model for parties so that parties can be converted to clauses for backwards compatibility with the eContracts schema</p>
+            <p>LN: We have removed the number-type attribute as number is the standard for this element</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+            <p>LN: Added ContentChoice.attlist to party-group attribute list.</p>
+         </xs:documentation>
+      </xs:annotation>
+    
+  </xs:element>
+   <xs:complexType name="party-groupType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT PARTY-GROUP</p>
+            <p>REPLACEMENT FOR PARTIES ELEMENT ELEMENT REFLECTS CLAUSE GROUP MARK-UP</p>
+            <p>LN: Added new element party-group which is a replacement for the parties element.</p>
+            <p>LN: the parties element does not fit our content sturture it is to strict.</p>
+            <p>LN: in our content and the UK DEG template parties are numbered like clauses</p>
+            <p>LN: we have copied the clause-group content model for parties so that parties can be converted to clauses for backwards compatibility with the eContracts schema</p>
+            <p>LN: We have removed the number-type attribute as number is the standard for this element</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+            <p>LN: Added ContentChoice.attlist to party-group attribute list.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="party-item" type="lnb-prec:party-itemType"/>
+            <xs:element name="block" type="lnb-prec:blockType"/>
+        </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:party-group.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="party-group.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:block.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:complexType name="party-itemType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT PARTY-ITEM</p>
+            <p>ELEMENT REFLECTS CLAUSE MARK-UP</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" ref="header:metadata"/>
+         <xs:element minOccurs="0" name="title" type="lnb-prec:titleType"/>
+         <xs:group ref="lnb-prec:party-item.structure.model"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+  <xs:group name="party-item.structure.model">
+      <xs:sequence>
+         <xs:element minOccurs="0" name="party-group" type="lnb-prec:party-groupType"/>
+         <xs:element maxOccurs="unbounded" name="block" type="lnb-prec:blockType"/>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:group name="lnb-item.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT CONTENT MODEL REPLACES</p>
+            <p>item.structure.model WHEN ACTIVATED BY item</p>
+            <p>Override the item.structure.model when it's activated by the sub-section4 element</p>
+            <p>LN: Changing the content model of the item.structure.model enables us to:</p>
+            <p>LN: Re-name the 'item' element to 'main-section'.</p>
+            <p>LN: Add new element 'clause-group'</p>
+            <p>LN: Restrict the use of the elements:</p>
+            <p>LN: Only one Inclusion element allowed. Requested by Nachum, on behalf of the KH lawyers to force standardisation of content 19/05/2009.</p>
+            <p>LN: Restricted to only one clause-group</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="party-signature" type="lnb-prec:party-signatureType"/>
+            <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:complexType name="urlType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT FOR URLS</p>
+            <p>REPLACES THE REFERENCE ELEMENT</p>
+            <p>Override the reference element with url replacement</p>
+            <p>LN: The reference element can be used for more than one purpose,</p>
+            <p>LN: which can become confusing as the mark-up/attributes are different each time.</p>
+            <p>LN: for each purpose we have created a new element</p>
+            <p>LN: and restricted it's content model to only contain the required mark-up.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:simpleContent>
+        <xs:extension base="xs:string">
+            <xs:attributeGroup ref="lnb-prec:url.attlist"/>
+        </xs:extension>
+      </xs:simpleContent>
+    </xs:complexType>
+  
+  
+  <xs:attributeGroup name="url.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ATTRIBUTE LIST FOR URL</p>
+            <p>LN: Use reference attribute list but</p>
+            <p>LN: replace reference.href with url.href and make required</p>
+            <p>LN: replace reference.class.attribute with url.class.attribute</p>
+            <p>LN: remove: extensions attributes.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:url.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:url.href.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:reference.print-url.attribute"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="url.href.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - RESTRICT HREF ATTRIBUTE</p>
+            <p>LN: make href attribute required.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="href" use="required" type="xs:anyURI"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="url.class.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD VALUES TO CLASS ATTRIBUTE</p>
+            <p>LN: add required values to class attribute.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="class" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="mailto"/>
+               <xs:enumeration value="http"/>
+               <xs:enumeration value="https"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+    <xs:attributeGroup name="party-signature.class.attribute">
+        <xs:annotation>
+            <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+                <p>LEXISNEXIS CUSTOMISATION - ADD VALUES TO CLASS ATTRIBUTE</p>
+                <p>LN: add required values to class attribute.</p>
+            </xs:documentation>
+        </xs:annotation>
+        <xs:attribute name="class">
+            <xs:simpleType>
+                <xs:restriction base="xs:token">
+                    <xs:enumeration value="statement-of-truth"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+    </xs:attributeGroup>
+    
+    
+  <xs:complexType mixed="true" name="margin-noteType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT FOR MARGIN-NOTES</p>
+            <p>REPLACES THE REFERENCE ELEMENT</p>
+            <p>Override the reference element with margin-note replacement</p>
+            <p>LN: The reference element can be used for more than one purpose,</p>
+            <p>LN: which can become confusing as the mark-up/attributes are different each time.</p>
+            <p>LN: for each purpose we have created a new element</p>
+            <p>LN: and restricted it's content model to only contain the required mark-up.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="url" type="lnb-prec:urlType"/>
+        <xs:element ref="lnci:cite"/>
+        <xs:element name="object" type="lnb-prec:objectType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:margin-note.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:attributeGroup name="margin-note.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ATTRIBUTE LIST FOR MARGIN-NOTE</p>
+            <p>LN: Use reference attribute list but</p>
+            <p>LN: remove: href, print-url and extensions attributes.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:reference.class.attribute"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:complexType name="xrefType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT FOR TEXT</p>
+            <p>ECONTRACTS EQUIVALENT = FIELD ELEMENT</p>
+            <p>LN: Add new element 'xref' to support EPIC cross referencing</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:xref.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:attributeGroup name="xref.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ATTRIBUTE LIST FOR XREF</p>
+            <p>LN: link attribute is for the cross reference idref</p>
+            <p>MR: adding schedule, appendix, part POSTPONED</p>
+            <p>LN: Added drafting-note and schedule. Part no longer required.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="initial" default="false">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="true"/>
+               <xs:enumeration value="false"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="id-ref" use="required" type="xs:IDREF"/>
+      <xs:attribute name="type" use="required" type="lnb-prec:XRefTypeGroup"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="XRefTypeGroup">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="clause"/>
+         <xs:enumeration value="para"/>
+         <xs:enumeration value="drafting-note"/>
+         <xs:enumeration value="schedule"/>
+         <xs:enumeration value="def-listitem"/>
+         <xs:enumeration value="listitem"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  
+  
+  <xs:attributeGroup name="text.align.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>| "appendix"</p>
+            <p>LEXISNEXIS CUSTOMISATION - ADD ALIGNMENT ATTRIBUTE TO TEXT ELEMENT</p>
+            <p>LN: This change adds alignment to the text attribute to support alignment of front and back sheets.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="align" type="lnb-prec:LongAlignment"/>
+  </xs:attributeGroup>
+  
+  <xs:complexType name="references-blockType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT REFERENCES-BLOCK</p>
+            <p>ECONTRACTS EQUIVALENT = BLOCK</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded"
+                     name="reference-text"
+                     type="lnb-prec:reference-textType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:references-block.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="references-block.attlist">
+      <xs:attributeGroup ref="lnb-prec:references-block.class.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="references-block.class.attribute">
+      <xs:attribute name="class" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="further-reading"/>
+               <xs:enumeration value="excerpts"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  <xs:complexType mixed="true" name="reference-textType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT REFERENCE-TEXT</p>
+            <p>ECONTRACTS EQUIVALENT = TEXT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice>
+        <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="url"
+                     type="lnb-prec:urlType"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="lnci:cite"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:text.attlist"/>
+    </xs:complexType>
+  
+  <xs:complexType name="table-definitionType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT TABLE-DEFINITIONS</p>
+            <p>ECONTRACTS EQUIVALENT = BLOCK</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice>
+        <xs:element name="table-def-term" type="lnb-prec:table-def-termType"/>
+        <xs:element maxOccurs="unbounded"
+                     name="table-def-text"
+                     type="lnb-prec:table-def-textType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:block.attlist"/>
+    </xs:complexType>
+  
+  <xs:complexType mixed="true" name="table-def-termType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT TABLE-DEF-TERM</p>
+            <p>ECONTRACTS EQUIVALENT = TEXT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:group ref="lnb-prec:inline.content"/>
+      <xs:attributeGroup ref="lnb-prec:text.attlist"/>
+    </xs:complexType>
+  
+  <xs:complexType mixed="true" name="table-def-textType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT TABLE-DEF-TEXT</p>
+            <p>ECONTRACTS EQUIVALENT = TEXT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:group ref="lnb-prec:inline.content"/>
+        <xs:element name="term" type="lnb-prec:termType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:text.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:element name="horizontal-rule" type="lnb-prec:horizontal-ruleType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT HORIZONTAL-RULE</p>
+            <p>LN: The following is an LexisNexis generic Precedent horizontal-rule element .</p>
+            <p>LN: the width attribute has a default value which is the width of the page, otherwise a width can be specified.</p>
+         </xs:documentation>
+      </xs:annotation>
+    
+  </xs:element>
+   <xs:complexType name="horizontal-ruleType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT HORIZONTAL-RULE</p>
+            <p>LN: The following is an LexisNexis generic Precedent horizontal-rule element .</p>
+            <p>LN: the width attribute has a default value which is the width of the page, otherwise a width can be specified.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:horizontal-rule.attlist"/>
+    </xs:complexType>
+  
+  <xs:attributeGroup name="horizontal-rule.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW HORIZONTAL-RULE ATTRIBUTE horizontal-rule</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:horizontal-rule.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:text.attlist.extensions"/>
+      <xs:attributeGroup ref="lnb-prec:horizontal-rule.width.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="horizontal-rule.class.attribute">
+      <xs:attributeGroup ref="lnb-prec:standard.class"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="horizontal-rule.width.attribute">
+      <xs:attribute name="length" default="default"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="contract-front.type">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW CONTRACT FRONT ATTRIBUTE top-type</p>
+            <p>LN: New attribute top-type added to differenciate between standard precedent-top</p>
+            <p>material and court form material which requires single line spacing in the word downloads</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="top-type" default="standard">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="standard"/>
+               <xs:enumeration value="court-form"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:simpleType name="mini-summaryType">
+      <xs:restriction base="xs:string"/>
+   </xs:simpleType>
+  
+  
+  <xs:complexType name="related-contentType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT related-content</p>
+            <p>LN: New element related-content added to capture content related to the Precedent.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element ref="lnci:cite"/>
+        <xs:element name="url" type="lnb-prec:urlType"/>
+        <xs:element name="object" type="lnb-prec:objectType"/>
+        <xs:element name="references-block" type="lnb-prec:references-blockType"/>
+      </xs:choice>
+      <xs:attributeGroup ref="lnb-prec:related-content.class"/>
+    </xs:complexType>
+  <xs:attributeGroup name="related-content.class">
+      <xs:attribute name="class" use="required">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="further-reading"/>
+               <xs:enumeration value="related-documents"/>
+               <xs:enumeration value="recommended-by"/>
+               <xs:enumeration value="external-links"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  
+  
+  <xs:complexType name="listType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW OBJECT ATTRIBUTE form-type</p>
+            <p>LN: New attribute form-type added to object, for PDF forms</p>
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT LIST-GROUP</p>
+            <p>LN: Added new element LIST-group which is to support lists in the coverpages.</p>
+            <p>NN: Same structure as clause-group used excluding inclusion option.</p>
+            <p>LN: Added type attribute.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded" name="listitem" type="lnb-prec:listitemType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:list-group.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="list-group.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:block.class.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:list-group.numbering.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.attlist"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="list-group.numbering.attributes">
+      <xs:attributeGroup ref="lnb-prec:list-group.number.type"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="list-group.number.type">
+      <xs:attribute name="number-type"
+                    use="required"
+                    type="lnb-prec:ListGroupItemNumberTypes"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="ListGroupItemNumberTypes">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="disc"/>
+         <xs:enumeration value="line"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  
+  <xs:complexType name="listitemType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT LIST-ITEM</p>
+            <p>ELEMENT REFLECTS CLAUSE MARK-UP</p>
+            <p>LN: Added requirement for there to be at least one block child element.</p>
+            <p>LN: Added requirement for the first child element to be a block.</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="block" type="lnb-prec:blockType"/>
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+    </xs:complexType>
+  
+  
+  <xs:attributeGroup name="contract.type.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ATTRIBUTE @type for lnb-prec:precedent</p>
+            <p>LN: New attribute type added to the root element - lnb-prec:precedent</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="type" type="lnb-prec:PrecedentTypeGroup"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="PrecedentTypeGroup">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="letter"/>
+         <xs:enumeration value="contract"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  
+  <xs:group name="lnb-attachment.structure.model">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION -</p>
+            <p>LN: attachment model will allow lnb-prec:part (MR - XMLCR20121218-0001) POSTPONED</p>
+            <p>LN: lnb-prec:part no longer to be implemented.</p>
+            <p>LN: Increased the maximum number of lnb-prec:inclusion elements from 1 to unbounded.</p>
+         </xs:documentation>
+         <xs:documentation>	</xs:documentation>
+      </xs:annotation>
+    
+      <xs:sequence>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="block" type="lnb-prec:blockType"/>
+            <xs:element name="main-section" type="lnb-prec:main-sectionType"/>
+             <xs:element name="part" type="lnb-prec:partType"/>
+             <xs:element name="clause-group" type="lnb-prec:clause-groupType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+         </xs:choice>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  <xs:group name="lnb-attachment.doctypes">
+      <xs:sequence>
+         <xs:element name="precedent">
+            <xs:complexType>
+               <xs:complexContent>
+                  <xs:extension base="lnb-prec:precedent.content">
+                     <xs:attributeGroup ref="lnb-prec:contract.attlist"/>
+                  </xs:extension>
+               </xs:complexContent>
+            </xs:complexType>
+         </xs:element>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+  </xs:group>
+  
+  
+  <xs:element name="alttitle" type="lnb-prec:alttitleType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT alttitle</p>
+            <p>LN: New element lnb-prec:alttitle</p>
+         </xs:documentation>
+      </xs:annotation>
+    
+  </xs:element>
+   <xs:complexType name="alttitleType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - NEW ELEMENT alttitle</p>
+            <p>LN: New element lnb-prec:alttitle</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element name="text" type="lnb-prec:textType"/>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:alttitle.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="alttitle.attlist">
+      <xs:attributeGroup ref="lnb-prec:common.attributes"/>
+      <xs:attributeGroup ref="lnb-prec:alttitle.type.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="alttitle.type.attribute">
+      <xs:attribute name="type" use="required" type="lnb-prec:AlttitleTypes"/>
+  </xs:attributeGroup>
+  <xs:simpleType name="AlttitleTypes">
+      <xs:restriction base="xs:token">
+         <xs:enumeration value="acronym"/>
+         <xs:enumeration value="popular"/>
+         <xs:enumeration value="formal"/>
+      </xs:restriction>
+  </xs:simpleType>
+  
+  
+  <xs:attributeGroup name="ContentChoice.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD CONTENT CHOICE ALTERNATIVES GROUPING</p>
+            <p>KEY ATTRIBUTE</p>
+            <p>LN: Added type attribute to attachment element, required alongside the class attribute</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.alt-connector.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.alt-key.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.grouping-key.attribute"/>
+      <xs:attributeGroup ref="lnb-prec:ContentChoice.opt-key.attribute"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="ContentChoice.alt-key.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD CONTENT CHOICE alt-key, opt-key and</p>
+            <p>alt-connector ATTRIBUTES</p>
+            <p>LN: Added generic content choice alt-key attribute</p>
+            <p>LN: Added generic content choice opt-key attribute</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="alt-key" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="ContentChoice.grouping-key.attribute">
+      <xs:attribute name="grouping-key" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="ContentChoice.opt-key.attribute">
+      <xs:attribute name="opt-key" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="ContentChoice.alt-connector.attribute">
+      <xs:attribute name="alt-connector" default="or">
+         <xs:simpleType>
+            <xs:restriction base="xs:token">
+               <xs:enumeration value="or"/>
+               <xs:enumeration value="and"/>
+               <xs:enumeration value="and/or"/>
+            </xs:restriction>
+         </xs:simpleType>
+      </xs:attribute>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="clause.attlist">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD CLAUSE ATTRIBUTE LIST</p>
+            <p>LN: Added type attribute to attachment element, required alongside the class attribute</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="lnb-prec:item.attlist"/>
+  </xs:attributeGroup>
+  
+  
+  <xs:attributeGroup name="attachment.manual.numbering.attribute">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD MANUAL NUMBERING ATTRIBUTE</p>
+            <p>Added optional manual-numbering attribute to attachment element</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attribute name="manual-numbering" use="required" type="xs:boolean"/>
+  </xs:attributeGroup>
+  
+  <xs:element name="precedent" type="lnb-prec:precedentType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD PRECEDENT ELEMENT</p>
+         </xs:documentation>
+      </xs:annotation>
+   </xs:element>
+   <xs:complexType name="precedentType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>LEXISNEXIS CUSTOMISATION - ADD PRECEDENT ELEMENT</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:complexContent>
+        <xs:extension base="lnb-prec:precedent.content">
+            <xs:attributeGroup ref="lnb-prec:contract.attlist"/>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  <xs:group name="any-atict-element">
+      <xs:sequence>
+         <xs:any minOccurs="0"
+                 maxOccurs="unbounded"
+                 namespace="http://www.arbortext.com/namespace/atict"
+                 processContents="skip"/>
+      </xs:sequence>
+  </xs:group>
+  <xs:complexType name="precedent.content">
+      <xs:sequence>
+         <xs:group minOccurs="0"
+                   maxOccurs="unbounded"
+                   ref="lnb-prec:any-atict-element"/>
+         <xs:element minOccurs="0" maxOccurs="unbounded" ref="header:metadata"/>
+         <xs:element minOccurs="0" name="head" type="lnb-prec:headType"/>
+         <xs:element ref="lnb-prec-cp:front"/>
+         <xs:element minOccurs="0"
+                     name="precedent-front"
+                     type="lnb-prec:precedent-frontType"/>
+         <xs:element minOccurs="0" name="body" type="lnb-prec:bodyType"/>
+         <xs:element minOccurs="0"
+                     name="precedent-back"
+                     type="lnb-prec:precedent-backType"/>
+         <xs:element minOccurs="0"
+                     name="attachments"
+                     type="lnb-prec:attachmentsType"/>
+         <xs:element minOccurs="0" ref="lnb-prec-cp:back"/>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="inclusion"
+                     type="lnb-prec:inclusionType"/>
+         <xs:element minOccurs="0"
+                     maxOccurs="unbounded"
+                     name="related-content"
+                     type="lnb-prec:related-contentType"/>
+      </xs:sequence>
+  </xs:complexType>
+  
+  
+  
+  
+   <xs:complexType name="definitionType">
+      <xs:sequence>
+         <xs:choice>
+            <xs:element name="term" type="lnb-prec:termType"/>
+            <xs:element name="terms" type="lnb-prec:termsType"/>
+        </xs:choice>
+         <xs:choice maxOccurs="unbounded">
+            <xs:element name="def-list" type="lnb-prec:def-listType"/>
+            <xs:element name="list" type="lnb-prec:listType"/>
+            <xs:element name="block" type="lnb-prec:blockType"/>
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:definition.attlist"/>
+    </xs:complexType>
+</xs:schema>

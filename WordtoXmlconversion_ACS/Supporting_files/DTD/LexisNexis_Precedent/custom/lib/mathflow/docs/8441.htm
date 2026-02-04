@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Overview </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="OverviewImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('8440');expand('8422');expand('724');expand('4622');highlight('8441')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8440.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="8442.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('8440');expand('8422');expand('724');expand('4622');highlight('8441')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h5 class="heading5">Overview</h5>
+<p class="bodytext">MathFlow Composer works together with the Arbortext Publishing Engine to produce PDF output for document types containing mathematics.  MathFlow Composer produces encapsulated PostScript (EPS) graphics files for each mathematics expression, which are then incorporated into the final PDF output by Arbortext Publishing Engine. </p>
+<p class="bodytext"></p>
+<p class="bodytext">The use of EPS is the key to producing high-quality output, since it is a vector graphics format that scales nicely to the very high resolutions required for print output. However, a negative of the EPS format is that it is an older graphics format that was designed for use primarily with PostScript fonts.  While EPS technology has improved to allow the use of TrueType and more recently OpenType fonts, not all TrueType and OpenType fonts can be used natively within EPS files. </p>
+<p class="bodytext"></p>
+<p class="bodytext">Both the TrueType and OpenType standards provide a number of alternative ways for accessing the characters within fonts and optional mechanisms for discovering what characters a font contains.  Thus, there is wide variation between &quot;TrueType&quot; fonts as to what information is available from the font itself, and how low-level software must access the characters within that font.  In particular, only certain types of OpenType and TrueType fonts contain the necessary information in the appropriate format for direct use within EPS files.</p>
+<p class="bodytext"></p>
+<p class="bodytext">Even with PostScript fonts, problems can arise within EPS files.  In general, PostScript fonts do not contain enough information within them for external software to automatically, definitively determine what characters are contained within the font.  This is a particular problem with mathematical symbols, since they are much less standard than alphabetic characters. </p>
+<p class="bodytext"></p>
+<p class="bodytext">Some, though not all, problems with fonts in EPS can be addressed via a complex technique known as &quot;dynamic font subsetting&quot;.  This technique involves dynamically generating PostScript fonts containing the characters actually appearing in an EPS file from the regular fonts installed on the system, and embedding them within the EPS file. While MathFlow Composer does not yet have this capability, Design Science is working toward this goal for future versions.</p>
+<p class="bodytext"></p>
+<p class="bodytext">Consequently, font management is a significant issue for MathFlow Composer.  Care must be taken to insure that MathFlow Composer is configured in such a way that characters are taken only from EPS compatible fonts, and that MathFlow Composer has access to accurate information about what characters are available to it within EPS compatible fonts. Furthermore, it is desirable for MathFlow Editor and MathFlow Composer to be in sync, so that the screen display of characters reflects the PDF rendering with reasonable accuracy, and that users of MathFlow Editor are protected from inadvertently styling equations with fonts that cannot be used in EPS.</p>
+<p class="bodytext"></p>
+<p class="bodytext">MathFlow Composer introduces two powerful new font configuration facilities that largely achieve these goals:</p>
+<p class="bodytext"></p>
+<ul class="listbullet2"><li class="listbullet2">A mechanism for configuring the exact list of fonts which MathFlow Composer is allowed to use, in order of preference, and</li><li class="listbullet2">A mechanism for extending MathFlow Composer's knowledge of what characters are available in particular fonts.</li></ul><p class="bodytext"></p>
+<p class="bodytext">Taken together with the existing mechanisms for configuring the preferred fonts for use within MathFlow Editor, and the mechanism for defining the list of font styles which can be applied to equations within MathFlow Editor, it is now possible to ensure consistent use of fonts and characters from editing through composition to PDF.</p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="8440.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="8442.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('8440');expand('8422');expand('724');expand('4622');highlight('8441')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

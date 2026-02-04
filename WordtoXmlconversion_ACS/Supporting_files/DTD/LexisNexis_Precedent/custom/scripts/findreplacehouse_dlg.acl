@@ -1,0 +1,72 @@
+#
+# findreplacehouse_dlg.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.1
+#
+
+package findreplacehouse_dlg;
+
+global gDlg
+global changeTrackingStatus
+
+function switchOFFChangeTracking(){};
+function restoreChangeTracking(){};
+function load_dialog(){};
+###
+# load dialog
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: The main function to load the popup dialog. This uses standard XUI.
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function load_dialog()
+{
+   # Assume failure
+   local nSuccess = 0;
+   local hasDocChangeTracking = doc_has_change_tracking(current_doc())
+   
+    if( hasDocChangeTracking != 1){
+		if(gDlg > 0){
+			window_show(gDlg, 1);  
+		}else{
+			# Load the XML doc containing the dialog description and create a
+			# dialog from it.  The doc will be deleted when the window is deleted.
+			local xuidlgdocpath = get_custom_dir() . "\\dialogs\\houseStyleFindReplace.xml";
+			local xuidoc = doc_open(xuidlgdocpath);
+			gDlg = window_create('xui', 0x10, xuidoc);
+		
+			# If creation of dialog succeeded, init it.
+			if (gDlg >= 0)
+			{
+				# Show the dialog
+				window_show(gDlg, 1);
+			}else{
+				error("Error: Find - failed to load dialog.")
+			}
+		}
+    }else{
+		response("Change Tracking Present! Please Accept or Reject Changes before using House Style tool.")
+	}
+
+   # Done - return success or failure
+   return nSuccess;
+}
+
+function switchOFFChangeTracking(){
+	$changeTrackingStatus = doc_get(current_doc(),'changetracking');
+	doc_set(current_doc(),'changetracking',0);
+}
+
+function restoreChangeTracking(){
+	doc_set(current_doc(),'changetracking',$changeTrackingStatus);
+	
+}
+

@@ -1,0 +1,550 @@
+{
+    "JATS_journals": [
+        {
+            "JATS_journal_id": "ab",
+            "JATS_journal_name": "ACS Biomaterials Science & Engineering",
+            "JATS_journal_acronyms": "ACS Biomater. Sci. Eng.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/journal/abseba"
+        },
+        {
+            "JATS_journal_id": "ac",
+            "JATS_journal_name": "Analytical Chemistry",
+            "JATS_journal_acronyms": "Anal. Chem.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/ac"
+        },
+        {
+            "JATS_journal_id": "ae",
+            "JATS_journal_name": "ACS Applied Energy Materials",
+            "JATS_journal_acronyms": "ACS Appl. Energy Mater.",
+            "JATS_expedite_non_expedite": "www.acsaem.org"
+        },
+        {
+            "JATS_journal_id": "af",
+            "JATS_journal_name": "Artificial Photosynthesis",
+            "JATS_journal_acronyms": "Artif. Photosynth.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/artificialphotosynthesis"
+        },
+        {
+            "JATS_journal_id": "am",
+            "JATS_journal_name": "ACS Applied Materials & Interfaces",
+            "JATS_journal_acronyms": "ACS Appl. Mater. Interfaces",
+            "JATS_expedite_non_expedite": "www.acsami.org"
+        },
+        {
+            "JATS_journal_id": "an",
+            "JATS_journal_name": "ACS Applied Nano Materials",
+            "JATS_journal_acronyms": "ACS Appl. Nano Mater.",
+            "JATS_expedite_non_expedite": "www.acsanm.org"
+        },
+        {
+            "JATS_journal_id": "ao",
+            "JATS_journal_name": "ACS Omega",
+            "JATS_journal_acronyms": "ACS Omega",
+            "JATS_expedite_non_expedite": "http://pubs.acs.org/journal/acsodf"
+        },
+        {
+            "JATS_journal_id": "ap",
+            "JATS_journal_name": "ACS Applied Polymer Materials",
+            "JATS_journal_acronyms": "ACS Appl. Polym. Mater.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acsapm"
+        },
+        {
+            "JATS_journal_id": "ar",
+            "JATS_journal_name": "Accounts of Chemical Research",
+            "JATS_journal_acronyms": "Acc. Chem. Res.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/accounts"
+        },
+        {
+            "JATS_journal_id": "as",
+            "JATS_journal_name": "ACS Agricultural Science & Technology",
+            "JATS_journal_acronyms": "ACS Agric. Sci. Technol.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acsagscitech"
+        },
+        {
+            "JATS_journal_id": "au",
+            "JATS_journal_name": "JACS Au",
+            "JATS_journal_acronyms": "JACS Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/jacsau"
+        },
+        {
+            "JATS_journal_id": "bc",
+            "JATS_journal_name": "Bioconjugate Chemistry",
+            "JATS_journal_acronyms": "Bioconjugate Chem.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/bc"
+        },
+        {
+            "JATS_journal_id": "be",
+            "JATS_journal_name": "Chem & Bio Engineering",
+            "JATS_journal_acronyms": "Chem Bio Eng.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/ChemBioEng"
+        },
+        {
+            "JATS_journal_id": "bg",
+            "JATS_journal_name": "ACS Bio & Med Chem Au",
+            "JATS_journal_acronyms": "ACS Bio Med Chem Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/biomedchemau"
+        },
+        {
+            "JATS_journal_id": "bi",
+            "JATS_journal_name": "Biochemistry",
+            "JATS_journal_acronyms": "Biochemistry",
+            "JATS_expedite_non_expedite": "pubs.acs.org/biochemistry"
+        },
+        {
+            "JATS_journal_id": "bm",
+            "JATS_journal_name": "Biomacromolecules",
+            "JATS_journal_acronyms": "Biomacromolecules",
+            "JATS_expedite_non_expedite": "pubs.acs.org/Biomac"
+        },
+        {
+            "JATS_journal_id": "cb",
+            "JATS_journal_name": "ACS Chemical Biology",
+            "JATS_journal_acronyms": "ACS Chem. Biol.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acschemicalbiology"
+        },
+        {
+            "JATS_journal_id": "cg",
+            "JATS_journal_name": "Crystal Growth & Design",
+            "JATS_journal_acronyms": "Cryst. Growth Des.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/crystal"
+        },
+        {
+            "JATS_journal_id": "ci",
+            "JATS_journal_name": "Journal of Chemical Information and Modeling",
+            "JATS_journal_acronyms": "J. Chem. Inf. Model.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/jcim"
+        },
+        {
+            "JATS_journal_id": "cm",
+            "JATS_journal_name": "Chemistry of Materials",
+            "JATS_journal_acronyms": "Chem. Mater.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/cm"
+        },
+        {
+            "JATS_journal_id": "cn",
+            "JATS_journal_name": "ACS Chemical Neuroscience",
+            "JATS_journal_acronyms": "ACS Chem. Neurosci.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/chemneuro"
+        },
+        {
+            "JATS_journal_id": "co",
+            "JATS_journal_name": "ACS Combinatorial Science",
+            "JATS_journal_acronyms": "ACS Comb. Sci.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acscombsci"
+        },
+        {
+            "JATS_journal_id": "cr",
+            "JATS_journal_name": "Chemical Reviews",
+            "JATS_journal_acronyms": "Chem. Rev.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/CR"
+        },
+        {
+            "JATS_journal_id": "cs",
+            "JATS_journal_name": "ACS Catalysis",
+            "JATS_journal_acronyms": "ACS Catal.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acscatalysis"
+        },
+        {
+            "JATS_journal_id": "ct",
+            "JATS_journal_name": "Journal of Chemical Theory and Computation",
+            "JATS_journal_acronyms": "J. Chem. Theory Comput.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/JCTC"
+        },
+        {
+            "JATS_journal_id": "ea",
+            "JATS_journal_name": "ACS ES&T Air",
+            "JATS_journal_acronyms": "ACS EST Air",
+            "JATS_expedite_non_expedite": "pubs.acs.org/estair"
+        },
+        {
+            "JATS_journal_id": "ec",
+            "JATS_journal_name": "ACS Electrochemistry",
+            "JATS_journal_acronyms": "ACS Electrochem.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/electrochem"
+        },
+        {
+            "JATS_journal_id": "ed",
+            "JATS_journal_name": "Journal of Chemical Education",
+            "JATS_journal_acronyms": "J. Chem. Educ.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/jchemeduc"
+        },
+        {
+            "JATS_journal_id": "ee",
+            "JATS_journal_name": "ACS ES&T Engineering",
+            "JATS_journal_acronyms": "ACS EST Engg.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/estengg"
+        },
+        {
+            "JATS_journal_id": "ef",
+            "JATS_journal_name": "Energy & Fuels",
+            "JATS_journal_acronyms": "Energy Fuels",
+            "JATS_expedite_non_expedite": "pubs.acs.org/EF"
+        },
+        {
+            "JATS_journal_id": "eg",
+            "JATS_journal_name": "ACS Engineering Au",
+            "JATS_journal_acronyms": "ACS Eng. Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/engineeringau"
+        },
+        {
+            "JATS_journal_id": "eh",
+            "JATS_journal_name": "Environment & Health",
+            "JATS_journal_acronyms": "Environ. Health",
+            "JATS_expedite_non_expedite": "pubs.acs.org/EnvHealth"
+        },
+        {
+            "JATS_journal_id": "el",
+            "JATS_journal_name": "ACS Applied Electronic Materials",
+            "JATS_journal_acronyms": "ACS Appl. Electron. Mater.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acsaelm"
+        },
+        {
+            "JATS_journal_id": "em",
+            "JATS_journal_name": "ACS Applied Engineering Materials",
+            "JATS_journal_acronyms": "ACS Appl. Eng. Mater.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acsaenm"
+        },
+        {
+            "JATS_journal_id": "es",
+            "JATS_journal_name": "Environmental Science & Technology",
+            "JATS_journal_acronyms": "Environ. Sci. Technol.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/est"
+        },
+        {
+            "JATS_journal_id": "ew",
+            "JATS_journal_name": "ACS ES&T Water",
+            "JATS_journal_acronyms": "ACS EST Water",
+            "JATS_expedite_non_expedite": "pubs.acs.org/estwater"
+        },
+        {
+            "JATS_journal_id": "ez",
+            "JATS_journal_name": "Environmental Science & Technology Letters",
+            "JATS_journal_acronyms": "Environ. Sci. Technol. Lett.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/journal/estlcu"
+        },
+        {
+            "JATS_journal_id": "fs",
+            "JATS_journal_name": "ACS Food Science & Technology",
+            "JATS_journal_acronyms": "ACS Food Sci. Technol.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acsfoodscitech"
+        },
+        {
+            "JATS_journal_id": "gg",
+            "JATS_journal_name": "ACS Organic & Inorganic Au",
+            "JATS_journal_acronyms": "ACS Org. Inorg. Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/orginorgau"
+        },
+        {
+            "JATS_journal_id": "hs",
+            "JATS_journal_name": "ACS Chemical Health & Safety",
+            "JATS_journal_acronyms": "ACS Chem. Health Saf.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acschas"
+        },
+        {
+            "JATS_journal_id": "ic",
+            "JATS_journal_name": "Inorganic Chemistry",
+            "JATS_journal_acronyms": "Inorg. Chem.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/IC"
+        },
+        {
+            "JATS_journal_id": "id",
+            "JATS_journal_name": "ACS Infectious Diseases",
+            "JATS_journal_acronyms": "ACS Infect. Dis.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/journal/aidcbc"
+        },
+        {
+            "JATS_journal_id": "ie",
+            "JATS_journal_name": "Industrial & Engineering Chemistry Research",
+            "JATS_journal_acronyms": "Ind. Eng. Chem. Res.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/IECR"
+        },
+        {
+            "JATS_journal_id": "im",
+            "JATS_journal_name": "Chemical & Biomedical Imaging",
+            "JATS_journal_acronyms": "Chem. Biomed. Imaging",
+            "JATS_expedite_non_expedite": "pubs.acs.org/ChemBioImaging"
+        },
+        {
+            "JATS_journal_id": "ja",
+            "JATS_journal_name": "Journal of the American Chemical Society",
+            "JATS_journal_acronyms": "J. Am. Chem. Soc.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/JACS"
+        },
+        {
+            "JATS_journal_id": "je",
+            "JATS_journal_name": "Journal of Chemical & Engineering Data",
+            "JATS_journal_acronyms": "J. Chem. Eng. Data",
+            "JATS_expedite_non_expedite": "pubs.acs.org/jced"
+        },
+        {
+            "JATS_journal_id": "jf",
+            "JATS_journal_name": "Journal of Agricultural and Food Chemistry",
+            "JATS_journal_acronyms": "J. Agric. Food Chem.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/JAFC"
+        },
+        {
+            "JATS_journal_id": "jm",
+            "JATS_journal_name": "Journal of Medicinal Chemistry",
+            "JATS_journal_acronyms": "J. Med. Chem.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/jmc"
+        },
+        {
+            "JATS_journal_id": "jo",
+            "JATS_journal_name": "The Journal of Organic Chemistry",
+            "JATS_journal_acronyms": "J. Org. Chem.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/joc"
+        },
+        {
+            "JATS_journal_id": "jp",
+            "JATS_journal_name": "The Journal of Physical Chemistry B",
+            "JATS_journal_acronyms": "J. Phys. Chem. B",
+            "JATS_expedite_non_expedite": "pubs.acs.org/JPCB"
+        },
+        {
+            "JATS_journal_id": "js",
+            "JATS_journal_name": "Journal of the American Society for Mass Spectrometry",
+            "JATS_journal_acronyms": "J. Am. Soc. Mass Spectrom.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/jasms"
+        },
+        {
+            "JATS_journal_id": "jx",
+            "JATS_journal_name": "The Journal of Physical Chemistry A",
+            "JATS_journal_acronyms": "J. Phys. Chem. A",
+            "JATS_expedite_non_expedite": "pubs.acs.org/JPCA"
+        },
+        {
+            "JATS_journal_id": "jy",
+            "JATS_journal_name": "The Journal of Physical Chemistry C",
+            "JATS_journal_acronyms": "J. Phys. Chem. C",
+            "JATS_expedite_non_expedite": "pubs.acs.org/JPCC"
+        },
+        {
+            "JATS_journal_id": "jz",
+            "JATS_journal_name": "The Journal of Physical Chemistry Letters",
+            "JATS_journal_acronyms": "J. Phys. Chem. Lett.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/JPCL"
+        },
+        {
+            "JATS_journal_id": "la",
+            "JATS_journal_name": "Langmuir",
+            "JATS_journal_acronyms": "Langmuir",
+            "JATS_expedite_non_expedite": "pubs.acs.org/Langmuir"
+        },
+        {
+            "JATS_journal_id": "lg",
+            "JATS_journal_name": "ACS Polymers Au",
+            "JATS_journal_acronyms": "ACS Polym. Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/polymerau"
+        },
+        {
+            "JATS_journal_id": "ma",
+            "JATS_journal_name": "Macromolecules",
+            "JATS_journal_acronyms": "Macromolecules",
+            "JATS_expedite_non_expedite": "pubs.acs.org/Macromolecules"
+        },
+        {
+            "JATS_journal_id": "mg",
+            "JATS_journal_name": "ACS Materials Au",
+            "JATS_journal_acronyms": "ACS Mater. Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/materialsau"
+        },
+        {
+            "JATS_journal_id": "ml",
+            "JATS_journal_name": "ACS Medicinal Chemistry Letters",
+            "JATS_journal_acronyms": "ACS Med. Chem. Lett.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acsmedchemlett"
+        },
+        {
+            "JATS_journal_id": "mp",
+            "JATS_journal_name": "Molecular Pharmaceutics",
+            "JATS_journal_acronyms": "Mol. Pharmaceutics",
+            "JATS_expedite_non_expedite": "pubs.acs.org/molecularpharmaceutics"
+        },
+        {
+            "JATS_journal_id": "mr",
+            "JATS_journal_name": "Accounts of Materials Research",
+            "JATS_journal_acronyms": "Acc. Mater. Res.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/amrcda"
+        },
+        {
+            "JATS_journal_id": "mt",
+            "JATS_journal_name": "ACS Applied Bio Materials",
+            "JATS_journal_acronyms": "ACS Appl. Bio Mater.",
+            "JATS_expedite_non_expedite": "www.acsabm.org"
+        },
+        {
+            "JATS_journal_id": "mz",
+            "JATS_journal_name": "ACS Macro Letters",
+            "JATS_journal_acronyms": "ACS Macro Lett.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/macroletters"
+        },
+        {
+            "JATS_journal_id": "ng",
+            "JATS_journal_name": "ACS Nanoscience Au",
+            "JATS_journal_acronyms": "ACS Nanosci. Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/nanoau"
+        },
+        {
+            "JATS_journal_id": "nl",
+            "JATS_journal_name": "Nano Letters",
+            "JATS_journal_acronyms": "Nano Lett.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/NanoLett"
+        },
+        {
+            "JATS_journal_id": "nm",
+            "JATS_journal_name": "ACS Nano Medicine",
+            "JATS_journal_acronyms": "ACS Nano Med.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/ACSNanoMed"
+        },
+        {
+            "JATS_journal_id": "nn",
+            "JATS_journal_name": "ACS Nano",
+            "JATS_journal_acronyms": "ACS Nano",
+            "JATS_expedite_non_expedite": "www.acsnano.org"
+        },
+        {
+            "JATS_journal_id": "np",
+            "JATS_journal_name": "Journal of Natural Products",
+            "JATS_journal_acronyms": "J. Nat. Prod.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/jnp"
+        },
+        {
+            "JATS_journal_id": "ns",
+            "JATS_journal_name": "ACS Nutrition Science",
+            "JATS_journal_acronyms": "ACS Nutr. Sci.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/ACSNutritionSci"
+        },
+        {
+            "JATS_journal_id": "nz",
+            "JATS_journal_name": "ACS Energy Letters",
+            "JATS_journal_acronyms": "ACS Energy Lett.",
+            "JATS_expedite_non_expedite": "http://pubs.acs.org/journal/aelccp"
+        },
+        {
+            "JATS_journal_id": "oc",
+            "JATS_journal_name": "ACS Central Science",
+            "JATS_journal_acronyms": "ACS Cent. Sci.",
+            "JATS_expedite_non_expedite": "http://pubs.acs.org/journal/acscii"
+        },
+        {
+            "JATS_journal_id": "ol",
+            "JATS_journal_name": "Organic Letters",
+            "JATS_journal_acronyms": "Org. Lett.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/OrgLett"
+        },
+        {
+            "JATS_journal_id": "om",
+            "JATS_journal_name": "Organometallics",
+            "JATS_journal_acronyms": "Organometallics",
+            "JATS_expedite_non_expedite": "pubs.acs.org/Organometallics"
+        },
+        {
+            "JATS_journal_id": "op",
+            "JATS_journal_name": "Organic Process Research & Development",
+            "JATS_journal_acronyms": "Org. Process Res. Dev.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/OPRD"
+        },
+        {
+            "JATS_journal_id": "ot",
+            "JATS_journal_name": "ACS Applied Optical Materials",
+            "JATS_journal_acronyms": "ACS Appl. Opt. Mater.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acsaom"
+        },
+        {
+            "JATS_journal_id": "pc",
+            "JATS_journal_name": "Precision Chemistry",
+            "JATS_journal_acronyms": "Precis. Chem.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/PrecisionChem"
+        },
+        {
+            "JATS_journal_id": "pg",
+            "JATS_journal_name": "ACS Physical Chemistry Au",
+            "JATS_journal_acronyms": "ACS Phys. Chem Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/physchemau"
+        },
+        {
+            "JATS_journal_id": "ph",
+            "JATS_journal_name": "ACS Photonics",
+            "JATS_journal_acronyms": "ACS Photonics",
+            "JATS_expedite_non_expedite": "pubs.acs.org/journal/apchd5"
+        },
+        {
+            "JATS_journal_id": "po",
+            "JATS_journal_name": "Photon Science",
+            "JATS_journal_acronyms": "Photon Sci.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/photonsci"
+        },
+        {
+            "JATS_journal_id": "pr",
+            "JATS_journal_name": "Journal of Proteome Research",
+            "JATS_journal_acronyms": "J. Proteome Res.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/jpr"
+        },
+        {
+            "JATS_journal_id": "ps",
+            "JATS_journal_name": "Polymer Science & Technology",
+            "JATS_journal_acronyms": "Polym. Sci. Technol.",
+            "JATS_expedite_non_expedite": "https://pubs.acs.org/PolySciTech"
+        },
+        {
+            "JATS_journal_id": "pt",
+            "JATS_journal_name": "ACS Pharmacology & Translational Science",
+            "JATS_journal_acronyms": "ACS Pharmacol. Transl. Sci.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/ptsci"
+        },
+        {
+            "JATS_journal_id": "rm",
+            "JATS_journal_name": "ACS Sustainable Resource Management",
+            "JATS_journal_acronyms": "ACS Sustainable Resour. Manage.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acssrm"
+        },
+        {
+            "JATS_journal_id": "sb",
+            "JATS_journal_name": "ACS Synthetic Biology",
+            "JATS_journal_acronyms": "ACS Synth. Biol.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/synthbio"
+        },
+        {
+            "JATS_journal_id": "sc",
+            "JATS_journal_name": "ACS Sustainable Chemistry & Engineering",
+            "JATS_journal_acronyms": "ACS Sustainable Chem. Eng.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/journal/ascecg"
+        },
+        {
+            "JATS_journal_id": "se",
+            "JATS_journal_name": "ACS Sensors",
+            "JATS_journal_acronyms": "ACS Sens.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/acssensors"
+        },
+        {
+            "JATS_journal_id": "sp",
+            "JATS_journal_name": "ACS Earth and Space Chemistry",
+            "JATS_journal_acronyms": "ACS Earth Space Chem.",
+            "JATS_expedite_non_expedite": "http://pubs.acs.org/journal/aesccq"
+        },
+        {
+            "JATS_journal_id": "tg",
+            "JATS_journal_name": "ACS Measurement Science Au",
+            "JATS_journal_acronyms": "ACS Meas. Sci. Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/measureau"
+        },
+        {
+            "JATS_journal_id": "tx",
+            "JATS_journal_name": "Chemical Research in Toxicology",
+            "JATS_journal_acronyms": "Chem. Res. Toxicol.",
+            "JATS_expedite_non_expedite": "pubs.acs.org/crt"
+        },
+        {
+            "JATS_journal_id": "tz",
+            "JATS_journal_name": "ACS Materials Letters",
+            "JATS_journal_acronyms": "ACS Materials Lett.",
+            "JATS_expedite_non_expedite": "www.acsmaterialsletters.org"
+        },
+        {
+            "JATS_journal_id": "vg",
+            "JATS_journal_name": "ACS Environmental Au",
+            "JATS_journal_acronyms": "ACS Environ. Au",
+            "JATS_expedite_non_expedite": "pubs.acs.org/environau"
+        }
+    ]
+}

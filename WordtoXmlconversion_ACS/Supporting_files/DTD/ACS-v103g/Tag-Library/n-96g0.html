@@ -1,0 +1,115 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: ToC Category</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;toc-category&gt;</h1>
+         <h1 class="elementname">ToC Category</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The category under which the document is listed in a Table of Contents or an Index.
+            This
+            element is used to organize issues or indices into sequences of related documents.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para"> In some journals, such as <em>Langmuir</em>, the <a href="n-96g0.html"><span class="elementtag">&lt;toc-category&gt;</span></a> is the same as manuscript type (the <a href="n-n6h0.html"><span class="attrtag">msc-type</span></a> attribute on the <a href="n-vcu0.html"><span class="elementtag">&lt;document-id&gt;</span></a> element) or can be derived from the manuscript type plus the
+            manuscript subtype (the <a href="n-qnh0.html"><span class="attrtag">msc-subtype</span></a> attribute on the
+            <a href="n-vcu0.html"><span class="elementtag">&lt;document-id&gt;</span></a> element). The journal <em>ES&amp;T</em> uses categories such as "Technology" and
+            "Policy". News articles are typically assigned to categories such as "Science"
+            and "Technology". Some A-pages are organized into "departments", which are also
+            captured as <a href="n-96g0.html"><span class="elementtag">&lt;toc-category&gt;</span></a>s in the XML. </p>
+         <p class="para">Note: Table of Contents categories for special issues may not be the same as the regular
+            issue
+            ToC categories.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT toc-category (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-jz20.html"><span class="elementtag">&lt;article-stub&gt;</span></a> <a href="n-jz20.html"><span class="elementname">Article Stub</span></a>; <a href="n-pkt0.html"><span class="elementtag">&lt;processing-meta&gt;</span></a> <a href="n-pkt0.html"><span class="elementname">Processing Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Examples</h2>
+         <div class="taggedex">
+            <h3 class="header">Example 1</h3>
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;...
+&lt;/document-meta&gt;
+&lt;processing-meta&gt;
+&lt;document-id id-system="old-9"&gt;BM0500042&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+<strong><span class="focus">&lt;toc-category&gt;Articles&lt;/toc-category&gt;</span></strong>
+&lt;production-flags peer-reviewed="peer-reviewed" print-web="print-web" si-avail="yes"/&gt;
+&lt;funding-info&gt;
+&lt;funding-source&gt;NIH&lt;/funding-source&gt;
+&lt;pi&gt;Nori Yamaguchi&lt;/pi&gt;
+&lt;contract-num&gt;5-P20-RR15588&lt;/contract-num&gt;
+&lt;/funding-info&gt;
+&lt;funding-info&gt;
+&lt;funding-source&gt;NIH&lt;/funding-source&gt;
+&lt;pi&gt;&lt;/pi&gt;
+&lt;contract-num&gt;1-R01-EB003172-01&lt;/contract-num&gt;
+&lt;/funding-info&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+...
+</pre>
+         </div>
+         <div class="taggedex">
+            <h3 class="header">Example 2</h3>
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;cm&lt;/journal-id&gt;
+&lt;abbrev-journal-title&gt;Chem. Matter.&lt;/abbrev-journal-title&gt;... &lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;document-title&gt;Hybrid Organic-Inorganic Polymer: A New Approach for the 
+Development of Decoupled Polymer Electrolytes&lt;/document-title&gt;... &lt;/document-meta&gt;
+&lt;processing-meta  msc-type="c" msc-priority="2"&gt;
+&lt;document-id id-system="old-9"&gt;CM051003J&lt;/document-id&gt;
+<strong><span class="focus">&lt;toc-category&gt;Communications&lt;/toc-category&gt;</span></strong>
+&lt;toc-topic&gt;Polymeric Materials&lt;/toc-topic&gt;
+&lt;toc-topic&gt;Inorganic/Organic Networks&lt;/toc-topic&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

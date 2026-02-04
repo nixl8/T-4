@@ -1,0 +1,228 @@
+#
+# _crossref_config.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package _crossref_config;
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+# NOTE: e.g. 	XPATH_TYPES['Parties'] = "\lnb-prec:precedent\*\lnb-prec:title\*" NOTE: The slashes are the wrong way
+#				XREF_TYPES['Parties'] = "clause"  or para
+global PARENT_XPATH_TYPES[];
+global XPATH_TYPES[];
+global XREF_TYPES[];
+global GLOBAL_VARS[];
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function populate_params_arrays(){};
+function load_config_file(){};
+function read_config_file(){};
+function init(){};
+function populate_global_vars_array(){};
+
+
+# ---------------------------------------------------------------------
+# Function: populate_params_arrays
+#
+# Description:
+#	Reads the config file and populates the crossref arrays
+#	
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function populate_params_arrays()
+{
+	local menu_list_arr[], k;
+
+	oid_find_children(oid_null(), menu_list_arr, "crossref");
+
+	for (k in menu_list_arr)
+	{
+		local name_attr = oid_attr(menu_list_arr[k], "name");
+		# If we have a name attribute then carry on.
+		if (name_attr)
+		{
+			PARENT_XPATH_TYPES[ name_attr ] = trim(oid_attr(menu_list_arr[k], "parent_xpath"));
+			XPATH_TYPES[ name_attr ] = trim(oid_attr(menu_list_arr[k], "xpath"));
+			XREF_TYPES[ name_attr ] = oid_attr(menu_list_arr[k], "xreftype");
+		}
+	}
+
+}
+
+# ---------------------------------------------------------------------
+# Function: populate_global_vars_array
+#
+# Description:
+#	Populates the GLOBAL arrays
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function populate_global_vars_array()
+{
+	local arr[], k;
+	
+	
+	# Find the <global_variables> tag  	
+	oid_find_children(oid_null(), arr, "global_variables", 0x01);
+
+	if (oid_valid(arr[1]))
+	{
+		# Look for all <variable> tags
+		local var_oid_arr[];
+		oid_find_children(arr[1], var_oid_arr, "variable");
+
+		for (k in var_oid_arr)
+		{
+		   	# Retrieve variable name
+		   	local var_name = oid_attr(var_oid_arr[k], "name"); 
+			if (var_name != "") 
+			{
+				# Retrieve variable value
+				local var_value = trim(oid_content(var_oid_arr[k]));
+				GLOBAL_VARS[var_name] = var_value;
+			}
+		}
+	}
+	
+}
+
+
+# ---------------------------------------------------------------------
+# Function: load_config_file
+#
+# Description:
+#	Loads the configuration file
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function load_config_file( filename )
+{
+	# open doc
+	local doc = current_doc();
+	local config_doc=doc_open($filename, 0x001);
+	if(!config_doc) { return 0; }
+	
+	current_doc(config_doc);
+
+	# process config file contents
+	populate_params_arrays();
+	populate_global_vars_array();
+	
+	# clean up
+	doc_close(config_doc);
+	current_doc(doc);
+	
+
+	return 1;
+}
+
+ 
+# ---------------------------------------------------------------------
+# Function: read_config_file
+#
+# Description:
+#	Reads the configuration file
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function read_config_file()
+{
+		
+	local filename=find_file_in_path("crossref_config.xml", "e", dirname(package_file()))
+	
+	if( !filename || !load_config_file( "$filename" ) )
+	{
+		local msg="Error reading information from configuration file: $filename. "
+		msg .= "Expect errors running the custom application!";
+		msg .= "\n\nPlease contact your system administrator.";
+		beep; response($msg);
+	}
+	  	
+	return;
+}
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	The main entry point for the Config functions
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+# "Main" function
+function init()
+{
+	# Initialise Java if not already done so as the Global Configuration runs first.
+	# There are more than 1 DocType passing through here (M80) as compared to previous maint releases
+	# and every pass resets the global variable types.
+	if(java_init())
+	{
+		crossref_utils::javaObj = java_constructor( 'com.lexusnexus.utils.generateUUID' );
+		if(crossref_utils::javaObj < 1)
+		{
+			response("Error: Java_constructor could not be initialised!")
+			return 0
+		}
+	}
+	else
+	{
+		crossref_utils::debug("Message: Java_constructor already initialised.")
+		return 0;
+	}
+	
+	# load array from file
+	read_config_file();
+}
+
+init();
+

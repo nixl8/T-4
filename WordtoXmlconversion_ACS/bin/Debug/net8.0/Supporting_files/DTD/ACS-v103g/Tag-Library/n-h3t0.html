@@ -1,0 +1,84 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Processing Relationships</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;processing-relationships&gt;</h1>
+         <h1 class="elementname">Processing Relationships</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Relationships among documents relating to processing and publishing policy. It is
+            likely that
+            many of the relationships described here, for the purposes of internal processing,
+            will also be
+            tagged as <a href="n-eyt0.html"><span class="elementtag">&lt;related-document&gt;</span></a>s for display to the
+            reader. The relationships between the members of a Living Document set are not represented
+            here.
+            </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT processing-relationships
+(processing-relationship+) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">
+               <a href="n-c3t0.html"><span class="elementname">Processing Relationship</span></a> <a href="n-c3t0.html"><span class="elementtag">&lt;processing-relationship&gt;</span></a>, one or more</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-jz20.html"><span class="elementtag">&lt;article-stub&gt;</span></a> <a href="n-jz20.html"><span class="elementname">Article Stub</span></a>; <a href="n-pkt0.html"><span class="elementtag">&lt;processing-meta&gt;</span></a> <a href="n-pkt0.html"><span class="elementname">Processing Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;document-title&gt;Controversial Editorial&lt;/document-title&gt;
+&lt;history&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;9&lt;/day&gt;&lt;month&gt;9&lt;/month&gt;&lt;year&gt;2005&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta&gt;
+<strong><span class="focus">&lt;processing-relationships&gt;
+&lt;processing-relationship processing-relationship-type="same-issue"
+href="10.1021/xx0001222"/&gt;
+&lt;/processing-relationships&gt;</span></strong>
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">journal-processing.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

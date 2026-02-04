@@ -1,0 +1,32 @@
+﻿ACP Elsiver xml conversion
+[01Aug24][1.0.0.0]
+-Release note update
+[01Aug24][1.0.0.1]
+SNo.78 -Whole reference section not structured (Label update as per manuscript) -EJPB-114429
+SNo. 68 -Greek symbols missing (symbol font to unknow char) -EPJ-113328
+Bug fixing in Author tag
+SNo. 84 - Remove single affiliation ID is present in all the author -BCP-116446
+SNo. 86 - List2 issue(content delete) -BCP-116446
+[01Aug24]Senthamizh
+SNo. 80		Corresponding * and affiliation label reversed in the author group
+SNo. 79		Para is incorrectly captured in title tag e.g., on black particles densely adhere to th
+[02Aug24][1.0.0.2] - Senthamizh
+SNo. 108	comma in between author names not deleted
+SNo. 110	email ID was tagged correctly, but duplicate email ID present in corresponding field
+SNo. 115	The para "The introduction of h-BN particles leads to a substa" incorrectly captured in the section heading
+[05Aug24][1.0.0.6]- Jayaseelan
+Bug fixing in Unknown Tag class attribute
+SNo. 113 - All references are not structured - JOLT-111564
+SNo. 116 - List lable pattern update -- JOLT-111564
+
+[06Aug24][1.0.0.7]- Jayaseelan
+Bug fixing for section title content delete -JMADE_113149
+
+[06Aug24][1.0.0.8]- Jayaseelan
+Bug fixing Mathtype equation 
+Enhancement - unknown para update in asml html
+Bug fixing correspondance author * 
+Test
+
+
+

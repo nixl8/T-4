@@ -1,0 +1,78 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Attribute: Manuscript Number ID System</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="attrtag">id-system</h1>
+         <h1 class="attrname">Manuscript Number ID System</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">An indicator of which of the document identifier systems the ID was assigned under.
+            Values
+            name: 
+            <ul class="bullist">
+               <li>the previous ID system of 9-digit manuscript numbers as "old-9";</li>
+               <li>the newer system of 14-digit manuscript identifiers as "new-14";</li>
+               <li>backfile IDs, for documents on the web, that were created before the 9-digit system
+                  was
+                  implemented; and</li>
+               <li>the "tracking names" used for Web-only documents (that are typically based on the
+                  subject, date, author, type of subject, or type of article) as "tracking".</li>
+            </ul>
+            </p>
+      </div>
+      <div class="attrvalueinfo">
+         <h2 class="header">Attribute Values</h2>
+         <div class="attrvalues">
+            <h4 class="header"><span class="headerlabel">In Element</span></h4>
+            <h5 class="heading"><a href="n-vcu0.html"><span class="elementtag">&lt;document-id&gt;</span></a> <a href="n-vcu0.html"><span class="elementname">Document Identifier</span></a></h5>
+            <table class="attrtable">
+               <tr>
+                  <th class="attrvalue">Value</th>
+                  <th class="attrmeaning">Meaning</th>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">backfile</td>
+                  <td class="attrmeaning">Document identifier from an ACS publishing system before the 9-digit tracking number
+                     system
+                     was used, for example, "bi00885a001"</td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">new-14</td>
+                  <td class="attrmeaning">14-digit manuscript identifier, for the new ACS document tracking system (2005 and
+                     after),
+                     for example, "CT-2006-00084P"</td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">old-9</td>
+                  <td class="attrmeaning">9-digit manuscript number from previous document tracking system, for example,
+                     "bm050566l"</td>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">tracking</td>
+                  <td class="attrmeaning">Some A-page feature material and web-only documents use "tracking names" as
+                     identifiers. Tracking names are based on the assignment date (mmddyy), story type
+                     (a code such as
+                     "N"), initials of the assigned author, and document subject matter, for example,
+                     "021506 N BB tiny MFC" and "030106 N JP hypoxia".</td>
+               </tr>
+               <tr>
+                  <td class="attrrestrict" colspan="2"><b>Restriction: </b>This attribute must be specified if the element is used.</td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

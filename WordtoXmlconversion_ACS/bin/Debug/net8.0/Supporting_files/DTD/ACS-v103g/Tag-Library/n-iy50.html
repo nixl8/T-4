@@ -1,0 +1,226 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Contributor</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;contrib&gt;</h1>
+         <h1 class="elementname">Contributor</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Wrapper element to contain the information about a single contributor, for example,
+            an author
+            or editor. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">When the value of the <a href="n-q5d0.html"><span class="attrtag">corresponding</span></a> attribute
+            is "<tt>yes</tt>" an automatically generated * is displayed on the issue TOC next to the name
+            of this contributor. Additional tagging (empty <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a> targeting labeled <a href="n-4u80.html"><span class="elementtag">&lt;corresp&gt;</span></a> or <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a> targeting this <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> containing * character) is required for * to display in PDF and other formats of
+            the document</p>
+         <p class="para">Use <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a> within <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> to point to the affiliation <a href="n-7d20.html"><span class="elementtag">&lt;aff&gt;</span></a>, the corresponding information <a href="n-4u80.html"><span class="elementtag">&lt;corresp&gt;</span></a>, and any author notes in the metadata or back.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Validations ensure that at least one <span class="elementtag">&lt;contrib&gt;</span> is present, that at least one <span class="elementtag">&lt;contrib&gt;</span> has attribute <a href="n-q5d0.html"><span class="attrtag">corresponding</span></a> set to a value of "<tt>yes</tt>", that <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a> within <span class="elementtag">&lt;contrib&gt;</span> contains one <a href="n-9vf0.html"><span class="elementtag">&lt;surname&gt;</span></a>, zero or one <a href="n-y6w0.html"><span class="elementtag">&lt;given-names&gt;</span></a>, and zero or one <a href="n-p8f0.html"><span class="elementtag">&lt;suffix&gt;</span></a> only, that order within name is <a href="n-y6w0.html"><span class="elementtag">&lt;given-names&gt;</span></a>, <a href="n-9vf0.html"><span class="elementtag">&lt;surname&gt;</span></a>, <a href="n-p8f0.html"><span class="elementtag">&lt;suffix&gt;</span></a>, and that <a href="n-9vf0.html"><span class="elementtag">&lt;surname&gt;</span></a> and <a href="n-y6w0.html"><span class="elementtag">&lt;given-names&gt;</span></a> do not contain leading or trailing whitespace or any comma or semicolon. </p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Name container</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">
+            Comma and space is generated after each <span class="elementtag">&lt;contrib&gt;</span> in <a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a> except the last <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> (unless there are only two <span class="elementtag">&lt;contrib&gt;</span> elements, in which case the comma is not generated) and "and" followed by space is
+            generated before the last <span class="elementtag">&lt;contrib&gt;</span> in <a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a>. Comma and space is generated before <a href="n-p9t0.html"><span class="elementtag">&lt;role&gt;</span></a> (after <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a> when <a href="n-p9t0.html"><span class="elementtag">&lt;role&gt;</span></a> is present. Comma (in superscript position) is generated between <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a> elements within <span class="elementtag">&lt;contrib&gt;</span> when more than one <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a> element is present in one <span class="elementtag">&lt;contrib&gt;</span> element. See <a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a> for example of generated text.</p>
+         <br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-x360.html"><span class="attrtag">active</span></a> <a href="n-x360.html"><span class="attrname">Contributor Active/Retired</span></a></h5>
+         <h5 class="header"><a href="n-p860.html"><span class="attrtag">aff-type</span></a> <a href="n-p860.html"><span class="attrname">Affiliation Type</span></a></h5>
+         <h5 class="header"><a href="n-sn60.html"><span class="attrtag">auto-punctuate</span></a> <a href="n-sn60.html"><span class="attrname">Automatic Punctuation</span></a></h5>
+         <h5 class="header"><a href="n-n3d0.html"><span class="attrtag">contrib-type</span></a> <a href="n-n3d0.html"><span class="attrname">Contributor Type</span></a></h5>
+         <h5 class="header"><a href="n-q5d0.html"><span class="attrtag">corresponding</span></a> <a href="n-q5d0.html"><span class="attrname">Corresponding</span></a></h5>
+         <h5 class="header"><a href="n-ntd0.html"><span class="attrtag">deceased</span></a> <a href="n-ntd0.html"><span class="attrname">Deceased Flag</span></a></h5>
+         <h5 class="header"><a href="n-b8r0.html"><span class="attrtag">href</span></a> <a href="n-b8r0.html"><span class="attrname">Href (Linking Mechanism)</span></a></h5>
+         <h5 class="header"><a href="n-zur0.html"><span class="attrtag">id</span></a> <a href="n-zur0.html"><span class="attrname">Unique Identifier</span></a></h5>
+         <h5 class="header"><a href="n-p7h0.html"><span class="attrtag">membership</span></a> <a href="n-p7h0.html"><span class="attrname">Contributor Membership</span></a></h5>
+         <h5 class="header"><a href="n-rri0.html"><span class="attrtag">principle</span></a> <a href="n-rri0.html"><span class="attrname">Principle</span></a></h5>
+         <h5 class="header"><a href="n-8wy0.html"><span class="attrtag">rid</span></a> <a href="n-8wy0.html"><span class="attrname">Reference ID</span></a></h5>
+         <h5 class="header"><a href="n-svy0.html"><span class="attrtag">role</span></a> <a href="n-svy0.html"><span class="attrname">Contributor Role</span></a></h5>
+         <h5 class="header"><a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> <a href="n-k9y0.html"><span class="attrname">Suppress in Print Flag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT contrib ((%name.class;)*, (%contrib-info.class;)*,
+contrib-meta? ) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-qw50.html"><span class="elementname">Collaborative (Group) Author</span></a> <a href="n-qw50.html"><span class="elementtag">&lt;collab&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-yk40.html"><span class="elementname">Name of Person (Structured)</span></a> <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-en20.html"><span class="elementname">Address/Contact Information</span></a> <a href="n-en20.html"><span class="elementtag">&lt;address&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-7d20.html"><span class="elementname">Affiliation</span></a> <a href="n-7d20.html"><span class="elementtag">&lt;aff&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-qdc0.html"><span class="elementname">Biography</span></a> <a href="n-qdc0.html"><span class="elementtag">&lt;bio&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-p9t0.html"><span class="elementname">Role or Function Title of Contributor</span></a> <a href="n-p9t0.html"><span class="elementtag">&lt;role&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-pdu0.html"><span class="elementname">Email Address</span></a> <a href="n-pdu0.html"><span class="elementtag">&lt;email&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ekw0.html"><span class="elementname">External Link</span></a> <a href="n-ekw0.html"><span class="elementtag">&lt;ext-link&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-m640.html"><span class="elementname">On Behalf Of</span></a> <a href="n-m640.html"><span class="elementtag">&lt;on-behalf-of&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-kmg0.html"><span class="elementname">URI</span></a> <a href="n-kmg0.html"><span class="elementtag">&lt;uri&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-7mn0.html"><span class="elementname">X(cross) Reference</span></a> <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+                  <li>Followed by:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-a280.html"><span class="elementname">Contributor Metadata</span></a> <a href="n-a280.html"><span class="elementtag">&lt;contrib-meta&gt;</span></a>, zero or one
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a> <a href="n-ab50.html"><span class="elementname">Contributor Group</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ar&lt;/journal-id&gt;
+&lt;journal-title&gt;Accounts of Chemical Research&lt;/journal-title&gt;
+&lt;abbrev-journal-title&gt;Acc. Chem. Res.&lt;/abbrev-journal-title&gt;
+&lt;issn issn-type="print"&gt;0001-4842&lt;/issn&gt;
+&lt;issn issn-type="electronic"&gt;1520-4898&lt;/issn&gt;
+&lt;coden&gt;achre4&lt;/coden&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;American Chemical Society&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;journal-uri href="pubs.acs.org/accounts"&gt;pubs.acs.org/accounts&lt;/journal-uri&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.accounts.5b00214&lt;/doi&gt;
+&lt;document-title&gt;Rheological Characterization of Polysaccharide-Poly(ethylene
+glycol) Star Copolymer Hydrogels&lt;/document-title&gt;
+&lt;contrib-group&gt;
+<strong><span class="focus">&lt;contrib contrib-type="author" corresponding="yes" id="ath1"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Victor N.&lt;/given-names&gt;
+&lt;surname&gt;Morozov&lt;/surname&gt;
+&lt;/name&gt;
+&lt;xref rid="cor1"&gt;&lt;/xref&gt;&lt;xref rid="aff1"&gt;&lt;/xref&gt;&lt;xref rid="aff2"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;</span></strong>
+
+<strong><span class="focus">&lt;contrib contrib-type="author" corresponding="yes" id="ath2"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Igor L.&lt;/given-names&gt;
+&lt;surname&gt;Kanev&lt;/surname&gt;
+&lt;/name&gt;
+&lt;xref rid="cor2"&gt;&lt;/xref&gt;&lt;xref rid="aff1"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;</span></strong>
+
+&lt;aff id="aff1"&gt;&lt;label&gt;&amp;#x2020;&lt;/label&gt;
+&lt;organization&gt;&lt;department&gt;Institut fu&amp;#x308;r Physik&lt;/department&gt;, 
+&lt;institution&gt;Martin-Luther University Halle-Wittenberg&lt;/institution&gt;
+&lt;/organization&gt;, &lt;street-address&gt;Von-Danckelmann-Platz 3&lt;/street-address&gt;
+&lt;postal-code&gt;06120&lt;/postal-code&gt; &lt;city&gt;Halle&lt;/city&gt;, &lt;country&gt;Germany&lt;/country&gt;
+&lt;/aff&gt;
+
+&lt;aff id="aff2"&gt;&lt;label&gt;&amp;#x2021;&lt;/label&gt;
+&lt;organization&gt;
+&lt;department&gt;National Center for Biodefense and Infectious Diseases&lt;/department&gt;, 
+&lt;institution&gt;George Mason University&lt;/institution&gt;&lt;/organization&gt;,  
+&lt;city&gt;Manassas&lt;/city&gt;, &lt;state-csu&gt;Virginia&lt;/state-csu&gt; &lt;postal-code&gt;20110&lt;/postal-code&gt;, &lt;country&gt;United States&lt;/country&gt;
+&lt;/aff&gt;
+&lt;/contrib-group&gt;
+
+&lt;author-notes&gt;
+&lt;corresp id="cor1"&gt;&lt;label&gt;*&lt;/label&gt;
+Tel: &lt;phone&gt;7-496-773-0623&lt;/phone&gt;. Fax: &lt;fax&gt;7-496-733-0553&lt;/fax&gt;. 
+E-mail: &lt;email&gt;vmorozov@gmu.edu&lt;/email&gt;.
+&lt;/corresp&gt;
+&lt;corresp id="cor2"&gt;&lt;label&gt;*&lt;/label&gt;
+Tel: &lt;phone&gt;614-447-3600&lt;/phone&gt;. Fax: &lt;fax&gt;614-447-3902&lt;/fax&gt;. 
+E-mail: &lt;email&gt;author@institution.com&lt;/email&gt;.
+&lt;/corresp&gt;
+&lt;/author-notes&gt;
+...
+&lt;history&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;27&lt;/day&gt;&lt;month&gt;06&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;date date-type="accepted"&gt;&lt;day&gt;29&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;date date-type="rev-recd"&gt;&lt;day&gt;23&lt;/day&gt;&lt;month&gt;09&lt;/month&gt;&lt;year&gt;2015&lt;/year&gt;&lt;/date&gt;
+&lt;/history&gt;
+&lt;abstract-group&gt;...&lt;/abstract-group&gt;
+&lt;si-group&gt;...&lt;/si-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;ar5b00214&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;ar-2015-002149&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo" 
+href="ar-2015-002149_0009.eps"&gt;&lt;/meta-page-graphic&gt; 
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

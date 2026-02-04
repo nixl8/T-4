@@ -1,0 +1,363 @@
+<!-- ============================================================= -->
+<!--  MODULE:    OASIS XML TABLE SETUP MODULE                      -->
+<!--  VERSION:   1.02                                              -->
+<!--  DATE:      October 2006                                      -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite OASIS XML Table Setup Module v1.03 20100329//EN"
+     Delivered as file "oasis-tablesetup.ent"                      -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Provides the organization for using the           -->
+<!--             OASIS Open exchange CALS table model (XML         -->
+<!--             version)                                          -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Overrides to standard parameter entities used  -->
+<!--                in the OASIS-Open exchange CALS table model    -->
+<!--             2) Call to OASIS-Open table exchange model (XML)  -->
+<!--                (XML version)                                  -->
+<!--                                                               -->
+<!-- MODULES REQUIRED:                                             -->
+<!--             1) %exchange.ent;      OASIS exchange table model -->
+<!--                                      (XML version)            -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+                                          (BTU) v1.02 (2006-10-31)
+4.  Added "straddle-head" value to "row-type" attribute on 
+    <table-row>
+3.  Updated version number, date, and formal public identifier 
+    for module
+
+     =============================================================
+
+                                                 v1.01 (2006-08-01)
+2.  Added the following attributes to <row> element
+    - id
+    - row-type
+1.  Updated version number, date, and formal public identifier 
+    for module
+                                                                   -->
+                         
+                         
+<!-- ============================================================= -->
+<!--                    SET UP FOR THE PUBLIC TABLE MODULE         -->
+<!-- ============================================================= -->
+
+
+<!--                    OVER-RIDES FOR STANDARD PARAMETER ENTITIES -->
+<!--                    In order to use the OASIS-OPEN (CALS)
+                        Exchange table model, various Parameter 
+                        ENTITY declarations are required.  Brief 
+                        descriptions of the Parameter Entities in 
+                        the exchange table model that this module 
+                        will over-ride are given below: 
+                        (adapted from the Exchange module itself)
+
+     ENTITY NAME        WHERE USED       WHAT IT IS
+
+     %yesorno           In ATTLIST of:   An attribute declared 
+                        almost all       value for a "boolean" 
+                        table elements   attribute
+
+     %titles            In content of:    The "title" part of the 
+                        table element     table model has been set 
+                                          to the empty string,  
+                                          since the title is in the 
+                                          Table Wrapper element 
+
+     %tbl.table-titles.mdl 
+                        In content of:    The model group for the 
+                        table elements    "title" part of the  
+                                          content model for table 
+                                          element
+
+     %paracon           In content of:    The "text" (logical 
+                        <entry>           content) of the model for 
+                                          <entry>
+
+     %tbl.table.att     In ATTLIST of:    Additional attributes on 
+                        table element     the table element 
+                        
+     %tbl.entry.att     In ATTLIST of:    Additional attributes on 
+                        <entry>           the <entry> element      -->
+                         
+                         
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ELEMENT NAMES       -->
+<!-- ============================================================= -->
+
+
+<!--                    TABLE ELEMENT NAME                         -->
+<!ENTITY % tbl.table.name
+                        "table"                                >
+                         
+                         
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITY FOR ATTRIBUTES            -->
+<!-- ============================================================= -->
+
+
+<!--                    SPACING AND PADDING                        -->
+<!--                    Provides capability to adjust spacing 
+                        between rows & columns, and padding of 
+                        content with cell's borders               
+             spacing-after
+						Indicates that additional space should occur 
+						between this and the following column or row.
+						
+             padding
+						Indicates that additional space should occur 
+						within the specified cell or range of cells, 
+						between the cell's edge/border and the cell's 
+						contents.  A consumer-specifiic default 
+						usually applies for readability if this is 
+						not set.
+
+                        Both values above are expressed 
+						using the standard sizing convention syntax 
+						for the CSS ‘width’ property, allowing fixed, 
+						relative, or percentage values using qualifiers 
+						as follows:
+								Fixed:  in, cm, mm, pt, pc
+								Relative:  em, ex  
+								Default/preferred:  if no qualifier supplied, 
+										pt is assumed.
+								NOTE:  px (pixel) is not supported -->
+<!ENTITY % tbl.spacing.atts  
+                "spacing-after      CDATA       #IMPLIED "           > 
+<!ENTITY % tbl.padding.atts  
+                "padding            CDATA       #IMPLIED "           > 
+
+<!--         row-type   Indicates the type of row present.
+                        For cells spanning multiple rows, the 
+                        top-most row is the effective row.         -->
+<!ENTITY % row.type.att
+                "row-type       CDATA           #IMPLIED"            >
+
+<!--         col-type   Indicates the type of column present.
+                        For cells spanning multiple columns, the 
+                        left-most column is the effective column.  -->
+<!ENTITY % col.type.att     
+                "col-type       CDATA           #IMPLIED"            >
+
+<!--                    YES OR NO                                  -->
+<!--                    The boolean value, "0" to indicate "no", 
+                        any other number, usually "1", to indicate
+                        "yes"                                      -->
+
+<!ENTITY % yesorno      "NMTOKEN"                                    > 
+
+<!--                    HORIZONTAL ALIGNMENT ATTRIBUTES       -->
+<!--                    Additional attributes to control horizontal 
+						 alignment.
+             indent-left
+						 Indicates an additional offset from the left 
+						 for content within a table cell or column.  
+						 This offset is in addition to any normal content 
+						 boundary padding.  The value is expressed 
+						 using the standard sizing convention syntax 
+						 for the CSS ‘width’ property, allowing fixed, 
+						 relative, or percentage values using qualifiers 
+						 as follows:
+								Fixed:  in, cm, mm, pt, pc
+								Relative:  em, ex  
+								Default/preferred:  if no qualifier supplied, 
+										pt is assumed.
+								NOTE:  px (pixel) is not supported
+             indent-left-style
+						 Indicates the style of indent.  Values are:
+								full			The entire cell content is offset;
+								first-line	The cell's first line only is offset;
+								hanging	The cell's content beyond the first
+												line is offset.		-->
+<!ENTITY % horizontal.alignment.atts
+             "indent-left        CDATA                #IMPLIED  
+              indent-left-style     
+                       (full | first-line | hanging)  #IMPLIED"      >
+
+
+<!--                    TABLE ATTRIBUTES                           -->
+<!--                    Additional attributes on the table element
+             id         Unique identifier so that the table can 
+                        be referenced                              -->
+<!ENTITY % tbl.table.other.atts
+              ""                                                    >
+<!ENTITY % tbl.table.att
+             "id        ID                                #IMPLIED
+              %tbl.table.other.atts; "                              >
+
+
+<!--                    TGROUP, THEAD, and TBODY ATTRIBUTES        -->
+<!--                    Additional attributes on these elements
+                        can be defined by overriding the PEs below -->
+<!ENTITY % tbl.tgroup.other.atts
+              ""                                                    >
+<!ENTITY % tbl.tgroup.att
+             "%tbl.tgroup.other.atts; "                             >
+
+<!ENTITY % tbl.thead.other.atts
+              ""                                                    >
+<!ENTITY % tbl.thead.att
+             "%tbl.thead.other.atts; "                              >
+
+<!ENTITY % tbl.tbody.other.atts
+              ""                                                    >
+<!ENTITY % tbl.tbody.att
+             "%tbl.tbody.other.atts; "                              >
+
+<!--                    COLSPEC ATTRIBUTES                           -->
+<!--                    Additional attributes on the colspec element
+             indent-left
+						 Indicates an additional offset from the left 
+						 for content within a table cell or column.  
+						 This offset is in addition to any normal content 
+						 boundary offsets.  The value is expressed 
+						 using the standard sizing convention syntax 
+						 for the CSS ‘width’ property, allowing fixed, 
+						 relative, or percentage values using qualifiers 
+						 as follows:
+								Fixed:  in, cm, mm, pt, pc
+								Relative:  em, ex  
+								Default/preferred:  if no qualifier supplied, 
+										pt is assumed.
+								NOTE:  px (pixel) is not supported
+             indent-left-style
+						 Indicates the style of indent.  Values are:
+								full			The entire cell content is offset;
+								first-line	The cell's first line only is offset;
+								hanging	The cell's content beyond the first
+												line is offset.		-->
+<!ENTITY % tbl.colspec.other.atts
+              ""                                                    >
+<!ENTITY % tbl.colspec.att
+             "%horizontal.alignment.atts;
+              %tbl.colspec.other.atts;"                             >
+
+
+<!--                    TABLE ROW  ATTRIBUTES                      -->
+<!--                    Additional attributes on the table row
+                        element                             
+             id         Unique identifier so that the table can 
+                        be referenced
+             row-type   Indicates the type of row present          -->
+<!ENTITY % tbl.row.other.atts 
+              ""                                                     >
+<!ENTITY % tbl.row.att          
+             "id        ID                                #IMPLIED
+              %row.type.att;  
+              %tbl.row.other.atts;  "                                      >
+
+
+<!--                    TABLE ENTRY ATTRIBUTES                     -->
+<!--                    Additional attributes on the table entry
+                        element, that is, attributes for a table
+                        cell   
+             indent-left
+						 Indicates an additional offset from the left 
+						 for content within a table cell or column.  
+						 This offset is in addition to any normal content 
+						 boundary offsets.  The value is expressed 
+						 using the standard sizing convention syntax 
+						 for the CSS ‘width’ property, allowing fixed, 
+						 relative, or percentage values using qualifiers 
+						 as follows:
+								Fixed:  in, cm, mm, pt, pc
+								Relative:  em, ex  
+								Default/preferred:  if no qualifier supplied, 
+										pt is assumed.
+								NOTE:  px (pixel) is not supported
+             indent-left-style
+						 Indicates the style of indent.  Values are:
+								full			The entire cell content is offset;
+								first-line	The cell's first line only is offset;
+								hanging	The cell's content beyond the first
+												line is offset.		
+								Default/preferred:  if not supplied, full is 
+												assumed. 	-->
+<!ENTITY % tbl.entry.other.atts 
+              ""                                                     >
+<!ENTITY % tbl.entry.att
+            "%tbl.entry.other.atts;
+             %horizontal.alignment.atts;"                            > 
+                        
+                         
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR CONTENT MODELS      -->
+<!-- ============================================================= -->
+
+
+<!--                    TITLE OF THE TABLE                         -->
+<!--                    The "title" part of the table element has 
+                        been set to the empty string, since the
+                        title is contained within the Table
+                        Wrapper element                            -->
+<!ENTITY % titles       ""                                           > 
+<!ENTITY % tbl.table-titles.mdl 
+                        ""                                           >
+
+
+<!--                    CONTENTS OF AN ENTRY (TABLE CELL)          -->
+<!--                    Names all the elements that may occur 
+                        inside a table cell (<entry>)              -->
+<!ENTITY % paracon      "#PCDATA | %inside-cell;"                    >
+
+
+<!--                    CONTENTS OF TABLE                          -->
+<!--                    Names all the elements that may occur 
+                        inside a table (<table>)                   -->
+<!ENTITY % tbl.table-main.mdl   
+                        "tgroup+"                                    >
+
+
+<!--                    CONTENTS OF TABLE GROUP (ORIGINAL OASIS)   -->
+<!--                    Names all the elements that may occur 
+                        inside a Table Group (<tgroup>)            -->
+<!ENTITY % tbl.tgroup.mdl       
+                        "colspec*, thead?, tbody"                    >
+
+
+<!--                    CONTENTS OF TABLE ROW                      -->
+<!--                    Names all the elements that may occur 
+                        inside a Table Row (<row>)                 -->
+<!ENTITY % tbl.row.mdl  "entry+"                                     >
+
+
+<!-- ============================================================= -->
+<!--                    THE OASIS CALS TABLE INVOCATION            -->
+<!-- ============================================================= -->
+
+
+<!--                    OASIS XML TABLE MODEL                      -->
+<!--                    ENTITY % oasis-exchange.ent PUBLIC
+"-//OASIS//DTD ACS XML Exchange Table Model 20100331//EN"          -->
+%oasis-exchange.ent;  
+
+
+<!-- ================== End OASIS Table Setup Module ============= -->

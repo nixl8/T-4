@@ -1,0 +1,125 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Permissions</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;permissions&gt;</h1>
+         <h1 class="elementname">Permissions</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Wrapper element to hold the copyright information for the document</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Source: The <a href="n-z280.html"><span class="elementtag">&lt;copyright-holder&gt;</span></a> is added and populated pre-edit based on the journal ID and may be updated during
+            editing depending on the copyright type. The <a href="n-ta80.html"><span class="elementtag">&lt;copyright-year&gt;</span></a> is system-populated at issue stage and is set to match the pub-date.</p>
+      </div>
+      <div class="validations">
+         <h2 class="header">Validations</h2>
+         
+         <p class="para">Permissions are required.</p>
+         </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attribute</h2>
+         <h5 class="header"><a href="n-q8i0.html"><span class="attrtag">open-access</span></a> <a href="n-q8i0.html"><span class="attrname">Open Access</span></a></h5>
+      </div>
+      <div class="relatedelem">
+         <h2 class="header">Related Elements</h2>
+         <p class="para">Copyright, licensing, and permissions information for smaller structures such as Figures,
+            Tables, and Equations are held in the <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a> element. Permissions for the entire document are held in the
+            <span class="elementtag">&lt;permissions&gt;</span> element.</p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT permissions (copyright-statement?,
+copyright-year?, copyright-holder?, ccc-price?, license*, ownership-statement?,
+ownership-disc-date?) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-h380.html"><span class="elementname">Copyright Statement</span></a> <a href="n-h380.html"><span class="elementtag">&lt;copyright-statement&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-ta80.html"><span class="elementname">Copyright Year</span></a> <a href="n-ta80.html"><span class="elementtag">&lt;copyright-year&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-z280.html"><span class="elementname">Copyright Holder(s)</span></a> <a href="n-z280.html"><span class="elementtag">&lt;copyright-holder&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-at30.html"><span class="elementname">CCC Price</span></a> <a href="n-at30.html"><span class="elementtag">&lt;ccc-price&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-uwv0.html"><span class="elementname">License Information</span></a> <a href="n-uwv0.html"><span class="elementtag">&lt;license&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-yb40.html"><span class="elementname">Ownership Statement</span></a> <a href="n-yb40.html"><span class="elementtag">&lt;ownership-statement&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-jq40.html"><span class="elementname">Ownership Discontinued Date</span></a> <a href="n-jq40.html"><span class="elementtag">&lt;ownership-disc-date&gt;</span></a>, zero or one</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acscombsci.5b00106&lt;/doi&gt;
+&lt;document-title&gt;DNA-Encoded ... Library Synthesis&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;&lt;corresp id="cor1"&gt;...&lt;/corresp&gt;&lt;/author-notes&gt;
+...
+&lt;history&gt;...&lt;/history&gt;
+<strong><span class="focus">&lt;permissions&gt;
+&lt;copyright-year&gt;2015&lt;/copyright-year&gt;
+&lt;copyright-holder&gt;American Chemical Society&lt;/copyright-holder&gt;
+&lt;/permissions&gt;</span></strong>
+&lt;abstract-group use-first-para="no"&gt;...&lt;/abstract-group&gt;
+...
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="1" msc-type="a"&gt;
+&lt;document-id id-system="old-9"&gt;co5b00106&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;co-2015-00106z&lt;/document-id&gt;
+&lt;document-type-name&gt;Research Article&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo"
+                href="co-2015-00106z_0010.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-titles" si-avail="yes"/&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

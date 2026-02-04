@@ -1,0 +1,258 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Dek</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;dek&gt;</h1>
+         <h1 class="elementname">Dek</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">A short teaser intend to draw the readers into the document, used for Feature-style
+            articles. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">This description is also used on the web.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="relatedelem">
+         <h2 class="header">Related Elements</h2>
+         <p class="para">The ACS Journal tagset provides several types of abstracts and summaries, all of which
+            are
+            stored in the metadata in a container element called the <a href="n-eg00.html"><span class="elementname">Abstract Group</span></a>. These include the abstract and the variations on the
+            <a href="n-st00.html"><span class="elementname">Abstract</span></a>: 
+            <ul class="bullist">
+               <li><a href="n-st00.html"><span class="elementname">Abstract</span></a>, the typical abstract that appears at
+                  the beginning of many research articles;</li>
+               <li><a href="n-wac0.html"><span class="elementname">ASCII Abstract</span></a>, an ASCII version of the
+                  <a href="n-st00.html"><span class="elementname">Abstract</span></a>, created because some consumers cannot
+                  accept special characters, particularly in email feed or other ASCII uses; Not currently
+                  in use</li>
+               <li><a href="n-zgs0.html"><span class="elementname">Plain Language Summary</span></a>, has been added for the
+                  Web Presence initiative;  Not currently in use</li>
+               <li><a href="n-98n0.html"><span class="elementname">Web Abstract</span></a>, the abstract for a web-only
+                  document.  Not currently in use</li>
+            </ul>In addition, there are several other summaries or document descriptions that also
+            serve
+            to introduce or summarize a document:
+            <ul class="bullist">
+               <li><a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>, the short document summary included
+                  in the Table of Contents. </li>
+               <li><a href="n-vxc0.html"><span class="elementname">ASCII Synopsis</span></a>, the ASCII version of the
+                  <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>, created because some consumers cannot
+                  accept special characters, particularly in email feed or other ASCII uses;  Not currently
+                  in use</li>
+               <li><a href="n-9dg0.html"><span class="elementname">ToC Graphic</span></a>, a graphical synopsis of the
+                  content, often displayed with the <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>.</li>
+               <li><a href="n-97a0.html"><span class="elementname">Dek</span></a>, a short teaser intend to draw the readers
+                  into the document, which is used primarily for A-pages Feature Articles;</li>
+               <li><a href="n-ct80.html"><span class="elementname">Cover Description</span></a>, a short document summary, or
+                  blurb, describing the cover and intended to be used in the journal print issue and
+                  on the
+                  Web;  Not currently in use</li>
+               <li><a href="n-mc70.html"><span class="elementname">RSS Description</span></a>, the description of the
+                  document to be used in generating RSS or ATOM feeds;  Not currently in use</li>
+               <li><a href="n-c2x0.html"><span class="elementname">Hot News Description</span></a>, descriptions of
+                  particularly news-worthy documents for marketing prominence.  Not currently in use</li>
+            </ul>
+         </p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT dek (#PCDATA %simple-phrase;)* &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-fqc0.html"><span class="elementname">Bold</span></a> <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a> <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a> <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-di40.html"><span class="elementname">Overline</span></a> <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pe70.html"><span class="elementname">Small Caps</span></a> <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tie0.html"><span class="elementname">Strike Through</span></a> <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hjg0.html"><span class="elementname">Underline</span></a> <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a> <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a> <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pdu0.html"><span class="elementname">Email Address</span></a> <a href="n-pdu0.html"><span class="elementtag">&lt;email&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ekw0.html"><span class="elementname">External Link</span></a> <a href="n-ekw0.html"><span class="elementtag">&lt;ext-link&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-kmg0.html"><span class="elementname">URI</span></a> <a href="n-kmg0.html"><span class="elementtag">&lt;uri&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ysx0.html"><span class="elementname">Inline Graphic</span></a> <a href="n-ysx0.html"><span class="elementtag">&lt;inline-graphic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3ms0.html"><span class="elementname">Private Character (Custom or Unicode)</span></a> <a href="n-3ms0.html"><span class="elementtag">&lt;private-char&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tvx0.html"><span class="elementname">Formula, Inline</span></a> <a href="n-tvx0.html"><span class="elementtag">&lt;inline-formula&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ux30.html"><span class="elementname">Caution</span></a> <a href="n-ux30.html"><span class="elementtag">&lt;caution&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3q30.html"><span class="elementname">Chemical Name</span></a> <a href="n-3q30.html"><span class="elementtag">&lt;chemical-name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-n930.html"><span class="elementname">Chemical Process</span></a> <a href="n-n930.html"><span class="elementtag">&lt;chemical-process&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-mz80.html"><span class="elementname">Database Information Available</span></a> <a href="n-mz80.html"><span class="elementtag">&lt;db-info-avail&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pgw0.html"><span class="elementname">Genus-Species Name</span></a> <a href="n-pgw0.html"><span class="elementtag">&lt;genus-species&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-etx0.html"><span class="elementname">Institution Name: in an Address</span></a> <a href="n-etx0.html"><span class="elementtag">&lt;institution&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-yk40.html"><span class="elementname">Name of Person (Structured)</span></a> <a href="n-yk40.html"><span class="elementtag">&lt;name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-6xt0.html"><span class="elementname">Product Name</span></a> <a href="n-6xt0.html"><span class="elementtag">&lt;product-name&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qj20.html"><span class="elementname">Anchor</span></a> <a href="n-qj20.html"><span class="elementtag">&lt;anchor&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-jfc0.html"><span class="elementname">Reference Callout</span></a> <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-66c0.html"><span class="elementname">Bibliographic X-Reference Group</span></a> <a href="n-66c0.html"><span class="elementtag">&lt;bibref-group&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ksw0.html"><span class="elementname">Footnote</span></a> <a href="n-ksw0.html"><span class="elementtag">&lt;fn&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-5yf0.html"><span class="elementname">Target of an Internal Link</span></a> <a href="n-5yf0.html"><span class="elementtag">&lt;target&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-7mn0.html"><span class="elementname">X(cross) Reference</span></a> <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-7jf0.html"><span class="elementname">Technical Display File Pointer</span></a> <a href="n-7jf0.html"><span class="elementtag">&lt;tech-disp-file&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p5g0.html"><span class="elementname">Tie-Bar End</span></a> <a href="n-p5g0.html"><span class="elementtag">&lt;tie-bar-end&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-cag0.html"><span class="elementname">Tie-Bar Start</span></a> <a href="n-cag0.html"><span class="elementtag">&lt;tie-bar-start&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-eg00.html"><span class="elementtag">&lt;abstract-group&gt;</span></a> <a href="n-eg00.html"><span class="elementname">Abstract Group</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acs.analchem.5b01623&lt;/doi&gt;
+&lt;document-title&gt;Interviewing a Silent (Radioactive) Witness through
+Nuclear Forensic Analysis&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;author-notes&gt;
+&lt;corresp id="cor1"&gt;&lt;label&gt;*&lt;/label&gt;
+E-mail: &lt;email&gt;klaus.mayer@ec.europa.eu&lt;/emai&gt;.
+&lt;/corresp&gt;
+&lt;/author-notes&gt;
+...
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions&gt;...&lt;/permissions&gt;
+&lt;abstract-group use-first-para="no"&gt;
+<strong><span class="focus">&lt;dek&gt;Nuclear forensics is a ... production and on the intended use.&lt;/dek&gt;</span></strong>
+&lt;synopsis&gt;Buzzards die after consuming drug-contaminated cattle carcasses.&lt;/synopsis&gt;
+&lt;toc-graphic applies-to-web="yes" href="ac-2015-016239_0008.tif" 
+id="tgr1"&gt;&lt;/toc-graphic&gt;
+&lt;/abstract-group&gt;
+&lt;index-entry-group&gt;...&lt;/index-entry-group&gt;
+&lt;title-page-graphic href="ac-2015-016239_0009.tif"&gt;
+&lt;object-permissions&gt;
+&lt;credits&gt;William Edmunds (Joint Research Centre, Institute for 
+Transuranium Elements, Karlsruhe)&lt;/credits&gt;
+&lt;/object-permissions&gt;
+&lt;/title-page-graphic&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="3" msc-type="t"&gt;
+&lt;document-id id-system="old-9"&gt;ac5b01623&lt;/document-id&gt;
+&lt;document-id id-system="new-14"&gt;ac-2015-016239&lt;/document-id&gt;
+&lt;document-type-name&gt;Feature&lt;/document-type-name&gt;
+&lt;meta-page-graphic graphic-type="jca-title-page-logo"
+href="ac-2015-016239_0010.eps"&gt;&lt;/meta-page-graphic&gt;
+&lt;production-flags MathML-config-version="3" 
+journal-citation-display-style="acs-no-titles"/&gt;
+&lt;sig-block rid="ath1"&gt;
+&lt;graphic href="zz7012345_008.tif"&gt;&lt;/graphic&gt;
+&lt;/sig-block&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

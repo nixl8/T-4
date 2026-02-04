@@ -1,0 +1,3697 @@
+#
+# File:     quantum_dlg.acl
+# Author:   Philip Hodder
+# Contact:  philip.hodder@lexisnexis.co.uk
+# Date:     2017-08-03
+        
+package quantum_dlg;
+
+#----------------
+# include files
+#----------------
+
+source quantum_utils;
+
+        
+# ----------------
+# global constants
+# ----------------
+
+global QUANTUM_LIB = "\\\\Voyager\\Templates\\Quantum\\";
+
+global QUANTUM_GEMS = $QUANTUM_LIB . "GEMS";
+global QUANTUM_SUBS = $QUANTUM_LIB . "Submissions";
+global QUANTUM_PROC = $QUANTUM_SUBS . "\\Processed";
+
+        
+
+global APPLY_AWARDS = "awardsApplyButton";
+global APPLY_DURATIONS = "durationsApplyButton";
+global APPLY_CLAIMTYPE = "claimTypeApplyButton";
+global APPLY_CLINICALNEGLIGENCE = "clinicalNegligenceApplyButton";
+global APPLY_COURTLOCATION = "courtLocationApplyButton";
+global APPLY_COURTTYPE = "courtTypeApplyButton";
+global APPLY_RESOLUTIONMETHOD = "resolutionMethodApplyButton";
+global APPLY_PRIMARYINJURIES = "primaryInjuriesApplyButton";
+global APPLY_SECONDARYINJURIES = "secondaryInjuriesApplyButton";
+
+
+global QUANTUM_XPATH[];
+
+QUANTUM_XPATH["casename-conversion"] = "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata/dc:title[@meta:titleSource='document']";
+QUANTUM_XPATH["casename-document"] = "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata/dc:title[@meta:titleSource='document']";
+QUANTUM_XPATH["casename-submission"] = "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata/dc:title[@meta:titleSource='submission']";
+QUANTUM_XPATH["date-award"] = "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata/dc:date[@meta:dateType='award']";
+QUANTUM_XPATH["date-edited"] = "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata/dc:date[@meta:dateType='edited']";
+QUANTUM_XPATH["date-conversion"] = "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata/dc:date[@meta:dateType='converted']";
+QUANTUM_XPATH["date-created"] = "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata/dc:date[@meta:dateType='created']";
+QUANTUM_XPATH["date-submission"] = "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata/dc:date[@meta:dateType='submission']";
+QUANTUM_XPATH["retail-price-index"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:awardSummary/casereport:awardAmountFactorGroup/casereport:awardAmountFactor[casereport:awardAmountFactorName = 'Retail Price Index']/casereport:awardAmountFactorValue";
+QUANTUM_XPATH["casenumber-quantum"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportedCaseInformation/courtcase:courtCase/courtcase:docketNumberGroup/courtcase:number/courtcase:numberVariant[@variantType='quantum']";
+
+QUANTUM_XPATH["awards"] = "//casereport:awardSummary/casereport:awardComponent[@componentType='award']/casereport:awardComponentText/default:money,//casereport:awardSummary/casereport:awardComponent[@componentType='totalAward']/casereport:awardComponentText/default:money,//casereport:awardSummary/@normalizedAwardTotal";
+QUANTUM_XPATH["claimType"] = "//classify:classification[@classScheme='caseinfo:claimtype']";
+QUANTUM_XPATH["clinicalNegligence"] = "//classify:classification[@classScheme='caseinfo:causetype']";
+QUANTUM_XPATH["courtLocation"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportedCaseInformation/casereport:decidedBy/jurisinfo:courtInformation/jurisinfo:jurisdiction/jurisinfo:location/location:address/location:stateProvince/location:stateProvinceName";
+QUANTUM_XPATH["courtType"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportedCaseInformation/casereport:decidedBy/jurisinfo:courtInformation/jurisinfo:courtType";
+QUANTUM_XPATH["resolutionMethod"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportedCaseInformation/casereport:resolutionDate/@resolutionType";
+QUANTUM_XPATH["primaryInjuries"] = "//casereport:primaryInjury/classify:classification[@classScheme='caseinfo:injurytype']";
+QUANTUM_XPATH["secondaryInjuries"] = "//casereport:secondaryInjury/classify:classification[@classScheme='caseinfo:injurytype']";
+
+# Injury PGUIDs
+
+global PARENT_PGUID[];
+
+PARENT_PGUID["Orthopaedic Injuries"] = "urn:topic:B240D968B2024B3AACEEFF736BF93D94";
+PARENT_PGUID["Head Injuries"] = "urn:topic:E0228EB73D894C6DAA812436849612B4";
+PARENT_PGUID["Minor Injuries"] = "urn:topic:F497FDCAF2884089992C156EAC7DFE89";
+PARENT_PGUID["Chronic Pain"] = "urn:topic:58C7D7C175844D688F37CA8AE8E27219";
+PARENT_PGUID["Injuries Affecting the Senses"] = "urn:topic:8F15AA29123044E1B297AA603C23FA98";
+PARENT_PGUID["Dermatitis"] = "urn:topic:9F9787FAA5544B15A03E0A16507BF2A7";
+PARENT_PGUID["Facial Injuries"] = "urn:topic:845E2A5540504129BA5AC632C04CBE40";
+PARENT_PGUID["Injuries Resulting in Death"] = "urn:topic:558697F2EE284D3796EAA240804307F6";
+PARENT_PGUID["Damage to Hair"] = "urn:topic:2119EA26BB7C4030958B7FA067A6DB22";
+PARENT_PGUID["Injuries Involving Paralysis"] = "urn:topic:DDF66CF43F834E6DA264BEADE486025B";
+PARENT_PGUID["Injuries to Internal Organs"] = "urn:topic:1AEC95F4979144189FD1E1672C2B747B";
+PARENT_PGUID["Injuries Affecting the Nervous System"] = "urn:topic:1F6AE6FC91DD4FE68091B10556F2A37B";
+PARENT_PGUID["Scarring to Other Parts of the Body"] = "urn:topic:35740E14FEAE4D1C97983DFCDD6FC31E";
+PARENT_PGUID["Psychiatric and Psychological Damage"] = " urn:topic:F75490A6B00A47C797D6B1F7232F42B8";
+
+global CHILD_PGUID[];
+
+CHILD_PGUID["Achilles Tendon"] = "urn:topic:B6E242F19C8C4FC586FA04F626AF458F";
+CHILD_PGUID["Ankle Injuries"] = "urn:topic:26FBBCEC14654FA6BBCAF6AE662DC70F";
+CHILD_PGUID["Arm Amputation"] = "urn:topic:9CB19F0002CE44AAA5A98C1E61F236FC";
+CHILD_PGUID["Arm Injuries (not inc. Amputation)"] = "urn:topic:CCB120CDD90243D9B2D9CA431520C4F0";
+CHILD_PGUID["Back Injuries"] = "urn:topic:699E351579EE44499209160409139F9A";
+CHILD_PGUID["Elbow Injuries"] = "urn:topic:B8293A34A8BF4F6296A877090D23BF8E";
+CHILD_PGUID["Finger and Thumb Injuries"] = "urn:topic:DB0E3BBEBA8A404EB92FC231579A95D2";
+CHILD_PGUID["Foot Injuries"] = "urn:topic:E9E0E12A14F148B7A8E6421D60179F53";
+CHILD_PGUID["Hand Injuries"] = "urn:topic:76EBB3F7A6A1459C8A2F646FE26AC7CC";
+CHILD_PGUID["Hand-arm Vibration Syndrome (HAVS)"] = "urn:topic:34C3FA55C1B34C93A501E66353B0FD4F";
+CHILD_PGUID["Knee Injuries"] = "urn:topic:2F887FFE85084BAB87D51723E7986C1A";
+CHILD_PGUID["Leg Injuries"] = "urn:topic:EE0CD9B663344FBE98FE06BF2585ADDA";
+CHILD_PGUID["Neck Injuries"] = "urn:topic:5E26A4B94A9E43C3A20C36CBBB8127D6";
+CHILD_PGUID["Pelvis and Hip Injuries"] = "urn:topic:A0A54762498844688D7272F9F1237E52";
+CHILD_PGUID["Shoulder Injuries"] = "urn:topic:AEA6A4E792B44CAEB1863A969FAC6228";
+CHILD_PGUID["Toe Injuries"] = "urn:topic:882E1C76AEF74BB7B0FC5F26C96E083B";
+CHILD_PGUID["Work Related Upper Limb Disorders"] = "urn:topic:D331C9DF50094DA396D34E264264313D";
+CHILD_PGUID["Wrist Injuries"] = "urn:topic:5E9BE6025A174E57BF1A7E027B4D1F28";
+CHILD_PGUID["Brain Damage"] = "urn:topic:A9A96579F556482785D69EE16C002D9E";
+CHILD_PGUID["Cranial Fracture"] = "urn:topic:79B53FA505724B5FAF0A5FFE58F77BFD";
+CHILD_PGUID["Epilepsy"] = "urn:topic:162AE2615B50489F8739A71743EA0F2A";
+CHILD_PGUID["Minor Head Injury"] = "urn:topic:5DB28347C1B04372820730082702DA2F";
+CHILD_PGUID["Tongue Injuries"] = "urn:topic:B5A6E91979AC473683B5BE98E0A999FC";
+CHILD_PGUID["Complete Recovery Within 28 Days"] = "urn:topic:937F5584F1104A46BE9BA1E7643E5C58";
+CHILD_PGUID["Complete Recovery Within 3 Months"] = "urn:topic:41F58A9F53D1461B89776A57EBA3EEBB";
+CHILD_PGUID["Complete Recovery Within 7 Days"] = "urn:topic:5D6EC4053C484140966A1679C8CD4C7F";
+CHILD_PGUID["Complex Regional Pain Syndrome (CRPS)"] = "urn:topic:52952A9EC2F449E2AB4672CC6E295A3D";
+CHILD_PGUID["Pain Disorders (General)"] = "urn:topic:DA13F435045D40CA86E9F179C7AA99D2";
+CHILD_PGUID["Deafness"] = "urn:topic:A585D5AEBABA47A58F99098BA87CBDD4";
+CHILD_PGUID["Impaired Taste and/or Smell"] = "urn:topic:C8A4BD7AEED4447F9C402EB4598FD87B";
+CHILD_PGUID["Injuries Affecting Sight"] = "urn:topic:7FD54E307A8A48FA94CEAEA900F8D532";
+CHILD_PGUID["Tinnitus"] = "urn:topic:96907B69D9064FC1B6EFE190B5031DCE";
+CHILD_PGUID["Dermatitis"] = "urn:topic:DDACE0FCC0FD45B6A396D459D1448E9C";
+CHILD_PGUID["Facial Disfigurement"] = "urn:topic:03FF060A19884F748C6C37E3449F2DCE";
+CHILD_PGUID["Tooth Damage"] = "urn:topic:F7B8CE38BCDA4145855440F9237195B2";
+CHILD_PGUID["Full Awareness"] = "urn:topic:1B03041CB5324F089BA267F9BE6739A2";
+CHILD_PGUID["Full Awareness (Followed by Unconsciousness)"] = "urn:topic:ED23F1FEE2144FF9AAEFF5130A63F3B2";
+CHILD_PGUID["Immediate Unconsciousness (Death after 6 Weeks)"] = "urn:topic:27F88A9A54DA47B5A251E0CFB5486578";
+CHILD_PGUID["Immediate Unconsciousness (Death within 1 Week)"] = "urn:topic:FDC263DE01754C07966882696150FBD1";
+CHILD_PGUID["Immediate Unconsciousness (Death within 6 Weeks)"] = "urn:topic:571861977E07462080B8B321A5E3AF3D";
+CHILD_PGUID["Neonatal Death"] = "urn:topic:B1F1055A85F74665A85DD8E5E10D3DC6";
+CHILD_PGUID["Hair Damage"] = "urn:topic:E05265C3261043AC9D79D9E1F8454370";
+CHILD_PGUID["Hemiplegia"] = "urn:topic:B83E5AC02CB04FA4A871DD5CC4668DDB";
+CHILD_PGUID["Paraplegia"] = "urn:topic:A6524B2F6B164E03B2EA41FD4FA90E67";
+CHILD_PGUID["Tetraplegia"] = "urn:topic:B6952360299C43DD944BFE6C1B330797";
+CHILD_PGUID["Asbestos Related Disease"] = "urn:topic:BB5E51AEB696416284FD515B13EDAED6";
+CHILD_PGUID["Asthma"] = "urn:topic:373FE9E0E3294E2C8B9172176AA6FA55";
+CHILD_PGUID["Bladder"] = "urn:topic:2B17F353836044318616F2F27F85D73E";
+CHILD_PGUID["Bowels"] = "urn:topic:8794BFA0CB7E4F1AA7EC3CC8575248C7";
+CHILD_PGUID["Chest Injuries"] = "urn:topic:23AEAFC2D8074F289698B8101FB244C7";
+CHILD_PGUID["Digestive System"] = "urn:topic:FBDAB5E42A5F4643A8322C7B1238DCFD";
+CHILD_PGUID["Hernia"] = "urn:topic:FE12F78579154DA7B67C6E3D23798F2B";
+CHILD_PGUID["Kidney"] = "urn:topic:8389C8D1FE0A4FE08188B28B3E67F617";
+CHILD_PGUID["Liver"] = "urn:topic:CB76A184892D4C089909AE587CCF6CFB";
+CHILD_PGUID["Lung Disease"] = "urn:topic:8C6A59BCDE6E4EEF9230B072236E6E0C";
+CHILD_PGUID["Reproductive System"] = "urn:topic:80AD01A61EE64F15AF31F4224ED575DB";
+CHILD_PGUID["Spleen"] = "urn:topic:740E0A3E16314D43BEEB2215030DE7D7";
+CHILD_PGUID["Nerve Damage"] = "urn:topic:06EF39A88E7E466E8B7933A6F884050D";
+CHILD_PGUID["Burn Injuries"] = "urn:topic:D61DC73F15BA4C5F9BD69D73286CCF60";
+CHILD_PGUID["Non-facial Scarring (not inc. burns)"] = "urn:topic:C93B0C73DE2F4C929F50E35831DE96DB";
+CHILD_PGUID["Post Traumatic Stress Disorder"] = "urn:topic:2704D61209D64A5D9C9DC1BFF86B5C4A";
+CHILD_PGUID["Psychiatric Damage (General)"] = "urn:topic:67F482CCD44D4C5CB9AE0B3E8CFE8D81";
+CHILD_PGUID["Sexual Abuse"] = "urn:topic:70D0285E7DE2430985F68DDC94EE1E42";
+
+
+
+# ---------------------
+# check if dialog file has already been loaded
+# ---------------------
+
+if (defined($QUANTUM_DLG_LOADED)) { return; }
+
+global QUANTUM_DLG_LOADED = 1;
+
+# ---------------------
+# injury dialog variables
+# ---------------------
+
+global MAX_PRIMARY_INJURY_DIALOGS = 5;
+global MAX_SECONDARY_INJURY_DIALOGS = 3;
+
+global PRIMARY_INJURIES[];
+global PRIMARY_INDEX = 1;
+
+global SECONDARY_INJURIES[];
+global SECONDARY_INDEX = 1;
+
+# ---------------------
+# array to hold dialog IDs by current_doc()
+# ---------------------
+
+global DIALOG_ID[];
+
+# ---------------------
+# RPI information
+# ---------------------
+
+global RPI_RESOURCE = "http://www.ons.gov.uk/generator?format=csv&uri=/economy/inflationandpriceindices/timeseries/chaw/mm23";
+global RPI_DATABASE = $QUANTUM_LIB . "rpi-info.csv";
+
+# ---------------------
+# submission form fields
+# ---------------------
+
+global SUBMISSION_FORM[];
+
+SUBMISSION_FORM["Claimant:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:parties/courtcase:party[courtcase:partyRole='claimant']/courtcase:partyName";
+SUBMISSION_FORM["Sex of Claimant:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:parties/courtcase:party[courtcase:partyRole='claimant']/person:person/person:personGender/@genderName";
+SUBMISSION_FORM["Claimant's Date of Birth:"] = "";
+SUBMISSION_FORM["Defendant:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:parties/courtcase:party[courtcase:partyRole='defendant' or courtcase:partyRole='defendant1']/courtcase:partyName";
+SUBMISSION_FORM["Date of Accident:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:injuryEvent/casereport:injuryDate/default:dateText";
+SUBMISSION_FORM["Claimant's Age at Date of Accident:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:parties/courtcase:party/courtcase:partyAgeGroup/courtcase:partyAge[@eventType='injury']";
+SUBMISSION_FORM["Court:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportedCaseInformation/casereport:decidedBy/jurisinfo:courtInformation/jurisinfo:courtName";
+SUBMISSION_FORM["Judge:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:authoringJudges/judge:judge/person:person/person:nameProfile/person:nameProfileName";
+SUBMISSION_FORM["Judgment/Settlement Date:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportedCaseInformation/casereport:resolutionDate/default:dateText";
+SUBMISSION_FORM["Claimant's Age at Date of Judgment/Settlement:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:parties/courtcase:party/courtcase:partyAgeGroup/courtcase:partyAge[@eventType='resolution']";
+SUBMISSION_FORM["PSLA:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:awardSummary/casereport:awardComponent[@componentType='award']/casereport:awardComponentText/default:money";
+SUBMISSION_FORM["Total Damages:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:awardSummary/casereport:awardComponent[@componentType='totalAward']/casereport:awardComponentText/default:money";
+SUBMISSION_FORM["Claimant's solicitors:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:legalRepresentatives/courtcase:legalRepresentative[courtcase:forParty/@normalizedParty='plaintiff'][courtcase:forParty/courtcase:partyRole='solicitor']/attorney:attorney/person:person/person:nameProfile/person:nameProfileName";
+SUBMISSION_FORM["Claimant's barrister:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:legalRepresentatives/courtcase:legalRepresentative[courtcase:forParty/@normalizedParty='plaintiff'][courtcase:forParty/courtcase:partyRole='barrister']/attorney:attorney/person:person/person:nameProfile/person:nameProfileName";
+SUBMISSION_FORM["Defendant's solicitors:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:legalRepresentatives/courtcase:legalRepresentative[courtcase:forParty/@normalizedParty='defendant'][courtcase:forParty/courtcase:partyRole='solicitor']/attorney:attorney/person:person/person:nameProfile/person:nameProfileName";
+SUBMISSION_FORM["Defendant's barrister:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:actors/courtcase:legalRepresentatives/courtcase:legalRepresentative[courtcase:forParty/@normalizedParty='defendant'][courtcase:forParty/courtcase:partyRole='barrister']/attorney:attorney/person:person/person:nameProfile/person:nameProfileName";
+SUBMISSION_FORM["Main Injury:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:injuryEvent/casereport:primaryInjury/casereport:injuryDescription/default:p[1]";
+SUBMISSION_FORM["Additional Injury:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:injuryEvent/casereport:secondaryInjury/casereport:injuryDescription/default:p[1]";
+SUBMISSION_FORM["Duration and Prognosis:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:injuryEvent/casereport:primaryInjury/casereport:injuryPrognosis/default:p[1]";
+SUBMISSION_FORM["Facts:"] = "/casereport:caseReport/casereport:content/casereport:contentBody/casereport:division/casereport:textComponent/casereport:body/default:p[1]";
+SUBMISSION_FORM["JSB Bracket Applied:"] = "";
+SUBMISSION_FORM["Title:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProviders/casereport:reportProvider/person:person/person:nameProfile/person:prefixName";
+SUBMISSION_FORM["First Name:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProviders/casereport:reportProvider/person:person/person:nameProfile/person:givenName";
+SUBMISSION_FORM["Last Name:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProviders/casereport:reportProvider/person:person/person:nameProfile/person:familyName";
+SUBMISSION_FORM["Company:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProviders/casereport:reportProvider/person:person/person:employment/person:employer/org:organization/org:nameProfile/org:organizationName";
+SUBMISSION_FORM["Address:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProviders/casereport:reportProvider/person:person/person:employment/person:employer/org:organization/contact:contactPoint/contact:contactLocation/location:location/location:addressGroup/location:address/location:addressLine";
+SUBMISSION_FORM["Telephone:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProviders/casereport:reportProvider/person:person/person:employment/person:employer/org:organization/contact:contactPoint/contact:telephone";
+SUBMISSION_FORM["E-mail:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProviders/casereport:reportProvider/person:person/person:employment/person:employer/org:organization/contact:contactPoint/contact:emailAddress";
+# dummy values
+SUBMISSION_FORM["Sent:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProvisionDate/default:dateText";
+SUBMISSION_FORM["Case Name:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportedCaseInformation/courtcase:courtCase/courtcase:name/courtcase:caseName";
+SUBMISSION_FORM["Full Name:"] = "/casereport:caseReport/casereport:content/casereport:information/casereport:reportEventInformation/casereport:reportProviders/casereport:reportProvider/person:person/person:nameProfile/person:nameProfileName";
+
+# ---------------------
+# function declarations
+# ---------------------
+
+function load_dialog(){};
+function close_dialog_auto(doc){};
+function close_dialog_manual(){};
+function update_dialog(){};
+function update_dialog_list(dlg, dialogID){};
+function update_dialog_multiple(dlg, dialogID){};
+function update_dialog_tree(dlg, dialogID){};
+function update_dialog_resolution(dlg){};
+function update_dialog_awards(dlg){};
+function update_dialog_durations(dlg){};
+function update_dialog_durations_primary(dlg){};
+function update_dialog_durations_secondary(dlg){};
+function load_primary_injuries(){};
+function load_secondary_injuries(){};
+function update_primary_injuries(){};
+function update_secondary_injuries(){};
+function update_duration_attributes(element, duration){};
+function update_dialog_rpi(dlg){};
+function update_doc_metadata(doc, op){};
+function handle_apply_list(win, dlgitem, event, data, appdata){};
+function handle_apply_tree(win, dlgitem, event, data, appdata){};
+function handle_apply_award(win, dlgitem, event, data, appdata){};
+function handle_apply_duration(win, dlgitem, event, data, appdata){};
+function apply_duration_primary(win){};
+function apply_duration_secondary(win){};
+function handle_next_duration_primary(win, dlgitem, event, data, appdata){};
+function handle_prev_duration_primary(win, dlgitem, event, data, appdata){};
+function handle_next_duration_secondary(win, dlgitem, event, data, appdata){};
+function handle_prev_duration_secondary(win, dlgitem, event, data, appdata){};
+function handle_update_rpi(win, dlgitem, event, data, appdata){};
+function check_rpi_database(){};
+function add_secondary_injury(){};
+function add_secondary_injury_classification(){};
+function add_injury_duration(type){};
+function add_injury_infections(){};
+function add_court_jurisdiction(){};
+function add_provision_date(){};
+function add_authoring_judges(){};
+function add_report_event_information(){};
+function add_report_provider_person(){};
+function add_report_provider_contact_details(){};
+function add_report_provider_organization(){};
+function add_party_details(){};
+function add_metadata(){};
+function add_legal_representative(party, role){};
+function update_all_injury_durations(type){};
+function convert_to_clinical_negligence(){};
+function convert_to_non_clinical_negligence(){};
+function is_clinical_negligence(){};
+function insert_submission_form_details(){};
+function batch_process_submission_forms(){};
+function apply_editorial_fixes(){};
+function apply_editorial_fix(){};
+function find_next_case_number(){};
+
+# ---------------------
+# functions added by dialog generator
+# ---------------------
+
+function bind_callbacks(win){};
+
+
+##       ######   #####  ######          ######  ##  #####  ##       ######   ######
+##      ##    ## ##   ## ##   ##         ##   ## ## ##   ## ##      ##    ## ##
+##      ##    ## ####### ##   ##         ##   ## ## ####### ##      ##    ## ##   ###
+##      ##    ## ##   ## ##   ##         ##   ## ## ##   ## ##      ##    ## ##    ##
+#######  ######  ##   ## ######  ####### ######  ## ##   ## #######  ######   ######
+
+# The main function to load the popup dialog. This uses standard XUI.
+
+function load_dialog()
+{
+    # check if dialog already exists
+    local doc = current_doc();
+
+    if (doc in DIALOG_ID)
+    {
+        return;
+    }
+
+    # Load the XML doc containing the dialog description and create a
+    # dialog from it. The doc will be deleted when the window is deleted.
+    # Open with flags = 0x001 for read only
+
+    local xuipath = get_custom_dir() . "\\dialogs\\quantum_dlg.xml";
+    local xuidoc = doc_open(xuipath, 0x001);
+
+    # create window, flag = 0x10 means doc is deleted when window destroyed
+
+    DIALOG_ID[doc] = window_create('xui', 0x10, xuidoc);
+
+    # if creation of dialog succeeded, initialise it
+    if (DIALOG_ID[doc] >= 0)
+    {
+        # Show the dialog
+        bind_callbacks(DIALOG_ID[doc]);
+
+        # attach destroy callback functions (they require different signatures, so need two functions: auto and manual)
+        doc_add_callback(doc, "destroy", "close_dialog_auto");
+        window_add_callback(DIALOG_ID[doc], "destroy", "close_dialog_manual");
+
+        # update the dialog according to contents of file
+        update_dialog();
+
+        # show updated dialog window
+        window_show(DIALOG_ID[doc], 1);
+    }
+    else
+    {
+        error("Failed to load 'Quantum Classification' dialog.");
+    }
+}
+
+
+ ###### ##       ######  ####### #######         ######  ##  #####  ##       ######   ######           #####  ##    ## ########  ######
+##      ##      ##    ## ##      ##              ##   ## ## ##   ## ##      ##    ## ##               ##   ## ##    ##    ##    ##    ##
+##      ##      ##    ## ####### #####           ##   ## ## ####### ##      ##    ## ##   ###         ####### ##    ##    ##    ##    ##
+##      ##      ##    ##      ## ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##   ## ##    ##    ##    ##    ##
+ ###### #######  ######  ####### ####### ####### ######  ## ##   ## #######  ######   ######  ####### ##   ##  ######     ##     ######
+
+# Close the specified dialog window when the document is closed
+
+function close_dialog_auto(doc)
+{
+    # the dialog should be destroyed, not closed or hidden
+
+    if (doc in DIALOG_ID)
+    {
+        # dialog record may have been destroyed by other callback, cannot guarantee calling order
+        window_destroy(DIALOG_ID[doc]);
+    }
+
+    delete(DIALOG_ID[doc]);
+}
+
+
+ ###### ##       ######  ####### #######         ######  ##  #####  ##       ######   ######          ###    ###  #####  ###    ## ##    ##  #####  ##
+##      ##      ##    ## ##      ##              ##   ## ## ##   ## ##      ##    ## ##               ####  #### ##   ## ####   ## ##    ## ##   ## ##
+##      ##      ##    ## ####### #####           ##   ## ## ####### ##      ##    ## ##   ###         ## #### ## ####### ## ##  ## ##    ## ####### ##
+##      ##      ##    ##      ## ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##  ##  ## ##   ## ##  ## ## ##    ## ##   ## ##
+ ###### #######  ######  ####### ####### ####### ######  ## ##   ## #######  ######   ######  ####### ##      ## ##   ## ##   ####  ######  ##   ## #######
+
+# Register manual closing of dialog window
+
+function close_dialog_manual()
+{
+    delete(DIALOG_ID[current_doc()]);
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######
+
+# Update the dialog window with contents of document
+
+function update_dialog()
+{
+    local dlg;
+
+    if (current_doc() in DIALOG_ID)
+    {
+        dlg = DIALOG_ID[current_doc()];
+    }
+    else
+    {
+        error("No dialog available.")
+    }
+
+    # update resolution method
+    update_dialog_resolution(dlg);
+
+    # update claim type, court location and court type
+    update_dialog_multiple(dlg, "claimType");
+    update_dialog_list(dlg, "courtLocation");
+    update_dialog_list(dlg, "courtType");
+
+    # update awards
+    update_dialog_awards(dlg);
+
+    # update clinical negligence, primary/secondary injury trees
+    update_dialog_tree(dlg, "clinicalNegligence");
+    update_dialog_tree(dlg, "primaryInjuries");
+    update_dialog_tree(dlg, "secondaryInjuries");
+
+    # load primary and secondary injury arrays
+    load_primary_injuries();
+    load_secondary_injuries();
+
+    # update injury durations
+    update_dialog_durations(dlg);
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######          ##      ## ####### ########
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ##      ## ##         ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ##      ## #######    ##
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##      ##      ##    ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ####### ## #######    ##
+
+# Update list dialog items
+
+function update_dialog_list(dlg, dialogID)
+{
+    local dialogListID = dialogID . "List";
+
+    local value = quantum_utils::get_value_at_xpath($QUANTUM_XPATH[dialogID]);
+
+    dlgitem_set(dlg, dialogListID, "TITLE", value);
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######          ###    ### ##    ## ##   ######## ## ######  ##      #######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ####  #### ##    ## ##      ##    ## ##   ## ##      ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ## #### ## ##    ## ##      ##    ## ######  ##      #####
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##  ##  ## ##    ## ##      ##    ## ##      ##      ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ##      ##  ######  ####### ##    ## ##      ####### #######
+
+# Update multiple list dialog items
+
+function update_dialog_multiple(dlg, dialogID)
+{
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, $QUANTUM_XPATH[dialogID]);
+
+    if (numValidOID == 0)
+    {
+        return;
+    }
+
+    local nodeName, classNames[];
+
+    local oid = oid_child(nodeset[1]);
+
+    # loop through OIDs, collecting classification names
+    while(1)
+    {
+        if (oid_name(oid) == "classify:className")
+        {
+            # normalise name in case white space has been inserted
+            # Note: apostrophes will be stripped out so also normalise strings compared to this one (see below)
+
+            nodeName = quantum_utils::normalize_space(oid_content(oid));
+            classNames[nodeName] = 1;
+        }
+
+        oid = oid_forward(oid);
+
+        if (index(oid_name(oid), "classify") == 0)
+        {
+            # if no longer looking a classifications, break
+            break;
+        }
+    }
+
+    local dialogListID = dialogID . "Multiple";
+
+    local listItems[], i;
+    dlgitem_get_list_array(dlg, dialogListID, listItems);
+
+    for (i = 1; i <= count(listItems); i++)
+    {
+        local listItemName = quantum_utils::normalize_space(dlgitem_get_list_at(dlg, dialogListID, i));
+
+        if (listItemName in classNames)
+        {
+            dlgitem_select_list_at(dlg, dialogListID, i);
+        }
+        else
+        {
+            # to unselect an item have to remove it and reinsert it
+            dlgitem_remove_list_at(dlg, dialogListID, i);
+            dlgitem_insert_list_at(dlg, dialogListID, i, listItemName);
+        }
+    }
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######       ######## ######  ####### #######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ##    ##   ## ##      ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ##    ######  #####   #####
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##    ##   ## ##      ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ##    ##   ## ####### #######
+
+# Update classification tree dialog items
+
+function update_dialog_tree(dlg, dialogID)
+{
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, $QUANTUM_XPATH[dialogID]);
+
+    if (numValidOID != 1)
+    {
+        return;
+    }
+
+    # associative array
+    local nodeName, classNames[];
+
+    local oid = oid_child(nodeset[1]);
+
+    while(1)
+    {
+        if (oid_name(oid) == "classify:className")
+        {
+            # normalise name in cases white space has been inserted
+            nodeName = quantum_utils::normalize_space(oid_content(oid));
+
+            classNames[nodeName] = 1;
+        }
+
+        oid = oid_forward(oid);
+
+        if (index(oid_name(oid), "classify") == 0)
+        {
+            # if no longer looking a classifications, break
+            break;
+        }
+    }
+
+    local dialogTreeID = dialogID . "Tree";
+
+    local parentNodes[], i;
+    dlgitem_get_list_array(dlg, dialogTreeID, parentNodes);
+
+    local treeListTag = dlgitem_get_listtag(dlg, dialogTreeID);
+
+    for (i = 1; i <= count(parentNodes); i++)
+    {
+        local parentName = dlgitem_get_list_at(dlg, treeListTag, i);
+
+        if (parentName in classNames)
+        {
+            dlgitem_set_check_at(dlg, treeListTag, i, 1);
+        }
+        else
+        {
+            dlgitem_set_check_at(dlg, treeListTag, i, 0);
+        }
+
+        local parentListTag = dlgitem_get_sublisttag(dlg, dialogTreeID, treeListTag, i, 1);
+
+        local childNodes[], j;
+        dlgitem_get_list_array(dlg, parentListTag, childNodes);
+
+        for (j = 1; j <= count(childNodes); j++)
+        {
+            local childName = dlgitem_get_list_at(dlg, parentListTag, j);
+
+            if (childName in classNames)
+            {
+                dlgitem_set_check_at(dlg, parentListTag, j, 1);
+            }
+            else
+            {
+                dlgitem_set_check_at(dlg, parentListTag, j, 0);
+            }
+        }
+    }
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######          ######  ####### #######  ######  ##      ##    ## ######## ##  ######  ###    ##
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ##   ## ##      ##      ##    ## ##      ##    ##    ##    ## ##    ## ####   ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ######  #####   ####### ##    ## ##      ##    ##    ##    ## ##    ## ## ##  ##
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##   ## ##           ## ##    ## ##      ##    ##    ##    ## ##    ## ##  ## ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ##   ## ####### #######  ######  #######  ######     ##    ##  ######  ##   ####
+
+# Update the dialog window with elements for resolution method
+
+function update_dialog_resolution(dlg)
+{
+    switch( quantum_utils::get_value_at_xpath($QUANTUM_XPATH["resolutionMethod"]) )
+    {
+        case "court":
+            dlgitem_set(dlg, "resolutionMethodList", "TITLE", "Court");
+            break;
+        case "courtApproved":
+            dlgitem_set(dlg, "resolutionMethodList", "TITLE", "Court Approved");
+            break;
+        case "outOfCourt":
+            dlgitem_set(dlg, "resolutionMethodList", "TITLE", "Out of Court");
+            break;
+        default:
+            break;
+    }
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######           #####  ##     ##  #####  ######  ######  #######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ##   ## ##     ## ##   ## ##   ## ##   ## ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ####### ##  #  ## ####### ######  ##   ## #######
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##   ## ## ### ## ##   ## ##   ## ##   ##      ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ##   ##  ### ###  ##   ## ##   ## ######  #######
+
+# Update the dialog window with elements for awards
+
+function update_dialog_awards(dlg)
+{
+    local xpaths[];
+    local numOptions = split($QUANTUM_XPATH["awards"], xpaths, ',');
+
+    if (numOptions == 3)
+    {
+        dlgitem_set(dlg, "award", "VALUE", quantum_utils::get_value_at_xpath(xpaths[1]) );
+        dlgitem_set(dlg, "totalAward", "VALUE", quantum_utils::get_value_at_xpath(xpaths[2]) );
+    }
+
+    # if no metadata in file dialog value will be set to 0
+    dlgitem_set(dlg, "awardDateRPI", "VALUE", quantum_utils::get_value_at_xpath(QUANTUM_XPATH["retail-price-index"]));
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######          ######  ##    ## ######   #####  ######## ##  ######  ###    ## #######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ## ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ## #######
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##      ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### #######
+
+# Update the injury dialogs with viewable elements of the injury duration arrays
+#
+# Uses the PRIMARY_INDEX/SECONDARY_INDEX globals as offsets
+
+function update_dialog_durations(dlg)
+{
+    update_dialog_durations_primary(dlg);
+    update_dialog_durations_secondary(dlg);
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######          ######  ##    ## ######   #####  ######## ##  ######  ###    ## #######         ######  ######  ## ###    ###  #####  ######  ##    ##
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ## ##              ##   ## ##   ## ## ####  #### ##   ## ##   ##  ##  ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ## #######         ######  ######  ## ## #### ## ####### ######    ####
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##      ##         ##      ##   ## ## ##  ##  ## ##   ## ##   ##    ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ####### ##      ##   ## ## ##      ## ##   ## ##   ##    ##
+
+# Update the primary injury duration dialog
+
+function update_dialog_durations_primary(dlg)
+{
+    # populate primary dialog grid
+
+    local dialogNameID, dialogValueID;
+    local i, index;
+
+    for (i = 1; i <= MAX_PRIMARY_INJURY_DIALOGS; i++)
+    {
+        dialogNameID = "primaryInjury-" . i . "-name";
+        dialogValueID = "primaryInjury-" . i . "-duration";
+
+        index = i + PRIMARY_INDEX - 1;
+
+        if (index <= count(PRIMARY_INJURIES))
+        {
+            local value[];
+            split(PRIMARY_INJURIES[index], value, "|");
+
+            # remove multiple spaces
+            value[1] = quantum_utils::normalize_space(value[1]);
+
+            dlgitem_set(dlg, dialogNameID, "TITLE", value[1]);
+            dlgitem_set(dlg, dialogValueID, "TITLE", value[2]);
+        }
+        else
+        {
+            dlgitem_set(dlg, dialogNameID, "TITLE", "");
+            dlgitem_set(dlg, dialogValueID, "TITLE", "");
+        }
+    }
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######          ######  ##    ## ######   #####  ######## ##  ######  ###    ## #######         ####### #######  ######  ######  ###    ## ######   #####  ######  ##    ##
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ## ##              ##      ##      ##      ##    ## ####   ## ##   ## ##   ## ##   ##  ##  ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ## #######         ####### #####   ##      ##    ## ## ##  ## ##   ## ####### ######    ####
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##      ##              ## ##      ##      ##    ## ##  ## ## ##   ## ##   ## ##   ##    ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ####### ####### #######  ######  ######  ##   #### ######  ##   ## ##   ##    ##
+
+# Update the secondary injury duration dialog
+
+function update_dialog_durations_secondary(dlg)
+{
+    # populate secondary dialog grid
+
+    for (i = 1; i <= MAX_SECONDARY_INJURY_DIALOGS; i++)
+    {
+        dialogNameID = "secondaryInjury-" . i . "-name";
+        dialogValueID = "secondaryInjury-" . i . "-duration";
+
+        index = i + SECONDARY_INDEX - 1;
+
+        if (index <= count(SECONDARY_INJURIES))
+        {
+            local value[];
+            split(SECONDARY_INJURIES[index], value, "|");
+
+            # remove multiple spaces
+            value[1] = quantum_utils::normalize_space(value[1]);
+
+            dlgitem_set(dlg, dialogNameID, "TITLE", value[1]);
+            dlgitem_set(dlg, dialogValueID, "TITLE", value[2]);
+        }
+        else
+        {
+            dlgitem_set(dlg, dialogNameID, "TITLE", "");
+            dlgitem_set(dlg, dialogValueID, "TITLE", "");
+        }
+    }
+}
+
+
+##       ######   #####  ######          ######  ######  ## ###    ###  #####  ######  ##    ##      ## ###    ##      ## ##    ## ######  ## ####### #######
+##      ##    ## ##   ## ##   ##         ##   ## ##   ## ## ####  #### ##   ## ##   ##  ##  ##       ## ####   ##      ## ##    ## ##   ## ## ##      ##
+##      ##    ## ####### ##   ##         ######  ######  ## ## #### ## ####### ######    ####        ## ## ##  ##      ## ##    ## ######  ## #####   #######
+##      ##    ## ##   ## ##   ##         ##      ##   ## ## ##  ##  ## ##   ## ##   ##    ##         ## ##  ## ## ##   ## ##    ## ##   ## ## ##           ##
+#######  ######  ##   ## ######  ####### ##      ##   ## ## ##      ## ##   ## ##   ##    ## ####### ## ##   ####  #####   ######  ##   ## ## ####### #######
+
+# Update the PRIMARY_INJURIES global array from the injury durations in the document
+#
+# The PRIMARY_INJURY array is set up here. The name and the value are stored concatenated with
+# the "|" character which allows the array to be iterated more easily as there are no structs in ACL.
+
+function load_primary_injuries()
+{
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:primaryInjury/casereport:injuryDuration");
+
+    unsetvar PRIMARY_INJURIES;
+    global PRIMARY_INJURIES[];
+
+    # load up global array
+    local i;
+
+    for (i = 1; i <= numValidOID; i++)
+    {
+        local value[];
+        value[1] = oid_content(oid_child(nodeset[i]));
+
+        # attributes is an associative array
+        local attributes[];
+        local numAttrs = oid_attr_list(nodeset[i], attributes);
+
+        ### TODO: order attributes array so you get "1 year 4 months 45 days" instead of "4 months 1 year 45 days"
+
+        for (attr in attributes)
+        {
+            if (attr == "isPermanent")
+            {
+                # if permanent should be the only attribute
+                value[2] = "permanent";
+                break;
+            }
+            else
+            {
+                value[2] = value[2] . attributes[attr] . " " . attr . " ";
+            }
+        }
+
+        PRIMARY_INJURIES[i] = join(value, "|");
+    }
+}
+
+
+##       ######   #####  ######          ####### #######  ######  ######  ###    ## ######   #####  ######  ##    ##      ## ###    ##      ## ##    ## ######  ## ####### #######
+##      ##    ## ##   ## ##   ##         ##      ##      ##      ##    ## ####   ## ##   ## ##   ## ##   ##  ##  ##       ## ####   ##      ## ##    ## ##   ## ## ##      ##
+##      ##    ## ####### ##   ##         ####### #####   ##      ##    ## ## ##  ## ##   ## ####### ######    ####        ## ## ##  ##      ## ##    ## ######  ## #####   #######
+##      ##    ## ##   ## ##   ##              ## ##      ##      ##    ## ##  ## ## ##   ## ##   ## ##   ##    ##         ## ##  ## ## ##   ## ##    ## ##   ## ## ##           ##
+#######  ######  ##   ## ######  ####### ####### #######  ######  ######  ##   #### ######  ##   ## ##   ##    ## ####### ## ##   ####  #####   ######  ##   ## ## ####### #######
+
+# Update the SECONDARY_INJURIES global array from the injury durations in the document
+
+function load_secondary_injuries()
+{
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:secondaryInjury/casereport:injuryDuration");
+
+    unsetvar SECONDARY_INJURIES;
+    global SECONDARY_INJURIES[];
+
+    # load up global array
+    local i;
+
+    for (i = 1; i <= numValidOID; i++)
+    {
+        local value[];
+        value[1] = oid_content(oid_child(nodeset[i]));
+
+        # attributes is an associative array
+        local attributes[];
+        local numAttrs = oid_attr_list(nodeset[i], attributes);
+
+        for (attr in attributes)
+        {
+            if (attr == "isPermanent")
+            {
+                # if permanent should be the only attribute
+                value[2] = "permanent";
+                break;
+            }
+            else
+            {
+                value[2] = value[2] . attributes[attr] . " " . attr . " ";
+            }
+        }
+
+        SECONDARY_INJURIES[i] = join(value, "|");
+    }
+}
+
+##    ## ######  ######   #####  ######## #######         ######  ##    ## ######   #####  ######## ##  ######  ###    ##          #####  ######## ######## ######  ## ######  ##    ## ######## ####### #######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##         ##   ##    ##       ##    ##   ## ## ##   ## ##    ##    ##    ##      ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##         #######    ##       ##    ######  ## ######  ##    ##    ##    #####   #######
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##         ##   ##    ##       ##    ##   ## ## ##   ## ##    ##    ##    ##           ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ##   ##    ##       ##    ##   ## ## ######   ######     ##    ####### #######
+
+# Update the year/month/day attributes on an injuryDuration element
+
+function update_duration_attributes(element, duration)
+{
+    local years = 0, months = 0, days = 0, weeks = 0;
+
+    # check for permanence
+    if (index(duration, "p") != 0)
+    {
+        oid_modify_attr(element, "isPermanent", "true");
+        oid_delete_attr(element, "years");
+        oid_delete_attr(element, "months");
+        oid_delete_attr(element, "days");
+        return;
+    }
+
+    # TODO: fractional d/m/y not allowed by the reg ex, but are allowed by schema
+
+    # parse duration string
+    if (match(duration, '([0-9]+)[ ]*y') != 0)
+    {
+        years = match_result(1);
+    }
+
+    if (match(duration, '([0-9]+)[ ]*m') != 0)
+    {
+        months = match_result(1);
+    }
+
+    if (match(duration, '([0-9]+)[ ]*d') != 0)
+    {
+        days = match_result(1);
+    }
+
+    if (match(duration, '([0-9]+)[ ]*w') != 0)
+    {
+        weeks = match_result(1);
+    }
+
+    # handle weeks (which are not allowed in schema)
+    if (weeks > 0)
+    {
+        local yw = 0, dw = 0, mw = 0;
+
+        yw = weeks / 52;
+        weeks -= yw * 52;
+
+        if (weeks < 0)
+        {
+            weeks = 0;
+        }
+
+        mw = weeks / 4;
+        weeks -= mw * 4;
+
+        if (weeks < 0)
+        {
+            weeks = 0;
+        }
+
+        dw = weeks * 7;
+
+        years += yw;
+        months += mw;
+        days += dw;
+    }
+
+    # normalise days and months
+    if (days >= 30)
+    {
+        months += days / 30;
+        days -= (days / 30) * 30;
+    }
+
+    if (months >= 12)
+    {
+        years += months / 12;
+        months -= (months / 12) * 12;
+    }
+
+    # delete attributes if not specified, or have been normalised down to 0
+    if (years == 0)
+    {
+        oid_delete_attr(element, "years");
+    }
+    else
+    {
+        oid_modify_attr(element, "years", years);
+    }
+
+    if (months == 0)
+    {
+        oid_delete_attr(element, "months");
+    }
+    else
+    {
+        oid_modify_attr(element, "months", months);
+    }
+
+    if (days == 0)
+    {
+        oid_delete_attr(element, "days");
+    }
+    else
+    {
+        oid_modify_attr(element, "days", days);
+    }
+
+    if (years != 0 || months != 0 || days != 0)
+    {
+        oid_delete_attr(element, "isPermanent");
+    }
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ##  #####  ##       ######   ######          ######  ######  ##
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##               ##   ## ##   ## ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ## ####### ##      ##    ## ##   ###         ######  ######  ##
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ## ##   ## ##      ##    ## ##    ##         ##   ## ##      ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######  ## ##   ## #######  ######   ######  ####### ##   ## ##      ##
+
+# Update RPI dialog from RPI database
+
+function update_dialog_rpi(dlg)
+{
+    # get award date (in format "11 November 1991") and convert to "YYYY MMM"
+    local awardDate = quantum_utils::get_value_at_xpath("//casereport:resolutionDate/default:dateText");
+
+    local fields[];
+    local nd = split(awardDate, fields, " ");
+
+    awardDate = fields[3] . " " . toupper(substr(fields[2],1,3));
+
+    if (nd != 3 || awardDate == "")
+    {
+        error("Could not find valid award date. Check document.");
+        return;
+    }
+
+    # parse RPI database for matching value
+    local fid = open($RPI_DATABASE, "r");
+
+    if (fid == -1)
+    {
+        # file does not exist
+        response("RPI database could not be opened.\n\nCheck with the Quantum CA.")
+        return;
+    }
+
+    local line, n
+    local match = 0;
+    local rpiValue = 0;
+
+    while (1)
+    {
+        n = getline(fid, line);
+
+        if (n == 1)
+        {
+            # skip blank lines (i.e. only have \n)
+            continue;
+        }
+
+        if (n == 0)
+        {
+            # if at end of file, stop
+            break;
+        }
+
+        if (n == 3000)
+        {
+            # line too long
+            error("File line too long: " . line);
+            continue;
+        }
+
+        chop(line);
+
+        # remove quotes in line
+        gsub('\"', '', line);
+
+        # line is of form "2017 MAR,269.3"
+        split(line, fields, ",");
+        rpiValue = fields[2];
+
+        if (fields[1] == awardDate)
+        {
+            # have found the right entry so quit, if entry not found then will use last one in file
+            match = 1;
+            break;
+        }
+    }
+
+    if (match == 0)
+    {
+        response("RPI database may be out of date, using last available value of " . rpiValue . " for " . fields[1] . ".\n\nCheck with the Quantum CA.");
+    }
+
+    close(fid);
+
+    # if date could not be found in file then RPI will be set to 0
+    dlgitem_set(dlg, "awardDateRPI", "VALUE", rpiValue);
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######   ######   ######         ###    ### ####### ########  #####  ######   #####  ########  #####
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ##    ## ##              ####  #### ##         ##    ##   ## ##   ## ##   ##    ##    ##   ##
+##    ## ######  ##   ## #######    ##    #####           ##   ## ##    ## ##              ## #### ## #####      ##    ####### ##   ## #######    ##    #######
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ##    ## ##              ##  ##  ## ##         ##    ##   ## ##   ## ##   ##    ##    ##   ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ######   ######   ###### ####### ##      ## #######    ##    ##   ## ######  ##   ##    ##    ##   ##
+
+# Function to update document metadata, possibly as a callback
+
+# Note: makes extensive use of QUANTUM_XPATHS array to keep track of the various XPaths
+
+function update_doc_metadata(doc, op)
+{
+    if (op == 1)
+    {
+        # no reason not to proceed
+        return 0;
+    }
+
+    if (quantum_utils::xpath_exists("/casereport:caseReport/doc:metadata[@documentContentCountry='UK']") != 1)
+    {
+        error("Cannot find metadata. Please check document.")
+        return 0;
+    }
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "/casereport:caseReport/doc:metadata[@documentContentCountry='UK']/dc:metadata");
+    local metadataRoot = nodeset[1];
+
+    # add case name if no others (type = document), adding metadata if it does not exist
+
+    local caseName = quantum_utils::get_value_at_xpath(SUBMISSION_FORM["Case Name:"]);
+
+    local document = quantum_utils::xpath_exists(QUANTUM_XPATH["casename-document"]);
+    local submission = quantum_utils::xpath_exists(QUANTUM_XPATH["casename-submission"]);
+    local conversion = quantum_utils::xpath_exists(QUANTUM_XPATH["casename-conversion"]);
+
+    local metaName = "";
+
+    if (submission == 1)
+    {
+        # there is already a name from the conversion or the submission
+        metaName = quantum_utils::get_value_at_xpath(QUANTUM_XPATH["casename-submission"]);
+    }
+
+    if (conversion == 1)
+    {
+        # there is already a name from the conversion or the submission
+        metaName = quantum_utils::get_value_at_xpath(QUANTUM_XPATH["casename-conversion"]);
+    }
+
+    if (caseName != metaName)
+    {
+        # name has changed, or there is no submission/conversion name
+
+        if (document == 0)
+        {
+            # add element
+            goto_oid(metadataRoot);
+            insert_tag("dc:title");
+            modify_attr("meta:titleSource", "document");
+        }
+
+        # add the new or updated case name (this retains the original submission/conversion name)
+
+        if (quantum_utils::put_value_at_xpath(caseName, QUANTUM_XPATH["casename-document"]) == 0)
+        {
+            error("Could not insert case name in metadata.")
+        }
+    }
+
+    # add edited date, adding metadata if it does not exist
+
+    if (quantum_utils::xpath_exists(QUANTUM_XPATH["date-edited"]) == 0)
+    {
+        # add element
+        goto_oid(metadataRoot);
+        insert_tag("dc:date", window_doc("edit"), 1);
+        modify_attr("meta:dateType", "edited");
+    }
+
+    local now = quantum_utils::current_date_iso();
+
+    if (quantum_utils::put_value_at_xpath(now, QUANTUM_XPATH["date-edited"]) == 0)
+    {
+        error("Could not insert edited date in metadata.")
+    }
+
+    # add created date, adding metadata if it does not exist but not overwriting (assume current date if we have nothing else)
+    # if a submission or conversion date exists then do not make a created date
+
+    local created = quantum_utils::xpath_exists(QUANTUM_XPATH["date-created"]);
+    submission = quantum_utils::xpath_exists(QUANTUM_XPATH["date-submission"]);
+    conversion = quantum_utils::xpath_exists(QUANTUM_XPATH["date-conversion"]);
+
+    if (created == 0 && submission == 0 && conversion == 0)
+    {
+        # add element
+        goto_oid(metadataRoot);
+        insert_tag("dc:date", window_doc("edit"), 1);
+        modify_attr("meta:dateType", "created");
+
+        if (quantum_utils::put_value_at_xpath(now, QUANTUM_XPATH["date-created"]) == 0)
+        {
+            error("Could not insert created date in metadata.")
+        }
+    }
+
+    # update award date in metadata from the one in the document (in case it has changed)
+    # NOTE: this does not update the corresponding RPI value
+
+    local awardDate = quantum_utils::get_value_at_xpath(SUBMISSION_FORM["Judgment/Settlement Date:"]);
+
+    if (awardDate != "")
+    {
+        # convert award date of format "11 November 2001"
+        awardDate = quantum_utils::convert_date_to_iso(awardDate);
+
+        if (quantum_utils::put_value_at_xpath(awardDate, QUANTUM_XPATH["date-award"]) == 0)
+        {
+            error("Could not insert award date in metadata.")
+        }
+    }
+
+    return 0;
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######          #####  ######  ######  ##   ##    ##      ##      ## ####### ########
+##   ## ##   ## ####   ## ##   ## ##      ##              ##   ## ##   ## ##   ## ##    ##  ##       ##      ## ##         ##
+####### ####### ## ##  ## ##   ## ##      #####           ####### ######  ######  ##     ####        ##      ## #######    ##
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##   ## ##      ##      ##      ##         ##      ##      ##    ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##   ## ##      ##      ####### ## ####### ####### ## #######    ##
+
+# Callback function assigned to all apply dialog buttons associated with lists
+#
+# To handle the "lower camel case " requirement for 'resolutionMethod' we would ideally use the
+# 'appdata' attribute (which is what is in the vocabulary file). However, as the dialog list is
+# not composed of 'listtag's there does not seem to be any way to get it. dlgitem_get_appdata_at()
+# and its variants all work on outline lists, not regular ones. So converting the text to lower
+# camel case seems to be the only way to do it.
+
+# Single selection lists are straightforward, simply find the value from the dialog and replace
+# in the correct XPath
+
+function handle_apply_list(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    # dialog item that was clicked was the "Apply" button, remove this from the
+    # reported ID and append "List" to get the ID of the corresponding list box
+
+    local dialogID = substr(dlgitem, 1, index(dlgitem,'ApplyButton') - 1);
+    local dialogListID = dialogID . "List";
+    local selectedValue = dlgitem_get(win, dialogListID, "TITLE");
+
+    # note that using "VALUE" returns the *index* of the selected item
+
+    # if nothing selected just return
+    if (length(selectedValue) == 0)
+    {
+        return 0;
+    }
+
+    # special case: resolution method
+    if (dialogID == "resolutionMethod")
+    {
+        # despicable hack to convert to lower camel case because trying to retrieve appdata doesn't work
+        selectedValue = quantum_utils::to_lower_camel_case(selectedValue);
+    }
+
+    if (quantum_utils::put_value_at_xpath(selectedValue, $QUANTUM_XPATH[dialogID]) == 0)
+    {
+        error("Could not insert value for dialog: " . dialogID);
+    }
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######          #####  ######  ######  ##   ##    ##      ###    ### ##    ## ##   ######## ## ######  ##      #######
+##   ## ##   ## ####   ## ##   ## ##      ##              ##   ## ##   ## ##   ## ##    ##  ##       ####  #### ##    ## ##      ##    ## ##   ## ##      ##
+####### ####### ## ##  ## ##   ## ##      #####           ####### ######  ######  ##     ####        ## #### ## ##    ## ##      ##    ## ######  ##      #####
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##   ## ##      ##      ##      ##         ##  ##  ## ##    ## ##      ##    ## ##      ##      ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##   ## ##      ##      ####### ## ####### ##      ##  ######  ####### ##    ## ##      ####### #######
+
+# Callback function assigned to all dialog buttons associated with multiple selection lists
+
+# Multiple selection lists are more complex; must find which indexes were selected, insert new
+# elements for each index and then insert the value of that index
+
+function handle_apply_multiple(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    # dialog item that was clicked was the "Apply" button, remove this from the
+    # reported ID and append "Multiple" to get the ID of the corresponding list box
+
+    local dialogID = substr(dlgitem, 1, index(dlgitem,'ApplyButton') - 1);
+    local dialogListID = dialogID . "Multiple";
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, $QUANTUM_XPATH[dialogID]);
+
+    if (numValidOID == 0)
+    {
+        # return if no OID found (e.g. no claim type)
+        error("Could not find suitable location for element.");
+        return;
+    }
+
+    # scroll to the first "classification" structure
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1]);
+
+    # get list of selected nodes
+
+    local selectedValues[];
+    dlgitem_get_select_array(win, dialogListID, selectedValues);
+
+    # Note: selectedValues contains list of selected indexes, use dlgitem_get_list_at() to get value
+
+    if (count(selectedValues) == 0)
+    {
+        error("No values selected in list.");
+        return;
+    }
+
+    # select the contents of the classification OID, not the enclosing tags
+
+    oid_select($nodeset[1]);
+    delete_mark;
+
+    local i;
+
+    # insert new tags with selected items
+    for (i = 1; i <= count(selectedValues); i++)
+    {
+        insert_tag("classify:classItem");
+        insert_tag("classify:classItemIdentifier");
+        insert_tag("classify:className");
+
+        insert_string(dlgitem_get_list_at(win, dialogListID, selectedValues[i]));
+
+        ElementEnd;
+        ElementEnd;
+        ElementEnd;
+    }
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######          #####  ######  ######  ##   ##    ##   ######## ######  ####### #######
+##   ## ##   ## ####   ## ##   ## ##      ##              ##   ## ##   ## ##   ## ##    ##  ##       ##    ##   ## ##      ##
+####### ####### ## ##  ## ##   ## ##      #####           ####### ######  ######  ##     ####        ##    ######  #####   #####
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##   ## ##      ##      ##      ##         ##    ##   ## ##      ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##   ## ##      ##      ####### ## ####### ##    ##   ## ####### #######
+
+# Callback function assigned to all apply dialog buttons associated with trees
+
+# Tree lists are tricky; need to handle parent and child relationships
+
+function handle_apply_tree(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    # dialog item that was clicked was the "Apply" button, whose ID ends in 'ApplyButton'
+    # remove this from the reported ID to get the ID of the corresponding tree control
+
+    local dialogID = substr(dlgitem, 1, index(dlgitem,'ApplyButton') - 1);
+    local dialogTreeID = dialogID . "Tree";
+
+    # get the OID of the location in the document from the relevant XPath
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, $QUANTUM_XPATH[dialogID]);
+
+    if (numValidOID == 0)
+    {
+        # return if no OID found (e.g. no secondaryInjury)
+
+        if (dlgitem == "clinicalNegligenceApplyButton")
+        {
+            # if the Clin Neg button was clicked but the element cannot be found then not a Clin Neg document
+            error("Not a Clinical Negligence document");
+        }
+        else
+        {
+            error("Could not find suitable location for element.");
+        }
+
+        return;
+    }
+
+    # scroll to the first "classification" structure
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1]);
+
+    # select the contents of the classification OID, not the enclosing tags
+
+    oid_select($nodeset[1]);
+
+    # get the list of parent nodes to loop through
+
+    local parentNodes[];
+    dlgitem_get_list_array(win, dialogTreeID, parentNodes);
+
+    # get list tag (ID) of the tree control
+
+    local treeListTag = dlgitem_get_listtag(win, dialogTreeID);
+
+    local firstCheck = 0;
+
+    local i;
+
+    for (i = 1; i <= count(parentNodes); i++)
+    {
+        # if parent node is checked...
+
+        if (dlgitem_get_check_at(win, treeListTag, i) == 1)
+        {
+            parentListTag = dlgitem_get_sublisttag(win, dialogTreeID, treeListTag, i, 1);
+
+            local childNodes[];
+            dlgitem_get_list_array(win, parentListTag, childNodes);
+
+            # check if no child nodes selected and skip if that's the case
+
+            childCheckCount = 0;
+
+            local j;
+
+            for (j = 1; j <= count(childNodes); j++)
+            {
+                childListTag = dlgitem_get_sublisttag(win, dialogTreeID, parentListTag, j, 1);
+
+                if (dlgitem_get_check_at(win, parentListTag, j) == 1)
+                {
+                    childCheckCount++;
+                }
+            }
+
+            if (childCheckCount == 0)
+            {
+                error("A parent node was selected without a child node (" . dialogTreeID . ")");
+                continue;
+            }
+
+            # now we know there is a checked parent node with valid child nodes
+            # delete the selection - but only the first time through
+
+            if (firstCheck == 0)
+            {
+                # if this is the first child checked then delete the selection
+
+                delete_mark;
+                firstCheck = 1;
+            }
+            else
+            {
+                # on subsequent child nodes, move insertion point
+
+                ElementEnd;
+            }
+
+			local parentInjuryName = dlgitem_get_list_at(win, treeListTag, i);
+
+            # insert classification structure
+
+            insert_tag("classify:classItem");
+            insert_tag("classify:classItemIdentifier");
+			insert_tag("classify:className");
+
+            # insert parent name
+
+            insert_string( parentInjuryName );
+
+            # insert topic PGUID for injury if not clin neg
+
+            if (dialogID == "clinicalNegligence")
+            {
+                # go to next insertion point
+
+                ElementEnd;
+                ElementEnd;
+            }
+            else
+            {
+                TabRight;
+                TabRight;
+                insert_tag("topic:topicReference", current_doc(), 1);
+                modify_attr("guid:guid", PARENT_PGUID[parentInjuryName]);
+            }
+
+            # now insert checked child nodes
+
+            for (j = 1; j <= count(childNodes); j++)
+            {
+                childListTag = dlgitem_get_sublisttag(win, dialogTreeID, parentListTag, j);
+
+                if (dlgitem_get_check_at(win, parentListTag, j) == 1)
+                {
+                    local childInjuryName = dlgitem_get_list_at(win, parentListTag, j);
+
+                    # insert classification structure
+
+                    insert_tag("classify:classItem");
+					insert_tag("classify:classItemIdentifier");
+					insert_tag("classify:className");
+
+                    # insert child name
+
+                    insert_string( childInjuryName );
+
+                    # insert topic PGUID for injury if not clin neg
+
+                    if (dialogID == "clinicalNegligence")
+                    {
+                        # go to next insertion point
+
+                        ElementEnd;
+                        ElementEnd;
+                        ElementEnd;
+                    }
+                    else
+                    {
+                        TabRight;
+                        TabRight;
+                        insert_tag("topic:topicReference", current_doc(), 1);
+                        modify_attr("guid:guid", CHILD_PGUID[childInjuryName]);
+                    }
+                }
+            }
+        }
+    }
+
+    # tidy up selection if no parent was checked
+
+    ElementEnd;
+
+    # if there are additional classification elements then delete them
+
+    if (numValidOID > 1)
+    {
+        local i;
+
+        for (i = 2; i <= numValidOID; i++)
+        {
+            # select the enclosing 'classification' tags as well as the content
+            oid_select($nodeset[i], 1, 1, 1);
+            delete_mark
+        }
+    }
+
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######          #####  ######  ######  ##   ##    ##       #####  ##     ##  #####  ######  ######
+##   ## ##   ## ####   ## ##   ## ##      ##              ##   ## ##   ## ##   ## ##    ##  ##       ##   ## ##     ## ##   ## ##   ## ##   ##
+####### ####### ## ##  ## ##   ## ##      #####           ####### ######  ######  ##     ####        ####### ##  #  ## ####### ######  ##   ##
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##   ## ##      ##      ##      ##         ##   ## ## ### ## ##   ## ##   ## ##   ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##   ## ##      ##      ####### ## ####### ##   ##  ### ###  ##   ## ##   ## ######
+
+# Callback function assigned to all apply dialog buttons associated with award
+
+function handle_apply_award(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    local xpaths[];
+    local numOptions = split($QUANTUM_XPATH["awards"], xpaths, ',');
+
+    if (numOptions != 3)
+    {
+        error("Incorrect number of options for awards.");
+        return;
+    }
+
+    # get textbox value "award"
+
+    local awardValue = dlgitem_get(win, "award", "VALUE");
+    awardValue = quantum_utils::to_fixed(awardValue);
+
+    if (quantum_utils::put_value_at_xpath(quantum_utils::to_currency(awardValue), xpaths[1]) == 0)
+    {
+        error("Could not insert award value.");
+    }
+
+    if (quantum_utils::put_value_at_xpath(awardValue, xpaths[1] . "/@normalizedValue") == 0)
+    {
+        error("Could not insert award value attribute.");
+    }
+
+    # get textbox value "totalAward"
+
+    local totalAwardValue = dlgitem_get(win, "totalAward", "VALUE");
+    totalAwardValue = quantum_utils::to_fixed(totalAwardValue);
+
+    if (quantum_utils::put_value_at_xpath(quantum_utils::to_currency(totalAwardValue), xpaths[2]) == 0)
+    {
+        error("Could not insert total award value.");
+    }
+
+    if (quantum_utils::put_value_at_xpath(totalAwardValue, xpaths[2] . "/@normalizedValue") == 0)
+    {
+        error("Could not insert total award value attribute.");
+    }
+
+    # update total award attribute, same as totalAwardValue, xpath[3] is an attribute
+
+    if (quantum_utils::put_value_at_xpath(totalAwardValue, xpaths[3]) == 0)
+    {
+        error("Could not insert overall total award value attribute.");
+    }
+
+    # get award date RPI
+
+    # check that a metadata block exists, create if it does not
+    if (quantum_utils::xpath_exists("/casereport:caseReport/doc:metadata") == 0)
+    {
+        add_metadata();
+    }
+
+    local awardDateRPI = dlgitem_get(win, "awardDateRPI", "VALUE");
+    awardDateRPI = quantum_utils::to_fixed(awardDateRPI,1);
+
+    if (quantum_utils::put_value_at_xpath(awardDateRPI, QUANTUM_XPATH["retail-price-index"]) == 0)
+    {
+        error("Could not insert award date RPI.");
+    }
+
+    # update dialog
+
+    update_dialog_awards(DIALOG_ID[current_doc()]);
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######          #####  ######  ######  ##   ##    ##      ######  ##    ## ######   #####  ######## ##  ######  ###    ##
+##   ## ##   ## ####   ## ##   ## ##      ##              ##   ## ##   ## ##   ## ##    ##  ##       ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##
+####### ####### ## ##  ## ##   ## ##      #####           ####### ######  ######  ##     ####        ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##   ## ##      ##      ##      ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##   ## ##      ##      ####### ## ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   ####
+
+# Callback function assigned to apply dialog button associated with durations
+#
+# The user cannot add new durations using the dialog, as the "name" fields are read only.
+# Therefore we are assured that looping over e.g. PRIMARY_INJURY[] will sync with data in document
+
+function handle_apply_duration(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    apply_duration_primary(win);
+    apply_duration_secondary(win);
+
+    update_dialog_durations(win);
+}
+
+
+ #####  ######  ######  ##   ##    ##      ######  ##    ## ######   #####  ######## ##  ######  ###    ##         ######  ######  ## ###    ###  #####  ######  ##    ##
+##   ## ##   ## ##   ## ##    ##  ##       ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##         ##   ## ##   ## ## ####  #### ##   ## ##   ##  ##  ##
+####### ######  ######  ##     ####        ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##         ######  ######  ## ## #### ## ####### ######    ####
+##   ## ##      ##      ##      ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##         ##      ##   ## ## ##  ##  ## ##   ## ##   ##    ##
+##   ## ##      ##      ####### ## ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ##      ##   ## ## ##      ## ##   ## ##   ##    ##
+
+# Apply changes to primary injuries
+
+function apply_duration_primary(win)
+{
+    # process primary injuries
+
+    update_primary_injuries(win);
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:primaryInjury/casereport:injuryDuration");
+
+    if (numValidOID == 0)
+    {
+        # return if no OID found (e.g. no primaryInjury/secondary or no injuryDuration)
+        return;
+    }
+
+    if (numValidOID != count(PRIMARY_INJURIES))
+    {
+        error("Primary injury durations mismatch - please update dialog");
+        return;
+    }
+
+    for (i = 1; i <= numValidOID; i++)
+    {
+        local value[];
+        split(PRIMARY_INJURIES[i], value, "|");
+        update_duration_attributes(nodeset[i], value[2]);
+    }
+
+    load_primary_injuries();
+}
+
+
+ #####  ######  ######  ##   ##    ##      ######  ##    ## ######   #####  ######## ##  ######  ###    ##         ####### #######  ######  ######  ###    ## ######   #####  ######  ##    ##
+##   ## ##   ## ##   ## ##    ##  ##       ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##         ##      ##      ##      ##    ## ####   ## ##   ## ##   ## ##   ##  ##  ##
+####### ######  ######  ##     ####        ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##         ####### #####   ##      ##    ## ## ##  ## ##   ## ####### ######    ####
+##   ## ##      ##      ##      ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##              ## ##      ##      ##    ## ##  ## ## ##   ## ##   ## ##   ##    ##
+##   ## ##      ##      ####### ## ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ####### #######  ######  ######  ##   #### ######  ##   ## ##   ##    ##
+
+# Apply changes to secondary injuries
+
+function apply_duration_secondary(win)
+{
+    # process secondary injuries
+
+    update_secondary_injuries(win);
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:secondaryInjury/casereport:injuryDuration");
+
+    if (numValidOID == 0)
+    {
+        # return if no OID found (e.g. no primaryInjury/secondary or no injuryDuration)
+        return;
+    }
+
+    if (numValidOID != count(SECONDARY_INJURIES))
+    {
+        error("Secondary injury durations mismatch - please update dialog");
+        return;
+    }
+
+    for (i = 1; i <= numValidOID; i++)
+    {
+        local value[];
+        split(SECONDARY_INJURIES[i], value, "|");
+        update_duration_attributes(nodeset[i], value[2]);
+    }
+
+    load_secondary_injuries();
+}
+
+
+##    ## ######  ######   #####  ######## #######         ######  ######  ## ###    ###  #####  ######  ##    ##      ## ###    ##      ## ##    ## ######  ## ####### #######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ##   ## ## ####  #### ##   ## ##   ##  ##  ##       ## ####   ##      ## ##    ## ##   ## ## ##      ##
+##    ## ######  ##   ## #######    ##    #####           ######  ######  ## ## #### ## ####### ######    ####        ## ## ##  ##      ## ##    ## ######  ## #####   #######
+##    ## ##      ##   ## ##   ##    ##    ##              ##      ##   ## ## ##  ##  ## ##   ## ##   ##    ##         ## ##  ## ## ##   ## ##    ## ##   ## ## ##           ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ##      ##   ## ## ##      ## ##   ## ##   ##    ## ####### ## ##   ####  #####   ######  ##   ## ## ####### #######
+
+# Update the PRIMARY_INJURIES array from the dialog
+
+function update_primary_injuries(dlg)
+{
+    # populate primary injuries from primary injury dialog grid
+
+    local dialogNameID, dialogValueID;
+    local i, index;
+
+    for (i = 1; i <= MAX_PRIMARY_INJURY_DIALOGS; i++)
+    {
+        dialogNameID = "primaryInjury-" . i . "-name";
+        dialogValueID = "primaryInjury-" . i . "-duration";
+
+        index = i + PRIMARY_INDEX - 1;
+
+        if (index <= count(PRIMARY_INJURIES))
+        {
+            local value[];
+
+            value[1] = dlgitem_get(dlg, dialogNameID, "VALUE");
+            value[2] = dlgitem_get(dlg, dialogValueID, "VALUE");
+
+            PRIMARY_INJURIES[index] = join(value, "|");
+        }
+    }
+}
+
+
+##    ## ######  ######   #####  ######## #######         ####### #######  ######  ######  ###    ## ######   #####  ######  ##    ##      ## ###    ##      ## ##    ## ######  ## ####### #######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##      ##      ##      ##    ## ####   ## ##   ## ##   ## ##   ##  ##  ##       ## ####   ##      ## ##    ## ##   ## ## ##      ##
+##    ## ######  ##   ## #######    ##    #####           ####### #####   ##      ##    ## ## ##  ## ##   ## ####### ######    ####        ## ## ##  ##      ## ##    ## ######  ## #####   #######
+##    ## ##      ##   ## ##   ##    ##    ##                   ## ##      ##      ##    ## ##  ## ## ##   ## ##   ## ##   ##    ##         ## ##  ## ## ##   ## ##    ## ##   ## ## ##           ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ####### #######  ######  ######  ##   #### ######  ##   ## ##   ##    ## ####### ## ##   ####  #####   ######  ##   ## ## ####### #######
+
+# Update the SECONDARY_INJURIES array from the dialog
+
+function update_secondary_injuries(dlg)
+{
+    # populate secondary injuries from secondary injury dialog grid
+
+    local dialogNameID, dialogValueID;
+    local i, index;
+
+    for (i = 1; i <= MAX_SECONDARY_INJURY_DIALOGS; i++)
+    {
+        dialogNameID = "secondaryInjury-" . i . "-name";
+        dialogValueID = "secondaryInjury-" . i . "-duration";
+
+        index = i + SECONDARY_INDEX - 1;
+
+        if (index <= count(SECONDARY_INJURIES))
+        {
+            local value[];
+
+            value[1] = dlgitem_get(dlg, dialogNameID, "VALUE");
+            value[2] = dlgitem_get(dlg, dialogValueID, "VALUE");
+
+            SECONDARY_INJURIES[index] = join(value, "|");
+        }
+    }
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######         ###    ## ####### ##   ## ########      ######  ##    ## ######   #####  ######## ##  ######  ###    ##         ######  ######  ## ###    ###  #####  ######  ##    ##
+##   ## ##   ## ####   ## ##   ## ##      ##              ####   ## ##       ## ##     ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##         ##   ## ##   ## ## ####  #### ##   ## ##   ##  ##  ##
+####### ####### ## ##  ## ##   ## ##      #####           ## ##  ## #####     ###      ##         ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##         ######  ######  ## ## #### ## ####### ######    ####
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##  ## ## ##       ## ##     ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##         ##      ##   ## ## ##  ##  ## ##   ## ##   ##    ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##   #### ####### ##   ##    ## ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ##      ##   ## ## ##      ## ##   ## ##   ##    ##
+
+# Callback to load next set of durations into primary durations grid
+
+function handle_next_duration_primary(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    update_primary_injuries(win);
+
+    if (PRIMARY_INDEX + MAX_PRIMARY_INJURY_DIALOGS < count(PRIMARY_INJURIES))
+    {
+        PRIMARY_INDEX += MAX_PRIMARY_INJURY_DIALOGS;
+    }
+
+    update_dialog_durations_primary(DIALOG_ID[current_doc()]);
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######         ######  ######  ####### ##    ##        ######  ##    ## ######   #####  ######## ##  ######  ###    ##         ######  ######  ## ###    ###  #####  ######  ##    ##
+##   ## ##   ## ####   ## ##   ## ##      ##              ##   ## ##   ## ##      ##    ##        ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##         ##   ## ##   ## ## ####  #### ##   ## ##   ##  ##  ##
+####### ####### ## ##  ## ##   ## ##      #####           ######  ######  #####   ##    ##        ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##         ######  ######  ## ## #### ## ####### ######    ####
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##      ##   ## ##       ##  ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##         ##      ##   ## ## ##  ##  ## ##   ## ##   ##    ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##      ##   ## #######   ####  ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ##      ##   ## ## ##      ## ##   ## ##   ##    ##
+
+# Callback to load previous set of durations into primary durations grid
+
+function handle_prev_duration_primary(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    update_primary_injuries(win);
+
+    if (PRIMARY_INDEX - MAX_PRIMARY_INJURY_DIALOGS >= 1)
+    {
+        PRIMARY_INDEX -= MAX_PRIMARY_INJURY_DIALOGS;
+    }
+
+    update_dialog_durations_primary(DIALOG_ID[current_doc()]);
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######         ###    ## ####### ##   ## ########      ######  ##    ## ######   #####  ######## ##  ######  ###    ##         ####### #######  ######  ######  ###    ## ######   #####  ######  ##    ##
+##   ## ##   ## ####   ## ##   ## ##      ##              ####   ## ##       ## ##     ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##         ##      ##      ##      ##    ## ####   ## ##   ## ##   ## ##   ##  ##  ##
+####### ####### ## ##  ## ##   ## ##      #####           ## ##  ## #####     ###      ##         ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##         ####### #####   ##      ##    ## ## ##  ## ##   ## ####### ######    ####
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##  ## ## ##       ## ##     ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##              ## ##      ##      ##    ## ##  ## ## ##   ## ##   ## ##   ##    ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##   #### ####### ##   ##    ## ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ####### #######  ######  ######  ##   #### ######  ##   ## ##   ##    ##
+
+# Callback to load next set of durations into secondary durations grid
+
+function handle_next_duration_secondary(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    update_secondary_injuries(win);
+
+    if (SECONDARY_INDEX + MAX_SECONDARY_INJURY_DIALOGS < count(SECONDARY_INJURIES))
+    {
+        SECONDARY_INDEX += MAX_SECONDARY_INJURY_DIALOGS;
+    }
+
+    update_dialog_durations_secondary(DIALOG_ID[current_doc()]);
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######         ######  ######  ####### ##    ##        ######  ##    ## ######   #####  ######## ##  ######  ###    ##         ####### #######  ######  ######  ###    ## ######   #####  ######  ##    ##
+##   ## ##   ## ####   ## ##   ## ##      ##              ##   ## ##   ## ##      ##    ##        ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##         ##      ##      ##      ##    ## ####   ## ##   ## ##   ## ##   ##  ##  ##
+####### ####### ## ##  ## ##   ## ##      #####           ######  ######  #####   ##    ##        ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##         ####### #####   ##      ##    ## ## ##  ## ##   ## ####### ######    ####
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##      ##   ## ##       ##  ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##              ## ##      ##      ##    ## ##  ## ## ##   ## ##   ## ##   ##    ##
+##   ## ##   ## ##   #### ######  ####### ####### ####### ##      ##   ## #######   ####  ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### ####### ####### #######  ######  ######  ##   #### ######  ##   ## ##   ##    ##
+
+# Callback to load previous set of durations into secondary durations grid
+
+function handle_prev_duration_secondary(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    update_secondary_injuries(win)
+
+    if (SECONDARY_INDEX - MAX_SECONDARY_INJURY_DIALOGS >= 1)
+    {
+        SECONDARY_INDEX -= MAX_SECONDARY_INJURY_DIALOGS;
+    }
+
+    update_dialog_durations_secondary(DIALOG_ID[current_doc()]);
+}
+
+
+##   ##  #####  ###    ## ######  ##      #######         ##    ## ######  ######   #####  ######## #######         ######  ######  ##
+##   ## ##   ## ####   ## ##   ## ##      ##              ##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ##   ## ##
+####### ####### ## ##  ## ##   ## ##      #####           ##    ## ######  ##   ## #######    ##    #####           ######  ######  ##
+##   ## ##   ## ##  ## ## ##   ## ##      ##              ##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ##      ##
+##   ## ##   ## ##   #### ######  ####### ####### #######  ######  ##      ######  ##   ##    ##    ####### ####### ##   ## ##      ##
+
+# Handle the 'Update RPI' button
+
+function handle_update_rpi(win, dlgitem, event, data, appdata)
+{
+    if (event != "ITEM_CHANGED")
+    {
+        return 0;
+    }
+
+    if (check_rpi_database() == 0)
+    {
+        # download new version of RPI file
+        copy_file $RPI_RESOURCE $RPI_DATABASE
+    }
+
+    update_dialog_rpi(DIALOG_ID[current_doc()]);
+}
+
+
+ ###### ##   ## #######  ###### ##   ##         ######  ######  ##         ######   #####  ########  #####  ######   #####  ####### #######
+##      ##   ## ##      ##      ##  ##          ##   ## ##   ## ##         ##   ## ##   ##    ##    ##   ## ##   ## ##   ## ##      ##
+##      ####### #####   ##      #####           ######  ######  ##         ##   ## #######    ##    ####### ######  ####### ####### #####
+##      ##   ## ##      ##      ##  ##          ##   ## ##      ##         ##   ## ##   ##    ##    ##   ## ##   ## ##   ##      ## ##
+ ###### ##   ## #######  ###### ##   ## ####### ##   ## ##      ## ####### ######  ##   ##    ##    ##   ## ######  ##   ## ####### #######
+
+# Function to check prescence and age of RPI database
+# Returns 1 if it's all OK, 0 otherwise
+
+function check_rpi_database()
+{
+    # open file for reading
+    local fid = open($RPI_DATABASE, "r");
+
+    if (fid == -1)
+    {
+        # file does not exist
+        return 0;
+    }
+
+    local line, n;
+
+    local nextRelease = "";
+
+    while (1)
+    {
+        n = getline(fid, line);
+
+        if (n == 1)
+        {
+            # skip blank lines (i.e. only have \n)
+            continue;
+        }
+
+        if (n == 0)
+        {
+            # if at end of file, stop
+            break;
+        }
+
+        if (n == 3000)
+        {
+            # line too long
+            error("File line too long: " . line);
+            continue;
+        }
+
+        chop(line);
+
+        # remove quotes in line
+        gsub('\"', '', line);
+
+        if (index(line, "Next release") != 0)
+        {
+            # need to parse string of form: "Next release,16 May 2017"
+            local fields[];
+            split(line, fields, ",");
+
+### use string after index?
+
+            nextRelease = quantum_utils::convert_date_to_iso(fields[2]);
+
+            break;
+        }
+    }
+
+    close(fid);
+
+    if (nextRelease == "")
+    {
+        # file is corrupt or truncated?
+        error("Could not check RPI database currency. File may be out of date.")
+        return 0;
+    }
+
+    # note that format of time_date() is "Mon Dec 28 17:23:52 1992"
+    local currentDate = quantum_utils::current_date_iso();
+
+    if (quantum_utils::compare_date(currentDate, nextRelease) == 1)
+    {
+        # file is out of date
+        return 0;
+    }
+
+    return 1;
+}
+
+
+ #####  ######  ######          ####### #######  ######  ######  ###    ## ######   #####  ######  ##    ##      ## ###    ##      ## ##    ## ######  ##    ##
+##   ## ##   ## ##   ##         ##      ##      ##      ##    ## ####   ## ##   ## ##   ## ##   ##  ##  ##       ## ####   ##      ## ##    ## ##   ##  ##  ##
+####### ##   ## ##   ##         ####### #####   ##      ##    ## ## ##  ## ##   ## ####### ######    ####        ## ## ##  ##      ## ##    ## ######    ####
+##   ## ##   ## ##   ##              ## ##      ##      ##    ## ##  ## ## ##   ## ##   ## ##   ##    ##         ## ##  ## ## ##   ## ##    ## ##   ##    ##
+##   ## ######  ######  ####### ####### #######  ######  ######  ##   #### ######  ##   ## ##   ##    ## ####### ## ##   ####  #####   ######  ##   ##    ##
+
+# Function to add a secondary injury block
+
+function add_secondary_injury()
+{
+    # get the OID of the casereport:secondaryInjury
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:primaryInjury");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for secondary injury. Insert primary injury if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of the secondary injury
+
+        error("Multiple locations for secondary injury. Delete extraneous primary injury elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    # go to end of primary injury, this will be before any injury infection if one exists
+    ElementEnd;
+
+    local success = insert_tag("casereport:secondaryInjury");
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. secondaryInjury already exists)
+
+        error("Could not insert secondary injury. Check if it already exists.");
+        return;
+    }
+
+    add_secondary_injury_classification();
+
+    ElementEnd;
+    ElementEnd;
+    ElementEnd;
+    ElementEnd;
+    ElementEnd;
+
+    insert_tag("casereport:injuryDescription");
+    insert_tag("default:p");
+}
+
+
+ #####  ######  ######          ####### #######  ######  ######  ###    ## ######   #####  ######  ##    ##      ## ###    ##      ## ##    ## ######  ##    ##       ###### ##       #####  ####### ####### ## ####### ##  ######  #####  ######## ##  ######  ###    ##
+##   ## ##   ## ##   ##         ##      ##      ##      ##    ## ####   ## ##   ## ##   ## ##   ##  ##  ##       ## ####   ##      ## ##    ## ##   ##  ##  ##       ##      ##      ##   ## ##      ##      ## ##      ## ##      ##   ##    ##    ## ##    ## ####   ##
+####### ##   ## ##   ##         ####### #####   ##      ##    ## ## ##  ## ##   ## ####### ######    ####        ## ## ##  ##      ## ##    ## ######    ####        ##      ##      ####### ####### ####### ## #####   ## ##      #######    ##    ## ##    ## ## ##  ##
+##   ## ##   ## ##   ##              ## ##      ##      ##    ## ##  ## ## ##   ## ##   ## ##   ##    ##         ## ##  ## ## ##   ## ##    ## ##   ##    ##         ##      ##      ##   ##      ##      ## ## ##      ## ##      ##   ##    ##    ## ##    ## ##  ## ##
+##   ## ######  ######  ####### ####### #######  ######  ######  ##   #### ######  ##   ## ##   ##    ## ####### ## ##   ####  #####   ######  ##   ##    ## #######  ###### ####### ##   ## ####### ####### ## ##      ##  ###### ##   ##    ##    ##  ######  ##   ####
+
+# Function to add a secondary injury classification
+
+function add_secondary_injury_classification()
+{
+    # get the OID of the casereport:secondaryInjury
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:secondaryInjury");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for secondary injury classification. Insert secondary injury if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of the secondary injury
+
+        error("Multiple locations for secondary injury classification. Delete extraneous secondary injury elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1]);
+
+    local success = insert_tag("classify:classification"); # also adds "classify:classItem"
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. secondaryInjury classification already exists)
+
+        error("Could not insert secondary injury classification. Check if it already exists.");
+        return;
+    }
+
+    ElementStart;
+    modify_attr("classScheme","caseinfo:injurytype");
+    TabRight;
+    insert_tag("classify:classItemIdentifier");
+    insert_tag("classify:className");
+
+    ElementEnd;
+    ElementEnd;
+
+    insert_tag("classify:classItem");
+    insert_tag("classify:classItemIdentifier");
+    insert_tag("classify:className");
+}
+
+
+ #####  ######  ######          ## ###    ##      ## ##    ## ######  ##    ##      ######  ##    ## ######   #####  ######## ##  ######  ###    ##
+##   ## ##   ## ##   ##         ## ####   ##      ## ##    ## ##   ##  ##  ##       ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ##
+####### ##   ## ##   ##         ## ## ##  ##      ## ##    ## ######    ####        ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ##
+##   ## ##   ## ##   ##         ## ##  ## ## ##   ## ##    ## ##   ##    ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##
+##   ## ######  ######  ####### ## ##   ####  #####   ######  ##   ##    ## ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   ####
+
+# Function to add an injury duration of the indicated type
+
+function add_injury_duration(type)
+{
+    if (type != "primary" && type != "secondary")
+    {
+        return;
+    }
+
+    # get the OID of the casereport:<type>Injury
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:" . type . "Injury");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for " . type . " injury classification. Insert " . type . " injury if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of the injury
+
+        error("Multiple locations for " . type . " injury classification. Delete extraneous " . type . " injury elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1]);
+
+    local success = insert_tag("casereport:injuryDuration"); # also adds "default:p"
+
+    if (success == 0)
+    {
+        # invalid markup
+
+        error("Could not insert " . type . " injury duration.");
+        return;
+    }
+}
+
+
+ #####  ######  ######          ## ###    ##      ## ##    ## ######  ##    ##      ## ###    ## ####### #######  ###### ######## ##  ######  ###    ## #######
+##   ## ##   ## ##   ##         ## ####   ##      ## ##    ## ##   ##  ##  ##       ## ####   ## ##      ##      ##         ##    ## ##    ## ####   ## ##
+####### ##   ## ##   ##         ## ## ##  ##      ## ##    ## ######    ####        ## ## ##  ## #####   #####   ##         ##    ## ##    ## ## ##  ## #######
+##   ## ##   ## ##   ##         ## ##  ## ## ##   ## ##    ## ##   ##    ##         ## ##  ## ## ##      ##      ##         ##    ## ##    ## ##  ## ##      ##
+##   ## ######  ######  ####### ## ##   ####  #####   ######  ##   ##    ## ####### ## ##   #### ##      #######  ######    ##    ##  ######  ##   #### #######
+
+# Function to add an injury infections block
+
+function add_injury_infections()
+{
+    # get the OID of the casereport:injuryEvent
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:injuryEvent");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for injury infection. Insert injury event if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of the injuryEvent
+
+        error("Multiple locations for injury infections. Delete extraneous injury event elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    local success = insert_tag("casereport:injuryInfections"); # also adds "default:p"
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. injuryInfections already exists)
+
+        error("Could not add injury infection. Check if it already exists.");
+        return;
+    }
+}
+
+
+ #####  ######  ######           ######  ######  ##    ## ######  ########           ## ##    ## ######  ## ####### ######  ##  ###### ######## ##  ######  ###    ##
+##   ## ##   ## ##   ##         ##      ##    ## ##    ## ##   ##    ##              ## ##    ## ##   ## ## ##      ##   ## ## ##         ##    ## ##    ## ####   ##
+####### ##   ## ##   ##         ##      ##    ## ##    ## ######     ##              ## ##    ## ######  ## ####### ##   ## ## ##         ##    ## ##    ## ## ##  ##
+##   ## ##   ## ##   ##         ##      ##    ## ##    ## ##   ##    ##         ##   ## ##    ## ##   ## ##      ## ##   ## ## ##         ##    ## ##    ## ##  ## ##
+##   ## ######  ######  #######  ######  ######   ######  ##   ##    ## #######  #####   ######  ##   ## ## ####### ######  ##  ######    ##    ##  ######  ##   ####
+
+# Function to add a jurisdiction to court information
+
+function add_court_jurisdiction()
+{
+    # get the OID of the jurisinfo:courtInformation
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//jurisinfo:courtInformation");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for court jurisdiction. Insert court information if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of the courtInformation
+
+        error("Multiple locations for court jurisdiction. Delete extraneous court information elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    local success = insert_tag("jurisinfo:jurisdiction");
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. jurisdiction already exists)
+
+        error("Could not add court jurisdiction. Check if it already exists.");
+        return;
+    }
+
+    insert_tag("jurisinfo:location");
+    insert_tag("location:address", window_doc("edit"), 1);
+    modify_attr("status", "raw");
+    insert_tag("location:stateProvince");
+    insert_tag("location:stateProvinceName");
+    insert_string("Add court jurisdiction here...");
+}
+
+
+ #####  ######  ######          ######  ######   ######  ##    ## ## ####### ##  ######  ###    ##         ######   #####  ######## #######
+##   ## ##   ## ##   ##         ##   ## ##   ## ##    ## ##    ## ## ##      ## ##    ## ####   ##         ##   ## ##   ##    ##    ##
+####### ##   ## ##   ##         ######  ######  ##    ## ##    ## ## ####### ## ##    ## ## ##  ##         ##   ## #######    ##    #####
+##   ## ##   ## ##   ##         ##      ##   ## ##    ##  ##  ##  ##      ## ## ##    ## ##  ## ##         ##   ## ##   ##    ##    ##
+##   ## ######  ######  ####### ##      ##   ##  ######    ####   ## ####### ##  ######  ##   #### ####### ######  ##   ##    ##    #######
+
+# Function to add a provision date
+
+function add_provision_date()
+{
+    # get the OID of the casereport:reportEventInformation
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:reportEventInformation");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for provision date. Insert report event information if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of the report event information
+
+        error("Multiple locations for provision date. Delete extraneous report event information elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    ElementStart;
+    TabRight;
+    local success = insert_tag("casereport:reportProvisionDate");
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. provision date already exists)
+
+        error("Could not add provision date. Check if it already exists.");
+        return;
+    }
+
+    insert_tag("default:dateText");
+    insert_string("Add provision date here...");
+}
+
+
+ #####  ######  ######           #####  ##    ## ######## ##   ##  ######  ######  ## ###    ##  ######               ## ##    ## ######   ######  ####### #######
+##   ## ##   ## ##   ##         ##   ## ##    ##    ##    ##   ## ##    ## ##   ## ## ####   ## ##                    ## ##    ## ##   ## ##       ##      ##
+####### ##   ## ##   ##         ####### ##    ##    ##    ####### ##    ## ######  ## ## ##  ## ##   ###              ## ##    ## ##   ## ##   ### #####   #######
+##   ## ##   ## ##   ##         ##   ## ##    ##    ##    ##   ## ##    ## ##   ## ## ##  ## ## ##    ##         ##   ## ##    ## ##   ## ##    ## ##           ##
+##   ## ######  ######  ####### ##   ##  ######     ##    ##   ##  ######  ##   ## ## ##   ####  ######  #######  #####   ######  ######   ######  ####### #######
+
+# Function to add an authoring judge
+
+function add_authoring_judges()
+{
+    # get the OID of the casereport:actors
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:actors");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for authoring judge. Insert actors element if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of actors
+
+        error("Multiple locations for authoring judge. Delete extraneous actors elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    local success = insert_tag("courtcase:authoringJudges");
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. authoring judge already exists)
+
+        error("Could not add authoring judge. Check if it already exists.");
+        return;
+    }
+
+    insert_tag("judge:judge");
+    insert_tag("person:person");
+    insert_tag("person:nameProfile");
+    insert_tag("person:nameProfileName");
+    insert_string("Add Judge full name here...");
+    ElementEnd;
+    insert_tag("person:prefixName");
+    insert_string("Add Judge prefix (i.e. Mr, Mrs, Miss, etc) here...");
+    ElementEnd;
+    insert_tag("person:givenName");
+    insert_string("Add Judge given (first) name here...");
+    ElementEnd;
+    insert_tag("person:familyName");
+    insert_string("Add Judge family name (surname) here...");
+    ElementEnd;
+    insert_tag("person:suffixName");
+    insert_string("Add Judge name suffix (i.e. Jr) here...");
+}
+
+
+ #####  ######  ######          ######  ####### ######   ######  ######  ########      ####### ##    ## ####### ###    ## ########      ## ###    ## #######  ######  ######  ###    ###  #####  ######## ##  ######  ###    ##
+##   ## ##   ## ##   ##         ##   ## ##      ##   ## ##    ## ##   ##    ##         ##      ##    ## ##      ####   ##    ##         ## ####   ## ##      ##    ## ##   ## ####  #### ##   ##    ##    ## ##    ## ####   ##
+####### ##   ## ##   ##         ######  #####   ######  ##    ## ######     ##         #####   ##    ## #####   ## ##  ##    ##         ## ## ##  ## #####   ##    ## ######  ## #### ## #######    ##    ## ##    ## ## ##  ##
+##   ## ##   ## ##   ##         ##   ## ##      ##      ##    ## ##   ##    ##         ##       ##  ##  ##      ##  ## ##    ##         ## ##  ## ## ##      ##    ## ##   ## ##  ##  ## ##   ##    ##    ## ##    ## ##  ## ##
+##   ## ######  ######  ####### ##   ## ####### ##       ######  ##   ##    ## ####### #######   ####   ####### ##   ####    ## ####### ## ##   #### ##       ######  ##   ## ##      ## ##   ##    ##    ##  ######  ##   ####
+
+# Function to add missing report event information
+
+function add_report_event_information()
+{
+    # get the OID of the casereport:actors
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:information");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for report event information. Insert an information element if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of reported case information
+
+        error("Multiple locations for report event information. Delete extraneous information elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    local success = insert_tag("casereport:reportEventInformation");
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. report event information already exists)
+
+        error("Could not add report event information. Check if it already exists.");
+        return;
+    }
+
+    insert_tag("casereport:reportProviders");  # also adds casereport:reportProvider
+
+    add_report_provider_person();
+    add_report_provider_contact_details();
+    add_provision_date();
+}
+
+
+ #####  ######  ######          ######  ####### ######   ######  ######  ########      ######  ######   ######  ##    ## ## ######  ####### ######          ######  ####### ######  #######  ######  ###    ##
+##   ## ##   ## ##   ##         ##   ## ##      ##   ## ##    ## ##   ##    ##         ##   ## ##   ## ##    ## ##    ## ## ##   ## ##      ##   ##         ##   ## ##      ##   ## ##      ##    ## ####   ##
+####### ##   ## ##   ##         ######  #####   ######  ##    ## ######     ##         ######  ######  ##    ## ##    ## ## ##   ## #####   ######          ######  #####   ######  ####### ##    ## ## ##  ##
+##   ## ##   ## ##   ##         ##   ## ##      ##      ##    ## ##   ##    ##         ##      ##   ## ##    ##  ##  ##  ## ##   ## ##      ##   ##         ##      ##      ##   ##      ## ##    ## ##  ## ##
+##   ## ######  ######  ####### ##   ## ####### ##       ######  ##   ##    ## ####### ##      ##   ##  ######    ####   ## ######  ####### ##   ## ####### ##      ####### ##   ## #######  ######  ##   ####
+
+# Function to add report provider person
+
+function add_report_provider_person()
+{
+    # get the OID of the casereport:reportEventInformation
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:reportEventInformation/casereport:reportProviders");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for report event provider (person). Insert a report event information element if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of report provider
+
+        error("Multiple locations for report event provider (person). Delete extraneous report event information elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    local success = insert_tag("casereport:reportProvider");
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. person already exists)
+
+        error("Could not add report provider (person). Check if it already exists.");
+        return;
+    }
+
+    insert_tag("person:person");
+    insert_tag("person:nameProfile");
+    insert_tag("person:nameProfileName");
+    insert_string("Add report provider full name here...");
+    ElementEnd;
+    ElementEnd;
+    insert_tag("person:employment");
+    insert_tag("person:jobTitle");
+    insert_string("Add report provider job title here...");
+    ElementEnd;
+    insert_tag("person:employer");
+    insert_tag("org:organization"); # also adds org:nameProfile, org:organizationName
+    insert_string("Add report provider's employing organization here...");
+}
+
+
+ #####  ######  ######          ######  ####### ######   ######  ######  ########      ######  ######   ######  ##    ## ## ######  ####### ######           ######  ######  ###    ## ########  #####   ###### ########      ######  ####### ########  #####  ## ##      #######
+##   ## ##   ## ##   ##         ##   ## ##      ##   ## ##    ## ##   ##    ##         ##   ## ##   ## ##    ## ##    ## ## ##   ## ##      ##   ##         ##      ##    ## ####   ##    ##    ##   ## ##         ##         ##   ## ##         ##    ##   ## ## ##      ##
+####### ##   ## ##   ##         ######  #####   ######  ##    ## ######     ##         ######  ######  ##    ## ##    ## ## ##   ## #####   ######          ##      ##    ## ## ##  ##    ##    ####### ##         ##         ##   ## #####      ##    ####### ## ##      #######
+##   ## ##   ## ##   ##         ##   ## ##      ##      ##    ## ##   ##    ##         ##      ##   ## ##    ##  ##  ##  ## ##   ## ##      ##   ##         ##      ##    ## ##  ## ##    ##    ##   ## ##         ##         ##   ## ##         ##    ##   ## ## ##           ##
+##   ## ######  ######  ####### ##   ## ####### ##       ######  ##   ##    ## ####### ##      ##   ##  ######    ####   ## ######  ####### ##   ## #######  ######  ######  ##   ####    ##    ##   ##  ######    ## ####### ######  #######    ##    ##   ## ## ####### #######
+
+# Function to add missing report provider contact details
+
+function add_report_provider_contact_details()
+{
+    # get the OID of the casereport:actors
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:reportProvider[1]/person:person/person:employment/person:employer/org:organization");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for report provider contact details. Insert a reported case information element if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of providers
+
+        error("Multiple locations for report provider contact details. Check report provider elements and add manually if required.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    local success = insert_tag("contact:contactPoint");
+
+    if (success == 0)
+    {
+        # invalid markup (e.g. report event information already exists)
+
+        error("Could not add report provider contact details. Check each report provider element.");
+        return;
+    }
+
+    insert_tag("contact:telephone");
+    insert_string("Add report provider contact telephone number here...");
+    ElementEnd;
+    insert_tag("contact:emailAddress");
+    insert_string("Add report provider contact email here...");
+    ElementEnd;
+    insert_tag("contact:contactLocation");
+    insert_tag("location:location");
+    insert_tag("location:addressGroup");
+    insert_tag("location:address", window_doc("edit"), 1);
+    modify_attr("status", "raw");
+    insert_tag("location:stateProvince");
+    insert_tag("location:stateProvinceName");
+    insert_string("Add report provider location here...");
+}
+
+
+ #####  ######  ######          ######  ####### ######   ######  ######  ########      ######  ######   ######  ##    ## ## ######  ####### ######           ######  ######   ######   #####  ###    ## ## #######  #####  ######## ##  ######  ###    ##
+##   ## ##   ## ##   ##         ##   ## ##      ##   ## ##    ## ##   ##    ##         ##   ## ##   ## ##    ## ##    ## ## ##   ## ##      ##   ##         ##    ## ##   ## ##       ##   ## ####   ## ##    ###  ##   ##    ##    ## ##    ## ####   ##
+####### ##   ## ##   ##         ######  #####   ######  ##    ## ######     ##         ######  ######  ##    ## ##    ## ## ##   ## #####   ######          ##    ## ######  ##   ### ####### ## ##  ## ##   ###   #######    ##    ## ##    ## ## ##  ##
+##   ## ##   ## ##   ##         ##   ## ##      ##      ##    ## ##   ##    ##         ##      ##   ## ##    ##  ##  ##  ## ##   ## ##      ##   ##         ##    ## ##   ## ##    ## ##   ## ##  ## ## ##  ###    ##   ##    ##    ## ##    ## ##  ## ##
+##   ## ######  ######  ####### ##   ## ####### ##       ######  ##   ##    ## ####### ##      ##   ##  ######    ####   ## ######  ####### ##   ## #######  ######  ##   ##  ######  ##   ## ##   #### ## ####### ##   ##    ##    ##  ######  ##   ####
+
+# Function to add a report provider organization
+
+function add_report_provider_organization()
+{
+    # get the OID of the casereport:reportEventInformation
+
+    ### NOTE: the templates have person details, assume these would be deleted so just need to
+    ### add the reportProvider for the organization
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:reportEventInformation/casereport:reportProviders");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for report event provider (organization). Insert a report providers element if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of report providea
+
+        error("Multiple locations for report event provider (organization). Delete extraneous report provider elements.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1]);
+
+    local success = insert_tag("casereport:reportProvider");
+
+    if (success == 0)
+    {
+        # invalid markup
+
+        error("Could not add report provider (organization). Check if it already exists.");
+        return;
+    }
+
+    insert_tag("org:organization"); # also adds org:nameProfile, org:organizationName
+    insert_string("Add reporting organization here...");
+}
+
+
+ #####  ######  ######          ######   #####  ######  ######## ##    ##      ######  ####### ########  #####  ## ##      #######
+##   ## ##   ## ##   ##         ##   ## ##   ## ##   ##    ##     ##  ##       ##   ## ##         ##    ##   ## ## ##      ##
+####### ##   ## ##   ##         ######  ####### ######     ##      ####        ##   ## #####      ##    ####### ## ##      #######
+##   ## ##   ## ##   ##         ##      ##   ## ##   ##    ##       ##         ##   ## ##         ##    ##   ## ## ##           ##
+##   ## ######  ######  ####### ##      ##   ## ##   ##    ##       ## ####### ######  #######    ##    ##   ## ## ####### #######
+
+# Function to add additional party
+
+function add_party_details()
+{
+    # get the OID of the courtcase:parties
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//courtcase:parties");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for party details. Insert a parties element if one does not exist.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of parties
+
+        error("Multiple locations for court case parties. Check actors element and add manually if required.");
+        return;
+    }
+
+    scroll_to_oid($nodeset[1]);
+    goto_oid($nodeset[1], -1);
+
+    local success = insert_tag("courtcase:party"); # will also add courtcase:partyName
+
+    if (success == 0)
+    {
+        # invalid markup
+
+        error("Could not add party details. Check each actors element.");
+        return;
+    }
+
+    ElementEnd;
+    insert_tag("courtcase:partyRole");
+}
+
+
+ #####  ######  ######          ###    ### ####### ########  #####  ######   #####  ########  #####
+##   ## ##   ## ##   ##         ####  #### ##         ##    ##   ## ##   ## ##   ##    ##    ##   ##
+####### ##   ## ##   ##         ## #### ## #####      ##    ####### ##   ## #######    ##    #######
+##   ## ##   ## ##   ##         ##  ##  ## ##         ##    ##   ## ##   ## ##   ##    ##    ##   ##
+##   ## ######  ######  ####### ##      ## #######    ##    ##   ## ######  ##   ##    ##    ##   ##
+
+# Function to add a metadata block
+
+function add_metadata()
+{
+    # get the OID of the casereport:caseReport
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "/casereport:caseReport");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for metadata. Check document.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of parties
+
+        error("Multiple locations for metadata. Check document.");
+        return;
+    }
+
+    goto_oid($nodeset[1], -1);
+
+    local success = insert_tag("doc:metadata");
+
+    if (success == 0)
+    {
+        # invalid markup
+
+        error("Could not add metadata element. Check document.");
+        return;
+    }
+
+    modify_attr("documentContentCountry", "UK");
+    ElementEnd;
+    insert_tag("dc:metadata");
+
+    # insert metadata elements
+    insert_tag("dc:title");
+    modify_attr("meta:titleSource", "document");
+    ElementEnd;
+
+    insert_tag("dc:date");
+    modify_attr("meta:dateType", "award");
+    ElementEnd;
+
+### TODO: change this if the award RPI metadata field is changed
+
+    insert_tag("dc:identifier");
+    modify_attr("meta:identifierSchema", "retail-price-index");
+    modify_attr("meta:qualifier", "award");
+    ElementEnd;
+}
+
+
+ #####  ######  ######          ##      #######  ######   #####  ##              ######  ####### ######  ######  ####### ####### ####### ###    ## ########  #####  ######## ## ##    ## #######
+##   ## ##   ## ##   ##         ##      ##      ##       ##   ## ##              ##   ## ##      ##   ## ##   ## ##      ##      ##      ####   ##    ##    ##   ##    ##    ## ##    ## ##
+####### ##   ## ##   ##         ##      #####   ##   ### ####### ##              ######  #####   ######  ######  #####   ####### #####   ## ##  ##    ##    #######    ##    ## ##    ## #####
+##   ## ##   ## ##   ##         ##      ##      ##    ## ##   ## ##              ##   ## ##      ##      ##   ## ##           ## ##      ##  ## ##    ##    ##   ##    ##    ##  ##  ##  ##
+##   ## ######  ######  ####### ####### #######  ######  ##   ## ####### ####### ##   ## ####### ##      ##   ## ####### ####### ####### ##   ####    ##    ##   ##    ##    ##   ####   #######
+
+# Function to add a legal representative, with an optional type
+
+function add_legal_representative(party)
+{
+    if (party != "defendant" && party != "claimant")
+    {
+        error("Incorrect legal representative party");
+        return;
+    }
+
+    # get the OID of the casereport:actors/casereport:parties (assume there is one of these)
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:actors/courtcase:parties");
+
+    if (numValidOID == 0)
+    {
+        error("No suitable location found for legal representatives. Check document.");
+        return;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurences of parties
+
+        error("Multiple locations for legal representatives. Check document.");
+        return;
+    }
+
+    goto_oid($nodeset[1], -3);
+
+    # add legalRepresentives container if it does not exist, position cursor if it does
+
+    if (quantum_utils::xpath_exists("//casereport:actors/courtcase:legalRepresentatives") == 0)
+    {
+        insert_tag("courtcase:legalRepresentatives");
+    }
+    else
+    {
+        TabRight;
+    }
+
+    local success = insert_tag("courtcase:legalRepresentative");
+
+    if (success == 0)
+    {
+        # invalid markup
+
+        error("Could not add legal representative element. Check document.");
+        return;
+    }
+
+    insert_tag("attorney:attorney");
+    insert_tag("person:person");
+    insert_tag("person:nameProfile");
+    insert_tag("person:nameProfileName");
+    insert_string("Add legal representative name here...");
+    TabRight; TabRight; TabRight; TabRight;
+
+    insert_tag("courtcase:forParty");
+
+    if (party == "claimant")
+    {
+        modify_attr("normalizedParty", "plaintiff");
+    }
+    else
+    {
+        modify_attr("normalizedParty", party);
+    }
+
+    insert_tag("courtcase:partyRole");
+
+    insert_string("Add legal representative's role or position here...");
+}
+
+
+##    ## ######  ######   #####  ######## #######          #####  ##      ##              ## ###    ##      ## ##    ## ######  ##    ##      ######  ##    ## ######   #####  ######## ##  ######  ###    ## #######
+##    ## ##   ## ##   ## ##   ##    ##    ##              ##   ## ##      ##              ## ####   ##      ## ##    ## ##   ##  ##  ##       ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ####   ## ##
+##    ## ######  ##   ## #######    ##    #####           ####### ##      ##              ## ## ##  ##      ## ##    ## ######    ####        ##   ## ##    ## ######  #######    ##    ## ##    ## ## ##  ## #######
+##    ## ##      ##   ## ##   ##    ##    ##              ##   ## ##      ##              ## ##  ## ## ##   ## ##    ## ##   ##    ##         ##   ## ##    ## ##   ## ##   ##    ##    ## ##    ## ##  ## ##      ##
+ ######  ##      ######  ##   ##    ##    ####### ####### ##   ## ####### ####### ####### ## ##   ####  #####   ######  ##   ##    ## ####### ######   ######  ##   ## ##   ##    ##    ##  ######  ##   #### #######
+
+# Function to replace all injuryDuration tags with ones derived from the injury classification
+
+function update_all_injury_durations(type)
+{
+    if (type != "primary" && type != "secondary")
+    {
+        return;
+    }
+
+    # get the OID of the relevant classifications
+
+    local classifications[];
+    local numClassifications = oid_xpath_nodeset(oid_root(current_doc()), $classifications, "//casereport:" . type . "Injury/classify:classification[@classScheme='caseinfo:injurytype']/classify:classItem/classify:classItem/classify:classItemIdentifier/classify:className");
+
+    if (numClassifications == 0)
+    {
+        error("No " . type . " injury classification found. Check document.");
+        return;
+    }
+
+    # get injuryRoot to store new durations
+
+    local injuryRoot[]
+    local numInjuryRoot = oid_xpath_nodeset(oid_root(current_doc()), $injuryRoot, "//casereport:" . type . "Injury");
+
+    if (numInjuryRoot == 0)
+    {
+        error("No " . type . " injury found. Check document.");
+        return;
+    }
+
+    if (numInjuryRoot > 1)
+    {
+        # return if multiple occurences
+
+        error("Multiple values for " . type . " injury found. Check document.");
+        return;
+    }
+
+    # remove existing injuryDuration elements
+
+    local durations[];
+    local numDurations = oid_xpath_nodeset(oid_root(current_doc()), $durations, "//casereport:" . type . "Injury/casereport:injuryDuration");
+
+    local i;
+
+    for (i = 1; i <= numDurations; i ++)
+    {
+        goto_oid(durations[i]);
+        oid_select(durations[i], 1, 1, 1);
+        delete_mark;
+    }
+
+    # add new injuryDuration for each classification
+
+    for (i = 1; i <= numClassifications; i++)
+    {
+        goto_oid($injuryRoot[1]);
+        insert_tag("casereport:injuryDuration"); # adds default:p
+        insert_string(oid_content(classifications[i]));
+    }
+
+    # update Durations dialog directly
+    local dlg;
+
+    if (current_doc() in DIALOG_ID)
+    {
+        dlg = DIALOG_ID[current_doc()];
+    }
+    else
+    {
+        error("No dialog available.")
+    }
+
+    # update injury durations
+    update_dialog_durations(dlg);
+}
+
+
+ ######  ######  ###    ## ##    ## ####### ######  ########   ########  ######           ###### ##      ## ###    ## ##  ######  #####  ##              ###    ## #######  ######  ##      ##  ######  ####### ###    ##  ###### #######
+##      ##    ## ####   ## ##    ## ##      ##   ##    ##         ##    ##    ##         ##      ##      ## ####   ## ## ##      ##   ## ##              ####   ## ##      ##       ##      ## ##       ##      ####   ## ##      ##
+##      ##    ## ## ##  ## ##    ## #####   ######     ##         ##    ##    ##         ##      ##      ## ## ##  ## ## ##      ####### ##              ## ##  ## #####   ##   ### ##      ## ##   ### #####   ## ##  ## ##      #####
+##      ##    ## ##  ## ##  ##  ##  ##      ##   ##    ##         ##    ##    ##         ##      ##      ## ##  ## ## ## ##      ##   ## ##              ##  ## ## ##      ##    ## ##      ## ##    ## ##      ##  ## ## ##      ##
+ ######  ######  ##   ####   ####   ####### ##   ##    ## ####### ##     ######  #######  ###### ####### ## ##   #### ##  ###### ##   ## ####### ####### ##   #### #######  ######  ####### ##  ######  ####### ##   ####  ###### #######
+
+# Function to convert non clinical negligence document to clinical negligence
+
+function convert_to_clinical_negligence()
+{
+    # check that it's not already a clinical negligence document
+
+    if (is_clinical_negligence() == 1)
+    {
+        error("Document is already a Clinical Negligence document.");
+        return;
+    }
+
+    local success = 1;
+
+    # change claimtype to "Clinical Negligence"
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:injuryEvent/classify:classification[@classScheme='caseinfo:claimtype']");
+
+    if (numValidOID == 1)
+    {
+        # insert a new claim type for Clinical Negligence; other claim types should be unaffected
+        goto_oid($nodeset[1]);
+
+        if (insert_tag("classify:classItem") == 1)
+        {
+            insert_tag("classify:classItemIdentifier");
+            insert_tag("classify:className");
+            insert_string("Clinical Negligence");
+        }
+        else
+        {
+            # invalid markup
+            error("Could not add clinical negligence classification.");
+            success = 0;
+        }
+    }
+    else
+    {
+        error("No classification to insert a Clinical Negligence claim type");
+        success = 0;
+    }
+
+    # now add casereport:clinicalNegligenceCause
+    numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:injuryEvent/classify:classification[@classScheme='caseinfo:claimtype']");
+
+    if (numValidOID == 1)
+    {
+        goto_oid($nodeset[1], -3);
+
+        if (insert_tag("casereport:clinicalNegligenceCause") == 1)
+        {
+            # the first insert_tag also added clinicalNegligenceCauseDescription/p, so skip over
+            ElementEnd;
+            ElementEnd;
+
+            # add first classification; up to the user to populate this using dialog
+            insert_tag("classify:classification");
+            TabLeft;
+            modify_attr("classScheme", "caseinfo:causetype");
+        }
+        else
+        {
+            # invalid markup (e.g. report event information already exists)
+
+            error("Could not add clinical negligence cause element. Check injury event element.");
+            success = 0;
+        }
+    }
+    else if (numValidOID == 0)
+    {
+        error("No suitable location found to insert clinical negligence cause. Check document.");
+        success = 0;
+    }
+    else if (numValidOID > 1)
+    {
+        # return if multiple occurences of providers
+        error("Multiple classifications in injury event. Check document.");
+        success = 0;
+    }
+
+    if (success == 1)
+    {
+        response("Document converted to a Clinical Negligence document.\n\nPlease use the Clinical Negligence dialog to add classifications, and update the clincal negligence cause description.");
+    }
+    else
+    {
+        response("Could not convert to a Clinical Negligence document.\n\nPlease check the document for faults.");
+    }
+}
+
+
+ ######  ######  ###    ## ##    ## ####### ######  ########   ########  ######          ###    ##  ######  ###    ##          ###### ##      ## ###    ## ##  ######  #####  ##              ###    ## #######  ######  ##      ##  ######  ####### ###    ##  ###### #######
+##      ##    ## ####   ## ##    ## ##      ##   ##    ##         ##    ##    ##         ####   ## ##    ## ####   ##         ##      ##      ## ####   ## ## ##      ##   ## ##              ####   ## ##      ##       ##      ## ##       ##      ####   ## ##      ##
+##      ##    ## ## ##  ## ##    ## #####   ######     ##         ##    ##    ##         ## ##  ## ##    ## ## ##  ##         ##      ##      ## ## ##  ## ## ##      ####### ##              ## ##  ## #####   ##   ### ##      ## ##   ### #####   ## ##  ## ##      #####
+##      ##    ## ##  ## ##  ##  ##  ##      ##   ##    ##         ##    ##    ##         ##  ## ## ##    ## ##  ## ##         ##      ##      ## ##  ## ## ## ##      ##   ## ##              ##  ## ## ##      ##    ## ##      ## ##    ## ##      ##  ## ## ##      ##
+ ######  ######  ##   ####   ####   ####### ##   ##    ## ####### ##     ######  ####### ##   ####  ######  ##   #### #######  ###### ####### ## ##   #### ##  ###### ##   ## ####### ####### ##   #### #######  ######  ####### ##  ######  ####### ##   ####  ###### #######
+
+# Function to convert clinical negligence document to non clinical negligence
+
+function convert_to_non_clinical_negligence()
+{
+    # check that it's not already a non-clin neg document
+
+    if (is_clinical_negligence() == 0)
+    {
+        # only CN documents have a classification with a "causetype" value of classScheme
+        error("Document is not a Clinical Negligence document.");
+        return;
+    }
+
+    local success = 1;
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:injuryEvent/classify:classification[@classScheme='caseinfo:claimtype']/classify:classItem[classify:classItemIdentifier/classify:className[.='Clinical Negligence']]");
+
+    if (numValidOID == 1)
+    {
+        # remove the Clinical Negligence claim type; other claim types should be unaffected
+        goto_oid($nodeset[1]);
+        oid_select($nodeset[1], 1, 1, 1);
+        delete_mark;
+    }
+    else
+    {
+        error("No Clinical Negligence classification found.");
+        success = 0;
+    }
+
+    # now remove the casereport:clinicalNegligenceCause element
+
+    numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:clinicalNegligenceCause");
+
+    if (numValidOID == 1)
+    {
+        goto_oid($nodeset[1]);
+        oid_select($nodeset[1], 1, 1, 1);
+        delete_mark;
+    }
+    else if (numValidOID == 0)
+    {
+        error("No clinical negligence cause found. Check document.");
+        success = 0;
+    }
+    else if (numValidOID > 1)
+    {
+        # return if multiple occurences of providers
+        error("Multiple clinical negligence causes found. Check document.");
+        success = 0;
+    }
+
+    if (success == 1)
+    {
+        response("Document converted to a non-Clinical Negligence document.");
+    }
+    else
+    {
+        response("Could not convert to a non-Clinical Negligence document.\n\nPlease check the document for faults.");
+    }
+}
+
+
+## #######          ###### ##      ## ###    ## ##  ######  #####  ##              ###    ## #######  ######  ##      ##  ######  ####### ###    ##  ###### #######
+## ##              ##      ##      ## ####   ## ## ##      ##   ## ##              ####   ## ##      ##       ##      ## ##       ##      ####   ## ##      ##
+## #######         ##      ##      ## ## ##  ## ## ##      ####### ##              ## ##  ## #####   ##   ### ##      ## ##   ### #####   ## ##  ## ##      #####
+##      ##         ##      ##      ## ##  ## ## ## ##      ##   ## ##              ##  ## ## ##      ##    ## ##      ## ##    ## ##      ##  ## ## ##      ##
+## ####### #######  ###### ####### ## ##   #### ##  ###### ##   ## ####### ####### ##   #### #######  ######  ####### ##  ######  ####### ##   ####  ###### #######
+
+# Function to check if document is a clincal negligence document or not
+# Returns 1 if it is, 0 otherwise
+
+# Note: document must have a 'causetype' and a classification of 'Clinical Negligence'
+
+function is_clinical_negligence()
+{
+    local nodeset[];
+    local numCauseType = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//classify:classification[@classScheme='caseinfo:causetype']");
+    local numClinNegClass = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, "//casereport:injuryEvent/classify:classification[@classScheme='caseinfo:claimtype']/classify:classItem/classify:classItemIdentifier/classify:className[.='Clinical Negligence']");
+
+    if (numCauseType == 1 && numClinNegClass == 1)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+
+## ###    ## ####### ####### ######  ########      ####### ##    ## ######  ###    ### ## ####### ####### ##  ######  ###    ##         #######  ######  ######  ###    ###         ######  ####### ########  #####  ## ##      #######
+## ####   ## ##      ##      ##   ##    ##         ##      ##    ## ##   ## ####  #### ## ##      ##      ## ##    ## ####   ##         ##      ##    ## ##   ## ####  ####         ##   ## ##         ##    ##   ## ## ##      ##
+## ## ##  ## ####### #####   ######     ##         ####### ##    ## ######  ## #### ## ## ####### ####### ## ##    ## ## ##  ##         #####   ##    ## ######  ## #### ##         ##   ## #####      ##    ####### ## ##      #######
+## ##  ## ##      ## ##      ##   ##    ##              ## ##    ## ##   ## ##  ##  ## ##      ##      ## ## ##    ## ##  ## ##         ##      ##    ## ##   ## ##  ##  ##         ##   ## ##         ##    ##   ## ## ##           ##
+## ##   #### ####### ####### ##   ##    ## ####### #######  ######  ######  ##      ## ## ####### ####### ##  ######  ##   #### ####### ##       ######  ##   ## ##      ## ####### ######  #######    ##    ##   ## ## ####### #######
+
+# Function to read a submission form text file and insert into current document
+# Return 0 if the file could not be processed for any reason, 1 otherwise
+
+function insert_submission_form_details(filename, batchmode=0, caseNumber=0)
+{
+    local form;
+
+    if (filename == "")
+    {
+        # if no file name given open dialog to select one
+        form = file_selector($QUANTUM_SUBS, "txt", "Text Files|*.txt|All Files|*.*", "Open Submission Form Text File");
+
+        if (form == null)
+        {
+            return 0;
+        }
+    }
+    else
+    {
+        form = filename;
+    }
+
+    # open file for reading
+    local fid = open(form, "r");
+
+    if (fid < 0)
+    {
+        error("Could not open file: " . form);
+        return 0;
+    }
+
+    # store current year for date checks
+    local thisYear = time_date();
+    thisYear = substr(thisYear, length(thisYear)-1);
+
+    # store claimant and defendant names to make up case name later on
+    local claimant, defendant, nameTitle, firstName, lastName;
+
+    # read file line by line
+    local line, key, value, n;
+
+    while (1)
+    {
+        # assuming first line is a key...
+        n = getline(fid, key);
+
+        # skip blank lines (i.e. only have \n)
+        if (n == 1)
+        {
+            continue;
+        }
+
+        if (n == 0)
+        {
+            # if at end of file, stop
+            break;
+        }
+
+        if (n == 3000)
+        {
+            # line too long
+            error("Line too long, check value of: " . key);
+        }
+
+        chop(key);
+
+        if (index(key, "Processed:") == 1)
+        {
+            if (batchmode == 1)
+            {
+                return 0;
+            }
+            else
+            {
+                # if not reprocessing files, and file has been processed ask for confirmation
+
+                local answer = response("Submission form has already been processed.\n\n" . key . "\n\nProcess again?", "Yes", "No");
+
+                if (answer == 2)
+                {
+                    close(fid);
+                    return 0;
+                }
+            }
+        }
+
+### TODO: put header fields in array and check using "in" operator
+
+        # do not skip "Sent:" field - use for provision date
+        if ( index(key, "Not supplied") == 1 || index(key, "From:") == 1 || index(key, "To:") == 1 || index(key, "Subject:") == 1 || index(key, "Processed:") == 1 )
+        {
+            # skip mail header fields
+            continue;
+        }
+
+        # special case for provision date as Sent: field is on same line and also contains time element
+        # e.g. "Sent: 11 November 2016 15:37"
+        if ( index(key, "Sent:") == 1)
+        {
+            local dates[];
+            split(key, dates);
+            local value = dates[2] . " " . dates[3] . " " . dates[4];
+
+            if (quantum_utils::put_value_at_xpath(value, SUBMISSION_FORM["Sent:"]) == 0)
+            {
+                error("Could not insert value: " . value);
+            }
+
+            continue;
+        }
+
+        # check if line exists in map
+        if (key in SUBMISSION_FORM == 0)
+        {
+            error("Unknown submission form field: " . key);
+            continue;
+        }
+
+        # read next lines until blank
+
+        value = "";
+
+        while (1)
+        {
+            n = getline(fid, line);
+
+            # stop concatenating 'value' if blank line (i.e. only have \n))
+            if (n == 1)
+            {
+                break;
+            }
+
+            if (n == 0)
+            {
+                # if at end of file, stop
+                error("Premature end of file after: " . key);
+                break;
+            }
+
+            if (n == 3000)
+            {
+                # line too long
+                error("Line too long, check value of: " . line);
+            }
+
+            # tidy up line
+            chop(line);
+
+            # check for not supplied
+            if ( index(line, "Not supplied") == 1 )
+            {
+                break;
+            }
+
+            # concatenate lines into value
+            value = value . " " . line;
+        }
+
+        value = trim(value);
+
+        # find Xpath in document
+        local xpath = SUBMISSION_FORM[key];
+
+        # if a dateText element then convert from DD/MM/YYYY to DD MMM YYYY
+        if (index(xpath,"default:dateText") != 0)
+        {
+            local dates[];
+            split(value, dates, "/");
+
+            if (length(dates[3]) == 2)
+            {
+                # short year format
+                if (dates[3] <= thisYear)
+                {
+                    dates[3] = "20" . dates[3];
+                }
+                else
+                {
+                    dates[3] = "19" . dates[3];
+                }
+            }
+
+            value = dates[1] . " " . quantum_utils::convert_month_number_to_name(dates[2]) . " " . dates[3];
+        }
+
+        ### NOTE: the VBA macro does various things like deal with smart quotes, capitalise certain
+        ### strings etc. Not sure they would work here in the same way.
+
+        value = apply_editorial_fix(value, key);
+
+        if (value == "")
+        {
+            error("No corresponding value for: " . key);
+            continue;
+        }
+
+        # special case - gender in submission form data (M, F) not allowed in GEMS schema, so convert
+        if (key == "Sex of Claimant:")
+        {
+            value = (value == "M") ? "male" : (value == "F") ? "female" : "notSpecified";
+        }
+
+        # special cases - save name elements so we can add full name later, do not add components
+        if (key == "Title:")
+        {
+            nameTitle = value;
+            continue;
+        }
+
+        if (key == "First Name:")
+        {
+            firstName = value;
+            continue;
+        }
+
+        if (key == "Last Name:")
+        {
+            lastName = value;
+            continue;
+        }
+
+        # special case - save claimant and defendant so we can make up case name
+        if (key == "Claimant:")
+        {
+            claimant = value;
+        }
+
+        if (key == "Defendant:")
+        {
+            defendant = value;
+        }
+
+        # normally, just add to document
+        if (quantum_utils::put_value_at_xpath(value, xpath) == 0)
+        {
+            error("Could not insert value: " . value  . "; for key: " . key);
+        }
+    }
+
+    # close file
+    close(fid);
+
+    # insert full name of provider: Title + First Name + Last Name
+    local fullName = trim(title . " " . firstName . " " . lastName);
+
+    quantum_utils::put_value_at_xpath(fullName, SUBMISSION_FORM["Full Name:"]);
+
+    # now insert case name, constructed from Claimant and Defendant names
+    local caseName = claimant . " v " . defendant;
+
+    if (quantum_utils::put_value_at_xpath(caseName, SUBMISSION_FORM["Case Name:"]) == 0)
+    {
+        error("Could not insert case name.");
+    }
+
+    # update metadata (template should have 'submission' meta tag)
+    if (quantum_utils::put_value_at_xpath(caseName, QUANTUM_XPATH["casename-submission"]) == 0)
+    {
+        error("Could not insert case name in metadata.");
+    }
+
+    local awardDate = quantum_utils::get_value_at_xpath(SUBMISSION_FORM["Judgment/Settlement Date:"]);
+
+    if (awardDate != "")
+    {
+        # convert award date of format "11 November 2001"
+        awardDate = quantum_utils::convert_date_to_iso(awardDate);
+
+        if (quantum_utils::put_value_at_xpath(awardDate, QUANTUM_XPATH["date-award"]) == 0)
+        {
+            error("Could not insert award date in metadata.")
+        }
+    }
+
+    # if no case number supplied, get from user and save so that file name is established
+    if (caseNumber == 0)
+    {
+        caseNumber = find_next_case_number();
+    }
+
+    if (batchmode == 0)
+    {
+        # prompt to confirm case number
+        readvar -title "New Submission Form" -prompt "Enter the new Case Number: " -value "$caseNumber" caseNumber
+    }
+
+    # handle cancellation
+    if ($main::status == 1)
+    {
+        # do not save current document, just return
+        # using File > Save will invoke standard Arbortext file save dialog
+        return 1;
+    }
+
+    # mark submission form as processed - will not be done if dialog above was cancelled
+    quantum_utils::insert_line_in_file(form, "Processed: Case number " . caseNumber . " on " . quantum_utils::current_date_iso() . "T" . quantum_utils::current_time_iso(), 1);
+
+    # move file into Processed folder
+    move_file "$form" "$QUANTUM_PROC"
+
+    # update case number metadata
+    if (quantum_utils::put_value_at_xpath(caseNumber, QUANTUM_XPATH["casenumber-quantum"]) == 0)
+    {
+        error("Could not insert case number in metadata.")
+    }
+
+    # update submission date
+    local now = quantum_utils::current_date_iso();
+
+    if (quantum_utils::put_value_at_xpath(now, QUANTUM_XPATH["date-submission"]) == 0)
+    {
+        error("Could not insert submission date in metadata.")
+    }
+
+    # save file to "Modified" subfolder
+    local savefile = $QUANTUM_GEMS . "\\Modified\\PIQD" . caseNumber . ".xml";
+
+    # NOTE: if multiple users are creating new documents, will be prompted to overwrite if file numbers not synced
+    save_as $savefile
+
+    return 1;
+}
+
+
+######   #####  ########  ###### ##   ##         ######  ######   ######   ###### ####### ####### #######         ####### ##    ## ######  ###    ### ## ####### ####### ##  ######  ###    ##         #######  ######  ######  ###    ### #######
+##   ## ##   ##    ##    ##      ##   ##         ##   ## ##   ## ##    ## ##      ##      ##      ##              ##      ##    ## ##   ## ####  #### ## ##      ##      ## ##    ## ####   ##         ##      ##    ## ##   ## ####  #### ##
+######  #######    ##    ##      #######         ######  ######  ##    ## ##      #####   ####### #######         ####### ##    ## ######  ## #### ## ## ####### ####### ## ##    ## ## ##  ##         #####   ##    ## ######  ## #### ## #######
+##   ## ##   ##    ##    ##      ##   ##         ##      ##   ## ##    ## ##      ##           ##      ##              ## ##    ## ##   ## ##  ##  ## ##      ##      ## ## ##    ## ##  ## ##         ##      ##    ## ##   ## ##  ##  ##      ##
+######  ##   ##    ##     ###### ##   ## ####### ##      ##   ##  ######   ###### ####### ####### ####### ####### #######  ######  ######  ##      ## ## ####### ####### ##  ######  ##   #### ####### ##       ######  ##   ## ##      ## #######
+
+# Function to process a batch of submission forms
+
+function batch_process_submission_forms()
+{
+    # get folder with submission files
+
+    ### IDEA: could ask user to locate first file in batch, then use that to find the directory
+
+    local batchDir = file_selector($QUANTUM_SUBS, "", "", "Select Submission Form Folder", 0x01);
+
+    if (batchDir == null || batchDir == "" || file_directory(batchDir) != 1)
+    {
+        # if cancelled, or folder not selected, then just return
+        error("Invalid folder selected for batch submission forms.");
+        return;
+    }
+
+    # get list of files in folder
+    local filelist[];
+
+    local result = quantum_utils::get_directory_listing(batchDir, "*.txt", $filelist);
+
+    if (result == 0)
+    {
+        error("Could not get file listing in $batchDir, or no text files found.");
+        return;
+    }
+
+    # process files, already have a blank submission form template open
+
+    local caseNumber = find_next_case_number();
+
+    readvar -title "Batch Submission Form" -prompt "Enter the starting Case Number: " -value "$caseNumber" caseNumber
+
+    local processed = 0;
+    local batchReport = "";
+
+    local i;
+
+    for (i = 1; i <= count(filelist); i++)
+    {
+        # insert next submission form details in current doc, set batchmode = true (1)
+        local result = insert_submission_form_details(batchDir . "\\" . filelist[i], 1, caseNumber);
+
+        if (result == 0)
+        {
+            continue;
+        }
+
+        processed++;
+        caseNumber++;
+        batchReport = batchReport . filelist[i] . " -> " . "PIQD" . caseNumber . ".xml\n\n";
+
+        if (i == count(filelist))
+        {
+            # if last file break so an empty document is not left behind
+            break;
+        }
+
+        # create new doc from submission form template in new window
+        new -newwindow -type "Quantum - Submission Form"
+    }
+
+    batchReport = processed . " files added to the Quantum database out of " . count(filelist) . " files found:\n\n" . batchReport;
+
+    response(batchReport);
+}
+
+
+ #####  ######  ######  ##   ##    ##      ####### ######  ## ########  ######  ######  ##  #####  ##              ####### ## ##   ## ####### #######
+##   ## ##   ## ##   ## ##    ##  ##       ##      ##   ## ##    ##    ##    ## ##   ## ## ##   ## ##              ##      ##  ## ##  ##      ##
+####### ######  ######  ##     ####        #####   ##   ## ##    ##    ##    ## ######  ## ####### ##              #####   ##   ###   #####   #######
+##   ## ##      ##      ##      ##         ##      ##   ## ##    ##    ##    ## ##   ## ## ##   ## ##              ##      ##  ## ##  ##           ##
+##   ## ##      ##      ####### ## ####### ####### ######  ##    ##     ######  ##   ## ## ##   ## ####### ####### ##      ## ##   ## ####### #######
+
+# Function to apply editorial fixes to a document
+
+function apply_editorial_fixes()
+{
+    # loop through submission form array and apply_editorial_fix() to each one
+
+    for (context in $SUBMISSION_FORM)
+    {
+        if (quantum_utils::xpath_exists($SUBMISSION_FORM[$context]) != 1)
+        {
+            continue;
+        }
+
+        local string = quantum_utils::get_value_at_xpath($SUBMISSION_FORM[$context]);
+
+        if (string == "")
+        {
+            continue;
+        }
+
+        string = apply_editorial_fix(string, context);
+
+        quantum_utils::put_value_at_xpath(string, $SUBMISSION_FORM[$context]);
+    }
+
+    # replace multiple spaces with a single space
+    # NOTE: Arbortext cannot do this as a proper reg exp e.g. "[ ]{2,}"
+
+    # save current position
+    local current = oid_current_tag();
+
+    while (1)
+    {
+        # always start at beginning of document
+        goto_oid(oid_first());
+
+        # flags are: quiet search, don't wrap, don't select, replace all
+        if (replace("  ", " ", 0x0020 | 0x0100 | 0x0400 | 0x2000) == 0)
+        {
+            # break if done (i.e. failed to replace)
+            break;
+        }
+    }
+
+    # go back to current position
+    goto_oid(current);
+}
+
+
+ #####  ######  ######  ##   ##    ##      ####### ######  ## ########  ######  ######  ##  #####  ##              ####### ## ##   ##
+##   ## ##   ## ##   ## ##    ##  ##       ##      ##   ## ##    ##    ##    ## ##   ## ## ##   ## ##              ##      ##  ## ##
+####### ######  ######  ##     ####        #####   ##   ## ##    ##    ##    ## ######  ## ####### ##              #####   ##   ###
+##   ## ##      ##      ##      ##         ##      ##   ## ##    ##    ##    ## ##   ## ## ##   ## ##              ##      ##  ## ##
+##   ## ##      ##      ####### ## ####### ####### ######  ##    ##     ######  ##   ## ## ##   ## ####### ####### ##      ## ##   ##
+
+# Function to apply standard editorial fixes to line of submission form data
+# Returns corrected string
+
+function apply_editorial_fix(string, context)
+{
+    local str = string;
+
+    # special cases
+    if (context == "Sent:")
+    {
+        return;
+    }
+
+    if (context == "First Name:" || context == "Last Name:" || context == "Company:" || context == "Court:" || context == "Judge:")
+    {
+        str = quantum_utils::to_all_title_case(str);
+    }
+
+    if (context == "Duration and Prognosis:" || context == "Main Injury:" || context == "Additional Injury:")
+    {
+        ### FIXME cleaner implementation but sadly can't get to work
+        ### str = javascript("var conv = '" . str . "'; conv.replace(/.+?[\.\?\!](\s|$)/g, function(txt) {return txt.charAt(0).toUpperCase() + txt.substr(1);});")
+
+        local sentences[];
+
+        local n = split(str, sentences, ".");
+
+        for (i=1; i <= n; i++)
+        {
+            sentences[i] = trim(sentences[i]);
+            sentences[i] = toupper(substr(sentences[i],1,1)) . substr(sentences[i],2);
+        }
+
+        str = join(sentences, ". ");
+    }
+
+    if (context == "Facts:")
+    {
+        # capitalise standard words
+        gsub("judge", "Judge", str);
+        gsub("court", "Court", str);
+        gsub("claimant", "Claimant", str);
+        gsub("defendant", "Defendant", str);
+        gsub("respondant", "Respondant", str);
+    }
+
+    # replace ... with ellipses (U+2026)
+    gsub('\.\.\.', chr(0x2026), str);
+
+    # TODO: these three substitutions may not be required
+    # replace straight quotes with curly quotes (U+201C and U+201D)
+    # replace em dash + right curly quote with em dash (U+2014) + left curly quote (U+201C)
+    # replace asterisk + right curly quote with asterisk (U+002A) + left curly quote
+
+    # replace dashes between numbers with en dash (U+2013)
+    gsub('([0-9])-([0-9])', '\1' . chr(0x2013) . '\2', str);
+
+    # general punctuation replacements
+    gsub('  ', ' ', str);
+    gsub(' ,', ',', str);
+    gsub('\.\. ', '. ', str);
+    gsub('\( ', '(', str);
+    gsub(' \)', ')', str);
+    gsub('\[ ', '[', str);
+    gsub(' \]', ']', str);
+
+    # replace standard abbreviations
+    gsub("Hhj", "His Honour Judge", str);
+    gsub("Ddj", "Deputy District Judge", str);
+    gsub("Dj", "District Judge", str);
+
+    # capitalise stock words
+    gsub(" [nN][hH][sS] ", " NHS ", str);
+    gsub(" [qQ][cC] ", " QC ", str);
+    gsub(" [jJ][sS][bB] ", " JSB ", str);
+    gsub(" [jJ][cC][gG] ", " JCG ", str);
+
+    # return updated string
+    return str;
+}
+
+
+####### ## ###    ## ######          ###    ## ####### ##   ## ########       ######  #####  ####### #######         ###    ## ##    ## ###    ### ######  ####### ######
+##      ## ####   ## ##   ##         ####   ## ##       ## ##     ##         ##      ##   ## ##      ##              ####   ## ##    ## ####  #### ##   ## ##      ##   ##
+#####   ## ## ##  ## ##   ##         ## ##  ## #####     ###      ##         ##      ####### ####### #####           ## ##  ## ##    ## ## #### ## ######  #####   ######
+##      ## ##  ## ## ##   ##         ##  ## ## ##       ## ##     ##         ##      ##   ##      ## ##              ##  ## ## ##    ## ##  ##  ## ##   ## ##      ##   ##
+##      ## ##   #### ######  ####### ##   #### ####### ##   ##    ## #######  ###### ##   ## ####### ####### ####### ##   ####  ######  ##      ## ######  ####### ##   ##
+
+# Function to search a directory of PIQD files and return the next number in the sequence
+#
+# This may not be robust if used simulatneously by two or more users. Therefore should
+# just suggest next number, and calling function must be prepared for write failure.
+
+function find_next_case_number()
+{
+    local filelist[];
+
+    # get dir listing from "Quantum/GEMS"
+    local result = quantum_utils::get_directory_listing($QUANTUM_GEMS, "PIQD*.xml", $filelist);
+
+    if (result == 0)
+    {
+        error("Could not get file listing in $QUANTUM_GEMS.");
+    }
+
+    if (count(filelist) == 0)
+    {
+        error("No Quantum files found in $QUANTUM_GEMS.");
+        return "";
+    }
+
+    local caseNumber = 0;
+
+    local i;
+
+    for (i = 1; i <= count(filelist); i++)
+    {
+        # parse line with format "PIQD513.xml", assumes always starts with "PIQD" and ends in ".xml"
+
+        # format will be similar to: T:\Quantum\GEMS\Completed\PIQD684.xml
+
+        local pos = index(filelist[i], "PIQD");
+
+        if (pos == 0)
+        {
+            continue;
+        }
+
+        local num = substr(filelist[i], pos + 4);
+        gsub('[^0-9]', '', num);
+
+        if (num == "" || match(num, "[0-9]+") == 0)
+        {
+            # continue if you could not get a valid number from that filename
+            continue;
+        }
+
+        if (num > caseNumber)
+        {
+            caseNumber = num;
+        }
+    }
+
+    if (caseNumber == 0)
+    {
+        # if no suitable files found return empty string
+        return "";
+    }
+    else
+    {
+        # return next number in sequence
+        return caseNumber + 1;
+    }
+}
+
+# --------------
+# Function:     bind_callbacks
+# Parameters:   win: Window ID
+# Description:  Assign callback functions to dialog buttons
+# Returns:      n/a
+
+function bind_callbacks(win)
+{
+
+dlgitem_add_callback(win, APPLY_CLAIMTYPE, "quantum_dlg::handle_apply_multiple");
+dlgitem_add_callback(win, APPLY_CLINICALNEGLIGENCE, "quantum_dlg::handle_apply_tree");
+dlgitem_add_callback(win, APPLY_COURTLOCATION, "quantum_dlg::handle_apply_list");
+dlgitem_add_callback(win, APPLY_COURTTYPE, "quantum_dlg::handle_apply_list");
+dlgitem_add_callback(win, APPLY_RESOLUTIONMETHOD, "quantum_dlg::handle_apply_list");
+dlgitem_add_callback(win, APPLY_PRIMARYINJURIES, "quantum_dlg::handle_apply_tree");
+dlgitem_add_callback(win, APPLY_SECONDARYINJURIES, "quantum_dlg::handle_apply_tree");
+
+
+        # manually add callbacks for awards
+        dlgitem_add_callback(win, APPLY_AWARDS, "quantum_dlg::handle_apply_award");
+    
+        dlgitem_add_callback(win, "awardsUpdateRPIButton", "quantum_dlg::handle_update_rpi");
+
+        # manually add callbacks for durations
+        dlgitem_add_callback(win, APPLY_DURATIONS, "quantum_dlg::handle_apply_duration");
+        
+        dlgitem_add_callback(win, "durationsPrimaryNextButton", "quantum_dlg::handle_next_duration_primary");
+        dlgitem_add_callback(win, "durationsPrimaryPrevButton", "quantum_dlg::handle_prev_duration_primary");
+        dlgitem_add_callback(win, "durationsSecondaryNextButton", "quantum_dlg::handle_next_duration_secondary");
+        dlgitem_add_callback(win, "durationsSecondaryPrevButton", "quantum_dlg::handle_prev_duration_secondary");
+}
+        

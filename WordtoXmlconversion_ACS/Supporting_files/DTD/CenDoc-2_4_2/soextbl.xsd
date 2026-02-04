@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                              -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        soextbl.xsd                                            -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<!--
+	======================================================================
+	CHANGE HISTORY
+	======================================================================
+	2.4		07/15/2013		js
+	1. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3		10/24/2012		js
+	1. Updated the schema version to 2.3 [GPMS-117].
+	
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+	
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87].
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+	
+	added an ID attribute on cl:entry for NG 12/1/10
+	added figure to cl:entry 3/17/2011 
+	-->
+	<xsd:annotation>
+		<xsd:documentation>Table Elements - SOEXTBL standard</xsd:documentation>
+	</xsd:annotation>
+	<xsd:group name="tbl.table-main.mdl">
+		<xsd:sequence>
+			<xsd:element ref="tgroup" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:group>
+	<xsd:group name="tbl.table.mdl">
+		<xsd:sequence>
+			<xsd:group ref="tbl.table-main.mdl"/>
+		</xsd:sequence>
+	</xsd:group>
+	<xsd:attributeGroup name="bodyatt"/>
+	<xsd:group name="tbl.tgroup.mdl">
+		<xsd:sequence>
+			<xsd:element ref="colspec" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="thead" minOccurs="0"/>
+			<xsd:element ref="tbody"/>
+		</xsd:sequence>
+	</xsd:group>
+	<xsd:attributeGroup name="tbl.tgroup.att"/>
+	<xsd:attributeGroup name="tbl.thead.att"/>
+	<xsd:attributeGroup name="tbl.tbody.att"/>
+	<xsd:attributeGroup name="tbl.colspec.att"/>
+	<xsd:group name="tbl.row.mdl">
+		<xsd:sequence>
+			<xsd:element ref="entry" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:group>
+	<xsd:attributeGroup name="tbl.row.att"/>
+	<xsd:group name="tbl.entry.mdl">
+		<xsd:choice>
+			<xsd:group ref="cl:inside-cell-group"/>
+			<xsd:element ref="cl:figure" minOccurs="0"/>
+		</xsd:choice>
+	</xsd:group>
+	<xsd:element name="table">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:group ref="tbl.table.mdl"/>
+			</xsd:sequence>
+			<xsd:attribute name="frame">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:token">
+						<xsd:enumeration value="top"/>
+						<xsd:enumeration value="bottom"/>
+						<xsd:enumeration value="topbot"/>
+						<xsd:enumeration value="all"/>
+						<xsd:enumeration value="sides"/>
+						<xsd:enumeration value="none"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:attribute>
+			<xsd:attribute name="colsep" type="xsd:token"/>
+			<xsd:attribute name="rowsep" type="xsd:token"/>
+			<xsd:attributeGroup ref="bodyatt"/>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="tgroup">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:group ref="tbl.tgroup.mdl"/>
+			</xsd:sequence>
+			<xsd:attribute name="cols" type="xsd:token" use="required"/>
+			<xsd:attribute name="colsep" type="xsd:token"/>
+			<xsd:attribute name="rowsep" type="xsd:token"/>
+			<xsd:attribute name="align">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:token">
+						<xsd:enumeration value="left"/>
+						<xsd:enumeration value="right"/>
+						<xsd:enumeration value="center"/>
+						<xsd:enumeration value="justify"/>
+						<xsd:enumeration value="char"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:attribute>
+			<xsd:attribute name="identifier" type="xsd:ID" use="optional"/>
+			<xsd:attribute name="id-sequence" type="xsd:string" use="optional"/>
+			<xsd:attributeGroup ref="tbl.tgroup.att"/>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="colspec">
+		<xsd:complexType>
+			<xsd:attribute name="colnum" type="xsd:token"/>
+			<xsd:attribute name="colname" type="xsd:token"/>
+			<xsd:attribute name="colwidth" type="xsd:string"/>
+			<xsd:attribute name="colsep" type="xsd:token"/>
+			<xsd:attribute name="rowsep" type="xsd:token"/>
+			<xsd:attribute name="align">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:token">
+						<xsd:enumeration value="left"/>
+						<xsd:enumeration value="right"/>
+						<xsd:enumeration value="center"/>
+						<xsd:enumeration value="justify"/>
+						<xsd:enumeration value="char"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:attribute>
+			<xsd:attribute name="char" type="xsd:string"/>
+			<xsd:attribute name="charoff" type="xsd:token"/>
+			<xsd:attribute name="identifier" type="xsd:ID" use="optional"/>
+			<xsd:attribute name="id-sequence" type="xsd:string" use="optional"/>
+			<xsd:attributeGroup ref="tbl.colspec.att"/>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="thead">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="row" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:attribute name="valign">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:token">
+						<xsd:enumeration value="top"/>
+						<xsd:enumeration value="middle"/>
+						<xsd:enumeration value="bottom"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:attribute>
+			<xsd:attributeGroup ref="tbl.thead.att"/>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="tbody">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="row" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:attribute name="valign">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:token">
+						<xsd:enumeration value="top"/>
+						<xsd:enumeration value="middle"/>
+						<xsd:enumeration value="bottom"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:attribute>
+			<xsd:attribute name="identifier" type="xsd:ID" use="optional"/>
+			<xsd:attribute name="id-sequence" type="xsd:string" use="optional"/>
+			<xsd:attributeGroup ref="tbl.tbody.att"/>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="row">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:group ref="tbl.row.mdl"/>
+			</xsd:sequence>
+			<xsd:attribute name="rowsep" type="xsd:token"/>
+			<xsd:attribute name="valign">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:token">
+						<xsd:enumeration value="top"/>
+						<xsd:enumeration value="middle"/>
+						<xsd:enumeration value="bottom"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:attribute>
+			<xsd:attributeGroup ref="tbl.row.att"/>
+			<xsd:attribute name="identifier" type="xsd:ID" use="optional"/>
+			<xsd:attribute name="id-sequence" type="xsd:string" use="optional"/>
+		</xsd:complexType>
+	</xsd:element>
+	<xsd:element name="entry">
+		<xsd:complexType mixed="true">
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="tbl.entry.mdl"/>
+			</xsd:choice>
+			<xsd:attribute name="colname" type="xsd:token"/>
+			<xsd:attribute name="namest" type="xsd:token"/>
+			<xsd:attribute name="nameend" type="xsd:token"/>
+			<xsd:attribute name="morerows" type="xsd:token"/>
+			<xsd:attribute name="colsep" type="xsd:token"/>
+			<xsd:attribute name="rowsep" type="xsd:token"/>
+			<xsd:attribute name="align">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:token">
+						<xsd:enumeration value="left"/>
+						<xsd:enumeration value="right"/>
+						<xsd:enumeration value="center"/>
+						<xsd:enumeration value="justify"/>
+						<xsd:enumeration value="char"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:attribute>
+			<xsd:attribute name="char" type="xsd:string"/>
+			<xsd:attribute name="charoff" type="xsd:token"/>
+			<xsd:attribute name="valign">
+				<xsd:simpleType>
+					<xsd:restriction base="xsd:token">
+						<xsd:enumeration value="top"/>
+						<xsd:enumeration value="middle"/>
+						<xsd:enumeration value="bottom"/>
+					</xsd:restriction>
+				</xsd:simpleType>
+			</xsd:attribute>
+			<xsd:attributeGroup ref="cl:id-optional-att"/>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

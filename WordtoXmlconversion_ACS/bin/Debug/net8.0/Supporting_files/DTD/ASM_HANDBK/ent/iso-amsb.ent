@@ -1,0 +1,63 @@
+
+<!--
+     File isoamsb.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+<!ENTITY amalg            "AMP#x02A3F;" ><!--/amalg B: amalgamation or coproduct -->
+<!ENTITY Barwed           "AMP#x02306;" ><!--/doublebarwedge B: log and, dbl bar -->
+<!ENTITY barwed           "AMP#x022BC;" ><!--/barwedge B: logical and, bar above -->
+<!ENTITY Cap              "AMP#x022D2;" ><!--/Cap /doublecap B: dbl intersection -->
+<!ENTITY coprod           "AMP#x02210;" ><!--/coprod L: coproduct operator -->
+<!ENTITY Cup              "AMP#x022D3;" ><!--/Cup /doublecup B: dbl union -->
+<!ENTITY cuvee            "AMP#x022CE;" ><!--/curlyvee B: curly logical or -->
+<!ENTITY cuwed            "AMP#x022CF;" ><!--/curlywedge B: curly logical and -->
+<!ENTITY diam             "AMP#x022C4;" ><!--/diamond B: open diamond -->
+<!ENTITY divonx           "AMP#x022C7;" ><!--/divideontimes B: division on times -->
+<!ENTITY intcal           "AMP#x022BA;" ><!--/intercal B: intercal -->
+<!ENTITY lthree           "AMP#x022CB;" ><!--/leftthreetimes B: -->
+<!ENTITY ltimes           "AMP#x022C9;" ><!--/ltimes B: times sign, left closed -->
+<!ENTITY minusb           "AMP#x0229F;" ><!--/boxminus B: minus sign in box -->
+<!ENTITY oast             "AMP#x0229B;" ><!--/circledast B: asterisk in circle -->
+<!ENTITY ocir             "AMP#x0229A;" ><!--/circledcirc B: open dot in circle -->
+<!ENTITY odash            "AMP#x0229D;" ><!--/circleddash B: hyphen in circle -->
+<!ENTITY odot             "AMP#x02299;" ><!--/odot B: middle dot in circle -->
+<!ENTITY ominus           "AMP#x02296;" ><!--/ominus B: minus sign in circle -->
+<!ENTITY oplus            "AMP#x02295;" ><!--/oplus B: plus sign in circle -->
+<!ENTITY osol             "AMP#x02298;" ><!--/oslash B: solidus in circle -->
+<!ENTITY otimes           "AMP#x02297;" ><!--/otimes B: multiply sign in circle -->
+<!ENTITY plusb            "AMP#x0229E;" ><!--/boxplus B: plus sign in box -->
+<!ENTITY plusdo           "AMP#x02214;" ><!--/dotplus B: plus sign, dot above -->
+<!ENTITY prod             "AMP#x0220F;" ><!--/prod L: product operator -->
+<!ENTITY rthree           "AMP#x022CC;" ><!--/rightthreetimes B: -->
+<!ENTITY rtimes           "AMP#x022CA;" ><!--/rtimes B: times sign, right closed -->
+<!ENTITY sdot             "AMP#x022C5;" ><!--/cdot B: small middle dot -->
+<!ENTITY sdotb            "AMP#x022A1;" ><!--/dotsquare /boxdot B: small dot in box -->
+<!ENTITY setmn            "AMP#x02216;" ><!--/setminus B: reverse solidus -->
+<!ENTITY sqcap            "AMP#x02293;" ><!--/sqcap B: square intersection -->
+<!ENTITY sqcup            "AMP#x02294;" ><!--/sqcup B: square union -->
+<!ENTITY ssetmn           "AMP#x02216;" ><!--/smallsetminus B: sm reverse solidus -->
+<!ENTITY sstarf           "AMP#x022C6;" ><!--/star B: small star, filled -->
+<!ENTITY sum              "AMP#x02211;" ><!--/sum L: summation operator -->
+<!ENTITY timesb           "AMP#x022A0;" ><!--/boxtimes B: multiply sign in box -->
+<!ENTITY top              "AMP#x022A4;" ><!--/top B: inverted perpendicular -->
+<!ENTITY uplus            "AMP#x0228E;" ><!--/uplus B: plus sign in union -->
+<!ENTITY wreath           "AMP#x02240;" ><!--/wr B: wreath product -->
+<!ENTITY xcirc            "AMP#x025EF;" ><!--/bigcirc B: large circle -->
+<!ENTITY xdtri            "AMP#x025BD;" ><!--/bigtriangledown B: big dn tri, open -->
+<!ENTITY xutri            "AMP#x025B3;" ><!--/bigtriangleup B: big up tri, open -->

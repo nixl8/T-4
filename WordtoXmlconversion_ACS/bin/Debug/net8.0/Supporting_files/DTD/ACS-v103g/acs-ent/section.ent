@@ -1,0 +1,194 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Section Class Elements                            -->
+<!--  VERSION:   1.01                                              -->
+<!--  DATE:      August 2006                                       -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Section Class Elements v1.01 20060801//EN"
+     Delivered as file "section.ent"                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Defines the member of the sec.class, that is,     -->
+<!--             names all section-level elements in the           -->
+<!--             ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!--             At the time of the initial DTD creation           -->
+<!--             there is only one such element, Section itself    -->
+<!--             <sec>, but future expansion to named sections     -->
+<!--             (such as <methodology> or <materials> or any      -->
+<!--             new section-level structures would be added here. -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Default definition of the section class        -->
+<!--             2) Defaults for attribute lists                   -->
+<!--             3) Section <sec>                                  -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+                                                  v1.01 (2006-08-01)
+2. Changed content model for <sec> element to use PE
+   %sec-opt-title-model; rather than %sec-model; (makes 
+   <title> element optional)
+1. Updated version number, date, and formal public identifier 
+   for module
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    DEFAULTS FOR ATTRIBUTE LISTS               -->
+<!-- ============================================================= -->
+
+
+<!--                    SECTION ATTRIBUTES                         -->
+<!--                    Attribute list for Section element         -->
+<!ENTITY % sec-atts   
+            "id         ID                               #REQUIRED
+             disp-level CDATA                             #IMPLIED"  >
+
+
+<!-- ============================================================= -->
+<!--                    FLOATS WRAPPER ELEMENTS                    -->
+<!-- ============================================================= -->
+
+
+<!--                    FLOATS WRAPPER MODEL                       -->
+<!--                    Model for the container element <floats-wrap>,
+                        which can be used to place all the floating 
+                        elements such as tables and figures within an 
+                        <article>.                                 -->
+<!ENTITY % floats-wrap-model
+                        "(%floats-display.class;)*"                  >
+ 
+
+<!--                    FLOATS WRAPPER                             -->
+<!--                    This container element is just a wrapper to
+                        hold the floating objects that occur within
+                        an article. Some publishers like to
+                        collect all these floating objects (figures,
+                        tables, text boxes, graphics, etc.) together
+                        at the end  rather than interspersing them
+                        throughout the various parts of the document
+                        where they are referenced. As such,
+                        the element is not part of the narrative flow
+                        of an article, it holds article resources.
+                        Remarks: This element was added because some
+                        users of the DTD were adding an extra fake
+                        section <sec> at the end of the body to hold
+                        the floating material. This is clearly tag
+                        abuse since a <sec> should contain authored 
+                        content.                                   -->
+<!ELEMENT  floats-wrap  %floats-wrap-model;                          > 
+
+<!-- ============================================================= -->
+<!--                    SECTION ELEMENTS                           -->
+<!-- ============================================================= -->
+
+
+<!--                    SECTION                                    -->
+<!--                    A headed or unheaded group of material; the
+                        basic structural unit of the document      -->
+<!--
+<!ELEMENT  sec          %sec-model;                                  >
+-->
+<!ELEMENT  sec          %sec-opt-title-model;                        >
+<!--         id         Unique identifier, so the Section can be
+                        referenced                   
+             info-type  A flag to indicate the type of information
+                        in, for example, a section, paragraph, SI, or  
+                        named-content phrase. The information type
+                        (such as materials or experimental
+                        data) provides information classing for the
+                        parent element, that can be used for
+                        retrieval, reuse, special formatting, etc.
+                        Current values are defined in a separate
+                        module (%journal-info-types.ent;) for ease
+                        of maintenance and include such values as
+                          experimental-data  The Supporting 
+                                             Information item <si>
+                                             contains experimental
+                                             data such as test results
+                          introduction       Material that introduces
+                                             or sets the stage for the
+                                             content of the document.
+                          methods            A methods section 
+             disp-level Sometimes in print or on screen, the display
+                        or apparent hierarchical level of a section
+                        is not the same as its real position in the
+                        hierarchy.  For example, in some styles,
+                        the "Clinical Finding" Section or the 
+                        'Methodology" Section always looks like a 
+                        particular level heading (say a level 2 head),
+                        wherever it falls in the hierarchy (say a 
+                        level 1 head or a level 3 head). This
+                        attribute can be used to record the needed
+                        display level. (Rarely used)               
+             spotlight
+                        Should this section be pulled out for a 
+                        spotlight? The attribute should only be
+                        used in the affirmative, to identify
+                        sections to be spotlighted.
+                         Values are  
+                            spotlight  Yes, this is a potential
+                                       spotlight section
+                            nospot     No, do not pull display this
+                                       section as part of a spotlight
+             auto-numbering-enabled
+                        Indicates whether automated numbering should
+                        occur throughout a structure
+                        Values are:
+                          on     - Automated numbering is to
+                                   occur.
+                          off    - Automated number is NOT to 
+                                   occur.                         
+`            auto-number
+                        Indicates whether a number should be 
+                        generated for material such as a Appendix
+                        <app>
+                        Values are:
+                          yes    - Generate a number.
+                          no     - Do not generate a number.      
+              
+             subsidiary-text
+                        Indicates whether subsidiary text exists,
+	                for example, for the content of a Paragraph
+                        <p> or Section <sec>
+                        Values are:
+                          yes   Subsidiary text exists.
+                          no    No subsidiary text exists.                         
+             space-saving
+                        The section was presented in smaller print
+                        than usual in order to save space. Often 
+                        used for methodology and experimental 
+                        design sections.                           -->
+<!ATTLIST  sec
+             %sec-atts;                                              >
+
+
+<!-- ================== End Section Class Module ================= -->

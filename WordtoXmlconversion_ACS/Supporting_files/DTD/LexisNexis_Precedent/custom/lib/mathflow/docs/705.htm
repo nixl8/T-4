@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Important Files </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Important FilesImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('724');expand('4622');highlight('705')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="9219.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9220.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('724');expand('4622');highlight('705')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Important Files</h3>
+<p class="bodytext">Here are some of the most important MathFlow files and their contents:</p>
+<p class="bodytext"><strong class="specialbold">init/mathml_init.acl:</strong></p>
+<p class="bodytext">This file holds the definition of the global variables, customization of menus for the doctype and most of the used ACL code. Below are some of the variables :</p>
+<ul class="listbullet"><li class="listbullet">global img_attr (= &quot;altimg&quot;): the name of the &lt;math&gt; attribute that will hold the name of the temporary preview image file to display. This can be changed if it is necessary to use a different name. See Configuring the Preview Image File Name Attribute for details.</li><li class="listbullet">global graphic_uri (= &quot;x-ati:DesignScience&quot;): value of &quot;altimg&quot; (or whatever name is specified by the img_attr variable) attribute to signal to the graphicpathhook that it should generate an image for the tag. This should not be changed.</li><li class="listbullet">global mathml_doctypes[]: an array containing the names of the doctypes all this will apply to (the mathml-aware doctypes). Initially, this only contains one entry (mathml_doctypes[1] = &quot;axdocbook_math&quot;). Add similar entries for each new mathml-aware doctype you are creating, in a file scripts/mathml_user.acl.</li><li class="listbullet">global display_parents[]: an array with the names of elements that can contain MathML markup in display style. Initially this has only the value &quot;equation&quot;. Add your own display element names, in a file scripts/mathml_user.acl.</li><li class="listbullet">global inline_parents[]: an array with the names of elements that can contain MathML markup in inline style. Initially this has only the value &quot;inlineequation&quot;. Add your own inline element names, in a file scripts/mathml_user.acl.</li><li class="listbullet">global paralike_parents[]: an array with the names of elements that, if containing only MathML markup, will make it be interpreted as in display style. In the sample doctype, it is &quot;para&quot;, so that MathML markup all by itself in a para element will be shown in display style. Add your own para-like element names, in a file scripts/mathml_user.acl.</li></ul><p class="bodytext">Some of the methods include the following:</p>
+<ul class="listbullet"><li class="listbullet">init_menus: adds entries, shortcuts and modified toolbar buttons for inserting, editing, etc. MathML tags.</li><li class="listbullet">is_math_display: determines if a formula should be shown in display or inline style. The default behavior is to use the display_parents, inline_parents and paralike_parents arrays, so that customizing can be done by just adding entries into these arrays; but if your doctype has a more complicated structure for display vs. inline formulas, this is the method that you will need to modify.</li><li class="listbullet">doc_resolve: scans a doc for m:math tags that do not have their altimg attribute set, and sets it to the value $graphic_uri (to alert mathml_render).</li><li class="listbullet">mathml_render: is the graphicpathhook (see the notes for editinit/mathml_editinit.acl below.) If the graphic element is a math element it generates the image and sets altimg (or whatever name is specified by the img_attr variable) to its filename.</li></ul><p class="bodytext"><strong class="specialbold">scripts/mathml_user.acl:</strong></p>
+<p class="bodytext">This file should contain your own entries for MathML-aware doctypes, and display or inline style parents. See notes for init/mathml_init.acl above.</p>
+<p class="bodytext"><strong class="specialbold">editinit/mathml_editinit.acl:</strong></p>
+<p class="bodytext">This is where all the callbacks are set for the various events that MathFlow handles, via the ACL function doc_add_callback. </p>
+<p class="bodytext"><strong class="specialbold">init/ipmt5.acl:</strong></p>
+<p class="bodytext">This file includes the definition of pre- and post-import hooks for use with MathFlow Import/Export, when importing a Microsoft Word document containing MathType equations.</p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="9219.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9220.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('724');expand('4622');highlight('705')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

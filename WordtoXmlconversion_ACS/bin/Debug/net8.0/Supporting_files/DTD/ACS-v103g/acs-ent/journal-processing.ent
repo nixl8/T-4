@@ -1,0 +1,624 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD Processing Elements               -->
+<!--  VERSION:   1.03g                                             -->
+<!--  DATE:      March 2022                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD Processing Elements v1.03g 20220314//EN"
+     Delivered as file "journal-processing.ent"                    -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD (from the ACS DTD Suite)          -->
+<!--                                                               -->
+<!-- PURPOSE:    Module of journal-specific processing-related     -->
+<!--             elements. Processing-related elements are used    -->
+<!--             for ACS production and editorial, and are about   -->
+<!--             the document not part of the content of the       -->
+<!--             document                                          -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Processing relationship attribute values       -->
+<!--             2) Processing Metadata Elements                   -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah A. Lapeyre (Mulberry Technologies, Inc.)  -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+                                          (KR) v1.03g (2022-03-14)
+                                          
+4. Added <facility-info> and <facility-source> elements.
+3. Added <custom-meta-group> to <processing-meta>.
+
+                                          (BTU) v1.02 (2006-10-31)
+                                          
+2. Added "internal-toc" attribute to <production-flags>. 
+1. Updated version number, date, and formal public identifier 
+   for module
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE VALUES    -->
+<!-- ============================================================= -->
+
+
+<!--                    PROCESSING RELATIONSHIP TYPES              -->
+<!--                    Attribute values for the 
+                        "processing-relationship-type" attribute of
+                        <processing-relationship> element.
+                        Values are:
+                        after 
+                           This document must be published in an 
+                           issue that is published after the issue 
+                           in which the related document is published
+                        back-to-back
+                           Companion papers which must be published
+                           back to back
+                        before
+                           This document must be published in an 
+                           issue that is published before the issue 
+                           in which the related document is published
+                        cross-posted-in
+                           For a document (such as a news article) 
+                           published in multiple journals, points to 
+                           the other publications of the document
+                        news-feature
+                           This news article must be published with 
+                           that feature, and vice versa
+                        re-purposed-from
+                           Document this one is re-purposed from, 
+                           typically for news articles that are 
+                           re-written to appear in another journal. 
+                           This would point from the revised 
+                           document to the original. 
+                        same-issue
+                           Must be published in the same issue but 
+                           not necessarily back to back 
+                        sequenced-after
+                           Used to build sequences of documents
+                           within an issue. This attribute points
+                           to the next document to be published in
+                           the sequence.                           -->
+<!ENTITY % processing-relationship-types
+                        "after| back-to-back | before | 
+                         cross-posted-in | news-feature | 
+                         re-purposed-from | same-issue |
+                         sequenced-after"                            >                        
+
+<!-- ============================================================= -->
+<!--                    FACILITY INFORMATION ELEMENTS              -->
+<!-- ============================================================= -->
+
+
+<!--                    FACILITY INFORMATION                       -->
+<!--                    Container element to hold information about
+                        key facilities.
+                        The <facility-info> element should be repeated
+                        for each facility.                         -->
+<!ELEMENT  facility-info (facility-source*, pi*, contract-num*, 
+	 principal-award-recipient*, open-access-sponsor*)           >
+
+<!ATTLIST  facility-info 
+           id		ID                               #IMPLIED    >
+
+<!--                    FACILITY SOURCE                            -->
+<!ELEMENT  facility-source       (#PCDATA)                           >
+<!ATTLIST  facility-source 
+	   facility-source-type  CDATA                   #IMPLIED    >
+
+<!-- ============================================================= -->
+<!--                    PROCESSING METADATA ELEMENTS               -->
+<!-- ============================================================= -->
+
+
+<!--                    PROCESSING METADATA MODEL                  -->
+<!--                    Complete content model for the 
+                        <processing-meta> element, which names the 
+                        journal document processing metadata, that is,
+                        that metadata which is used internally by ACS 
+                        for document processing such as peer review 
+                        and production.                            -->
+<!ENTITY % processing-meta-model  
+                        "(document-id*, document-type-name?,
+                          document-subtype-name?,
+                          title-group?, meta-page-graphic*,
+                          toc-category*, toc-topic*, 
+                          production-flags?, processing-alerts?,
+                          byline?, sig-block*,
+                          funding-info*, facility-info*,
+			  processing-relationships?,
+                          x*, custom-meta-group*)" >
+
+
+<!--ELEM   title-group  Defined in %common.ent; (and titles in it) -->
+
+
+<!--                    PROCESSING METADATA                        -->
+<!--                    Metadata used internally by ACS for document 
+                        processing such as peer review and production.
+                        This material is not generally considered 
+                        part of the article.                       -->
+<!ELEMENT  processing-meta 
+                        %processing-meta-model;                      >
+<!--         msc-type   The type of manuscript or publication,
+                        typically a one-letter code. E.g., 
+                        a = article, e = editorial.
+                        The names associated with the codes change
+                        from journal to journal and over time, and 
+                        are stored in the <document-type-name>
+                        element.
+             msc-subtype 
+                        Manuscript subtype, typically used to 
+                        indicate category. Single digit code used to 
+                        differentiate among documents with the same 
+                        msc-type, e.g. used in ES&T to distinguish 
+                        between "environment processes" and 
+                        "environmental modeling".       
+             msc-priority
+                        Single digit numeric code used to indicate
+                        processing priority.                       -->                    
+<!ATTLIST  processing-meta 
+             msc-type   CDATA                              #IMPLIED
+             msc-subtype   
+                        CDATA                              #IMPLIED
+             msc-priority
+                        CDATA                              #IMPLIED  >
+
+
+<!-- ============================================================= -->
+<!--                    PROCESSING METADATA ELEMENTS               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DOCUMENT IDENTIFICATION/TYPING ELEMENTS    -->
+<!-- ============================================================= -->
+
+
+<!--                    DOCUMENT IDENTIFIER                        -->
+<!--                    The document number is a unique identifier 
+                        for the document. Some documents will have
+                        two document numbers, reflecting the two 
+                        manuscript numbering systems active in ACS 
+                        journals in late 2005. The document number 
+                        may be the manuscript number, the manuscript
+                        identifier, or the equivalent "tracking name"
+                        used for web documents, which is based on the
+                        subject, date, author, type of subject or 
+                        type of document.
+
+                        REMARK: ACS's manuscript numbering system is 
+                        in the process of changing. There are 
+                        presently two manuscript numbers, a 9-digit 
+                        manuscript number and a 14-digit manuscript 
+                        ID. In the immediate future, some processing 
+                        systems will require one and some will 
+                        require the other. Although, in theory, the 
+                        two numbers are algorithmically 
+                        inter-convertible, both numbers will be 
+                        allowed in the XML, and the document-id-type 
+                        attribute will identify under which system 
+                        the ID was created.                        -->
+<!ELEMENT  document-id  (#PCDATA)                                    >
+<!--         id-system  
+                        An indicator of which of the document ID
+                        systems the ID was assigned under
+                           old-9    9-digit manuscript number
+                           new-14   14-digit manuscript identifier  
+                           tracking Web-only documents have "tracking 
+                                    names" based on the subject, 
+                                    date, author, type of subject or 
+                                    type of article                -->
+<!ATTLIST  document-id  
+             %document-id-atts;                                      >
+             
+
+<!--                    DOCUMENT TYPE NAME                         -->
+<!--                    The name of the document type, as published
+                        in the journal Table of Contents, e.g.,
+                        Article, Editorial, Correspondence, Reviews.
+                        These are related to the msc-type (which is 
+                        an attribute on <document-id>), but the
+                        same msc-type may have difference names in 
+                        different journals and names may change over
+                        time. The name is stored to ensure stability
+                        in display.                                -->
+<!ELEMENT  document-type-name    
+                        (#PCDATA)                                    >
+
+
+<!--                    DOCUMENT SUBTYPE NAME                      -->
+<!--                    The name of the document subtype, as published
+                        in the journal Table of Contents or index, 
+                        e.g., "Biocatalysts and Bioreactor Design",
+                        "bioinformatics", "pharm modeling", 
+                        "Environmental Modeling", etc. These are 
+                        related to the msc-sub-type (which 
+                        is an attribute on <document-id>), but the
+                        same msc-subtype may have difference names in 
+                        different journals and names may change over
+                        time. The name is stored to ensure stability
+                        in display.                                -->
+<!ELEMENT  document-subtype-name    
+                        (#PCDATA)                                    >
+
+
+<!--                    TOC TOPIC                                  -->
+<!--                    Used to create Topical ToC. A document
+                        may have one or more toc-topics
+                        Remarks: Topical ToCs are published regularly
+                        in one journal and appear in special issues 
+                        of several others. These seem likely to 
+                        become more prevalent for virtual journals. 
+                        In a Topical ToC , documents appear under 
+                        one or more topics, based on subject matter 
+                        not document type.                         -->
+<!ELEMENT  toc-topic    (#PCDATA)                                    >
+
+
+<!-- ============================================================= -->
+<!--                    CONTRIBUTOR ATTRIBUTION ELEMENTS           -->
+<!-- ============================================================= -->
+
+
+<!--                    BYLINE                                     -->
+<!--                    The byline as displayed, if not generated from
+                        <contrib>, used especially for A-page content.
+                        Contains authors names and affiliations as 
+                        needed for presentation and, if the byline is 
+                        extended, also conference names (for meeting 
+                        news) or descriptive phrases concerning 
+                        the author).
+                        Authors should also be tagged as <contrib>s, 
+                        so that they are searchable and can be indexed
+                        with all other authors.                    -->
+<!ELEMENT  byline       (#PCDATA  %just-rendition; | %break.class; |
+                         %ext-link.class;)*                          >
+
+<!--                    SIGNATURE BLOCK                            -->
+<!--                    The signature block as displayed. Used 
+                        especially for opinion pieces.
+                        May contain authors names and affiliations as 
+                        needed for presentation.
+                        Authors should also be tagged as <contrib>s, 
+                        so that they are searchable and can be indexed
+                        with all other authors.
+						Augmented in v1.02e to allow multiple 
+						signature blocks, one per author.  -->
+<!ELEMENT  sig-block    (#PCDATA  %just-rendition; | 
+                         %break.class; | %just-base-display.class;)* >
+
+<!--         rid        May be used to point to an individual contrib.            
+                                                                   -->
+<!ATTLIST  sig-block  
+             rid        IDREFS                             #IMPLIED  >
+
+
+<!-- ============================================================= -->
+<!--                    FUNDING INFORMATION ELEMENTS               -->
+<!-- ============================================================= -->
+
+
+<!--                    FUNDING INFORMATION                        -->
+<!--                    Container element to hold information about
+                        key funding sources for the work described
+                        in the document. Supports reporting on
+                        publishing sponsored work as required by
+                        NIH. 
+                        The <funding-info> element should be repeated
+                        for each funding source.
+                        May not include all information required to
+                        report to the Wellcome Trust, because their
+                        reporting requirements are not known at this
+                        time.                                      -->
+<!ELEMENT  funding-info (funding-source*, pi*, contract-num*, 
+					principal-award-recipient*, open-access-sponsor*)           >
+
+
+<!--                    FUNDING SOURCE                             -->
+<!--                    Name of the organization that funded the 
+                        research in whole or part.                 -->
+<!ELEMENT  funding-source
+                        (#PCDATA)                                    >
+<!--         funding-source-type 
+                        An indicator of which of the type of source
+						that supplied the grant/award.  This is so that 
+						codes for specific NASA centers can be 
+						identified as such. (It is left up to the publisher 
+						if the code is a data value or an attribute value 
+						or both.) This could also be used to mark all 
+						NSF and all EDU.-->
+<!ATTLIST  funding-source 
+                    country    CDATA                             #IMPLIED
+                    funding-source-type  CDATA                   #IMPLIED    >
+
+
+<!--                    PRINCIPAL INVESTIGATOR NAME                -->
+<!--                    Principal investigator for the research that
+                        was the basis for the document. Typically,
+                        but not necessarily, this is one of the
+                        authors of the paper.                      -->
+<!ELEMENT  pi           (#PCDATA)                                    >
+
+
+<!--                    GRANT/AWARD NUMBER                         -->
+<!--                    Contract, grant, or award number of the 
+                        supported work described in the document.  -->
+<!ELEMENT  contract-num (#PCDATA)                                    >
+<!--         award-type 
+                        An indicator of which of the type of grant
+					    or award to record the difference between 
+						grants, sponsorship, corporate proprietary work,
+						etc. Examples given will include “grant” and 
+						"contract".-->
+<!ATTLIST  contract-num 
+                    award-type  CDATA                               #IMPLIED    >
+
+
+<!--                    PRINCIPAL AWARD RECIPIENTS                 -->
+<!--                    The institution or individual(s) to whom the
+						 award was given, for example, the principle 
+						 grant holders                      -->
+<!ELEMENT  principal-award-recipient         ((%name.class;)*,   
+                          (%contrib-info.class;)* )                                   >
+
+
+<!--                    Open-Access Sponsor Names/Organization        -->
+<!--                    The institution or individual(s) who paid the
+						 fee to make this content free.  
+						 NOTE that this may simply be a pointer to one
+						 or more of the paper's contributors via the
+						 "contribs" IDREFS attribute, typically if the
+						 ACS AuthorChoice program was utilized.  		-->
+<!ELEMENT  open-access-sponsor         ((%name.class;)*,   
+                          (%contrib-info.class;)* )                                   >
+<!ATTLIST  open-access-sponsor 
+                    contribs  IDREFS                              #IMPLIED    >
+
+
+<!-- ============================================================= -->
+<!--                    PROCESSING ELEMENTS                        -->
+<!-- ============================================================= -->
+                                                                  
+
+<!--                    PRODUCTION FLAGS                           -->
+<!--                    Used to create "flags", such as indicators in
+                        the Table of Contents, that describe 
+                        information relating to a document, for 
+                        example, the presence of Supporting 
+                        Information, or information used to flag other
+                        processing actions                         -->
+<!ELEMENT  production-flags    
+                        EMPTY                                        >
+<!--         award-link Contains a link to information about an award
+                        with which this document is associated
+             award-name Contains the name of the award with which 
+                        this document is associated
+             cover      Indication that the document is featured on 
+                        the cover of an issue. Attribute should
+                        only be used to indicate a cover document.
+                        Values are:
+                          cover     featured on the issue cover
+                          nocover   not featured on the issue cover 
+             editorial  Is this document an editorial? Only used in
+                        the affirmative, to mark editorials
+                        Values are:
+                          yes    Document is an editorial
+                          no     Document is something else
+             peer-reviewed
+                        For branding reasons, this XML needs a 
+                        mechanism to store (and there should be in 
+                        web and print a prominent mechanism to 
+                        display) the fact that a document has been 
+                        through the intensive external-reviewer 
+                        peer-review. Even feature articles may be 
+                        peer-reviewed. This is viewed as a crucial 
+                        part of ACS branding. 
+                        Values are: 
+                          peer-reviewed     the document has been
+                                            through external peer 
+                                            review
+                          editorial-review  the document had editorial
+                                            review
+                          not-reviewed      the document was not 
+                                            formally reviewed
+            print-web   Was this document published in print, on the
+                        web, or both?
+                        Values are:
+                          print     Document was published in
+                                    only in print
+                          web       Document was published only
+                                    on the web, not in print
+                          print-web Document was published both
+                                    on the web and in print
+            si-avail    Supporting Information is available for this
+                        document. 
+                        Values are yes and no:
+                          yes There is Supporting Information in
+                              print or web form available to the 
+                              reader for this document. (Note: for
+                              some documents, there is supporting
+                              information for review but not for
+                              publication. Such supporting material
+                              does not trigger this flag.)
+                          no  There is no Supporting Information
+                              available for this document.
+             weo-avail  Web Enhanced Information is available for
+                        this document.
+                        Values are:
+                          yes There are Web Enhanced Objects for
+                              this document.
+                          no  There are no Web Enhanced Objects for
+                              this document                        
+             internal-toc  
+                        Request or suppress generation of an internal
+                        article table of contents.
+                        Values are:
+                          yes Generate an internal article table of
+                              contents.
+                          no  Do not generate an internal article 
+                              table of contents.                
+             MathML-config-version  
+                        Code to indicate the version of MathML rendering 
+						configuration intended for use with this document.  
+						This configuration data would include items such as
+						the operator dictionary.       -->
+<!ENTITY % production-flags-other-atts 
+            ""                                                      >
+<!ENTITY % production-flags-atts
+            "award-link CDATA                               #IMPLIED
+             award-name CDATA                               #IMPLIED
+             cover      (cover | nocover)                   #IMPLIED
+             editorial  (yes | no )                         #IMPLIED 
+             peer-reviewed   
+                        (peer-reviewed | editorial-review |
+                         not-reviewed)                      #IMPLIED 
+             print-web  (print | web | print-web )          #IMPLIED
+             si-avail   (yes | no )                         #IMPLIED 
+             weo-avail  (yes | no )                         #IMPLIED 
+             internal-toc 
+                        (yes | no )                         #IMPLIED 
+             MathML-config-version NMTOKEN                  #IMPLIED 
+             %production-flags-other-atts;"                          >
+<!ATTLIST  production-flags
+             %production-flags-atts;                                 > 
+
+
+<!--                    PROCESSING RELATIONSHIPS                   -->
+<!--                    Relationships among articles relating to
+                        processing and publishing policy           
+
+                        It is likely that many of the relationships
+                        described here, for the purposes of internal
+                        processing, will also be tagged as
+                        <related-documents> for display to the 
+                        reader.
+                        
+                        The relationships between the members of
+                        a Living Document set are not represented
+                        here.                                      -->
+<!ELEMENT  processing-relationships 
+                        (processing-relationship+)                   >
+
+
+<!--                    PROCESSING RELATIONSHIP                    -->
+<!--                    Description of the relationship between
+                        this document and another, typically with
+                        links to the other documents. This is ACS
+                        internal information and will be displayed
+                        to the user, if at all, as <related-elements> 
+                        and not in this form.                      -->
+<!ELEMENT  processing-relationship 
+                        (#PCDATA)                                    >
+<!--         id         Unique identifier so the element may be
+                        referenced
+             processing-relationship-type
+                        Describes the relationship between this
+                        document and another document.
+                        Values are:
+                        after 
+                           This document must be published in an 
+                           issue that is published after the issue 
+                           in which the related document is published
+                        back-to-back
+                           Companion papers which must be published
+                           back to back
+                        before
+                           This document must be published in an 
+                           issue that is published before the issue 
+                           in which the related document is published
+                        cross-posted-in
+                           For a document (such as a news article) 
+                           published in multiple journals, points to 
+                           the other publications of the document
+                        news-feature
+                           This news article must be published with 
+                           that feature, and vice versa
+                        re-purposed-from
+                           Document this one is re-purposed from, 
+                           typically for news articles that are 
+                           re-written to appear in another journal. 
+                           This would point from the revised 
+                           document to the original. 
+                        same-issue
+                           Must be published in the same issue but 
+                           not necessarily back to back 
+                        sequenced-after
+                           Used to build sequences of documents
+                           within an issue. This attribute points
+                           the sequence. 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename.               -->
+<!ENTITY % processing-relationship-atts 
+            "processing-relationship-type
+                        (%processing-relationship-types;)  #REQUIRED
+              %might-link-atts;  "                                   >
+<!ATTLIST  processing-relationship
+            %processing-relationship-atts;                           >
+
+
+
+<!-- ============================================================= -->
+<!--                    OBJECT-RELATED PROCESSING                  -->
+<!-- ============================================================= -->
+
+<!--                    SPECIAL PROCESSING REQUESTS                -->
+<!--                    Provides a way to supply additional 
+						contextual processing or rendering information
+						to the consumer.  One or more processing alert
+						elements may be supplied within this container.
+						while the container is attached to a particular
+						object or document structure. 			-->
+<!ELEMENT  processing-alerts 
+                        (processing-alert+)                          >
+<!--         rid        May be used to point to the object receiving
+						special processing.  					-->
+<!ATTLIST  processing-alerts
+             rid        IDREFS                             #IMPLIED  >
+
+
+<!--                    PROCESSING ALERT                           -->
+<!--                    For graphics, WEOs, Supporting Information 
+                        items, in fact, for any object that may be 
+                        stored in a binary format, the analysis 
+                        workshop concluded that it would be useful to
+                        be able to flag items that require special 
+                        processing by virtue of their size, 
+                        complexity, or similar difficulties. 
+                        The element content should be a description
+                        of the special processing required or a 
+                        description of the problem.                --> 
+<!ELEMENT  processing-alert   (#PCDATA)                              >
+<!--         proc-code a code to name the type of processing       
+             required. This is intended to be the machine-
+             processable version of the information. The element
+             content contains the human-readable version.          -->
+<!ATTLIST  processing-alert
+             %proc-code-attrs;
+             %might-link-atts;                                       >
+
+
+<!-- ================== End Journal Processing Elements ========== -->

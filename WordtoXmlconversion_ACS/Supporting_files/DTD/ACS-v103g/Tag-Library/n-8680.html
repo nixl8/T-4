@@ -1,0 +1,165 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Cover Title</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;cover-title&gt;</h1>
+         <h1 class="elementname">Cover Title</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The title provided for use in on journal covers</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="relatedelem">
+         <h2 class="header">Related Elements</h2>
+         <p class="para">There are a number of title elements in this XML model that describe the many titles
+            that may
+            be associated with a <a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a><ul class="bullist">
+               <li><a href="n-r4u0.html"><span class="elementtag">&lt;document-title&gt;</span></a> is the major of these titles,
+                  the one that is printed or displayed at the top of a document, used in any citation
+                  to the document,
+                  and used when searching for the document. This title is required in the document's
+                  metadata,
+                  unless the document has a <a href="n-84n0.html"><span class="elementtag">&lt;web-title&gt;</span></a>.</li>
+               <li>The <a href="n-84n0.html"><span class="elementtag">&lt;web-title&gt;</span></a> is the equivalent of the
+                  <a href="n-r4u0.html"><span class="elementtag">&lt;document-title&gt;</span></a> for web-only documents. . This title
+                  is required in the document's metadata for any document that does not have a <a href="n-r4u0.html"><span class="elementtag">&lt;document-title&gt;</span></a>. </li>
+               <li>The <a href="n-w4c0.html"><span class="elementtag">&lt;ascii-title&gt;</span></a> as a transliterated title
+                  created for consumers cannot accept special characters (such as for some email).</li>
+               <li>The <a href="n-8680.html"><span class="elementtag">&lt;cover-title&gt;</span></a> is the version of the
+                  document's title that displays on the cover of an issue if this document is chosen
+                  for the
+                  cover. </li>
+               <li>The <a href="n-aw70.html"><span class="elementtag">&lt;run-head-author&gt;</span></a> is the version of the
+                  primary contributor's name that should be used in making a running head for this
+                  document.</li>
+               <li>The <a href="n-i470.html"><span class="elementtag">&lt;run-head-title&gt;</span></a> is the version of the
+                  document's title that should be used to make a running head for the document.</li>
+               <li>The <a href="n-3te0.html"><span class="elementtag">&lt;spine-title&gt;</span></a> is the version of the
+                  document's title that should appear on the spine of the issue of the journal if this
+                  document is
+                  chosen for the spine. </li>
+            </ul>
+         </p>
+         <p class="para">The element <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, that sounds like it ought to
+            be a title-related-element, is contained within smaller structures such as sections
+            (<a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a>) and bibliographic reference lists (<a href="n-xdt0.html"><span class="elementtag">&lt;ref&gt;</span></a>), and is not used directly within a <a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a> at all.</p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT cover-title (#PCDATA %rendition-plus;)*
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-fqc0.html"><span class="elementname">Bold</span></a> <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a> <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a> <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-di40.html"><span class="elementname">Overline</span></a> <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pe70.html"><span class="elementname">Small Caps</span></a> <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tie0.html"><span class="elementname">Strike Through</span></a> <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hjg0.html"><span class="elementname">Underline</span></a> <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a> <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a> <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ysx0.html"><span class="elementname">Inline Graphic</span></a> <a href="n-ysx0.html"><span class="elementtag">&lt;inline-graphic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3ms0.html"><span class="elementname">Private Character (Custom or Unicode)</span></a> <a href="n-3ms0.html"><span class="elementtag">&lt;private-char&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tvx0.html"><span class="elementname">Formula, Inline</span></a> <a href="n-tvx0.html"><span class="elementtag">&lt;inline-formula&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-hfg0.html"><span class="elementtag">&lt;title-group&gt;</span></a> <a href="n-hfg0.html"><span class="elementname">Title Group</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ac&lt;/journal-id&gt;
+&lt;journal-title&gt;Analytical Chemistry&lt;/journal-title&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;document-title&gt;Surface-Enhanced Raman Spectroscopy&lt;/document-title&gt;
+...&lt;/document-meta&gt;
+&lt;processing-meta&gt;
+&lt;document-id id-system="tracking"&gt;905feature_vanduyne&lt;/document-id&gt;
+&lt;document-type-name&gt;feature&lt;/document-type-name&gt;
+&lt;title-group&gt;
+<strong><span class="focus">&lt;cover-title&gt;Surface-Enhanced Raman Spectroscopy&lt;/cover-title&gt;</span></strong>
+&lt;spine-title&gt;Surface-Enhanced Raman Spectroscopy&lt;/spine-title&gt;
+&lt;/title-group&gt;
+&lt;toc-category&gt;features&lt;/toc-category&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;
+&lt;graphic href="http://pubs.acs.org/subscribe/journals/ancham-a/77/i17/toc/ancham_big_090105.jpg" 
+cover="cover"&gt;&lt;/graphic&gt;
+&lt;p&gt;... &lt;/p&gt;
+&lt;/body&gt;...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

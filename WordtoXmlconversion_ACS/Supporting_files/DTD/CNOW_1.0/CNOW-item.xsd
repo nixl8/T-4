@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.cengage.com/CNOW/1"
+        targetNamespace="http://www.cengage.com/CNOW/1" elementFormDefault="qualified" version="1.0">
+        <xs:annotation>
+                <xs:documentation>CNOW Item Schema v. 1.0</xs:documentation>
+                <xs:documentation>Schema intended to parse CNOW items converted to CARS format.</xs:documentation>
+        </xs:annotation>
+        <!--================================================================================
+        CHANGE HISTORY
+        v.1.0   06/16/2016      Mira Bossowska
+        1.0 Release
+        
+        v.1.0 dev   04/26/2016      John Suresh
+        1.  Initial draft.
+        ================================================================================-->
+        
+        <!-- 
+	============================================================= 
+                     TOP LEVEL
+	============================================================= 
+	-->
+        <!--================ ITEM ==================================-->
+        <xs:element name="item">
+                <xs:annotation>
+                        <xs:documentation>Single assessment item</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:sequence>
+                                <xs:element ref="value" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                        <xs:attribute name="handler" use="required">
+                                <xs:annotation>
+                                        <xs:documentation>Type of item</xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                        <xs:restriction base="xs:string">
+                                                <xs:enumeration value="Dnd"/>
+                                                <xs:enumeration value="Essay"/>
+                                                <xs:enumeration value="FITB"/>
+                                                <xs:enumeration value="Hotspot"/>
+                                                <xs:enumeration value="Matching"/>
+                                                <xs:enumeration value="MC"/>
+                                                <xs:enumeration value="TextHighlighter"/>
+                                                <xs:enumeration value="TF"/>
+                                        </xs:restriction>
+                                </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="name" use="required">
+                                <xs:annotation>
+                                        <xs:documentation>Human readable identifier for the item, usually of the form
+                                                PPPP.CC.SS.IIIF, where PPPP=product code without revision, CC=chapter, SS=section,
+                                                III=ordinal index, F=optional flags</xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                        <xs:restriction base="xs:string">
+                                                <xs:minLength value="1"/>
+                                        </xs:restriction>
+                                </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="id" use="required">
+                                <xs:annotation>
+                                        <xs:documentation>Identifier, may be required by CNow (if product is to be deployed there)
+                                                to be numeric, but otherwise just a unique string value.</xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                        <xs:restriction base="xs:string">
+                                                <xs:minLength value="1"/>
+                                        </xs:restriction>
+                                </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="seed" type="xs:long" use="optional">
+                                <xs:annotation>
+                                        <xs:documentation>Seed for algorithmic values</xs:documentation>
+                                </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="uid" type="xs:string" use="optional">
+                                <xs:annotation>
+                                        <xs:documentation>Unique identifier</xs:documentation>
+                                </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="cengage-global-id" use="required">
+                                <xs:annotation>
+                                        <xs:documentation>Cengage Global Unique ID</xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                        <xs:restriction base="xs:NMTOKEN">
+                                                <xs:pattern value="[A-Z0-9]{15}|[A-HJ-NP-Z]{4}[A-HJ-NP-Z0-9]{13}[0-9]{3}"/>
+                                        </xs:restriction>
+                                </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="schema-version" use="optional">
+                                <xs:annotation>
+                                        <xs:documentation>Attribute indicating schema version (e.g. "1.0")</xs:documentation>
+                                </xs:annotation>
+                                <xs:simpleType>
+                                        <xs:restriction base="xs:string">
+                                                <xs:pattern value="[0-9a-z\-\.]+"/>
+                                        </xs:restriction>
+                                </xs:simpleType>
+                        </xs:attribute>
+                </xs:complexType>
+        </xs:element>
+
+        <!--================ Value  ==================================-->
+        <xs:element name="value">
+                <xs:annotation>
+                        <xs:documentation>Single value field within item</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="a" />
+                                <xs:element ref="correct"/>
+                                <xs:element ref="div"/>
+                                <xs:element ref="dl"/>
+                                <xs:element ref="em"/>
+                                <xs:element ref="field"/>
+                                <xs:element ref="hint"/>
+                                <xs:element ref="img"/>
+                                <xs:element ref="ol"/>
+                                <xs:element ref="p"/>
+                                <xs:element ref="poly"/>
+                                <xs:element ref="rect"/>
+                                <xs:element ref="span"/>
+                                <xs:element ref="strong"/>
+                                <xs:element ref="sub"/>
+                                <xs:element ref="sup"/>
+                                <xs:element ref="table"/>
+                                <xs:element ref="ul"/>
+                        </xs:choice>
+                        <xs:attribute name="name" use="required">
+                                <xs:simpleType>
+                                        <xs:union
+                                                memberTypes="dnd-list essay-list fitb-list hotspot-list matching-list mc-list 
+                                                text-highlighter-list TF-list shared-enumeration-list correct-list"
+                                        />
+                                </xs:simpleType>
+                        </xs:attribute>
+                </xs:complexType>
+        </xs:element>
+        
+        <!-- 
+	============================================================= 
+                     STRUCTURAL ELEMENTS
+	============================================================= 
+	-->
+        <!--================ A  ==================================-->
+        <xs:element name="a">
+                <xs:annotation>
+                        <xs:documentation>Hyperlink</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:group ref="flow-text-group"/>
+                        </xs:choice>
+                        <xs:attribute name="href" type="xs:anyURI"/>
+                        <xs:attribute name="target" type="xs:string"/>
+                        <xs:attribute name="type" type="xs:string"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ CORRECT ==================================-->
+        <xs:element name="correct">
+                <xs:annotation>
+                        <xs:documentation>Correct answer</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="rejoinder" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:choice>
+                        <xs:attribute name="score" type="xs:string" use="optional"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ DIV ==================================-->
+        <xs:element name="div">
+                <xs:annotation>
+                        <xs:documentation>Division</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="ebook"/>
+                                <xs:element ref="p"/>
+                                <xs:element ref="ul"/>
+                                <xs:element ref="ol"/>
+                                <xs:element ref="em"/>
+                                <xs:element ref="strong"/>
+                                <xs:element ref="sub"/>
+                                <xs:element ref="sup"/>
+                        </xs:choice>
+                        <xs:attribute name="class" type="xs:string" use="optional"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ EM ==================================-->
+        <xs:element name="em" type="em-model">
+                <xs:annotation>
+                        <xs:documentation>Emphasis (italics)</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+        <xs:complexType name="em-model" mixed="true">
+                <xs:choice minOccurs="0" maxOccurs="unbounded">
+                        <xs:group ref="flow-text-group"/>
+                </xs:choice>
+        </xs:complexType>
+        
+        <!--================ EBOOK ==================================-->
+        <xs:element name="ebook">
+                <xs:annotation>
+                        <xs:documentation>Link to MindTap reader</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:group ref="flow-text-group"/>
+                        </xs:choice>
+                        <xs:attribute name="eISBN" type="xs:string" use="required"/>
+                        <xs:attribute name="cenDocId" type="xs:string" use="required"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ FIELD ==================================-->
+        <xs:element name="field">
+                <xs:annotation>
+                        <xs:documentation>An input field. Attributes and content depend on @type.</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="option"/>
+                        </xs:choice>
+                        <xs:attribute name="type" use="required">
+                                <xs:simpleType>
+                                        <xs:annotation>
+                                                <xs:documentation>FITB field types</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:restriction base="xs:string">
+                                                <xs:enumeration value="cloze"/>
+                                                <xs:enumeration value="dnd"/>
+                                                <xs:enumeration value="hotspot"/>
+                                                <xs:enumeration value="select"/>
+                                                <xs:enumeration value="text"/>
+                                        </xs:restriction>
+                                </xs:simpleType>
+                        </xs:attribute>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ HINT ==================================-->
+        <xs:element name="hint">
+                <xs:annotation>
+                        <xs:documentation>Hint</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="div"/>
+                                <xs:element ref="ol"/>
+                                <xs:element ref="p"/>
+                                <xs:element ref="table"/>
+                                <xs:element ref="ul"/>
+                        </xs:choice>
+                        <xs:attribute name="key" type="xs:nonNegativeInteger" use="optional"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ IMG ==================================-->
+        <xs:element name="img">
+                <xs:annotation>
+                        <xs:documentation>*Image</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>                        
+                        <xs:attribute name="height" type="xs:nonNegativeInteger" use="optional"/>
+                        <xs:attribute name="width" type="xs:nonNegativeInteger" use="optional"/>
+                        <xs:attribute name="alt" use="optional"/>
+                        <xs:attribute name="src" type="xs:anyURI" use="required"/>
+                </xs:complexType>
+        </xs:element>
+       
+        <!--================ OPTION ==================================-->
+        <xs:element name="option">
+                <xs:annotation>
+                        <xs:documentation>Option available for select as for example drop-down</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:group ref="flow-text-group"/>
+                        </xs:choice>                      
+                        <xs:attribute name="selected" type="xs:string" use="optional"/>
+                        <xs:attribute name="label"/>
+                        <xs:attribute name="value"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ P ==================================-->
+        <xs:element name="p">
+                <xs:annotation>
+                        <xs:documentation>paragraph</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="a"/>
+                                <xs:element ref="ebook"/>
+                                <xs:element ref="field"/>
+                                <xs:element ref="img"/>
+                                <xs:group ref="flow-text-group"/>                                
+                        </xs:choice>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ POLY ==================================-->
+        <xs:element name="poly" type="coordinates-type">
+                <xs:annotation>
+                        <xs:documentation>Polygon</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+        
+        <xs:complexType name="coordinates-type" mixed="true">
+                <xs:attribute name="value" type="xs:string"/>
+                <xs:attribute name="coords"/>  
+        </xs:complexType>
+        
+        <!--================ RECT ==================================-->
+        <xs:element name="rect" type="coordinates-type">
+                <xs:annotation>
+                        <xs:documentation>Rectangular</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+        
+        <!--================ REJOINDER ==================================-->
+        <xs:element name="rejoinder">
+                <xs:annotation>
+                        <xs:documentation>Rejoinder</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="div"/>
+                                <xs:element ref="p"/>
+                        </xs:choice>
+                        <xs:attribute name="key" type="xs:nonNegativeInteger" use="optional"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ STRONG ==================================-->
+        <xs:element name="strong" type="strong-model">
+                <xs:annotation>
+                        <xs:documentation>Strong (bold)</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+        <xs:complexType name="strong-model" mixed="true">
+                <xs:choice minOccurs="0" maxOccurs="unbounded">
+                        <xs:group ref="flow-text-group"/>
+                </xs:choice>
+        </xs:complexType>
+        
+        <!--================ SUB ==================================-->
+        <xs:element name="sub" type="xs:string">
+                <xs:annotation>
+                        <xs:documentation>Subscript</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+        
+        <!--================ SUP ==================================-->
+        <xs:element name="sup" type="xs:string">
+                <xs:annotation>
+                        <xs:documentation>Superscript</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+        
+        <!--================ SPAN ==================================-->
+        <xs:element name="span">
+                <xs:annotation>
+                        <xs:documentation>Span of the text</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="field"/>
+                                <xs:group ref="flow-text-group"/>                                
+                        </xs:choice>                        
+                </xs:complexType>
+        </xs:element>
+        <!-- 
+	============================================================= 
+                     LISTS
+	============================================================= 
+	-->
+        <!--================ DD ==================================-->
+        <xs:element name="dd" type="list-item-model">
+                <xs:annotation>
+                        <xs:documentation>Definition in the double list</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+              
+        <!--================ DL ==================================-->
+        <xs:element name="dl">
+                <xs:annotation>
+                        <xs:documentation>Double liet</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:sequence maxOccurs="unbounded">
+                                <xs:sequence>
+                                        <xs:element ref="dt"/>
+                                        <xs:element ref="dd"/>    
+                                </xs:sequence>                               
+                        </xs:sequence>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ DT ==================================-->
+        <xs:element name="dt" type="list-item-model">
+                <xs:annotation>
+                        <xs:documentation>Term in the double list</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+        
+        <!--================ LI ==================================-->
+        <xs:element name="li" type="list-item-model">
+                <xs:annotation>
+                        <xs:documentation>List item</xs:documentation>
+                </xs:annotation>
+        </xs:element>
+        
+        <xs:complexType mixed="true" name="list-item-model">
+                <xs:choice>
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="p"/>
+                                <xs:element ref="ol"/>
+                                <xs:element ref="ul"/>
+                        </xs:choice> 
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="em"/>
+                                <xs:element ref="span"/>
+                                <xs:element ref="strong"/>
+                                <xs:element ref="sub"/>
+                                <xs:element ref="sup"/>
+                        </xs:choice> 
+                </xs:choice>
+                <xs:assert test="if (child::p or child::ol or child::ul or child::dl) then child::text()[normalize-space()=''] else true()" xpathDefaultNamespace="##targetNamespace">
+                        <xs:annotation>
+                                <xs:documentation>List element can't contain structural elements (paras or other lists) mixed with plain text.</xs:documentation>
+                        </xs:annotation>
+                </xs:assert>        
+        </xs:complexType>
+        
+        <!--================ OL ==================================-->
+        <xs:element name="ol">
+                <xs:annotation>
+                        <xs:documentation>Ordered list</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice maxOccurs="unbounded">
+                                <xs:element ref="li"/>
+                        </xs:choice>                        
+                        <xs:attribute name="start"/>
+                        <xs:attribute name="reversed">
+                                <xs:simpleType>
+                                        <xs:restriction base="xs:NMTOKEN">
+                                                <xs:enumeration value="reversed"/>
+                                        </xs:restriction>
+                                </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="type" type="xs:string" use="optional"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ UL ==================================-->
+        <xs:element name="ul">
+                <xs:annotation>
+                        <xs:documentation>Unordered list</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice maxOccurs="unbounded">
+                                <xs:element ref="li"/>
+                        </xs:choice>                        
+                </xs:complexType>
+        </xs:element>      
+        
+        <!-- 
+	============================================================= 
+                     ELEMENTS RELATED TO TABLE
+	============================================================= 
+	-->
+        <!--================ CAPTION ==================================-->
+        <xs:element name="caption">
+                <xs:annotation>
+                        <xs:documentation>Table caption</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:group ref="structural-text-group"/>                                
+                        </xs:choice>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ COL ==================================-->
+        <xs:element name="col">
+                <xs:annotation>
+                        <xs:documentation>Column definition</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>                        
+                        <xs:attribute name="span" type="xs:integer" default="1"/>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ COLGROUP ==================================-->
+        <xs:element name="colgroup">
+                <xs:annotation>
+                        <xs:documentation>Columns</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice>
+                                <xs:element ref="col"/>
+                        </xs:choice>                        
+                        <xs:attribute name="span" type="xs:integer" default="1"/>
+                </xs:complexType>
+        </xs:element>
+        <!--================ TABLE ==================================-->
+        <xs:element name="table">
+                <xs:annotation>
+                        <xs:documentation>Table</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice maxOccurs="unbounded">
+                                <xs:element ref="caption" minOccurs="0"/>
+                                <xs:element ref="colgroup"/>
+                                <xs:element ref="thead" minOccurs="0"/>
+                                <xs:element ref="tfoot" minOccurs="0"/>
+                                <xs:element ref="tbody"/>
+                                <xs:element ref="tr"/>
+                        </xs:choice>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ TBODY ==================================-->
+        <xs:element name="tbody">
+                <xs:annotation>
+                        <xs:documentation>Body of the table</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice maxOccurs="unbounded">
+                                <xs:element ref="tr"/>
+                        </xs:choice>                        
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ TD ==================================-->
+        <xs:element name="td">
+                <xs:annotation>
+                        <xs:documentation>Table cell</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="a"/>
+                                <xs:element ref="div"/>
+                                <xs:element ref="dl"/>
+                                <xs:element ref="em"/>
+                                <xs:element ref="field"/>
+                                <xs:element ref="ol"/>
+                                <xs:element ref="p"/>
+                                <xs:element ref="strong"/>
+                                <xs:element ref="sub"/>
+                                <xs:element ref="sup"/>
+                                <xs:element ref="ul"/>
+                        </xs:choice>
+                        <xs:attribute name="rowspan" type="xs:positiveInteger" default="1"/>
+                        <xs:attribute name="colspan" type="xs:positiveInteger" default="1"/>
+                        <xs:assert test="if (child::p or child::ol or child::ul or child::dl) then child::text()[normalize-space()=''] else true()" xpathDefaultNamespace="##targetNamespace">
+                                <xs:annotation>
+                                        <xs:documentation>Table cell element can't contain structural elements (paras or other lists) mixed with plain text.</xs:documentation>
+                                </xs:annotation>
+                        </xs:assert>
+                </xs:complexType>              
+        </xs:element>
+        
+        <!--================ TFOOT ==================================-->
+        <xs:element name="tfoot">
+                <xs:annotation>
+                        <xs:documentation>Table footer</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice maxOccurs="unbounded">
+                                <xs:element ref="tr"/>
+                        </xs:choice>                        
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ TH ==================================-->
+        <xs:element name="th">
+                <xs:annotation>
+                        <xs:documentation>Table cell that works as a header</xs:documentation>
+                </xs:annotation>
+                <xs:complexType mixed="true">
+                        <xs:choice minOccurs="0" maxOccurs="unbounded">
+                                <xs:element ref="ul"/>
+                                <xs:element ref="ol"/>
+                                <xs:element ref="em"/>
+                                <xs:element ref="strong"/>
+                                <xs:element ref="sub"/>
+                                <xs:element ref="sup"/>
+                        </xs:choice>                        
+                        <xs:attribute name="headers"/>
+                        <xs:attribute name="rowspan" type="xs:positiveInteger" default="1"/>
+                        <xs:attribute name="colspan" type="xs:positiveInteger" default="1"/>
+                        <xs:attribute name="scope">
+                                <xs:simpleType>
+                                        <xs:restriction base="xs:NMTOKEN">
+                                                <xs:enumeration value="col"/>
+                                                <xs:enumeration value="colgroup"/>
+                                                <xs:enumeration value="row"/>
+                                                <xs:enumeration value="rowgroup"/>
+                                        </xs:restriction>
+                                </xs:simpleType>
+                        </xs:attribute>
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ THEAD ==================================-->
+        <xs:element name="thead">
+                <xs:annotation>
+                        <xs:documentation>Table Header</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice maxOccurs="unbounded">
+                                <xs:element ref="tr"/>
+                        </xs:choice>                        
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ TR ==================================-->
+        <xs:element name="tr">
+                <xs:annotation>
+                        <xs:documentation>Table row</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                        <xs:choice maxOccurs="unbounded">
+                                <xs:element ref="th"/>
+                                <xs:element ref="td"/>
+                        </xs:choice>                        
+                </xs:complexType>
+        </xs:element>
+        
+        <!--================ GROUPS ==================================-->
+        
+        <xs:group name="flow-text-group">
+                <xs:choice>
+                        <xs:element ref="em"/>
+                        <xs:element ref="span"/>
+                        <xs:element ref="strong"/>
+                        <xs:element ref="sub"/>
+                        <xs:element ref="sup"/>
+                </xs:choice>
+        </xs:group>
+
+        <xs:group name="structural-text-group">
+                <xs:choice>
+                        <xs:element ref="div"/>
+                        <xs:element ref="ol"/>
+                        <xs:element ref="p"/>
+                        <xs:element ref="table"/>
+                        <xs:element ref="ul"/>
+                </xs:choice>  
+        </xs:group>
+      
+      <!-- 
+      =============================================================
+                        ENUMERATION LISTS
+      =============================================================
+      -->
+        
+        <xs:simpleType name="dnd-list">
+                <xs:annotation>
+                        <xs:documentation>Required attributes for DnD item type.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="dndinitial"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <xs:simpleType name="essay-list">
+                <xs:annotation>
+                        <xs:documentation>Required attributes for Essay item type.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="essaycorrect"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <xs:simpleType name="fitb-list">
+                <xs:annotation>
+                        <xs:documentation>Required attributes for FITB item type.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="specification"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <xs:simpleType name="hotspot-list">
+                <xs:annotation>
+                        <xs:documentation>Required attributes for Hotspot item type.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="hotspotinitial"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <xs:simpleType name="matching-list">
+                <xs:annotation>
+                        <xs:documentation>Required attributes for matching item type.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="randomizecolumns"/>
+                        <xs:enumeration value="matchingmode"/>
+                        <xs:enumeration value="correctlines"/>
+                        <xs:enumeration value="left1"/>
+                        <xs:enumeration value="right1"/>
+                        <xs:enumeration value="left2"/>
+                        <xs:enumeration value="right2"/>
+                        <xs:enumeration value="left3"/>
+                        <xs:enumeration value="right3"/>
+                        <xs:enumeration value="left4"/>
+                        <xs:enumeration value="right4"/>
+                        <xs:enumeration value="left5"/>
+                        <xs:enumeration value="right5"/>
+                        <xs:enumeration value="left6"/>
+                        <xs:enumeration value="right6"/>
+                        <xs:enumeration value="left7"/>
+                        <xs:enumeration value="right7"/>
+                        <xs:enumeration value="left8"/>
+                        <xs:enumeration value="right8"/>
+                        <xs:enumeration value="left9"/>
+                        <xs:enumeration value="right9"/>
+                        <xs:enumeration value="left10"/>
+                        <xs:enumeration value="right10"/>
+                        <xs:enumeration value="left11"/>
+                        <xs:enumeration value="right11"/>
+                        <xs:enumeration value="left12"/>
+                        <xs:enumeration value="right12"/>
+                        <xs:enumeration value="left13"/>
+                        <xs:enumeration value="right13"/>
+                        <xs:enumeration value="left14"/>
+                        <xs:enumeration value="right14"/>
+                        <xs:enumeration value="left15"/>
+                        <xs:enumeration value="right15"/>
+                        <xs:enumeration value="left16"/>
+                        <xs:enumeration value="right16"/>
+                        <xs:enumeration value="left17"/>
+                        <xs:enumeration value="right17"/>
+                        <xs:enumeration value="left18"/>
+                        <xs:enumeration value="right18"/>
+                        <xs:enumeration value="left19"/>
+                        <xs:enumeration value="right19"/>
+                        <xs:enumeration value="left20"/>
+                        <xs:enumeration value="right20"/>
+                        <xs:enumeration value="left21"/>
+                        <xs:enumeration value="right21"/>
+                        <xs:enumeration value="left22"/>
+                        <xs:enumeration value="right22"/>
+                        <xs:enumeration value="left23"/>
+                        <xs:enumeration value="right23"/>
+                        <xs:enumeration value="left24"/>
+                        <xs:enumeration value="right24"/>
+                        <xs:enumeration value="left25"/>
+                        <xs:enumeration value="right25"/>
+                        <xs:enumeration value="left26"/>
+                        <xs:enumeration value="right26"/>
+                        <xs:enumeration value="left27"/>
+                        <xs:enumeration value="right27"/>
+                        <xs:enumeration value="left28"/>
+                        <xs:enumeration value="right28"/>
+                        <xs:enumeration value="left29"/>
+                        <xs:enumeration value="right29"/>
+                        <xs:enumeration value="left30"/>
+                        <xs:enumeration value="right30"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <xs:simpleType name="mc-list">
+                <xs:annotation>
+                        <xs:documentation>Required attributes for MC item type.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="choice1"/>
+                        <xs:enumeration value="rejoinder1"/>
+                        <xs:enumeration value="score1"/>
+                        <xs:enumeration value="choice2"/>
+                        <xs:enumeration value="rejoinder2"/>
+                        <xs:enumeration value="score2"/>
+                        <xs:enumeration value="choice3"/>
+                        <xs:enumeration value="rejoinder3"/>
+                        <xs:enumeration value="score3"/>
+                        <xs:enumeration value="choice4"/>
+                        <xs:enumeration value="rejoinder4"/>
+                        <xs:enumeration value="score4"/>
+                        <xs:enumeration value="choice5"/>
+                        <xs:enumeration value="rejoinder5"/>
+                        <xs:enumeration value="score5"/>
+                        <xs:enumeration value="choice6"/>
+                        <xs:enumeration value="rejoinder6"/>
+                        <xs:enumeration value="score6"/>
+                        <xs:enumeration value="choice7"/>
+                        <xs:enumeration value="rejoinder7"/>
+                        <xs:enumeration value="score7"/>
+                        <xs:enumeration value="choice8"/>
+                        <xs:enumeration value="rejoinder8"/>
+                        <xs:enumeration value="score8"/>
+                        <xs:enumeration value="choice9"/>
+                        <xs:enumeration value="rejoinder9"/>
+                        <xs:enumeration value="score9"/>
+                        <xs:enumeration value="choice10"/>
+                        <xs:enumeration value="rejoinder10"/>
+                        <xs:enumeration value="score10"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <xs:simpleType name="text-highlighter-list">
+                <xs:annotation>
+                        <xs:documentation>Required attributes for True/False item type.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="text"/>
+                        <xs:enumeration value="thcorrect1"/>
+                        <xs:enumeration value="thcorrect2"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <xs:simpleType name="TF-list">
+                <xs:annotation>
+                        <xs:documentation>Required attributes for True/False item type.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="correctchoice"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <!--       SHARED LISTS        -->
+        
+        <xs:simpleType name="shared-enumeration-list">
+                <xs:annotation>
+                        <xs:documentation>List of metadata terms in "name" attribute</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="correct"/>
+                        <xs:enumeration value="geyserVersion"/>
+                        <xs:enumeration value="hints"/>
+                        <xs:enumeration value="narrative"/>
+                        <xs:enumeration value="prompt"/>
+                        <xs:enumeration value="question"/>
+                        <xs:enumeration value="overallrejoinder"/>
+                        <xs:enumeration value="rejoinder"/>
+                        <xs:enumeration value="height"/>
+                        <xs:enumeration value="width"/>
+                </xs:restriction>
+        </xs:simpleType>
+        
+        <xs:simpleType name="correct-list">
+                <xs:annotation>
+                        <xs:documentation>o The "correct#{n}" property is used to define the correct answers for fields in accounting and
+                                fill-in-the-blank problems. The "n" variable stands for the index of the field and it all depends on how many
+                                fields are authored within an item.</xs:documentation>
+                </xs:annotation>
+                <xs:restriction base="xs:string">
+                        <xs:enumeration value="correct1"/>
+                        <xs:enumeration value="correct2"/>
+                        <xs:enumeration value="correct3"/>
+                        <xs:enumeration value="correct4"/>
+                        <xs:enumeration value="correct5"/>
+                        <xs:enumeration value="correct6"/>
+                        <xs:enumeration value="correct7"/>
+                        <xs:enumeration value="correct8"/>
+                        <xs:enumeration value="correct9"/>
+                        <xs:enumeration value="correct10"/>
+                        <xs:enumeration value="correct11"/>
+                        <xs:enumeration value="correct12"/>
+                        <xs:enumeration value="correct13"/>
+                        <xs:enumeration value="correct14"/>
+                        <xs:enumeration value="correct15"/>
+                        <xs:enumeration value="correct16"/>
+                        <xs:enumeration value="correct17"/>
+                        <xs:enumeration value="correct18"/>
+                        <xs:enumeration value="correct19"/>
+                        <xs:enumeration value="correct20"/>
+                        <xs:enumeration value="correct21"/>
+                        <xs:enumeration value="correct22"/>
+                        <xs:enumeration value="correct23"/>
+                        <xs:enumeration value="correct24"/>
+                        <xs:enumeration value="correct25"/>
+                        <xs:enumeration value="correct26"/>
+                        <xs:enumeration value="correct27"/>
+                        <xs:enumeration value="correct28"/>
+                        <xs:enumeration value="correct29"/>
+                        <xs:enumeration value="correct30"/>
+                </xs:restriction>
+        </xs:simpleType>        
+
+</xs:schema>

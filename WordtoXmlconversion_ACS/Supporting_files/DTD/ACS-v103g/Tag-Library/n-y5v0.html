@@ -1,0 +1,152 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Label of a Figure, Reference, Etc.</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;label&gt;</h1>
+         <h1 class="elementname">Label of a Figure, Reference, Etc.</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The designator for any object or structure that is part of a sequential designation
+            scheme, for example, the numbers (or combinations of letters, numbers, or punctuation)
+            that come before the captions of Figures, such
+            as "3" or the numbers that prefix a section heading, such as, "1.4". </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br><p class="para">When <span class="elementtag">&lt;label&gt;</span> is used with floating objects (<a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a>, <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a>, <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a>, <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a>, or <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a>), the object name (e.g., Figure) is generated preceding the label content, followed
+            by a space. When the <span class="elementtag">&lt;label&gt;</span> is followed by <a href="n-bu30.html"><span class="elementtag">&lt;caption&gt;</span></a> containing <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a> or <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> with text, a period and space is generated following the label. If the <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> in <a href="n-bu30.html"><span class="elementtag">&lt;caption&gt;</span></a> contains only <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a>, then no punctuation or spacing is generated after <span class="elementtag">&lt;label&gt;</span>.</p>
+         
+         <p class="para">When <span class="elementtag">&lt;label&gt;</span> is used in <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a>, <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a>, or <a href="n-4v40.html"><span class="elementtag">&lt;note&gt;</span></a>, opening and closing parentheses are generated before and after the <span class="elementtag">&lt;label&gt;</span> content, followed by space after the closing parenthesis.</p>
+         
+         <p class="para">When <span class="elementtag">&lt;label&gt;</span> is used in <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a>, period and space are generated following the contents of <span class="elementtag">&lt;label&gt;</span>.</p>
+         
+         <p class="para">When <span class="elementtag">&lt;label&gt;</span> is used in <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a>, opening and closing parentheses are generated before and after the contents of <span class="elementtag">&lt;label&gt;</span>.</p>
+         
+         <p class="para">When <span class="elementtag">&lt;label&gt;</span> is used in <a href="n-wvv0.html"><span class="elementtag">&lt;list-item&gt;</span></a>, space is generated following the contents of <span class="elementtag">&lt;label&gt;</span> (note that any punctuation required must be included in the <span class="elementtag">&lt;label&gt;</span> for this usage).</p>
+         
+         <p class="para">When <span class="elementtag">&lt;label&gt;</span> is used in <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a>, <a href="n-4u80.html"><span class="elementtag">&lt;corresp&gt;</span></a>, or <a href="n-ksw0.html"><span class="elementtag">&lt;fn&gt;</span></a>, no punctuation or space is generated. The contents of <span class="elementtag">&lt;label&gt;</span> is typically styled as superscript in these contexts.</p><br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT label (#PCDATA | %emphasis.class; |
+%inline-display.class; | %subsup.class;)* &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-fqc0.html"><span class="elementname">Bold</span></a> <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a> <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a> <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-di40.html"><span class="elementname">Overline</span></a> <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pe70.html"><span class="elementname">Small Caps</span></a> <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tie0.html"><span class="elementname">Strike Through</span></a> <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hjg0.html"><span class="elementname">Underline</span></a> <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a> <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a> <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-ysx0.html"><span class="elementname">Inline Graphic</span></a> <a href="n-ysx0.html"><span class="elementtag">&lt;inline-graphic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3ms0.html"><span class="elementname">Private Character (Custom or Unicode)</span></a> <a href="n-3ms0.html"><span class="elementtag">&lt;private-char&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-7e00.html"><span class="elementtag">&lt;abstract-graphic&gt;</span></a> <a href="n-7e00.html"><span class="elementname">Abstract Graphic</span></a>; <a href="n-yd00.html"><span class="elementtag">&lt;ack&gt;</span></a> <a href="n-yd00.html"><span class="elementname">Acknowledgments</span></a>; <a href="n-kh00.html"><span class="elementtag">&lt;acs-biochem&gt;</span></a> <a href="n-kh00.html"><span class="elementname">ACS Strict Journal Reference - Biochemistry</span></a>; <a href="n-yb00.html"><span class="elementtag">&lt;acs-no-titles&gt;</span></a> <a href="n-yb00.html"><span class="elementname">ACS Strict Journal Citation - No Titles</span></a>; <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a> <a href="n-y820.html"><span class="elementname">ACS Strict Journal Reference - Titles</span></a>; <a href="n-7d20.html"><span class="elementtag">&lt;aff&gt;</span></a> <a href="n-7d20.html"><span class="elementname">Affiliation</span></a>; <a href="n-ep20.html"><span class="elementtag">&lt;app&gt;</span></a> <a href="n-ep20.html"><span class="elementname">Appendix</span></a>; <a href="n-3hc0.html"><span class="elementtag">&lt;bio-pic&gt;</span></a> <a href="n-3hc0.html"><span class="elementname">Biography Picture</span></a>; <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a> <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a>; <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a> <a href="n-zf30.html"><span class="elementname">Chart</span></a>; <a href="n-sr30.html"><span class="elementtag">&lt;chem-struct&gt;</span></a> <a href="n-sr30.html"><span class="elementname">Chemical Structure (Display)</span></a>; <a href="n-ry30.html"><span class="elementtag">&lt;chem-struct-wrapper&gt;</span></a> <a href="n-ry30.html"><span class="elementname">Chemical Structure Wrapper</span></a>; <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a> <a href="n-zz30.html"><span class="elementname">Citation</span></a>; <a href="n-4u80.html"><span class="elementtag">&lt;corresp&gt;</span></a> <a href="n-4u80.html"><span class="elementname">Correspondence Information</span></a>; <a href="n-ata0.html"><span class="elementtag">&lt;def-list&gt;</span></a> <a href="n-ata0.html"><span class="elementname">Definition List</span></a>; <a href="n-wda0.html"><span class="elementtag">&lt;department&gt;</span></a> <a href="n-wda0.html"><span class="elementname">Department Name: in an Address</span></a>; <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a> <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a>; <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a> <a href="n-e8w0.html"><span class="elementname">Figure</span></a>; <a href="n-ksw0.html"><span class="elementtag">&lt;fn&gt;</span></a> <a href="n-ksw0.html"><span class="elementname">Footnote</span></a>; <a href="n-fyw0.html"><span class="elementtag">&lt;graphic&gt;</span></a> <a href="n-fyw0.html"><span class="elementname">Graphic</span></a>; <a href="n-tvx0.html"><span class="elementtag">&lt;inline-formula&gt;</span></a> <a href="n-tvx0.html"><span class="elementname">Formula, Inline</span></a>; <a href="n-wvv0.html"><span class="elementtag">&lt;list-item&gt;</span></a> <a href="n-wvv0.html"><span class="elementname">List Item</span></a>; <a href="n-p7v0.html"><span class="elementtag">&lt;media&gt;</span></a> <a href="n-p7v0.html"><span class="elementname">Media Object</span></a>; <a href="n-qrv0.html"><span class="elementtag">&lt;meta-page-graphic&gt;</span></a> <a href="n-qrv0.html"><span class="elementname">Meta Page Graphic</span></a>; <a href="n-piv0.html"><span class="elementtag">&lt;meta-sec-graphic&gt;</span></a> <a href="n-piv0.html"><span class="elementname">Meta Section Graphic</span></a>; <a href="n-4v40.html"><span class="elementtag">&lt;note&gt;</span></a> <a href="n-4v40.html"><span class="elementname">Note in a Reference List</span></a>; <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a> <a href="n-9440.html"><span class="elementname">Notes</span></a>; <a href="n-xf40.html"><span class="elementtag">&lt;object-group&gt;</span></a> <a href="n-xf40.html"><span class="elementname">Object Group</span></a>; <a href="n-xdt0.html"><span class="elementtag">&lt;ref&gt;</span></a> <a href="n-xdt0.html"><span class="elementname">Reference Item</span></a>; <a href="n-ait0.html"><span class="elementtag">&lt;ref-list&gt;</span></a> <a href="n-ait0.html"><span class="elementname">Reference List (Bibliographic Reference List)</span></a>; <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a> <a href="n-p670.html"><span class="elementname">Scheme</span></a>; <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a> <a href="n-jy70.html"><span class="elementname">Section</span></a>; <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a> <a href="n-gnf0.html"><span class="elementname">Table Wrapper</span></a>; <a href="n-mgg0.html"><span class="elementtag">&lt;title-page-graphic&gt;</span></a> <a href="n-mgg0.html"><span class="elementname">Title Page Graphic</span></a>; <a href="n-9dg0.html"><span class="elementtag">&lt;toc-graphic&gt;</span></a> <a href="n-9dg0.html"><span class="elementname">ToC Graphic</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;...&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1"&gt;
+<strong><span class="focus">&lt;label&gt;1&lt;/label&gt;</span></strong>&lt;head&gt;Introduction&lt;/head&gt;
+&lt;p&gt;Attesting to the spectacular ...Many processes ...are outlined in 
+&lt;xref rid="fig1"&gt;Figure 1&lt;/xref&gt;. &lt;/p&gt;
+&lt;fig id="fig1" position="float"&gt;<strong><span class="focus">&lt;label&gt;1&lt;/label&gt;</span></strong>
+  &lt;caption&gt;&lt;p&gt;...&lt;/p&gt;&lt;/caption&gt;
+  &lt;graphic href="cr0404646-fig1"&gt;&lt;/graphic&gt;
+&lt;/fig&gt;
+...
+&lt;/sec&gt;
+&lt;sec id="sec2"&gt;
+<strong><span class="focus">&lt;label&gt;2&lt;/label&gt;</span></strong>&lt;head&gt;Abasic Sites, DNA Nicks, and Gaps&lt;/head&gt;
+&lt;p&gt;Fragmentation of the ...
+&lt;table-wrap id="t1"&gt;<strong><span class="focus">&lt;label&gt;1&lt;/label&gt;</span></strong>
+  &lt;caption&gt;&lt;title&gt;...&lt;/title&gt;&lt;/caption&gt;
+  ...
+  &lt;/table-wrap&gt;
+&lt;sec id="sec2.1"&gt;
+<strong><span class="focus">&lt;label&gt;2.1&lt;/label&gt;</span></strong>&lt;head&gt;Strand Breaks&lt;/head&gt;
+&lt;sec id="sec2.1.1"&gt;
+<strong><span class="focus">&lt;label&gt;2.1.1&lt;/label&gt;</span></strong>&lt;head&gt;Model Systems for NMR Study of Nicks and Gaps&lt;/head&gt;
+...
+&lt;sec id="sec2.1.2"&gt;
+<strong><span class="focus">&lt;label&gt;2.1.2&lt;/label&gt;</span></strong>&lt;head&gt;Effect of Nicks and Gaps on Duplex Structure&lt;/head&gt;
+&lt;p&gt;In contrast to expectations, ...&lt;/p&gt;
+...
+&lt;/sec&gt;
+&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

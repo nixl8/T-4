@@ -1,0 +1,834 @@
+#
+# File:     quantum_utils.acl
+# Author:   Philip Hodder
+# Contact:  philip.hodder@lexisnexis.co.uk
+# Date:     2017-06-20
+
+package quantum_utils;
+
+# ---------------------
+# function declarations
+# ---------------------
+
+function to_lower_camel_case(){};
+function to_all_title_case(){};
+function to_initial_title_case(){};
+function to_currency(){};
+function to_fixed(){};
+function normalize_space(str){};
+function compare_date(date1, date2){};
+function convert_month_name_to_number(month){};
+function convert_month_number_to_name(month){};
+function convert_date_to_iso(date){};
+function current_date_iso(gmt){};
+function current_time_iso(gmt){};
+function current_date_time_iso(gmt){};
+function remove_tags(type){};
+function remove_comments(){};
+function put_value_at_xpath(value, xpath){};
+function get_value_at_xpath(xpath){};
+function xpath_exists(xpath){};
+function file_exists(file){};
+function get_directory_listing(){};
+function insert_line_in_file(file, line, pos){};
+
+
+########  ######          ##       ######  ##     ## ####### ######           ######  #####  ###    ### ####### ##               ######  #####  ####### #######
+   ##    ##    ##         ##      ##    ## ##     ## ##      ##   ##         ##      ##   ## ####  #### ##      ##              ##      ##   ## ##      ##
+   ##    ##    ##         ##      ##    ## ##  #  ## #####   ######          ##      ####### ## #### ## #####   ##              ##      ####### ####### #####
+   ##    ##    ##         ##      ##    ## ## ### ## ##      ##   ##         ##      ##   ## ##  ##  ## ##      ##              ##      ##   ##      ## ##
+   ##     ######  ####### #######  ######   ### ###  ####### ##   ## #######  ###### ##   ## ##      ## ####### ####### #######  ###### ##   ## ####### #######
+
+# Function to convert a string separated with spaces, dashes or underscores to lower camel case
+
+function to_lower_camel_case(str)
+{
+    local words[];
+
+    local n = split(str, words, " -_");
+
+    # first word must start lower case
+    words[1] = tolower(substr(words[1],1,1)) . substr(words[1], 2);
+
+    local i;
+
+    for (i = 2; i <= n; i++)
+    {
+        # following words start upper case
+        words[i] = toupper(substr(words[i],1,1)) . substr(words[i], 2);
+    }
+
+    # join words together with no separator
+    return join(words, "");
+}
+
+
+########  ######           #####  ##      ##           ######## ## ######## ##      #######          ######  #####  ####### #######
+   ##    ##    ##         ##   ## ##      ##              ##    ##    ##    ##      ##              ##      ##   ## ##      ##
+   ##    ##    ##         ####### ##      ##              ##    ##    ##    ##      #####           ##      ####### ####### #####
+   ##    ##    ##         ##   ## ##      ##              ##    ##    ##    ##      ##              ##      ##   ##      ## ##
+   ##     ######  ####### ##   ## ####### ####### ####### ##    ##    ##    ####### ####### #######  ###### ##   ## ####### #######
+
+# Function to convert a string separated with spaces to title case (all words)
+
+function to_all_title_case(str)
+{
+    local words[];
+
+    local n = split(str, words, " ");
+
+    local i;
+
+    for (i = 1; i <= n; i++)
+    {
+        # all words start upper case
+        words[i] = toupper(substr(words[i],1,1)) . substr(words[i], 2);
+    }
+
+
+    # join words together with space separator
+    return join(words, " ");
+}
+
+
+########  ######          ## ###    ## ## ######## ##  #####  ##           ######## ## ######## ##      #######          ######  #####  ####### #######
+   ##    ##    ##         ## ####   ## ##    ##    ## ##   ## ##              ##    ##    ##    ##      ##              ##      ##   ## ##      ##
+   ##    ##    ##         ## ## ##  ## ##    ##    ## ####### ##              ##    ##    ##    ##      #####           ##      ####### ####### #####
+   ##    ##    ##         ## ##  ## ## ##    ##    ## ##   ## ##              ##    ##    ##    ##      ##              ##      ##   ##      ## ##
+   ##     ######  ####### ## ##   #### ##    ##    ## ##   ## ####### ####### ##    ##    ##    ####### ####### #######  ###### ##   ## ####### #######
+
+# Function to convert a string separated with spaces to title case (initial word only)
+
+function to_initial_title_case(str)
+{
+    local words[];
+
+    local n = split(str, words, " ");
+
+    # first word must start upper case
+    words[1] = toupper(substr(words[1],1,1)) . substr(words[1], 2);
+
+    local i;
+
+    for (i = 2; i <= n; i++)
+    {
+        # following words start lower case
+        words[i] = tolower(substr(words[i],1,1)) . substr(words[i], 2);
+    }
+
+    # join words together with space separator
+    return join(words, " ");
+}
+
+
+########  ######           ###### ##    ## ######  ######  ####### ###    ##  ###### ##    ##
+   ##    ##    ##         ##      ##    ## ##   ## ##   ## ##      ####   ## ##       ##  ##
+   ##    ##    ##         ##      ##    ## ######  ######  #####   ## ##  ## ##        ####
+   ##    ##    ##         ##      ##    ## ##   ## ##   ## ##      ##  ## ## ##         ##
+   ##     ######  #######  ######  ######  ##   ## ##   ## ####### ##   ####  ######    ##
+
+# Function to convert a plain number to currency (£X,XXX.XX). The 'symbol' argument is the symbol to
+# use for currency, ASCII/Unicode value, default = 163 (£).
+# Uses Javascript eval; see also http://stackoverflow.com/questions/149055/how-can-i-format-numbers-as-money-in-javascript
+
+function to_currency(str, symbol=163)
+{
+    # get basic formating
+    local num = to_fixed(str);
+
+    local currency = javascript("var conv = '" . num . "'; conv.replace(/./g, function(c, i, a) { return i && c !== '.' && ((a.length - i) % 3 === 0) ? ',' + c : c; });");
+
+    # prepend currency symbol
+    currency = chr(symbol) . currency;
+
+    return currency;
+}
+
+
+########  ######          ####### ## ##   ## ####### ######
+   ##    ##    ##         ##      ##  ## ##  ##      ##   ##
+   ##    ##    ##         #####   ##   ###   #####   ##   ##
+   ##    ##    ##         ##      ##  ## ##  ##      ##   ##
+   ##     ######  ####### ##      ## ##   ## ####### ######
+
+# Function to format a number string to 2 decimal places with no other characters
+
+function to_fixed(str, places=2)
+{
+    # clean number by removing all non-digit and non-decimal
+    gsub('[^0-9.]', '', str);
+
+    # convert to 2 decimal places
+    local num = javascript("Number(" . str . ").toFixed(" . places . ");");
+
+    return num;
+}
+
+
+###    ##  ######  ######  ###    ###  #####  ##      ## ####### #######         ####### ######   #####   ###### #######
+####   ## ##    ## ##   ## ####  #### ##   ## ##      ##    ###  ##              ##      ##   ## ##   ## ##      ##
+## ##  ## ##    ## ######  ## #### ## ####### ##      ##   ###   #####           ####### ######  ####### ##      #####
+##  ## ## ##    ## ##   ## ##  ##  ## ##   ## ##      ##  ###    ##                   ## ##      ##   ## ##      ##
+##   ####  ######  ##   ## ##      ## ##   ## ####### ## ####### ####### ####### ####### ##      ##   ##  ###### #######
+
+# Function to remove multiple spaces, tabs, newlines from a string, replacing with a single space
+
+function normalize_space(str)
+{
+    local words[];
+
+    split(str, words);
+
+    return join(words, " ");
+}
+
+
+ ######  ######  ###    ### ######   #####  ######  #######         ######   #####  ######## #######
+##      ##    ## ####  #### ##   ## ##   ## ##   ## ##              ##   ## ##   ##    ##    ##
+##      ##    ## ## #### ## ######  ####### ######  #####           ##   ## #######    ##    #####
+##      ##    ## ##  ##  ## ##      ##   ## ##   ## ##              ##   ## ##   ##    ##    ##
+ ######  ######  ##      ## ##      ##   ## ##   ## ####### ####### ######  ##   ##    ##    #######
+
+# Function to compare dates of format "YYYY-MM-DD" (e.g. 2017-04-25), or "YYYY MM DD"
+# Returns 1 if date1 > date2, 0 if date1 = date2, -1 if date1 < date2
+
+function compare_date(date1, date2)
+{
+    local dates1[], dates2[];
+
+    if (split(date1, dates1, " -") != 3)
+    {
+        return;
+    }
+
+    if (split(date2, dates2, " -") != 3)
+    {
+        return;
+    }
+
+    # if years are different then just return
+    local years = dates1[1] - dates2[1];
+
+    if (years != 0)
+    {
+        if (years > 0)
+        {
+            return 1;
+        }
+        else
+        {
+            return -1;
+        }
+    }
+
+    # years are equal, check months
+    local months = dates1[2] - dates2[2];
+
+    if (months != 0)
+    {
+        if (months > 0)
+        {
+            return 1;
+        }
+        else
+        {
+            return -1;
+        }
+    }
+
+    # month are equal, check days
+    local days = dates1[3] - dates2[3];
+
+    if (days != 0)
+    {
+        if (days > 0)
+        {
+            return 1;
+        }
+        else
+        {
+            return -1;
+        }
+    }
+
+    # have not returned yet, so dates must be the same
+    return 0;
+}
+
+
+ ######  ######  ###    ## ##    ## ####### ######  ########      ###    ###  ######  ###    ## ######## ##   ##         ###    ##  #####  ###    ### #######      ########  ######          ###    ## ##    ## ###    ### ######  ####### ######
+##      ##    ## ####   ## ##    ## ##      ##   ##    ##         ####  #### ##    ## ####   ##    ##    ##   ##         ####   ## ##   ## ####  #### ##              ##    ##    ##         ####   ## ##    ## ####  #### ##   ## ##      ##   ##
+##      ##    ## ## ##  ## ##    ## #####   ######     ##         ## #### ## ##    ## ## ##  ##    ##    #######         ## ##  ## ####### ## #### ## #####           ##    ##    ##         ## ##  ## ##    ## ## #### ## ######  #####   ######
+##      ##    ## ##  ## ##  ##  ##  ##      ##   ##    ##         ##  ##  ## ##    ## ##  ## ##    ##    ##   ##         ##  ## ## ##   ## ##  ##  ## ##              ##    ##    ##         ##  ## ## ##    ## ##  ##  ## ##   ## ##      ##   ##
+ ######  ######  ##   ####   ####   ####### ##   ##    ## ####### ##      ##  ######  ##   ####    ##    ##   ## ####### ##   #### ##   ## ##      ## ####### ####### ##     ######  ####### ##   ####  ######  ##      ## ######  ####### ##   ##
+
+# Function to convert months names (e.g. "Feb") to ordinal number (e.g. "2")
+# Returns ordinal month number, or -1 if month name did not match
+
+function convert_month_name_to_number(month)
+{
+    if (month == "")
+    {
+        return -1;
+    }
+
+    local m = substr(tolower(month), 1, 3);
+
+    local names[];
+    names[1] = "jan"; names[2] = "feb"; names[3] = "mar"; names[4] = "apr";
+    names[5] = "may"; names[6] = "jun"; names[7] = "jul"; names[8] = "aug";
+    names[9] = "sep"; names[10] = "oct"; names[11] = "nov"; names[12] = "dec";
+
+    local i;
+
+    for (i = 1; i <= count(names); i++)
+    {
+        if (names[i] == m)
+        {
+            if (i < 10)
+            {
+                return "0" . i;
+            }
+            else
+            {
+                return i;
+            }
+        }
+    }
+
+    return -1;
+}
+
+
+ ######  ######  ###    ## ##    ## ####### ######  ########      ###    ###  ######  ###    ## ######## ##   ##         ###    ## ##    ## ###    ### ######  ####### ######       ########  ######          ###    ##  #####  ###    ### #######
+##      ##    ## ####   ## ##    ## ##      ##   ##    ##         ####  #### ##    ## ####   ##    ##    ##   ##         ####   ## ##    ## ####  #### ##   ## ##      ##   ##         ##    ##    ##         ####   ## ##   ## ####  #### ##
+##      ##    ## ## ##  ## ##    ## #####   ######     ##         ## #### ## ##    ## ## ##  ##    ##    #######         ## ##  ## ##    ## ## #### ## ######  #####   ######          ##    ##    ##         ## ##  ## ####### ## #### ## #####
+##      ##    ## ##  ## ##  ##  ##  ##      ##   ##    ##         ##  ##  ## ##    ## ##  ## ##    ##    ##   ##         ##  ## ## ##    ## ##  ##  ## ##   ## ##      ##   ##         ##    ##    ##         ##  ## ## ##   ## ##  ##  ## ##
+ ######  ######  ##   ####   ####   ####### ##   ##    ## ####### ##      ##  ######  ##   ####    ##    ##   ## ####### ##   ####  ######  ##      ## ######  ####### ##   ## ####### ##     ######  ####### ##   #### ##   ## ##      ## #######
+
+# Function to convert month numbers to names
+# Returns full month name, or empty string if month number out of range
+
+function convert_month_number_to_name(month)
+{
+    if (month == "")
+    {
+        return "";
+    }
+
+    if (month < 1 || month > 12)
+    {
+        return "";
+    }
+
+    local months[];
+    months[1]  = "January"; months[2]  = "February"; months[3]  = "March";
+    months[4]  = "April";   months[5]  = "May";      months[6]  = "June";
+    months[7]  = "July";    months[8]  = "August";   months[9]  = "September";
+    months[10] = "October"; months[11] = "November"; months[12] = "December";
+
+    return months[month];
+}
+
+
+ ######  ######  ###    ## ##    ## ####### ######  ########      ######   #####  ######## #######      ########  ######          ## #######  ######
+##      ##    ## ####   ## ##    ## ##      ##   ##    ##         ##   ## ##   ##    ##    ##              ##    ##    ##         ## ##      ##    ##
+##      ##    ## ## ##  ## ##    ## #####   ######     ##         ##   ## #######    ##    #####           ##    ##    ##         ## ####### ##    ##
+##      ##    ## ##  ## ##  ##  ##  ##      ##   ##    ##         ##   ## ##   ##    ##    ##              ##    ##    ##         ##      ## ##    ##
+ ######  ######  ##   ####   ####   ####### ##   ##    ## ####### ######  ##   ##    ##    ####### ####### ##     ######  ####### ## #######  ######
+
+# Function to convert dates of form "11 May 2010" to ISO format
+
+function convert_date_to_iso(date)
+{
+    if (date == "")
+    {
+        return "";
+    }
+
+    local d[];
+    if (split(date, d, " ") != 3)
+    {
+        return "";
+    }
+
+    if (d[1] < 10)
+    {
+        # remove all leading 0s
+        gsub('0', '', d[1]);
+
+        d[1] = "0" . d[1];
+    }
+
+    return d[3] . "-" . convert_month_name_to_number(d[2]) . "-" . d[1];
+}
+
+
+ ###### ##    ## ######  ######  ####### ###    ## ########      ######   #####  ######## #######         ## #######  ######
+##      ##    ## ##   ## ##   ## ##      ####   ##    ##         ##   ## ##   ##    ##    ##              ## ##      ##    ##
+##      ##    ## ######  ######  #####   ## ##  ##    ##         ##   ## #######    ##    #####           ## ####### ##    ##
+##      ##    ## ##   ## ##   ## ##      ##  ## ##    ##         ##   ## ##   ##    ##    ##              ##      ## ##    ##
+ ######  ######  ##   ## ##   ## ####### ##   ####    ## ####### ######  ##   ##    ##    ####### ####### ## #######  ######
+
+# Function to return the curent date in ISO format
+# If gmt = 1 (default) then return GMT, otherwise local time
+
+function current_date_iso(gmt=1)
+{
+    local d[];
+    local now = time_date(gmt);
+
+    if (split(now, d, " ") != 5)
+    {
+        return "";
+    }
+
+    return d[5] . "-" . convert_month_name_to_number(d[2]) . "-" . d[3];
+}
+
+
+ ###### ##    ## ######  ######  ####### ###    ## ########   ######## ## ###    ### #######         ## #######  ######
+##      ##    ## ##   ## ##   ## ##      ####   ##    ##         ##    ## ####  #### ##              ## ##      ##    ##
+##      ##    ## ######  ######  #####   ## ##  ##    ##         ##    ## ## #### ## #####           ## ####### ##    ##
+##      ##    ## ##   ## ##   ## ##      ##  ## ##    ##         ##    ## ##  ##  ## ##              ##      ## ##    ##
+ ######  ######  ##   ## ##   ## ####### ##   ####    ## ####### ##    ## ##      ## ####### ####### ## #######  ######
+
+# Function to return current time
+# If gmt = 1 (default) then return GMT, otherwise local time
+
+function current_time_iso(gmt=1)
+{
+    local d[];
+    local now = time_date(gmt);
+
+    if (split(now, d, " ") != 5)
+    {
+        return "";
+    }
+
+    return d[4];
+}
+
+
+ ###### ##    ## ######  ######  ####### ###    ## ########      ######   #####  ######## #######      ######## ## ###    ### #######         ## #######  ######
+##      ##    ## ##   ## ##   ## ##      ####   ##    ##         ##   ## ##   ##    ##    ##              ##    ## ####  #### ##              ## ##      ##    ##
+##      ##    ## ######  ######  #####   ## ##  ##    ##         ##   ## #######    ##    #####           ##    ## ## #### ## #####           ## ####### ##    ##
+##      ##    ## ##   ## ##   ## ##      ##  ## ##    ##         ##   ## ##   ##    ##    ##              ##    ## ##  ##  ## ##              ##      ## ##    ##
+ ######  ######  ##   ## ##   ## ####### ##   ####    ## ####### ######  ##   ##    ##    ####### ####### ##    ## ##      ## ####### ####### ## #######  ######
+
+# Function to return current timestamp in ISO format
+
+function current_date_time_iso(gmt=1)
+{
+    local date = current_date_iso(gmt);
+    local time = current_time_iso(gmt);
+
+    if (date == "" || time == "")
+    {
+        return "";
+    }
+
+    return date . "T" . time;
+}
+
+
+######  ##    ## ########     ##    ##  #####  ##      ##    ## #######          #####  ########      ##   ## ######   #####  ######## ##   ##
+##   ## ##    ##    ##        ##    ## ##   ## ##      ##    ## ##              ##   ##    ##          ## ##  ##   ## ##   ##    ##    ##   ##
+######  ##    ##    ##        ##    ## ####### ##      ##    ## #####           #######    ##           ###   ######  #######    ##    #######
+##      ##    ##    ##         ##  ##  ##   ## ##      ##    ## ##              ##   ##    ##          ## ##  ##      ##   ##    ##    ##   ##
+##       ######     ## #######  ####   ##   ## #######  ######  ####### ####### ##   ##    ## ####### ##   ## ##      ##   ##    ##    ##   ##
+
+# Function to insert a value at a given XPath, can be either tag content or attribute.
+# Returns 1 on success, 0 on failure
+
+function put_value_at_xpath(value, xpath)
+{
+    if (value == "")
+    {
+        error("No value supplied for XPath: " . xpath);
+        return;
+    }
+
+    if (xpath == "")
+    {
+        error("No XPath supplied for value: " . value);
+        return;
+    }
+
+    # xpath points to an attribute value if there is an @ sign in the path, and there is a / immediately
+    # afterwards, and the index of the last / is the same as the / just before the @ (so that the
+    # xpath can contain a predicate with an attribute node)
+
+    local attPos = rindex(xpath, "@");
+    local isAttribute = (attPos != 0 && substr(xpath, attPos - 1, 1) == "/" && rindex(xpath, "/") == attPos - 1) ? 1 : 0;
+    local attributeName;
+
+    if (isAttribute == 1)
+    {
+        attributeName = substr(xpath, attPos + 1, length(xpath));
+
+        # remove attribute bit of xpath
+        chop(xpath, length(attributeName) + 2);
+    }
+
+    #### function is_xpath_attribute(xpath) which returns "" if not and attribute name if it is
+    #### also use split("/") and look at last element begins with @, but also need to chop
+    #### the actual xpath OR get it chopped/returned as side effect
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, xpath);
+
+    if (numValidOID == 0)
+    {
+        # if XPath not found in document, return
+        error("XPath not found: " . xpath);
+        return 0;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurrences of xpath
+        error("Multiple XPaths found: " . xpath);
+        return 0;
+    }
+
+    goto_oid($nodeset[1]);
+
+    local success;
+
+    if (isAttribute == 0)
+    {
+        # not an attribute, just insert value as string
+        oid_select($nodeset[1]);
+
+        success = insert_string(value);
+    }
+    else
+    {
+        # modify attribute
+        success = modify_attr(attributeName, value);
+    }
+
+    return success;
+}
+
+
+ ######  ####### ########     ##    ##  #####  ##      ##    ## #######          #####  ########      ##   ## ######   #####  ######## ##   ##
+##       ##         ##        ##    ## ##   ## ##      ##    ## ##              ##   ##    ##          ## ##  ##   ## ##   ##    ##    ##   ##
+##   ### #####      ##        ##    ## ####### ##      ##    ## #####           #######    ##           ###   ######  #######    ##    #######
+##    ## ##         ##         ##  ##  ##   ## ##      ##    ## ##              ##   ##    ##          ## ##  ##      ##   ##    ##    ##   ##
+ ######  #######    ## #######  ####   ##   ## #######  ######  ####### ####### ##   ##    ## ####### ##   ## ##      ##   ##    ##    ##   ##
+
+# Function to get a value at a given XPath, can be either tag content or attribute
+# Returns the value, or empty string ("") if not found
+
+function get_value_at_xpath(xpath)
+{
+    local value = "";
+
+    if (xpath == "")
+    {
+        error("No XPath supplied");
+        return value;
+    }
+
+    local attPos = rindex(xpath, "@");
+    local isAttribute = (attPos != 0 && substr(xpath, attPos - 1, 1) == "/" && rindex(xpath, "/") == attPos - 1) ? 1 : 0;
+    local attributeName;
+
+    if (isAttribute == 1)
+    {
+        attributeName = substr(xpath, attPos + 1, length(xpath));
+
+        # remove attribute bit of xpath
+        chop(xpath, length(attributeName) + 2);
+    }
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, xpath);
+
+    if (numValidOID == 0)
+    {
+        # if XPath not found in document, return
+        error("XPath not found");
+        return value;
+    }
+
+    if (numValidOID > 1)
+    {
+        # return if multiple occurrences of xpath
+        error("Multiple XPaths found");
+        return value;
+    }
+
+    if (isAttribute == 0)
+    {
+        value = oid_content($nodeset[1]);
+    }
+    else
+    {
+        value = oid_attr($nodeset[1], attributeName);
+    }
+
+    return value;
+}
+
+
+##   ## ######   #####  ######## ##   ##         ####### ##   ## ## ####### ######## #######
+ ## ##  ##   ## ##   ##    ##    ##   ##         ##       ## ##  ## ##         ##    ##
+  ###   ######  #######    ##    #######         #####     ###   ## #######    ##    #######
+ ## ##  ##      ##   ##    ##    ##   ##         ##       ## ##  ##      ##    ##         ##
+##   ## ##      ##   ##    ##    ##   ## ####### ####### ##   ## ## #######    ##    #######
+
+# Function to check if an Xpath exists in the document
+# Returns number of occurences of Xpath (1 or more if it exists, 0 otherwise)
+
+function xpath_exists(xpath)
+{
+    if (xpath == "")
+    {
+        # no XPath supplied
+        return 0;
+    }
+
+    local nodeset[];
+    local numValidOID = oid_xpath_nodeset(oid_root(current_doc()), $nodeset, xpath);
+
+    return numValidOID;
+}
+
+
+### TODO: goto_xpath() function that would put cursor at Xpath
+### TODO: scroll_to_xpath()
+### TODO: insert_markup_at_xpath
+### TODO: insert_tagtemplate_at_xpath
+
+
+######  ####### ###    ###  ######  ##    ## #######      ########  #####   ######  #######
+##   ## ##      ####  #### ##    ## ##    ## ##              ##    ##   ## ##       ##
+######  #####   ## #### ## ##    ## ##    ## #####           ##    ####### ##   ### #######
+##   ## ##      ##  ##  ## ##    ##  ##  ##  ##              ##    ##   ## ##    ##      ##
+##   ## ####### ##      ##  ######    ####   ####### ####### ##    ##   ##  ######  #######
+
+# Function to remove all nodes of the specified type from document
+#
+# The type parameter can take the following values:
+#   0 - element, 1 - user defined alias of DTD tag, 4 - equation image
+#   7 - processing instruction, 8 - user defined alias of PI
+#   9 - comment, 10 - IGNORE marked section, 11 - CDATA marked section
+#   12 - RCDATA marked section, 30 - change tracking markup tag
+
+# Note: optional argument specifying document (0 = current doc)
+
+function remove_tags(type, doc=0)
+{
+    local currentOID, nextOID;
+
+    currentOID = oid_first(doc);
+
+    while (oid_valid(currentOID))
+    {
+        nextOID = oid_forward(currentOID);
+
+        if (oid_type(currentOID) == type)
+        {
+            oid_delete(currentOID);
+        }
+
+        currentOID = nextOID;
+    }
+}
+
+
+######  ####### ###    ###  ######  ##    ## #######          ######  ######  ###    ### ###    ### ####### ###    ## ######## #######
+##   ## ##      ####  #### ##    ## ##    ## ##              ##      ##    ## ####  #### ####  #### ##      ####   ##    ##    ##
+######  #####   ## #### ## ##    ## ##    ## #####           ##      ##    ## ## #### ## ## #### ## #####   ## ##  ##    ##    #######
+##   ## ##      ##  ##  ## ##    ##  ##  ##  ##              ##      ##    ## ##  ##  ## ##  ##  ## ##      ##  ## ##    ##         ##
+##   ## ####### ##      ##  ######    ####   ####### #######  ######  ######  ##      ## ##      ## ####### ##   ####    ##    #######
+
+# Function to remove all comment nodes from document
+
+function remove_comments()
+{
+    remove_tags(9);
+}
+
+
+####### ## ##      #######         ####### ##   ## ## ####### ######## #######
+##      ## ##      ##              ##       ## ##  ## ##         ##    ##
+#####   ## ##      #####           #####     ###   ## #######    ##    #######
+##      ## ##      ##              ##       ## ##  ##      ##    ##         ##
+##      ## ####### ####### ####### ####### ##   ## ## #######    ##    #######
+
+# Function to check if file exists
+# Returns 1 if true and readable, 0 otherwise
+
+function file_exists(file)
+{
+    local fid = open(file, "r");
+
+    if (fid == -1)
+    {
+        return 0;
+    }
+
+    close(fid);
+    return 1;
+}
+
+
+ ######  ####### ########      ######  ## ######  #######  ###### ########  ######  ######  ##    ##      ##      ## ####### ######## ## ###    ##  ######
+##       ##         ##         ##   ## ## ##   ## ##      ##         ##    ##    ## ##   ##  ##  ##       ##      ## ##         ##    ## ####   ## ##
+##   ### #####      ##         ##   ## ## ######  #####   ##         ##    ##    ## ######    ####        ##      ## #######    ##    ## ## ##  ## ##   ###
+##    ## ##         ##         ##   ## ## ##   ## ##      ##         ##    ##    ## ##   ##    ##         ##      ##      ##    ##    ## ##  ## ## ##    ##
+ ######  #######    ## ####### ######  ## ##   ## #######  ######    ##     ######  ##   ##    ## ####### ####### ## #######    ##    ## ##   ####  ######
+
+# Function to populate listing with list of files in directory (and sub dirs, if recursive set to 1) that match pattern
+# Returns number of files found if directory exists, 0 otherwise
+# Note that 'pattern' is a file type selector string like "*.xml" - this is passed to the
+# "dir" command of the Windows CMD.EXE application
+
+function get_directory_listing(directory, pattern, listing[], recursive=1)
+{
+    local dirList = $main::ENV["TEMP"] . "\\dir-list.txt";
+
+    # get a listing of the directory
+    local result;
+
+    if (recursive == 1)
+    {
+        result = system("cmd /C dir /b /s $directory\\$pattern > $dirList", 1);
+    }
+    else
+    {
+        result = system("cmd /C dir /b $directory\\$pattern > $dirList", 1);
+    }
+
+    if (result != 0)
+    {
+        error("Could not get directory listing: " . $main::ERROR);
+        return 0;
+    }
+
+    # open file for reading
+    local fid = open($dirList, "r");
+
+    if (fid == -1)
+    {
+        error("Could not open directory listing file.");
+        return 0;
+    }
+
+    local line, n;
+    local num = 0;
+
+    while (1)
+    {
+        n = getline(fid, line);
+
+        if (n == 0)
+        {
+            # if at end of file, stop
+            break;
+        }
+
+        if (n == 1)
+        {
+            # skip blank lines (i.e. only have \n)
+            continue;
+        }
+
+        if (n == 3000)
+        {
+            # line too long
+            error("File line too long: " . line);
+            continue;
+        }
+
+        chop(line);
+
+        num++;
+        listing[num] = line;
+    }
+
+    close(fid);
+
+    return num;
+}
+
+
+## ###    ## ####### ####### ######  ########      ##      ## ###    ## #######         ## ###    ##         ####### ## ##      #######
+## ####   ## ##      ##      ##   ##    ##         ##      ## ####   ## ##              ## ####   ##         ##      ## ##      ##
+## ## ##  ## ####### #####   ######     ##         ##      ## ## ##  ## #####           ## ## ##  ##         #####   ## ##      #####
+## ##  ## ##      ## ##      ##   ##    ##         ##      ## ##  ## ## ##              ## ##  ## ##         ##      ## ##      ##
+## ##   #### ####### ####### ##   ##    ## ####### ####### ## ##   #### ####### ####### ## ##   #### ####### ##      ## ####### #######
+
+# Function to insert a line in a file at a given line number
+
+function insert_line_in_file(file, line, pos=1)
+{
+    # if line is blank, return
+    if (line == "")
+    {
+        return 0;
+    }
+
+    # open file for reading
+    local fid = open(file, "r");
+
+    if (fid == -1)
+    {
+        return 0;
+    }
+
+    if (pos <= 0)
+    {
+        pos = 1;
+    }
+
+    local temp = $main::ENV["TEMP"] . "\\arbortext-temp-file.txt";
+    local tid = open(temp, "w");
+
+    if (tid == -1)
+    {
+        # could not open temp file
+        return 0;
+    }
+
+    local buffer;
+    local len, num = 1;
+
+    while (1)
+    {
+        len = getline(fid, buffer);
+
+        if (len == 0)
+        {
+            # if at end of file, stop
+            break;
+        }
+
+        if (len == 3000)
+        {
+            # line too long
+            error("Line " . num . " truncated in " . file);
+            continue;
+        }
+
+        if (num == pos)
+        {
+            put(tid, line . "\n");
+        }
+
+        put(tid, buffer);
+
+        num++;
+    }
+
+    close(tid);
+    close(fid);
+
+    copy_file $temp "$file"
+
+    return 1;
+}

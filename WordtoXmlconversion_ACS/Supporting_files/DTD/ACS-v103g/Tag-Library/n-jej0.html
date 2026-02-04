@@ -1,0 +1,57 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Attribute: Language</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="attrtag">xml:lang</h1>
+         <h1 class="attrname">Language</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The language of the intellectual content of the element for which this is an attribute,
+            typically a whole article</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Recommended best practice is to use values as defined in RFC 1766, typically two-letter
+            language codes such as "<tt>FR</tt>" (French), "<tt>EN</tt>" (English), and "<tt>DE</tt>"
+            (German), including hyphenated differentiators such as "<tt>EN-AU</tt>" (Australian English) and "<tt>EN-US</tt>"
+            (US English). These values are <strong>NOT</strong> case sensitive, so
+            "<tt>EN</tt>" equals "<tt>en</tt>".</p>
+         <p class="para">Unlike nearly all other attributes in XML, the value of language is inherited. This
+            means that
+            all elements inside the one with the language attribute (its descendants) are assumed
+            to be in the
+            same language, unless they explicitly set their own <a href="n-jej0.html"><span class="attrtag">xml:lang</span></a> attribute.</p>
+      </div>
+      <div class="attrvalueinfo">
+         <h2 class="header">Attribute Values</h2>
+         <div class="attrvalues">
+            <h4 class="header"><span class="headerlabel">In Elements</span></h4><a href="n-ey20.html"><span class="elementtag">&lt;alt-person-name&gt;</span></a> <a href="n-ey20.html"><span class="elementname">Alternate Personal Names</span></a>; <a href="n-9v80.html"><span class="elementtag">&lt;country&gt;</span></a> <a href="n-9v80.html"><span class="elementname">Country: in an Address</span></a>; <a href="n-hp80.html"><span class="elementtag">&lt;custom-meta-group&gt;</span></a> <a href="n-hp80.html"><span class="elementname">Custom Metadata Group</span></a>; <a href="n-vq80.html"><span class="elementtag">&lt;custom-meta&gt;</span></a> <a href="n-vq80.html"><span class="elementname">Custom Metadata</span></a>; <a href="n-u2u0.html"><span class="elementtag">&lt;document&gt;</span></a> <a href="n-u2u0.html"><span class="elementname">Document</span></a>; <a href="n-p9t0.html"><span class="elementtag">&lt;role&gt;</span></a> <a href="n-p9t0.html"><span class="elementname">Role or Function Title of Contributor</span></a><table class="attrtable">
+               <tr>
+                  <th class="attrvalue">Value</th>
+                  <th class="attrmeaning">Meaning</th>
+               </tr>
+               <tr class="attrrow">
+                  <td class="attrvalue">A word</td>
+                  <td class="attrmeaning">The code for the language the document is in</td>
+               </tr>
+               <tr>
+                  <td class="attrrestrict" colspan="2"><b>Default value: </b>EN</td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

@@ -1,0 +1,1499 @@
+<!-- Formal Public Identifier:
+"-//ASM//DTD ASMBASE.ENT 19960930 Ver 3.0//EN"
+-->
+
+<!-- ========================================================== -->
+<!--  NAME:      ASM BASIC ELEMENTS and ENTITIES                -->
+<!--                                      (File = ASMBASE.ENT)  -->
+<!--                                      (Vers = ASM 3.0)      -->
+<!--                                                            -->
+<!--  PART OF:   ASM Handbook Series DTDs                       -->
+<!--  PURPOSE:   Common Source for all elements and parameter   -->
+<!--             entities used in both ASM Handbook DTDs and    -->
+<!--             ASM Article DTDs.  This includes: the          -->
+<!--             18 volumes of the ASM Handbook Series, the     -->
+<!--             4-volume Engineered Materials Series, the one  -->
+<!--             Electronic Materials volume, the Metals Desk   -->
+<!--             Edition, and the ASM Specialty Handbooks       -->
+<!--  CONTENT:   Contains:                                      -->
+<!--                0.  Parameter entities                      -->
+<!--                1.  Section Level Elements                  -->
+<!--                2.  Paragraph Level Elements  (para.level)  -->
+<!--                3.  Text (phrase) elements (inside paras)   -->
+<!--                4.  Text (phrase) elements (inside any text)-->
+<!--                5.  Floating Elements (inside documents)    -->
+<!--                6.  Administrative Elements                 -->
+<!--                7.  Miscellaneous Structural Elements       -->
+<!--  USED BY:    ARTICLE.ENT  (DTD fragment for common elems)  -->
+<!--                                                            -->
+<!--  USES:      This module references:                        -->
+<!--               ASMINDEX.ENT  (Elements for embedded index   -->
+<!--                              entries in the text)          -->
+<!--               ASMTABLE.ENT  (Elements for structural table)-->
+<!--               ASMCHARS.ENT  (SDATA entities for special    -->
+<!--               characters using the ISO character sets)     -->
+<!--                                                            -->
+<!--  WARNING:   This is a DTD fragment, NOT A STAND-ALONE DTD! -->
+<!--             This module is referenced by DTDs and other    -->
+<!--             modules through the use of Formal Public       -->
+<!--             Identifiers and/or SYSTEM entity references.   -->
+<!--                  * * *                                     -->
+<!--  SPONSOR:   ASM International                              -->
+<!--  DATE:      ORIG: August 1994                              -->
+<!--  WRITTEN:   ATLIS Consulting Group (DAL/BTU)               -->
+<!--             6011 Executive Boulevard                       -->
+<!--             Rockville, Maryland  20852                     -->
+<!--             PH: 301-816-4307  FAX: 301-468-6758            -->
+<!--             acg-sgml@access.digex.com                      -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--             Change History                                 -->
+
+<!--    CHANGE 44 MADE BY ASM ON                           07DEC12
+        44. Added publication.history element in article.info
+-->
+
+<!--    CHANGE 43 MADE BY CHALPERN ON                      07APR14
+        43. Added doi element in article.info.
+-->
+
+<!--    CHANGE 42 MADE BY ASM ON                           05JAN04
+        42. Added cite.as element in article.info
+-->
+
+<!--    CHANGE 41 MADE BY ASM ON                           18FEB03
+        41. Added undertilde element. In emphs entity.
+-->
+
+
+<!--    CHANGE 40 MADE BY CMADEN ON                        21JUN02
+        40. Fixed MathML reference.
+            Added "char" element for representing characters outside
+            of 16-bit Unicode, by name or number.
+-->
+<!--    CHANGE 39 MADE BY ASM ON                           26FEB01
+        39. Phase 2 Math-ML call in (active, but not yet as math element)
+            Moved ISO-Math and MathML sections to below entity definitions 
+            Added opt.ext.link.atts param ent, analogous to ext.link.atts
+            Replaced hytime link attributes in math.iso and ref.item with
+                 opt.ext.link.atts param entity reference (for consistency)
+            
+-->
+<!--    CHANGE 38 MADE BY ASM ON                           26JAN01
+        38. added math.iso to %text.level
+            added math.iso to element declaration and attlist for math element
+            added placeholder for Math-ML call in
+-->
+<!--    CHANGE 37 MADE BY ASM ON                           22JAN01
+        37. Created first.page and last.page elements for article.info 
+-->
+<!--    CHANGE 36 MADE BY ASM ON                           22JAN01
+        36. Created source.info element to hold content information
+         that had been in comments 
+-->
+<!--    CHANGE 35 MADE BY ASM ON                           22JAN01
+        35. Created page.no element to convert page numbers
+        from comments to real elements  
+-->
+<!--    CHANGE 34 MADE BY ASM ON                           02JAN01
+        34. Made byline optional because structured byline not
+        used as anticipated after legacy conversion
+-->
+<!--    CHANGE 33 MADE BY ASM on                           11DEC98
+        33. Added deg and equals as emphs elements so they could be 
+        used over characters
+-->
+<!--    CHANGE 32 MADE BY ASM ON                           16JUN98
+      32. Moved emphs parameter entity before p.trans. Split emphs
+          into emphs.math and rest, to separate out the subset that
+          should not be used in the math DTD (esp sup, sub and
+          undrline. Use emphs.math to define p.trans.
+-->
+
+<!--    CHANGE 31 MADE BY ASM ON                           12JUN98
+      31. Added PNG as possible value for IMAGE.TYPE attribute on
+          IMAGE element.
+-->
+
+<!--    CHANGE 30 MADE BY ASM ON                           29MAY98
+      30. Removed TeX element. (only needed in cd DTDs).
+-->
+
+<!--    CHANGE 29 MADE BY ASM ON                           21MAY98
+      29. Added hat (circumflex) to the
+          emphs entity, and added defintions
+          with the other emphasis tags
+-->
+
+
+<!--    CHANGE 28 MADE BY ASM ON                           01MAY98
+      28. Added overrightarrow and underrightarrow to the
+          emphs entity, and added defintions for the elements
+          with the other emphasis tags
+-->
+
+<!--    CHANGE 27 MADE BY ASM ON                            29OCT97
+      27. Added gloss as attribute value for xref.type in
+          xref element
+-->
+
+
+<!--    CHANGE 26 MADE BY ASM ON                           28AUG97
+      26. Added tex element to accommodate either tex or math
+          for radicals, sups, infs, and fractions
+-->
+<!--    CHANGE 25 MADE BY ASM ON                           31JUL97
+      25. Added ddot (for double overdot) and tilde to the
+          emphs entity
+-->
+<!--    CHANGE 24 MADE BY ASM ON                           13MAY97
+
+      24. Added break to caption content model to allow for breaks
+          in figure captions.
+-->
+
+<!--    CHANGE 23 MADE BY ASM ON                           08APR97
+
+      23. Changed second.level attributes to no, reset, or
+          increase for more specific handling on output and
+          screen FOSI. Added increase.first to use to increase/hold
+          arabic number for examples, figures, fig.sects, and
+          equations. Added numbered attribute to figure
+-->
+
+<!--    CHANGE 22 MADE BY ASM ON                           12FEB97
+
+      22. Commented out the previous %float and redefined to 
+          exclude %indexes from it. After initial conversion and 
+          until an indexing strategy is in place,  index
+          elements will live in new element <indx.all> following
+          the article.info (see article.ent). Indx.range.entry
+          is still allowed throughout article, but can also be
+          included in <indx.all>.
+-->
+<!--    CHANGE 21 MADE BY ASM ON                           10FEB97
+
+      21. Added <div.chair.display> element to hold verbatim
+          text of div.chair for output to avoid runtime processing
+          of text in or between elements in the div.chair content
+          model.
+-->
+
+<!--    CHANGE 20 MADE BY ASM ON                           05FEB97
+        
+      20. Added <byline.display> element to hold verbatim text 
+          of byline for output to avoid runtime processing of text 
+          in or between elements in the formal byline content model.
+
+-->
+<!--    CHANGE 19 MADE BY ASM ON                           10JAN97
+
+      19. Added %emphs entity to byline elements firstnames,
+          surname, role, for interim tagging during legacy
+          conversion
+-->
+
+<!--  CHANGE 18 MADE BY ASM ON                             08JAN97
+
+      18. Created <proc.entry> element for individual entries in 
+          the <process.notes> at the beginning of an article
+-->
+ 
+<!--  CHANGE 17 MADE BY ASM ON                             07JAN97
+
+      17. Added overdot to %p.trans for use in math
+          (left overbar out; overline should be used in math)
+-->
+
+<!--  CHANGE 16 MADE BY ASM ON                             19DEC96
+
+      16. Added optional repeatable fig or fig.grp in a 
+          gloss.entry  
+-->
+
+<!--  CHANGE 15 MADE BY ASM ON                             05DEC96
+
+      15. Added optional para after a tgroup or image in an 
+          inline.table
+-->
+
+<!--  CHANGES 13 AND 14 MADE BY ASM ON                     15NOV96
+
+      
+      14. Added equation as a choice for the xref.type attribute 
+
+      13. Added color as a choice for the attribute
+          image.type for the image element
+
+-->
+
+<!--  CHANGES 10 through 12 MADE BY ASM ON                 27SEP96
+
+     12. Changed figure to include optional copyright after
+         caption
+
+     11. Changed attribute values for image.type from
+         CDATA to a pick list of image format abbreviations
+
+     10. Changed attribute values for image.class from
+         CDATA to a picklist of image classifications
+
+     7. Optional <byline> added to <property.sect>
+-->
+<!-- CHANGE 8-9 by Mulberry Technologies, Inc.            02AUG96
+
+     9. To use real SGML math tags:
+           a.  Added call to ISO 12083 math set
+           b.  Deleted <builtup> - math tags should now be used
+               for uncommon fractions, radicals, and equations.
+               Removed <builtup> from %text-level;
+           c.  Renamed elements to match ISO 12-83 names
+               - <lb>     to <break>
+               - <smcaps> to <smallcap>
+               - <super>  to <sup>
+               - <under>  to <undrline>
+               Note: <sub> will be retained, used only in text
+               <inf> will be used only within math
+           d. Added new element <math> as container to hold
+              the ISO 12083 math tags.  Added <math> to
+              %text-level; entity
+           e. Removed definitions for the following elements,
+              which are now defined in the 12083 math entity:
+              - <bold>, <italic>, <smallcap>, <sub>,
+              - <undrline>, <lb> (break)
+
+    8.  Modified all Index Entry tags.  The old model was the TEI
+        using attributes.  The new model uses elements to
+        allow for emphasis tags within Index Entries.
+           a.  Elements changed:
+                 <index.range.entry>
+           b.  New elements added include: <see.to> <see.from>
+                 Index Entry 1 <indx1>, Index Entry 2 <indx2>,
+                 Index Entry 3 <indx3>, Index Entry 4 <indx4>,
+                 Main Entry Term <main.term>,
+                 Sub Entry Term  <sub.term>,
+                 Index See Entry 1 <indx.see1>
+                 Index See Entry 2 <indx.see2>
+                 Index See Entry 3 <indx.see3>
+                 Index See Entry 4 <indx.see4>
+           c.  Elements renamed AND changed:
+                 <index.float.entry> renamed <indx1>
+                 <index.see.entry>   renamed <indx.see1>
+           d.  Deleted element <index.use>, an attribute will
+               distinguish between see (the use) and see also.
+               Thus <index.use> ==> <indx.see>                 
+-->
+
+<!--     CHANGES 1. THROUGH 6. BELOW ALL MADE BY ASM       ON 24JUL96
+
+     6. To allow special heading formatting on one (but not
+        necessarily the first) callout section in an article:
+           a. Added the attribute "extralevel" to callout.sect
+              to use to designate "MH".
+           b. Deleted the %special; entity, as it is replaced with
+              "extralevel" described above.
+
+     5. Removed <lb> from <title.head> (running heads have no line
+        breaks).
+
+     4. Rewrote <byline> and <div.chair> elements to substitute
+       <firstnames> and <surname>for <name>. Added optional 
+       <authtitle> before <affil> for both elements and moved <role>
+       to appear first
+
+     3. Created the <authtitle> element for the author's title in the
+        <byline>
+
+     2. Added <div.title> to <article.info> (see ARTICLE.ENT)
+        Connection from article to division used to be <div.chair>,
+        which was required.  <div.chair> was made optional since
+        not all divisions have a chair.  <div.title> was added
+        to retain the connection.
+
+     1. Added size attributes "width" and "depth" to <image>.
+        Units to be pica,points.
+-->
+<!-- ========================================================== -->
+<!--             TEXT-LEVEL ELEMENTS(smaller than a paragraph)  -->
+<!--             Elements that can be used within text (such as -->
+<!--             inside a title) or inside a paragraph          -->
+<!-- ========================================================== -->
+
+<!--                   HIGHLIGHT OR EMPHASIS TAGS(phrase level) -->
+<!ENTITY % emphs.math   "bold | overdot | italic | overbar | 
+                         smallcap | ddot | char |
+                         tilde  | undertilde | overrightarrow | underrightarrow | hat"   >
+<!ENTITY % emphs        "%emphs.math | sup | sub | undrline | deg | equals "  > 
+ 
+<!--                    ALL THE INCLUDED (TEXT-LEVEL) ELEMENTS  -->
+<!ENTITY % text.level   "%emphs; | material | math | math.iso | math.mml | tradename"   >
+
+<!-- ========================================================== -->
+<!--              ATTRIBUTE VALUES THAT MAY CHANGE              -->
+<!-- ========================================================== -->
+
+<!--                    Used to name SEPARATOR values between the 
+                        term and the definition in a glossary list 
+                        or desc list.
+                        Choosing the value "char" also requires
+                        that a "char" attribute be used, to name
+                        the character (EQ, LT, etc.) required  
+                        Choosing the value "word" also requires
+                        that a "word" attribute be used, to name
+                        the character (IS, ARE, etc.) required  
+ -->
+<!ENTITY % separator    "leader | tab | period.space | 
+                         char | word"                             >
+
+<!--                    Used to name SEPARATOR values between the 
+                        term and the definition in a glossary list 
+                        or desc list.  If the separator="char"
+                        is chosen, then the "char" attribute will
+                        also be used, to name the character 
+                        (EQ, LT, etc.) required.  This entity names
+                        the values that may be used for char, such
+                         as "char='EQ'" for equals  
+ -->
+<!ENTITY % char         "EQ | NE | GE | LE | GT | LT | APPROX |
+                         APPROXEQ"                                >
+
+<!-- ========================================================== -->
+<!--              ENTITIES for FREQUENTLY USED ATTRIBUTE LISTS  -->
+<!-- ========================================================== -->
+
+<!--                    HYPERTEXT INTERNAL LINK ATTRIBUTES      -->
+<!ENTITY % link.atts
+           "--                Point to elem in associated text  --
+            IDREF       IDREF                   #REQUIRED
+            --                Tells HyTime engine type of link  --
+            HyTime      NAME        #FIXED      'clink'
+            --                Tell HyTime the name of pointer   --
+            HyNames     CDATA       #FIXED      'linkend IDREF'"  >
+
+
+<!--                    HYPERTEXT EXTERNAL LINK ATTRIBUTES      -->
+<!ENTITY % ext.link.atts
+           "--                Pointer to the referenced item    --
+            pointer     CDATA                         #REQUIRED
+            --                Location of link target           --
+            located.in  CDATA                         #IMPLIED
+            --                Entity name if needed for link    --
+            where       ENTITY                        #IMPLIED">
+<!ENTITY % opt.ext.link.atts
+           "--                Pointer to the referenced item    --
+            pointer     CDATA                         #IMPLIED 
+            --                Entity name if needed for link    --
+            where       ENTITY                        #IMPLIED
+            --                Tells HyTime engine type of link  --
+            HyTime      NAME        #FIXED            'clink'
+            --                Tell HyTime the name of pointer   --
+            HyNames     CDATA       #FIXED     'linkend pointer'" >
+
+<!--                    PARAGRAPH-LEVEL GLOBAL ATTRIBUTES       -->
+<!ENTITY % common.atts
+          "             -- Unique name (ID) for referencing     --
+           id           ID                            #REQUIRED"  >
+
+<!--                    YESORNO  (Used to mean a number, which is
+                        set to Zero for NO and any other value,
+                        traditionally One, for Yes)             -->
+<!ENTITY % yesorno      "NUMBER"                                  >
+
+<!-- ========================================================== -->
+<!--             FLOATING ELEMENTS(smaller elements such as     -->
+<!--             hypertext links and footnotes that may occur   -->
+<!--             anywhere inside a document)                    --> 
+<!-- ========================================================== -->
+
+<!--                    LINKS AND CROSS REFERENCE ELEMENTS      -->
+<!ENTITY % links        "clink | ext.xref | ilink | reference |
+                         xref "                                   >
+
+<!--                    FOOTNOTE ELEMENTS                       -->
+<!ENTITY % ftnotes      "footnote | fnref"                        >
+
+<!--                    FLOATING INDEX ELEMENT              
+                        (all but indx.range.entry, which is fixed
+                        in specific locations and used to for an 
+                        index-term that applies to the entire
+                        range of the structure it describes 
+-->
+<!ENTITY % indexes      "indx1 | indx.see"                        >
+
+<!--                    ALL FLOATING ELEMENTS entity 
+                        redefined to prevent index elements 
+			from floating; page.no and source.info
+                        added
+-->
+<!ENTITY % float        "%ftnotes; | %links; | 
+                        author.query | author.reply | 
+                        reviewer.query | reviewer.reply | 
+                        page.no | source.info"          >
+
+<!--                    ALL FLOATING ELEMENTS entity definition 
+                        below commented out until
+                        index terms are distributed throughout
+                        an article.  
+                  
+                         ALL FLOATING ELEMENTS                   
+ENTITY % float          "%ftnotes; | %indexes; | %links; | 
+                         author.query | author.reply | 
+                         reviewer.query | reviewer.reply | 
+                         page.no | source.info"   
+-->
+<!-- ========================================================== -->
+<!--             INSIDE PARAGRAPH ELEMENTS(smaller than a para) -->
+<!--             Elements that can be used within a paragraph   --> 
+<!--             but are usually called out or offset in some   --> 
+<!--             manner, NOT just floating anywhere in the text --> 
+<!-- ========================================================== -->
+
+<!--                    DISPLAY ELEMENTS (inside a paragraph)   -->
+<!ENTITY % display.in.para
+                        "block.quote | inline.table"              >
+
+<!--                    DISPLAY ELEMENTS (may occur inside a
+                        figure or inside a paragraph)           -->
+<!ENTITY % display.in.fig
+                        "caution | equation | image | verbatim "  >
+
+<!--                    LISTS (not including reference and 
+                        glossary lists)                         -->
+<!ENTITY % lists       "def.list | list"                          >
+ 
+<!--                    ALL THE INCLUDED (TEXT-LEVEL) ELEMENTS  -->
+<!ENTITY % inside.para "%display.in.para; | %display.in.fig; | 
+                        %lists; | %text.level; "                  >
+ 
+<!--                    ALL THE CAUTION ELEMENT ELEMENTS        -->
+<!ENTITY % inside.caution
+                       "%display.in.para; | equation | image | 
+                        %lists; | %text.level; | verbatim"        >
+
+<!-- ========================================================== -->
+<!--             PARAGRAPH-LEVEL (paragraph-like) ELEMENTS      -->
+<!--             Elements that can be used where a paragraph    --> 
+<!--             could be used (such as a note or warning)      -->
+<!-- ========================================================== -->
+
+<!--                    DISPLAY or GRAPHIC ELEMENTS
+                        (These may occur at the same level as a
+                        paragraph - instead of a paragraph)     -->
+<!ENTITY % display.para "fig | fig.grp | table"                   >
+
+<!--                    ALL THAT CAN BE at SAME LEVEL as PARA   -->
+<!ENTITY % para.level   "%display.para; | gloss.list | para "     >
+
+<!-- ========================================================== -->
+<!--           STRUCTURAL TABLE ELEMENTS (CALS TABLE MODEL)     -->
+<!-- ========================================================== -->
+
+<!ENTITY % ASMTABLE.ENT    PUBLIC
+"-//ASM//DTD ASMTABLE.ENT 19960930 Ver 3.0//EN">
+
+%ASMTABLE.ENT;
+
+<!-- ========================================================== -->
+<!--             CALL IN ISO 12083 MATH TAGS                    -->
+<!-- ========================================================== -->
+
+<!--  1.  Redefined the entity %p.trans; to remove the following
+          elements which the ASM does not use:
+              - <sansser>
+              - <typewrit>
+              - <roman>
+          and add the following elements:
+              - <material>
+              - <tradename>
+      2.  Uncommented the SDA entities
+      3.  Redefine %a.types; - only because it was commented out
+          in original and then used.
+-->
+
+<!ENTITY % p.trans "%emphs.math; | material | tradename"               >
+
+<!ENTITY % a.types "(latin|greek)               'latin'"          >
+
+<!ENTITY % ISOMATH.ENT PUBLIC
+"ISO 12083:1993//DTD Mathematics//EN"                             >
+
+ %ISOMATH.ENT; 
+
+
+<!-- ========================================================== -->
+<!--             CALL IN W3C MATH ML DTD                        -->
+<!-- ========================================================== -->
+
+
+<!-- Turn off namespace prefixing in MathML dtd -->
+<!ENTITY % NS.prefixed "IGNORE">
+
+<!-- Tell MathML dtd not to load its entity set. Entities should be in
+     ASM dtds (but note that not all mathml entities are included in
+     ASM dtds) -->
+<!ENTITY % mathml-charent.module "IGNORE" >
+
+<!-- added to the mathml dtd to allow pre-annex K SGML compatibility. -->
+<!ENTITY % MATHML.sgml-annexK-support "IGNORE" >
+
+<!-- rename these elements to prevent conflicts with ASM dtds-->
+<!ENTITY % math.qname "math.mml" >
+<!ENTITY % list.qname "mml:list" >
+
+
+<!-- add HyTime attributes to top level math element -->
+<!ENTITY % MATHML.Added.attrib        
+     "%opt.ext.link.atts; " >
+
+
+<!ENTITY % MATHML.ENT PUBLIC
+"-//W3C//DTD MathML 2.0 (SGML Compatible Version)//EN"  >
+
+ %MATHML.ENT;    
+
+<!-- ========================================================== -->
+<!--                   CHARACTER SETS                           -->
+<!-- ========================================================== -->
+
+<!ENTITY % ASMCHARS.ENT    PUBLIC
+"-//ASM//DTD ASMCHARS.ENT 19950430 Ver 1.0//EN">
+
+%ASMCHARS.ENT;
+
+<!-- ========================================================== -->
+<!--                    ELEMENTS                                -->
+<!--       1.  Section Level Elements                           -->
+<!--       2.  Paragraph Level Elements  (para.level)           -->
+<!--       3.  Text (phrase) level elements (inside paragraphs) -->
+<!--       4.  Text (phrase) level elements (inside any text)   -->
+<!--       5.  Floating Elements (inside documents)             -->
+<!--       6.  Administrative Elements                          -->
+<!--       7.  Miscellaneous Structural Elements                -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--                 1. SECTION LEVEL ELEMENTS                  -->
+<!--                    a.  Structural (Callout and Runin sects)-->
+<!--                    b.  Special (property,example)          -->
+<!--                    c.  References (ref and selected ref)   -->
+<!-- ========================================================== -->
+                 
+<!--                          CALL-OUT SECTION
+                              (An important section of major
+                              significance in article that will
+                              warrant callout headings.  These
+                              occur at the top and next-to-top
+                              hierarchical level in an article) -->
+<!ELEMENT callout.sect  - -   
+        ( (title,permission?,indx.range.entry*,
+                (byline.display,(byline | committee.byline)?)?, copyright? ),
+          (%para.level;)*,
+          ( (callout.sect | property.sect | fig.sect)* | 
+            (runin.sect | example)* ),
+          ref.sect?,select.sect?)                                 >
+<!ATTLIST callout.sect
+           --          Is this element an Example or Case History? 
+                       (an information class)                   --
+           info.class  (example | case.hist)          #IMPLIED
+           --          Common attributes including ID           --
+                       %common.atts;
+           --        Is this element a higher level callout
+                     requiring special formatting?              --
+           extralevel  %yesorno                       #IMPLIED    >
+
+<!--elem title                 defined in Misc Structural Elems -->
+<!--elem indx.range.entry      defined in Floating Elements     -->
+<!--elem byline/committee.byline defined in Administrative Elems-->
+<!--elem ref.sect              defined in Section-level Elements-->
+<!--elem select.sect           defined in Section-level Elements-->
+                 
+<!--                          RUN-IN SECTION
+                              (A lower-level section that is not
+                              important enough to warrent a callout
+                              heading, these heads will be run into
+                              the paragraphs.  These occur inside
+                              Callout Sections in many articles)-->
+<!ELEMENT runin.sect   - -    (title,permission?,indx.range.entry*,
+                               (%para.level;)*,
+                               (runin.sect | example)*,
+                               ref.sect?,select.sect?)            >
+<!ATTLIST runin.sect          
+           --          Is this element an Example or Case History? 
+                       (an information class)                   --
+           info.class  (example | case.hist)          #IMPLIED
+           --          Common attributes including ID           --
+                       %common.atts;                              > 
+
+<!--elem title                 defined in Misc Structural Elems -->
+<!--elem indx.range.entry      defined in Floating Elements     -->
+<!--elem ref.sect              defined in Section-level Elements-->
+<!--elem select.sect           defined in Section-level Elements-->
+
+<!-- ========================================================== -->
+<!--                    SPECIAL SECTION-LIKE ELEMENTS           -->
+<!-- ========================================================== -->
+
+<!--                          EXAMPLE                           -->
+<!ELEMENT example       - -   ( (title?,permission?,
+                                 indx.range.entry*,(byline.display,byline)?),
+                              (%para.level;)*,runin.sect*,
+                              ref.sect?,select.sect?)             >
+<!ATTLIST example
+           --          Is Example Numbered for Print/Display?   --
+           numbered    %yesorno;                      "1" 
+           --          Is this element an Example or Case History? 
+                       (an information class)                   --
+           info.class  (example | case.hist)          "example"
+           --           Holds the example number (mainly used for 
+                        backfile conversion documents)          --
+           label        CDATA                          #IMPLIED
+           --           Second Level Numbering Group Name attr 
+                        provides for autonumbering tables "2a, 2b,
+                        2c, etc." instead of than "1, 2, 3". 
+                        No is default for do not use.
+                        Reset  will reset the letter
+                        in the second.level to "a" should be used 
+                        for elements numbered Xa, where X is an arabic 
+                        number.
+                        Increase will increment the second.level value
+                        from the immediately previous value. It should 
+                        be used for elements numbered Xb through Xz,
+                        where X is an arabic number. --
+           second.level (no | reset | increase)       "no"
+           --           Increase the value of the arabic number?
+                        Default is 1, for yes. Use No for elements
+                        numbered Xb to Xz where X is an arabic number
+                        that is held the same for the series. --
+           increase.first %yesorno;                      "1"
+           --           Common attributes including ID          --
+                        %common.atts;                             > 
+
+<!--elem title                 defined in Misc Structural Elems -->
+<!--elem indx.range.entry      defined in Floating Elements     -->
+<!--elem byline                defined in Administrative Elems  -->
+<!--elem ref.sect              defined in Section-level Elements-->
+<!--elem select.sect           defined in Section-level Elements-->
+                 
+<!--                          MATERIAL PROPERTIES SECTION
+                              (A callout-level section containing
+                              specific information (such as optical
+                              properties and magnetic properties)
+                              on the composition and properties
+                              of a material)                    -->
+<!ELEMENT property.sect - -   (property.head,(byline.display,byline)?,permission?,
+                               indx.range.entry*, (%para.level;)*,
+                               property.sect*,
+                               ref.sect?,select.sect?)            >
+<!ATTLIST property.sect       %common.atts;                       >
+
+<!--elem title                 defined in Misc Structural Elems -->
+<!--elem indx.range.entry      defined in Floating Elements     -->
+<!--elem ref.sect              defined in Section-level Elements-->
+<!--elem select.sect           defined in Section-level Elements-->
+                 
+<!--                          PROPERTY HEADING                  -->
+<!ELEMENT property.head - -   (#PCDATA | %text.level; | break)*   >
+
+<!-- ========================================================== -->
+<!--                    REFERENCE SECTIONS                      -->
+<!-- ========================================================== -->
+
+<!--                          REFERENCES SECTION                -->
+<!ELEMENT ref.sect      - -   (ref.list+)                         >
+<!ATTLIST ref.sect
+            --          Generated title singular or plural? The
+                        default is the plural "References"      --
+           plural       %yesorno;                     "1" 
+            --          Common attributes including ID          --
+                        %common.atts;                             > 
+
+<!--elem ref.list             Below with Para-level elements    -->
+
+<!--                          SELECTED REFERENCES SECTION       -->
+<!ELEMENT select.sect   - -   (title?, ref.list+)                 >
+<!ATTLIST select.sect         %common.atts;                       >
+
+<!--elem title                Defined in Misc Structural Elems  -->
+<!--elem ref.list             Below with Para-level elements    -->
+
+<!-- ========================================================== -->
+<!--                 2. PARAGRAPH-LIKE ELEMENTS (para.level)    -->
+<!--                        a.  Special paragraphs              -->
+<!--                        b.  Tables                          -->
+<!--                        c.  Figures                         -->
+<!--                        d.  Reference Lists                 -->
+<!--                        e.  Glossary Lists                  -->
+<!-- ========================================================== -->
+
+<!--                          PARAGRAPH                         -->
+<!ELEMENT para          - -   (#PCDATA | %inside.para;)*          >
+
+<!--                          PROCESS NOTES ENTRY               -->
+<!ELEMENT proc.entry    - -   (#PCDATA)                           >
+
+<!-- ========================================================== -->
+<!--                    SPECIAL PARAGRAPH-LEVEL ELEMENTS        -->
+<!-- ========================================================== -->
+
+<!--                          CAUTION                           -->
+<!ELEMENT caution       - -   (#PCDATA | %inside.caution;)*       >
+
+<!-- ========================================================== -->
+<!--                    TABLES (paragraph level)                -->
+<!-- ========================================================== -->
+
+<!--                          TABLE                             -->
+<!-- table                    elements defined in ASMTABLE.ENT  -->
+
+<!-- ========================================================== -->
+<!--                    FIGURES (paragraph level)               -->
+<!-- ========================================================== -->
+
+<!--                          FIGURE
+                              Figures in new documents will be
+                              autonumbered.  A lable attribute has
+                              been provided to hold the number
+                              for converted backfile documents
+                              with non-standard numbering
+-->
+<!ELEMENT fig           - -   (title?, permission?, caption?,
+                              copyright?,
+                              indx.range.entry*,
+                              (%display.in.fig; | %lists; | para | 
+                              table)*  )                          >
+<!ATTLIST fig
+           --          Is Figure Numbered for Print/Display?   --
+           numbered    %yesorno;                      "1"        
+            --          Holds the figure number (mainly used for 
+                        backfile conversion documents)          --
+           label        CDATA                          #IMPLIED
+            --          Second Level Numbering Group Name attr 
+                        provides for autonumbering figures "2a,
+                        2b, 2c, etc." instead of than "1, 2, 3". 
+                        Figs with the same group name will share
+                        a single number with letter suffixes. 
+                        None is default==do not use.
+                        Reset  will reset the letter
+                        in the second.level to "a" should be used 
+                        for elements numbered Xa, where X is an arabic 
+                        number.
+                        Increase will increment the second.level value
+                        from the immediately previous value. It should 
+                        be used for elements numbered Xb through Xz,
+                        where X is an arabic number.
+                          --
+           second.level (no | reset | increase)            "no"
+            --           Increase the value of the arabic number?
+                        Default is 1, for yes. Use No for elements
+                        numbered Xb to Xz where X is an arabic number
+                        that is held the same for the series. --
+           increase.first %yesorno;                      "1"
+            --          Common attributes including ID          --
+                        %common.atts;                             > 
+
+<!--elem  title              defined with 1. Common Struct. Elem-->
+
+<!--                          FIGURE CAPTION                    -->
+<!ELEMENT caption       - -   (#PCDATA | %inside.para; | break)*  >
+
+<!--                          FIGURE GROUP                      -->
+<!ELEMENT fig.grp       - -   (title?,caption?,indx.range.entry*,
+                               fig+)                              >
+<!ATTLIST fig.grp
+            --          Holds the figure number (mainly used for 
+                        backfile conversion documents)          --
+           label        CDATA                           #IMPLIED
+            --          Second Level Numbering Group Name attr 
+                        provides for autonumbering tables "2a, 2b,
+                        2c, etc." instead of than "1, 2, 3". 
+                        Tables with the same group name will share
+                        a single number with letter suffixes. 
+                        No is default for do not use.
+                        Reset  will reset the letter
+                        in the second.level to "a" should be used 
+                        for elements numbered Xa, where X is an arabic 
+                        number.
+                        Increase will increment the second.level value
+                        from the immediately previous value. It should 
+                        be used for elements numbered Xb through Xz,
+                        where X is an arabic number.
+                          --
+           second.level (no | reset | increase)            "no"
+           --           Increase the value of the arabic number?
+                        Default is 1, for yes. Use No for elements
+                        numbered Xb to Xz where X is an arabic number
+                        that is held the same for the series. --
+           increase.first %yesorno;                      "1"
+            --          Common attributes including ID          --
+                        %common.atts;                             > 
+
+<!-- ========================================================== -->
+<!--                    REFERENCE LISTS                         -->
+<!--                    (Each list item<ref.item> is a reference-->
+<!--                    to a source such as a journal article, a-->
+<!--                    monograph, or a phase diagram.  The     -->
+<!--                    items in the list are automatically     -->
+<!--                    numbered. Each Reference <reference>    -->
+<!--                    points to <ref.item> by ID, so the      -->
+<!--                    <reference> numbers can also be         -->
+<!--                    generated automatically                 -->
+<!-- ========================================================== -->
+
+<!ELEMENT ref.list      - -   (title?,
+                              ((ref.item+,ref.block*)|ref.block+))>
+                  
+<!--                          REFERENCE LIST ITEM (REF.ITEM)
+                              One cited reference. Usually These 
+                              items are automatically numbered. 
+                              A Reference Item may begin with an
+                              identifier such as a number or
+                              phase diagram label e.g., [73Wil])      
+-->
+<!ELEMENT ref.item      - -   (para+)                             >
+<!ATTLIST ref.item
+            --                This names the Reference Item so
+                              that a <reference> can point to the
+                              item in the Reference List        --
+            ID          ID                              #REQUIRED
+             --               Number or label if not 
+                              autonumbered                      --
+            label       CDATA                           #IMPLIED  
+            --                For an output processor to sort 
+                              the references into order         --
+            sortkey     CDATA                           #IMPLIED
+            %opt.ext.link.atts;  >
+
+                 
+<!--                          REFERENCE LIST BLOCK OF ENTRIES   -->
+<!ELEMENT ref.block     - -   (title?,ref.item+)                  >
+
+<!-- ========================================================== -->
+<!--                    GLOSSARY LISTS                          -->
+<!--                    (Each item is a glosary term and its    -->
+<!--                    definition.  Terms may be indexed       -->
+<!--                    Terms may be linked to by ID)           -->
+<!-- ========================================================== -->
+
+<!--                          GLOSSARY LIST                     -->
+<!ELEMENT gloss.list    - -   (title?,copyright?,
+                               (term.head,def.head?)?,
+                               ( (gloss.entry+,gloss.block*) |
+                                  gloss.block+)  )                >
+<!ATTLIST gloss.list
+            --               Type of separator between term & def--
+            separator   (%separator;)                "period.space"
+            --               If separator="char" is chosen as the 
+                             type of separator, then this atribute
+                             names the character to be used     --
+            char        (%char;)                        #IMPLIED
+            --               If separator="word" is chosen as the 
+                             type of separator, then this atribute
+                             names the word to be used          --
+            word        CDATA                           #IMPLIED
+            --                Fold list into number of columns  --
+            fold          NUMBER                        #IMPLIED  >
+ 
+<!--elem title                defined in Misc Structural Elems  -->
+<!--elem term.head            defined in Definiiton List  below -->
+<!--elem def.head             defined in Definiiton List  below -->
+
+<!--                          GLOSSARY ENTRY                    -->
+<!ELEMENT gloss.entry   - -   (term,def,(fig|table|fig.grp)*)           >
+<!ATTLIST gloss.entry
+             --               Which glossaries entry belongs to --
+            gloss         NMTOKENS                      #IMPLIED
+            --                ID for linking purposes           --
+            ID            ID                            #REQUIRED >
+
+<!--elem term                 defined in Definiiton List  below -->
+<!--elem def (definition)     defined in Definiiton List  below -->
+                 
+<!--                          DEFINITION LIST BLOCK OF ENTRIES  -->
+<!ELEMENT gloss.block   - -   (title?,gloss.entry+)               >
+
+
+<!-- ========================================================== -->
+<!--                 3. TEXT LEVEL ELEMENTS (inside paragraphs) -->
+<!--                        a.  Display and image elements      -->
+<!--                        b.  Lists                           -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--                    DISPLAY ELEMENTS INSIDE TEXT            -->
+<!-- ========================================================== -->
+
+<!--                          BLOCK QUOTE                       -->
+<!ELEMENT block.quote   - -   (%para.level;)*                     >
+
+<!--                          EQUATION CALLOUTED OUT IN TEXT
+                              (Used for both numbered and 
+                              un-numbered equations, chemical
+                              formulae, and other called-out
+                              expressions)
+-->
+
+<!ELEMENT equation      - -   (image |
+                              (#PCDATA | %text.level; | break)*)+ >
+<!ATTLIST equation
+             --               Is this numbered when displayed?
+                              the default is numbered           --
+            numbered    %yesorno;                      "1"  
+             --               Number or label if not auto-
+                              numbered (some legacy data)       --
+            label       CDATA                          #IMPLIED  
+             --         Second Level Numbering Group Name attr 
+                        provides for autonumbering equations "2a, 
+                        2b, 2c, etc." instead of than "1, 2, 3". 
+                        Equations with the same group name will 
+                        share a single number with letter suffixes. 
+                        No is default for do not use.
+                        Reset  will reset the letter
+                        in the second.level to "a" should be used 
+                        for elements numbered Xa, where X is an arabic 
+                        number.
+                        Increase will increment the second.level value
+                        from the immediately previous value. It should 
+                        be used for elements numbered Xb through Xz,
+                        where X is an arabic number.
+                          --
+           second.level (no | reset | increase)           "no"
+           --           Increase the value of the arabic number?
+                        Default is 1, for yes. Use No for elements
+                        numbered Xb to Xz where X is an arabic number
+                        that is held the same for the series. --
+           increase.first %yesorno;                      "1"
+             --                Common Attributes                --
+            %common.atts;                                         > 
+
+<!--                          IMAGE (a graphic)                 -->
+<!ELEMENT image         - O   EMPTY                               >
+<!ATTLIST image
+            --                Type of Picture(graph, photo, drawing
+                              etc.) Used as aid to searcher     --
+
+            image.class   (lineart|halftone|table|equation|color|other)
+                                                       lineart
+
+            --                File Type of Image (for processing)
+                              Such as CGM, TIFF, GIF, EPSI, etc.--
+            image.type    (TIF|JPG|EPS|GIF|PNG)            TIF
+            --                Does it print in hardcopy product?--
+            print         %yesorno                     #REQUIRED 
+            --                Related Images                    --
+            related       IDREFS                       #IMPLIED
+            --                Width and Depth Attributes        --
+            --                (use picas,points)                --
+            width         NUTOKEN                      #REQUIRED
+            depth         NUTOKEN                      #REQUIRED  
+            --                External Link Attributes          --
+            %ext.link.atts; 
+            --                Common Attributes (includes ID)   --
+            %common.atts;                                         > 
+<!--                          INLINE TABLE
+                              (A untitled, unnumbered table that
+                              prints or displays inline as a 
+                              callout inside a paragraph)
+-->
+<!ELEMENT inline.table  - -    (tgroup+ | image+ | para+)+        >
+<!ATTLIST inline.table        %common.atts;                       >
+
+<!--                          VERBATIM TEXT (line ends and spaces
+                              are preserved)                    -->
+<!ELEMENT   verbatim    - -   RCDATA                              >
+
+<!-- ========================================================== -->
+<!--                    LISTS (BULLETED, NUMBERED, & PLAIN)     -->
+<!-- ========================================================== -->
+                 
+<!--                          LISTS (plain, numbered, & bullet) -->
+<!ELEMENT list          - -   (title?,((item+, block*) | block+)) >
+<!ATTLIST list      
+            --                Style of list for print/display   --
+            list.style    (bulleted|numbered|simple)    #REQUIRED
+            --                Fold list into number of columns  --
+            fold          NUMBER                        #IMPLIED  >
+                  
+<!--                          LIST ITEM                         -->
+<!ELEMENT item          - -   (para+)                             >
+<!ATTLIST item
+           --           Holds the example number (mainly used for 
+                        backfile conversion documents)          --
+           label        CDATA                          #IMPLIED   >
+               
+<!--                          LIST ITEM BLOCK (BLOCK)           -->
+<!ELEMENT block         - -   (title?,item+)                      >
+
+<!-- ========================================================== -->
+<!--                    DEFINITION LISTS                        -->
+<!--                    (Each list item is a thing and          -->
+<!--                    information about that thing            -->
+<!-- ========================================================== -->
+
+<!--                          DEFINITION LIST                   -->
+<!ELEMENT def.list       - -   (title?,term.head?,def.head?,
+                               ( (def.entry+, def.block*) | 
+                                 (def.block+) )    )              >
+<!ATTLIST def.list 
+            --               Type of separator between term & def--
+            separator   (%separator;)                   #REQUIRED
+            --               If separator="char" is chosen as the 
+                             type of separator, then this atribute
+                             names the character to be used     --
+            char        (%char;)                        #IMPLIED
+            --               If separator="word" is chosen as the 
+                             type of separator, then this atribute
+                             names the word to be used          --
+            word        CDATA                           #IMPLIED
+            --                Fold list into number of columns  --
+            fold          NUMBER                        #IMPLIED  >
+ 
+<!--                          DEFINITION LIST TERM HEADING      -->
+<!ELEMENT term.head     - -   (#PCDATA | %text.level;)*           >
+     
+<!--                          DEFINITION LIST DEFINITION HEADING-->
+<!ELEMENT def.head      - -   (#PCDATA | %text.level;)*           >
+                 
+<!--                          DEFINITION LIST ENTRY             -->
+<!ELEMENT def.entry     - -   (term,def)                          >
+
+<!--                          DEFINITION LIST TERM              -->
+<!ELEMENT term          - -   (#PCDATA | %text.level;)*           >
+
+<!--                          DEFINITION                        -->
+<!ELEMENT def           - -   (para+)                             >
+                 
+<!--                          DEFINITION LIST BLOCK OF ENTRIES  -->
+<!ELEMENT def.block     - -   (title?,def.entry+)                 >
+
+<!-- ========================================================== -->
+<!--                 4.  TEXT-LEVEL ELEMENTS (anywhere in text) -->
+<!--                        a.  Emphasis elements               -->
+<!--                        b.  Display and image elements      -->
+<!--                        c.  Content-related text elements   -->
+<!-- ========================================================== -->
+
+<!-- ========================================================== -->
+<!--          NON-12083 EMPHASIS ELEMENTS (text.level elements) -->
+<!--          (bold, italic, etc. defined in asmmath.ent)       -->
+<!-- ========================================================== -->
+
+<!--                          OVER DOT (char with dot above)    -->
+<!ELEMENT overdot       - -   ((#PCDATA | %text.level;)*)         >
+
+<!--                          SUBSCRIPT (below the baseline)    -->
+<!ELEMENT sub           - -   ((#PCDATA | %text.level;)*)         >
+
+<!--                          OVERBAR (char with line above)    -->
+<!ELEMENT overbar       - -   ((#PCDATA | %text.level;)*)         >
+
+<!--                          DDOT (double overdot over char)   -->
+<!ELEMENT ddot          - -   ((#PCDATA | %text.level;)*)         >
+
+<!--                          TILDE (tilde over char)           -->
+<!ELEMENT tilde         - -   ((#PCDATA | %text.level;)*)         >
+
+<!--                     UNDERRIGHTARROW (right pointing arrow under text) -->
+<!ELEMENT underrightarrow - -   ((#PCDATA | %text.level;)*)         >
+
+<!--                      OVERRIGHTARROW (right pointing arrow over text) -->
+<!ELEMENT overrightarrow - -   ((#PCDATA | %text.level;)*)         >
+
+<!--                      HAT (circumflex on a character)        -->
+<!ELEMENT hat           - -   ((#PCDATA | %text.level;)*) 
+        >
+<!--                      DEG (degree sign over a character)     -->
+<!ELEMENT deg           - -   ((#PCDATA | %text.level;)*) 
+        >
+<!--                    EQUALS (equals sign over a character)   -->
+<!ELEMENT equals           - -   ((#PCDATA | %text.level;)*)         >
+
+<!--                    UNDERTILDE (tilde under a character )   -->
+<!ELEMENT undertilde       - -   ((#PCDATA | %text.level;)*)         >
+
+
+
+<!--               CHAR (character not representable as PCDATA) -->
+<!ELEMENT char          - O   EMPTY>
+<!ATTLIST char
+          name NAME #IMPLIED
+          number NUMBER #IMPLIED>
+
+<!-- ========================================================== -->
+<!--                    DISPLAY ELEMENTS INSIDE TEXT            -->
+<!-- ========================================================== -->
+
+<!--                          MATH.ISO
+                              A container tag to hold combinations
+                              of the ISO 12083 math tags.  This
+                              element should also be used for
+                              uncommon fractions, radical symbols
+                              with characters inside, equations,
+                              etc.  If small enough, math, such
+                              fractions may float inside a
+                              paragraph, but they are usually
+                              used inside Called-out Equations)
+-->
+<!ELEMENT (math|math.iso)     - -   (%p.trans; | %m.math;)*             >
+<!ATTLIST (math|math.iso)
+            %opt.ext.link.atts; >
+
+ 
+<!-- ========================================================== -->
+<!--                    CONTENT ELEMENTS (text level elements)  -->
+<!-- ========================================================== -->
+ 
+<!--                          MATERIAL NAME
+                              The name or designation (e.g., 303)
+                              of a material or alloy mentioned in
+                              the text or a table such as a 
+                              composition table. The Material Name
+                              may be a tradename.
+-->
+<!ELEMENT material      - -   (#PCDATA)                           >
+ 
+<!--                          TRADE NAME
+-->
+<!ELEMENT tradename     - -   (#PCDATA | %text.level;)*           >
+<!ATTLIST tradename
+            --                Company that owns the tradename   --
+            mat.owner   CDATA                         #IMPLIED    >
+
+
+<!-- ========================================================== -->
+<!--                 5.  FLOATING ELEMENTS (anywhere)           -->
+<!--                        a.  Index entires (in text)         -->
+<!--                        b.  Author's/Reviewer's notes       -->
+<!--                        c.  Footnotes                       -->
+<!--                        d.  Cross references and hyper links-->
+<!-- ========================================================== -->
+
+
+<!ENTITY % ASMINDEX.ENT PUBLIC
+"-//ASM//DTD ASMINDEX.ENT 19960930 Ver 3.0//EN"                   >
+
+ %ASMINDEX.ENT; 
+
+<!-- ========================================================== -->
+<!--                    AUTHOR/REVIEWER NOTES                   -->
+<!--                    (floating anywhere; used for communica- -->
+<!--                    tion; will NOT print in final)          -->
+<!-- ========================================================== -->
+
+<!--                          PAGE.NO element to hold page numbers
+                              which had been in comments for legacy
+                              converssion. This content to exist in
+                              real elements for easier use in system 
+                              metadata. Should be suppressed on
+                              published output                  -->
+<!ELEMENT page.no       - -   (#PCDATA)                           >
+<!--                          Default is page for regular page number  -->
+<!ATTLIST page.no            
+          type                (page|table|fig|index)       "page"      >
+
+<!--                          SOURCE.INFO element to hold descriptive
+                              info such as original format of graphics; 
+                              alert to markup needed. This info formerly
+                              held in comments but converted to real
+                              element for ease of use in system
+                              should be suppressed on published output -->
+<!ELEMENT source.info   - -   (#PCDATA)                            > 
+
+<!--                          AUTHOR QUERY (note to an author)  -->
+<!ELEMENT author.query  - -   (para+)                             >
+<!ATTLIST author.query
+           --                Date the comment was generated     --
+           date         CDATA                        #REQUIRED    >
+
+<!--                          AUTHOR REPLY(reply from an author)-->
+<!ELEMENT author.reply  - -   (para+)                             >
+<!ATTLIST author.reply
+           --                Date the comment was generated     --
+           date         CDATA                        #REQUIRED    >
+
+<!--                          REVIEWER QUERY (note to reviewer) -->
+<!ELEMENT reviewer.query  
+                        - -   (para+)                             >
+<!ATTLIST reviewer.query
+           --                Date the comment was generated     --
+           date         CDATA                        #REQUIRED    >
+
+<!--                          REVIEWER REPLY-reply from reviewer-->
+<!ELEMENT reviewer.reply  
+                        - -   (para+)                             >
+<!ATTLIST reviewer.reply
+           --                Date the comment was generated     --
+           date         CDATA                        #REQUIRED    >
+
+<!-- ========================================================== -->
+<!--                    FOOTNOTES (floating anywhere)           -->
+<!-- ========================================================== -->
+ 
+<!--                          FOOTNOTE                          -->
+<!ELEMENT footnote     - -   (title?,para+) 
+                            -(footnote|image|inline.table|table)  >
+<!ATTLIST footnote           %common.atts;                        >
+
+<!--                          FOOTNOTE REFERENCE                -->
+<!ELEMENT fnref        - -   ((#PCDATA | %emphs;)*)               >
+<!ATTLIST fnref              %link.atts;                          >
+
+<!-- ========================================================== -->
+<!--                  LINKS and CROSS REFERENCES (floating)     -->
+<!-- ========================================================== -->
+ 
+<!--                          HYTIME CLINK (Contextual Link)    -->
+<!ELEMENT   clink       - O   EMPTY                               >
+<!ATTLIST   clink             %link.atts;                         >
+
+<!--                          EXTERNAL CROSS-REFERENCE          -->
+<!ELEMENT   ext.xref    - -   (#PCDATA | %emphs;)*                >
+<!ATTLIST   ext.xref          %ext.link.atts;                     >
+
+<!--                          HYTIME ILINK (Independent Link)   -->
+<!ELEMENT   ilink       - O   EMPTY                               >
+<!ATTLIST   ilink
+            --                Tells HyTime engine type of link  --
+            HyTime      NAME        #FIXED           "ilink"
+            --                Place to which link points        --
+            linkends    NMTOKENS                     #REQUIRED
+            --                HYTime anchor roles               --
+            anchrole    NMTOKENS                     #IMPLIED     
+            --                External Access Traversal Rule    --
+            extra       NMTOKENS                     #IMPLIED     
+            --                Internal Access Traversal Rule    --
+            intra       NMTOKENS                     #IMPLIED     
+            --                Link End Term Information         --
+            endterms    NMTOKENS                     #IMPLIED     
+            --                Traversal of agglink Anchors      --
+            aggtrav     NMTOKENS                     #IMPLIED     >     
+
+<!--                          REFERENCE
+                              (Points to a numbered reference (a
+                              cited publication) that is named in
+                              the Reference List)                     
+-->
+<!ELEMENT   reference   - -   (#PCDATA | %emphs;)*                >
+<!ATTLIST   reference         %link.atts;                         >
+
+<!--                          CROSS-REFERENCE
+                              (References within a document, to
+                              figures, tables, other sections)  -->
+<!ELEMENT   xref        - -   (#PCDATA | %emphs;)*                >
+<!ATTLIST   xref               %link.atts;                       
+            --                Type of Cross-Reference           --
+            xref.type        (div | fig | sect | table | equation |
+                              gloss | other)  #REQUIRED           >
+ 
+<!-- ========================================================== -->
+<!--                 6. ADMINISTRATIVE ELEMENTS                 -->
+<!-- ========================================================== -->
+
+<!--                          ADAPTED OR UPDATED from OTHER 
+                              DOCUMENT (This element names the 
+                              other document)                         
+-->
+<!ELEMENT adapted.from  - -   (#PCDATA)                           >
+
+<!--                         Document Object Identifier for CrossRef.org
+-->
+<!ELEMENT doi  - -   (#PCDATA)                                    >
+
+<!--                         Citation for handbook article to be used
+                              for implementation of DOI or for when part
+                              of article is reused
+-->
+<!ELEMENT cite.as  - -   (#PCDATA | %emphs;)*                     >
+
+<!--                          COPYRIGHT STATEMENT
+                              (Frequently printed as a footnote)  
+-->
+<!ELEMENT copyright     - -   (#PCDATA | %emphs;)*                >
+<!ATTLIST copyright                  
+            --          Printed as a footnote (NOT in text)     --
+            footnote    %yesorno;                     "0"         >
+
+<!--                          CREATION DATE                     
+                              (For NEW articles and books, this
+                              will be the date item was created.
+                              For legacy items, this will be
+                              the last published date)
+-->
+<!ELEMENT create.date   - -   (#PCDATA)                           >
+
+<!--                          PERMISSION NOTE
+                              (A non-printing element listing
+                              permissions from another company or
+                              organization)                     -->
+<!ELEMENT permission    - -   (#PCDATA | %emphs;)*                >
+
+<!--                          FIRST PAGE NUMBER of last printed 
+                              version for system purposes       -->
+<!ELEMENT first.page    - -   (#PCDATA)                           >
+
+<!--                          LAST PAGE NUMBER of last printed 
+                              version for system purposes       -->
+<!ELEMENT last.page     - -   (#PCDATA)                            >
+
+<!--                          REVISION DATE (LATEST REVISION)   
+                              (For NEW articles and books, this
+                              will be the date item was last
+                              revised.  For legacy items, this 
+                              date will be empty [blank])
+-->
+
+ 
+<!ELEMENT revise.date   - -   (#PCDATA)                           >
+
+<!--                          SERIES NAME/NUMBER
+                              (If an article appears in more than 1
+                              volume, this is the series of the
+                              "main home" volume)
+-->
+<!ELEMENT series        - -   (#PCDATA)                           >
+
+<!--                          VOLUME NUMBER (within a series)
+                              (If an article appears in more than 1
+                              volume, this is the "main home" vol)
+-->
+<!ELEMENT vol.no        - -   (#PCDATA)                           >
+
+<!--                          USED IN (OTHER DOCUMENTS) 
+                              (Names another ASM document in which 
+                              this article has been used, adpated)                  
+-->
+<!ELEMENT used.in       - -   (#PCDATA)                           >
+ 
+<!-- ========================================================== -->
+<!--                 ADMINISTRATIVE ELEMENTS: BYLINE            -->
+<!-- ========================================================== -->
+<!--                          DISPLAY BYLINE
+                              This model accommodates verbatim 
+                              output of the text of a byline without
+                              processing, deleting, or adding
+                              text to or between the content of 
+                              the byline elements below. It should
+                              be used in addition to byline element.
+-->
+<!ELEMENT byline.display
+                       - -    (#PCDATA | %emphs)*                 >                           
+
+<!--                          BYLINE (article's byline)
+                              This content model is to be used
+                              for generating Dbs/lists of authors;
+                              it provides a 1 to 1 relationship 
+                              between role/firstnames/surname/affil
+-->
+<!ELEMENT byline        - -   (person+)                           >
+<!ATTLIST byline                  
+            --          Printed as a footnote (NOT in text)     --
+            footnote    %yesorno;                     "0"         >
+
+<!--                          PERSON     
+-->
+<!ELEMENT person        - -   (role?, firstnames, surname,
+                               authtitle?, affil*)                >
+
+<!--      FIRST AND MIDDLE NAME(S) of AUTHOR or DIVISION CHAIR  -->
+<!ELEMENT firstnames    - -   (#PCDATA | %emphs;)*                >
+
+<!--                    LAST NAME of AUTHOR or DIVISION CHAIR   -->
+<!ELEMENT surname       - -   (#PCDATA | %emphs;)*           >
+
+<!--                      TITLE OF AUTHOR or DIV CHAIR          -->
+<!ELEMENT authtitle     - -   (#PCDATA | %emphs;)*                >
+
+<!--                          AFFILIATION of AUTHOR or DIV CHAIR-->
+<!ELEMENT affil         - -   (#PCDATA | %emphs;)*                >
+
+<!--                          ROLE OF author, editor, chairman  -->
+<!ELEMENT role          - -   (#PCDATA | %emphs;)*                >
+        
+<!--                          DIVISION CHAIRMAN (the person 
+                              responsible for a grouping of
+                              articles (a division)     
+-->
+<!--                          DIV.CHAIR DISPLAY BYLINE
+                              This model accommodates verbatim 
+                              output of the text of the div.chair without
+                              processing, deleting, or adding
+                              text to or between the content of 
+                              the div.chair elements below. It should
+                              be used in addition to the div.chair element.
+-->
+<!ELEMENT div.chair.display
+                        - -   (#PCDATA | %emphs;)*               >
+
+
+<!ELEMENT div.chair     - -   (firstnames, surname, authtitle?, affil*)>
+ 
+<!-- ========================================================== -->
+<!--                 ADMINISTRATIVE ELEMENTS: COMMITTEE BYLINE  -->
+<!-- ========================================================== -->
+
+<!--                          COMMITTEE BYLINE
+                              (usually prints a footnote)       -->
+<!ELEMENT committee.byline
+                        - -   (committee.name,byline*)            >
+
+<!--                          COMMITTEE NAME (prints as byline) -->
+<!ELEMENT committee.name
+                        - -   (#PCDATA | break)*                  >
+<!-- ========================================================== -->
+<!--              ADMINISTRATIVE ELEMENTS: PUBLICATION HISTORY  -->
+<!-- ========================================================== -->
+
+<!--                 PUBLICATION HISTORY
+                              (usually prints as a footnote)    -->
+<!ELEMENT publication.history
+                        - -   (#PCDATA | %emphs;)*                >
+
+<!-- ========================================================== -->
+<!--                        ADMINISTRATIVE COUNTING ELEMENTS    -->
+<!--                        (Modeled on MAJOUR  Header)         -->
+<!-- ========================================================== -->
+
+<!--                          FIGURE COUNT (how many figures)   -->
+<!ELEMENT figct         - O   EMPTY                               >
+<!ATTLIST figct                  
+            --          How many figures in the article         --
+            number      NUMBER                     #IMPLIED       >
+
+<!--                          TABLE COUNT (how many tables)     -->
+<!ELEMENT tabct         - O   EMPTY                               >
+<!ATTLIST tabct                  
+            --          How many tables in the article          --
+            number      NUMBER                     #IMPLIED       >
+
+<!--                          TEXT PAGES COUNT (how many pages) -->
+<!ELEMENT textpages.ct  - O   EMPTY                               >
+<!ATTLIST textpages.ct                  
+            --          How many printed pages in the article   --
+            number      NUMBER                     #IMPLIED       >
+
+<!-- ========================================================== -->
+<!--                 7. MISCELLANEOUS STRUCTURAL ELEMENTS       -->
+<!-- ========================================================== -->
+
+<!--                          ABSTRACT                          -->
+<!ELEMENT abstract      - -   (para+)                             >
+ 
+<!--                          TITLE (any level from doc to div) -->
+<!ELEMENT title         - -   (#PCDATA | %text.level; | break)*   >
+
+<!--                          DIV.TITLE (to be used in article
+                              info as metadata)                 -->
+<!ELEMENT div.title     - -   (#PCDATA)                           > 
+ 
+<!--                          TITLE for the TABLE of CONTENTS   -->
+<!ELEMENT title.toc     - -   (#PCDATA | %text.level; | break)*   >
+
+<!--                          TITLE for the ELECTRONIC SEARCHING-->
+<!ELEMENT title.search  - -   (#PCDATA)                           >
+
+<!--                          TITLE for RUNNING HEADS           -->
+<!ELEMENT title.head    - -   (#PCDATA | %text.level;)*           >
+
+
+<!-- ================   END OF ASMBASE ENTITY  ================ -->
+

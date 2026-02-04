@@ -1,0 +1,193 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Living Document Change</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;live-change&gt;</h1>
+         <h1 class="elementname">Living Document Change</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Description of the changes made in this version of a Living Document. Each living
+            document
+            will point back to the previous (or original) version of the document, but will not
+            point to any
+            versions before the previous one. In order to see the complete history of a many-times-revised
+            Living Document, a user would need to link from the current version to its previous,
+            to the
+            previous, and so on. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">When a new version of a Living Document is created all <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a> elements from the previous version are removed, and new <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a> elements are inserted to describe the changes made in
+            this new version. </p>
+         <p class="para">Note: The marketing name for "Living Document" may be something else entirely. </p>
+         <p class="para">Note: Living Documents are changed at the block structural component level. If a table,
+            figure, or scheme is added or removed, the entire object will be removed, not a partial
+            removal such
+            as one row of a table.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT live-change (previous+, change-desc)
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-gqs0.html"><span class="elementname">Link to Previous Version</span></a> <a href="n-gqs0.html"><span class="elementtag">&lt;previous&gt;</span></a>, one or more</li>
+                  <li>
+                     <a href="n-qt30.html"><span class="elementname">Description of Change</span></a> <a href="n-qt30.html"><span class="elementtag">&lt;change-desc&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-7e00.html"><span class="elementtag">&lt;abstract-graphic&gt;</span></a> <a href="n-7e00.html"><span class="elementname">Abstract Graphic</span></a>; <a href="n-yd00.html"><span class="elementtag">&lt;ack&gt;</span></a> <a href="n-yd00.html"><span class="elementname">Acknowledgments</span></a>; <a href="n-ep20.html"><span class="elementtag">&lt;app&gt;</span></a> <a href="n-ep20.html"><span class="elementname">Appendix</span></a>; <a href="n-qdc0.html"><span class="elementtag">&lt;bio&gt;</span></a> <a href="n-qdc0.html"><span class="elementname">Biography</span></a>; <a href="n-3hc0.html"><span class="elementtag">&lt;bio-pic&gt;</span></a> <a href="n-3hc0.html"><span class="elementname">Biography Picture</span></a>; <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a> <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a>; <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a> <a href="n-zf30.html"><span class="elementname">Chart</span></a>; <a href="n-ry30.html"><span class="elementtag">&lt;chem-struct-wrapper&gt;</span></a> <a href="n-ry30.html"><span class="elementname">Chemical Structure Wrapper</span></a>; <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a> <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a>; <a href="n-dqa0.html"><span class="elementtag">&lt;disp-quote&gt;</span></a> <a href="n-dqa0.html"><span class="elementname">Quote, Displayed</span></a>; <a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a>; <a href="n-7ru0.html"><span class="elementtag">&lt;end-notes-group&gt;</span></a> <a href="n-7ru0.html"><span class="elementname">End Notes Group</span></a>; <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a> <a href="n-e8w0.html"><span class="elementname">Figure</span></a>; <a href="n-fyw0.html"><span class="elementtag">&lt;graphic&gt;</span></a> <a href="n-fyw0.html"><span class="elementname">Graphic</span></a>; <a href="n-p7v0.html"><span class="elementtag">&lt;media&gt;</span></a> <a href="n-p7v0.html"><span class="elementname">Media Object</span></a>; <a href="n-qrv0.html"><span class="elementtag">&lt;meta-page-graphic&gt;</span></a> <a href="n-qrv0.html"><span class="elementname">Meta Page Graphic</span></a>; <a href="n-piv0.html"><span class="elementtag">&lt;meta-sec-graphic&gt;</span></a> <a href="n-piv0.html"><span class="elementname">Meta Section Graphic</span></a>; <a href="n-gys0.html"><span class="elementtag">&lt;preformat&gt;</span></a> <a href="n-gys0.html"><span class="elementname">Preformatted Text</span></a>; <a href="n-xdt0.html"><span class="elementtag">&lt;ref&gt;</span></a> <a href="n-xdt0.html"><span class="elementname">Reference Item</span></a>; <a href="n-ait0.html"><span class="elementtag">&lt;ref-list&gt;</span></a> <a href="n-ait0.html"><span class="elementname">Reference List (Bibliographic Reference List)</span></a>; <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a> <a href="n-p670.html"><span class="elementname">Scheme</span></a>; <a href="n-mb70.html"><span class="elementtag">&lt;sec-meta&gt;</span></a> <a href="n-mb70.html"><span class="elementname">Section Metadata</span></a>; <a href="n-fke0.html"><span class="elementtag">&lt;si&gt;</span></a> <a href="n-fke0.html"><span class="elementname">Supporting Information</span></a>; <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a> <a href="n-gnf0.html"><span class="elementname">Table Wrapper</span></a>; <a href="n-mgg0.html"><span class="elementtag">&lt;title-page-graphic&gt;</span></a> <a href="n-mgg0.html"><span class="elementname">Title Page Graphic</span></a>; <a href="n-9dg0.html"><span class="elementtag">&lt;toc-graphic&gt;</span></a> <a href="n-9dg0.html"><span class="elementname">ToC Graphic</span></a>; <a href="n-nzg0.html"><span class="elementtag">&lt;verse-group&gt;</span></a> <a href="n-nzg0.html"><span class="elementname">Verse Form For Poetry</span></a>; <a href="n-4rn0.html"><span class="elementtag">&lt;weo-meta&gt;</span></a> <a href="n-4rn0.html"><span class="elementname">Weo Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;!-- This is a ficticious sample, based on 10.1021/ma010512d, cast as if it 
+were a living document. THIS IS NOT A REAL ACS DOCUMENT! --&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ma&lt;/journal-id&gt;
+&lt;abbrev-journal-title&gt;Macromolecules&lt;/abbrev-journal-title&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;ACS&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/ma010512d&lt;/doi&gt;
+&lt;document-title&gt;Update of "Controlled Radical Polymerization of Methyl 
+Methacrylate Mediated by 4-Methoxypyridine-N-oxide"&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;history&gt;
+&lt;date-group&gt;
+&lt;date date-type="received"&gt;&lt;day&gt;26&lt;/day&gt;&lt;month&gt;3&lt;/month&gt;&lt;year&gt;2001&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Received March 26, 2001&lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;date-group&gt;
+&lt;date date-type="rev-recd"&gt;&lt;day&gt;12&lt;/day&gt;&lt;month&gt;6&lt;/month&gt;&lt;year&gt;2110&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Revised Manuscript Received June 12, 2001&lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;date-group&gt;
+&lt;date&gt;&lt;day&gt;12&lt;/day&gt;&lt;month&gt;7&lt;/month&gt;&lt;year&gt;2001&lt;/year&gt;&lt;/date&gt;
+&lt;display-date&gt;Web Release Date: July 12, 2001 &lt;/display-date&gt;
+&lt;/date-group&gt;
+&lt;/history&gt;
+<strong><span class="focus">&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Revised based on feedback received after publication. Changes include: 
+&lt;list&gt;
+&lt;list-item&gt;&lt;p&gt;Introduction revised to describe reasons for changes&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;Experimental Section revised to describe sources of reagents and ...&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;Results and Discussion section revised ...&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;Acknowledgements added to recognize ....&lt;/p&gt;&lt;/list-item&gt;
+&lt;list-item&gt;&lt;p&gt;Additional References section added&lt;/p&gt;&lt;/list-item&gt;
+&lt;/list&gt;
+&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;</span></strong>
+&lt;/document-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1"&gt;
+&lt;head&gt;Inroduction&lt;/head&gt;
+&lt;sec-meta&gt;
+<strong><span class="focus">&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec1"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Revised introduction to describe reason for updated article.&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;</span></strong>
+&lt;/sec-meta&gt;
+&lt;p&gt;In previous paper,&lt;bibref rid="refb-1"/&gt; oral presentations, and 
+patent,&lt;bibref rid="refb-2"/&gt; 4-methoxypyridine-N-oxide (4-MPNO) 
+was shown ...&lt;/p&gt;
+&lt;/sec&gt;
+&lt;sec id="sec2"&gt;
+&lt;head&gt;Experimental Section&lt;/head&gt;
+&lt;sec-meta&gt;
+<strong><span class="focus">&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec2"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Modified approach described ...&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;</span></strong>
+&lt;/sec-meta&gt;
+&lt;sec id="sec2.1"&gt;&lt;label&gt;a. &lt;/label&gt;
+&lt;head&gt;Materials.&lt;/head&gt;
+&lt;sec-meta&gt;
+<strong><span class="focus">&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec2.1"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Material preparation modified&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;</span></strong>
+&lt;/sec-meta&gt;
+&lt;p&gt; 4-Methoxypyridine-N-oxide (4-MPNO) was purchased from ...&lt;/p&gt;
+&lt;/sec&gt;
+&lt;sec id="sec2.2"&gt;&lt;label&gt;b. &lt;/label&gt;
+&lt;head&gt;Polymerization. &lt;/head&gt;
+&lt;sec-meta&gt;
+<strong><span class="focus">&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec2.2"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Methodology clarified&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;</span></strong>
+&lt;/sec-meta&gt;
+&lt;p&gt;0.022 g of FeSO&lt;sub&gt;4&lt;/sub&gt; (0.08 mmol) and 0.0119 g of 4-MPNO (0.08 mmol) 
+were added to ...&lt;/p&gt;
+&lt;/sec&gt;
+&lt;/sec&gt;
+&lt;sec id="sec3"&gt;
+&lt;head&gt;Conclusions&lt;/head&gt;
+&lt;sec-meta&gt;
+<strong><span class="focus">&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j" prev-loc="sec8"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Conclusions revised based on new methodology&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;</span></strong>
+&lt;/sec-meta&gt;
+&lt;p&gt;It is now clear that only sodium nitrite and not ...&lt;/p&gt;
+&lt;/sec&gt;
+&lt;/body&gt;
+&lt;back&gt;
+&lt;ref-list&gt;
+&lt;title&gt;Additional References&lt;/title&gt;
+<strong><span class="focus">&lt;live-change&gt;
+&lt;previous prev-doi="10.1021/ma980598j"/&gt;
+&lt;change-desc&gt;&lt;p&gt;Additional Reflist, to hold added citations&lt;/p&gt;&lt;/change-desc&gt;
+&lt;/live-change&gt;</span></strong>
+&lt;ref id="refb-1"&gt;
+&lt;acs-no-titles&gt;...&lt;/acs-no-titles&gt;
+&lt;/ref&gt;
+&lt;ref id="refb-2"&gt;&lt;acs-no-titles&gt;...&lt;/acs-no-titles&gt;
+&lt;/ref&gt;
+&lt;/ref-list&gt;&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

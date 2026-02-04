@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Recognize Common Functions </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Recognize Common FunctionsImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('7756');expand('7778');highlight('8402')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="459.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9333.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('7756');expand('7778');highlight('8402')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Recognize Common Functions</h3>
+<p class="bodytext">Within the General Editing Preferences dialog, you may customize the way MathFlow Editor groups successive characters into MathML elements. Character placement within MathML &quot;token&quot; elements affects several things. Most obviously, it affects how characters are typeset. By default, tokens containing single alphabetic characters are assumed to be variables, typeset in italics. Tokens containing multiple alphabetic characters are assumed to be function names, and are typeset in an upright font. Similarly, digits are normally typeset in an upright font. Finally, symbol characters require special handling, including special spacing considerations.</p>
+<p class="bodytext">The MathFlow Editor can generally detect numeric and symbol characters, thereby automatically tagging them appropriately. However, alphabetic characters are more ambiguous. When a user types &quot;s&quot;, &quot;i&quot;, &quot;n&quot;, is that the sine function, or three variables being multiplied together? The MathFlow &quot;Recognize Common Functions&quot; preference gives users a choice between two basic models for dealing with this issue.</p>
+<p class="bodytext">When recognition of common functions is enabled, MathFlow Editor scans successive runs of characters, and compares them to a list of common functions. When a match is detected, the MathFlow Editor groups those characters together in a single token element, and adds an invisible semantic hint character (following the token) to indicate function application. If no match is detected, each typed character is assumed to be a variable, and is placed in a token element by itself. In most situations, users find this editing model more convenient. For mathematics up to college level, it generally produces high-quality, semantically-meaningful MathML. </p>
+<p class="bodytext">When function recognition is not enabled, the user must manually divide alphabetic characters into tokens. Alphabetic characters entered in adjacent positions are always added to a single token element. To break the token element apart, the user must enter a non-alphabetic character. Note that in this mode, it is necessary to enter an Invisible Times semantic hint character between two variables (e.g. &quot;xy&quot;), since they would otherwise be grouped together and typeset in an upright font. Consequently, when recognition of common functions is not enabled, it is best to set the spacebar to insert the Invisible Times character. See <a id="h4581" class="jumptemplate" title="Customizing Editing Behavior" href="459.htm" target="_self">Customizing Editing Behavior</a> for more information.</p>
+<p class="bodytext">By clicking the Customize button next to the Recognize Common Functions checkbox in the General Preferences dialog, users may define their own functions to be recognized by the application. When a set of characters is entered into the &quot;New function:&quot; box and &quot;Add&quot; is selected, the editor will recognize those individual characters as a function. You may also remove previously defined functions by selecting them and clicking the &quot;Remove&quot; button.</p>
+<p class="bodytext"><img src="8401.gif" alt="Recognize Common Functions" height="290" width="291" vspace="0" hspace="0" align="bottom" border="0"></p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="459.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="9333.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('7756');expand('7778');highlight('8402')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

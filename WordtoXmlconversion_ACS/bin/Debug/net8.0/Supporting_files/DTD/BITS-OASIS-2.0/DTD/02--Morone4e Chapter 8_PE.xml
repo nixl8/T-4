@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE book PUBLIC "-//NLM//DTD BITS Book Interchange DTD with OASIS and XHTML Tables v2.0 20151225//EN" "BITS-book-oasis2.dtd">
+<book xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink">
+<collection-meta collection-type="collection">
+<title-group>
+<title>Oxford Scholarship Online</title>
+</title-group>
+</collection-meta>
+<book-meta>
+<book-id book-id-type="doi">10.1093/9780198786399.001.0001</book-id>
+<book-id book-id-type="publisher-id">9780198786399</book-id>
+<subj-group subj-group-type="book-subject">
+<subject>Physics/phyhist/History of Physics</subject>
+</subj-group>
+<book-title-group>
+<book-title>American Popular Music</book-title>
+<subtitle>From Minstrelsy to MP3</subtitle>
+<alt-title alt-title-type="short-name">isbn-9780198786399</alt-title>
+</book-title-group>
+<contrib-group>
+<contrib contrib-type="author">
+<name>
+<surname>Starr</surname>
+<given-names>Larry</given-names>
+</name>
+<xref ref-type="aff" rid="oso-9780198786399-book-aff-1" />
+</contrib>
+<contrib contrib-type="author">
+<name>
+<surname>Waterman</surname>
+<given-names>Christopher</given-names>
+</name>
+<xref ref-type="aff" rid="oso-9780198786399-book-aff-2" />
+</contrib>
+<aff id="oso-9780198786399-book-aff-1">University of Washington</aff>
+<aff id="oso-9780198786399-book-aff-2">University of California, Los Angeles</aff>
+</contrib-group>
+</book-meta>
+<book-body>
+<book-part id="oso-9780198786399-book-part-6" book-part-type="chapter">
+<book-part-meta>
+<book-part-id book-part-id-type="doi">10.1093/9780198786399.003.0002</book-part-id>
+<title-group id="oso-9780198786399-book-part-6-titlegroup-1"><label>8</label><title>Political Participation</title></title-group>
+<self-uri xlink:href="9780198786399-book-part-6.pdf" />
+</book-part-meta>
+<body>
+<disp-quote content-type="Chapter_Overview">
+<title>In this chapter you will:</title>
+<p><list list-type="simple">
+<list-item><p>Explore the longstanding paradox of America exhibiting strong <italic>and</italic> weak political participation.</p></list-item>
+<list-item><p>Learn the three types of participation: traditional politics, direct action, and civic engagement.</p></list-item>
+<list-item><p>Examine why people participate.</p></list-item>
+<list-item><p>Identify the benefits and drawbacks of an emerging &#x201C;clickocracy,&#x201D; as political engagement moves online.</p></list-item>
+<list-item><p>Consider whether there can be too much popular participation in a democracy.</p></list-item></list></p>
+</disp-quote>
+<fig id="oso-9780198786399-book-part-6-fig-11" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-7.gif" position="float"/>
+</fig>
+<p content-type="lead-paragraph">A FLORIDA CAR SALESMAN named Gene Huber, who salutes a cardboard cutout of President Trump every morning, was invited onstage by the President during an appearance in Melbourne, Florida. Not previously active in politics, Huber eventually quit his job to attend Trump rallies and otherwise support the president full-time. Both during and after Trump&#x2019;s 2016 campaign, millions of Americans from every walk of life have attended these rallies, drawn by Trump&#x2019;s call to &#x201C;make America great again.&#x201D;</p>
+<p>Even as Huber was helping to inspire the Trump faithful, appearing at presidential events from Phoenix, Arizona, to Raleigh, N.C., opposing voices were also drawn into civic action. From women marching by the millions across the U.S. the day after Trump&#x2019;s inauguration in 2017 to pro-&#x2018;Dreamers&#x2019; DACA support rallies, political engagement surged among many other traditional non-participants. Voter registration, subscriptions to mainstream media outlets, public demonstrations: all have continued to rise since Inauguration Day.<xref rid="oso-9780198786399-book-part-6-fn-1" ref-type="fn"><sup>1</sup></xref></p>
+<p>Those drawn into political participation by the Trump presidency took to newer forms of engagement as well&#x2014;sometimes crossing the line into aggression. Trump supporters regularly &#x201C;troll&#x201D;&#x2014;flood online accounts with nasty messages&#x2014;political and cultural figures whom the president singles out for criticism, often on Twitter. At a Congressional baseball game, a former campaign volunteer for Democratic presidential hopeful Bernie Sanders opened fire on Republicans, wounding five.<xref rid="oso-9780198786399-book-part-6-fn-2" ref-type="fn"><sup>2</sup></xref> Meanwhile, the number of Twitter followers of the violent antifascist movement Antifa skyrocketed&#x2014;even as that group hurled Molotov cocktails and stoned police in Berkeley, California.<xref rid="oso-9780198786399-book-part-6-fn-3" ref-type="fn"><sup>3</sup></xref></p>
+<p>Others, however, remained civil. During President Trump&#x2019;s State of the Union address, actress Alyssa Milano issued a call for &#x201C;digital counterprogramming,&#x201D; expressly rejecting violent protest. Across the U.S., a &#x201C;Civil Conversations Project&#x201D; is one of many efforts to bring together those of different viewpoints to <italic>enhance</italic> political participation during a polarized time.</p>
+<fig id="oso-9780198786399-book-part-6-fig-12" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-8.gif" position="float"/>
+</fig>
+<p><italic>Who are we?</italic> Heirs of the revolutionary Americans who took to the streets and town centers to throw off the British yoke? A nation where every generation finds new ways to participate, sometimes violently? A country where thousands show up to political rallies to cheer long-shot candidates? A democratic nation where most people do not even bother to vote? We are all of these.</p>
+<p>Participation in public life is always changing. The millennial generation, like many before them, have found new ways to participate that revolve around social media&#x2014;called &#x201C;<bold>clicktivism</bold>&#x201D;<xref rid="oso-9780198786399-book-part-6-fn-4" ref-type="fn"><sup>4</sup></xref> or #politics, and it takes many forms. Perhaps your friends dumped ice water on their heads and challenged people in their network to do likewise or pay up for a good cause? That, too, is a form of public participation.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-1" position="float" content-type="FT1">
+<caption><title>Clicktivism:</title></caption>
+<p>Democratic engagement in an online age: point your mouse or scan a QR code, click, and you have donated funds, &#x201C;liked&#x201D; a candidate, or (in some states) even cast your vote.</p></boxed-text>
+<boxed-text id="oso-9780198786399-book-part-6-box-2" position="float" content-type="FT6"><caption><title>BY THE NUMBERS</title></caption>
+<sec id="oso-9780198786399-book-part-6-sec-1" disp-level="level1">
+<title>Political Participation</title>
+<p>Percentage turnout of voting-age population, U.S. presidential election, 1940: <bold>63</bold></p>
+<p>Percentage turnout of voting-age population, U.S. presidential election, 1980: <bold>58</bold></p>
+<p>Percentage turnout of voting-age population, U.S. presidential election, 2016: <bold>56</bold></p>
+<p>Estimated number of political-themed blogs, 2001: <bold>500</bold><xref rid="oso-9780198786399-book-part-6-fn-5" ref-type="fn"><sup>5</sup></xref></p>
+<p>Estimated number of political-themed blogs, 2018: <bold>more than 100,000</bold><xref rid="oso-9780198786399-book-part-6-fn-6" ref-type="fn"><sup>6</sup></xref></p>
+<p>Percentage of American millennials (aged 17-35) expressing trust in U.S. government, 2018: <bold>20</bold><xref rid="oso-9780198786399-book-part-6-fn-7" ref-type="fn"><sup>7</sup></xref></p>
+<p>Percentage of Americans under 30 expressing trust in U.S. government, 1961: <bold>81</bold></p>
+<p>Proportion of U.S. college students who report volunteering for public service, including informal volunteering like helping neighbors, 2015: <bold>82</bold><xref rid="oso-9780198786399-book-part-6-fn-8" ref-type="fn"><sup>8</sup></xref></p>
+<p>Proportion of baby boomers (aged fifty to sixty-eight, roughly) who report volunteering when they were of college age: <bold>44</bold></p>
+<p>Percentage of Americans under 30 who consider themselves to be politically engaged or politically active, 2018: <bold>29</bold><xref rid="oso-9780198786399-book-part-6-fn-9" ref-type="fn"><sup>9</sup></xref></p>
+<p>Percentage donated to U.S. election campaigns by the top 0.5 percent (one half of one percent, by income), 2015&#x2013;2016: <bold>70.3</bold><xref rid="oso-9780198786399-book-part-6-fn-10" ref-type="fn"><sup>10</sup></xref></p>
+<p><bold>{BTN Question:</bold> How is the way Americans participate politically&#x2014;through social media, for example&#x2014;changing?]</p>
+</sec>
+</boxed-text>
+<sec id="oso-9780198786399-book-part-6-sec-2" disp-level="level1">
+<title>How We Participate</title>
+<p content-type="lead-paragraph">Political participation in the United States arises from a paradox. In some ways, Americans are highly engaged in politics, while in other ways Americans are downright apathetic. In this chapter, we will explore the many pathways to participation in the political system. Some stretch back over two hundred years. Others are just now emerging on the political scene. Pathways to participation break into three broad categories: traditional participation, civic volunteerism, and direct action.</p>
+<sec id="oso-9780198786399-book-part-6-sec-3" disp-level="level2">
+<title>Traditional Participation</title>
+<p content-type="lead-paragraph">The 2020 election campaign has already begun to fire up millions of people. Will Donald Trump run for&#x2014;and win&#x2014;a second term? Will a Republican challenge him in the primary election? Can former Vice President Joe Biden capture the Democratic nomination, or will a member of the rising generation take the helm? Many of these candidates&#x2019; supporters engage in traditional politics. <bold>Traditional participation</bold> means getting involved in politics through formal government channels&#x2014;organized by federal and state constitutions and developed over time. Voting, working for a candidate, signing petitions, or writing letters to the newspaper are all ways of becoming active (see <xref rid="oso-9780198786399-book-part-6-tab-1" ref-type="table">Table 8.1</xref>).</p>
+<table-wrap id="oso-9780198786399-book-part-6-tab-1" orientation="portrait" position="float">
+<label>Table 8.1</label>
+<caption>
+<p>Rates of Traditional Political Participation</p>
+</caption>
+<table frame="box" rules="all">
+<tbody>
+<tr>
+<td align="left" valign="top">22% of Americans have attended a political meeting on local, town, or school affairs.</td>
+<td align="left" valign="top">13% have been an active member of a group that tries to influence the public or government.</td>
+<td align="left" valign="top">10% have attended a political rally or speech.</td>
+<td align="left" valign="top">7% have worked or volunteered for a political party or candidate.</td>
+<td align="left" valign="top">7% called into a live radio or TV show to express an opinion about a political or social issue.</td>
+<td align="left" valign="top">1.7% have donated to political campaigns.</td>
+<td align="left" valign="top">0.03% have donated &#x0024;200 to political campaigns.</td>
+</tr>
+</tbody>
+</table>
+<attrib>Source: Pew Research Center</attrib>
+</table-wrap>
+<boxed-text id="oso-9780198786399-book-part-6-box-3" position="float" content-type="FT1">
+<caption><title>Traditional participation:</title></caption>
+<p>Engaging in political activities through the formal channels of government and society.</p></boxed-text>
+<p content-type="lead-paragraph"><bold>Voting.</bold> Voting is the foundational political participatory act in any democracy. Yet over 150 million eligible Americans did not turn out at the polls in 2018&#x2019;s midterm elections. If you have voted, you know the basic drill. First, register to vote. Some states make it much easier than others: Seventeen states and the District of Columbia permit registration and voting on the same day. Oregon became the first state to automatically register voters.</p>
+<p>Second, cast your vote. Only a few years ago, this meant arriving on Election Day at your assigned polling place. But today, thirty-seven states now permit early voting&#x2014;and more than a third of the ballots are cast before Election Day. Washington and Oregon conduct elections by mail. If you do vote on Election Day, bear in mind that some states limit voting facilities&#x2014;creating long lines, which will discourage some voters. In November 2018, voters waited over three hours in XXX XXXX [<italic>add updated 2018 examples</italic>] XXXX XXXXX XXX XXXX XXXXXX XXXXXXXXX X XXX XXXXXXX X XXXX X XXXXXXXXX XXXX x XXXXXXXXXX XXXX XXXXXXXX XXXXXX XXXX XXXXXX. (Recall from Chapter 3 that the Constitution leaves most election details up to the states.)</p>
+<p>Once you get to the head of the line, you may encounter polling workers. They are usually unpaid volunteers&#x2014;another form of political participation. They will direct you to a voting booth, often adorned with distinctive blue curtains. Inside, you find one of many different voting mechanisms. Some jurisdictions use touch screens; some states use voting machines with levers; and in others you mark paper ballots much as the first U.S. voters did in 1789 (although there were no curtains back then&#x2014;everyone voted in public). In 2016, an allegedly Russian-sponsored hacking of Democratic Party servers led to Congressional hearings and federal investigations about electronic voting machines being tampered with, and even calls for a return to paper balloting.</p>
+<fig id="oso-9780198786399-book-part-6-fig-13" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-9.gif" position="float"/>
+</fig>
+<p>If many different offices are listed on the ballot, perhaps along with an issue referendum or two (which we discuss later in this book), it might take you several minutes to work your way down the ballot and make all your choices. In local elections featuring just a handful of races, you may finish voting in thirty seconds or so.</p>
+<p><bold>Electoral Activities.</bold> Voting is an important but limited form of political participation. Beyond voting, Americans engage in other <bold>electoral activities</bold>. They volunteer to get out the vote for favorite candidates. They go to meetings and rallies. They post signs on their lawns and bumper stickers on their cars. They donate money.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-4" position="float" content-type="FT1">
+<caption><title>Electoral activities:</title></caption>
+<p>Public engagement in the form of voting, running for office, volunteering in a campaign, or otherwise participating in elections.</p></boxed-text>
+<p content-type="lead-paragraph"><bold>Political Voice.</bold> Engaging politically continues after the election is over. According to Pew Research, one in five Americans contacts a government official in the course of a typical year. They get in touch about potholes, immigration policy, nuclear-weapons agreements with Iran, or the school lunch menu. Obviously, the key is finding the right official: Do not call the White House about potholes or the mayor&#x2019;s office about an international trade deal. To the surprise of many people, legislators&#x2014;and especially members of Congress&#x2014;devote considerable time to constituent inquiries.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-5" position="float" content-type="FT1">
+<caption><title>Political voice:</title></caption>
+<p>Exercising one&#x2019;s public rights, often through speaking out in protest or in favor of some policy change.</p></boxed-text>
+<p content-type="lead-paragraph">If Americans turn out less, they are quick to express political opinions. On average, Americans exercise their <bold>political voice</bold> more often and more openly than citizens of many other countries. Teachers and students walk out of high-school classes to advocate for higher teacher pay; small business owners contribute campaign funds to politicians challenging Obamacare. In addition, Americans, particularly millennials, express their voice through the market. Advocates on the left have avoided companies who exploit workers or spoil the environment; conservative activists similarly have boycotted companies that end sales of semi-automatic rifles, such as Dick&#x2019;s Sporting Goods.</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-4" disp-level="level2">
+<title>Civic Voluntarism</title>
+<p content-type="lead-paragraph">Not all participation runs through politics. Many Americans&#x2014;young, middle-aged, and seniors alike&#x2014;volunteer for causes or donate money for local charities. These are forms of <bold>civic voluntarism</bold>, working together to address problems through society.</p>
+<p>Civic voluntarism has a long pedigree. When the French visitor Alexis de Tocqueville, who we met earlier in this book, traveled through the United States in 1831&#x2013;1832, he was struck by Americans&#x2019; propensity to get involved. In <italic>Democracy in America</italic>, Tocqueville repeatedly remarked on the way Americans join together to build roads, schools, and hospitals; in France, he noted, such projects would require elaborate layers of government approval&#x2014;and in England, would need the patronage of a lord.<xref rid="oso-9780198786399-book-part-6-fn-11" ref-type="fn"><sup>11</sup></xref></p>
+<fig id="oso-9780198786399-book-part-6-fig-14" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-10.gif" position="float"/>
+<graphic xlink:href="oso-9780198786399-graphic-11.gif" position="float"/>
+</fig>
+<boxed-text id="oso-9780198786399-book-part-6-box-6" position="float" content-type="FT1">
+<caption><title>Civic voluntarism:</title></caption>
+<p>Citizen participation in public life without government incentives or coercion (speaking at a town meeting vs. paying taxes, for example).</p></boxed-text>
+<p content-type="lead-paragraph">Americans still volunteer for causes at higher rates than citizens of other democratic countries. And the millennial generation&#x2014;again, adults between late teens and early thirties&#x2014;is the most active in modern U.S. history when it comes to volunteering their time for worthy causes. Over the past decade, the proportion of teenagers who volunteer has more than doubled. R&#x00E9;sum&#x00E9; padding for career advancement? Recent studies say no, or at least not exclusively. <xref rid="oso-9780198786399-book-part-6-fig-1" ref-type="figure">Figure 8.1</xref> shows the major reasons millennials get involved.</p>
+<p>Voluntary engagement comes in many forms. People serve in a food bank, teach English as a second language, join a volunteer fire department, or help raise money for high school basketball uniforms. Many Americans respond to crowd funding requests on sites like Kickstarter, GoFundMe, and others.</p>
+<p>Volunteers may not see their work as political, and indeed, getting involved is often related to a hobby or enthusiasm rather than public spirit. Whatever the motivation, voluntary activity tends to draw people into the common sphere. And once there, the payoff is clear. If you volunteer, you are more likely to vote, pay attention to political affairs, and otherwise engage in public life. As we saw in Chapter 1, successful democracies require a vibrant civic spirit.</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-5" disp-level="level2">
+<title>Direct Action</title>
+<p content-type="lead-paragraph">When people feel that the traditional forms of participation are not working, they sometimes seek change outside of normal channels and take direct action. This is the world of demonstrations, marches, armed standoffs, and riots.</p>
+<p>Protest politics can invoke the highest American aspirations. Or they can reflect nativism, prejudice, and unbridled anger. The goal is generally to call attention to a cause and to foster a movement around it. Of course, direct action can blur into electoral politics. Protests can foster political movements that then penetrate national institutions. The #MeToo movement against sexism and gender inequity arose in part from the women&#x2019;s marches noted at the start of this chapter. A record number of women candidates in the 2018 midterm elections represents an institutional change growing out of protest.<xref rid="oso-9780198786399-book-part-6-fn-12" ref-type="fn"><sup>12</sup></xref></p>
+<fig id="oso-9780198786399-book-part-6-fig-1" position="float" fig-type="figure">
+<label>Figure 8.1</label>
+<caption><p>Americans aged 15 to 25: Reasons for volunteering. (Brookings Institution).</p></caption>
+<graphic xlink:href="oso-9780198786399-graphic-12.gif" position="float"/>
+</fig>
+<boxed-text id="oso-9780198786399-book-part-6-box-7" position="float" content-type="FT7"><caption><title>What Do You Think?</title></caption>
+<sec id="oso-9780198786399-book-part-6-sec-6" disp-level="level1">
+<title>Would You Have Protested?</title>
+<p content-type="lead-paragraph">Go back to the Civil Rights protests pictured on pages XXX&#x2014;young people at a sit-in are humiliated, those on a Freedom Bus beaten and almost burned alive. College students carried out the sit-ins and Freedom Rides. A question for you&#x2014;one we often ask ourselves: <bold>If you were in college between 1960 and 1962, would you have joined in?</bold> It would have taken conviction, courage, and (for most students) a willingness to ignore parents horrified by the risks.</p>
+<p>What would you have done? Explain why. Now consider the protests taking place on campuses today. How are they similar? How are they different? Have you considered taking part yourself? Explain why.</p>
+</sec>
+</boxed-text>
+<p content-type="lead-paragraph">Occasionally, direct action goes further and violates the law&#x2014;sometimes through proud acts of <bold>civil disobedience</bold>. Protesting slavery in 1849, Henry David Thoreau urged his countrymen: &#x201C;if [the law] requires you to be the agent of injustice to another, then, I say break the law. Let your life be a counter friction to stop the machine.&#x201D; Martin Luther King picked up this theme in his eloquent letter from a Birmingham jail, where he explained to white liberals why black Americans would break unjust laws rather than waiting quietly for reform.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-8" position="float" content-type="FT1">
+<caption><title>Direct action:</title></caption>
+<p>Participating outside of normal political and social channels through civil disobedience, demonstrations, and even riots.</p></boxed-text>
+<p content-type="lead-paragraph"><bold>Civil Disobedience.</bold> Protesting laws one considers unjust by refusing to obey them&#x2014;and accepting the punishment.</p>
+<p>The line between traditional participation and direct action can blur. Recall that the First Amendment guarantees the right to assemble&#x2014;although local authorities normally require a permit before people can march in the street. We label all marches and demonstrations direct action&#x2014;whether the protesters have a permit (making their assembly legal) or not (making it civil disobedience).</p>
+<p>Direct action is not always part of the proud democratic legacy. Violent protests in Seattle cost an estimated &#x0024;20 million&#x2014;and put antiglobalization on the political agenda. Alt-right activists in Charlottesville claimed they were defending southern heritage when they clashed with counterprotesters in 2017 and again in 2018. Were they taking political action? Recklessly destroying property and endangering lives? Or both?</p>
+<p>Finally, direct action also includes a dark legacy of violence and injustice. Recall how the entire system of Jim Crow was kept in place by a tradition of lynching&#x2014;a form of American terrorism.</p>
+<p>More commonly, great American rallies mark high points in our political history. Environmental activism offers a classic example. After millions of Americans gathered to promote cleaner air and water at the first Earth Day in April 1970, Congress passed major clean air legislation within a month, and a Clean Water Act soon after that. A series of &#x201C;Rally For Life&#x201D; marches in the 1980s-90s, including a National Mall event attracting more than 700,000, helped advance the anti-abortion cause in Congress and many state legislatures. That kind of political voice is the lifeblood of American democracy.</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-7" disp-level="level1"><title>An Underlying Question</title>
+<p content-type="lead-paragraph">Recall one fact from the last chapter: Public opinion surveys repeatedly show that most Americans do not know much about politics. This chapter extends that finding by showing how <bold>voter turnout</bold> rates are comparatively low in the United States: under 60 percent of the voting-age population in presidential elections and just 35-40 percent in congressional midterm elections. During the high-stakes presidential and midterm elections of 2016 and 2018, turnout was respectively 56 percent and N percent.</p>
+<p>Compare to Belgium or Sweden, for example, where turnout is regularly in the high 80-percent range, or South Korea and Israel, which are both in the high 70s. Low American voting rates are puzzling, especially when they are coupled with relatively high levels of direct action. Perhaps the level of citizen participation reflects the rules that govern the system; perhaps low turnout is less a result of individual motivation and more the result of electoral institutions (that second &#x201C;I&#x201D; from Chapter 1). After all, rules can make it easier or more difficult for citizens to participate.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-9" position="float" content-type="FT1">
+<caption><title>Voter turnout:</title></caption>
+<p>A measure of what proportion of eligible voters actually cast a legitimate ballot in a given election.</p></boxed-text>
+<p content-type="lead-paragraph">In the past some states actively restricted the vote, often to keep African Americans away from power. For example, Mississippi had very high barriers to voting; in 1938, the two million citizens of the state (49% of them black) cast a total of only 35,439 votes for all five seats in Congress.<xref rid="oso-9780198786399-book-part-6-fn-13" ref-type="fn"><sup>13</sup></xref> Limits in that era, like poll taxes and literacy tests (more on those below), no longer exist. But critics still ask: Do government officials <italic>want</italic> the public involved in their work? High participation rates make a democracy more robust&#x2014;but they also slow things down and raise controversy. Of course, erecting barriers to traditional participation always invites the larger disruption of direct action.</p>
+<p>Throughout the chapter we return to this question: Is the American system a miracle of mass participation? Or one designed to limit citizen access? Or, in the spirit of American federalism, is it a state-by-state patchwork of both?</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-10" position="float" content-type="FT8"><caption><title>THE BOTTOM LINE</title></caption>
+<p><list list-type="simple">
+<list-item><label>&#x00BB; &#x00BB;</label><p>Traditional participation involves engaging politics through formal government channels. Voting is the most familiar form of traditional political participation.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>Americans participate in politics year round. One in five contacts a public official in the course of a year.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>Civic voluntarism is a form of engagement with public life that operates outside of government&#x2014;but enhances democracy.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>Direct action seeks immediate and sweeping change. It has a long legacy in the United States that goes back to the founding and includes some of the nation&#x2019;s great reform movements.</p></list-item></list></p></boxed-text>
+</sec>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-8" disp-level="level1"><title>Why People Get Involved</title>
+<p content-type="lead-paragraph">Political scientists pay particular attention to who gets involved, how much, and why. Americans participate with extraordinary vigor in many aspects of public life. Nearly half of American adults are likely to volunteer time to an organization, and 73 percent are likely to help a stranger. By comparison, adults in other countries volunteer at an average 20 percent rate&#x2014;just 5 percent in China, for example. And only 44 percent in other countries are inclined to help strangers, with just 25 percent of Japanese or 31 percent of Czechs likely to do so.<xref rid="oso-9780198786399-book-part-6-fn-14" ref-type="fn"><sup>14</sup></xref> Yet whether we are voting, volunteering, or expressing our political voice, some Americans feel more inspired to participate than others. What explains this higher likelihood of engagement in political activity?</p>
+<p>Five main factors spur individuals to participate: Their personal background&#x2014;especially age, wealth, and education; the influence of <italic>family members</italic> or close friends; the civic engagement and mutual trust that surrounds them&#x2014;what social scientists term <bold>social capital</bold>; <italic>mobilization efforts</italic> by advocacy groups, political parties, and occasionally individual leaders; and&#x2014;perhaps most surprising&#x2014;<italic>receiving benefits</italic> from government. Let us look at each in turn.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-11" position="float" content-type="FT1">
+<caption><title>Social capital:</title></caption>
+<p>Relations between people that build closer ties of trust and civic engagement, yielding productive benefits for the larger society.</p></boxed-text>
+<sec id="oso-9780198786399-book-part-6-sec-9" disp-level="level2"><title>Background: Age, Wealth, and Education</title>
+<p content-type="lead-paragraph"><bold>Age.</bold> Age is a strong predictor of political engagement: older people vote more often. <xref rid="oso-9780198786399-book-part-6-fig-2" ref-type="figure">Figure 8.2</xref> displays voting rates for different American generations. Notice that <italic>young</italic> adults vote less, in election after election. At the same time, some evidence suggests younger voters are more likely to try and influence politics through direct action, are far more likely to engage politically online (&#x201C;clicktivism&#x201D;), and practice greater political expression than did young Americans in recent decades (see <xref rid="oso-9780198786399-book-part-6-fig-2" ref-type="figure">Figure 8.2</xref>).</p>
+<fig id="oso-9780198786399-book-part-6-fig-2" position="float" fig-type="figure">
+<label>Figure 8.2</label>
+<caption>
+<p>Voter turnout in Congressional elections, by age. (U.S. Census Bureau, Current Population Survey)]</p></caption>
+<graphic xlink:href="oso-9780198786399-graphic-13.gif" position="float"/>
+</fig>
+<p><bold>Wealth.</bold> Income is another strong predictor of political participation. Top earners tend to be much more engaged in politics than those farther down the income ladder&#x2014;and the higher the income, the more likely individuals are to get involved. Just 15,810 people&#x2014;around 0.006% of the U.S. adult population&#x2014;contributed over half of total funds raised in the 2016 campaign.<xref rid="oso-9780198786399-book-part-6-fn-15" ref-type="fn"><sup>15</sup></xref></p>
+<p>Americans&#x2019; behavior has run in cycles: Sometimes, the political system permits (and even facilitates) vast differences in wealth&#x2014;what Mark Twain called a gilded age. National resources flow to those at the top. At other times, a backlash develops against growing inequality. In these egalitarian eras, national and state policies limit the accumulation of outsize wealth. However, in every era, wealthy people have more access to political leaders and more influence over politics.</p>
+<p><bold>Education.</bold> Education also predicts political involvement&#x2014;and education closely tracks income. As <xref rid="oso-9780198786399-book-part-6-fig-3" ref-type="figure">Figure 8.3</xref> shows, the more education, the higher the voting levels. Less than 30 percent of people who did not finish high school normally vote in presidential elections, whereas citizens with a college degree are more than twice as likely to vote. Voters with less education, however, played a critical role in 2016 due to their strong support of Donald Trump.</p>
+<fig id="oso-9780198786399-book-part-6-fig-3" position="float" fig-type="figure">
+<label>Figure 8.3</label>
+<caption><p>Percentage involvement in civic activities by education, income, and age.</p></caption>
+<graphic xlink:href="oso-9780198786399-graphic-14.gif" position="float"/>
+<attrib>(Pew Research Center)] <italic>&#x002A;We will update; Pew usually publishes new survey in summer</italic>.</attrib>
+<attrib specific-use="note"><italic>Note: &#x201C;LT HS&#x201D; indicates the population with less than a high school education.</italic></attrib>
+</fig>
+<p content-type="lead-paragraph">People with a college degree are typically more politically involved in other ways than those who did not finish high school. Because many civic acts require advanced social, managerial, and bureaucratic abilities, they tend to correlate with higher levels of education.</p>
+<p><bold>Race.</bold> If we were writing this book fifteen years ago, we would have had to add another major reason for lower turnout: race. Traditionally, African Americans voted in lower numbers than white Americans. Gradually, however, the gap began to close, and in 2012, for the first time in U.S. history, blacks voted at a slightly higher rate than whites. A significant contributor to that change was Barack Obama&#x2019;s presence on the ballot; African American turnout dropped in 2016 to pre-2012 levels.<xref rid="oso-9780198786399-book-part-6-fn-16" ref-type="fn"><sup>16</sup></xref> Latinos and Asian Americans still vote at a lower rate than whites: under 50 percent of eligible voters in these communities cast ballots, for reasons researchers still debate.<xref rid="oso-9780198786399-book-part-6-fn-17" ref-type="fn"><sup>17</sup></xref> However, as their numbers grow, they are becoming an increasingly important political force.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-12" position="float" content-type="FT9">
+<!--[Begin INFODATA]-->
+<caption><title>INFO/DATA: Issues Attracting Americans to Public Rallies</title></caption>
+<!--[Insert Info/data 8.1]-->
+<p>Americans are drawn to participate in politics for many different reasons, as this section shows. As the number who participate in public rallies has climbed in recent years, what topics prove most likely to draw people into the streets to march? As of 2018, here are the top 10 issues. They include both liberal (women&#x2019;s and LGBTQ rights, environment/energy, minimum wage) and conservative (abortion, gun rights, removing Confederate monuments) staples, but at least in the present cultural moment, more protesters come from the left.</p>
+<p><list list-type="arabic">
+<list-item><label>1.</label><p>Look back at issue polls from the year you were born, or even just five years ago (Both Pew and Gallup websites list these year by year.) What topics seemed most of interest then? What has changed in the U.S. to explain the shift to this set of issues?</p></list-item>
+<list-item><label>2.</label><p>Any issue(s) that you would add to this list, as likely sources of mass protest in coming months? Anything you&#x2019;d <italic>like</italic> to see on the list that isn&#x2019;t&#x2014;something that arouses your passion enough to join a march or rally?</p></list-item></list>
+<!--[End INFODATA]--></p></boxed-text>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-10" disp-level="level2"><title>Friends, Family, and Social Capital</title>
+<p content-type="lead-paragraph">Another way to predict whether someone will vote or volunteer is to find out whether their parents and closest friends do. On average, someone whose family or peers vote regularly is likely to do so as well. An even more powerful inspiration is being <italic>asked</italic> to vote, volunteer, or otherwise exercise political voice by people close to you. Political science studies find that face-to-face encouragement is the most reliable route to political activity. Being asked to vote, even by a stranger, as long as it is in person, tends to get results.<xref rid="oso-9780198786399-book-part-6-fn-18" ref-type="fn"><sup>18</sup></xref> This finding appears to hold for many forms of participation&#x2014;and in many nations. Protesters are often part of personal networks.</p>
+<fig id="oso-9780198786399-book-part-6-fig-15" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-15.gif" position="float"/>
+<graphic xlink:href="oso-9780198786399-graphic-16.gif" position="float"/>
+</fig>
+<p>The type of community you live in also seems to make a difference. In areas where neighbors are more trusting and civic participation is strong, people are more likely to get involved&#x2014;both in local activities, such as block watches or school fundraisers, and in voting for national office. Such communities, organized around a commitment to building social capital, tend to house happier, healthier residents. Through active communication and a strong foundation of trust among citizens, Americans can realize the benefits of engagement on a wide scale. One related worry about millennials: they exhibit lower levels of trust, generally speaking, than previous groups of young Americans. This makes social capital harder to generate in the rising generation.<xref rid="oso-9780198786399-book-part-6-fn-19" ref-type="fn"><sup>19</sup></xref></p>
+<p>People who live in areas high in social capital are more deeply involved in activities such as book clubs, community gardens, and bowling leagues and spend more time connecting informally with one another than in places where people live more anonymously and watch a lot of television. It may sound simple: A key to political participation is to live in a highly participatory community. But transforming a neighborhood into one with strong social capital&#x2014;or sustaining civic connections once they exist&#x2014;is no easy task. How might you help to cultivate a spirit of engagement in your surrounding community?</p>
+<p>In one neighborhood in the city of San Jos&#x00E9;, Costa Rica, residents developed their own technique for boosting social capital. The neighborhood had experienced a sharp rise in crime. Residents got together and agreed to leave for work a few minutes earlier each morning, taking that extra time to greet and talk at least briefly with their neighbors. The practice became informally known as <italic>El Ley del Saludo</italic> (Law of the Greeting), and it helped reduce crime markedly&#x2014;as well as boost voting rates and other markers of political participation. Likewise, a low-income area of Detroit banded together and used social media to call out people dumping trash in their neighborhood. Once they began taking action, they found new ways to get involved: They painted vacant homes and started community gardens in the empty lots.<xref rid="oso-9780198786399-book-part-6-fn-20" ref-type="fn"><sup>20</sup></xref></p>
+<fig id="oso-9780198786399-book-part-6-fig-16" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-17.gif" position="float"/>
+</fig>
+<p>Connections between family and participation may run deeper than our tendency to imitate the behavior of those closest to us. Recent studies suggest that we may <italic>inherit</italic> a tendency toward political participation. In other words, your desire to vote or volunteer is determined by your genes&#x2014;but only partly.<xref rid="oso-9780198786399-book-part-6-fn-21" ref-type="fn"><sup>21</sup></xref> Political involvement is shaped by several influences simultaneously, so genetic inheritance, as with the level of social capital in a community, is only one factor among many.</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-11" disp-level="level2"><title>Political Mobilization</title>
+<p content-type="lead-paragraph">Party organizations have traditionally done the work of <bold>political mobilization.</bold> Both major parties remain powerful sources of encouraging millions of people to get involved&#x2014;especially at election time. (We&#x2019;ll talk about political parties in Chapter 11.) In some cases, charismatic political figures are a source of mass mobilization. John F. Kennedy, inspiring young people to &#x201C;ask what they could do for their country&#x201D; in the early 1960s; Ronald Reagan, drawing evangelicals into politics in the 1980s; and Donald Trump, arousing many formerly uninvolved white working-class voters (like Gene Huber, whose story opened this chapter) in 2016, are all examples.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-13" position="float" content-type="FT1">
+<caption><title>Political mobilization:</title></caption>
+<p>Efforts to encourage people to engage in the public sphere: to vote for a particular candidate (or donate money, work on the campaign, etc.) or to get involved in specific issues.</p></boxed-text>
+<p content-type="lead-paragraph">On <bold>issue advocacy</bold> campaigns, when professional and amateur organizations promote public involvement in a specific cause, interest groups become our mobilizers in chief. At times, issue advocacy campaigns and social movements threaten to take over a party&#x2014;as happened with the Tea Party Movement and the Republican Party after 2009.<xref rid="oso-9780198786399-book-part-6-fn-22" ref-type="fn"><sup>22</sup></xref></p>
+<boxed-text id="oso-9780198786399-book-part-6-box-14" position="float" content-type="FT1">
+<caption><title>Issue advocacy:</title></caption>
+<p>Organized effort to advance (or block) a proposed public policy change.</p></boxed-text>
+<p content-type="lead-paragraph">In the eyes of professional political mobilizers&#x2014;advocacy groups, campaign strategists, and other members of the enormous Washington, DC&#x2013;based &#x201C;political industry,&#x201D; each of us is a potential resource. Activists constantly test ways to inspire people to sign a petition, write our congressional representatives, get out and vote, or otherwise engage politically.</p>
+<sec id="oso-9780198786399-book-part-6-sec-12" disp-level="level3"><title>Talking POLITICS</title>
+<sec id="oso-9780198786399-book-part-6-sec-13" disp-level="level4"><title>HOW MOBILIZERS SEE US</title>
+<p content-type="lead-paragraph">Political strategists and mobilizers have a language of their own. Below are some of the terms you&#x2019;ll hear if you work in advocacy or campaign politics long enough.</p>
+<list list-type="bullet">
+<list-item><label>&#x2022;</label><p><bold>Grassroots:</bold> A movement for political reform that is sparked at the local level, &#x201C;from the ground up&#x201D;&#x2014;figuratively speaking, from the grassroots.</p></list-item>
+<list-item><label>&#x2022;</label><p><bold>Astroturf:</bold> A movement for reform that <italic>appears</italic> to be grassroots but is actually mobilized by political professionals.</p></list-item>
+<list-item><label>&#x2022;</label><p><bold>Dog whistling:</bold> Using insider, &#x201C;coded&#x201D; language to rouse constituents or interest-group members who care strongly about an issue. (The rather crude analogy is from training dogs, which hear high-frequency whistles that other animals&#x2014;including humans&#x2014;cannot.)</p></list-item>
+<list-item><label>&#x2022;</label><p><bold>Actorvist:</bold> A professional actor involved in political issue campaigns, an increasingly valuable way to win attention for one&#x2019;s cause. George Clooney and Oprah Winfrey, both of whom speak out in favor of gun control, Chuck Norris, who actively supports a strong military, and Demi Lovato, on mental health, are among the many &#x201C;actorvists&#x201D; engaged in American policy mobilization efforts today. Also sometimes heard is &#x201C;raptivist,&#x201D; a term describing rappers who get involved in political causes: Chance the Rapper, for example.</p></list-item></list>
+<fig id="oso-9780198786399-book-part-6-fig-17" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-18.gif" position="float"/>
+</fig>
+</sec>
+</sec>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-14" disp-level="level2"><title>Government Beneficiaries</title>
+<p content-type="lead-paragraph">A fourth factor encouraging participation in public life may strike you as odd at first glance: receiving some type of government benefits. If, for example, your grandparents get a monthly Social Security check, your older brother or sister was covered by your parents&#x2019; health insurance past age twenty-one, or you receive a federally guaranteed student loan (which keeps interest rates low), you are a beneficiary. Receiving such support can boost active participation later in life. Researchers have shown that when the government rewards service&#x2014;as when returning soldiers receive free or discounted college tuition through the GI Bill&#x2014;recipients are considerably more likely to get involved as volunteers and to exercise their public voice.</p>
+<p>However, not all government programs are alike. As political scientist Joe Soss has shown, programs that treat beneficiaries with respect generate social capital. But programs aimed at poor people&#x2014;called &#x201C;means tested&#x201D; because government officials check on your income (or means) before approving the benefits&#x2014;appear to depress political participation.<xref rid="oso-9780198786399-book-part-6-fn-23" ref-type="fn"><sup>23</sup></xref></p>
+<p>These spurs to participation all focus on individual factors. There is a larger backdrop to participation as well.</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-15" disp-level="level2"><title>Context</title>
+<p content-type="lead-paragraph">Major shifts in the economy and in politics affect both the intensity and favored types of participation. In the rural South during the 1950s, for example, an infestation of boll weevils (tiny insects that feed on cotton plants) devastated the cotton crop. Many African American subsistence farm workers, their livelihood gone, moved to southern cities where they became recruits for the Civil Rights movement.</p>
+<p>Context deeply influences opportunities for political engagement.<xref rid="oso-9780198786399-book-part-6-fn-24" ref-type="fn"><sup>24</sup></xref> During some historical periods, Americans have been more likely to engage in public life than at other times. For example, workers (in the 1930s) and students (1960s) flocked into direct action politics in massive numbers. Today&#x2014;with Americans organizing across the political spectrum, including on many college campuses&#x2014;we appear to be in another high participation moment.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-15" position="float" content-type="FT8"><caption><title>THE BOTTOM LINE</title></caption>
+<list list-type="simple">
+<list-item><label>&#x00BB; &#x00BB;</label><p>Participation in politics and government is influenced by personal factors: background characteristics such as income and education; family, friends and social capital; political mobilization; and receiving government benefits from programs that treat beneficiaries with respect (like Social Security).</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>Americans participate in political life at very different rates. A few engage passionately, a larger number are moderately engaged, and the majority of us are only sporadically involved. This contributes to the appearance of high <italic>and</italic> low participation in the United States.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>Political mobilization also is influenced by the larger social and historical context.</p></list-item></list></boxed-text>
+</sec>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-16" disp-level="level1">
+<title>What Discourages Political Participation?</title>
+<p content-type="lead-paragraph">Back to the participation paradox: Although Americans are more actively engaged in politics then citizens of other nations, voter turnout in the United States is low (see Comparing Nations 8.1). Why? Political scientists list many reasons:
+<list list-type="bullet">
+<list-item><label>&#x2022;</label><p>Elections are held on Tuesdays&#x2014;when many people are at work. Many other nations vote on weekends.</p></list-item>
+<list-item><label>&#x2022;</label><p>The U.S. holds more frequent elections&#x2014;national, state, and local&#x2014;which can cause &#x2018;voter fatigue&#x2019; from repeated trips to the polls.</p></list-item>
+<list-item><label>&#x2022;</label><p>The U.S. also holds primary elections, which are staggered throughout the year in different states.</p></list-item>
+<list-item><label>&#x2022;</label><p>Finally, registering to vote can be burdensome and complicated.</p></list-item></list></p>
+<p content-type="lead-paragraph">Economist Anthony Downs famously asked why anyone should vote. His theory, the <bold>paradox of voting</bold>, suggests that it makes little sense for an individual to expend the time and resources necessary to vote. One person is not going to change an election. The paradox: apparently rational people show up by the millions to vote each year. Downs could have said the same thing about joining a protest march or posting online. Here again, Americans regularly take to the streets or post petitions on Facebook. Why?</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-16" position="float" content-type="FT1">
+<caption><title>The paradox of voting:</title></caption>
+<p>For most individuals, the cost of voting (acquiring necessary information, traveling to polling site, and waiting in line) outweighs the apparent benefits. Economic theory would predict very low voter turnout, given this analysis.</p></boxed-text>
+<boxed-text id="oso-9780198786399-book-part-6-box-17" position="float" content-type="FT10"><caption><title>COMPARING NATIONS 8.1</title></caption>
+<!--[Begin COMPARING NATIONS]-->
+<sec id="oso-9780198786399-book-part-6-sec-17" disp-level="level1"><title>Voter Turnout in Selected Countries</title>
+<p content-type="lead-paragraph">The United States has one of the lowest voter turnout rates in the developed world. Most stable democracies register voter turnout rates in the 65 to 80 percent range, far higher than America&#x2019;s. In one of the top five countries, Australia, voting is <italic>compulsory</italic>&#x2014;required by law. In the U.S., while a high percentage of registered voters turn out&#x2014;around 65-70 percent in presidential election years--many voting-age Americans do not bother to register.</p></sec></boxed-text>
+<p content-type="lead-paragraph">As we saw in the previous section, people get many benefits from participating: a sense of involvement, of duty performed, of belonging to a community. So some political scientists flip the question: Instead of asking why anyone bothers to vote, given the time it takes to learn about candidates and get to the polls, they ask the opposite. Why don&#x2019;t <bold>more</bold> people vote, given the value of participation? Four broad reasons explain why people of all ages, income levels, and educational backgrounds do not participate in political life: alienation, barriers to participation, complacency, and shifting mobilization patterns.<xref rid="oso-9780198786399-book-part-6-fn-25" ref-type="fn"><sup>25</sup></xref></p>
+<sec id="oso-9780198786399-book-part-6-sec-18" disp-level="level2"><title>Alienation</title>
+<p content-type="lead-paragraph">Alienation from public life may be described as a feeling of powerlessness, or an inability to control one&#x2019;s own political fate. Most alienated people ignore politics. When they get involved, it is usually not through traditional channels but through direct action&#x2014;intense and even violent protest. Historically excluded groups, such as African Americans, are most likely to report a sense of alienation.<xref rid="oso-9780198786399-book-part-6-fn-26" ref-type="fn"><sup>26</sup></xref> Younger people and recent immigrants also feel higher levels of alienation. Recently, alienation levels have soared among white men who failed to finish high school.</p>
+<p>These findings raise a question: Do some groups feel alienated because they lack a history of participation? Remember, one predictor of whether a person will get involved in politics is whether his or her parents or peer group are actively engaged. Or perhaps immigrants, minorities, and young people <italic>want</italic> to participate in politics and feel alienated because they are shut out? In a moment we will look further at institutional barriers that discourage participation.</p>
+<p>A sense of alienation from politics and government also can come in less extreme forms. The sheer number of elected offices and the high frequency of U.S. elections can result in public weariness and eventually disengagement, especially when campaigns feature seemingly endless negative advertisements.</p>
+<fig id="oso-9780198786399-book-part-6-fig-18" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-19.gif" position="float"/>
+</fig>
+<p>Sharp partisan differences also play a role. Many polls chronicle a widening gulf between liberals and conservatives in U.S. political debates. The angry debates accompanying this polarization have led many Americans to &#x201C;hate politics and politicians.&#x201D; The millennial generation appears to be particularly uncomfortable with the high levels of conflict between the parties.<xref rid="oso-9780198786399-book-part-6-fn-27" ref-type="fn"><sup>27</sup></xref></p>
+<p>Finally, alienated citizens charge the political establishment with focusing on matters that avoid real problems. Government officials, they contend, seem more interested in winning elections and appeasing the rich and powerful. They do not address the deeper issues that many people care about&#x2014;growing inequality, a sense of being left behind, or the erosion of the nation&#x2019;s moral fabric. The 2016 presidential election featured two candidates, Donald Trump and Bernie Sanders, who embodied this alienation&#x2014;and stunned political observers with their unexpected success. Trump&#x2019;s victory was one of the great election upsets in American history.<xref rid="oso-9780198786399-book-part-6-fn-28" ref-type="fn"><sup>28</sup></xref></p>
+<p>In countries with totalitarian or oligarchic political systems, alienation can become pervasive. Large majorities of the population are turned off completely from government and politics. Compared to such places, Americans exhibit much lower levels of alienation (see Comparing Nations 8.2). But the phenomenon is present in the United States. Looming changes in American society raise important questions about alienation. As the United States becomes a &#x201C;majority&#x2013;minority&#x201D; country, will white voters tend to feel more alienated? Will minority groups feel less alienated?</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-18" position="float" content-type="FT9"><caption><title>COMPARING NATIONS 8.2</title></caption>
+<!--[Begin COMPARING NATIONS]-->
+<sec id="oso-9780198786399-book-part-6-sec-19" disp-level="level1"><title>Trust in Government</title>
+<!--[Insert Comparing Nations 8.2]-->
+<p content-type="lead-paragraph">American trust in government is low by historical standards&#x2014;but around the middle of the pack compared to other nations today. (Source: Edelman)</p>
+<!--[End COMPARING NATIONS]-->
+</sec>
+</boxed-text>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-20" disp-level="level2"><title>Institutional Barriers</title>
+<p content-type="lead-paragraph">When Will Walker, a young black farmer, arrived to cast his vote in Tuscaloosa, Alabama, in 1964, he was first required by state law to pass a literacy test, one supposedly designed to prove that he was capable of exercising political judgment. None of the white voters streaming past Will to the voting booths had to take such a test. Will shrugged and turned to the paper before him, brandished by an unfriendly poll worker. He had brushed up on his basic U.S. government facts, and he knew plenty about the various candidates running for election. Yet no amount of studying could have prepared Will for questions like these:
+<list list-type="bullet">
+<list-item><label>&#x2022;</label><p>The electoral vote for president is counted in the presence of two governmental bodies. Name them: _________________________ and _________________________.</p></list-item>
+<list-item><label>&#x2022;</label><p>The president is forbidden to exercise his or her authority of pardon in cases of _____________.</p></list-item>
+<list-item><label>&#x2022;</label><p>If the president does not wish to sign a bill, how many days is he or she allowed in which to return it to Congress for reconsideration? __________ days.</p></list-item>
+<list-item><label>&#x2022;</label><p>At what time of day on January 2 each four years does the term of the president of the United States end? _________________</p></list-item></list></p>
+<p content-type="lead-paragraph">Will filled out as many of the twenty questions as he could; he did better than most political science majors might today. But he was turned away from the polls. Alabama allowed only black voters with a perfect score to vote. Owing to this and other deliberate efforts to block participation, many counties across the Jim Crow South featured voter registration rates among African Americans that approached zero.</p>
+<p>Most of these overtly racist obstacles to participation were eliminated during the 1960s. Nevertheless, some critics continue to point out structural barriers to participation in American public life, such as the disenfranchisement of individuals convicted of a crime, even after they have served their sentence.</p>
+<p>The incentives and barriers to voting can be subtle: How difficult is it to register? Are there plenty of opportunities for early voting before Election Day, including on weekends? How long are the lines at polling places?</p>
+<p>Democrats have generally tried to simplify voting rules. They have sponsored reforms such as the National Voter Registration Act of 1993, usually referred to as the <bold>motor voter law</bold>, which permits citizens to register to vote when they receive their driver&#x2019;s license. On the other side, Republicans in many states have tightened restrictions on voting. They argue that more careful monitoring reduces fraud and that voting should be treated as a privilege that takes time and energy. Accordingly, many states have introduced new voting regulations: tougher identification requirements, limits on same-day registration, reductions in the voting periods, and so on. Opponents call this voter suppression and charge that it is an effort to limit young people, minorities, and others from voting. In 2017, the Supreme Court ruled unconstitutional North Carolina&#x2019;s voting restrictions, passed by a newly-Republican legislature two years before. In Arkansas, a judge similarly struck down a restrictive voter ID law in 2018. The debate about institutional barriers to voting goes on.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-19" position="float" content-type="FT1">
+<caption><title>Motor voter law:</title></caption>
+<p>Passed in 1993, this act enables prospective voters to register when they receive their driver&#x2019;s license.</p></boxed-text>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-21" disp-level="level2"><title>Complacency</title>
+<p content-type="lead-paragraph">Some people do not participate because they are satisfied with their lives. Without urgent problems they want solved, why bother to get involved? Research shows, for example, that large membership-based interest groups tend to attract more new members and receive a boost in financial contributions when the group&#x2019;s core issues are threatened. After a big oil spill or new alerts about global warming, environmental groups attract more public interest. (In recent years, mass shootings have resulted in expanded membership applications to the National Rifle Association, as gun supporters fear government restrictions.) When those concerns drop out of the news, the groups find it hard to mobilize their followers.</p>
+<fig id="oso-9780198786399-book-part-6-fig-19" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-20.gif" position="float"/>
+</fig>
+<p>A different view of political apathy comes from the economist John Kenneth Galbraith, who coined the phrase &#x201C;culture of contentment&#x201D; to describe America. His view was that the upper-middle class and those at the top of the wealth distribution will fight hard to sustain their &#x201C;contented&#x201D; way of life. Those who are less well-off will be increasingly discouraged from participating in political life.<xref rid="oso-9780198786399-book-part-6-fn-29" ref-type="fn"><sup>29</sup></xref></p>
+<p>Is there still a culture of contentment in pockets of American life? What do you think: Do you see evidence of contentment complacency around you?</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-22" disp-level="level2"><title>Shifting Mobilization Patterns</title>
+<p content-type="lead-paragraph">Before the 1960s, when political parties were Americans&#x2019; main source of political mobilization, wealthy and poor people were organized to participate in roughly similar proportions. The main focus was on getting people out to vote, so intensive door-to-door canvassing at election time was the norm. A surge in advocacy-group organizing since the 1960s has boosted the public&#x2019;s collective voice in politics. Movements on behalf of consumer rights, the environment, and many other causes represent major gains in public leverage.</p>
+<p>These gains, however, have primarily benefited the relatively well-off, who can devote resources of time and money to public involvement. Political sociologist Theda Skocpol noted that &#x201C;Americans who are not wealthy or higher-educated now have fewer associations representing their values and interests, and enjoy dwindling opportunities for active participation.&#x201D;<xref rid="oso-9780198786399-book-part-6-fn-30" ref-type="fn"><sup>30</sup></xref></p>
+<p>This shift from parties to advocacy groups as the main agents of political mobilization adds up to a <bold>cycle of nonparticipation</bold>. If people are so disengaged that they do not affiliate with either political party, party organizers are unlikely to reach out to them at election time&#x2014;because they might vote for the wrong side.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-20" position="float" content-type="FT1">
+<caption><title>Cycle of nonparticipation:</title></caption>
+<p>Resistance by political parties to mobilizing disengaged Americans to vote&#x2014;because their lack of involvement makes their allegiance to one or the other party suspect.</p></boxed-text>
+<boxed-text id="oso-9780198786399-book-part-6-box-21" position="float" content-type="FT8"><caption><title>THE BOTTOM LINE</title></caption>
+<list list-type="simple">
+<list-item><label>&#x00BB; &#x00BB;</label><p>Participation in civic life tends to vary by age, income level, and education.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>Several other factors have fueled a decline in Americans&#x2019; political participation in recent years. These include alienation, barriers to participation, complacency, and shifting mobilization patterns.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>The tendency to disengage is most pronounced among millennials, which includes most college students today.</p></list-item></list></boxed-text>
+</sec>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-23" disp-level="level1"><title>New Avenues for Participation: The Internet, Social Media, and the Millennial Generation</title>
+<p content-type="lead-paragraph">The millennial generation is the most wired group in history. New technologies have engendered new forms of participation&#x2014;liking a candidate&#x2019;s Instagram feed, commenting on an online opinion piece, or retweeting political leaders&#x2019; views. Today, political participation has expanded to include online activities and social media. Like many new styles of politics, clicktivism (or #politics) has triggered a hot debate.</p>
+<p>Is clicktivism a powerful new form of participation that can change the way we do politics for the better? Or is it a threat to popular government? Or, less dramatically, does &#x201C;participating&#x201D; on a laptop or smartphone screen negatively affect the experience of civic involvement? Once again, there are multiple sides to the story. Some observers predict a vibrant new era of citizen participation. Others take a much less sunny view and warn about fragmented communities, central government control of emerging outlets, and viral malice.<xref rid="oso-9780198786399-book-part-6-fn-31" ref-type="fn"><sup>31</sup></xref></p>
+<sec id="oso-9780198786399-book-part-6-sec-24" disp-level="level2"><title>Scenario 1: Rebooting Democracy</title>
+<p content-type="lead-paragraph">First, optimists begin by pointing out how <italic>active</italic> Internet users are. People seek out news, follow links, and access a world of information (see <xref rid="oso-9780198786399-book-part-6-fig-4" ref-type="figure">Figure 8.4</xref>).</p>
+<fig id="oso-9780198786399-book-part-6-fig-4" position="float" fig-type="figure">
+<label>Figure 8.4</label>
+<caption><p>Who is socially active online? A view by race and ethnicity.</p></caption>
+<graphic xlink:href="oso-9780198786399-graphic-21.gif" position="float"/>
+<attrib>(Pew Research Center)]</attrib>
+</fig>
+<p>Second, people can easily respond. The Internet offers multiple opportunities for talking back: swipe on a &#x201C;Like&#x201D; icon, comment angrily or wittily on a political blog, or communicate with a network of like-minded people. Democracies, when they are working well, <italic>hear</italic> their people. New technologies give individuals many opportunities to exercise their political voice.</p>
+<p>Third and related, the Internet vastly expands the range of commentary. Traditionally political pundits were limited to a small circle of well-known personalities and authors. Today, if you have something to say, you can launch a blog, send a tweet to dozens or hundreds (or millions) of followers, or post news stories or opinions for your Facebook friends. Some have had terrific success. The <italic>Daily Kos</italic>, launched by Markos (Kos) Moulitsas Z&#x00FA;niga, boasts one and a quarter million Facebook followers; on the opposing (conservative) side, Michelle Malkin has more than 2.1 million Twitter followers. Other familiar sites include the <italic>Drudge Report</italic> (conservative), <italic>Talking Points Memo</italic> (liberal), and NewsBusters (conservative). Of course you do not need a blog&#x2014;YouTube videos and Instagram stories go viral all the time. People post petitions on change.org. Crowdfunding platforms like Kickstarter raise significant funds for civic and political causes.</p>
+<p>Fourth, as we will see in Chapter 9, the new media democratizes news production. Rather than wait for a news van and reporters, bystanders capture important events and upload them. Suddenly, everyone sees a shooting or an angry candidate blurt out a racial slur.</p>
+<p>Fifth, the Internet offers new ways for politicians and parties to reach out. Barack Obama refined this technique and turned his 2008 and 2012 campaigns into a kind of movement, galvanizing millions of carefully targeted followers. Others learned the lesson and adapted the technologies. Donald Trump continues to treat his Twitter followers&#x2014;now more than 50 million&#x2014;to a daily stream of pungent observations and stinging insults.</p>
+<p>In sum, optimists argue that social media and other Internet-based sources promote active users; link people to one another; permit citizens to bypass the talking heads and make their own comments; and offer politicians a powerful tool to mobilize, connect, and collect. None of these factors ensures that clicktivism will help refresh American democracy. But they suggest a great deal of promise.</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-25" disp-level="level2"><title>Scenario 2: More Hype and Danger Than Democratic Renaissance</title>
+<p content-type="lead-paragraph">All this potential, however, might be squandered. Technological change may not enhance democracy and, according to some skeptics, is already harming it. Critics level three main charges against the Internet and social media as keys to political participation.<xref rid="oso-9780198786399-book-part-6-fn-32" ref-type="fn"><sup>32</sup></xref></p>
+<p>First is the sustained power of <italic>central control,</italic> by governments or corporations, over the Internet and its users. &#x201C;Facebook has more power in determining who can speak and who can be heard around the globe than any Supreme Court justice, any king or any president,&#x201D; noted law professor Jeffrey Rosen. Social media companies determine what speech violates their community standards, when to cooperate with security agencies, and how to monetize information about your shopping habits.<xref rid="oso-9780198786399-book-part-6-fn-33" ref-type="fn"><sup>33</sup></xref> Competing with public officials and tech companies for control are cybercriminals, as hackers constantly seek to steal sensitive political information (the Pentagon, for example, is attacked by hackers millions of times <italic>each day</italic>).<xref rid="oso-9780198786399-book-part-6-fn-34" ref-type="fn"><sup>34</sup></xref></p>
+<p>Second, with more than 1.8 billion websites on the Internet, the sheer volume and variety of available information are mind-boggling. The resulting chaos can overwhelm participation as well as enhance it. Researching or following a specific topic often involves wading through a forest of posts by authors with difficult-to-verify credentials, contradictory accounts, and deliberate misinformation. One term for this is <bold>din</bold>.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-22" position="float" content-type="FT1">
+<caption><title>Din:</title></caption>
+<p>Shorthand for the sheer volume of information and noise generated by online sources; can be a disincentive to participate politically.</p></boxed-text>
+<p content-type="lead-paragraph">Try to do an Internet search for this chapter&#x2019;s topic, &#x201C;political participation&#x201D; and related terms, for example. As of 2018, we found more than 30 million relevant Internet sources. Which ones provide valuable or even usable details about participation in the public sphere? Merely to scan each site for one minute would take sixteen years.</p>
+<p>Third, the Internet incubates lies, malice, and falsehood. Rumors start and spread. Racism, anti-Semitism, misogyny, and character assassination all flourish in the hyper-connected, often-anonymous new media. No, Hillary Clinton was not running a child-sex ring out of a Washington, DC, pizza parlor&#x2014;though a man who saw that &#x201C;news&#x201D; online travelled from North Carolina and fired three rifle shots to &#x201C;save the children.&#x201D; Like so many others, this dangerous falsehood metastasized on the Internet. The democratic promise of the Internet comes with a dark side.<xref rid="oso-9780198786399-book-part-6-fn-35" ref-type="fn"><sup>35</sup></xref></p>
+<p>In sum, critics worry that the Internet and social media will have a corrosive effect on American democratic participation. They point out that the government monitors Internet behavior in many countries, including the United States; meanwhile, corporations gather information from every click and swipe. Yes, people can post and blog, but not many develop an audience. Finally, the Internet can lead to misinformation and malice as easily as communication and community&#x2014;and users may grow overwhelmed by the sheer volume of information.</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-26" disp-level="level2"><title>Does Social Media Increase Political Participation?</title>
+<p content-type="lead-paragraph">Whatever their downside, the new social media have become a fact of political life. They open more and more opportunities for broad participation and policy innovation. For example, Mobile, Alabama, engages Instagram to fight urban blight. Fairfax County, Virginia, uses social media to boost pet adoption rates. Government &#x201C;hackathons&#x201D; invite people to pitch their civic-improvement ideas. And everywhere citizens use smart phones to publicize what their public officials are doing. Social media users are also more likely to participate in politics than the general public (see <xref rid="oso-9780198786399-book-part-6-tab-2" ref-type="table">Table 8.2</xref>).</p>
+<table-wrap id="oso-9780198786399-book-part-6-tab-2" orientation="portrait" position="float">
+<label>TABLE 8.2</label>
+<caption>
+<p>Social Network Site (SNS) Users Participation Rates</p>
+</caption>
+<table frame="box" rules="all">
+<thead>
+<tr>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">% OF WHO</td>
+<td align="left" valign="top">HAVE</td>
+<td align="left" valign="top">SNS USERS DONE THIS</td>
+<td align="left" valign="top">% OF WHO</td>
+<td align="left" valign="top">HAVE</td>
+<td align="left" valign="top">ALL ADULTS DONE THIS</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top">&#x201C;Like&#x201D; or promote material related to political/social issues that others have posted</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">38</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">23</td>
+</tr>
+<tr>
+<td align="left" valign="top">Encourage other people to vote</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">35</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">21</td>
+</tr>
+<tr>
+<td align="left" valign="top">Post your own thoughts/comments on political or social issues</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">34</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">20</td>
+</tr>
+<tr>
+<td align="left" valign="top">Encourage others to take action on political/social issues that are important to you</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">31</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">19</td>
+</tr>
+<tr>
+<td align="left" valign="top">Belong to a group that is involved in political/social issues, or working to advance a cause</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">21</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">12</td>
+</tr>
+<tr>
+<td align="left" valign="top">Follow elected officials, candidates for office or other elected officials</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">20</td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"></td>
+<td align="left" valign="top">12</td>
+</tr>
+</tbody>
+</table>
+<attrib>Source: Pew Research Center</attrib>
+</table-wrap>
+<p content-type="lead-paragraph">What explains this correlation between social media and participation? Perhaps individuals who are inclined to become involved in politics are more likely to be social media users. Or do people get engaged by what they see and hear online&#x2014;and then act on it? Or is there a bandwagon effect&#x2014;watching others comment on posts or joining groups stimulates individuals to jump in and do likewise?</p>
+<p>The bandwagon effect has been successfully employed in the past to encourage voter turnout and other kinds of political participation. In Barack Obama&#x2019;s 2008 presidential campaign, an advisory group recommended that the campaign&#x2019;s messages encouraging supporters to vote on Election Day be revised to read &#x201C;A Record Turnout Is Expected.&#x201D; This proved more effective than other types of appeals.<xref rid="oso-9780198786399-book-part-6-fn-36" ref-type="fn"><sup>36</sup></xref></p>
+<p>Skeptics point out that although the bandwagon effect within social media may galvanize participants in the short-term; it is unclear whether it will sustain traditional political engagement. Although the critics offer valuable caveats, participation via new social media is here to stay. It will continue to morph and change&#x2014;and with it the ways we participate in government.</p>
+<fig id="oso-9780198786399-book-part-6-fig-20" position="float" fig-type="figure">
+<graphic xlink:href="oso-9780198786399-graphic-22.gif" position="float"/>
+</fig>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-27" disp-level="level2"><title>How the Millennial Generation Participates</title>
+<p content-type="lead-paragraph">Millennials vote less than other age groups both in the United States and in many other nations. They are less likely to get involved in political campaigns. They do not identify strongly with either political party&#x2014;as of 2018, 45 percent of millennials called themselves independents. That is far more than any other generation&#x2014;no other age cohort reaches 40 percent independent (see <xref rid="oso-9780198786399-book-part-6-fig-5" ref-type="figure">Figure 8.5</xref>). Millennials are also more likely to identify as liberals than does any other generation.<xref rid="oso-9780198786399-book-part-6-fn-37" ref-type="fn"><sup>37</sup></xref></p>
+<fig id="oso-9780198786399-book-part-6-fig-5" position="float" fig-type="figure">
+<label>Figure 8.5</label>
+<caption><p>Recent trends in party identification, by generation.</p></caption>
+<graphic xlink:href="oso-9780198786399-graphic-23.gif" position="float"/>
+<attrib>(Pew Research Center)]</attrib>
+</fig>
+<p>Millennials participate in their own distinctive way. From working in hospitals to helping out in programs for at-risk kids, young adults today volunteer at unusually high rates. And they are willing to endorse government more than any other generation. Should we have a bigger government doing more things such as guaranteeing healthcare for all? Only the millennials say yes, at a 57 percent rate. In contrast, only 30 percent of the silent generation, enjoying the two largest government programs&#x2014;Social Security and Medicare&#x2014;agree (see <xref rid="oso-9780198786399-book-part-6-tab-3" ref-type="table">Table 8.3</xref>). Why?</p>
+<table-wrap id="oso-9780198786399-book-part-6-tab-3" orientation="portrait" position="float">
+<label>TABLE 8.3</label>
+<caption>
+<p>Support for Bigger Government Highest Among Millennial Generation</p>
+</caption>
+<table frame="box" rules="all">
+<thead>
+<tr>
+<td colspan="9" align="left">Percent who would prefer a bigger government providing more services</td>
+</tr>
+<tr>
+<td align="left" valign="top"></td>
+<td align="left" valign="top"><bold>1980</bold></td>
+<td align="left" valign="top"><bold>1989</bold></td>
+<td align="left" valign="top"><bold>1996</bold></td>
+<td align="left" valign="top"><bold>1999</bold></td>
+<td align="left" valign="top"><bold>2007</bold></td>
+<td align="left" valign="top"><bold>2011</bold></td>
+<td align="left" valign="top"><bold>2014</bold></td>
+<td align="left" valign="top"><bold>2017</bold></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><bold>Total</bold></td>
+<td align="left" valign="top"><bold>32%</bold></td>
+<td align="left" valign="top"><bold>48%</bold></td>
+<td align="left" valign="top"><bold>30%</bold></td>
+<td align="left" valign="top"><bold>43%</bold></td>
+<td align="left" valign="top"><bold>43%</bold></td>
+<td align="left" valign="top"><bold>41%</bold></td>
+<td align="left" valign="top"><bold>42%</bold></td>
+<td align="left" valign="top"><bold>48%</bold></td>
+</tr>
+<tr>
+<td align="left" valign="top"><bold>Millennial</bold></td>
+<td align="left" valign="top"><bold>-</bold></td>
+<td align="left" valign="top"><bold>-</bold></td>
+<td align="left" valign="top"><bold>-</bold></td>
+<td align="left" valign="top"><bold>-</bold></td>
+<td align="left" valign="top"><bold>68%</bold></td>
+<td align="left" valign="top"><bold>56%</bold></td>
+<td align="left" valign="top"><bold>54%</bold></td>
+<td align="left" valign="top"><bold>57%</bold></td>
+</tr>
+<tr>
+<td align="left" valign="top"><bold>Gen X</bold></td>
+<td align="left" valign="top"><bold>-</bold></td>
+<td align="left" valign="top"><bold>-</bold></td>
+<td align="left" valign="top"><bold>53%</bold></td>
+<td align="left" valign="top"><bold>54%</bold></td>
+<td align="left" valign="top"><bold>51%</bold></td>
+<td align="left" valign="top"><bold>45%</bold></td>
+<td align="left" valign="top"><bold>46%</bold></td>
+<td align="left" valign="top"><bold>50%</bold></td>
+</tr>
+<tr>
+<td align="left" valign="top"><bold>Boomer</bold></td>
+<td align="left" valign="top"><bold>45%</bold></td>
+<td align="left" valign="top"><bold>52%</bold></td>
+<td align="left" valign="top"><bold>24%</bold></td>
+<td align="left" valign="top"><bold>41%</bold></td>
+<td align="left" valign="top"><bold>33%</bold></td>
+<td align="left" valign="top"><bold>35%</bold></td>
+<td align="left" valign="top"><bold>35%</bold></td>
+<td align="left" valign="top"><bold>43%</bold></td>
+</tr>
+<tr>
+<td align="left" valign="top"><bold>Silent</bold></td>
+<td align="left" valign="top"><bold>25%</bold></td>
+<td align="left" valign="top"><bold>35%</bold></td>
+<td align="left" valign="top"><bold>19%</bold></td>
+<td align="left" valign="top"><bold>34%</bold></td>
+<td align="left" valign="top"><bold>30%</bold></td>
+<td align="left" valign="top"><bold>25%</bold></td>
+<td align="left" valign="top"><bold>27%</bold></td>
+<td align="left" valign="top"><bold>30%</bold></td>
+</tr>
+</tbody>
+</table>
+<attrib>Source: Pew Research Center</attrib>
+</table-wrap>
+<p content-type="lead-paragraph">Younger generations display a higher level of trust in public officials, but relatively low levels of trust in their fellow citizens (see <xref rid="oso-9780198786399-book-part-6-fig-6" ref-type="figure">Figure 8.6</xref>). When asked whether &#x201C;Most people look out for themselves,&#x201D; 70 percent of millennials agreed&#x2014;in contrast, only 40 percent of &#x201C;matures&#x201D; (Americans over sixty-five) agreed. A similar gap was present for the statement &#x201C;Most people would take advantage of you&#x201D; (56% of millennials, compared to 29% of matures). Millennials also called themselves less patriotic&#x2014;49 percent said yes compared to 75 percent of boomers (patriotic) and 81 percent of the oldest generation.<xref rid="oso-9780198786399-book-part-6-fn-38" ref-type="fn"><sup>38</sup></xref></p>
+<fig id="oso-9780198786399-book-part-6-fig-6" position="float" fig-type="figure">
+<label>Figure 8.6</label>
+<caption><p>Millennials less trusting of others.</p></caption>
+<graphic xlink:href="oso-9780198786399-graphic-24.gif" position="float"/>
+<attrib>(Pew Research Center)]</attrib>
+</fig>
+<p content-type="lead-paragraph">How does a generation that is skeptical of their fellow citizens but not of government institutions participate? You probably know the answer to that: through social media and the Internet. This generation of &#x201C;digital natives&#x201D; comments on politics, captures (and uploads) the world around them, and networks online. For millennials and the generations that follow, the future of political participation lies in the question we posed above: How will clicktivism affect our democracy?</p>
+<p>As we saw in the last chapter, this is the generation that has already rewritten national attitudes on issues ranging from same-sex marriage (74% approval) to legalizing marijuana (70% approval). A strong majority (85%, in a 2018 GenForward poll<xref rid="oso-9780198786399-book-part-6-fn-39" ref-type="fn"><sup>39</sup></xref>) believe undocumented immigrants ought to have a chance to become citizens. Millennial political voice has already changed public policy&#x2014;and it will continue to do so.</p>
+<p>Political scientists have one concern about this generation. Alternative forms of political participation&#x2014;both direct action and online&#x2014;are powerful forces for disruption and change. However, they cannot produce stable, long-term democratic governance. The millennial generation participates in voting and other forms of political engagement at low levels, and participation trends tend to persist over time. Young America is diverse, eager to build social capital by volunteering, and feels strongly about many political issues. But it has not been moved to translate that energy into traditional modes of political action.</p>
+<p>The vital question is why? Perhaps the new generation finds subtle political barriers to participation built into the political process&#x2014;complicated election rules, long lines, reduced voting periods, and so on. Or perhaps the fault lies with the parties that they are so disinclined to join: Negative advertising diminishes turnout, and the issues atop older Americans&#x2019; agendas may not address a new generation&#x2019;s major concerns, including debt, education, employment, and inequality. Research suggests another possibility: those high-volunteering millennials also are much more apt than previous generations of young Americans to switch their interests swiftly among different policy areas: fighting homelessness today and advocating for cleaner water tomorrow. Such dizzying shifts makes it difficult to develop a sustained interest in any particular topic&#x2014;and, ultimately, any sustained interest in civic action more generally.<xref rid="oso-9780198786399-book-part-6-fn-40" ref-type="fn"><sup>40</sup></xref> Finally, it may simply be that the digital-natives generation is less interested in collective solutions and traditional politics. <italic>What do you think</italic>?</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-23" position="float" content-type="FT8">
+<caption><title>THE BOTTOM LINE</title></caption>
+<list list-type="simple">
+<list-item><label>&#x00BB; &#x00BB;</label><p>The Internet, and especially social media, has launched a revolution that is changing the way Americans participate politically.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>An emerging age of activism and connection may refresh American democracy&#x2014;or troubling developments may diminish it.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>New methods of participation are emerging online.</p></list-item>
+<list-item><label>&#x00BB; &#x00BB;</label><p>Millennials participate in these new methods, but are less likely to vote, belong to a party, or get involved in traditional politics.</p></list-item></list></boxed-text>
+</sec>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-28" disp-level="level1"><title>Conclusion</title>
+<p content-type="lead-paragraph">Participation is always in flux. Today, young Americans are less likely to participate in traditional politics&#x2014;voting at lower rates than other generations did, for example. At the same time, millennials volunteer, build social capital, and engage politically through social media.</p>
+<p>A rising generation that spurns traditional politics bodes trouble for popular government. It reminds us of Ben Franklin describing the newly formed government: &#x201C;A republic, if you can keep it&#x201D; (Chapter 1). Keeping the republic means revitalizing the traditional channels of political participation.</p>
+<boxed-text id="oso-9780198786399-book-part-6-box-24" position="float" content-type="FT7"><caption><title>What Do You Think?</title></caption>
+<sec id="oso-9780198786399-book-part-6-sec-29" disp-level="level1">
+<title>Should Voting Be Required by Law?</title>
+<p content-type="lead-paragraph">Americans vote at relatively low rates. One proposal is to require voting (you&#x2019;d risk a fine by not voting). Countries where voting is required have much higher participation rates.</p>
+<p><bold>Yes! A vibrant republic requires active participation by the people.</bold> If everyone voted, elected officials would genuinely represent all the people. It would make our politics more inclusive. And it would avoid a grave danger: Apathetic people soon lose their rights and liberties.</p>
+<p><bold>No! Voting is a privilege as well as a right.</bold> People ought to inform themselves and take the extra effort to cast a vote. We shouldn&#x2019;t make voting too easy&#x2014;it&#x2019;s probably a good thing if uninformed people stay home. It makes politics and governing more efficient.</p>
+<p><bold>Not sure?</bold> Today, political observers make arguments on both sides. Democrats are usually eager to expand voting&#x2014;and are usually in the yes column. Republicans have increasingly been voting no on this issue. We hope you&#x2019;ll have a stronger, better-informed opinion by the time you&#x2019;ve finished this book.</p></sec></boxed-text>
+<p content-type="lead-paragraph">When our behaviors threaten ourselves or those around us, should public officials step in to help encourage the &#x201C;right&#x201D; kind of participation? Governments have intervened in other areas such as using resources such as electricity and water more responsibly, for example, or boosting our inclination to save money for retirement. Traditionally, governments have adopted coercive, top-down answers, relying on official regulations: Everyone <italic>must</italic> conserve water by taking shorter showers, or everyone <italic>must</italic> wear a seat belt or use a motorcycle helmet. Some governments, in fact, require their citizens to vote. Should we? (See What Do You Think?)</p>
+<p>Americans resist such restrictions on individual behavior. When we participate in politics, it tends to be on our own terms, not because laws or political leaders require us to.</p>
+<p>Another possibility is to provide gentler <bold>nudges</bold> toward participation. Faced with a wide array of choices, most of us tend to go with the simplest option. Take the example of organ donations. Spain had a relatively low proportion of organ donations in the early 1990s, but within a decade, its rate of donations had soared. The shift saved many lives. How did Spain manage it? By changing the default option. Previously, Spanish citizens&#x2014;like Americans today&#x2014;had to &#x201C;opt in&#x201D; to organ donor programs, a process involving several steps. Spain&#x2019;s government shifted to an &#x201C;opt out&#x201D; default, so that Spaniards were presumed organ donors unless they went through the process of indicating otherwise. Should state governments find a way so that citizens who turn eighteen have to opt out of voting? What about other forms of participation?</p>
+<p>Whatever you think of these nudges, Americans today face the task of revitalizing the formal channels on participation. There is enormous political energy across the political spectrum&#x2014;from fervent Trump supporters on the right to calls for social justice on the left. The key to the future lies in finding a way to channel that energy into everyday politics. Finding a way to make traditional politics vital and relevant is the key to &#x201C;keeping the republic.&#x201D;</p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-30" disp-level="level1"><title>CHAPTER SUMMARY</title>
+<list list-type="bullet">
+<list-item><label>&#x2022;</label><p>Participation in civic and political life is a longstanding American tradition&#x2014;helping, in the view of nineteenth-century visitors like Tocqueville, to distinguish the United States as a rising nation. Today, although Americans still exhibit higher levels of voluntarism than citizens of other countries, our rates of participation in politics and government have fallen to disturbing levels.</p></list-item>
+<list-item><label>&#x2022;</label><p>People participate in public life in three broad ways:</p></list-item>
+<list-item><label>&#x2022;</label><p>First, by participating through traditional political mechanisms: Voting, going to rallies, contributing to campaigns, contacting public officials.</p></list-item>
+<list-item><label>&#x2022;</label><p>A second mode of participation involves contributing to civil society through volunteering and getting involved in the community.</p></list-item>
+<list-item><label>&#x2022;</label><p>Third, Americans have been quick to get involved in direct action when traditional mechanisms seem unresponsive. This is the politics of demonstrations, protest movements, and even armed confrontations.</p></list-item>
+<list-item><label>&#x2022;</label><p>Whether someone engages in civic life depends on both personal factors&#x2014;those with politically active family members and close friends, or with higher education levels, are more inclined to participate&#x2014;and political context. During periodic outbursts of direct participation, many people who might ordinarily stay on the sidelines are drawn to participate.</p></list-item>
+<list-item><label>&#x2022;</label><p>Another key to this push&#x2013;pull of participation: Americans simultaneously get involved in civic affairs, especially in their local communities, and express high dissatisfaction with U.S. government institutions. That dissatisfaction helps to drive down participation in direct political activity like voting.</p></list-item>
+<list-item><label>&#x2022;</label><p>Millennials exemplify this tension: They engage in voluntary public service activities at record rates but tend to mistrust politics and government. They also increasingly connect with others through social media, a force that is transforming political participation in fast-evolving (and, for the most part, poorly understood) ways.</p></list-item>
+<list-item><label>&#x2022;</label><p>Mass engagement in politics and other civic activities is the lifeblood of American democracy, helping to explain why analysts are so anxious to expand participation.</p></list-item></list>
+</sec>
+</body>
+<back>
+<sec id="oso-9780198786399-book-part-6-sec-31" disp-level="level1">
+<title>KEY TERMS</title>
+<p><list list-type="simple">
+<list-item><p>Cycle of nonparticipation, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Civic voluntarism, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Clicktivism, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Din, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Direct action, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Electoral activities, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Issue advocacy, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Motor voter law, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Paradox of voting, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Political mobilization, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Political voice, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Social capital, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Traditional participation, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item>
+<list-item><p>Voter turnout, p. <!--<xref rid="0">-->XXX<!--</xref>--></p></list-item></list></p>
+</sec>
+<sec id="oso-9780198786399-book-part-6-sec-32" disp-level="level1">
+<title>STUDY QUESTIONS</title>
+<list list-type="arabic">
+<list-item><label>1.</label><p>This chapter describes three forms of political participation: traditional political participation, civic volunteerism, and direct action. Describe each. Which do you think is most important? Why?</p></list-item>
+<list-item><label>2.</label><p>What are some of the benefits of participating in civic and political life? Why do so many Americans&#x2014;especially younger people in their teens and twenties&#x2014;choose not to participate through formal mechanisms?</p></list-item>
+<list-item><label>3.</label><p>Why do many Americans have a difficult time articulating a sense of the &#x201C;public,&#x201D; compared to private life or affinity groups?</p></list-item>
+<list-item><label>4.</label><p>Describe the factors that encourage and discourage political participation.</p></list-item>
+<list-item><label>5.</label><p>Forms of direct participation appear to be rising even while voting rates remain low. What explains this paradox?</p></list-item>
+<list-item><label>6.</label><p>What features distinguish the millennial generation when it comes to participation in civic and political activities?</p></list-item>
+<list-item><label>7.</label><p>Do you consider social networking sites a source of <italic>enhancing</italic> or <italic>discouraging</italic> participation in public life? What evidence might you consider in support of your claim?</p></list-item>
+<list-item><label>8.</label><p>What explains the strong turn in recent years to &#x201C;nudges&#x201D; in U.S. policymaking? Does this trend strike you as a benefit or a drawback for American democracy?</p></list-item></list>
+<p>Go to <bold><ext-link ext-link-type="uri" xlink:href="http://www.oup.com/us/Morone">www.oup.com/us/Morone</ext-link></bold> to find quizzes, flash cards, simulations, tutorials, videos, and other study tools.</p>
+</sec>
+<notes>
+<fn-group>
+<fn id="oso-9780198786399-book-part-6-fn-1"><label>1</label><p>Mary Jordan and Scott Clement, &#x201C;Rallying Nation: In Reaction to Trump, Millions of Americans Are Joining Protests and Getting Political,&#x201D; <italic>Washington Post</italic>, April 6, 2018.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-2"><label>2</label><p>Jose Pagliery, &#x201C;Suspect in Congressional Shooting Was Sanders Supporter, Strongly Anti-Trump,&#x201D; <italic>CNN Investigates</italic>, June 15, 2017. At <ext-link ext-link-type="uri" xlink:href="https://cnn.it/2swlrhb">https://cnn.it/2swlrhb</ext-link>.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-3"><label>3</label><p>Peter Beinart, The Rise of the Violent Left, The Atlantic, September 2017, <ext-link ext-link-type="uri" xlink:href="https://www.theatlantic.com/magazine/archive/2017/09/the-rise-of-the-violent-left/534192/">https://www.theatlantic.com/magazine/archive/2017/09/the-rise-of-the-violent-left/534192/</ext-link>.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-4"><label>4</label><p>Max Halupka, &#x201C;The Legitimization of Clicktivism,&#x201D; <italic>Australian Journal of Political Science</italic> 53:1 (2018), 130-41.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-5"><label>5</label><p>Rebecca Blood, We've Got Blog: How Weblogs are Changing Our Culture. Cambridge MA: Perseus Publishing, 2002.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-6"><label>6</label><p>Authors&#x2019; compilation.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-7"><label>7</label><p>Pew: <ext-link ext-link-type="uri" xlink:href="http://www.people-press.org/2017/12/14/public-trust-in-government-1958-2017/">http://www.people-press.org/2017/12/14/public-trust-in-government-1958-2017/</ext-link></p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-8"><label>8</label><p>Case Foundation, <italic>Millennial Impact Report 2016</italic> (Washington, DC: Case Foundation, 2016).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-9"><label>9</label><p>Harvard IOP poll, Spring 2018: <ext-link ext-link-type="uri" xlink:href="https://bit.ly/2JCBHEu">https://bit.ly/2JCBHEu</ext-link></p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-10"><label>10</label><p>OpenSecrets.org, &#x201C;Donor Demographics,&#x201D; 2016 campaign cycle. <ext-link ext-link-type="uri" xlink:href="https://bit.ly/2e3aVJe">https://bit.ly/2e3aVJe</ext-link></p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-11"><label>11</label><p>Tocqueville, Democracy in America, 1:189&#x2013;95 (see chap. 2, note 3).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-12"><label>12</label><p><ext-link ext-link-type="uri" xlink:href="https://cnb.cx/2GYwgkz">https://cnb.cx/2GYwgkz</ext-link></p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-13"><label>13</label><p>Peter Augustine Lawler, &#x201C;Days of Apathy,&#x201D; American Enterprise Review (November 1, 1997): 22&#x2013;24.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-14"><label>14</label><p>Gallup, <italic>2016 Global Civic Engagement</italic> <italic>Report</italic>, at <ext-link ext-link-type="uri" xlink:href="https://bit.ly/2rTtQKm">https://bit.ly/2rTtQKm</ext-link>.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-15"><label>15</label><p>Bipartisan Policy Center, &#x201C;Campaign Finance in the United States: Assessing an Era of Fundamental Change&#x201D; (New York, 2018), p. 22.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-16"><label>16</label><p><ext-link ext-link-type="uri" xlink:href="http://www.pewresearch.org/fact-tank/2017/05/12/black-voter-turnout-fell-in-2016-even-as-a-record-number-of-americans-cast-ballots/">http://www.pewresearch.org/fact-tank/2017/05/12/black-voter-turnout-fell-in-2016-even-as-a-record-number-of-americans-cast-ballots/</ext-link></p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-17"><label>17</label><p>See, e.g., Rob Griffin, Ruy Teixeira, and John Halpin, &#x201C;Voter Trends in 2016&#x201D; (November 2017), at <ext-link ext-link-type="uri" xlink:href="https://ampr.gs/2s79roN">https://ampr.gs/2s79roN</ext-link>; Jennifer C. Lee and Samuel Kye, &#x201C;Racialized Assimilation of Asian Americans,&#x201D; Annual Review of Sociology 42 (July 2016): 253&#x2013;73.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-18"><label>18</label><p>Donald P. Green and Alan S. Gerber, Get Out the Vote: How to Increase Voter Turnout, 3<sup>rd</sup> d ed. (Washington, DC: Brookings Institution Press, 2015).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-19"><label>19</label><p>Rogan Kersh, Michael Lamb, and Cameron Silverglate, &#x201C;Trust, Leadership, and Social Capital Among Millennials,&#x201D; forthcoming 2019.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-20"><label>20</label><p>Mark Guarino, &#x201C;How Organic Farming and YouTube Are Taming the Wilds of Detroit,&#x201D; The Washington Post, November 14, 2015. <ext-link ext-link-type="uri" xlink:href="https://www.washingtonpost.com/national/how-organic-farming-and-youtube-are-taming-the-wilds-of-detroit/2015/11/14/c8f8df26-71da-11e5-8d93-0af317ed58c9_story.html">https://www.washingtonpost.com/national/how-organic-farming-and-youtube-are-taming-the-wilds-of-detroit/2015/11/14/c8f8df26-71da-11e5-8d93-0af317ed58c9_story.html</ext-link>.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-21"><label>21</label><p>Aaron C. Weinschenk and Christopher T. Dawes, &#x201C;The Relationship Between Genes, Personality Traits, and Political Interest,&#x201D; <italic>Political Research Quarterly</italic> 70, no. 3 (2017); James H. Fowler, Laura A. Baker, and Christopher T. Dawes, &#x201C;Genetic Variation in Political Participation,&#x201D; American Political Science Review 102, no. 2 (2008): 233&#x2013;48.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-22"><label>22</label><p>Doug McAdam and Karina Kloos, Deeply Divided: Racial Politics and Social Movements in Post War America (New York: Oxford University Press, 2014).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-23"><label>23</label><p>Joe Soss, Unwanted Claims (Ann Arbor: University of Michigan, 2002).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-24"><label>24</label><p>Doug McAdam, Political Process and the Development of Black Insurgency, 1930&#x2013;1970, 2nd ed. (Chicago: University of Chicago Press, 1999).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-25"><label>25</label><p>Sidney Verba and Norman Nie, Voice and Equality (Chicago: University of Chicago, 1972).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-26"><label>26</label><p>Hanes Walton, Jr., Robert C. Smith, and Sherri L. Wallace, <italic>American Politics and the African American Quest for Universal Freedom</italic> (New York: Routledge, 2017), esp. 77-79.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-27"><label>27</label><p>See Pew Research, &#x201C;The Generation Gap in American Politics&#x201D; (March 2018), at <ext-link ext-link-type="uri" xlink:href="https://pewrsr.ch/2GTWX6k">https://pewrsr.ch/2GTWX6k</ext-link>..</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-28"><label>28</label><p>Gary C. Jacobson, &#x201C;The Triumph of Polarized Partisanship in 2016: Donald Trump's Improbable Victory.&#x201D; <italic>Political Science Quarterly</italic> 132:1 (2017), 9-41.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-29"><label>29</label><p>John Kenneth Galbraith, The Culture of Contentment (New York: Mariner Books, 1993).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-30"><label>30</label><p>Theda Skocpol, &#x201C;Voice and Inequality: The Transformation of American Civic Democracy,&#x201D; Perspectives on Politics 2, no. 1 (2004): 14.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-31"><label>31</label><p>Yascha Mounk, &#x201C;Can Liberal Democracy Survive Social Media?&#x201D; <italic>New York Review of Books</italic> (April 30, 2018), <ext-link ext-link-type="uri" xlink:href="https://bit.ly/2r9Hclz">https://bit.ly/2r9Hclz</ext-link>. .</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-32"><label>32</label><p>See Matthew Hindman, The Myth of Digital Democracy (Princeton, NJ: Princeton University Press, 2009).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-33"><label>33</label><p>See, e.g., Cass R. Sunstein, <italic>#Republic: Divided Democracy in the Age of Social Media</italic> (Princeton, NJ: Princeton University Press, 2018).</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-34"><label>34</label><p>Frank Konkel, &#x201C;Pentagon Thwarts 36 Million Breach Attempts Daily,&#x201D; <italic>NextGov</italic> (2018), at <ext-link ext-link-type="uri" xlink:href="https://bit.ly/2kcWcfg">https://bit.ly/2kcWcfg</ext-link>.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-35"><label>35</label><p>See Saul Levmore and Martha C. Nussbaum, eds., The Offensive Internet (Cambridge, MA: Harvard University Press, 2010). See, for falsehoods, Rhodri Marsden, &#x201C;Websites Can Create Outrageous Lies Just for Clicks,&#x201D; Independent, July 9, 2015, <ext-link ext-link-type="uri" xlink:href="http://www.independent.co.uk/news/science/websites-can-create-outrageous-lies-just-for-clicks-but-why-and-how-is-this-legal-10379088.html">http://www.independent.co.uk/news/science/websites-can-create-outrageous-lies-just-for-clicks-but-why-and-how-is-this-legal-10379088.html</ext-link>.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-36"><label>36</label><p>Michael Grunwald, &#x201C;How Obama Is Using the Science of Change,&#x201D; Time, April 2, 2009.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-37"><label>37</label><p>Pew Research Center, &#x201C;Wide Gender Gap, Growing Educational Divide in Voters&#x2019; Party Identification (March 2018), at <ext-link ext-link-type="uri" xlink:href="https://pewrsr.ch/2DIaDzc">https://pewrsr.ch/2DIaDzc</ext-link>.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-38"><label>38</label><p>Pew Charitable Trusts, Millennials in Adulthood: Detached from Institutions, Networked with Friends (Washington, DC: Pew Research Center, 2014): 7.</p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-39"><label>39</label><p>Cathy J. Cohen <italic>et. al.</italic>, &#x201C;Who Belongs? Millennial Attitudes on Immigration&#x201D; (2018). <ext-link ext-link-type="uri" xlink:href="https://bit.ly/2EGm4fq">https://bit.ly/2EGm4fq</ext-link></p></fn>
+<fn id="oso-9780198786399-book-part-6-fn-40"><label>40</label><p>Ruth Milkman, &#x201C;A New Political Generation: Millennials and the Post-2008 Wave of Protest,&#x201D; <italic>American Sociological Review</italic> 82:1 (2017); Jennifer L. Lawless and Richard L. Fox, <italic>Running from Office: Why Young Americans Are Turned Off to Politics</italic>. (Oxford: Oxford University Press, 2015). .</p></fn>
+</fn-group>
+</notes>
+</back>
+</book-part>
+</book-body>
+</book>

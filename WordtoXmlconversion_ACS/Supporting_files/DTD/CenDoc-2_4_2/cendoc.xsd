@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--                                                                        -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        cendoc.xsd                                             -->
+<!--  DESCRIPTION:   Main Schema file                                       -->
+<!--  VERSION:       2.4                                                    -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                                CHANGE HISTORY
+	======================================================================
+	2.4.2		09/16/2013		js
+	1. Updated files: media-term-meta.xsd.
+
+	2.4.1		08/26/2013		mb/js
+	1. Updated files: datatypes.xsd and display.xsd.
+
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+	Updated files: broad-term-meta.xsd, cendoc.xsd, cendoc-ext.xsd, common.xsd, datatypes.xsd, display.xsd, drug-extensions.xsd, drug-term-meta.xsd, 
+	extensions.xsd, index.xsd, media-term-meta.xsd, meta.xsd, narrow-term-meta.xsd, quiz.xsd, section.xsd and vocabularies.xsd.
+
+	2.3.5		05/14/2013		js
+	1. Updated file: broad-term-meta.xsd.
+	
+	2.3.4		03/11/2013		js
+	Updated files:	common.xsd, display.xsd and drug-extensions.xsd
+
+	2.3.3		02/01/2013		js
+	Updated files:	common.xsd, datatypes.xsd, display.xsd, drug-extensions.xsd, quiz.xsd, section.xsd
+
+	2.3.2		12/07/2012		js
+	Updated file:	datatypes.xsd
+	Updated file:	drug-extensions.xsd
+
+	2.3.1		11/05/2012		js
+	Updated files:	meta.xsd, quiz.xsd
+
+	2.3.0		10/31/2012		js
+	Updated file:	display.xsd
+
+	2.3		10/24/2012		js / mb
+	1. Updated the schema version to 2.3 [GPMS-117].
+	Updated files: common.xsd, datatypes.xsd, broad-term-meta and quiz.xsd.
+	For all schemas, version number has been updated as 2.3.
+
+	2.2.2		10/12/2012		js
+	Updated file:	meta.xsd
+
+	2.2.1		10/05/2012		js
+	Updated file:	display.xsd
+
+	2.2.0		09/26/2012		js
+	Updated file:	broad-term-meta.xsd
+
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+	Updated files: drug-extensions.xsd, drug-term-meta.xsd and quiz.xsd
+	For all schemas, version number has been updated as 2.2.
+
+	2.1.2		08/22/2012		js
+	Updated file:	display.xsd
+
+	2.1.1		08/09/2012		js/mb
+	Updated files:	common.xsd, display.xsd
+	
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87]
+
+	2.0.3		04/11/2012	js
+	1. Added <cl:complex-meta> to <cl:back-matter> and <cl:front-matter> [GPMS-69].
+
+	2.0		02/27/2012	js
+	1. Un-commentted <xsd:any> extensions in <cl:back-matter> [GPMS-56].
+
+	2.0		02/17/2012	js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+
+	NG_1.5.2		01/05/2012	js
+	1. Added <cl:system-meta> in <cl:doc> [GPMS-31]
+
+	NG_1.5.2		04/15/2011	mb
+	Updated comments.
+
+	NG_1.5.2		01/13/2011	wl
+	updated the backmatter element with the id attribute group.
+
+	NG_1.5.2		11/10/10		wl
+	Updated Key-term element to include a role-term-indicator to accomodate ( work part, primary and secondary) 
+	
+	1.5.2_NG       Version      	CenDoc Production   		 11/10/10	    	      wl   
+	====================================================================== 
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<xsd:annotation>
+		<xsd:documentation>CenDoc Schema v. 2.4</xsd:documentation>
+	</xsd:annotation>
+	<!-- 
+	============================================================================   
+                   IMPORTS
+	============================================================================   
+	-->
+	<!--       CENDOC  EXTENSIONS  -->
+	<xsd:import namespace="http://xml.cengage-learning.com/cendoc-ext" schemaLocation="cendoc-ext.xsd"/>
+	<!--
+	============================================================================
+                  VOCABULARY  INCLUSIONS  
+	============================================================================
+    -->
+	<xsd:include schemaLocation="vocabularies.xsd"/>
+	<!-- 
+	============================================================================   
+                    INCLUDES
+	============================================================================   
+	-->
+	<!--         DATA TYPES, ATTRIBUTE GROUPS AND ELEMENT GROUPS  -->
+	<xsd:include schemaLocation="datatypes.xsd"/>
+	<!--         COMMON MODELS                      -->
+	<xsd:include schemaLocation="common.xsd"/>
+	<!--         DISPLAY ELEMENTS                      -->
+	<xsd:include schemaLocation="display.xsd"/>
+	<!--         INDEX ELEMENTS                       -->
+	<xsd:include schemaLocation="index.xsd"/>
+	<!--         METADATA ELEMENTS                   -->
+	<xsd:include schemaLocation="meta.xsd"/>
+	<!--         SECTION  LEVEL ELEMENTS                -->
+	<xsd:include schemaLocation="section.xsd"/>
+	<!--         QUIZ MODEL                     -->
+	<xsd:include schemaLocation="quiz.xsd"/>
+	<!--         CALS TABLE MODEL                     -->
+	<xsd:include schemaLocation="soextbl.xsd"/>
+	<!-- 
+	==================================================================   
+                    DOC  AND  ITS  SUB- ELEMENTS
+	==================================================================   
+	-->
+	<!-- 
+	==================================================================   
+                    DOC
+	==================================================================  
+	-->
+	<!--			DOCUMENT MODEL                         -->
+	<xsd:complexType name="doc-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a doc element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:system-meta" minOccurs="0"/>
+			<xsd:element ref="cl:doc-meta"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:presentation-meta" minOccurs="0"/>
+			<xsd:element ref="cl:front-matter" minOccurs="0"/>
+			<xsd:element ref="cl:body-matter" minOccurs="0"/>
+			<xsd:element ref="cl:back-matter" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    DOCUMENT                                   -->
+	<xsd:element name="doc" type="cl:doc-model">
+		<xsd:annotation>
+			<xsd:documentation>The textual unit in which the printed publications are published and
+				in which the online publications may be maintained. Main difference between doc and
+				its subordinate components is a presence of publication metadata that might be used
+				for its unique identification as a printed book, as an eBook or as an online content
+				set.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DOCUMENT METADATA                        -->
+	<xsd:element name="doc-meta" type="cl:meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Publication metadata concerning the document as a
+				product.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    PRESENTATION METADATA                        -->
+	<xsd:element name="presentation-meta" type="cl:presentation-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Presentation metadata for this document as a rendered
+				book.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SYSTEM METADATA                        -->
+	<xsd:element name="system-meta" type="cl:system-meta-model">
+		<xsd:annotation>
+			<xsd:documentation>Metadata intended for the system or repository of the document.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	===================================================================   
+                   FRONT MATTER
+	===================================================================   
+	-->
+	<!--                    FRONT  MATTER  MODEL                    -->
+	<xsd:complexType name="front-matter-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for front matter element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:auto-generate" minOccurs="0" maxOccurs="5"/>
+				<xsd:group ref="cl:opening-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:dedication" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:sect1" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:any namespace="http://xml.cengage-learning.com/cendoc-ext" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    FRONT MATTER OF A DOCUMENT                 -->
+	<xsd:element name="front-matter" type="cl:front-matter-model">
+		<xsd:annotation>
+			<xsd:documentation>Material published at the beginning of a document. Front matter may
+				include elements such as a preface, dedication, list of contributors, publisher's
+				foreword, etc.-</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	===================================================================   
+                   BODY  MATTER
+	===================================================================   
+	-->
+	<!--                    BODY  MATTER  MODEL                    -->
+	<xsd:complexType name="body-matter-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for body matter element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:descriptive-meta" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:part" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:chapter" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:article" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:any namespace="http://xml.cengage-learning.com/cendoc-ext" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    BODY MATTER OF A DOCUMENT                 -->
+	<xsd:element name="body-matter" type="cl:body-matter-model">
+		<xsd:annotation>
+			<xsd:documentation>Material published as a main body of a document, divided into units
+				such as parts and/or chapters.-</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	==================================================================   
+                   BACK MATTER
+	==================================================================  
+	-->
+	<!--                    BACK  MATTER  MODEL                    -->
+	<xsd:complexType name="back-matter-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for back matter element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:closing-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:index-struct" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:sect1" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:any namespace="http://xml.cengage-learning.com/cendoc-ext" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    BACK MATTER OF A DOCUMENT                 -->
+	<xsd:element name="back-matter" type="cl:back-matter-model">
+		<xsd:annotation>
+			<xsd:documentation>Material published at the end of a book, after all the main material.
+				Back matter may include elements such as a appendices, bibliographies, credits list,
+				acknowledgements, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+</xsd:schema>

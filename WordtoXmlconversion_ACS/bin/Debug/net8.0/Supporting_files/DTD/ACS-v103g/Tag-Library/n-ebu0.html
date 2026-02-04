@@ -1,0 +1,226 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Et Al</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;etal&gt;</h1>
+         <h1 class="elementname">Et Al</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Within bibliographic references, this element designates unnamed
+            individuals (typically indicated in display with the text "et al.")</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Typically, the element is used as an empty element, for
+            example, to generate the text "et al." via a stylesheet. However, this DTD accommodates
+            content 
+            inside <span class="elementtag">&lt;etal&gt;</span>, that
+            is, the element is modeled with text content so that it may contain text such as "Associates,
+            co-workers, and colleagues". </p>
+      </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">When this element is used empty in <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a> or <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a>, on display the text "et al." will be generated.</p>
+         
+         <p class="para">When this element is used in the "strict" citation element
+            (<a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a>), on
+            display the generated text or contents of this element will be preceded by a semicolon
+            (when <a href="n-zbr0.html"><span class="attrtag">journal-citation-display-style</span></a> on <a href="n-t4t0.html"><span class="elementtag">&lt;production-flags&gt;</span></a> has a value of "acs-titles" or "acs-no-titles") or comma (when <a href="n-zbr0.html"><span class="attrtag">journal-citation-display-style</span></a> on <a href="n-t4t0.html"><span class="elementtag">&lt;production-flags&gt;</span></a> has a value of "acs-biochem") and space, and thereafter followed by a space so that,
+            for example, "<tt>&lt;etal&gt;and
+               colleagues&lt;/etal&gt;</tt>" will display as ", and colleagues ".</p><br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT etal (#PCDATA %just-rendition;)* &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-fqc0.html"><span class="elementname">Bold</span></a> <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a> <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a> <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-di40.html"><span class="elementname">Overline</span></a> <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-pe70.html"><span class="elementname">Small Caps</span></a> <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-tie0.html"><span class="elementname">Strike Through</span></a> <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-hjg0.html"><span class="elementname">Underline</span></a> <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-49x0.html"><span class="elementname">Keep Together</span></a> <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a> <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a> <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-y2f0.html"><span class="elementname">Subscript</span></a> <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a>
+                     </li>
+                  <li>
+                     <a href="n-qaf0.html"><span class="elementname">Superscript</span></a> <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-kh00.html"><span class="elementtag">&lt;acs-biochem&gt;</span></a> <a href="n-kh00.html"><span class="elementname">ACS Strict Journal Reference - Biochemistry</span></a>; <a href="n-yb00.html"><span class="elementtag">&lt;acs-no-titles&gt;</span></a> <a href="n-yb00.html"><span class="elementname">ACS Strict Journal Citation - No Titles</span></a>; <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a> <a href="n-y820.html"><span class="elementname">ACS Strict Journal Reference - Titles</span></a>; <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a> <a href="n-zz30.html"><span class="elementname">Citation</span></a>; <a href="n-45t0.html"><span class="elementtag">&lt;product&gt;</span></a> <a href="n-45t0.html"><span class="elementname">Product Information</span></a>; <a href="n-eyt0.html"><span class="elementtag">&lt;related-document&gt;</span></a> <a href="n-eyt0.html"><span class="elementname">Related Document Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata/&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;
+&lt;ref-list&gt;
+&lt;ref id="ref1"&gt;
+&lt;acs-titles id="cit1a"&gt;&lt;label&gt;a&lt;/label&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Cabrera-Sanfelix&lt;/surname&gt;&lt;initials&gt;P.&lt;/initials&gt;
+&lt;suffix&gt;Jr.&lt;/suffix&gt;&lt;/acs-cite-author&gt;<strong><span class="focus">&lt;etal&gt;&lt;/etal&gt;</span></strong>
+&lt;article-title&gt;Water Adsorption on ... Calculations&lt;/article-title&gt;
+&lt;source&gt;Phys. Rev. B: Condens. Matter Mater. Phys.&lt;/source&gt;&lt;year&gt;2007&lt;/year&gt;
+&lt;volume&gt;76&lt;/volume&gt;&lt;fpage&gt;205438&lt;/fpage&gt;
+&lt;doi added-from="ae-tool" suppress-in-print="yes"&gt;10.1103/PhysRevB.76.205438&lt;/doi&gt;
+&lt;/acs-titles&gt;
+
+&lt;acs-titles id="cit1b"&gt;&lt;label&gt;b&lt;/label&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Shimizu&lt;/surname&gt;&lt;initials&gt;T. K.&lt;/initials&gt;&lt;/acs-cite-author&gt;  
+&lt;acs-cite-author&gt;&lt;surname&gt;Mugarza&lt;/surname&gt;&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Cerda&lt;/surname&gt;&lt;initials&gt;J. I.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Heyde&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Qi&lt;/surname&gt;&lt;initials&gt;Y. B.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Schwarz&lt;/surname&gt;&lt;initials&gt;U. D.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Ogletree&lt;/surname&gt;&lt;initials&gt;D. F.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Salmeron&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Surface Species ... of Carbon Atoms Studied by STM&lt;/article-title&gt;
+&lt;source&gt;J. Phys. Chem. C&lt;/source&gt;&lt;year&gt;2008&lt;/year&gt;&lt;volume&gt;112&lt;/volume&gt;
+&lt;fpage&gt;7445&lt;/fpage&gt;&lt;issue&gt;19&lt;/issue&gt;&lt;lpage&gt;7454&lt;/lpage&gt;
+&lt;doi added-from="pre-edit" suppress-in-print="yes"&gt;10.1021/jp711097j&lt;/doi&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+    
+&lt;ref id="ref2"&gt;
+&lt;acs-titles id="cit2"&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Krevelen&lt;/surname&gt;&lt;initials&gt;D. V.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Graphical-statistical ... and reaction processes of coal&lt;/article-title&gt;
+&lt;source&gt;Fuel&lt;/source&gt;&lt;year&gt;1950&lt;/year&gt;&lt;volume&gt;29&lt;/volume&gt;&lt;fpage&gt;269&lt;/fpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref10"&gt;
+&lt;citation citation-type="weblink"&gt;
+&lt;uri&gt;http://www.rcsb.org/pdb/holdings.html&lt;/uri&gt; (accessed March 8, 2005).
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref20"&gt;
+&lt;citation citation-type="book"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Garey&lt;/surname&gt;, 
+&lt;initials&gt;R.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Johnson&lt;/surname&gt;, 
+&lt;initials&gt;D.&lt;/initials&gt;, &lt;suffix&gt;III&lt;/suffix&gt;&lt;/name&gt;&lt;/person-group&gt; 
+&lt;source&gt;Computers and Intractibility&lt;/source&gt;; &lt;publisher-name&gt;W. H. 
+Freeman&lt;/publisher-name&gt;: &lt;publisher-loc&gt;New York&lt;/publisher-loc&gt;, &lt;year&gt;1979&lt;/year&gt;.
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref22"&gt;
+&lt;citation citation-type="book"&gt;
+&lt;person-group person-group-type="author"&gt;&lt;name&gt;&lt;surname&gt;de los Santos&lt;/surname&gt;, 
+&lt;initials&gt;C.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; In &lt;source&gt;Comprehensive 
+Natural Products Chemistry&lt;/source&gt;, &lt;edition&gt;2&lt;/edition&gt;nd ed.; 
+&lt;person-group person-group-type="editor"&gt;&lt;name&gt;&lt;surname&gt;Kool&lt;/surname&gt;, 
+&lt;initials&gt;E.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt;, Ed.; &lt;publisher-name&gt;Elsevier 
+Science Ltd.&lt;/publisher-name&gt;: &lt;publisher-loc&gt;Oxford, U.K.&lt;/publisher-loc&gt;, 
+&lt;year&gt;1999&lt;/year&gt;; Vol. &lt;volume&gt;7&lt;/volume&gt;, p &lt;fpage&gt;55&lt;/fpage&gt;.
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+
+&lt;ref id="ref29"&gt;
+&lt;citation citation-type="patent" id="cit29"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Innes&lt;/surname&gt;, 
+&lt;initials&gt;R. A.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Sugimoto&lt;/surname&gt;, 
+&lt;initials&gt;M.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Fukunaga&lt;/surname&gt;, 
+&lt;initials&gt;T.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; &lt;article-title&gt;Reforming process
+using monofunctional catalyst containing bismuth&lt;/article-title&gt;. 
+U.S. Patent No. &lt;patent number="5,851,379" office-code="US"&gt;5,851,379&lt;/patent&gt;, 
+December 22, &lt;year&gt;1998&lt;/year&gt;.
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+
+&lt;ref id="ref37"&gt;
+&lt;citation citation-type="patent" id="cit37"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Fernando&lt;/surname&gt;, 
+&lt;initials&gt;S.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Gunawardena&lt;/surname&gt;, 
+&lt;initials&gt;D. A.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; &lt;article-title&gt;Deoxygenation 
+of biomass derived oxygenates ... direct methane intervention&lt;/article-title&gt;. 
+U.S. Patent Application No. &lt;patent kind-code="A1" number="2011/0313219 " 
+office-code="US"&gt;US 2011/0313219 A1&lt;/patent&gt;, December 22, &lt;year&gt;2011&lt;/year&gt;.
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref89"&gt;
+&lt;citation citation-type="unpublished"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Hazel&lt;/surname&gt;, 
+&lt;initials&gt;R. D.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Tian&lt;/surname&gt;, 
+&lt;initials&gt;K.&lt;/initials&gt; &lt;/name&gt;; &lt;name&gt;&lt;surname&gt;de los Santos&lt;/surname&gt;, 
+&lt;initials&gt;C.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; Unpublished work. 
+&lt;/citation&gt;
+&lt;/ref&gt;
+...   
+&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

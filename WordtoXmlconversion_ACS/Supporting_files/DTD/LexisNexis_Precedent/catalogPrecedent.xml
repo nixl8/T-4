@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE catalog PUBLIC "-//OASIS//DTD Entity Resolution XML Catalog V1.0//EN" "http://www.oasis-open.org/committees/entity/release/1.0/catalog.dtd">
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+
+    <!-- <uri name="http://www.lexisnexis.com/namespace/uk/precedent" uri="file://///voyager/templates/schemas/knowhow/precedents/Precedent-precedent.xsd"/> -->
+<uriSuffix uriSuffix="voyager\templates\schemas\knowhow\precedents\Precedent-Reference.xsd" uri="file://///voyager/templates/schemas/knowhow/precedents/Precedent-precedent.xsd"/>
+<uriSuffix uriSuffix="lngsydappp070\public\epic43\Epicpc\Doctypes\psl-precedent\Precedent-Reference.xsd" uri="file://///lngsydappp070.corp.regn.net/source/lib/xml/psl-precedent/Precedent-Reference.xsd"/>
+<uriSuffix uriSuffix="lngsydappp070\source\lib\xml\psl-precedent\Precedent-Reference.xsd" uri="file://///lngsydappp070.corp.regn.net/source/lib/xml/psl-precedent/Precedent-Reference.xsd"/>
+<uriSuffix uriSuffix="\\voyager\templates\Schemas\KnowHow\Precedents\Precedent-Reference.xsd" uri="file://///voyager/templates/schemas/knowhow/precedents/Precedent-precedent.xsd"/> 
+
+
+</catalog>

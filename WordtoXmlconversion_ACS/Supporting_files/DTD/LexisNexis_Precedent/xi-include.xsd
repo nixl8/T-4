@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.w3.org/2001/XInclude">
+   <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-precedent.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+   <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  <xs:element name="include" type="xi:includeType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>This file is part of the LexisNexis XML Precedent schema</p>
+            <p>This xi-include.rnc file provides the xi:include element, which is</p>
+            <p>defined by the World Wide Web Consortium XML Inclusions</p>
+            <p>recommendation. This is used in the LexisNexis Precedent schema to provide</p>
+            <p>for content re-use applications. A full description of this</p>
+            <p>element can be found at:</p>
+            <p>http://www.w3.org/TR/2004/PR-xinclude-20040930.</p>
+            <p>define the include element</p>
+         </xs:documentation>
+      </xs:annotation>
+    
+  </xs:element>
+   <xs:complexType name="includeType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>This file is part of the LexisNexis XML Precedent schema</p>
+            <p>This xi-include.rnc file provides the xi:include element, which is</p>
+            <p>defined by the World Wide Web Consortium XML Inclusions</p>
+            <p>recommendation. This is used in the LexisNexis Precedent schema to provide</p>
+            <p>for content re-use applications. A full description of this</p>
+            <p>element can be found at:</p>
+            <p>http://www.w3.org/TR/2004/PR-xinclude-20040930.</p>
+            <p>define the include element</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:sequence>
+         <xs:element minOccurs="0" name="fallback" type="xi:fallbackType"/>
+      </xs:sequence>
+      <xs:attribute name="href" use="required" type="xs:anyURI"/>
+    </xs:complexType>
+  <xs:complexType mixed="true" name="fallbackType">
+      <xs:group minOccurs="0"
+                maxOccurs="unbounded"
+                ref="xi:xiInclude.fallback.model"/>
+    </xs:complexType>
+  <xs:group name="xiInclude.fallback.model">
+      <xs:choice>
+         <xs:element name="include" type="xi:includeType"/>
+         <xs:group ref="lnb-prec:inline.content.inner"/>
+      </xs:choice>
+  </xs:group>
+</xs:schema>

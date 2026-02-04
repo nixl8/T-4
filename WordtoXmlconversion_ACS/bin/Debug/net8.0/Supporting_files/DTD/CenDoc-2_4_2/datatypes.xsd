@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:	     2.4                                                                       -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        datatypes.xsd                                          -->
+<!--  DESCRIPTION:   Schemas for reused base datatypes                      -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                           CHANGE HISTORY
+	======================================================================
+	2.4.1		08/26/2013		mb/js
+	1. Added the elements 'cl:audio' and 'cl:video' in 'display-group' [GPMS-168].
+
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3.3		02/01/2013		js
+	1. Created new attribute group "line-spacing-att" [GPMS-143].
+
+	2.3.2		11/09/2012		js
+	1. Added new enumeration value to the attribute "suppress" [GPMS-123].
+
+	2.3		10/24/2012		js/mb
+	1. Added <cl:excerpt> to <cl:para-group> [GPMS-112].
+	2. Updated the schema version to 2.3 [GPMS-117].
+	3. Replaced <cl:case> with <cl-ext:case> in "float-group",
+		replaced reference to float-group with references to elements in
+		"para-contents-group" and in "para-level-group" [GPMS-113] 
+
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87].
+
+	2.0.11		07/02/2012		js
+	1) Added new enumeration values to the attribute "suppress" [GPMS-83].
+
+	2.0.6		05/14/2012		js
+	1) Created new element group "format-mixed-group" [GPMS-75].
+	
+	2.0		02/27/2012		js
+	1. Updated the xsd:import path from MathML2 into MathML3 [GPMS-54]
+	2. Added new attribute "suppress" for block-level elements [GPMS-55]
+	3. Deleted the phone-type model [GPMS-56].
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+
+	1.5.3.0		01/05/2012		js
+	1. Added <cl:quiz> to cl:inside-cell-group [GPMS-30]
+	2. Added <cl:note> to cl:para-contents-group [GPMS-32]
+
+	1.5.3.0		09/28/2011		js
+	1. Created new attribute group "reference-atts" [RFC-179].
+	2. Removed element <cl:discussion-list> from closing-group, added to list-group.  [RFC-173]
+
+	1.5.3.0		08/31/2011		js
+	1. Added the element vignette in opening-group
+	2. Added the element pulled-content in PARA GROUP block
+	3. Added the element case in FLOAT block
+
+	NG_1.5.2		04/14/2011		mb
+	1. Added "phrase" element to phrase-group. [RFC-118]
+	2. Updated comments.
+
+	NG_1.5.2		01/13/2011		wl
+	1)  updated the position list to include additional values for NB/NG  ( top, bottom, right, left,  overlap) 
+
+	NG_1.5.2		12/28/2010		wl
+	1) added optional id-sequence attribute to both the required and optional ID attribute groups.
+
+	NG_1.5.2		12/06/2010		wl
+	1) added literal layout to cip-data. removed  the format-mixed-type structure and replaced with elements from plus literal layout element
+
+	1.5.2   Version      CenDoc Production    02/11/10    	      wl
+	======================================================================
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<xsd:annotation>
+		<xsd:documentation>Reused base datatypes</xsd:documentation>
+	</xsd:annotation>
+	<!-- 
+	============================================================================   
+                    INCLUDES
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                   IMPORTS
+	============================================================================   
+	-->
+	<!--       CENDOC  EXTENSIONS  -->
+	<xsd:import namespace="http://xml.cengage-learning.com/cendoc-ext" schemaLocation="cendoc-ext.xsd"/>
+	<!--        MATHML NAMESPACE  -->
+	<xsd:import namespace="http://www.w3.org/1998/Math/MathML" schemaLocation="mathml3/mathml3.xsd"/>
+	<!-- 
+   	============================================================================   
+                   COMMON  COMPLEX  DATATYPES
+   	============================================================================   
+	-->
+	<!--                 EMPTY TYPE                 -->
+	<xsd:complexType name="empty-type">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for empty elements with optional ID.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                 STRING  TYPE               -->
+	<xsd:complexType name="string-type">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for elements containing plain string with optional ID.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:string">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--    INTERNAL  NON-EMPTY STRING TYPE         -->
+	<xsd:simpleType name="non-empty-string">
+		<xsd:annotation>
+			<xsd:documentation>Internal datatype defining non-empty string.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:normalizedString">
+			<xsd:minLength value="1"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!--        NON-EMPTY STRING  TYPE              -->
+	<xsd:complexType name="non-empty-type">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for elements containing non-empty string with optional ID.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="cl:non-empty-string">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--             INTEGER  TYPE                  -->
+	<xsd:complexType name="positive-integer-type">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for numeric elements containing integer number with optional ID.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:positiveInteger">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--               PARA  TYPE                   -->
+	<xsd:complexType name="para-type">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for elements containig paragraphs.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence maxOccurs="unbounded">
+			<xsd:element ref="cl:para"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--          PARA - ID   TYPE                  -->
+	<xsd:complexType name="para-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for elements containig paragraphs with optional ID.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:para-type">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--         PHRASE  MIXED  TYPE                -->
+	<xsd:complexType name="phrase-mixed-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for mixed-type elements containing phrase-level components.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:group ref="cl:phrase-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--           FORMAT  MIXED  TYPE              -->
+	<xsd:complexType name="format-mixed-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for mixed-type elements containing styling components.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--         FORMAT - ID  MIXED  TYPE           -->
+	<xsd:complexType name="format-mixed-type-with-id" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for mixed-type elements containing styling components with optional ID.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--
+	============================================================================   
+                   ATTRIBUTE  GROUPS
+   	============================================================================   
+   	-->
+	<!--                 OPTIONAL  ID                   -->
+	<xsd:attributeGroup name="id-optional-att">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute containing a unique identifier for the element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="identifier" type="xsd:ID" use="optional"/>
+		<xsd:attribute name="id-sequence" type="xsd:string" use="optional"/>
+	</xsd:attributeGroup>
+	<!--                REQUIRED  ID                    -->
+	<xsd:attributeGroup name="id-required-att">
+		<xsd:annotation>
+			<xsd:documentation>Required attribute containing a unique identifier for the element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="identifier" type="xsd:ID" use="required"/>
+		<xsd:attribute name="id-sequence" type="xsd:string" use="optional"/>
+	</xsd:attributeGroup>
+	<!--                 OPTIONAL  TYPE                   -->
+	<xsd:attributeGroup name="type-optional-att">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute containing a type for the element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="type" type="xsd:string" use="optional"/>
+	</xsd:attributeGroup>
+	<!--                 OPTIONAL  LINE  SPACING                   -->
+	<xsd:attributeGroup name="line-spacing-att">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute indicating the amount of spacing between lines of text.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="line-spacing" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:string">
+					<xsd:pattern value="[1-9][0-9.]*"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--                OPTIONAL  LINK                  -->
+	<xsd:attributeGroup name="link-optional-att">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute containing a target for a link.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="link-target" type="xsd:string" use="optional"/>
+	</xsd:attributeGroup>
+	<!--                   REQUIRED  LINK               -->
+	<xsd:attributeGroup name="link-required-att">
+		<xsd:annotation>
+			<xsd:documentation>This attribute allows for the required link-target attribute containing a target for a link. The element was made 
+			optional so that we could accomodate link-targets unpopulated however the the elements identified by link-required-atts 
+			should contain a value most of the time</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="link-target" type="xsd:string" use="optional"/>
+	</xsd:attributeGroup>
+	<!--             NUMBERING  ATTRIBUTE               -->
+	<xsd:attributeGroup name="numbering-atts">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute indicating should this element be numbered?  Values are:
+                          numbered    element should be numbered
+                          nonumber    element shouldn't be numbered.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="number">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="numbered"/>
+					<xsd:enumeration value="nonumber"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--            POSITION  ATTRIBUTE                 -->
+	<xsd:attributeGroup name="position-atts">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute indicating should this element be anchored or can it float? Values are:
+                          fixed  --    Element must remain in a same place as in the source XML file
+                          float   --    Elements may be moved to a new column or page, a new window, etc.
+                          margin --  In print, element should be placed in the margin or gutter. Online item should 
+                                       remain closely associated with the text.
+                          background --	In print, element should be placed in the background of the page or other object. 
+                          overlap  -- In print, when we have two images overlapping one another
+                          top --  object appears at the top of the selected section
+                          bottom - object appears at the bottom of the selected section  
+                          right -- object appears to the right side
+                          left -- object appears to the left side
+                          </xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="position">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="background"/>
+					<xsd:enumeration value="fixed"/>
+					<xsd:enumeration value="float"/>
+					<xsd:enumeration value="margin"/>
+					<xsd:enumeration value="top"/>
+					<xsd:enumeration value="bottom"/>
+					<xsd:enumeration value="right"/>
+					<xsd:enumeration value="left"/>
+					<xsd:enumeration value="overlap"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--              PRINT LINE NUMBERS                -->
+	<xsd:attributeGroup name="print-line-numbers-atts">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute indicating whether line numbers should be added during typesetting.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="print-line-numbers">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="yes"/>
+					<xsd:enumeration value="no"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--              REFERENCE ATTRIBUTES                -->
+	<xsd:attributeGroup name="reference-atts">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute indicating whether line numbers should be added during typesetting.</xsd:documentation>
+			<xsd:documentation>Attribute "target-type":  Type of the target; used to auto-generate text (e.g. "See pages " for "page-range" type); values are:
+                          page - cross-reference to specific page
+                          page-range - reference to set of pages
+                          generated-number - auto-generated number of cross-referenced element (e.g. table)
+                          label - label used 
+                          title - title used as a cross-reference to an element (e.g. figure).</xsd:documentation>
+			<xsd:documentation>Attribute "pre-text":   Text before generated text (e.g. ' (')</xsd:documentation>
+			<xsd:documentation>Attribute "post-text":  Text after generated text  (e.g. ').')</xsd:documentation>
+			<xsd:documentation>Attribute "replacement-text": Text that replaces xref in online version (e.g. '.')</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="target-type" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="page-range"/>
+					<xsd:enumeration value="page-start"/>
+					<xsd:enumeration value="title"/>
+					<xsd:enumeration value="label"/>
+					<xsd:enumeration value="generated-number"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="pre-text" type="cl:non-empty-string" use="optional"/>
+		<xsd:attribute name="post-text" type="cl:non-empty-string" use="optional"/>
+		<xsd:attribute name="replacement-text" type="cl:non-empty-string" use="optional"/>
+		<xsd:attribute name="ordinal" type="xsd:string" use="optional"/>
+		<xsd:attribute name="link-chapter" type="cl:non-empty-string" use="optional"/>
+		<xsd:attribute name="link-section" type="cl:non-empty-string" use="optional"/>
+	</xsd:attributeGroup>
+	<!--             SUPPRESS  ATTRIBUTE               -->
+	<xsd:attributeGroup name="suppress-atts">
+		<xsd:annotation>
+			<xsd:documentation>Optional attribute indicating should this element be suppressed in product.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="suppress" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="copyright_exclude_title"/>
+					<xsd:enumeration value="copyright_include_title"/>
+					<xsd:enumeration value="mathml_offset"/>
+					<xsd:enumeration value="yes"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!-- 
+	============================================================================   
+                   HIERARCHY  GROUPS
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                    OPENING   GROUP
+	============================================================================   
+	-->
+	<xsd:group name="opening-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused groups that contains semantically named opening elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:acknowledgements" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:introduction" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:overview" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:preface" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:vignette" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    CLOSING   GROUP
+	============================================================================   
+	-->
+	<xsd:group name="closing-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused groups that contains semantically named closing elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:auto-generate" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:appendix" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:bibliography" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:glossary" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:summary" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                   SEMANTIC  GROUPS
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                    DESCRIPTIVE  METADATA  GROUP
+	============================================================================   
+	-->
+	<!--            METADATA  OBJECT  TYPE              -->
+	<xsd:complexType name="metadata-object-type" abstract="true">
+		<xsd:annotation>
+			<xsd:documentation>Base abstract datatype used for defining metadata objects.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:complexType>
+	<!--               METADATA  OBJECT                 -->
+	<xsd:element name="metadata-object" type="cl:metadata-object-type" abstract="true">
+		<xsd:annotation>
+			<xsd:documentation>Abstract element serving as a base for defining metadata objects.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--             METADATA  SET  TYPE                -->
+	<xsd:complexType name="metadata-set-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Abstract datatype serving as a base for defining sets of metadata terms.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:metadata-object-type">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:element ref="cl:metadata-term"/>
+				</xsd:choice>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--         MEDIA  METADATA  SET  TYPE             -->
+	<xsd:complexType name="metadata-media-set-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Abstract datatype serving as a base for defining sets of media metadata terms.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:metadata-object-type">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:element ref="cl:metadata-media-term"/>
+				</xsd:choice>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--          METADATA  WRAPPER  MODEL              -->
+	<xsd:complexType name="metadata-wrapper-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for metadata wrapper.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:metadata-object" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--            METADATA  WRAPPER                   -->
+	<xsd:element name="metadata-wrapper" type="cl:metadata-wrapper-model">
+		<xsd:annotation>
+			<xsd:documentation>Container for all metadata terms sets.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--             DESCRIPTIVE  MEDIA  META                 -->
+	<xsd:element name="descriptive-media-meta" type="cl:metadata-media-set-type" substitutionGroup="cl:metadata-object">
+		<xsd:annotation>
+			<xsd:documentation>Descriptive meta container for media elements.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--            DESCRIPTIVE  META                   -->
+	<xsd:element name="descriptive-meta" type="cl:metadata-set-type" substitutionGroup="cl:metadata-object">
+		<xsd:annotation>
+			<xsd:documentation>Descriptive metadata container for other than media elements.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--             METADATA  TERM  TYPE               -->
+	<xsd:complexType name="metadata-term-type">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for metadata term.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:normalizedString">
+				<xsd:attribute name="id" type="xsd:normalizedString"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--                METADATA  TERM                  -->
+	<xsd:element name="metadata-term" type="cl:metadata-term-type" abstract="true">
+		<xsd:annotation>
+			<xsd:documentation>Descriptive metadata term.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--          MEDIA  METADATA  TERM                 -->
+	<xsd:element name="metadata-media-term" type="cl:metadata-term-type" abstract="true">
+		<xsd:annotation>
+			<xsd:documentation>Media descriptive metadata term.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    BREAK  GROUP
+	============================================================================   
+	-->
+	<xsd:group name="break-group">
+		<xsd:annotation>
+			<xsd:documentation>A groups that contains elements forcing formatting break.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:hr" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:lb" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    DISPLAY GROUP
+	============================================================================   
+	-->
+	<xsd:group name="display-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains  graphical or other image-related elements. 
+			The display elements may occur within the text of a table cell or paragraph although they are typically 
+			at the same hierarchical level as a paragraph.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:audio" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:chem-struct" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:math-expr" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:media" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:literal-layout" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:auto-generate" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:video" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    ENDING GROUP
+	============================================================================   
+	-->
+	<xsd:group name="ending-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains  elements that can occur after the table, figure or 
+			math, and after case, dialog and other para-level elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:credit-byline" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:source" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:ext-xref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:uri" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:ref-note-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:xref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:email" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    FORMAT GROUP
+	============================================================================   
+	-->
+	<xsd:group name="format-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains elements used to make text typographically distinct 
+			or to insert a small image like an icon or a image of a special character.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:fraction" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:inline-math" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:inline-graphic" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:style" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:subscript" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:superscript" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+						FORMAT MIXED GROUP
+	============================================================================   
+	-->
+	<xsd:group name="format-mixed-group">
+		<xsd:annotation>
+			<xsd:documentation>Group containing styling and linking components for mixed-type elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    LINK GROUPS
+	============================================================================   
+	-->
+	<!--                LINK  GROUP                     -->
+	<xsd:group name="link-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains elements that act as one end of a link or 
+			a cross-reference, either internal or external. </xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:citation" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:ext-xref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:footnote" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:footnote-ref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:ref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:uri" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:aux-ref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:xref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:email" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!--              CROSS-REFERENCE  GROUP            -->
+	<xsd:group name="cross-reference-group">
+		<xsd:annotation>
+			<xsd:documentation>Elements that are used to cross-reference to various targets (pages, chapters, 
+            figures, tables etc.) in print and/or may act as a "hot" hyperlink in online version.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:ext-xref" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:xref" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    LIST GROUP
+	============================================================================  
+	-->
+	<xsd:group name="list-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains all the types of lists that may occur as part of 
+			the text, therefore excluding References/Notes Lists.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:activities" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:chronology" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:credits-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:discussion-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:key-people-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:key-term-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:outline-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:paired-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:procedure" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:reviewers-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:uri-list" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+					MULTIMEDIA  GROUP
+	============================================================================   
+	-->
+	<xsd:group name="multimedia-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group for audio and video elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:multimedia-source" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:track" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    PARA  GROUP
+	============================================================================   
+	-->
+	<xsd:group name="para-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains elements that is at the same structural level as 
+			a paragraph, for example, a dialog, etc.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:annotation" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:blockquote" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:block-computer-code" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:dialog" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:epigraph" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:example" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:excerpt" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:learn-obj-list" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:note" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:person" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:pulled-content" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:reading-passage" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:verse-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!--
+	=======================================================================   
+                    PHRASE  GROUP
+	============================================================================   
+	-->
+	<xsd:group name="phrase-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains elements used to identify particular phrases 
+			or other low-level semantic content within the text flow.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:acronym" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:acronym-def" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:date-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:fib-response" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:IndexEntry" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:inline-computer-code" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:key-term-entry" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:gloss-term" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:learn-obj" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:org" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:person-name" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:phrase" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:pronunc" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:quote" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:stage-direction" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="m:math" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    INSIDE  CELL GROUP
+	============================================================================   
+	-->
+	<xsd:group name="inside-cell-group">
+		<xsd:annotation>
+			<xsd:documentation>A group that contains all elements used only within table cells, usually to achieve 
+			a particular appearance or to organize the material within a single cell. </xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:para-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:phrase-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:heading" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:space" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:quiz" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    PARA CONTENTS GROUP
+	============================================================================   
+	-->
+	<xsd:group name="para-contents-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains elements that can occur within a para.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:phrase-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:figure" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:sidebar" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:table-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:annotation" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:note" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    PARA LEVEL GROUP
+	============================================================================   
+	-->
+	<xsd:group name="para-level-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains elements that can occur at the same level as para 
+			(can be mixed with paras).</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:para-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:figure" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:sidebar" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:table-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:quiz" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:any namespace="http://xml.cengage-learning.com/cendoc-ext" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!--
+	============================================================================   
+                    PARA-LEVEL-GROUP CONCATENTATED
+	============================================================================   
+	-->
+	<xsd:group name="para-level-abbreviated-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains elements that can occur at the same level as para 
+			(can be mixed with paras).</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:para-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:float-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:quiz" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    TITLE   GROUP
+	============================================================================   
+	-->
+	<xsd:group name="title-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains title-like elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:title" minOccurs="0"/>
+			<xsd:element ref="cl:subtitle" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:alt-title" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    FLOAT   GROUP
+	============================================================================   
+	-->
+	<xsd:group name="float-group">
+		<xsd:annotation>
+			<xsd:documentation>Reused group that contains elements that can float within their context.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl-ext:case" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:figure" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:sidebar" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:table-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+</xsd:schema>

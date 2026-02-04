@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN" "xui.dtd">
+<window orient="horizontal" focus="findtext" modal="false" title="Find">
+	<script type="application/x-javascript" ev:event="WindowClosing">
+		
+		var cmd ="findreplacehouse_dlg::gDlg = 0"
+		Acl.eval(cmd)
+	</script>
+	<script type="application/x-javascript" ev:event="WindowLoad"> 
+		
+		var ruleName=Acl.eval("configToJS::parseRuleName()")
+		
+		var arrRuleName=ruleName.split(",");
+		var countRuleName=arrRuleName.length
+	
+		var ruleId=Acl.eval("configToJS::parseRuleId()")
+		var arrRuleId=ruleId.split(",");
+		var dlgdoc = Application.event.target.dialogView.document;
+		// now get the target box
+		var box = dlgdoc.getElementById("gridRuleCheckBoxList");
+        // create a new textbox
+		for(i=0;i<=countRuleName-1;i++){
+			
+          	var tb = dlgdoc.createElement("checkbox");
+         	// set the ID attribute
+         	tb.setAttribute("id", arrRuleId[i])
+	 		tb.setAttribute("label", arrRuleName[i] )
+        	// finally, add the new textbox to the exiting box
+          	box.appendChild(tb);
+		}
+		
+		var houseNameList=Acl.eval("configToJS::parseHouseName()")
+        var arrHouseNameList=houseNameList.split("%")
+        var countHouseName= arrHouseNameList.length
+        var comboBoxRule = dlgdoc.getElementById("ruleList");
+        for(i=0;i<=countHouseName-1;i++){
+            var list = dlgdoc.createElement("listitem");
+            // set the ID attribute
+            list.setAttribute("id", arrHouseNameList[i])
+            list.setAttribute("label", arrHouseNameList[i] )
+			// finally, add the new textbox to the exiting box
+            comboBoxRule.appendChild(list);
+		}		
+	</script>
+
+	<box orient="vertical">
+		<box orient="horizontal">
+		
+			<label label="Type Of Document"/>
+			<combobox id="ruleList" sorted="true" type="dropdown" width="240" >
+				<script type="application/x-javascript" ev:event="domactivate">
+					var document = Application.event.target.ownerDocument;
+					var value = document.getElementById("ruleList").getAttribute("value");
+					var checkStatus = dlgdoc.getElementById("selecttAll").getAttribute("checkstate");
+					var ruleName=Acl.eval("configToJS::parseRuleName()")
+					var arrRuleName=ruleName.split(",");
+					var ruleId=Acl.eval("configToJS::parseRuleId()")
+					var arrRuleId=ruleId.split(",");
+					
+					var houseType=Acl.eval("configToJS::parseHouseName()")
+					var arrHouseType=houseType.split("%")
+					var countHouseType=arrHouseType.length
+				
+					var cmdRules="configToJS::returnHouseWiseId("+"\""+value+"\""+")"
+					var houseRules=Acl.eval(cmdRules)
+					var arrhouseRules=houseRules.split(",")
+					
+					var countHouseRule=arrhouseRules.length
+					
+					var cmdNames="configToJS::returnHouseWiseName("+"\""+value+"\""+")"
+					var houseRuleNames=Acl.eval(cmdNames)
+					var arrHouseNames=houseRuleNames.split("%")
+					
+					var dlgdoc = Application.event.target.ownerDocument;
+					// now get the target box
+					var box = dlgdoc.getElementById("gridRuleCheckBoxList");
+					var newbox=box.cloneNode(false);
+					for(i=0;i<=countHouseRule-1;i++){
+						var tb = dlgdoc.createElement("checkbox");
+						// set the ID attribute
+						tb.setAttribute("id", arrhouseRules[i])
+						tb.setAttribute("label", arrHouseNames[i] )
+						// finally, add the new textbox to the exiting box
+						newbox.appendChild(tb);
+					}
+					box.parentNode.replaceChild(newbox,box);	
+				</script>
+			</combobox>
+		
+			<checkbox label="Select All Rules" id="selecttAll">
+				<script ev:event="DOMActivate" type="application/javascript">
+					var dlgdoc = Application.event.target.ownerDocument;
+					var checkStatus = dlgdoc.getElementById("selecttAll").getAttribute("checkstate");
+					if(checkStatus=="checked"){
+						var checkboxNodeList = dlgdoc.getElementById("gridRuleCheckBoxList").childNodes
+						var nodeListLength=dlgdoc.getElementById("gridRuleCheckBoxList").childNodes.length
+						for(i=0;i<=nodeListLength;i++){
+							var nodeElement=checkboxNodeList.item(i).setAttribute("checked","true")
+							
+						}
+						
+					}
+					if(checkStatus=="unchecked"){
+						//Application.alert("unchecked")
+						var checkboxNodeList = dlgdoc.getElementById("gridRuleCheckBoxList").childNodes
+						var nodeListLength=dlgdoc.getElementById("gridRuleCheckBoxList").childNodes.length
+						for(i=0;i<=nodeListLength;i++){
+							var nodeElement=checkboxNodeList.item(i).setAttribute("checked","false")
+							
+						}
+					}
+				</script>
+			</checkbox>			
+		</box>
+
+		<box orient="horizontal">
+			<grid id="gridRuleCheckBoxList">	
+			</grid>
+		</box>
+
+		<box>
+			<button id="applyRules" label="Apply Rules">
+				<script type="application/x-javascript" ev:event="DOMActivate">
+				
+				
+					var cmdCT ="findreplacehouse_dlg::switchOFFChangeTracking()"
+					Acl.eval(cmdCT)
+						
+						
+					var dlgdoc = Application.event.target.ownerDocument;
+					var functionName=Acl.eval("configToJS::parseFunctionName()")
+					var arrFunctionName=functionName.split(",");
+
+					var searchString=Acl.eval("configToJS::parseSearchString()")
+					var arrSearchString=searchString.split("%");
+					
+					var replaceString=Acl.eval("configToJS::parseReplaceString()")
+					var arrReplaceString=replaceString.split("%");
+
+					var countFunctionName=arrFunctionName.length
+					
+					for(i=0;i<=countFunctionName-1;i++){
+						arrFunctionName[i]=arrFunctionName[i]+"("+"\""+arrSearchString[i]+"\""+","+"\""+arrReplaceString[i]+"\""+")"
+						
+					}
+
+					var checkboxNodeList = dlgdoc.getElementById("gridRuleCheckBoxList").childNodes
+					var nodeListLength=dlgdoc.getElementById("gridRuleCheckBoxList").childNodes.length
+					var checkStatus = dlgdoc.getElementById("selecttAll").getAttribute("checkstate");
+					
+					var checkedRules=[]
+                    var container = dlgdoc.getElementById("gridRuleCheckBoxList");
+                    var childs = container.getElementsByTagName("checkbox");
+                    for (i = 0; i <=childs.length-1; i++) {
+                        if(childs.item(i).getAttribute("checked")=="true"){
+                            checkedRules.push(childs.item(i).getAttribute("id"))
+                        }                              
+                    }
+
+					var singleToDouble=2
+					var doubleToSingle=1
+					
+					var selectedRules=checkedRules
+					var countSelectedRule=checkedRules.length
+					var flagSingleToDouble=false
+					var flagDoubleToSIngle=false
+					
+					
+					for(i=0;i<=countSelectedRule-1;i++){
+						if(selectedRules[i]==singleToDouble){
+							flagSingleToDouble=true
+						}
+						if(selectedRules[i]==doubleToSingle){
+							flagDoubleToSIngle=true
+						}
+					}
+					if(flagSingleToDouble==true){
+						if(flagDoubleToSIngle==true){
+						
+							Application.alert("Both Double to Single and Single To Double rules selected. Please select only one.")
+							flagDoubleToSIngle=false
+							flagSingleToDouble=false
+							exit
+						}
+						var arrImplementFunction=[]
+						var ruleIdCount=arrRuleId.length
+						var checkedRulesCount=checkedRules.length
+						for(i=0;i<=ruleIdCount-1;i++){
+							for(j=0;j<=checkedRulesCount-1;j++){
+								var x=parseInt(arrRuleId[i].toString())
+								var y=parseInt(checkedRules[j].toString())
+								if(x==y){
+									arrImplementFunction.push(arrFunctionName[i])	
+								}
+								else{
+									continue;
+								}				
+							
+							}
+						}
+						
+						var countFunctionArray=arrImplementFunction.length
+						for(i=0;i<=countFunctionArray-1;i++){
+							var cmd ="findReplaceRules::"+arrImplementFunction[i]
+							Acl.eval(cmd)
+							//Application.alert(cmd)
+							
+						}
+						
+						if(checkedRules.length==0){
+                            Application.alert("No rules selected. Please choose the desired rule.")
+                        }
+                        else{
+                            Application.alert("Replacements completed successfully.")
+                        }
+						
+		
+					}
+					
+					else{
+						
+						var arrImplementFunction=[]
+						var ruleIdCount=arrRuleId.length
+						var checkedRulesCount=checkedRules.length
+						for(i=0;i<=ruleIdCount-1;i++){
+							for(j=0;j<=checkedRulesCount-1;j++){
+								var x=parseInt(arrRuleId[i].toString())
+								var y=parseInt(checkedRules[j].toString())
+								if(x==y){
+									arrImplementFunction.push(arrFunctionName[i])	
+								}
+								else{
+									continue;
+								}				
+							
+							}
+						}
+						
+						
+						
+						var countFunctionArray=arrImplementFunction.length
+						for(i=0;i<=countFunctionArray-1;i++){
+							var cmd ="findReplaceRules::"+arrImplementFunction[i]
+							Acl.eval(cmd)
+							//Application.alert(cmd)
+							
+						}
+						
+						if(checkedRules.length==0){
+                            Application.alert("No rules selected. Please choose the desired rule.")
+                        }
+                        else{
+                            Application.alert("Replacements completed successfully.")
+                        }
+						for (i = 0; i <=childs.length-1; i++) {
+							if(childs.item(i).getAttribute("checked")=="true"){
+								checkedRules.push(childs.item(i).getAttribute("id"))
+							}                              
+						}
+						
+					}
+					
+					var cmdCT ="findreplacehouse_dlg::restoreChangeTracking()"
+					Acl.eval(cmdCT)
+					
+				</script>
+			</button>
+			<button id="Cancel" label="Cancel">
+				<script ev:event="domactivate" ev:propagate="continue" type="application/x-javascript">
+					var cmd ="findreplacehouse_dlg::gDlg = 0"
+					Acl.eval(cmd)
+					var dialog = Application.event.view.window;
+					dialog.close();
+				</script>
+			</button>
+		</box>
+	</box>
+</window>

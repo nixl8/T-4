@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8"/>
+	<title>SCM6 Content Specification (SCJATS and SCBITS) Revision History</title>
+	<meta name="revision" content="1.12"/>
+	<meta name="date" content="January 2018"/>
+	<meta name="author" content="Silverchair Information Systems"/>
+	<meta name="web" content="http://www.silverchair.com"/>
+	<link type="text/css" rel="stylesheet" href="supportfiles/sisspec.css"/>
+<script src="supportfiles/jquery.min.js" type="text/javascript"></script>
+<script src="supportfiles/jquery.tableofcontents.min.js" type="text/javascript"></script>
+<script src="supportfiles/startup.js" type="text/javascript"></script>
+</head>
+<body>
+
+<p><img src="http://www.silverchair.com/wp-content/uploads/2014/04/250x40logo.jpg" alt="Silverchair logo" />
+<p id="sisspectitle">
+<script type="text/javascript">
+<!--
+document.write(document.title);
+//-->
+</script>
+</p></p>
+
+<table>
+<caption id="documentrevisionhistory">Document Revision History</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:center;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Date</th>
+	<th style="text-align:center;">Version</th>
+	<th style="text-align:left;">Content Type</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">2016&#8211;09&#8211;21</td>
+	<td style="text-align:center;">1.0</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Initial release.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2016&#8211;10&#8211;25</td>
+	<td style="text-align:center;">1.1</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Removed categories at section level.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2016&#8211;10&#8211;25</td>
+	<td style="text-align:center;">1.1</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Removed &#8220;continuous&#8221; and &#8220;theme&#8221; from list of issue types.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2016&#8211;10&#8211;25</td>
+	<td style="text-align:center;">1.1</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added book specification (initial release).</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2016&#8211;12&#8211;22</td>
+	<td style="text-align:center;">1.2</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Added requirement that a package with an issue-meta file must match an existing issue record</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;01&#8211;22</td>
+	<td style="text-align:center;">1.3</td>
+	<td style="text-align:left;">Common</td>
+	<td style="text-align:left;">Expanded Address to include new child elements</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;02&#8211;07</td>
+	<td style="text-align:center;">1.4</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Updated XMLSpecJournProc narrative clarifying that cover images must meet required extensions (no PDF)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;02&#8211;14</td>
+	<td style="text-align:center;">1.4</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Added requirement that toc-content elements in issue-meta must be unique.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;02&#8211;15</td>
+	<td style="text-align:center;">1.4</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Removed restriction on links in section titles and headings.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;02&#8211;24</td>
+	<td style="text-align:center;">1.4</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for subtitle in title-group.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;03&#8211;01</td>
+	<td style="text-align:center;">1.4</td>
+	<td style="text-align:left;">Common</td>
+	<td style="text-align:left;">Added support for name-alternatives in contrib.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;03&#8211;15</td>
+	<td style="text-align:center;">1.4</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added 'month' and 'day' to book-meta/pub-date and updated publication date instructions.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;03&#8211;19</td>
+	<td style="text-align:center;">1.4</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for pub-history in book-meta and book-part-meta.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;03&#8211;26</td>
+	<td style="text-align:center;">1.5</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added section &#8220;Link to PDF of content&#8221; to specification.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;03&#8211;26</td>
+	<td style="text-align:center;">1.5</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for book-level assets (e.g. cover images).</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;04&#8211;02</td>
+	<td style="text-align:center;">1.5</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Removed restrictions on pub-history in book-meta and book-part-meta.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;04&#8211;02</td>
+	<td style="text-align:center;">1.5</td>
+	<td style="text-align:left;">Articles, Books</td>
+	<td style="text-align:left;">Added bio to authors.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;04&#8211;02</td>
+	<td style="text-align:center;">1.6</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Added ability to designate JAM and PAP articles in the XML.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;04&#8211;05</td>
+	<td style="text-align:center;">1.6</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Added option to create categories with type toc-heading during import.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;04&#8211;19</td>
+	<td style="text-align:center;">1.6</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added book-volume-number in book-meta</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;04&#8211;19</td>
+	<td style="text-align:center;">1.6</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for Book Series</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;04&#8211;19</td>
+	<td style="text-align:center;">1.6</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for subtitle in book-title-group.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;05&#8211;03</td>
+	<td style="text-align:center;">1.7</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for chapter xref within single xml Document</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;05&#8211;22</td>
+	<td style="text-align:center;">1.8</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for chapter keywords</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;05&#8211;30</td>
+	<td style="text-align:center;">1.8</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Added ability to include issue editors via the issue-meta file.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;06&#8211;05</td>
+	<td style="text-align:center;">1.8</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for MARC records</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;06&#8211;05</td>
+	<td style="text-align:center;">1.8</td>
+	<td style="text-align:left;">Articles, Books</td>
+	<td style="text-align:left;">Added support for excluding content from on-site purchase availability</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;06&#8211;05</td>
+	<td style="text-align:center;">1.8</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added optional id attribute to permissions (primarily for book-meta permissions).</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;06&#8211;22</td>
+	<td style="text-align:center;">1.9</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for permissions in book-part-meta</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;06&#8211;23</td>
+	<td style="text-align:center;">1.9</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Added support for dual issue numbering</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;07&#8211;06</td>
+	<td style="text-align:center;">1.10</td>
+	<td style="text-align:left;">Articles</td>
+	<td style="text-align:left;">Added support for pub-date in the issue-meta file</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;10&#8211;08</td>
+	<td style="text-align:center;">1.10</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added section &#8220;Book metadata replacements.&#8221;</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;12&#8211;21</td>
+	<td style="text-align:center;">1.11</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added date-type=&#8220;reviewed&#8221; to pub-history</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2017&#8211;12&#8211;22</td>
+	<td style="text-align:center;">1.11</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added section &#8220;In progress books (advance publication)&#8221;</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2018&#8211;01&#8211;04</td>
+	<td style="text-align:center;">1.11</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for publication-format in pub-date.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2018&#8211;01&#8211;24</td>
+	<td style="text-align:center;">1.12</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for version history.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2018&#8211;01&#8211;26</td>
+	<td style="text-align:center;">1.12</td>
+	<td style="text-align:left;">Books</td>
+	<td style="text-align:left;">Added support for edition sets.</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

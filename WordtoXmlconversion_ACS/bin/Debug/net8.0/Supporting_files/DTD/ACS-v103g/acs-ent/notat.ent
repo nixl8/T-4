@@ -1,0 +1,100 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Notation Declarations                             -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Notation Declarations v1.0 20060324//EN"
+     Delivered as file "notat.ent"                                 -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    To name all the allowable notations               -->
+<!--                                                               -->
+<!-- CONTAINS:   Notation Declarations                             -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--               EQUATION NOTATION DECLARATIONS                  -->
+<!-- ============================================================= -->
+
+ 
+<!--               LATEX (for Mathematics)                         -->
+<!NOTATION  LaTeX  PUBLIC
+"+//ISBN 3-893-196463::Goosens//NOTATION Der LaTeX Begleiter//DE"    >
+
+ 
+<!--               TEX (for Mathematics)                           -->
+<!NOTATION  TeX    PUBLIC
+"+//ISBN 0-201-13448-9::Knuth//NOTATION The TeXbook//EN"             >
+
+
+<!-- ============================================================= -->
+<!--               GRAPHIC NOTATION DECLARATIONS                   -->
+<!-- ============================================================= -->
+
+
+<!--               CGM (Computer Graphics Metafile)                -->
+<!NOTATION cgmchar PUBLIC 
+"ISO 8632/2//NOTATION Character encoding//EN"                        >
+
+
+<!NOTATION cgmclear PUBLIC 
+"ISO 8632/4//NOTATION Clear text encoding//EN"                       >
+
+
+<!--               GIF (Graphic Interchange Format)                -->
+<!NOTATION gif     PUBLIC
+"-//ISBN 0-7923-9432-1::Graphic Notation//NOTATION CompuServe 
+Graphic Interchange Format//EN"                                      >
+
+
+<!--               EPS (Adobe's Encapsulate Postscript)            -->
+<!NOTATION eps     PUBLIC
+"+//ISBN 0-201-18127-4::Adobe//NOTATION PostScript Language Reference Manual//EN" 
+                                                                     >
+
+
+<!--               JPEG (Joint Photographic Experts Group raster)  -->
+<!NOTATION jpeg    PUBLIC
+"+//ISBN 0-7923-9432-1::Graphic Notation//NOTATION Joint Photographic Experts Group raster//EN"                               
+                                                                     >
+
+
+<!--               TIFF (Uncompressed)                             -->
+<!NOTATION tiff    PUBLIC
+"+//ISBN 0-7923-9432-1::Graphic Notation//NOTATION Aldus/Microsoft Tagged Interchange File Format//EN"
+                                                                     >
+
+
+<!-- ================== End Notation Module ====================== -->

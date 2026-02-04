@@ -1,0 +1,110 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Street Address: in an Address</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;street-address&gt;</h1>
+         <h1 class="elementname">Street Address: in an Address</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">A street address, as a part of an address.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Only street names and numbers should be considered as street addresses. Post office
+            boxes are outside the scope of this model.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT street-address (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-en20.html"><span class="elementtag">&lt;address&gt;</span></a> <a href="n-en20.html"><span class="elementname">Address/Contact Information</span></a>; <a href="n-7d20.html"><span class="elementtag">&lt;aff&gt;</span></a> <a href="n-7d20.html"><span class="elementname">Affiliation</span></a>; <a href="n-4u80.html"><span class="elementtag">&lt;corresp&gt;</span></a> <a href="n-4u80.html"><span class="elementname">Correspondence Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acscombsci.5b00106&lt;/doi&gt;
+&lt;document-title&gt;DNA-Encoded Solid-Phase ... Library Synthesis&lt;/document-title&gt;
+&lt;contrib-group&gt;
+&lt;contrib contrib-type="author" id="ath1"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Andrew B.&lt;/given-names&gt;&lt;surname&gt;MacConnell&lt;/surname&gt;
+&lt;/name&gt;&lt;xref rid="aff1d1"&gt;&lt;/xref&gt;&lt;xref rid="aff1d2"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+&lt;contrib contrib-type="author" id="ath2"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Patrick J.&lt;/given-names&gt;&lt;surname&gt;McEnaney&lt;/surname&gt;
+&lt;/name&gt;&lt;xref rid="aff1d1"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+&lt;contrib contrib-type="author" id="ath3"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Valerie J.&lt;/given-names&gt;&lt;surname&gt;Cavett&lt;/surname&gt;
+&lt;/name&gt;&lt;xref rid="aff1d1"&gt;&lt;/xref&gt;
+&lt;/contrib&gt;
+&lt;contrib contrib-type="author" corresponding="yes" id="ath4"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Brian M.&lt;/given-names&gt;&lt;surname&gt;Paegel&lt;/surname&gt;&lt;/name&gt;
+&lt;xref rid="cor1"&gt;&lt;/xref&gt;&lt;xref rid="aff1d1"&gt;&lt;/xref&gt;&lt;/contrib&gt;
+
+&lt;aff id="aff1"&gt;
+&lt;organization&gt;&lt;department id="aff1d1"&gt;&lt;label&gt;&amp;#x2020;&lt;/label&gt;Department of 
+Chemistry&lt;/department&gt; and &lt;department id="aff1d2"&gt;&lt;label&gt;&amp;#x2021;&lt;/label&gt;
+Doctoral Program in Chemical and Biological Sciences&lt;/department&gt;, 
+&lt;institution&gt;The Scripps Research Institute&lt;/institution&gt;&lt;/organization&gt;, 
+<strong><span class="focus">&lt;street-address&gt;130 Scripps Way&lt;/street-address&gt;</span></strong>, &lt;city&gt;Jupiter&lt;/city&gt;, 
+&lt;state-csu&gt;Florida&lt;/state-csu&gt; &lt;postal-code&gt;33458&lt;/postal-code&gt;, 
+&lt;country&gt;United States&lt;/country&gt;
+&lt;/aff&gt;
+&lt;/contrib-group&gt;
+    
+&lt;author-notes&gt;
+&lt;corresp id="cor1"&gt;&lt;label&gt;*&lt;/label&gt;
+E-mail: &lt;email&gt;briandna@scripps.edu&lt;/email&gt;.
+&lt;/corresp&gt;
+&lt;/author-notes&gt;
+...
+&lt;/document-meta&gt;
+...
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">ACSJournal-models-production.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

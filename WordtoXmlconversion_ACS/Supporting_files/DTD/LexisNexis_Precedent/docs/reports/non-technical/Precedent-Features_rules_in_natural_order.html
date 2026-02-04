@@ -1,0 +1,477 @@
+<html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <title>Precedent-Features.sch</title><style type="text/css">
+			table {
+				border-collapse: collapse;
+			}
+			th,
+			td {
+				border: 1px solid black;
+				margin: 0;
+				padding: 0.25em;
+			}
+			th, 
+			td {
+				text-align: center;
+			}
+			th.message, 
+			td.message {
+				text-align: left;
+			}
+			#summary th.role, 
+			#summary td.role {
+				text-align: left;
+			}
+			#summary td.rules {
+				text-align: right;
+			}
+			#summary tr.total {
+				border-top-style: double;
+			}
+			#summary tr.total td {
+				font-weight: bold;
+			}
+			.none	{
+				font-style: italic;
+			}
+			.name,
+			.value-of	{
+				color: black;
+				background-color: #F5DEB3;
+			}</style></head>
+   <body>
+      <h1>Precedent-Features.sch</h1>
+      <section>
+         <h1>Schematron for Checking Run Features</h1>
+         <section id="summary">
+            <h1>Summary</h1>
+            <table>
+               <thead>
+                  <tr>
+                     <th class="role">Role</th>
+                     <th class="rules">Total Rules</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr class="information">
+                     <td class="role">information</td>
+                     <td class="rules">25</td>
+                  </tr>
+                  <tr class="none">
+                     <td class="role">(none)</td>
+                     <td class="rules">0</td>
+                  </tr>
+                  <tr class="total">
+                     <td class="role">Total</td>
+                     <td class="rules">25</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+         <section id="rules">
+            <h1>Rules</h1>
+            <p>All the active rules in this schema, unsorted.</p>
+            <section>
+               <h1>Checking for various types of cross-references</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references within drafting-notes) was found. [ID: ED-PREC-run4-xrefs-IARDRJdqtI]</td>
+                        <td class="id">ED-PREC-run4-xrefs-IARDRJdqtI</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references to schedule) was found. [ID: ED-PREC-run4-xrefs-NC90E4u0jf]</td>
+                        <td class="id">ED-PREC-run4-xrefs-NC90E4u0jf</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references to numbered paragraph) was found. [ID: ED-PREC-run4-xrefs-4MM4MT08v2]</td>
+                        <td class="id">ED-PREC-run4-xrefs-4MM4MT08v2</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references to level 5 clause) was found. [ID: ED-PREC-run4-xrefs-IM0Q50tG21]</td>
+                        <td class="id">ED-PREC-run4-xrefs-IM0Q50tG21</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references to level 4 clause) was found. [ID: ED-PREC-run4-xrefs-80DCLAw3FP]</td>
+                        <td class="id">ED-PREC-run4-xrefs-80DCLAw3FP</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references to level 3 clause) was found. [ID: ED-PREC-run4-xrefs-613PAAqa5w]</td>
+                        <td class="id">ED-PREC-run4-xrefs-613PAAqa5w</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references to level 2 clause) was found. [ID: ED-PREC-run4-xrefs-16MMFPJ2lh]</td>
+                        <td class="id">ED-PREC-run4-xrefs-16MMFPJ2lh</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references to level 1 clause) was found. [ID: ED-PREC-run4-xrefs-RQEMF6TaN9]</td>
+                        <td class="id">ED-PREC-run4-xrefs-RQEMF6TaN9</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Cross-references to clause inside attachment) was found. [ID: ED-PREC-run4-xrefs-JTRUTM2Mz1]</td>
+                        <td class="id">ED-PREC-run4-xrefs-JTRUTM2Mz1</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for deprecated precedent</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Deprecated precedent) was found. [ID: ED-PREC-run4-deprecated-precedent-1ANH203ZIp]</td>
+                        <td class="id">ED-PREC-run4-deprecated-precedent-1ANH203ZIp</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for full-width tables</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Full-width table) was found. [ID: ED-PREC-run4-pgwide-table-1UQVRJ1Mrg]</td>
+                        <td class="id">ED-PREC-run4-pgwide-table-1UQVRJ1Mrg</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1></h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Paragraph or list inside table cell) was found. [ID: ED-PREC-run4-block-content-in-cell-P3L9LRzr61]</td>
+                        <td class="id">ED-PREC-run4-block-content-in-cell-P3L9LRzr61</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for party group titles</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Party group title) was found. [ID: ED-PREC-run4-party-group-title-1FIT42J9Qp]</td>
+                        <td class="id">ED-PREC-run4-party-group-title-1FIT42J9Qp</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for phrases</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Phrases) was found. [ID: ED-PREC-run4-phrases-GPTCKVPwMg]</td>
+                        <td class="id">ED-PREC-run4-phrases-GPTCKVPwMg</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for Schedule Part</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Schedule Part) was found. [ID: ED-PREC-run4-schedule-parts-1G3JLFHmbf]</td>
+                        <td class="id">ED-PREC-run4-schedule-parts-1G3JLFHmbf</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for RIOT blocks</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (RIOT blocks) was found. [ID: ED-PREC-run4-riot-blocks-7OITUO7nJK]</td>
+                        <td class="id">ED-PREC-run4-riot-blocks-7OITUO7nJK</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for mention of terms</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Reference to term) was found. [ID: ED-PREC-run4-terms-1M374PEe1x]</td>
+                        <td class="id">ED-PREC-run4-terms-1M374PEe1x</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Reference to document class term) was found. [ID: ED-PREC-run4-terms-15TAOA0Dpb]</td>
+                        <td class="id">ED-PREC-run4-terms-15TAOA0Dpb</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Reference to party item) was found. [ID: ED-PREC-run4-terms-M2OLC6WnjH]</td>
+                        <td class="id">ED-PREC-run4-terms-M2OLC6WnjH</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for automatic numbering of clauses</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND: Run 4 feature (Automatic numbering of clauses) was found. Numbering used: <span class="value-of">{@number-type}</span> [ID: ED-PREC-run4-clause-auto-numbering-RLM4LUBNvk]
+                        </td>
+                        <td class="id">ED-PREC-run4-clause-auto-numbering-RLM4LUBNvk</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for nested definition lists</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 4 feature (Nested definiton lists) was found. [ID: ED-PREC-run4-nested-def-lists-1OU18PKk1L]</td>
+                        <td class="id">ED-PREC-run4-nested-def-lists-1OU18PKk1L</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for litigation content</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 5 feature (litigation parties) was found. [ID: ED-PREC-run5-litigation-1GVHAHQJOO]</td>
+                        <td class="id">ED-PREC-run5-litigation-1GVHAHQJOO</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 5 feature (prayer clause) was found. [ID: ED-PREC-run5-litigation-I28JSEXo5J]</td>
+                        <td class="id">ED-PREC-run5-litigation-I28JSEXo5J</td>
+                        <td class="role">information</td>
+                     </tr>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 5 feature (Statement of Truth) was found. [ID: ED-PREC-run5-litigation-R47B36LP20]</td>
+                        <td class="id">ED-PREC-run5-litigation-R47B36LP20</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Checking for manual numbering</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">FEATURE FOUND : Run 5 feature (Manual Numbering) was found. [ID: ED-PREC-run5-manual-numbering-ORR2QDOjSs]</td>
+                        <td class="id">ED-PREC-run5-manual-numbering-ORR2QDOjSs</td>
+                        <td class="role">information</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+         </section>
+      </section>
+   </body>
+</html>

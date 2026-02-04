@@ -1,0 +1,422 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Journal Document Metadata Elements                -->
+<!--  VERSION:   1.02                                              -->
+<!--  DATE:      October 2006                                      -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Journal Document Metadata Elements v1.02 20061031//EN"
+     Delivered as file "docmeta.ent"                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Names all document-level or issue-specific        --> 
+<!--             metadata elements                                 -->
+<!--                                                               -->
+<!-- CONTAINS:   1. Document metadata model                        -->
+<!--             2. Document metadata elements in alphabetical     -->
+<!--                order (the rest are in %common.ent;)           -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                          (BTU) v1.02 (2006-10-31)
+2.  Created <index-entry-group>, which contains <index-entry-author>, 
+    and added <index-entry-group> to <document-meta>.              
+1.  Updated version number, date, and formal public identifier 
+    for module
+                                                                   -->
+                     
+<!-- ============================================================= -->
+<!--                    DOCUMENT METADATA                          -->
+<!-- ============================================================= -->
+
+
+<!--                    DOCUMENT CONTENT METADATA MODEL            -->
+<!--                    Complete content model for the <document-meta>
+                        element, which names the journal document
+                        content metadata, that is, that metadata which
+                        is published with the article and intended
+                        for the reader.                            -->
+<!ENTITY % document-meta-model  
+                        "(doi?, (document-title | web-title), 
+                          document-subtitle?, contrib-group*, 
+                          author-notes?, pub-date*, 
+                          volume?, issue?, special-issue*,  
+                          ((fpage, lpage? ) | elocation-id )?, 
+                          product*, history, permissions?, 
+                          abstract-group?, notes*, kwd-group*, 
+                          db-link-group?, index-entry-group*, 
+                          conference*, related-document*, si-group?, 
+                          title-page-graphic*,
+                          add-correct?, live-change?)"                             >
+
+
+<!--ELEM   doi          Defined in %common.ent;                    -->
+<!--ELEM   document-title
+                        Defined in %common.ent;                    -->
+<!--ELEM   document-subtitle
+                        Defined in %common.ent;                    -->
+<!--ELEM   web-title    Defined in %common.ent;                    -->
+<!--ELEM   contrib-group 
+                        Defined in %common.ent;                    -->
+<!--ELEM   pub-date     Defined in %common.ent;                    -->
+<!--ELEM   volume       Defined in %common.ent;                    -->
+<!--ELEM   issue        Defined in %common.ent;                    -->
+<!--ELEM   fpage        Defined in %common.ent;                    -->
+<!--ELEM   lpage        Defined in %common.ent;                    -->
+<!--ELEM   elocation-id Defined in %common.ent;                    -->
+<!--ELEM   permissions  Defined in %common.ent;                    -->
+<!--ELEM   related-document
+                        Defined in %common.ent;                    -->
+<!--ELEM   kwd-group    Defined in %common.ent;                    -->
+
+
+<!--                    DOCUMENT CONTENT METADATA                  -->
+<!--                    Metadata that identifies this document, for
+                        example, bibliographic information such as
+                        the title, author, and copyright year.
+                        "Content metadata" is the metadata that
+                        is published with the article and intended
+                        for the reader, as opposed to ACS-processing
+                        metadata.                                  -->
+<!ELEMENT  document-meta 
+                        %document-meta-model;                        >
+
+
+<!-- ============================================================= -->
+<!--                    DOCUMENT METADATA ELEMENTS                 -->
+<!-- ============================================================= -->
+
+
+<!--                    AUTHOR NOTE GROUP                          -->
+<!--                    Footnotes to authors or notes about authors
+                        (and, potentially other contributors) are
+                        collected in the Author note group.  
+                        References to these footnotes are made 
+                        using the <xref> element.                  -->
+<!ELEMENT  author-notes (title?, (%corresp.class; | %fn.class;)+ )   >
+<!--         id         Unique identifier so that the note group
+                        may be referenced, for example by an author
+             rid        May be used to point to an author, if the
+                        source has recorded connections in both
+                        directions                                 -->
+<!ATTLIST  author-notes
+             id         ID                                 #IMPLIED  
+             rid        IDREFS                             #IMPLIED  >
+
+<!--                    DATABASE LINK GROUP                        -->
+<!--                    Allows database info to be attached to the 
+						overall document instead at a specific
+						location within the body.					-->
+<!ELEMENT  db-link-group ( (db-link*) | (db-info-avail*) )   >
+
+<!-- ============================================================= -->
+<!--                 PRODUCT REVIEW INFORMATION (PRODUCT METADATA) -->
+<!-- ============================================================= -->
+
+
+<!--                    PRODUCT INFORMATION                        --> 
+<!--                    Used as a wrapper for metadata for a product
+                        (such as a book, software package, hardware
+                        component, website etc.) that is being 
+                        reviewed. 
+                        
+                        Remark: A review of a book, journal, website, 
+                        etc. could include information about the item
+                        being reviewed, for example:
+                        <product>
+                            <name>
+                              <surname>Lapeyre</surname>
+                              <given-names>Deborah A.</given-names>
+                            </name>
+                            <name>
+                              <surname>Usdin</surname>
+                              <given-names>B. Tommie</given-names>
+                            </name>
+                            <source>Wildflowers of the
+                            Washington Area</source>
+                            <year>2006</year>
+                            <publisher-name>Lippman Ltd.
+                            </publisher-name>
+                            <publisher-loc>Manchester
+                            </publisher-loc>
+                            Bethesda, MD
+                            <isbn>0-23-8675-309</isbn>, 
+                            includes a CD-ROM, 
+                            <bold>$19.95</bold> (Used 12.50 when
+                            available)
+                         </product>
+                                                                   -->
+<!ELEMENT  product      (#PCDATA | %break.class; | %emphasis.class; | 
+                         %references.class; | %subsup.class;)*       >
+
+<!--         id		Unique identifier
+			   product-type
+                        Type of product being reviewed, for example:
+                        book, software package, journal or journal
+                        issue, website, film, hardware component,
+                        etc.
+              href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename                -->
+<!ATTLIST  product
+             id		IDREF								#IMPLIED
+             product-type 
+                        CDATA                              #IMPLIED           
+             %might-link-atts;                                       >
+
+
+<!-- ============================================================= -->
+<!--                    PUBLICATION HISTORY ELEMENTS               -->
+<!-- ============================================================= -->
+
+
+<!--                    HISTORY:  DOCUMENT HISTORY                 -->
+<!--                    Used as a container for dates related to the 
+                        processing history of the document, such as 
+                        received date and accepted date.           
+                        Remarks: The dates inside the <history> 
+                        element are used to preserve events other 
+                        than publication date in the lifecycle of the
+                        document. Publication
+                        dates are considered to be an important
+                        part of the metadata. History dates include
+                        accepted date, received date, reviewed
+                        date, ASAP date and other dates that may be 
+                        important to the publisher.                -->
+<!ELEMENT  history      ((date | date-group | cover-date)+)          >
+
+
+<!--                    DATE GROUP                                 -->
+<!--                    A container element used to hold one of the
+                        history dates when the date needs to be
+                        available in multiple formats, typically
+                        both a computer-tractable form and a display 
+                        form (for the page) are needed. For example, 
+                        a display form might spell out the month 
+                        names, for example:
+                          "2006-09-07" and 
+                          "September 7, 2006"                      -->
+<!ELEMENT  date-group   (date, display-date)                         >
+
+
+<!--                    DISPLAY DATE                               -->
+<!--                    The display format of a date for the print or
+                        web page, used in addition to the computer-
+                        tractable form in the <date> element when the
+                        date is shown to the end user. For example, 
+                        a display form might spell out the month 
+                        name: "September 7, 2006"                  -->
+<!ELEMENT  display-date (#PCDATA)                                    >
+
+
+<!-- ============================================================= -->
+<!--                    CONTRIBUTOR GROUP (AUTHOR/EDITOR) ELEMENTS -->
+<!-- ============================================================= -->
+
+
+<!--ELEM  other contributor group elements are defined in %common.ent;
+                                                                   -->
+
+<!--                    CORRESPONDENCE INFORMATION                 -->
+<!--                    Optional element, used as a container for 
+                        information concerning which of the authors 
+                        (or other contributors) is the corresponding 
+                        contributor, to whom information requests 
+                        should be addressed.
+                        A cross-reference element may point to the
+                        identifier attribute.                      -->
+<!ELEMENT  corresp      (#PCDATA | %address.class; | 
+                         %emphasis.class; | %ext-link.class;| 
+                         %label.class; | %subsup.class;)*            >
+<!--         id         Unique identifier, so the element can be
+                        referenced                                 -->
+<!ATTLIST  corresp
+             id         ID                                 #IMPLIED  >
+             
+  
+  
+<!-- ============================================================= -->
+<!--                    CONTRIBUTOR GROUP (AUTHOR/EDITOR) ELEMENTS -->
+<!-- ============================================================= -->
+
+
+<!--ELEM  other contributor group elements are defined in %common.ent;
+                                                                   -->
+
+<!--                    ALTERNATE PERSONAL NAMES                 -->
+<!--                    Optional element, used to indicate an alternate
+						  name for a person that needs to accompany 
+						  their declared name.  For example, an Asian
+						  author may supply English equivanlents for 
+						  given-names and surname, but may also want 
+						  to supply their name using their native language.  -->
+<!ELEMENT  alt-person-name      (#PCDATA | %person-name-basic.class; | %subsup.class;)*           >
+<!--         alt-name-type    Indicates the type of alternate name that 
+									is being supplied.
+			  xml:lang	An indicator of the language of this name.  
+							Values as defined in RFC 1766, typically two-
+							letter language codes such as "FR" (French), 
+							"EN" (English), and "DE" (German), etc. 
+							Values are NOT case-senstive, so "EN" equals 
+							"en". 
+				font-name     If a particular font is required to render a
+								    foreign name, supply the font name here.	
+				altimg	allows a pre-rendered image file containing the 
+							author’s native name to be supplied for consumer 
+							that cannot render the name directly.-->
+<!ATTLIST  alt-person-name
+             alt-name-type	   (native-lang | nickname | legal-name | other)    #IMPLIED
+              xml:lang     NMTOKEN                         'EN'
+             font-name         CDATA                      #IMPLIED  
+             altimg					CDATA					#IMPLIED >
+             
+
+  
+<!-- ============================================================= -->
+<!--                    SUPPORTING INFORMATION ELEMENTS            -->
+<!-- ============================================================= -->
+
+
+<!--                    SUPPORTING INFORMATION GROUP               -->
+<!--                    Wrapper containing pointers to all of the 
+                        Supporting Information associated with a
+                        document                                   -->
+<!ELEMENT  si-group     (si+)                                        >
+
+
+<!--                    SUPPORTING INFORMATION                     -->
+<!--                    Additional data files that contain
+                        information directly supportive of the item,
+                        for example, an audio clip, movie, database,
+                        spreadsheet, applet, or other external 
+                        file                                       -->
+<!ELEMENT  si           ((%id.class;)?, title?, si-usage-flags?,
+                         si-desc?, add-correct?,
+                         (%display-meta.class;)*)                    >
+<!--         id         Unique identifier so the element may be
+                        referenced                              
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename                
+             file-type  A short code indicating the type of the
+                        file                                       -->
+<!ATTLIST  si
+             id         ID                                 #IMPLIED
+             file-type  CDATA                              #IMPLIED
+             %link-atts;                                             >
+
+
+<!--                    SUPPORTING INFORMATION DESCRIPTION         -->
+<!--                    An abstract or short description for a piece 
+                        of Supporting Information. This element can
+                        provide the ACS reader with a description of 
+                        the SI object, so they can decide to download 
+                        or read the object. This could be used with 
+                        the <title> of the SI to make a user-friendly 
+                        si listing or index.
+                        Remarks: This is not the text of the
+                        SI-paragraph, which is material appended to 
+                        an article (using the <notes> element) that
+                        indicates the presence of SIs for an article 
+                        and which may also serve as an introduction
+                        to the SIs.                                -->
+<!ELEMENT  si-desc      (p+)                                         >
+
+
+<!--                    SI USAGE FLAGS                             -->
+<!--                    Used to record usage restrictions for an 
+                        Supporting Information <si> item           -->
+<!ELEMENT  si-usage-flags  
+                        EMPTY                                        >
+<!--         info-type  A flag to indicate the type of information
+                        in, for example, a section, paragraph, SI, or
+                        named-content phrase. The information type
+                        (such as materials or experimental
+                        data) provides information classing for the
+                        parent element, that can be used for
+                        retrieval, reuse, special formatting, etc.
+                        Current values are defined in a separate
+                        module (%journal-info-types.ent;) for ease
+                        of maintenance and include such values as
+                          experimental-data  The Supporting 
+                                             Information item <si>
+                                             contains experimental
+                                             data such as test results
+                          introduction       Material that introduces
+                                             or sets the stage for the
+                                             content of the document.
+                          methods            A methods section 
+             si-use     Is this published supporting information or 
+                        just for use in peer review?
+                        Values are:
+                          published  <si> available online with the
+                                     document
+                          peer       <si> for peer review only, not
+                                     published with the document
+             sequence-listed
+                        Supporting Information items are often listed
+                        in lists of <si> items; such lists are 
+                        generated from the <si>s and act as a Table 
+                        of Contents to the <si>s. This number is the 
+                        sequence (order) of this <si> in such a 
+                        list.                                      -->
+<!ATTLIST  si-usage-flags
+             info-type  (%info-types;)                     #IMPLIED
+             si-use     (published | peer)                 "published"
+             sequence-listed
+                        CDATA                              #IMPLIED  > 
+
+<!-- ============================================================= -->
+<!--                    INDEX ENTRY ELEMENTS                       -->
+<!-- ============================================================= -->
+
+
+<!--                    INDEX ENTRY GROUP                          -->
+<!--                    Wrapper containing a set of index entries
+                        associated with a document.                -->
+<!ELEMENT  index-entry-group     
+                        (index-entry-author)*                        >
+                        
+<!--                    INDEX ENTRY AUTHOR                         -->
+<!--                    The contents of an entry for the 
+                        author index. There should be one 
+                        index-entry-author for each author of each
+                        document, linked to the associated <contrib>
+                        through the IDREF.                         -->
+<!ELEMENT  index-entry-author     
+                        (name)                                       >
+<!--         rid        Used to point to the <contrib> that contains
+                        the full name and other information about the
+                        author.                                    -->
+<!ATTLIST  index-entry-author 
+             rid         IDREF                     #REQUIRED         >
+                        
+   
+<!-- ================== End Document Metadata Elements  ========== -->

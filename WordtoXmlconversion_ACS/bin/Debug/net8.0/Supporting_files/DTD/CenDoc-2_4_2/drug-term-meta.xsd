@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:       2.4                                                                      -->
+<!--  PROJECT:       CenDoc Schema                                          -->
+<!--  SCHEMA:        drug-meta.xsd                                          -->
+<!--  DESCRIPTION:   Schema for drug metadata elements                      -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+	======================================================================
+                   CHANGE  HIStory
+	======================================================================
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3		10/24/2012		js
+	1. Updated the schema version to 2.3 [GPMS-117].
+	
+	2.2		09/17/2012		js
+	1. Added "Diet" to NDH drug entity section type list  [GPMS-104].
+	2. Arranged the enumeration list values in alphabetic order [GPMS-104].
+	3. Updated the schema version to 2.2.
+
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87]
+
+	2.0.A		06/22/2012	mb
+	1. Baselined draft Schema with drug extensions.
+
+	====================================================================== 
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" targetNamespace="http://xml.cengage-learning.com/cendoc-ext" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<!-- 
+	============================================================================   
+                   IMPORTS
+	============================================================================   
+	-->
+	<!--       CENDOC  CORE  -->
+	<xsd:import namespace="http://xml.cengage-learning.com/cendoc-core" schemaLocation="cendoc.xsd"/>
+	<!--
+		============================================================================
+		DRUG  METADATA  TERM
+		============================================================================
+	-->
+	<xsd:element name="drug-section-type" type="cl-ext:drug-section-type-type" substitutionGroup="cl:metadata-term">
+		<xsd:annotation>
+			<xsd:documentation>NDH drug etity section type.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+     ============================================================================
+                  DRUG  TERM  TYPE
+     ============================================================================
+   -->
+	<xsd:complexType name="drug-section-type-type">
+		<xsd:annotation>
+			<xsd:documentation>List of types of sections.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:restriction base="cl:metadata-term-type">
+				<xsd:enumeration value="Action"/>
+				<xsd:enumeration value="Action/Kinetics"/>
+				<xsd:enumeration value="Additional Contraindications"/>
+				<xsd:enumeration value="Additional Drug Interactions"/>
+				<xsd:enumeration value="Additional Laboratory Test Considerations"/>
+				<xsd:enumeration value="Additional Side Effects"/>
+				<xsd:enumeration value="Additional Uses"/>
+				<xsd:enumeration value="Assessment"/>
+				<xsd:enumeration value="Black Box Warning"/>
+				<xsd:enumeration value="Client/Family Teaching"/>
+				<xsd:enumeration value="Content"/>
+				<xsd:enumeration value="Contraindications"/>
+				<xsd:enumeration value="Diet"/>
+				<xsd:enumeration value="Dosage"/>
+				<xsd:enumeration value="Drug Interactions"/>
+				<xsd:enumeration value="General Statement"/>
+				<xsd:enumeration value="How Supplied"/>
+				<xsd:enumeration value="Implementation/Administration/Storage"/>
+				<xsd:enumeration value="Indications/Uses"/>
+				<xsd:enumeration value="Interventions"/>
+				<xsd:enumeration value="Laboratory Test Considerations"/>
+				<xsd:enumeration value="Most Common Side Effects"/>
+				<xsd:enumeration value="Nursing Implications"/>
+				<xsd:enumeration value="Other Side Effects"/>
+				<xsd:enumeration value="Outcomes/Evaluate"/>
+				<xsd:enumeration value="Overdose Management"/>
+				<xsd:enumeration value="Pharmacokinetics"/>
+				<xsd:enumeration value="Plasma Protein Binding"/>
+				<xsd:enumeration value="See Also"/>
+				<xsd:enumeration value="Side Effects"/>
+				<xsd:enumeration value="Sound Alike Drugs"/>
+				<xsd:enumeration value="Special Concerns"/>
+				<xsd:enumeration value="Symptoms"/>
+				<xsd:enumeration value="Treatments"/>
+				<xsd:enumeration value="Warning"/>
+			</xsd:restriction>
+		</xsd:simpleContent>
+	</xsd:complexType>
+</xsd:schema>

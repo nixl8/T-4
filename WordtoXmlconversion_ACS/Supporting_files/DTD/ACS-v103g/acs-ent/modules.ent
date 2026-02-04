@@ -1,0 +1,354 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS XML DTD Suite Module of Modules               -->
+<!--  VERSION:   1.03g                                             -->
+<!--  DATE:      March 2022                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Module of Modules v1.03g 20220314//EN"
+     Delivered as file "modules.ent"                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    For naming all the external modules (except       -->
+<!--             this module itself and the customization modules) -->
+<!--             that are part of the ACS XML DTD Suite modular    -->
+<!--             DTD library. A specific DTD will                  -->
+<!--             select from these modules by referencing the      -->
+<!--             external Parameter Entities defined below that    -->
+<!--             name the modules of the suite. To include a set   -->
+<!--             of elements (such as all the lists or all the     -->
+<!--             links), reference the external Parameter Entity   -->
+<!--             of the module that contains these declarations,   -->
+<!--             then modify the classes or content models to use  -->
+<!--             the new elements.                                 -->
+<!--                                                               -->
+<!-- CONTAINS:   1)  Entity declarations and public names for all  -->
+<!--                 the external modules. Note: The modules       -->
+<!--                 are NOT referenced (called/invoked) in this   -->
+<!--                 module, they are merely defined.  The DTD or  -->
+<!--                 a setup module (such as for the CALS tables)  -->
+<!--                 will invoke the external parameter entity to  -->
+<!--                 call the module.                              -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--             important contributions.                          -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+
+                                           (KR) v1.03g (2022-03-14)
+6.  Add custom-meta-group.ent.
+
+                                           (BTU) v1.02 (2006-10-31)
+5.  In module declarations, updated formal public identifiers to 
+    new version number for changed modules
+4.  Updated version number, date, and formal public identifier 
+    for module
+
+                                                v1.01 (2006-08-01)
+3.  Declarations for new modules %related-document-types.ent; and 
+    %auto-number.ent; added
+
+2.  Updated formal public identifier information in declarations 
+    for modules declared by modules.ent where those 
+    modules have been updated:
+     - default-classes.ent
+     - common.ent
+     - backmatter.ent
+     - display.ent
+     - link.ent
+     - oasis-tablesetup.ent
+     - references.ent
+     - section.ent
+
+1. Updated version number, date, and formal public identifier 
+   for DTD to "v1.01 20060801".
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    DEFAULT CLASSES AND MIXES                  -->
+<!-- ============================================================= -->
+
+
+<!--                    DEFAULT ELEMENT CLASSES MODULE             -->
+<!--                    Set up the Parameter Entities and element
+                        class definitions that will be used to
+                        establish the content models for the 
+                        ACS XML DTD Suite            .             -->
+<!ENTITY % default-classes.ent
+                        PUBLIC  
+"-//ACS//DTD Default Element Classes Module v1.03 20100329//EN"
+"default-classes.ent"                                                >
+
+
+<!--                    DEFAULT ELEMENT MIXES MODULE               -->
+<!--                    Set up the Parameter Entities and element
+                        mix definitions that will be used in
+                        content models for the ACS XML DTD Suite   -->
+<!ENTITY % default-mixes.ent
+                        PUBLIC  
+"-//ACS//DTD Default Element Mixes Module v1.0 20060324//EN"
+"default-mixes.ent"                                                  >
+                                                                    
+
+<!-- ============================================================= -->
+<!--                    COMMON ELEMENTS SHARED BY MANY MODULES     -->
+<!-- ============================================================= -->
+
+
+<!--                    COMMON (SHARED) ELEMENT DECLARATIONS       -->
+<!ENTITY % common.ent
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Common (Shared) Elements Module v1.03g 20220314//EN"
+"common.ent"                                                         >
+
+
+<!-- ============================================================= -->
+<!--                    CLASS MODULES (ALPHABETICAL ORDER)         -->
+<!-- ============================================================= -->
+
+
+<!--                    AUTOMATED NUMBERING                        -->
+<!--                    Attributes indicating whether automated 
+                        numbering should occur within a document 
+                        and which structures should have generated 
+                        numbers.                                   -->
+<!ENTITY % auto-number.ent
+                        PUBLIC  
+"-//ACS//DTD ACS XML DTD Suite Automated Numbering v1.03 20061201//EN"
+"auto-number.ent"                                                    >
+
+
+<!--                    DOCUMENT METADATA ELEMENTS                 -->
+<!ENTITY % docmeta.ent
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Journal Document Metadata Elements v1.02 20061031//EN"
+"docmeta.ent"                                                        >
+
+
+<!--                    BACK MATTER ELEMENTS                       -->
+<!ENTITY % backmatter.ent
+                        PUBLIC  
+"-//ACS//DTD ACS XML DTD Suite Back Matter Elements v1.03 20100329//EN"
+"backmatter.ent"                                                     >
+
+
+<!--                    DISPLAY (GRAPHICAL) ELEMENTS INVOCATION    -->
+<!ENTITY % display.ent
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Display Class Elements v1.03 20100329//EN"
+"display.ent"                                                        >
+
+
+<!--                    FORMATTING ELEMENT CLASSES                 -->
+<!--                    Elements that change rendition/display. This
+                        module includes the Appearance Class, the
+                        Break Class, and the Emphasis Class        -->
+<!ENTITY % format.ent
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Formatting Element Classes v1.0 20060324//EN"
+"format.ent"                                                         >
+
+
+<!--                    LINK ELEMENTS                              -->
+<!ENTITY % link.ent  PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Link Class Elements v1.02 20061031//EN"
+"link.ent"                                                           >
+
+
+<!--                    LIST ELEMENTS                              -->
+<!ENTITY % list.ent  PUBLIC
+"-//ACS//DTD ACS XML DTD Suite List Class Elements v1.01 20100329//EN"
+"list.ent"                                                           >
+
+
+<!--                    MATH ELEMENTS                              -->
+<!ENTITY % math.ent  PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Math Class Elements v1.01 20100329//EN"
+"math.ent"                                                           >
+
+
+<!--                    PARAGRAPH-LEVEL ELEMENTS                   -->
+<!ENTITY % para.ent  PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Paragraph-Like Elements v1.0 20060324//EN"
+"para.ent"                                                           >
+
+
+<!--                    PHRASE-LEVEL CONTENT ELEMENTS              -->
+<!ENTITY % phrase.ent   PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Subject Phrase Class Elements v1.0 20060324//EN"
+"phrase.ent"                                                         >
+
+
+<!--                    BIBLIOGRAPHY REFERENCES (CITATION) ELEMENTS-->
+<!ENTITY % references.ent     
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Bibliographic Reference (Citation) Class Elements v1.03 20130521//EN"
+"references.ent"                                                     >
+
+
+<!--                    RELATED DOCUMENT TYPES                     -->
+<!--                    Information classing attribute values for 
+                        the "related-document-type" attribute, used,
+                        to indicate the type of related document
+                        involved                                   -->
+<!ENTITY % related-document-types.ent
+                        PUBLIC  
+"-//ACS//DTD ACS XML DTD Suite Related Document Types v1.01 20060801//EN" 
+"related-document-types.ent"                                         >
+
+
+<!--                    SECTION ELEMENTS                           -->
+<!ENTITY % section.ent     
+                        PUBLIC  
+"-//ACS//DTD ACS XML DTD Suite Section Class Elements v1.01 20060801//EN"
+"section.ent"                                                        >
+
+<!--                    CUSTOM META ELEMENTS                       -->
+<!ENTITY % custom-meta-group.ent     
+                        PUBLIC  
+"-//ACS//DTD ACS XML DTD Suite Custom Meta Class Elements v1.03g 20220314//EN"
+"custom-meta.ent"                                                    >
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL-SPECIFIC METADATA                  -->
+<!-- ============================================================= -->
+
+
+<!--                    JOURNAL METADATA ELEMENTS                  -->
+<!ENTITY % journalmeta.ent PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Journal Metadata Elements v1.0 20060324//EN"
+"journalmeta.ent"                                                    >
+
+
+<!-- ============================================================= -->
+<!--                    MATH: MATHML MODULES                       -->
+<!-- ============================================================= -->
+
+
+<!--                    MATHML SETUP MODULE                        -->
+<!--                    Called from the DTD to include the MathML
+                        elements in the tag set.                   -->
+<!ENTITY % mathmlsetup.ent 
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite MathML Setup Module v1.0 20060324//EN"
+"mathmlsetup.ent"                                                    >
+
+
+<!--                    MATHML 2.0 QUALIFIED NAMES                 -->
+<!ENTITY % mathml-qname.mod 
+                        PUBLIC
+"-//W3C//ENTITIES MathML 2.0 Qualified Names 1.0//EN" 
+"mathml/mathml2-qname-1.mod"                                         >
+
+
+<!--                    MATHML 2.0 DTD                             -->
+<!ENTITY % mathml.dtd   PUBLIC
+"-//W3C//DTD MathML 2.0//EN"
+"mathml/mathml2.dtd"                                                 >
+
+
+<!--                    MATHML 2.0 EXTRA ENTITIES                  -->
+<!ENTITY % ent-mmlextra 
+                        PUBLIC
+"-//W3C//ENTITIES Extra for MathML 2.0//EN" 
+"mathml/mmlextra.ent"                                                >
+
+
+<!--                    MATHML 2.0 ALIASES                         -->
+<!ENTITY % ent-mmlalias 
+                        PUBLIC
+"-//W3C//ENTITIES Aliases for MathML 2.0//EN" 
+"mathml/mmlalias.ent"                                                >
+
+
+<!-- ============================================================= -->
+<!--                    TABLES: OASIS EXCHANGE TABLE MODULES       -->
+<!-- ============================================================= -->
+
+
+<!--                    OASIS XML TABLE SETUP MODULE               -->
+<!--                    Set all Parameter Entities needed by the
+                        OASIS (CALS) Table Exchange table model, and 
+                        then call the module containing that model.
+                                                                   -->
+<!ENTITY % oasis-tablesetup.ent 
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite OASIS XML Table Setup Module v1.03 20100329//EN"
+"oasis-tablesetup.ent"                                               >
+
+
+<!--                    OASIS XML TABLE MODEL                      -->
+<!--                    The OASIS (CALS) Table Exchange table model
+                        This module is invoked in 
+                        %OASIStablesetup.ent;                      -->
+<!ENTITY % oasis-exchange.ent 
+                        PUBLIC
+"-//OASIS//DTD ACS XML Exchange Table Model 20100331//EN"
+"common/oasis-exchange.ent"                                          >
+
+
+<!-- ============================================================= -->
+<!--                    SPECIAL CHARACTER MODULES                  -->
+<!-- ============================================================= -->
+
+
+<!--                    SPECIAL CHARACTERS DECLARATIONS            -->
+<!--                    Declares any standard XML special character 
+                        entities used in this DTD                  -->
+<!ENTITY % xmlspecchars.ent   
+                        PUBLIC
+"-//ACS//DTD ACS XML DTD Suite XML Special Characters Module v1.0 20060324//EN"
+"xmlspecchars.ent"                                                   >
+
+
+<!--                    CUSTOM SPECIAL CHARACTERS DECLARATIONS     -->
+<!--                    Declares any custom special character 
+                        entities created for this Suite            -->
+ <!ENTITY % chars.ent PUBLIC
+"-//ACS//DTD ACS XML DTD Suite Custom Special Characters Module v1.01 20100329//EN"
+"chars.ent"                                                          > 
+
+
+<!-- ============================================================= -->
+<!--                     NOTATIONS MODULE                          -->
+<!-- ============================================================= -->
+
+
+<!--                    NOTATION DECLARATIONS MODULE               -->
+<!--                    Container module for the Notation Declarations
+                        to be used with this DTD suite.  Placed in
+                        their own module for easy expansion or
+                        replacement.                               -->
+<!ENTITY % notat.ent PUBLIC 
+"-//ACS//DTD ACS XML DTD Suite Notation Declarations v1.0 20060324//EN"
+"notat.ent"                                                          >
+
+
+<!-- =================== End ACS XML DTD Suite Module of Modules = -->

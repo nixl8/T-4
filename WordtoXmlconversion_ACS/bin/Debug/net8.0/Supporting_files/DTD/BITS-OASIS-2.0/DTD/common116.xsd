@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Elsevier Common Element Pool v1.1.6r3
+  
+  Copyright (c) 2002-2009 Elsevier B.V.
+  $Id: common116.ent,v 1.4 2009/07/15 14:41:25 rschrauw Exp $
+-->
+<!--
+  Permission to copy and distribute verbatim copies of this document is granted, 
+  provided this notice is included in all copies, but changing it is not allowed. 
+  
+  Documentation available at http://www.elsevier.com/locate/xml
+-->
+<!--
+  Typical invocation:
+  <!ENTITY % common.ent
+      PUBLIC "-//ES//ELEMENTS common element pool version 1.1.6//EN//XML"
+      "common116.ent">
+  %common.ent;
+-->
+<!-- namespaces and public identifiers -->
+<!-- notations -->
+<!-- element group entities -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+	elementFormDefault="qualified" 
+	targetNamespace="http://www.elsevier.com/xml/common/dtd" 
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	xmlns:ce="http://www.elsevier.com/xml/common/dtd">
+	
+	<xs:import namespace="http://www.w3.org/1999/xlink" schemaLocation="xlink.xsd"/>
+
+	<xs:group name="font-change">
+		<xs:choice>
+			<xs:element ref="ce:bold"/>
+			<xs:element ref="ce:italic"/>
+			<xs:element ref="ce:monospace"/>
+			<xs:element ref="ce:sans-serif"/>
+			<xs:element ref="ce:small-caps"/>
+		</xs:choice>
+	</xs:group>
+	<xs:group name="text-effect">
+		<xs:choice>
+			<xs:group ref="ce:font-change"/>
+		</xs:choice>
+	</xs:group>
+
+	<!-- content entities, local variants defined in DTDs -->
+	<xs:group name="richstring.data">
+		<xs:sequence>
+			<xs:choice minOccurs="0">
+				<xs:element ref="ce:glyph"/>
+				<xs:group ref="ce:text-effect"/>
+				<xs:element ref="ce:inline-figure"/>
+			</xs:choice>
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="text.data">
+		<xs:choice>
+			<xs:group ref="ce:richstring.data"/>
+			<!--xs:element ref="mml:math"/-->
+		</xs:choice>
+	</xs:group>
+
+
+	<!-- attribute group entities -->
+	<!-- optref: optional target for a cross-ref or intra-ref -->
+	<!-- reqref: target for a cross-ref or intra-ref -->
+	<!-- link:   optional target for an external link -->
+	<xs:attributeGroup name="common-link.att">
+		<xs:attribute name="id" type="xs:ID"/>
+	</xs:attributeGroup>
+
+	<xs:attributeGroup name="external-file.att">
+		<xs:attribute name="locator" use="required" type="xs:string"/>
+	</xs:attributeGroup>
+
+
+	<!-- reference to an external entity -->
+	<xs:element name="link">
+		<xs:complexType>
+			<xs:attributeGroup ref="ce:common-link.att"/>
+			<xs:attributeGroup ref="ce:external-file.att"/>
+		</xs:complexType>
+	</xs:element>
+
+
+	<!-- reference to objects in related documents -->
+	<xs:element name="intra-ref">
+		<xs:complexType mixed="true">
+			<xs:group minOccurs="0" maxOccurs="unbounded" ref="ce:text.data"/>
+			<xs:attributeGroup ref="ce:common-link.att"/>
+			<xs:attributeGroup ref="xlink:type"/>
+			<xs:attributeGroup ref="xlink:role"/>
+			<xs:attribute ref="xlink:href" use="required"/>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- reference to global external entity -->
+	<xs:element name="inter-ref">
+		<xs:complexType mixed="true">
+			<xs:group minOccurs="0" maxOccurs="unbounded" ref="ce:text.data"/>
+			<xs:attributeGroup ref="ce:common-link.att"/>
+			<xs:attributeGroup ref="xlink:type"/>
+			<xs:attributeGroup ref="xlink:role"/>
+			<xs:attribute ref="xlink:href" use="required"/>
+		</xs:complexType>
+	</xs:element>
+
+
+	<!-- inline figure -->
+	<xs:element name="inline-figure">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ce:link"/>
+			</xs:sequence>
+			<xs:attribute name="baseline" default="0.0" type="xs:NMTOKEN"/>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- text effects -->
+	<xs:element name="bold">
+		<xs:complexType mixed="true">
+			<xs:group minOccurs="0" maxOccurs="unbounded" ref="ce:richstring.data"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="italic">
+		<xs:complexType mixed="true">
+			<xs:group minOccurs="0" maxOccurs="unbounded" ref="ce:richstring.data"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="sans-serif">
+		<xs:complexType mixed="true">
+			<xs:group minOccurs="0" maxOccurs="unbounded" ref="ce:richstring.data"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="monospace">
+		<xs:complexType mixed="true">
+			<xs:group minOccurs="0" maxOccurs="unbounded" ref="ce:richstring.data"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="small-caps">
+		<xs:complexType mixed="true">
+			<xs:group minOccurs="0" maxOccurs="unbounded" ref="ce:richstring.data"/>
+		</xs:complexType>
+	</xs:element>
+
+	<!-- non-Unicode glyphs -->
+	<xs:element name="glyph">
+		<xs:complexType>
+			<xs:attribute name="name" use="required" type="ce:glyph-names"/>
+		</xs:complexType>
+	</xs:element>
+
+	<xs:simpleType name="glyph-names">
+		<xs:restriction base="xs:token">
+			<xs:enumeration value="S"/>
+			<xs:enumeration value="bigdot"/>
+			<xs:enumeration value="btmlig"/>
+			<xs:enumeration value="camb"/>
+			<xs:enumeration value="ctl"/>
+			<xs:enumeration value="dbnd"/>
+			<xs:enumeration value="dbnd6"/>
+			<xs:enumeration value="dcurt"/>
+			<xs:enumeration value="dlcorn"/>
+			<xs:enumeration value="drcorn"/>
+			<xs:enumeration value="ggrave"/>
+			<xs:enumeration value="hbar"/>
+			<xs:enumeration value="heng"/>
+			<xs:enumeration value="herma"/>
+			<xs:enumeration value="hris"/>
+			<xs:enumeration value="hriss"/>
+			<xs:enumeration value="hrttrh"/>
+			<xs:enumeration value="ht"/>
+			<xs:enumeration value="jnodot"/>
+			<xs:enumeration value="lbd2bd"/>
+			<xs:enumeration value="lbd2td"/>
+			<xs:enumeration value="lbond2"/>
+			<xs:enumeration value="lbond3"/>
+			<xs:enumeration value="lozf"/>
+			<xs:enumeration value="lozfl"/>
+			<xs:enumeration value="lozfr"/>
+			<xs:enumeration value="lris"/>
+			<xs:enumeration value="lriss"/>
+			<xs:enumeration value="ncurt"/>
+			<xs:enumeration value="nsmid"/>
+			<xs:enumeration value="nspar"/>
+			<xs:enumeration value="pSlash"/>
+			<xs:enumeration value="pdbdtd"/>
+			<xs:enumeration value="pdbond"/>
+			<xs:enumeration value="pent"/>
+			<xs:enumeration value="phktp"/>
+			<xs:enumeration value="ptbdbd"/>
+			<xs:enumeration value="ptbdtd"/>
+			<xs:enumeration value="qbnd"/>
+			<xs:enumeration value="qbnd6"/>
+			<xs:enumeration value="rad"/>
+			<xs:enumeration value="rbd2bd"/>
+			<xs:enumeration value="rbd2td"/>
+			<xs:enumeration value="rbond2"/>
+			<xs:enumeration value="rbond3"/>
+			<xs:enumeration value="refhrl"/>
+			<xs:enumeration value="resmck"/>
+			<xs:enumeration value="risfla"/>
+			<xs:enumeration value="risfls"/>
+			<xs:enumeration value="sbnd"/>
+			<xs:enumeration value="sbw"/>
+			<xs:enumeration value="smid"/>
+			<xs:enumeration value="spar"/>
+			<xs:enumeration value="sqfb"/>
+			<xs:enumeration value="sqfne"/>
+			<xs:enumeration value="sqfsw"/>
+			<xs:enumeration value="sqft"/>
+			<xs:enumeration value="tbnd"/>
+			<xs:enumeration value="tbnd6"/>
+			<xs:enumeration value="tcurt"/>
+			<xs:enumeration value="trisla"/>
+			<xs:enumeration value="trnomeg"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

@@ -1,0 +1,158 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Caption of a Figure, Table, Etc.</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;caption&gt;</h1>
+         <h1 class="elementname">Caption of a Figure, Table, Etc.</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Wrapper element for the textual description associated with a figure, table, etc.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">Usage for caption differs depending on the context. In <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a>, caption should contain <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> with the text description of the image. In <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a>, <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a>, or <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a>, <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a> should be used for a brief (typically single phrase) description of the content;
+            if these objects have no description but have footnotes requiring <a href="n-7mn0.html"><span class="elementtag">&lt;xref&gt;</span></a> after the label, then <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> should be used instead of <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>. Finally, in <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a>, caption should contain <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> to contain a brief description of the equations to precede the equation with a flush
+            left presentation.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Section container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT caption (title?, (%just-para.class;)* )
+&gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-74g0.html"><span class="elementname">Title</span></a> <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-7e00.html"><span class="elementtag">&lt;abstract-graphic&gt;</span></a> <a href="n-7e00.html"><span class="elementname">Abstract Graphic</span></a>; <a href="n-3hc0.html"><span class="elementtag">&lt;bio-pic&gt;</span></a> <a href="n-3hc0.html"><span class="elementname">Biography Picture</span></a>; <a href="n-zf30.html"><span class="elementtag">&lt;chart&gt;</span></a> <a href="n-zf30.html"><span class="elementname">Chart</span></a>; <a href="n-9ha0.html"><span class="elementtag">&lt;disp-formula&gt;</span></a> <a href="n-9ha0.html"><span class="elementname">Formula, Display</span></a>; <a href="n-e8w0.html"><span class="elementtag">&lt;fig&gt;</span></a> <a href="n-e8w0.html"><span class="elementname">Figure</span></a>; <a href="n-fyw0.html"><span class="elementtag">&lt;graphic&gt;</span></a> <a href="n-fyw0.html"><span class="elementname">Graphic</span></a>; <a href="n-p7v0.html"><span class="elementtag">&lt;media&gt;</span></a> <a href="n-p7v0.html"><span class="elementname">Media Object</span></a>; <a href="n-qrv0.html"><span class="elementtag">&lt;meta-page-graphic&gt;</span></a> <a href="n-qrv0.html"><span class="elementname">Meta Page Graphic</span></a>; <a href="n-piv0.html"><span class="elementtag">&lt;meta-sec-graphic&gt;</span></a> <a href="n-piv0.html"><span class="elementname">Meta Section Graphic</span></a>; <a href="n-xf40.html"><span class="elementtag">&lt;object-group&gt;</span></a> <a href="n-xf40.html"><span class="elementname">Object Group</span></a>; <a href="n-p670.html"><span class="elementtag">&lt;scheme&gt;</span></a> <a href="n-p670.html"><span class="elementname">Scheme</span></a>; <a href="n-gnf0.html"><span class="elementtag">&lt;table-wrap&gt;</span></a> <a href="n-gnf0.html"><span class="elementname">Table Wrapper</span></a>; <a href="n-mgg0.html"><span class="elementtag">&lt;title-page-graphic&gt;</span></a> <a href="n-mgg0.html"><span class="elementname">Title Page Graphic</span></a>; <a href="n-9dg0.html"><span class="elementtag">&lt;toc-graphic&gt;</span></a> <a href="n-9dg0.html"><span class="elementname">ToC Graphic</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Examples</h2>
+         <div class="taggedex">
+            <h3 class="header">Example 1</h3>
+            <pre class="taggedtext">
+...
+&lt;p&gt;Many processes are outlined in &lt;xref rid="fig1"&gt;Figure &lt;xref rid="fig1"/&gt;&lt;/xref&gt;.&lt;/p&gt;
+&lt;fig id="fig1" position="float"&gt;
+    &lt;label&gt;1&lt;/label&gt;
+    <strong><span class="focus">&lt;caption&gt;
+        &lt;p&gt;Cartoon representation of the BER pathway and generation of small DNA
+            damages. Damage generation processes: I, oxidation, alkylation, or
+            deamination of nucleobases; II, acid-catalyzed, alkylation- or
+            oxidadion-induced, or solvolytic cleavage of the nucleotide glycosylic bond;
+            III, oxidative fragmentation of the nucleotide moiety; IV, chemical or
+            enzymatic incision of phosphodiester bonds. BER pathway: A, excision of
+            damaged bases by DNA glycosylases; B, DNA strand incision AP-endonuclease or
+            AP-lyases; C, gap-filling synthesis by repair polymerases; D, nick ligation
+            by DNA ligases.&lt;/p&gt;
+    &lt;/caption&gt;</span></strong>
+    &lt;graphic href="cr0404646-fig1"/&gt;
+    &lt;object-permissions&gt;
+        &lt;credits&gt;Reproduced with permission from ref &lt;bibref refstyle="base-text"
+                rid="ref10"/&gt;. Copyright 2004 American Chemical Society.&lt;/credits&gt;
+    &lt;/object-permissions&gt;
+&lt;/fig&gt;
+            ...
+
+</pre>
+         </div>
+         <div class="taggedex">
+            <h3 class="header">Example 2</h3>
+            <pre class="taggedtext">
+...
+&lt;p&gt;In contrast ...available to date (&lt;xref rid="chart1"&gt;Chart 
+&lt;xref rid="chart1"&gt;&lt;/xref&gt;&lt;/xref&gt;), two with nonphosphorylated gap ends 
+&lt;bold&gt;(10a&lt;/bold&gt;,&lt;bold&gt;b)&lt;/bold&gt; and ...&lt;/p&gt;
+&lt;chart id="chart1"&gt;
+&lt;label&gt;1&lt;/label&gt;<strong><span class="focus">&lt;caption&gt;&lt;title&gt;Gap-Containing Duplexes&lt;/title&gt;&lt;/caption&gt;</span></strong>
+&lt;graphic href="64649n"&gt;&lt;/graphic&gt;&lt;/chart&gt;
+&lt;p&gt;Comparison ...
+</pre>
+         </div>
+         <div class="taggedex">
+            <h3 class="header">Example 3</h3>
+            <pre class="taggedtext">
+...
+Limestone dissolves in acidic conditions according to
+&lt;disp-formula break-style="operator" id="eq1" label-style="right-bottom" 
+position="anchor"&gt; &lt;label&gt;1&lt;/label&gt;
+&lt;m:math display="block" other="C:\DOCUME~1\jxb00\LOCALS~1\Temp\MMLIMG135681.png" 
+xmlns:dsi="http://www.dessci.com/uri/2003/MathML"&gt;
+&lt;m:msub&gt;&lt;m:mrow&gt;&lt;m:mi&gt;CaCO&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mn&gt;3&lt;/m:mn&gt;&lt;m:mrow&gt;
+&lt;m:mo stretchy="false"&gt;(&lt;/m:mo&gt;&lt;m:mi mathvariant="normal"&gt;s&lt;/m:mi&gt;
+&lt;m:mo stretchy="false"&gt;)&lt;/m:mo&gt;&lt;/m:mrow&gt;&lt;/m:mrow&gt;&lt;/m:msub&gt;&lt;m:mo&gt;+&lt;/m:mo&gt;
+&lt;m:msubsup&gt;&lt;m:mrow&gt;&lt;m:mi mathvariant="normal"&gt;H&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;
+&lt;m:mo stretchy="false"&gt;(&lt;/m:mo&gt;&lt;m:mi&gt;aq&lt;/m:mi&gt;&lt;m:mo stretchy="false"&gt;)&lt;/m:mo&gt;
+&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mo&gt;+&lt;/m:mo&gt;&lt;/m:mrow&gt;&lt;/m:msubsup&gt;&lt;m:mo&gt;&amp;#x2194;&lt;/m:mo&gt;
+&lt;m:msubsup&gt;&lt;m:mrow&gt;&lt;m:mi&gt;Ca&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mo stretchy="false"&gt;(&lt;/m:mo&gt;
+&lt;m:mi&gt;aq&lt;/m:mi&gt;&lt;m:mo stretchy="false"&gt;)&lt;/m:mo&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mn&gt;2&lt;/m:mn&gt;
+&lt;m:mo&gt;+&lt;/m:mo&gt;&lt;/m:mrow&gt;&lt;/m:msubsup&gt;&lt;m:mo&gt;+&lt;/m:mo&gt;&lt;m:msubsup&gt;&lt;m:mrow&gt;&lt;m:mi&gt;HCO&lt;/m:mi&gt;
+&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mn&gt;3&lt;/m:mn&gt;&lt;m:mrow&gt;&lt;m:mo stretchy="false"&gt;(&lt;/m:mo&gt;&lt;m:mi&gt;aq&lt;/m:mi&gt;
+&lt;m:mo stretchy="false"&gt;)&lt;/m:mo&gt;&lt;/m:mrow&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mo&gt;&amp;#x2212;&lt;/m:mo&gt;
+&lt;/m:mrow&gt;&lt;/m:msubsup&gt;
+&lt;/m:math&gt;
+&lt;/disp-formula&gt;
+...
+&lt;/body&gt;
+&lt;back&gt;
+...
+&lt;app id="app1"&gt;
+&lt;head&gt;Appendix&lt;/head&gt;
+....
+&lt;disp-formula break-style="operator" id="eqA1" label-style="right-bottom" 
+position="anchor"&gt;<strong><span class="focus">&lt;caption&gt;&lt;p&gt;Semibatch Modeling&lt;/p&gt;&lt;/caption&gt;</span></strong>&lt;label&gt;A1&lt;/label&gt;
+&lt;m:math display="block" other="C:\DOCUME~1\jxb00\LOCALS~1\Temp\MMLIMG135687.png" 
+xmlns:dsi="http://www.dessci.com/uri/2003/MathML"&gt;
+&lt;m:mi&gt;r&lt;/m:mi&gt;&lt;m:mo&gt;=&lt;/m:mo&gt;&lt;m:msub&gt;&lt;m:mrow&gt;&lt;m:mi&gt;k&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;
+&lt;m:mi mathvariant="normal"&gt;l&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;/m:msub&gt;&lt;m:mi&gt;SA&lt;/m:mi&gt;&lt;m:mrow&gt;
+&lt;m:mo stretchy="false"&gt;(&lt;/m:mo&gt;&lt;m:msubsup&gt;&lt;m:mrow&gt;&lt;m:mi&gt;c&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:msup&gt; 
+&lt;m:mrow&gt;&lt;m:mimathvariant="normal"&gt;H&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mo&gt;+&lt;/m:mo&gt;&lt;/m:mrow&gt;&lt;/m:msup&gt;
+&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mo&gt;&amp;#x221e;&lt;/m:mo&gt;&lt;/m:mrow&gt;&lt;/m:msubsup&gt;&lt;m:mo&gt;&amp;#x2212;&lt;/m:mo&gt;&lt;m:msubsup&gt;
+&lt;m:mrow&gt;&lt;m:mi&gt;c&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:msup&gt;&lt;m:mrow&gt;&lt;m:mi mathvariant="normal"&gt;H&lt;/m:mi&gt;
+&lt;/m:mrow&gt;&lt;m:mrow&gt;&lt;m:mo&gt;+&lt;/m:mo&gt;&lt;/m:mrow&gt;&lt;/m:msup&gt;&lt;/m:mrow&gt;&lt;m:mrow&gt;
+&lt;m:mi mathvariant="normal"&gt;s&lt;/m:mi&gt;&lt;/m:mrow&gt;&lt;/m:msubsup&gt;&lt;m:mo stretchy="false"&gt;)&lt;/m:mo&gt;
+&lt;/m:mrow&gt;
+&lt;/m:math&gt;
+&lt;/disp-formula&gt;
+&lt;/app&gt;
+...
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">display.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

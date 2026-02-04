@@ -1,0 +1,156 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Introduction to Elements</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="intro">
+         <h1 class="header">Introduction to Elements</h1>
+         <p class="para">This section describes each element present in the ACS XML Suite. These elements are
+            currently
+            used in the ACS Journal DTD, which models research articles and other journal content
+            documents, and
+            in the ACS Issue Stub DTD, which models issue-related information that is not specific
+            to any
+            document in an issue.</p>
+         <p class="para">This section contains one page for each element, with the pages in alphabetical order
+            by the
+            element tag names (element type names), which are the short, machine-readable names
+            used tag
+            documents (and defined in the document model). In addition to a tag name, every element
+            has a
+            longer, more descriptive name, for example, the element named <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> has the descriptive name <a href="n-8z40.html"><span class="elementname">Paragraph</span></a>.</p>
+         <p class="para">The heading for each element page gives the element's tag name followed by its descriptive
+            name. The rest of each element page defines the element and describes aspects of its
+            usage, as
+            explained below. The segments described below always appear in the following order,
+            although any
+            given element description may not contain every segment:</p>
+         <div class="deflist">
+            <table class="deflisttable">
+               <tr class="row1">
+                  <td class="dterm">
+                     <p>Definition</p>
+                  </td>
+                  <td class="ddef">
+                     <p class="para">This segment provides a narrative description of the element that defines the element
+                        and may
+                        provide information on its usage. This is not a formal dictionary definition, just
+                        useful
+                        information about the element.</p>
+                  </td>
+               </tr>
+               <tr class="row0">
+                  <td class="dterm">
+                     <p>Remarks</p>
+                  </td>
+                  <td class="ddef">
+                     <p class="para">When present, this segment provides additional information about the element such
+                        as its
+                        origin, descriptions of similar or contrasting elements, or more explicit guidance
+                        concerning
+                        element usage.</p>
+                  </td>
+               </tr>
+               <tr class="row1">
+                  <td class="dterm">
+                     <p>Attributes</p>
+                  </td>
+                  <td class="ddef">
+                     <p class="para">For an element that may take attributes, this segment contains an alphabetical list
+                        of those
+                        attributes. Each line contains the identification for one attribute: first, the attribute's
+                        name
+                        as it appears in the XML model, then a longer, more descriptive attribute name. Full
+                        attribute
+                        definitions are not provided here; instead, each attribute is linked to its description
+                        in the
+                        Attribute Section, which follows this Element Section in this Tag Library.</p>
+                  </td>
+               </tr>
+               <tr class="row0">
+                  <td class="dterm">
+                     <p>Related Elements</p>
+                  </td>
+                  <td class="ddef">
+                     <p class="para">This segment contains information about elements associated with the current element:
+                        perhaps
+                        because they are very similar, perhaps because they should not be used together, perhaps
+                        because
+                        this element is part of a larger structure that incorporates other elements. </p>
+                     <p class="para">For example, a two part list (called a definition list) <a href="n-ata0.html"><span class="elementtag">&lt;def-list&gt;</span></a> has many components: an optional title, possibly headers for both the
+                        term and definition columns, and multiple wrapper elements, each containing a single
+                        term and its
+                        definition. In order to better understand the relationship of such components, information
+                        about all
+                        of them will be provided in the <em>Related Elements</em> segment for each
+                        element comprising a <a href="n-ata0.html"><span class="elementtag">&lt;def-list&gt;</span></a>.</p>
+                  </td>
+               </tr>
+               <tr class="row1">
+                  <td class="dterm">
+                     <p>Model Description</p>
+                  </td>
+                  <td class="ddef">
+                     <p class="para">This segment describes the "content" of the element, that is, what is allowed to be
+                        inside the element, for example, whether it may contain text, other elements, or <em>both</em> text <em>and</em> others elements in some
+                        combination. For example, if the model description of an element says that it may
+                        contain,
+                        "text, numbers, and special characters", that means that the element contains ordinary
+                        text. If an element contains other elements, their names are listed here. (Note: This
+                        content
+                        description contains the same information in plain English phrasing that the XML model
+                        provides.)
+                        </p>
+                  </td>
+               </tr>
+               <tr class="row0">
+                  <td class="dterm">
+                     <p>This Element May Be Contained In</p>
+                  </td>
+                  <td class="ddef">
+                     <p class="para">Lists the name of the elements inside which this element may be found.</p>
+                     <p class="para">This Tag Library contains a complete context table that provides information about
+                        where each
+                        element can be used. This "Contained In" segment contains the portion of that context
+                        table relevant to the element being discussed, that is, a listing of the elements
+                        which may contain
+                        the element under discussion.</p>
+                  </td>
+               </tr>
+               <tr class="row1">
+                  <td class="dterm">
+                     <p>Tagged Example</p>
+                  </td>
+                  <td class="ddef">
+                     <p class="para">This portion of the element description page provides an excerpt of a tagged XML document,
+                        showing one or more examples of the current element being used. When possible, an
+                        element is shown
+                        in context, with its surrounding elements, and the current element is highlighted
+                        in bold. </p>
+                  </td>
+               </tr>
+               <tr class="row0">
+                  <td class="dterm">
+                     <p>Module</p>
+                  </td>
+                  <td class="ddef">
+                     <p class="para">This portion names the ACS XML Suite module in which the element is defined. (Useful
+                        for
+                        implementors.)</p>
+                  </td>
+               </tr>
+            </table>
+         </div>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

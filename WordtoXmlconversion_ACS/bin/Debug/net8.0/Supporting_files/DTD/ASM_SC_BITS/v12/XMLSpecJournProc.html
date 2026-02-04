@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8"/>
+	<title>SCM6 Content Specification for Journals and Proceedings (SCJATS)</title>
+	<meta name="revision" content="1.9"/>
+	<meta name="date" content="July 2017"/>
+	<meta name="author" content="Silverchair Information Systems"/>
+	<meta name="web" content="http://www.silverchair.com"/>
+	<link type="text/css" rel="stylesheet" href="supportfiles/sisspec.css"/>
+<script src="supportfiles/jquery.min.js" type="text/javascript"></script>
+<script src="supportfiles/jquery.tableofcontents.min.js" type="text/javascript"></script>
+<script src="supportfiles/startup.js" type="text/javascript"></script>
+</head>
+<body>
+
+<p><img src="http://www.silverchair.com/wp-content/uploads/2014/04/250x40logo.jpg" alt="Silverchair logo" />
+<p id="sisspectitle">
+<script type="text/javascript">
+<!--
+document.write(document.title);
+//-->
+</script>
+</p></p>
+
+<ul id="toc"></ul>
+
+<table>
+<caption id="documentrevisionhistory">Document Revision History</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:center;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Date</th>
+	<th style="text-align:left;">Description</th>
+	<th style="text-align:center;">Version</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">See <a href="./RevisionHistory.html">consolidated revision history page</a></td>
+	<td style="text-align:center;"></td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="introduction">Introduction</h1>
+
+<p>Silverchair has created SCJATS, a custom XML specification for loading content into SCM6. SCJATS is based on the Journal Publishing Tag Library NISO JATS version 1.0 (JATS tag set)—successor to the NLM Journal Publishing Tag Set Tag Library version 3.0. XML content must be valid against the SCJATS XML Schema and additional rules stated herein.</p>
+
+<blockquote>
+<p>The Journal Publishing Tag Set defines elements and attributes that describe the content and metadata of journal articles, including research and non-research articles, letters, editorials, and book and product reviews. The Tag Set allows for descriptions of the full article content or just the article header metadata. </p>
+
+<p>…</p>
+
+<p>The philosophy of this Publishing Tag Set is to prefer a single structural form whenever possible. The Publishing Tag Set is optimized for regularizing an archive or establishing a sequence of elements to aid print and web production. Elements and tagging choices are limited to produce consistent data structures to enable output products and to provide a single location of information for searching.</p>
+</blockquote>
+
+<p>Source: <a href="http://dtd.nlm.nih.gov/publishing/">http://dtd.nlm.nih.gov/publishing/</a></p>
+
+<p>Due to the size of the JATS tag set, SCJATS does not accommodate all features available in the JATS tag set. This document describes SCJATS—the SCM6 implementation of the JATS tag set. Content that is valid against this specification will also be valid against the JATS tag set, but the reverse is not necessarily true.</p>
+
+<p>The documentation provided by the NLM at <a href="http://jats.nlm.nih.gov/publishing/tag-library/1.0/index.html">http://jats.nlm.nih.gov/publishing/tag-library/1.0/index.html</a> is an excellent resource to supplement the information contained in this document. The key to transforming data to conform to the SCJATS specification is using the correct elements to tag consistently. Transforming correctly and consistently will ensure a smooth and accurate load of content to the platform.</p>
+
+<p>Silverchair staff are available to answer questions about any of the elements discussed herein or to help handle any situations not covered by this document.</p>
+
+<p>Guidelines appearing here address two areas: (1) tagging requirements for processing; and (2) guidelines on how to optimize data for Silverchair&#8217;s system, taking advantage of functionalities and features of SCM6. </p>
+
+<p>Packaging requirements for Zipline loading are in the Package Requirements for Zipline CTE. Copies may be requested from your Project Manager or other Silverchair representative.</p>
+
+<h1 id="xmlencoding">XML encoding</h1>
+
+<p>XML must be well-formed, conformant XML according to the W3C XML Recommendation, fully tagged, and valid to the SCJATS XML Schema. Content must also meet the requirements in this Silverchair specification.</p>
+
+<p>Silverchair accepts content in both fully tagged (full-text) and so-called metadata-only or PDF-only forms. Metadata-only content merely omits the body of the content from the XML; there is no flag to identify content as full text or metadata-only. Content metadata for both forms must be complete as described here.</p>
+
+<h2 id="xmldeclaration">XML declaration</h2>
+
+<p>Declarations required at the top of each XML file are:</p>
+
+<ul>
+<li>XML version</li>
+<li>Character encoding</li>
+</ul>
+
+<p>Example:</p>
+
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;
+</code></pre>
+
+<h2 id="specialcharacters">Special Characters</h2>
+
+<p>UTF&#8211;8 character encoding is required to ensure that characters are translated properly upon import into the SCM6 database. Content XML may also contain numeric character references (e.g. <code>&amp;#345;</code> or <code>&amp;#x159;</code>) or the character entity references that JATS supports for special characters. Predefined entities for the ampersand, less-than, and greater-than should be used where the intent is to display the actual characters ampersand (&amp;), less-than (&lt;), or greater-than (&gt;) respectively; the predefined entities should not be used where those characters are part of markup or encodings.</p>
+
+<p>Some characters do not have a unique encoding. Examples are a capital V with a dot over it, used to indicate ventilation rate in medical texts. To encode a V with a dot, use combining diacritical marks. For example, to encode V dot, use <code>&amp;#x0056;&amp;#x0307;</code> which will produce this: &#x0056;&#x0307;.</p>
+
+<h1 id="thearticlewrapper">The article wrapper</h1>
+
+<p>The root element of an article must be the <code>&lt;article&gt;</code> element from the SCJATS article format.</p>
+
+<p>For example:</p>
+
+<pre><code>&lt;article 
+    article-type=&quot;research-article&quot; 
+    xml:lang=&quot;en&quot;
+    xmlns:mml=&quot;http://www.w3.org/1998/Math/MathML&quot;
+    xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; 
+    xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+    xmlns=&quot;http://specifications.silverchair.com/xsd/1/5/SCJATS-journalpublishing.xsd&quot;
+ &gt;
+</code></pre>
+
+<h2 id="articletypeattribute">Article type attribute</h2>
+
+<p>Article types are used for indexing and retrieval. An article is required to have an article type. Mark the <code>&lt;article&gt;</code> element with the appropriate value for <code>@article-type</code>. NLM provides suggested article types at <a href="http://jats.nlm.nih.gov/publishing/tag-library/1.0/n-eqr0.html">http://jats.nlm.nih.gov/publishing/tag-library/1.0/n-eqr0.html</a>, but any values may be used. Spaces and variations in punctuation and spelling will be read and processed as different article types. Values supplied for <code>@article-type</code> are not case-sensitive, however. All required article types must be set up in SCM6 before importing articles. See example below:</p>
+
+<pre><code>&lt;article article-type=&quot;editorial&quot;&gt;
+</code></pre>
+
+<p>If the article is part of conference proceedings the value for <code>@article-type</code> must be “proceedings” so that the article will be imported correctly as a proceeding article. See example below:</p>
+
+<pre><code>&lt;article article-type=&quot;proceedings&quot;&gt;
+</code></pre>
+
+<h1 id="journalmetadata">Journal metadata</h1>
+
+<p>At least one journal ISSN is required within <code>&lt;journal-meta&gt;</code> for all articles, as the ISSN will identify the journal to which an article belongs. The journal must be configured in SCM6 before importing the XML for an article itself, with a matching ISSN, as this is how the article will get correctly assigned to the journal it belongs to.</p>
+
+<p>Use the <code>pub-type</code> attribute with a value of <code>&quot;ppub&quot;</code> on the <code>&lt;issn&gt;</code> element to specify the print ISSN (e.g., <code>&lt;issn pub-type=&quot;ppub&quot;&gt;</code>) or, similarly <code>pub-type</code> with a value of <code>&quot;epub&quot;</code> to specify the electronic ISSN (e.g., <code>&lt;issn pub-type=&quot;epub&quot;&gt;</code>). Both may be included; only one of each may be included.</p>
+
+<p>Other elements in <code>&lt;journal-meta&gt;</code> are allowed but Zipline will ignore them; they have no effect in SCM6. The journal metadata that are pre-configured in SCM6 will be used exclusively by the system.</p>
+
+<h1 id="articlemetadata">Article metadata</h1>
+
+<p>Provide at least the following elements within <code>&lt;article metadata&gt;</code> whenever applicable. Metadata is required for both articles with full text and articles that are supplied in PDF only. The element and associated attribute values provided here will be displayed in the article and used for indexing and retrieval of articles.</p>
+
+<h2 id="requiredandrecommendedarticlemetadata">Required and recommended article metadata</h2>
+
+<table>
+<caption id="requiredarticlemetadata">Required Article Metadata</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Required element</th>
+	<th style="text-align:left;">Required Attributes</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;article-id&gt;</code></td>
+	<td style="text-align:left;">One of the following for each element:<br /><code>@pub-id-type=&quot;doi&quot;</code><br /><code>@pub-id-type=&quot;publisher-id&quot;</code></td>
+	<td style="text-align:left;">DOIs are required to enable some SCM6 functionality, including automated article replacement, duplication checking, and PubMed and CrossRef deposits. Articles may have multiple <code>&lt;article-id&gt;</code>. Include only the DOI name, without the <code>doi:</code> or <code>http://dx.doi.org/</code> prefix.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;article-title&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Contained in a <code>&lt;title-group&gt;</code> element. Articles without titles will be assigned a default title to make them navigable on the website.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;pub-date&gt;</code></td>
+	<td style="text-align:left;">One of the following for each element:<br /><code>@pub-type=&quot;ppub&quot;</code><br /><code>@pub-type=&quot;epub&quot;</code><br /><code>@pub-type=&quot;epreprint&quot;</code></td>
+	<td style="text-align:left;">See section <a href="#articleandissuepublicationdates">Article and issue publication dates</a></td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;volume&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Note that values are not normalized in processing; vol 01 and vol 1 are treated as two separate volumes. Volume numbers are not required for Publish Ahead of Print articles.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;issue&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Note that (as with volume) issue 01 and issue 1 are treated as two separate issues. Issue numbers are not required for Publish Ahead of Print articles or proceedings.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;fpage&gt;</code> <a href="#fn:1" id="fnref:1" title="see footnote" class="footnote">[1]</a></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">First page number. Non-numeric values such as “1a” are acceptable if this reflects the article&#8217;s pagination. If page numbers are not used, a value that is the equivalent of page number (e.g. CID) should be put in <code>&lt;elocation-id&gt;</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;elocation-id&gt;</code> <a href="#fn:1" title="see footnote" class="footnote">[1]</a></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">For articles without a traditional printed page number, use elocation-id.</td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<caption id="recommendedarticlemetadata">Recommended Article Metadata</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Recommended element</th>
+	<th style="text-align:left;">Required Attributes</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;lpage&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Last page number. Required if different in value from <code>&lt;fpage&gt;</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;self-uri&gt;</code></td>
+	<td style="text-align:left;"><code>@xlink:href=&quot;article_pdf.pdf&quot;</code></td>
+	<td style="text-align:left;">Required if a PDF of the article is present.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;related-article&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Required for errata and any other related proceeding link. See section <a href="#relatedarticlelinks">Related article links</a></td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="alternatetitles">Alternate titles</h3>
+
+<p>Alternate titles can be used to create special display behavior based on context. For example, a shorter title may be created for display of <a href="#featuredarticles">Featured articles</a> on the journal home page. Speak to your build team about options.</p>
+
+<p><code>&lt;alt-title&gt;</code> is an optional child of <code>&lt;title-group&gt;</code>.</p>
+
+<h3 id="automaticreplacements">Automatic replacements</h3>
+
+<p>Zipline will use an article&#8217;s DOI or publisher ID to automatically identify duplicate articles and make replacements. DOI will trump publisher ID for the purpose of matching articles. If the journal or conference is live, then an imported article will replace an article already in the system that has a matching DOI or publisher ID. If the journal or conference is not live—for example, while importing backfile content—then articles will be imported as new even if they have a duplicate DOI or publisher ID.</p>
+
+<h3 id="otherarticleidentifiers">Other article identifiers</h3>
+
+<p>You may include the following article identifiers in addition to DOI and publisher ID, but they will not allow replacement:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">ID type</th>
+	<th style="text-align:left;">tagging</th>
+	<th style="text-align:left;">notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">arXiv</td>
+	<td style="text-align:left;"><article-id pub-id-type="arxiv">arXiv:1501.00001</article-id></td>
+	<td style="text-align:left;">Include the canonical arXiv ID as defined by arXiv. For example, after April 2007, the arXiv ID value includes the <code>arXiv:</code> domain identifier (<code>arXiv:1501.00001</code>), but before that they do not (<code>math.GT/0309136</code>)</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="articleandissuepublicationdates">Article and issue publication dates</h3>
+
+<p>Article and issue dates should be included in a <code>&lt;pub-date&gt;</code> node. At least one <code>&lt;pub-date&gt;</code> is required to be valid against the JATS tag set. However, SCM6 supports dynamically populating the article date based on the date the article goes live on the site. If this behavior is desired and you do not want to supply any date information, include the <code>&lt;pub-date&gt;</code> element with empty <code>&lt;year&gt;</code> values, and no <code>iso-8601-date</code> attribute.</p>
+
+<pre><code>&lt;pub-date&gt;&lt;year /&gt;&lt;/pub-date&gt;
+</code></pre>
+
+<p>To supply a date, the following options are available (full year, month, and day information must be provided from at least one option):</p>
+
+<ul>
+<li>Supply <code>&lt;day&gt;</code>, <code>&lt;month&gt;</code>, and <code>&lt;year&gt;</code> in numerical form.</li>
+<li>Supply a date in an <code>iso-8601-date</code> attribute in the format <code>YYYY-MM-DD</code>.</li>
+</ul>
+
+<p>Dates can be provided in non-numerical form (e.g. <code>&lt;month&gt;January&lt;/month&gt;</code>). The <code>&lt;season&gt;</code> tag can also be used instead of day and month (e.g. <code>&lt;season&gt;Fall&lt;/season&gt;</code> or <code>&lt;season&gt;1st Quarter&lt;/season&gt;</code>). If the date is provided in a form other than numerical month and year, then the <code>iso-8601-date</code> attribute must be included to supply a numerical article date. In this case, the day and month or season provided can be used for display, while the <code>@iso-8601-date</code> value is used as the underlying article date by the system.</p>
+
+<p>The <code>pub-type</code> attribute is required if a <code>&lt;pub-date&gt;</code> element is included with values. The following <code>pub-type</code> attribute values may be used:</p>
+
+<ul>
+<li><code>&lt;pub-date pub-type=&quot;ppub&quot;&gt;</code> designates the date an article appears in a print publication. The ppub date is also used as the issue date when a new issue is created. For traditional (non-continuous) publishers, the ppub date is the article date.</li>
+<li><code>&lt;pub-date pub-type=&quot;epub&quot;&gt;</code> designates the date an article appears online. For continuous publishers, the epub date is the article date. For traditional publishers, the epub date is ignored.</li>
+<li><code>&lt;pub-date pub-type=&quot;epreprint&quot;&gt;</code> designates the date an article appears as a Publish Ahead of Print article or Just Accepted Manuscript. When the article is (re)published as part of an issue, the article must be resupplied with a pub-type of epub or ppub, depending on the publishing model.</li>
+</ul>
+
+<p>Other date types such as cover dates may be configured with the build team to interact with other date types.</p>
+
+<!-- not yet supported 
+
+*Issue date ranges are not yet supported*
+ 
+For journals with issue date ranges, use custom-meta tags to designate the issue ending date. Supply the issue start date in a `<pub-date>` element as described above. The following `<meta-name>` values may be used. These should be treated in an analogous manner as the corresponding `<pub-date>` attributes and sub-elements. For example, if `issue-end-season` is used, the `issue-end-iso-8601-date` should be used to supply the underlying issue ending date.
+
+* issue-end-iso-8601-date
+* issue-end-day
+* issue-end-month
+* issue-end-season
+* issue-end-year
+-->
+
+<h3 id="volumeswithnoissuesandissueswithnovolume">Volumes with no issues and issues with no volume</h3>
+
+<p>In rare cases, an issue does not belong to a volume, or a volume contains articles with no issues. Use <code>@content-type=&quot;empty&quot;</code> on <code>&lt;issue&gt;</code> or <code>&lt;volume&gt;</code> to indicate that there is no issue or volume, respectively. Use of this attribute should be rare—in almost all cases, articles belong to an issue, which in turn belongs to a volume.</p>
+
+<p>In the case of Publish Ahead of Print (aka Online First) or Just Accepted Manuscript articles, omit the <code>&lt;volume&gt;</code> and <code>&lt;issue&gt;</code> elements entirely; the system does not expect such articles to be associated with an issue, and therefore does not expect a volume or issue.</p>
+
+<h3 id="dualissuenumbering">Dual issue numbering</h3>
+
+<p>When a journal’s issues have both a traditional vol-issue numbering system and an additional sequential issue numbering system, use @seq on <code>&lt;issue&gt;</code> to capture the additional numbering. </p>
+
+<pre><code>&lt;issue seq=&quot;115&quot;&gt;2&lt;/issue&gt;
+</code></pre>
+
+<h3 id="articlelife-cyclestateadvancepublication">Article life-cycle state (advance publication)</h3>
+
+<p>The system will assume journal articles belong to a volume and issue by default. To import articles as Published Ahead of Print or Accepted Manuscript, use a <code>&lt;custom-meta&gt;</code> node with <code>&lt;meta-name&gt;article-lifecycle&lt;/meta-name&gt;</code>.</p>
+
+<pre><code>&lt;custom-meta-group&gt;
+        &lt;custom-meta&gt;
+            &lt;meta-name&gt;article-lifecycle&lt;/meta-name&gt;
+            &lt;meta-value&gt;pap&lt;/meta-value&gt;
+        &lt;/custom-meta&gt;
+&lt;/custom-meta-group&gt;
+</code></pre>
+
+<p>The following values for <code>&lt;meta-value&gt;</code> are permitted:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">meta-value</th>
+	<th style="text-align:left;">article lifecycle</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>jam</code></td>
+	<td style="text-align:left;">Just Accepted Manuscript, Accepted Manuscript</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>pap</code></td>
+	<td style="text-align:left;">Published Ahead of Print, Ahead of Print, Online First</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="othermetadata">Other metadata</h2>
+
+<h3 id="permissions">Permissions</h3>
+
+<p>The <code>&lt;permissions&gt;</code> element holds copyright information and license material.</p>
+
+<p>Copyright may include: </p>
+
+<ul>
+<li><p><code>&lt;copyright-statement&gt;</code>: The information that will display on the site should be the complete statement of copyright for the article. It is likely that this will duplicate information in the <code>&lt;copyright-year&gt;</code> and <code>&lt;copyright-holder&gt;</code> elements.</p></li>
+<li><p><code>&lt;copyright-year&gt;</code>: The year of copyright.</p></li>
+<li><p><code>&lt;copyright-holder&gt;</code>: The name of the copyright holder.</p>
+
+<p><permissions>
+ <copyright-statement>&#xA9; 2012 Silverchair Science and Communications (SSC)</copyright-statement>
+ <copyright-year>2012</copyright-year>
+ <copyright-holder>Silverchair Holdings, Inc.</copyright-holder>
+ …
+</permissions></p></li>
+</ul>
+
+<p>When the <code>&lt;permissions&gt;</code> element is in the <code>&lt;article-meta&gt;</code>, its <code>&lt;license&gt;</code> element sets the access type for the article. If a funder for an article has an embargo period, then the article will automatically become available outside the paywall after the embargo period. See the section <a href="#fundinginformationfordeposittofundref">Funding information for deposit to FundRef</a> for how to include funding information.</p>
+
+<ul>
+<li><code>license-type</code> attribute: The access type to be stored in the database for the article. The following licenses at the article-meta level will make the content available on the site without authentication. Other license types will default to private.</li>
+</ul>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">license type</th>
+	<th style="text-align:left;">description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;free&quot;</code></td>
+	<td style="text-align:left;">Free article</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;open-access&quot;</code></td>
+	<td style="text-align:left;">Open Access article</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;crown-copyright&quot;</code></td>
+	<td style="text-align:left;">CrownCopyright article (free)</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;us-gov&quot;</code></td>
+	<td style="text-align:left;">USGov article (free)</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;cc-by&quot;</code></td>
+	<td style="text-align:left;">Creative Commons Attribution license (Open Access)</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;cc-by-nc&quot;</code></td>
+	<td style="text-align:left;">Creative Commons Attribution-NonCommercial license (Open Access)</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;cc-by-nc-nd&quot;</code></td>
+	<td style="text-align:left;">Creative Commons Attribution-NonCommercial-NoDerivs license (Open Access)</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;cc-by-nc-sa&quot;</code></td>
+	<td style="text-align:left;">Creative Commons Attribution-NonCommercial-ShareAlike license (Open Access)</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;cc-by-nd&quot;</code></td>
+	<td style="text-align:left;">Creative Commons Attribution-NoDerivs license (Open Access)</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>@license-type=&quot;cc-by-sa&quot;</code></td>
+	<td style="text-align:left;">Creative Commons Attribution-ShareAlike license (Open Access)</td>
+</tr>
+</tbody>
+</table>
+
+<ul>
+<li><p><code>xlink:href</code> attribute: A URL to a resource describing the license. To submit the license URL to CrossRef, you must include it as a value in this attribute.</p></li>
+<li><p><code>@license-type</code> can also be used to indicate that the content should be excluded from on-site purchase. Simply use the attribute <code>@license-type=&quot;not-for-sale</code>.</p></li>
+<li><p><code>&lt;license-p&gt;</code>: A paragraph of text within the description of a <code>&lt;license&gt;</code>.</p>
+
+<p><permissions>
+ …
+ <license license-type="open-access" xlink:href="http://creativecommons.org/licenses/by/2.0/">
+ <license-p>This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original
+work is properly cited.</license-p></license>
+</permissions></p></li>
+</ul>
+
+<p>See <a href="#figures">Figures</a> for instruction on using the <code>&lt;permissions&gt;</code> and <code>&lt;license&gt;</code> elements to restrict access to figure images within an article.</p>
+
+<h3 id="documenthistory">Document history</h3>
+
+<p>History is used as a container for dates related to the processing history of the document, such as received date and accepted date. Values for <code>@date-type</code> are client-specific and must be set up in SCM6 before loading. Use a combination of <code>&lt;day&gt;</code>, <code>&lt;month&gt;</code>, <code>&lt;year&gt;</code>, and <code>@iso-8601-date</code> (on <code>&lt;date&gt;</code>) as described in <a href="#articleandissuepublicationdates">Article and issue publication dates</a> to provide a valid date.</p>
+
+<pre><code>&lt;article-meta&gt;
+    …
+    &lt;history&gt;
+        &lt;date date-type=&quot;received&quot;&gt;
+            &lt;day&gt;05&lt;/day&gt;
+            &lt;month&gt;01&lt;/month&gt;
+            &lt;year&gt;1998&lt;/year&gt;
+        &lt;/date&gt;
+        &lt;date date-type=&quot;rev-recd&quot;&gt;
+            &lt;day&gt;24&lt;/day&gt;
+            &lt;month&gt;05&lt;/month&gt;
+            &lt;year&gt;1998&lt;/year&gt;
+        &lt;/date&gt;
+        &lt;date date-type=&quot;accepted&quot;&gt;
+            &lt;day&gt;06&lt;/day&gt;
+            &lt;month&gt;06&lt;/month&gt;
+            &lt;year&gt;1998&lt;/year&gt;
+        &lt;/date&gt;
+    &lt;/history&gt;
+    …
+&lt;/article-meta&gt;
+</code></pre>
+
+<h3 id="authors">Authors</h3>
+
+<p>Authors and other contributors that should appear in the content by-line should be placed in a <code>&lt;contrib-group&gt;</code> node.</p>
+
+<p>Place each contributor in a <code>&lt;contrib contrib-type=&quot;author&quot;&gt;</code> or <code>&lt;contrib contrib-type=&quot;editor&quot;&gt;</code> node. A <code>&lt;contrib&gt;</code> element with no <code>contrib-type</code> attribute will default to <code>@contrib-type=&quot;author&quot;</code>. <code>&lt;contrib&gt;</code> elements with a <code>contrib-type</code> attribute value other than <code>author</code> or <code>editor</code> will be ignored. </p>
+
+<p>Use the <code>&lt;role&gt;</code> sub-element to include the role of the contributor to be displayed.</p>
+
+<h4 id="orcidid">ORCID ID</h4>
+
+<p>Include an ORCID for an individual author in a <code>&lt;contrib-id&gt;</code> element with <code>@contrib-id-type=&quot;orcid&quot;</code>. Only individual authors and individual members of an organization (members of a <code>&lt;collab&gt;</code>) may have an ORCID. Specify the ORCID as a full URI—e.g. <code>&lt;contrib-id contrib-id-type=&quot;orcid&quot;&gt;http://orcid.org/0000-0002-1825-0097&lt;/contrib-id&gt;</code>.</p>
+
+<h4 id="correspondingauthors">Corresponding authors</h4>
+
+<p>To indicate that a contributor is the corresponding contributor for the content, use the optional <code>corresp</code> attribute: <code>&lt;contrib contrib-type=&quot;author&quot; corresp=&quot;yes&quot;&gt;</code>. Contact information included as a child of <code>&lt;contrib&gt;</code>, such as <code>&lt;email&gt;</code>, will be stored as metadata about the author, and will be the source for features such as toll-free links. To link this author to displayed contact information, include an <code>&lt;xref ref-type=&quot;corresp&quot;&gt;</code> with the appropriate <code>@rid</code> referencing <code>&lt;corresp&gt;</code> in <code>&lt;author-notes&gt;</code> element; see <a href="#authornotes">Author notes</a> for more information.</p>
+
+<h4 id="alternativenames">Alternative names</h4>
+
+<p>If a single author has more than one version of their name, use the <code>&lt;name-alternatives&gt;</code> element within the <code>&lt;contrib&gt;</code> element. </p>
+
+<pre><code>&lt;contrib-group&gt;
+        &lt;contrib contrib-type=&quot;author&quot;&gt;
+            &lt;name-alternatives&gt;
+                    &lt;name&gt;
+                            &lt;surname&gt;Balzer&lt;/surname&gt;
+                            &lt;given-names&gt;Carsten&lt;/given-names&gt;
+                    &lt;/name&gt;
+                    &lt;name&gt;
+                            &lt;surname&gt;LaGata&lt;/surname&gt;
+                            &lt;given-names&gt;Carla&lt;/given-names&gt;
+                    &lt;/name&gt;
+            &lt;/name-alternatives&gt;
+        &lt;/contrib&gt;
+&lt;/contrib-group&gt;
+</code></pre>
+
+<h4 id="authoraffiliations">Author affiliations</h4>
+
+<p>If there are author affiliations (<code>&lt;aff&gt;</code>), the <code>&lt;aff&gt;</code> nodes can be included as sibling elements to the <code>&lt;contrib-group&gt;</code> node. These <code>&lt;aff&gt;</code> nodes must include an <code>id</code> attribute. In the <code>&lt;contrib&gt;</code> node for which the affiliation applies, include an <code>&lt;xref&gt;</code> node that references the appropriate <code>&lt;aff&gt;</code> node. </p>
+
+<p>If your sites are designed to display separate linked text from the author to the affiliation (e.g. a superscripted number), the <code>&lt;aff&gt;</code> node must include a <code>&lt;label&gt;</code>. Do not include a label as content of the <code>&lt;xref&gt;</code> in this case.</p>
+
+<pre><code>&lt;contrib-group&gt; 
+        &lt;contrib contrib-type=&quot;author&quot;&gt;
+            &lt;name&gt;
+                &lt;surname&gt;Keefe&lt;/surname&gt;
+                &lt;given-names&gt;Lindsey&lt;/given-names&gt;
+            &lt;/name&gt;
+            &lt;degrees&gt;PhD&lt;/degrees&gt;
+            &lt;xref ref-type=&quot;aff&quot; rid=&quot;aff1&quot; /&gt;
+        &lt;/contrib&gt;
+        …
+&lt;/contrib-group&gt;
+
+&lt;aff id=&quot;aff1&quot;&gt;
+    &lt;label&gt;1&lt;/label&gt;Silverchair Information Systems, Charlottesville, VA 22902. 
+&lt;/aff&gt;
+</code></pre>
+
+<p>Affiliations that are not linked from a <code>&lt;contrib&gt;</code> element will be ignored.</p>
+
+<p>The <code>&lt;aff&gt;</code> node can also be included as a child of the <code>&lt;contrib&gt;</code> element to which the affiliation applies. Using this method, affiliations must be repeated for each contributor if multiple contributors have the same affiliation, and the <code>id</code> attribute is not required.</p>
+
+<p>Each affiliated organization should be included in a separate <code>&lt;aff&gt;</code> node.</p>
+
+<h4 id="collaborativegroupauthors">Collaborative group authors</h4>
+
+<p>Use <code>&lt;collab&gt;</code> instead of <code>&lt;name&gt;</code> if the author is a group credited under a single name or the author is an organization (such groups may be known by other names such as collaborative groups or collectives). Members of each group can be provided inside a <code>&lt;contrib-group&gt;</code> node that is a child of the <code>&lt;collab&gt;</code> element. These contributing members are not treated as authors and will not appear in the by-line, but will be submitted to PubMed as investigators/collaborators.</p>
+
+<h4 id="onbehalfof">On behalf of</h4>
+
+<p>Use <code>&lt;on-behalf-of&gt;</code> as a child of <code>&lt;contrib&gt;</code> if a single author is writing on behalf of an organization, and use the tag as a child of <code>&lt;contrib-group&gt;</code> to apply it to a list of authors. If a subset of authors is on behalf of an organization and another subset isn&#8217;t, group the authors in different <code>&lt;contrib-group&gt;</code> elements. The separation of authors into different <code>&lt;contrib-group&gt;</code> elements has no other bearing on the content. Include the full content for display in the <code>&lt;on-behalf-of&gt;</code> element. For example: <code>&lt;on-behalf-of&gt;for the Joint Working Group&lt;/on-behalf-of&gt;</code>. The <code>&lt;on-behalf-of&gt;</code> will only be imported for top-level authors; it may not be included for the individual members of a collaborative group.</p>
+
+<h4 id="authorcomments">Author comments</h4>
+
+<p>Notes that are not affiliations but are specific to a contributor can be included in an <code>&lt;author-comment&gt;</code> node within the <code>&lt;contrib&gt;</code> node to which the note applies. The <code>content-type</code> attribute must be included to indicate the type of note. Permitted attribute values are: </p>
+
+<ul>
+<li><code>&lt;author-comment content-type=&quot;disclosure&quot;&gt;</code></li>
+<li><code>&lt;author-comment content-type=&quot;deceased&quot;&gt;</code></li>
+<li><code>&lt;author-comment content-type=&quot;other&quot;&gt;</code></li>
+</ul>
+
+<h4 id="biographicaldata">Biographical data</h4>
+
+<p>Include biographical data in the <code>&lt;bio&gt;</code> element within the <code>&lt;contrib&gt;</code> node to which the bio applies. A <code>&lt;bio&gt;</code> element placed as a child of <code>&lt;contrib-group&gt;</code> will apply to all authors in that group. The <code>&lt;bio&gt;</code> element may also be used under the <code>&lt;collab&gt;</code> element.</p>
+
+<h4 id="authornotes">Author notes</h4>
+
+<p>Use an author notes section for additional notes about contributors that are not directly tied to a single author. The author notes can be included using the <code>&lt;author-notes&gt;</code> element.</p>
+
+<p>Use <code>&lt;corresp&gt;</code> to include display information concerning how and with whom to correspond about content. The <code>&lt;corresp&gt;</code> must include an <code>id</code> attribute for it to link to the <code>&lt;contrib&gt;</code> element.</p>
+
+<pre><code>&lt;author-notes&gt;
+    &lt;corresp id=&quot;cor1&quot;&gt;
+        &lt;email&gt;lkeefe@university.edu&lt;/email&gt;
+    &lt;/corresp&gt;
+&lt;/author-notes&gt;
+</code></pre>
+
+<h3 id="linktopdfofarticle">Link to PDF of article</h3>
+
+<p>Link an article PDF to the article using <code>&lt;self-uri&gt;</code>, for example <code>&lt;self-uri xlink:href=&quot;2011.11010094.pdf&quot;/&gt;</code> where the <code>xlink:href</code> value is the exact file name as it occurs in the pdf subdirectory.</p>
+
+<p>Do not prepend the file name with a directory path.</p>
+
+<p>The <code>&lt;self-uri&gt;</code> element is intended to link to the same piece of content in different forms. For links to data supplements use the <code>&lt;supplementary-material&gt;</code> element (section <a href="#supplementarymaterial">Supplementary material</a>). For links within the same document, use the <code>&lt;xref&gt;</code> element (section <a href="#cross-references">Cross-references</a>). For links to external resources, use the <code>&lt;ext-link&gt;</code> element (section <a href="#externallinks">External links</a>).</p>
+
+<h3 id="supplementarymaterial">Supplementary material</h3>
+
+<p>To add supplementary material to the article, use the <code>&lt;supplementary-material&gt;</code> tag in the <code>&lt;article-meta&gt;</code> section within the <code>&lt;front&gt;</code> of the article.</p>
+
+<p>Put the exact data supplement file name, including the extension, in the <code>xlink:href</code> attribute value, as in <code>&lt;supplementary-material content-type=&quot;data-supplement&quot; xlink:href=&quot;supplement.pdf&quot;&gt;</code>. Do not include a file path.</p>
+
+<p>For data supplements use the attribute <code>@content-type=&quot;data-supplement&quot;</code>. For disclosures use the attribute <code>@content-type=&quot;disclosure&quot;</code>. If no <code>content-type</code> attribute is provided, the material will be treated as a data supplement. See also <a href="#featuredimages">Featured images</a>.</p>
+
+<p>Any file type listed in the Zipline Packaging Requirements is acceptable for supplementary material. </p>
+
+<p>Use the <code>&lt;label&gt;</code> tag for a label, and the <code>&lt;title&gt;</code> tag inside the <code>&lt;caption&gt;</code> for a title. Other explanatory text should go in the <code>&lt;caption&gt;</code> tag, in <code>&lt;p&gt;</code> elements.</p>
+
+<p>If a data supplement is referenced within the text, the <code>&lt;supplementary-material&gt;</code> element must have a unique identifier in the <code>id</code> attribute. Use an <code>xref</code> in the text to indicate the link to the supplement.</p>
+
+<pre><code>&lt;xref ref-type=&quot;supplementary-material&quot; rid=&quot;sup1&quot;&gt;Table 3&lt;/xref&gt;
+</code></pre>
+
+<p>Supplementary material can be assigned a unique identifier such as a DOI using the <code>&lt;object-id&gt;</code> tag within the element. The <code>pub-id-type</code> attribute must be included with a value of either <code>doi</code> or <code>publisher-id</code>. If there is no publisher-id in an <code>&lt;object-id&gt;</code> element and the <code>&lt;supplementary-material&gt;</code> element has an <code>id</code> attribute, SCM6 will use the value of the <code>@id</code> as the publisher-id.</p>
+
+<p>The list of data supplements can be referenced within the text by using an <code>&lt;xref&gt;</code> without an <code>@rid</code>: <code>&lt;xref ref-type=&quot;supplementary-material&quot;&gt;Supplementary material page&lt;/xref&gt;</code>.</p>
+
+<h3 id="pagerangeandcount">Page range and count</h3>
+
+<p>The page range and page count of an article can be included in the metadata. The page range should be included in <code>&lt;page-range&gt;</code>. Use <code>&lt;page-range&gt;</code> if pages are discontinuous. Include <code>&lt;fpage&gt;</code> and <code>&lt;lpage&gt;</code> even if <code>&lt;page-range&gt;</code> is provided; this information aids in determining accurate citation data.</p>
+
+<p>The page count of the article can be included as the value of the <code>count</code> attribute of the <code>&lt;page-count&gt;</code> element within a <code>&lt;counts&gt;</code> element. Page count is the only count that we accept.</p>
+
+<pre><code>&lt;counts&gt;
+    &lt;page-count count=&quot;6&quot; /&gt;
+&lt;/counts&gt;
+</code></pre>
+
+<h3 id="editedstate">Edited state</h3>
+
+<p>Edited state metadata may be captured in custom-meta in the following way: </p>
+
+<pre><code>   &lt;custom-meta-group&gt;
+           &lt;custom-meta&gt;
+                &lt;meta-name&gt;edited-state&lt;/meta-name&gt;
+                &lt;meta-value&gt;corrected-proof&lt;/meta-value&gt;
+           &lt;/custom-meta&gt;
+   &lt;/custom-meta-group&gt;
+</code></pre>
+
+<p>The type of edited state, such as corrected proof, must be set up in advance with the build team and tagged in <code>&lt;meta-value&gt;</code>.</p>
+
+<h3 id="abstracts">Abstracts</h3>
+
+<p>Abstracts are included in the <code>&lt;abstract&gt;</code> node within the <code>&lt;article-meta&gt;</code> element. The authored abstract should have no <code>abstract-type</code> attribute, or it should have the attribute <code>@abstract-type=&quot;abstract&quot;</code>. Only one authored abstract is allowed on an article.</p>
+
+<p>To create a graphical abstract, use the <code>@abstract-type=&quot;graphical&quot;</code> as specified below (note: <code>&lt;fig&gt;</code> in <code>&lt;p&gt;</code> is not recommended except in this case, see <a href="#nestingspecialcontentelements">Nesting special content elements</a> ):</p>
+
+<pre><code>&lt;abstract abstract-type=&quot;graphical&quot;&gt;
+    &lt;p&gt;
+        &lt;fig id=&quot;fig1g&quot; fig-type=&quot;featured&quot;&gt;
+            &lt;label&gt;Graphical Abstract Figure.&lt;/label&gt;
+            &lt;caption&gt;&lt;p&gt;Woody plant encroachment…&lt;/p&gt;&lt;/caption&gt;
+            &lt;graphic xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; xlink:href=&quot;abcfig1g.png&quot;/&gt;
+        &lt;/fig&gt;
+    &lt;/p&gt;
+&lt;/abstract&gt;
+</code></pre>
+
+<p>The attributes <code>@abstract-type=&quot;teaser&quot;</code> (see section <a href="#teasers">Teasers</a>) and <code>@abstract-type=&quot;precis&quot;</code> will also be imported.</p>
+
+<p>Within an abstract, you may include titled sections using <code>&lt;sec&gt;</code> nodes and the <code>&lt;title&gt;</code> element in each <code>&lt;sec&gt;</code>. Abstracts tagged with titled sections will be sent to PubMed as structured abstracts.</p>
+
+<h3 id="abstracttranslations">Abstract translations</h3>
+
+<p>Use the <code>&lt;trans-abstract&gt;</code> element for translated versions of the abstract, with each version in its own element. Include the <code>xml:lang</code> attribute to indicate the language of each abstract.</p>
+
+<p>SCM6 will consider <code>&lt;trans-abstract&gt;</code> to be a translation of the authored abstract. The <code>abstract-type</code> attribute may be omitted or may include the value <code>@abstract-type=&quot;abstract&quot;</code>; Zipline will drop the element if it include other <code>@abstract-type</code> values.</p>
+
+<h3 id="hierarchicalcategories">Hierarchical categories</h3>
+
+<p>Content can be assigned to categories. Use the <code>&lt;subj-group subj-group-type=&quot;category&quot;&gt;</code> and <code>&lt;subject&gt;</code> elements to designate categories for the book or chapter. Each category should be placed in a <code>&lt;subject&gt;</code> element within the <code>&lt;subj-group&gt;</code> element.</p>
+
+<p>The following content can be assigned to categories using <code>&lt;subj-group&gt;</code>:</p>
+
+<ul>
+<li>articles</li>
+<li>books</li>
+<li>chapters</li>
+</ul>
+
+<p>SCM6 does not create categories on the fly, except for catgories with category type &#8220;toc-heading&#8221; (see below). They must be set up in SCM6 before importing. Categories—factoring in category type and hierarchy—must be unique.</p>
+
+<p>SCM6 supports hierarchical categories, which allows for parent-child relationships between categories. When assigning a child-level category to content, the parent categories must also be supplied in case more than one subcategory shares the same name. Zipline can currently import up to a 2-level hierarchy. The example below shows content with a category structure of:</p>
+
+<ul>
+<li>Wireless Sensor Networks
+
+<ul>
+<li>Alternative Energy Harvesting Systems</li>
+</ul></li>
+</ul>
+
+<!-- -->
+
+<pre><code>&lt;subj-group subj-group-type=&quot;category&quot;&gt;
+    &lt;subject&gt;Wireless Sensor Networks&lt;/subject&gt;
+    &lt;subj-group subj-group-type=&quot;category&quot;&gt;
+        &lt;subject&gt;Alternative Energy Harvesting Systems&lt;/subject&gt;
+    &lt;/subj-group&gt;
+&lt;/subj-group&gt;
+</code></pre>
+
+<p>Since the schema only allows nested <code>&lt;subj-group&gt;</code> elements after the <code>&lt;subject&gt;</code> elements, use multiple top-level <code>&lt;subj-group subj-group-type=&quot;category&quot;&gt;</code> nodes to designate multiple parent-child categories.</p>
+
+<p>If multiple facets of organization are required and the same category name exists for multiple facets, append a hyphen and the name of the category type to the end of the <code>@subj-group-type</code> value. For example, if the following categories have been set up in SCM6 for the same site:</p>
+
+<ul>
+<li>Research (with category type of Book Categories)</li>
+<li>Research (with category type of Article Categories)</li>
+</ul>
+
+<p>then specify the former in the XML by including:</p>
+
+<pre><code>&lt;subj-group subj-group-type=&quot;category-Book Categories&quot;&gt;
+    &lt;subject&gt;Research&lt;/subject&gt;
+&lt;/subj-group&gt;
+</code></pre>
+
+<p>specify the latter in the XML by including:</p>
+
+<pre><code>&lt;subj-group subj-group-type=&quot;category-Article Categories&quot;&gt;
+    &lt;subject&gt;Research&lt;/subject&gt;
+&lt;/subj-group&gt;
+</code></pre>
+
+<p>Optionally, SCM6 may be configured to create categories on the fly during import for the category type &#8220;toc-heading&#8221; (<code>&lt;subj-group subj-group-type=&quot;category-toc-heading&quot;&gt;</code>). If this configuration is turned on, the system will create new categories under this category type when it finds new values in the XML. By default this configuration is turned off; please consult your Silverchair representative to enable the configuration.</p>
+
+<h1 id="issue-leveldata">Issue-level data</h1>
+
+<p>Use a separate issue metadata XML file to provide issue-level data that aren&#8217;t otherwise specified in the article XML. The root element for issue metadata files is <code>&lt;issue-meta&gt;</code> from the SCJATS issue-meta format. The issue metadata file is optional—if the issue has no asset files at the issue level and the table of contents is ordered by default site behavior, then the issue does not need an issue metadata file.</p>
+
+<p>The issue-meta will only load successfully if referencing articles are loaded concurrently or already exist in the database.</p>
+
+<h2 id="requiredidentifiers">Required identifiers</h2>
+
+<p>The issue metadata file must have an <code>&lt;issue-identifier&gt;</code> node with child elements <code>&lt;issn&gt;</code> (journal ISSN), <code>&lt;volume&gt;</code>, and <code>&lt;issue&gt;</code>. These values associate the file with a journal and issue. The <code>&lt;issn&gt;</code> elements must have a <code>pub-type</code> attribute with either &#8220;ppub&#8221; or &#8220;epub&#8221; as the value.</p>
+
+<h2 id="issuedate">Issue date</h2>
+
+<p>You can override the publication date provided in article-meta by including a pub-date in the issue metadata file. See section <a href="#articleandissuepublicationdates">Article and issue publication dates</a> for further specific tagging requirements.</p>
+
+<h2 id="issuetype">Issue type</h2>
+
+<p>Use the <code>&lt;issue-type&gt;</code> element to designate an issue as a special type. The list below shows allowed values. If no <code>&lt;issue-type&gt;</code> element is included, the issue will become a regular issue.</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">issue-type value</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">regular</td>
+	<td style="text-align:left;">A regular issue in which the articles have the same date and are typically published at once.</td>
+</tr>
+<tr>
+	<td style="text-align:left;">supplemental</td>
+	<td style="text-align:left;">An issue for work published as a supplement. You can configure your sites to prevent supplemental issues from being listed as the latest issue.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="issue-levelassetfiles">Issue-level asset files</h2>
+
+<p>Journal issues may have associated asset files such as an issue cover image or front matter. The issue cover must be in an acceptable format to display (.bmp, .gif, .jpeg, .jpg, .tif, .tiff, .png). Front matter may be in PDF or image form. Include these files in the assets folder, in the same package as the issue metadata file. </p>
+
+<p>The issue metadata file must reference the asset files using <code>&lt;supplementary-material&gt;</code> tags with <code>@content-type</code> values as shown in the following table. The value of the <code>xlink:href</code> attribute must match the file name, including the file extension. See the package specification for allowed file types. Issue-level asset files are optional, and therefore the <code>&lt;supplementary-material&gt;</code> element is optional in the issue-meta XML. For example <code>&lt;supplementary-material content-type=&quot;cover&quot; xlink:href=&quot;image.png&quot; /&gt;</code>.</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Issue-level file</th>
+	<th style="text-align:left;">Attribute</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Cover image</td>
+	<td style="text-align:left;"><code>@content-type=&quot;cover&quot;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Cover figure</td>
+	<td style="text-align:left;"><code>@content-type=&quot;cover-figure&quot;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Cover caption</td>
+	<td style="text-align:left;"><code>@content-type=&quot;cover-caption&quot;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Front matter</td>
+	<td style="text-align:left;"><code>@content-type=&quot;front&quot;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Back matter</td>
+	<td style="text-align:left;"><code>@content-type=&quot;back&quot;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Editorial Board</td>
+	<td style="text-align:left;"><code>@content-type=&quot;ed-board&quot;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Table of Contents</td>
+	<td style="text-align:left;"><code>@content-type=&quot;toc&quot;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Advertising</td>
+	<td style="text-align:left;"><code>@content-type=&quot;advertising&quot;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Administration</td>
+	<td style="text-align:left;"><code>@content-type=&quot;administration&quot;</code></td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="issueeditors">Issue editors</h2>
+
+<p>Include issue editors in a <code>&lt;contrib-group&gt;</code> node using <code>&lt;contrib contrib-type=&quot;editor&quot;&gt;</code>. Contributors in the issue-meta file may not be identified as corresponding authors.</p>
+
+<h2 id="issuetableofcontents">Issue table of contents</h2>
+
+<h3 id="defaulttocordering">Default TOC ordering</h3>
+
+<p>Sites will order articles on the issue table of contents (TOC) by start page, grouped first by article type or category, by default. Whether the issue TOC groups articles by article type or by category is configured during your site&#8217;s build.</p>
+
+<h3 id="manuallyorderedtoc">Manually ordered TOC</h3>
+
+<p>You may override the default issue TOC ordering by including a manual TOC in the issue metadata file, in a <code>&lt;table-of-contents&gt;</code> element. The manual issue TOC is a metadata model and not a presentational model (and thus differs from the <code>&lt;toc&gt;</code> element in BITS). Inclusion of an issue TOC will order the articles and group them under headings. Information displayed about the articles (e.g. title, authors, page numbers) will come from the article metadata that was imported in the article XML.</p>
+
+<ul>
+<li><code>&lt;table-of-contents&gt;</code> contains the table of contents.</li>
+<li><code>&lt;toc-content&gt;</code> serves as a placeholder for, and pointer to, the article that should appear at that location in the TOC. The element must include an <code>xlink-href</code> attribute with the article&#8217;s ID and a <code>pub-id-type</code> attribute to identify the type of ID supplied, and each element must be unique.</li>
+<li><code>&lt;toc-sec&gt;</code> serves as a container for a section within the TOC. The section may have one <code>&lt;title&gt;</code>, which acts as the heading.</li>
+<li><code>&lt;toc-sec&gt;</code> may contain multiple <code>&lt;toc-content&gt;</code> and <code>&lt;toc-sec&gt;</code> elements, but the <code>&lt;toc-content&gt;</code> elements must come first.</li>
+</ul>
+
+<p>Allowed values for <code>@pub-id-type</code> are:</p>
+
+<ul>
+<li><code>@pub-id-type=&quot;doi&quot;</code> for DOI</li>
+<li><code>@pub-id-type=&quot;publisher-id&quot;</code> for publisher ID</li>
+</ul>
+
+<h3 id="topic-driventoc">Topic-driven TOC</h3>
+
+<p>You may override the default issue TOC ordering with a topic-driven TOC. The topic-driven TOC will display a list of all categories (of a category type predetermined by your build team) associated with the articles in the issue. Selecting a category will display the articles associated with that category.</p>
+
+<p>To specify use of a topic-driven TOC for an issue, include the attribute <code>@dynamic-toc-type=&quot;topic-driven&quot;</code> in the <code>&lt;issue-meta&gt;</code> element.</p>
+
+<p>The <code>dynamic-toc-type</code> attribute and <code>&lt;table-of-contents&gt;</code> element may not appear in the same issue meta file.</p>
+
+<h1 id="specialfeaturesforarticles">Special features for articles</h1>
+
+<h2 id="teasers">Teasers</h2>
+
+<p>In addition to regular abstracts in the metadata, Silverchair supports teasers, a short summary or descriptive text that will appear in various places on the site, such as in Search Results. If you wish an article to have a teaser, encode it in the metadata as <code>&lt;abstract abstract-type=&quot;teaser&quot;&gt;</code>.</p>
+
+<p>For featured articles (see below), the teaser can be displayed with the article listing on the issue&#8217;s home page. The traditional abstract will not appear in the featured section.</p>
+
+<h2 id="featuredarticles">Featured articles</h2>
+
+<p>To designate an article as &#8220;featured&#8221; on an issue&#8217;s home page, include a <code>&lt;subj-group subj-group-type=&quot;featured&quot;&gt;</code> element in the article metadata inside <code>&lt;article-categories&gt;</code> as follows:</p>
+
+<pre><code>&lt;subj-group subj-group-type=&quot;featured&quot;&gt;&lt;subject&gt;Featured&lt;/subject&gt;&lt;/subj-group&gt;
+</code></pre>
+
+<p>The value of the <code>&lt;subject&gt;</code> element must match the featured group name set up in SCM6. Featured group names must be set up in SCM6 before using them.</p>
+
+<p>A featured article may also be given an alternate title for display; tag it as <code>&lt;alt-title&gt;</code> and determine the attribute and display behavior with the build team. For example, <code>&lt;alt-title&gt;</code> with attribute <code>@alt-title-type=&quot;featured&quot;</code> could include a shorter title for display on the journal home page.</p>
+
+<pre><code>&lt;title-group&gt;
+    &lt;article-title&gt;Lipid-Modifying Therapies and the Risk of Pancreatitis&lt;/article-title&gt;
+    &lt;subtitle&gt;A Meta-Analysis&lt;/subtitle&gt;
+    &lt;alt-title alt-title-type=&quot;featured&quot;&gt;Statins, Fibrates, and Pancreatitis&lt;/alt-title&gt;
+&lt;/title-group&gt;
+</code></pre>
+
+<h2 id="featuredimages">Featured images</h2>
+
+<p>To designate a featured image for an article, include a <code>&lt;supplementary-material&gt;</code> element with <code>@content-type=&quot;featured-figure&quot;</code> in the article-meta. Use a <code>&lt;graphic&gt;</code> element for the pointer to the image file.</p>
+
+<pre><code>&lt;supplementary-material id=&quot;featfig&quot; content-type=&quot;featured-figure&quot;&gt;
+    &lt;label&gt;Some title for the image&lt;/label&gt;
+    &lt;caption&gt;
+        &lt;p&gt;A caption for the featured image.&lt;/p&gt;
+    &lt;/caption&gt;
+    &lt;graphic xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; xlink:href=&quot;FeaturedFigureImage.png&quot; /&gt;
+&lt;/supplementary-material&gt;
+</code></pre>
+
+<p>If the same image should appear in the body of the article, it should also be included in a <code>&lt;fig&gt;</code> in the body XML.</p>
+
+<p>Only one image for the featured article will be used.</p>
+
+<h2 id="online-onlyarticles">Online-only articles</h2>
+
+<p>To designate an article as &#8220;online only&#8221;, include a <code>&lt;subj-group subj-group-type=&quot;online-only&quot;&gt;</code> element in the article metadata inside <code>&lt;article-categories&gt;</code> as follows:</p>
+
+<pre><code>&lt;subj-group subj-group-type=&quot;online-only&quot;&gt;&lt;subject&gt;Online Exclusive&lt;/subject&gt;&lt;/subj-group&gt;
+</code></pre>
+
+<p>The value of the <code>&lt;subject&gt;</code> element must match the online-only group name set up in SCM6 (&#8220;Online Exclusive&#8221; in the above example). Group names must be set up in SCM6 before using them.</p>
+
+<h2 id="relatedarticlelinks">Related article links</h2>
+
+<p>Use the <code>&lt;related-article&gt;</code> element in the content metadata (e.g. <code>&lt;article-meta&gt;</code>) to establish a two-way (database-driven) link between the content and another article. For example, you can link an erratum to the original article or a response to a Letter to the Editor. Related articles must be limited to articles within the publisher&#8217;s content. The XML containing the <code>&lt;related-article&gt;</code> and the target content can be imported in any order in relation to each other.</p>
+
+<p>There are two methods for indicating which article to link to: </p>
+
+<ol>
+<li>DOI of the related article</li>
+<li>Volume and first page number of the related article</li>
+</ol>
+
+<p>Of these, DOI is strongly preferred. Volume and page number can be used for articles that do not have an assigned DOI, but links may not always be created if the system cannot find a match or finds more than one match and cannot determine which is correct. This can happen if there are multiple articles on a single page, e.g. multiple letters to the editor.</p>
+
+<p>To link via DOI, two methods are available:</p>
+
+<ul>
+<li>Use <code>@elocation-id</code>. The following attributes are required:
+
+<ul>
+<li><code>related-article-type</code></li>
+<li><code>elocation-id=&quot;[DOI of the related article]&quot;</code></li>
+</ul></li>
+<li>Use <code>@xlink:href</code>. The following attributes are required:
+
+<ul>
+<li><code>related-article-type</code></li>
+<li><code>ext-link-type=&quot;doi&quot;</code></li>
+<li><code>xlink:href=&quot;[DOI of the related article]&quot;</code></li>
+</ul></li>
+</ul>
+
+<p>To link via volume and page number, the following attributes are required:</p>
+
+<ul>
+<li><code>journal-id-type=&quot;issn&quot;</code></li>
+<li><code>journal-id</code>—set to the ISSN of the journal</li>
+<li><code>vol</code></li>
+<li><code>page</code>—set to first page of the related article</li>
+<li><code>related-article-type</code></li>
+</ul>
+
+<p>Related articles that use the <code>xlink:href</code> attribute to identify the target will be ignored by the SCM6 system, unless the target value is a DOI and the element includes the <code>@ext-link-type=&quot;doi&quot;</code> attribute.</p>
+
+<p>Values for <code>@related-article-type</code> must match a value in our system. Please coordinated with your build team to define their functionality before use.</p>
+
+<h2 id="relatedcontent">Related content</h2>
+
+<p>You may link content to other content that is published separately in the SCM6 system. Your site can use these links to surface related content to the user. Some example use cases include:</p>
+
+<ul>
+<li>Surfacing translations of the same piece of content.</li>
+<li>Connecting an errata to its original document.</li>
+<li>Explicity connecting two pieces of content that cover the same topic.</li>
+<li>Connecting an author interview video to the content they authored.</li>
+</ul>
+
+<p>Use the <code>&lt;related-object&gt;</code> element in the <code>&lt;article-meta&gt;</code>, <code>&lt;book-meta&gt;</code> or <code>&lt;book-part-meta&gt;</code> to designate a relation to another piece content. Use the <code>document-type</code>, <code>document-id-type</code>, and <code>document-id</code> attributes to designate the type of content and document to target. To link to an object (e.g. figure, table) within a piece of content, also include the <code>object-type</code>, <code>object-id-type</code>, and <code>object-id</code> attributes with the appropriate values. You must designate both the document and the object when linking to an object.</p>
+
+<p>Links to the following content types can be created from articles, books and chapters. For links to non-standard content, the target content must be imported first, or be in the same package when creating a link. For links to other content, the XML with the related-object tag and the target XML can be imported in any order.</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Target document/content type</th>
+	<th style="text-align:left;">tagging format</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Non-standard</td>
+	<td style="text-align:left;"><code>&lt;related-object document-type=&quot;non-standard&quot; document-id-type=&quot;publisher-id&quot; document-id=&quot;gbos123-12345&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Book (using ISBN 13)</td>
+	<td style="text-align:left;"><code>&lt;related-object document-type=&quot;book&quot; document-id-type=&quot;isbn13&quot; document-id=&quot;1-234-56790-3&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Book (using ISBN 10)</td>
+	<td style="text-align:left;"><code>&lt;related-object document-type=&quot;book&quot; document-id-type=&quot;isbn10&quot; document-id=&quot;7412589636&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Book (using eISBN)</td>
+	<td style="text-align:left;"><code>&lt;related-object document-type=&quot;book&quot; document-id-type=&quot;eisbn&quot; document-id=&quot;1-234-56790-3&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Standalone multimedia (using DOI)</td>
+	<td style="text-align:left;"><code>&lt;related-object document-type=&quot;multimedia&quot; document-id-type=&quot;doi&quot; document-id=&quot;11.1111/11111111&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Standalone multimedia (using publisher ID)</td>
+	<td style="text-align:left;"><code>&lt;related-object document-type=&quot;multimedia&quot; document-id-type=&quot;publisher-id&quot; document-id=&quot;vid.oneoneone&quot; /&gt;</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>To target objects within the document, additionally include the following attributes:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Target object</th>
+	<th style="text-align:left;">tagging format</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Main Division (in non-standard only)</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;main-division&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;gbos123-12345.part1&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Part (in book only)</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;part&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;book1.part1&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Chapter (in book only)</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;chapter&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;book1.ch1&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Jump point (in multimedia only)</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;jump-point&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;mm1234.jump001&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Jump point, hidden (in multimedia only)</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;jump-point&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;mm1234.jump001&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Section</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;sec&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;12345.sec01&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Figure</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;fig&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;12345.fig01&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Table</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;table&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;12345.table01&quot;/&gt;</code></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Video</td>
+	<td style="text-align:left;"><code>&lt; … object-type=&quot;video&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;12345.vid01&quot;/&gt;</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>For example <code>&lt;related-object document-type=&quot;non-standard&quot; document-id-type=&quot;publisher-id&quot; document-id=&quot;gbos123-12345&quot; object-type=&quot;fig&quot; object-id-type=&quot;publisher-id&quot; object-id=&quot;12345.fig01&quot;/&gt;</code></p>
+
+<p>Links to objects within non-standard content will not be maintained if the target content is replaced.</p>
+
+<p>Use the <code>link-type</code> attribute to designate the link type. The link-type must match a value in our system. If the link-type is directional in nature (e.g. A is a correction for B vs. B is corrected by A), the link-type should follow the logic: </p>
+
+<p>&#8220;The content in <strong>this XML</strong> is a/the <strong>[linkType]</strong> of/for the <strong>target</strong> content.&#8221;</p>
+
+<h2 id="authorassignedkeywords">Author assigned keywords</h2>
+
+<p>SCM6 accepts keywords in <code>&lt;article-meta&gt;</code> only. Speak to your build team about using keywords to create quick search links on the article page. Keywords do not require advance setup in SCM6 and will be created on the fly during import. </p>
+
+<pre><code>&lt;kwd-group kwd-group-type=&quot;Chemicals&quot;&gt;
+    &lt;kwd&gt;chlorantraniliprole&lt;/kwd&gt;
+&lt;/kwd-group&gt;
+</code></pre>
+
+<h2 id="referencehighlighting">Reference highlighting</h2>
+
+<p>The beginning and end of arbitrary portions of text can be indicated using the <code>&lt;milestone-start&gt;</code> and <code>&lt;milestone-end&gt;</code> elements. These tags can indicate the portions of text to highlight in an article that is linked from a CME or quiz to describe the correct answer.</p>
+
+<p>Since these are empty elements, they can be used to indicate non-hierarchical portions of the text that cannot otherwise be indicated using standard opening and closing element tags without violating XML standards. Where a <code>&lt;milestone-start&gt;</code> element is used, a matching <code>&lt;milestone-end&gt;</code> element must be used. </p>
+
+<p>The <code>&lt;milestone-start&gt;</code> element must have an <code>id</code> attribute. The <code>&lt;milestone-end&gt;</code> element must have an <code>rid</code> attribute whose value equals the <code>@id</code> of the matching <code>&lt;milestone-start&gt;</code> element.</p>
+
+<h2 id="fundinginformationfordeposittofundref">Funding information for deposit to FundRef</h2>
+
+<p>Include information about funding of the research in the <code>&lt;funding-group&gt;</code> tag. Zipline can import the funder&#8217;s name, funder&#8217;s identifier, and associated award identifiers, and SCM6 can deposit this information to FundRef. Inside the <code>&lt;funding-source&gt;</code> element, use the <code>&lt;named-content content-type=&quot;funder-name&quot;&gt;</code> and <code>&lt;named-content content-type=&quot;funder-identifier&quot;&gt;</code> tags to designate the funder name and identifiers, respectively.</p>
+
+<pre><code>&lt;funding-group&gt;
+    &lt;award-group award-type=&quot;grant&quot;&gt;
+        &lt;funding-source&gt;
+            &lt;named-content content-type=&quot;funder-name&quot;&gt;National Science Foundation&lt;/named-content&gt;
+            &lt;named-content content-type=&quot;funder-identifier&quot;&gt;10.13039.100000001&lt;/named-content&gt;
+        &lt;/funding-source&gt;
+        &lt;award-id&gt;psychoceramics-1152342&lt;/award-id&gt;
+    &lt;/award-group&gt;
+    &lt;award-group award-type=&quot;grant&quot;&gt;
+        &lt;funding-source&gt;
+            &lt;named-content content-type=&quot;funder-name&quot;&gt;Example Org&lt;/named-content&gt;
+            &lt;named-content content-type=&quot;funder-identifier&quot;&gt;00.00000.001&lt;/named-content&gt;
+        &lt;/funding-source&gt;
+        &lt;award-id&gt;abc-001&lt;/award-id&gt;
+        &lt;award-id&gt;abc-002&lt;/award-id&gt;
+    &lt;/award-group&gt;
+&lt;/funding-group&gt;
+</code></pre>
+
+<p>If an embargo period is stored in SCM6 for a funder, articles associated with an award from that funder will automatically become available outside the paywall after that embargo period. Embargo periods for funding agencies are maintained in SCM6 and are not included in the XML.</p>
+
+<p>The initial access type for an article is set during import. A license URL for an article can also be sent to CrossRef. See section <a href="#permissions">Permissions</a> for information about setting access type and including licensing information.</p>
+
+<h2 id="languages">Languages</h2>
+
+<p>Designate the language of an article or sections of an article using the <code>xml:lang</code> attribute with ISO 639&#8211;1 codes as the value. Include the attribute on the article element and on elements that are part of the body content of the article (&#8220;body content&#8221; used loosely, including front matter and back matter, but excluding anything in article-meta or sec-meta).</p>
+
+<p>The <code>&lt;abstract&gt;</code> and <code>&lt;author-notes&gt;</code> elements may also have a language.</p>
+
+<p>A language indicated at the article level will apply to the rest of the article. A language indicated within the content will cascade to descendant elements. A language applied at lower level will take precedence over any language indicated on an ancestor element or at the article level. The language indicated at the article level will apply only to content elements, and not to article-meta or sec-meta or their elements.</p>
+
+<p>To indicate a language on a span of inline text within an element&#8217;s content, use a <code>&lt;named-content&gt;</code> element with <code>@content-type=&quot;foreign-text&quot;</code>, and with the <code>xml:lang</code> attribute.</p>
+
+<h2 id="internallinks">Internal links</h2>
+
+<p>Use the <code>&lt;related-article&gt;</code> element in the content&#8217;s text (for example, in the body of the text) to create an in-line one-way link to an article in SCM6. See <a href="#relatedarticlelinks">Related article links</a> for specific tagging requirements regarding the use of attributes to designate the target of the link. To create a two-way database-driven link between content, use <code>&lt;related-article&gt;</code> in the content&#8217;s metadata as described in <a href="#relatedarticlelinks">Related article links</a>.</p>
+
+<h1 id="proceedingsxmlrequirements">Proceedings XML requirements</h1>
+
+<p>Proceedings generally follow the same requirements as for journal articles. Details are given in this section for information specific to proceedings.</p>
+
+<h2 id="conferenceproceedingsjournalmetadata">Conference proceedings journal metadata</h2>
+
+<p>The following metadata in the <code>&lt;journal&gt;</code> element are recommended for conference proceedings. Zipline will display a warning if the ISSN provided does not match the ISSN configured in SCM6 for a publication. To enable ISSN matching, use the <code>@pub-type=&quot;ppub&quot;</code> or <code>@pub-type=&quot;epub&quot;</code> attribute on the <code>&lt;issn&gt;</code> element.</p>
+
+<table>
+<caption id="conferenceproceedingsjournalmetadata">Conference Proceedings Journal Metadata</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Element</th>
+	<th style="text-align:left;">Recommended attribtues</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;issn&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">This is required by NLM to be valid against the DTD.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;isbn&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">If the conference has an ISBN, include it.<br />Use no attribute or give the attributes <code>@content-type=&quot;ISBN10&quot;</code> or <code>@content-type=&quot;ISBN13&quot;</code> for print ISBN.<br />Use the attribute <code>@content-type=&quot;eISBN&quot;</code> for electronic ISBN.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;publisher&gt;</code>/<code>&lt;publisher-name&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;"></td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="conferencearticlemetadata">Conference article metadata</h2>
+
+<p>The article element requires an <code>article-type</code> attribute.</p>
+
+<table>
+<caption id="articleelementforproceedings">Article Element for Proceedings</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Element</th>
+	<th style="text-align:left;">Required attributes</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;article&gt;</code></td>
+	<td style="text-align:left;"><code>@article-type=&quot;proceedings&quot;</code></td>
+	<td style="text-align:left;"></td>
+</tr>
+</tbody>
+</table>
+
+<p>The following is the required article metadata for conference proceedings.</p>
+
+<table>
+<caption id="requiredarticlemetadataforproceedings">Required Article Metadata for Proceedings</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Required element</th>
+	<th style="text-align:left;">Required attributes</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;article-title&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Contain in <code>&lt;title-group&gt;</code> element. Proceedings without titles will be assigned a default title to make them navigable on the website.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;contrib-group&gt;</code></td>
+	<td style="text-align:left;"><code>@content-type=&quot;article&quot;</code><br /><code>@content-type=&quot;volume&quot;</code></td>
+	<td style="text-align:left;">Use <code>@content-type=&quot;article&quot;</code> for proceedings authors. Put volume editors within a <code>&lt;contrib-group&gt;</code> with <code>@content-type=&quot;volume&quot;</code>. Volume editors will be updated every time an article is loaded to that volume.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;contrib&gt;</code></td>
+	<td style="text-align:left;"><code>@contrib-type=&quot;author&quot;</code> (use for proceedings authors)<br /><code>@contrib-type=&quot;editor&quot;</code> (use for volume editors)</td>
+	<td style="text-align:left;">Contain in <code>&lt;contrib-group&gt;</code> element.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;collab&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Use for groups of authors credited under a single name.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;volume&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Note that vol 01 and vol 1 are treated as two separate volumes. This information must match that provided in the conference metadata.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;fpage&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">First page number. Non-numeric values such as “1a” are acceptable if this reflects the article&#8217;s pagination. If page numbers are not used, a value that is the equivalent of page number (e.g. CID) should be put in <code>&lt;fpage&gt;</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;lpage&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Required if different in value from <code>&lt;fpage&gt;</code>.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;self-uri&gt;</code></td>
+	<td style="text-align:left;"><code>@xlink:href=&quot;article_pdf.pdf&quot;</code></td>
+	<td style="text-align:left;">Required if a PDF of the proceeding is present.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;permissions&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Copyright statements go here. Multiple copyright statements, years, and holders are permitted.</td>
+</tr>
+</tbody>
+</table>
+
+<table>
+<caption id="recommendedarticlemetadataforproceedings">Recommended Article Metadata for Proceedings</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Recommended element</th>
+	<th style="text-align:left;">Required attributes</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;article-id&gt;</code></td>
+	<td style="text-align:left;">One of the following for each element:<br /><code>@pub-id-type=&quot;doi&quot;</code><br /><code>@pub-id-type=&quot;publisher-id&quot;</code></td>
+	<td style="text-align:left;">DOIs are required to enable some SCM6 functionality, including automated article replacement, duplication checking, and CrossRef deposits. Articles may have multiple <code>&lt;article-id&gt;</code>.</td>
+</tr>
+</tbody>
+</table>
+
+<h4 id="automaticreplacements">Automatic replacements</h4>
+
+<p>Zipline will use an article&#8217;s DOI or publisher ID to automatically identify duplicate articles and make replacements. DOI will trump publisher ID for the purpose of matching articles. If the journal or conference is live, then an imported article will replace an article already in the system that has a matching DOI or publisher ID. If the journal or conference is not live—for example, while importing backfile content—then articles will be imported as new even if they have a duplicate DOI or publisher ID.</p>
+
+<h2 id="conferencehierarchymetadata">Conference hierarchy metadata</h2>
+
+<p>The conference metadata includes the full conference hierarchy for the proceeding, plus information about the volume and the session within the volume. The metadata must match for each proceeding in the volume; otherwise the system will create a new volume with the conference hierarchy specified in the metadata.</p>
+
+<h3 id="conferencehierarchymetadata">Conference hierarchy metadata</h3>
+
+<table>
+<caption id="conferencehierarchymetadata">Conference Hierarchy Metadata</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Required element</th>
+	<th style="text-align:left;">Required attributes</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;conference&gt;</code></td>
+	<td style="text-align:left;"><code>@content-type=&quot;conf-level-1&quot;</code><br />or<br /><code>@content-type=&quot;conf-level-2&quot;</code></td>
+	<td style="text-align:left;">Up to two conference levels are supported. <code>conf-level-1</code> indicates the conference series information. <code>conf-level-2</code> indicates the conference itself. The <code>&lt;conference&gt;</code> element is the parent of the following elements.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-date&gt;</code> <a href="#fn:2" id="fnref:2" title="see footnote" class="footnote">[2]</a></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">To indicate only the start date of the conference, the format is &lt;<code>conf-date&gt;YYYY-MM-DD&lt;/conf-date&gt;</code>. If you want to specify start and end dates for a conference, please use the format <code>&lt;conf-date&gt;YYYY-MM-DD|YYYY-MM-DD&lt;/conf-date&gt;</code> (note the pipe delimiter between the dates). If you&#8217;d like for the conference to have only a month as the date, please include 00 in place of the day. Example: <code>&lt;conf-date&gt;2012-05-00&lt;/conf-date&gt;</code> would display as <code>May 2012</code>.<br />If there is no date—for example, for the conference series—include as empty element to satisfy JATS requirements.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-name&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Spelling, case, and punctuation must be consistent for all proceedings in a conference.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-acronym&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">This is a short identifier for the conference.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-num&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Optional.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-loc&gt;</code> <a href="#fn:2" title="see footnote" class="footnote">[2]</a></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Spelling, case and punctuation must be consistent for all proceedings in a conference.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-sponsor&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Optional.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-theme&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Optional.</td>
+</tr>
+</tbody>
+</table>
+
+<h4 id="conferenceswithmultipleparents">Conferences with multiple parents</h4>
+
+<p>A conference can have more than one parent. To indicate this, use a separate <code>&lt;conference&gt;</code> tag for each parent.</p>
+
+<p>In the example below, the “Annual Yearly Conference for 2012” belongs to both the “Yearly Conference” and the “Annual Conference” and would be assigned to both parents. On the site, the “Annual Yearly Conference” would show up in Conference Browse pages under both parents.</p>
+
+<pre><code>&lt;conference content-type=&quot;conf-level-1&quot;&gt;
+    &lt;conf-date /&gt;   
+    &lt;conf-name&gt;Yearly Conference&lt;/conf-name&gt;
+    &lt;conf-acronym&gt;YC&lt;/conf-acronym&gt;
+    &lt;conf-num&gt;36&lt;/conf-num&gt;
+&lt;/conference&gt;
+&lt;conference content-type=&quot;conf-level-1&quot;&gt;
+    &lt;conf-date /&gt;   
+    &lt;conf-name&gt;Annual Conference&lt;/conf-name&gt;
+    &lt;conf-acronym&gt;AC&lt;/conf-acronym&gt;
+    &lt;conf-num&gt;30&lt;/conf-num&gt;
+&lt;/conference&gt;
+&lt;conference content-type=&quot;conf-level-2&quot;&gt;
+    &lt;conf-date&gt;2012-03-06|2012-03-10&lt;/conf-date&gt;
+    &lt;conf-name&gt;Annual Yearly Conference for 2012&lt;/conf-name&gt;
+    &lt;conf-acronym&gt;YC12&lt;/conf-acronym&gt;
+    &lt;conf-num&gt;1234567&lt;/conf-num&gt;
+    &lt;conf-loc&gt;Charlottesville, VA USA&lt;/conf-loc&gt;
+    &lt;conf-sponsor&gt;Society of Conference Sponsors&lt;/conf-sponsor&gt;
+    &lt;conf-theme&gt; Managing Change&lt;/conf-theme&gt;
+&lt;/conference&gt;
+&lt;conference content-type=&quot;volume&quot;&gt;
+    &lt;conf-date/&gt;
+    &lt;conf-name&gt;Managing Change 2012&lt;/conf-name&gt;
+    &lt;conf-num&gt;123&lt;/conf-num&gt;
+&lt;/conference&gt;
+&lt;conference content-type=&quot;session&quot;&gt;
+    &lt;conf-date/&gt;
+    &lt;conf-name&gt;Change in Organizations&lt;/conf-name&gt;
+&lt;/conference&gt;
+</code></pre>
+
+<h3 id="volumemetadata">Volume metadata</h3>
+
+<table>
+<caption id="conferencevolumemetadata">Conference Volume Metadata</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Required element</th>
+	<th style="text-align:left;">Required attributes</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;conference&gt;</code></td>
+	<td style="text-align:left;"><code>@content-type=&quot;volume&quot;</code></td>
+	<td style="text-align:left;">Information about the conference volume will go here. The <code>&lt;conference&gt;</code> element is the parent of the following elements.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-date&gt;</code> <a href="#fn:3" id="fnref:3" title="see footnote" class="footnote">[3]</a></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">If no date is supplied for the volume, the volume date will be set to the date the volume is published to the site. If no date is provided, include an empty element to satisfy JATS requirements.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-name&gt;</code> <a href="#fn:3" title="see footnote" class="footnote">[3]</a></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Put volume name here. The volume name must be consistent across all proceedings in the volume.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-num&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Volume number goes here. It must match the volume number given in the article metadata.</td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="sessionmetadata">Session metadata</h3>
+
+<p>A conference session is also known as a conference section. These are different headers within the volume.</p>
+
+<table>
+<caption id="sessionmetadata">Session Metadata</caption>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Required element</th>
+	<th style="text-align:left;">Required attributes</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><code>&lt;conference&gt;</code></td>
+	<td style="text-align:left;"><code>@content-type=&quot;session&quot;</code></td>
+	<td style="text-align:left;">The <code>&lt;conference&gt;</code> element is the parent of the following elements.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-date /&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">A session date cannot be assigned. Include as an empty element to satisfy JATS requirements.</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><code>&lt;conf-name&gt;</code></td>
+	<td style="text-align:left;"></td>
+	<td style="text-align:left;">Put session name here.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="conferenceauthors">Conference authors</h2>
+
+<h3 id="volumeeditors">Volume editors</h3>
+
+<p>To specify one or more volume editors, use a <code>&lt;contrib-group&gt;</code> with the attribute <code>@content-type=&quot;volume&quot;</code> as follows:</p>
+
+<pre><code>&lt;contrib-group content-type=&quot;volume&quot;&gt;
+    &lt;contrib contrib-type=&quot;editor&quot;&gt;
+        &lt;name&gt;&lt;surname&gt;Young&lt;/surname&gt;&lt;given-names&gt;John G.&lt;/given-names&gt;&lt;/name&gt;
+    &lt;/contrib&gt;
+&lt;/contrib-group&gt;
+</code></pre>
+
+<p>The <code>&lt;contrib-group&gt;</code> should be included in the <code>&lt;article-meta&gt;</code> section. </p>
+
+<p>Conference volume editors will be updated every time an article is loaded to that volume. Conference volume editors must therefore be included with all content.</p>
+
+<h3 id="proceedingsauthors">Proceedings authors</h3>
+
+<p>Authors go into a contrib-group as follows:</p>
+
+<pre><code>&lt;contrib-group content-type=&quot;article&quot;&gt;
+    &lt;contrib contrib-type=&quot;author&quot;&gt;
+        &lt;name&gt;&lt;surname&gt;Young&lt;/surname&gt;&lt;given-names&gt;John G.&lt;/given-names&gt;&lt;/name&gt;
+    &lt;/contrib&gt;
+&lt;/contrib-group&gt;
+</code></pre>
+
+<h1 id="body">Body</h1>
+
+<h2 id="sectionsandparagraphs">Sections and paragraphs</h2>
+
+<p>Sections can be nested to form sub-sections. Sub-sections intended to be at the same sub-section level should appear in the XML in <code>&lt;sec&gt;</code> elements at the same nested level.</p>
+
+<p>The paragraph element <code>&lt;p&gt;</code> describes block-level text. Paragraph elements cannot be nested. Each <code>&lt;p&gt;</code> element does not necessarily need to represent a single key point, thought, or topic as in the common definition of a paragraph. For example, if a list appears in the middle of a paragraph (in the common sense), then the paragraph should be split into two separate <code>&lt;p&gt;</code> elements with a <code>&lt;list&gt;</code> element in between.</p>
+
+<h2 id="automaticnumbering">Automatic numbering</h2>
+
+<p>Automatic numbering of figures (and analogous elements such as tables and boxed text) is not provided. If numbering is wanted the numbers should be provided in the <code>&lt;title&gt;</code> or <code>&lt;label&gt;</code> element contents.</p>
+
+<pre><code>&lt;fig id=&quot;f1&quot;&gt;
+    &lt;label&gt;Fig. 1&lt;/label&gt;
+    &lt;caption&gt;&lt;p&gt;A schematic of … &lt;/p&gt;&lt;/caption&gt;
+    &lt;graphic xlink:href=&quot;JBO_17_2_026001_f001.png&quot;/&gt;
+&lt;/fig&gt;
+</code></pre>
+
+<p>The exception to this requirement is bibliographic references, which will be automatically numbered if no numbering is provided.</p>
+
+<h2 id="nestingspecialcontentelements">Nesting special content elements</h2>
+
+<p>Certain content elements—figures, tables, boxed-text, graphics, media, supplementary material, lists, and verse groups (poems)—can have special display characteristics enabled on SCM6. For example, clicking on a figure may enlarge the image, or tables may be listed in an index of tables. </p>
+
+<p>Nesting these elements inside any other special element, or inside a paragraph element, may cause those special display characteristics to fail. In general, nesting these elements should be avoided if they need to be detected for special display logic.</p>
+
+<h2 id="figuresandgraphics">Figures and graphics</h2>
+
+<h3 id="figures">Figures</h3>
+
+<p>Figures (<code>&lt;fig&gt;</code>) should be placed after the paragraph in which they are cited, not mid-paragraph. If more than one figure or table is cited in any particular paragraph, they should be placed in the order they are cited. If they are cited in a list item, they should be placed after the (outermost) closing list tag.</p>
+
+<pre><code>&lt;p&gt;… in &lt;xref ref-type=&quot;fig&quot; rid=&quot;f1&quot;&gt;Fig.&amp;#xA0;1&lt;/xref&gt;. The …&lt;/p&gt;
+&lt;fig id=&quot;f1&quot;&gt;&lt;label&gt;Fig. 1&lt;/label&gt;&lt;caption&gt;&lt;p...&lt;/p&gt;&lt;/caption&gt;&lt;graphic xlink:href=&quot;XXX_22_2_026001_f001.png&quot;/&gt;&lt;/fig&gt;
+</code></pre>
+
+<p><code>&lt;fig&gt;</code> elements should be used for formal figures, especially when numbered and/or captioned. If your site includes features such as an index of figures, figure carousel, or tab of figures, the <code>&lt;fig&gt;</code> element designates the items that appear in those features.</p>
+
+<p>If a figure has more than one image part, and the image parts require labels, use the <code>&lt;fig-group&gt;</code> element. For example, the group of figures may have a caption, with the internal figures each having their own label and caption.</p>
+
+<p>The <code>id</code> attribute must be used on the <code>&lt;fig&gt;</code> or the <code>&lt;fig-group&gt;</code> if they will be referenced from the body of the text using an <code>&lt;xref&gt;</code>.</p>
+
+<p>The <code>&lt;graphic&gt;</code> element within the <code>&lt;fig&gt;</code> is used to point to the external file containing a still image. A <code>&lt;graphic&gt;</code> must have an attribute <code>xlink:href</code>, whose value should be the exact file name of the image. Provide only the literal file name relative to the directory specified for the file in the appropriate packaging guidelines. For example, a figure image stored directly in the Assets directory should use <code>xlink:href=&quot;image.png&quot;</code> without a file path preceding the file name.</p>
+
+<p>To designate a figure image as restricted, include the <code>&lt;permissions&gt;</code> element as a child of <code>&lt;fig&gt;</code>, with a <code>&lt;license license-type=&quot;restricted&quot;&gt;</code> element inside the <code>&lt;permissions&gt;</code>. Restricted images can prevent download of the image, for example.</p>
+
+<!-- Not yet supported
+*Not yet supported:* Figures can be assigned a unique identifier such as a DOI using the `<object-id>` tag within the element. The `pub-id-type` attribute must be included with a value of either `doi` or `publisher-id`.
+-->
+
+<h3 id="graphics">Graphics</h3>
+
+<p>The <code>&lt;graphic&gt;</code> element can also be used without a <code>&lt;fig&gt;</code>. A <code>&lt;graphic&gt;</code> can be placed either outside or inside a paragraph, and will appear on its own line in either case.</p>
+
+<p>This tagging should be used for images that are not numbered and may or may not have a label, such as author headshots. These images will appear within the text of the document, without a pop up. These images will not appear in features such as the table of figures. </p>
+
+<!-- Not yet supported 
+*Not yet supported:* Graphics can be assigned a unique identifier such as a DOI using the `<object-id>` tag within the element. The `pub-id-type` attribute must be included with a value of either `doi` or `publisher-id`.
+-->
+
+<h3 id="inlinegraphics">Inline graphics</h3>
+
+<p>Inline graphics appear within a line of text, and are tagged using the <code>&lt;inline-graphic&gt;</code> element. An <code>&lt;inline-graphic&gt;</code> must have an attribute <code>xlink:href</code>, whose value should be the exact file name of the image. </p>
+
+<pre><code>&lt;p&gt;The temperatures rose 20 degrees &lt;inline-graphic xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; xlink:href=&quot;sparkline.png&quot; /&gt; in 20 minutes. …&lt;/p&gt;
+</code></pre>
+
+<h2 id="tables">Tables</h2>
+
+<p>Use the <code>&lt;table-wrap&gt;</code> element to include tables. The element may contain a <code>&lt;label&gt;</code> and <code>&lt;caption&gt;</code>, and must contain a <code>&lt;table&gt;</code> or <code>&lt;graphic&gt;</code> element. Include XML content for the table in <code>&lt;table&gt;</code>. To provide the table content in the form of an image, use the <code>&lt;graphic&gt;</code> element to point to the image file instead of using the <code>&lt;table&gt;</code> element.</p>
+
+<p>Like figures, tables should be placed after the paragraph in which they are cited, and not mid-paragraph.</p>
+
+<p>A <code>&lt;graphic&gt;</code> must have an attribute <code>xlink:href</code>, whose value should be the exact file name of the image. Provide only the literal file name relative to the directory specified for the file in the appropriate packaging guidelines. For example, a table image stored directly in the Assets directory should use <code>xlink:href=&quot;image.png&quot;</code> without a file path preceding the file name.</p>
+
+<p>If a group of tables should be treated as a unit, group tables using the <code>&lt;table-wrap-group&gt;</code> element. For example, the group of tables may have a caption, with the internal tables each having their own label and caption.</p>
+
+<p>The <code>id</code> attribute must be used on the <code>&lt;table-wrap&gt;</code> or <code>&lt;table-wrap-group&gt;</code> if the table will be referenced by an <code>&lt;xref&gt;</code> from elsewhere in the article.</p>
+
+<h3 id="tabularformatting">Tabular formatting</h3>
+
+<p>To apply tabular formatting to content without the full-fledged table treatment (e.g. listing in table of tables, expandable thumbnails, downloads), use either the <code>&lt;table-wrap&gt;</code> element with a <code>specific-use=&quot;inline&quot;</code> attribute or the <code>&lt;array&gt;</code> element. The element <code>&lt;table-wrap specific-use=&quot;inline&quot;&gt;</code> allows a label, title, caption, and column headings while the <code>&lt;array&gt;</code> does not. However, the <code>&lt;array&gt;</code> element is commonly understood whereas the use of <code>&lt;table-wrap specific-use=&quot;inline&quot;&gt;</code> is idiosyncratic to SCM6.</p>
+
+<!-- Not yet supported 
+*Not yet supported:* Tables can be assigned a unique identifier such as a DOI using the `<object-id>` tag within the `<table-wrap>` element. The `pub-id-type` attribute must be included with a value of either `doi` or `publisher-id`.
+-->
+
+<h2 id="sidebarsandboxed-text">Sidebars and boxed-text</h2>
+
+<p>Use the <code>&lt;boxed-text&gt;</code> element without a <code>content-type</code> attribute for a boxed-text that is not a sidebar.</p>
+
+<p>For sidebars, use the <code>&lt;boxed-text&gt;</code> element with special flags on the <code>content-type</code> attribute. There are three types of sidebars allowed, in three sizes, as indicated by the value of the <code>content-type</code> attribute:</p>
+
+<ul>
+<li><code>&lt;boxed-text content-type=&quot;sidebar-small&quot;&gt;</code></li>
+<li><code>&lt;boxed-text content-type=&quot;sidebar-medium&quot;&gt;</code></li>
+<li><code>&lt;boxed-text content-type=&quot;sidebar-large&quot;&gt;</code></li>
+</ul>
+
+<p>Placement in XML is indicative of online placement; for instance, if a sidebar or box is placed between two paragraphs, that is where it will appear on the web site.</p>
+
+<p>Like figures and tables, sidebars and boxed-text may be numbered by using <code>&lt;label&gt;</code>, and can include a <code>&lt;caption&gt;</code>. The <code>id</code> attribute must be used on the <code>&lt;boxed-text&gt;</code> if the table will be referenced by an <code>&lt;xref&gt;</code> from elsewhere in the article.</p>
+
+<p>Sidebars and boxed text should not be placed mid-paragraph. </p>
+
+<!-- Not yet supported 
+*Not yet supported:* Boxed text and sidebars can be assigned a unique identifier such as a DOI using the `<object-id>` tag within the element. The `pub-id-type` attribute must be included with a value of either `doi` or `publisher-id`.
+-->
+
+<h2 id="multimedia">Multimedia</h2>
+
+<p>Include video and audio in a <code>&lt;fig&gt;</code> element with attribute <code>fig-type=&quot;video&quot;</code> or <code>fig-type=&quot;audio&quot;</code>, respectively. The <code>&lt;fig&gt;</code> element for multimedia must have a child <code>&lt;media&gt;</code> element instead of a <code>&lt;graphic&gt;</code> element. The <code>&lt;media&gt;</code> element within the <code>&lt;fig&gt;</code> designates the multimedia file or location.</p>
+
+<p>Place the <code>&lt;fig&gt;</code> element after the paragraph in which it is cited, not mid-paragraph. If more than one figure or table is cited in any particular paragraph, they should be placed in the order they are cited. If they are cited in a list item, they should be placed after the (outermost) closing list tag.</p>
+
+<p>Do not include multimedia inside a <code>&lt;fig-group&gt;</code>.</p>
+
+<p>The <code>id</code> attribute must be used on the <code>&lt;fig&gt;</code> if it will be referenced from the body of the text using an <code>&lt;xref&gt;</code>.</p>
+
+<p>Multimedia can be assigned a unique identifier such as a DOI using the <code>&lt;object-id&gt;</code> tag as a child of the <code>&lt;fig&gt;</code> element. The <code>pub-id-type</code> attribute must be included with a value of either <code>doi</code> or <code>publisher-id</code>.</p>
+
+<h3 id="brightcove">Brightcove</h3>
+
+<p>Use Brightcove content for multimedia by using <code>@content-type=&quot;brightcove&quot;</code> on the <code>&lt;media&gt;</code> element. </p>
+
+<p>To identify the video in Brightcove, one of either the Brightcove Video ID or Brightcove Reference ID must be included using <code>&lt;object-id pub-id-type=&quot;videoid&quot;&gt;</code> and <code>&lt;object-id pub-id-type=&quot;referenceid&quot;&gt;</code>, respectively, as a child of the <code>&lt;media&gt;</code> element. Both may be included. Optionally, include Brightcove&#8217;s shortened URL for the video in the <code>xlink:href</code> attribute. Do not include other Brightcove metadata in the XML.</p>
+
+<p>Note that the <code>&lt;object-id&gt;</code> under the <code>&lt;media&gt;</code> element points to the video in Brightcove, while the <code>&lt;object-id&gt;</code> under the <code>&lt;fig&gt;</code> assigns an ID to the figure/video/audio.</p>
+
+<pre><code>&lt;fig id=&quot;video1&quot; fig-type=&quot;video&quot;&gt;
+    &lt;object-id pub-id-type=&quot;doi&quot;&gt;10.9999/SSC_20120928_v107i3_043_video1&lt;/object-id&gt;
+    &lt;label&gt;Video 1&lt;/label&gt;
+    &lt;caption&gt;&lt;title&gt;Fluoroscopy&lt;/title&gt;&lt;p&gt;Video of fluoroscopy.&lt;/p&gt;&lt;/caption&gt;
+    &lt;media content-type=&quot;brightcove&quot; xlink:href=&quot;http://bcove.me/hky4pn1o&quot;&gt;
+        &lt;object-id pub-id-type=&quot;videoid&quot;&gt;123456789&lt;/object-id&gt;
+        &lt;object-id pub-id-type=&quot;referenceid&quot;&gt;myVideo1&lt;/object-id&gt;
+    &lt;/media&gt;
+&lt;/fig&gt;
+</code></pre>
+
+<h3 id="mediahostedbysilverchair">Media hosted by Silverchair</h3>
+
+<p>To include audio or video content that will be hosted by Silverchair, put the audio or video files in the Assets folder of the package and reference the media in the XML as follows:</p>
+
+<pre><code>&lt;media xlink:href=&quot;sounds-good.wmv&quot;/&gt;
+</code></pre>
+
+<p>The <code>&lt;media&gt;</code> must have an attribute <code>xlink:href</code>, whose value should be the exact file name of the multimedia. Provide only the file name relative to the Assets folder. For example, an audio file stored directly in the Assets directory should use <code>xlink:href=&quot;audio.mp3&quot;</code> without a file path preceding the file name.</p>
+
+<h2 id="mathandequations">Math and equations</h2>
+
+<p>Equations must be placed in a <code>&lt;disp-formula&gt;</code> element or an <code>&lt;inline-formula&gt;</code> element. Both formula elements may contain text, MathML, LaTeX, TeX or images. The <code>&lt;inline-formula&gt;</code> may not contain a <code>&lt;graphic&gt;</code>, but may contain an <code>&lt;inline-graphic&gt;</code>.</p>
+
+<p>Equations appearing on their own line should be contained in a <code>&lt;disp-formula&gt;</code> element. The <code>&lt;disp-formula&gt;</code> element may be placed inside or outside a <code>&lt;p&gt;</code>. To label the formula—for example, with a number that appears to the right of the formula—include the label text in a <code>&lt;label&gt;</code> within the <code>&lt;disp-formula&gt;</code>. The <code>&lt;disp-formula&gt;</code> may be referenced by an <code>&lt;xref&gt;</code>; if the formula will be referenced, an <code>id</code> attribute must be included.</p>
+
+<p>Equations appearing within a line of text should be placed in an <code>&lt;inline-formula&gt;</code> element. The element should appear within a paragraph (<code>&lt;p&gt;</code>) or other element containing text. Inline formulas cannot be referenced by an <code>&lt;xref&gt;</code>.</p>
+
+<p>Mathematical equations can be described using MathML contained in the <code>&lt;mml:math&gt;</code> element. If both an image and MathML have been provided for a particular equation, we will display the image. The image file name is declared in the <code>altimg</code> attribute value on the <code>&lt;mml:math&gt;</code> element and it must match the file supplied. If no image is provided, we will display the formatted MathML.</p>
+
+<p>XML Schema allows use of any namespace prefix for the MathML elements. However, the MathML elements must use &#8220;mml&#8221; as the namespace prefix to validate to the JATS DTD.</p>
+
+<p>Mathematical equations can also be described using LaTeX or TeX contained in the <code>&lt;tex-math&gt;</code> element. Further wrap the LaTeX markup in CDATA or escape special literal characters (e.g. ampersands) to prevent them from invalidating your XML document.</p>
+
+<p>Details in the MathML documentation may be found at <a href="http://www.w3.org/TR/MathML2/">http://www.w3.org/TR/MathML2/</a>.</p>
+
+<h2 id="statements">Statements</h2>
+
+<p>Include formal statements such as theorems, lemma, and proofs in a <code>&lt;statement&gt;</code> element.</p>
+
+<h2 id="lists">Lists</h2>
+
+<p>Place lists inside the <code>&lt;list&gt;</code> element. The <code>&lt;list&gt;</code> element should not be placed within a <code>&lt;p&gt;</code> element. The <code>list-type</code> attribute can be used to designate the type of list as follows. If no <code>@list-type</code> is provided, the list will default to a simple list. Do not include the list item character (i.e. numbering or bullets) in the content; this will be generated automatically.</p>
+
+<table>
+<caption id="listtypes">List types</caption>
+<colgroup>
+<col style="text-align:center;"/>
+<col style="text-align:center;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:center;">list-type attribute</th>
+	<th style="text-align:center;">Default list item character</th>
+	<th style="text-align:left;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:center;">simple</td>
+	<td style="text-align:center;">n/a</td>
+	<td style="text-align:left;">Gets list indentation, but no character in front of each item. Sometimes called “unordered”.</td>
+</tr>
+<tr>
+	<td style="text-align:center;">bullet</td>
+	<td style="text-align:center;">•</td>
+	<td style="text-align:left;"></td>
+</tr>
+<tr>
+	<td style="text-align:center;">number</td>
+	<td style="text-align:center;">1, 2, 3</td>
+	<td style="text-align:left;"></td>
+</tr>
+<tr>
+	<td style="text-align:center;">alpha-lower</td>
+	<td style="text-align:center;">a, b, c</td>
+	<td style="text-align:left;"></td>
+</tr>
+<tr>
+	<td style="text-align:center;">alpha-upper</td>
+	<td style="text-align:center;">A, B, C</td>
+	<td style="text-align:left;"></td>
+</tr>
+<tr>
+	<td style="text-align:center;">roman-lower</td>
+	<td style="text-align:center;">i, ii, iii, iv</td>
+	<td style="text-align:left;"></td>
+</tr>
+<tr>
+	<td style="text-align:center;">roman-upper</td>
+	<td style="text-align:center;">I, II, III, IV</td>
+	<td style="text-align:left;"></td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="poems">Poems</h2>
+
+<p>Poems can be included in the <code>&lt;verse-group&gt;</code> element. The <code>&lt;verse-group&gt;</code> element should not be place within a <code>&lt;p&gt;</code> element.</p>
+
+<h2 id="cross-references">Cross-references</h2>
+
+<p>Cross-reference links to items within the same XML document are indicated with the <code>&lt;xref&gt;</code> element. The <code>ref-type</code> attribute indicates the element type of the cross-reference target and the <code>@rid</code> provides its id value; <code>@rid</code> is required except for links to the list of supplementary data (see <a href="#supplementarymaterial">Supplementary material</a>). </p>
+
+<p>SCM6 supports the following different <code>&lt;xref&gt;</code> types, and specific behavior should be confirmed with the build team. Attribute types for <code>&lt;xref ref-type&gt;</code>:</p>
+
+<table>
+<caption id="reftypes">Ref types</caption>
+<colgroup>
+<col style="text-align:center;"/>
+<col style="text-align:center;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:center;">ref-type attribute</th>
+	<th style="text-align:center;">Notes</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:center;">aff</td>
+	<td style="text-align:center;">Affiliation</td>
+</tr>
+<tr>
+	<td style="text-align:center;">app</td>
+	<td style="text-align:center;">Appendix</td>
+</tr>
+<tr>
+	<td style="text-align:center;">author-notes</td>
+	<td style="text-align:center;">Author notes</td>
+</tr>
+<tr>
+	<td style="text-align:center;">bibr</td>
+	<td style="text-align:center;">Bibliographic reference</td>
+</tr>
+<tr>
+	<td style="text-align:center;">boxed-text</td>
+	<td style="text-align:center;">Textbox or sidebar</td>
+</tr>
+<tr>
+	<td style="text-align:center;">chapter (Note that xrefs for chapter to chapter linking can only be used when the entire book is in a single file.)</td>
+	<td style="text-align:center;">Chapter</td>
+</tr>
+<tr>
+	<td style="text-align:center;">corresp</td>
+	<td style="text-align:center;">Corresponding author</td>
+</tr>
+<tr>
+	<td style="text-align:center;">disp-formula</td>
+	<td style="text-align:center;">Display forumula</td>
+</tr>
+<tr>
+	<td style="text-align:center;">fig</td>
+	<td style="text-align:center;">Figure or group of figures</td>
+</tr>
+<tr>
+	<td style="text-align:center;">fn</td>
+	<td style="text-align:center;">Footnote</td>
+</tr>
+<tr>
+	<td style="text-align:center;">other</td>
+	<td style="text-align:center;">None of the other items listed</td>
+</tr>
+<tr>
+	<td style="text-align:center;">sec</td>
+	<td style="text-align:center;">Section</td>
+</tr>
+<tr>
+	<td style="text-align:center;">supplementary-material</td>
+	<td style="text-align:center;">Supplementary material file</td>
+</tr>
+<tr>
+	<td style="text-align:center;">table</td>
+	<td style="text-align:center;">Table or group of tables</td>
+</tr>
+<tr>
+	<td style="text-align:center;">table-fn</td>
+	<td style="text-align:center;">Table footnote</td>
+</tr>
+</tbody>
+</table>
+
+<p>An <code>&lt;xref&gt;</code> element used to designate an affiliation for a contributor must also have a <code>@ref-type=&quot;aff&quot;</code> attribute. Except for references to author affiliations, correspondence information for authors, and bibliographic references, the content of the element—often the figure number—must be included. Provide literal content for display as shown by the &#8220;4(g)&#8221; in this example: </p>
+
+<pre><code>See figure &lt;xref ref-type=&quot;fig&quot; rid=&quot;f4&quot;&gt;4(g)&lt;/xref&gt;.
+</code></pre>
+
+<p>If the bibliographic references in the <code>&lt;ref-list&gt;</code> section have an <code>id</code> attribute, then SCM6 can generate the display text for the link automatically, and this method is preferred.</p>
+
+<pre><code>Jones&lt;xref ref-type=&quot;bibr&quot; rid=&quot;bib2&quot; /&gt; shows that…
+</code></pre>
+
+<p>The <code>rid</code> attribute may have multiple values; separate each value with a space. If a document has a string of cross references either a single <code>&lt;xref&gt;</code> can link to all the reference in the string or each reference can have an <code>&lt;xref&gt;</code>. So, if a document contains: </p>
+
+<pre><code>… widely discussed [1, 2, 3] in the …
+</code></pre>
+
+<p>you may either tag: </p>
+
+<pre><code>… widely discussed[&lt;xref ref-type=&quot;bibr&quot; rid=&quot;r1&quot; /&gt;, &lt;xref ref-type=&quot;bibr&quot; rid=&quot;r2&quot; /&gt;, &lt;xref ref-type=&quot;bibr&quot; rid=&quot;r3&quot; /&gt;] in the …
+</code></pre>
+
+<p>(cross references to bibiographic references can take the label from the target)</p>
+
+<p>or</p>
+
+<pre><code>… widely discussed[&lt;xref ref-type=&quot;bibr&quot; rid=&quot;r1 r2 r3&quot;&gt;1, 2, 3&lt;/xref&gt;] in the …
+</code></pre>
+
+<p>or</p>
+
+<pre><code>… widely discussed[&lt;xref ref-type=&quot;bibr&quot; rid=&quot;r1&quot;&gt;1&lt;/xref&gt;, &lt;xref ref-type=&quot;bibr&quot; rid=&quot;r2&quot;&gt;2&lt;/xref&gt;, &lt;xref ref-type=&quot;bibr&quot; rid=&quot;r3&quot;&gt;3&lt;/xref&gt;] in the ….
+</code></pre>
+
+<p>You may also include the content as a range. The following would appear as &#8220;… widely discussed [1–3] in the …&#8221;.</p>
+
+<pre><code>… widely discussed[&lt;xref ref-type=&quot;bibr&quot; rid=&quot;r1 r2 r3&quot;&gt;1–3&lt;/xref&gt;] in the …
+</code></pre>
+
+<h2 id="externallinks">External links</h2>
+
+<p>Use the <code>&lt;ext-link&gt;</code> element for links external to SCM6 from the content&#8217;s text. The <code>xlink:href</code> attribute should be used to indicate the location of the external content.</p>
+
+<h2 id="references">References</h2>
+
+<p>References or bibliographic citations should be tagged inside <code>&lt;ref-list&gt;</code>. Each bibliographic entry should be in a <code>&lt;ref&gt;</code> element.</p>
+
+<p>References should be tagged at as granular a level as possible to enable SCM6 to query PubMed, CrossRef or other online databases, retrieve citation information and turn it into a live link and format citations on the site. Granular tagging also enables any other functionality based on references that may be desired on the site.</p>
+
+<p>Silverchair recommends that at least these elements should be tagged:</p>
+
+<ul>
+<li><code>&lt;source&gt;</code></li>
+<li><code>&lt;article-title&gt;</code></li>
+<li><code>&lt;volume&gt;</code></li>
+<li><code>&lt;issue&gt;</code></li>
+<li><code>&lt;fpage&gt;</code></li>
+<li><code>&lt;surname&gt;</code></li>
+<li><code>&lt;year&gt;</code></li>
+<li><code>&lt;month&gt;</code></li>
+<li><code>&lt;day&gt;</code></li>
+</ul>
+
+<p>SCM6 can create links to PubMed and CrossRef for journal articles referenced in the references section. For SCM6 to determine and create these links, the <code>@publication-type=&quot;journal&quot;</code> attribute must be included in the <code>&lt;element-citation&gt;</code> or <code>&lt;mixed-citation&gt;</code> element.</p>
+
+<p>CrossRef, PubMed, and arXiv information may optionally be supplied with the references by including a <code>&lt;pub-id&gt;</code> element. Use the attribute <code>@pub-id-type=&quot;doi&quot;</code> for a DOI, <code>@pub-id-type=&quot;pmid&quot;</code> for PubMed ID, and <code>@pub-id-type=&quot;arxiv&quot;</code> for arXiv.</p>
+
+<p>We support both <code>&lt;element-citation&gt;</code> and <code>&lt;mixed-citation&gt;</code> for references. The system provides formatting and punctuation for <code>&lt;element-citation&gt;</code>, while <code>&lt;mixed-citation&gt;</code> is formatted and punctuated from the source data.</p>
+
+<p>If you are using <code>&lt;element-citation&gt;</code>, we suggest you preview the rendition of your data in our system to ensure good results. </p>
+
+<pre><code>&lt;element-citation publication-type=&quot;journal&quot; publication-format=&quot;print&quot;&gt;
+    &lt;name&gt;&lt;surname&gt;Carila&lt;/surname&gt;&lt;given-names&gt;RC&lt;/given-names&gt;&lt;/name&gt;
+    &lt;name&gt;&lt;surname&gt;Poole&lt;/surname&gt;&lt;given-names&gt;JM&lt;/given-names&gt;&lt;/name&gt;
+    &lt;name&gt;&lt;surname&gt;Keefe&lt;/surname&gt;&lt;given-names&gt;LE&lt;/given-names&gt;&lt;/name&gt;
+    &lt;name&gt;&lt;surname&gt;Wan&lt;/surname&gt;&lt;given-names&gt;L&lt;/given-names&gt;&lt;/name&gt;   
+    &lt;article-title&gt;Blood pressure levels among sedentary workers&lt;/article-title&gt;   
+    &lt;source&gt;J Dem Diseases&lt;/source&gt;
+    &lt;year&gt;2012&lt;/year&gt;
+    &lt;month&gt;Jan&lt;/month&gt;
+    &lt;volume&gt;32&lt;/volume&gt;
+    &lt;issue&gt;1&lt;/issue&gt;
+    &lt;fpage&gt;112&lt;/fpage&gt;
+    &lt;lpage&gt;116&lt;/lpage&gt;   
+&lt;/element-citation&gt;
+</code></pre>
+
+<p>If you are using <code>&lt;mixed-citation&gt;</code> the XML must include all punctuation and spacing (such as the space between the <code>&lt;surname&gt;</code> and <code>&lt;given-names&gt;</code> below) as it should be displayed. </p>
+
+<pre><code>&lt;mixed-citation publication-type=&quot;journal&quot; publication-format=&quot;print&quot;&gt;&lt;string-name&gt;&lt;surname&gt;Carila&lt;/surname&gt; &lt;given-names&gt;RC&lt;/given-names&gt;&lt;/string-name&gt;, &lt;string-name&gt;&lt;surname&gt;Poole&lt;/surname&gt; &lt;given-names&gt;JM&lt;/given-names&gt;&lt;/string-name&gt;, &lt;string-name&gt;&lt;surname&gt;Keefe&lt;/surname&gt; &lt;given-names&gt;LE&lt;/given-names&gt;&lt;/string-name&gt;, &lt;string-name&gt;&lt;surname&gt;Wan&lt;/surname&gt; &lt;given-names&gt;L&lt;/given-names&gt;&lt;/string-name&gt;. &lt;article-title&gt;Blood pressure levels among sedentary workers&lt;/article-title&gt;. &lt;source&gt;J Dem Diseases&lt;/source&gt;. &lt;year&gt;2012&lt;/year&gt; &lt;month&gt;Jan&lt;/month&gt;; &lt;volume&gt;32&lt;/volume&gt;(&lt;issue&gt;1&lt;/issue&gt;): &lt;fpage&gt;112&lt;/fpage&gt;–&lt;lpage&gt;116&lt;/lpage&gt;.&lt;/mixed-citation&gt;
+</code></pre>
+
+<p>Note: some users prefer to use <code>&lt;element-citation&gt;</code> for citations types such as articles, where automatic formatting is likely to be satisfactory and use <code>&lt;mixed-citation&gt;</code> for unusual citation types (e.g., court cases, unpublished letters) where the citation format is more unique.</p>
+
+<p>The <code>&lt;ref&gt;</code> element must have an <code>id</code> attribute if it is linked from elsewhere in the content using an <code>&lt;xref&gt;</code>.</p>
+
+<h2 id="footnotes">Footnotes</h2>
+
+<p>Footnotes should be included in an <code>&lt;fn-group&gt;</code> element, with each footnote in an <code>&lt;fn&gt;</code>. The <code>&lt;fn&gt;</code> element must have an <code>id</code> attribute if it is linked from elsewhere in the content using an <code>&lt;xref&gt;</code>. Footnotes provided in any other section of the document will display in the section where they appear instead of as a separate footnotes section.</p>
+
+<h2 id="imagemaps">Image maps</h2>
+
+<p>To include an image map, list the coordinates and corresponding links in <code>&lt;ext-link&gt;</code> elements inside the <code>&lt;graphic&gt;</code> node. Put the coordinates in a <code>&lt;named-content content-type=&quot;coordinates&quot;&gt;</code> element. Linked areas will be rectangular. List the coordinates in order x1,y1,x2,y2, where:</p>
+
+<ul>
+<li><p>x1 is the horizontal position, measured from the left, of the top-left corner of the linked area</p></li>
+<li><p>y1 is the vertical position, measured from the top, of the top-left corner of the linked area</p></li>
+<li><p>x2 is the horizontal position, measured from the left, of the bottom-right corner of the linked area</p></li>
+<li><p>y2 is the vertical position, measured from the top, of the bottom-right corner of the linked area</p>
+
+<p><fig id="Abdominal_pain_chronic_Map">
+ <label>Figure 12</label>
+ <graphic xlink:href="Abdominal_pain_chronic.png">
+ <ext-link ext-link-type="publisher-id" xlink:href="200119"><named-content content-type="coordinates">746,299,804,318</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="656910"><named-content content-type="coordinates">436,521,481,540</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="621844"><named-content content-type="coordinates">804,549,857,568</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="201714"><named-content content-type="coordinates">623,681,671,700</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="200662"><named-content content-type="coordinates">559,681,623,700</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="200799"><named-content content-type="coordinates">559,661,593,680</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="200021"><named-content content-type="coordinates">559,644,593,663</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="200014"><named-content content-type="coordinates">559,625,593,644</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="663333"><named-content content-type="coordinates">458,482,492,501</named-content></ext-link>
+ <ext-link ext-link-type="publisher-id" xlink:href="777429"><named-content content-type="coordinates">422,482,457,501</named-content></ext-link>
+ </graphic>
+ <attrib>Frank J. Domino, MD and Bree Alyeska Huning <italic>Neurogastroenterol Motil</italic>. 2006;18(7):499&#x2013;506.</attrib>
+</fig></p></li>
+</ul>
+
+<div class="footnotes">
+<hr />
+<ol>
+
+<li id="fn:1">
+<p>Either <code>&lt;fpage&gt;</code> or <code>&lt;elocation-id&gt;</code> is required. <a href="#fnref:1" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
+</li>
+
+<li id="fn:2">
+<p>Conference location, start date, and end date will be updated every time an article is loaded to the conference. The information must therefore be included with all content. <a href="#fnref:2" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
+</li>
+
+<li id="fn:3">
+<p>The volume date and volume name will be updated every time an article is loaded to that volume. The volume date and name must therefore be included with all content. <a href="#fnref:3" title="return to article" class="reversefootnote">&#160;&#8617;</a></p>
+</li>
+
+</ol>
+</div>
+
+
+</body>
+</html>

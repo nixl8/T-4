@@ -1,0 +1,97 @@
+<tb>
+<btn>LAYOUTPALETTE</btn>
+ <sub cols="3">
+  <incl name="#layout"/>
+ </sub>
+<btn>ACCENTPALETTE</btn>
+ <sub>
+  <btn>ACCENTPALETTE</btn>
+   <sub size="s" cols="5">
+    <incl name="#accents"/>
+   </sub>
+  <btn>COMMONCOMBININGPALETTE</btn>
+   <sub  size="s" cols="4">
+    <incl name="#combiningCommon"/>
+   </sub>
+  <btn>OTHERCOMBININGPALETTE</btn>
+   <sub  size="s" cols="7">
+    <incl name="#combiningOther"/>
+   </sub>
+ </sub>
+<btn>FENCEPALETTE</btn>
+ <sub>
+  <incl name="#fences"/>
+ </sub>
+<btn>TRIGPALETTE</btn>
+ <sub size="w" cols="3">
+  <incl name="#trig"/>
+ </sub>
+<btn>CALCPALETTE</btn>
+ <sub cols="3">
+  <incl name="#calculus"/>
+ </sub>
+<btn>MATRIXPALETTE</btn>
+ <sub>
+  <incl name="#matrix"/>
+ </sub>
+
+<sep/>
+
+<btn>ARROWPALETTE</btn>
+ <sub size="s" cols="5">
+  <btn>rarr</btn><btn>larr</btn><btn>rArr</btn><btn>lArr</btn><btn>uarr</btn>
+  <btn>darr</btn><btn>harr</btn><btn>hArr</btn><btn>varr</btn><btn>searr</btn>
+  <btn>swarr</btn><btn>nwarr</btn><btn>nearr</btn><btn>rarrhk</btn><btn>larrhk</btn>
+  <btn>map</btn><btn>rharu</btn><btn>lharu</btn><btn>harrw</btn><btn>zigrarr</btn>
+  <btn>nlArr</btn><btn>nhArr</btn><btn>nrArr</btn><btn>uArr</btn><btn>dArr</btn>
+  <btn>vArr</btn><btn>hellip</btn><btn>vellip</btn><btn>ctdot</btn><btn>dtdot</btn>
+ </sub>
+<btn>OPERATORPALETTE</btn>
+ <sub size="s" cols="6">
+  <btn>plus</btn><btn>minus</btn><btn>times</btn><btn>divide</btn><btn>sdot</btn><btn>plusmn</btn>
+  <btn>oplus</btn><btn>otimes</btn><btn>par</btn><btn>npar</btn><btn>compfn</btn><btn>perp</btn>
+  <btn>prop</btn><btn>nmid</btn><btn>wreath</btn><btn>fork</btn><btn>mumap</btn><btn>plusdo</btn>
+  <btn>flat</btn><btn>natur</btn><btn>sharp</btn><btn>utrif</btn><btn>utri</btn><btn>rtrif</btn>
+  <btn>rtri</btn><btn>dtrif</btn><btn>dtri</btn><btn>ltrif</btn><btn>ltri</btn><btn>squ</btn>
+  <btn>squf</btn><btn>plusb</btn><btn>minusb</btn><btn>timesb</btn><btn>sdotb</btn><btn>oplus</btn>
+  <btn>ominus</btn><btn>otimes</btn><btn>osol</btn><btn>odot</btn><btn>bull</btn><btn>sdot</btn>
+</sub>
+<btn>RELATIONPALETTE</btn>
+ <sub size="s" cols="6">
+  <btn>lt</btn><btn>gt</btn><btn>le</btn><btn>ge</btn><btn>nlt</btn><btn>ngt</btn>
+  <btn>nle</btn><btn>nge</btn><btn>lne</btn><btn>gne</btn><btn>equals</btn><btn>equiv</btn>
+  <btn>cong</btn><btn>ap</btn><btn>sim</btn><btn>neq</btn><btn>nequiv</btn><btn>ncong</btn>
+  <btn>nap</btn><btn>nsim</btn><btn>nlE</btn><btn>ngE</btn><btn>ltdot</btn><btn>gtdot</btn>
+  <btn>Lt</btn><btn>Gt</btn><btn>Ll</btn><btn>Gg</btn><btn>pr</btn><btn>sc</btn>
+  <btn>npr</btn><btn>nsc</btn><btn>npre</btn><btn>nsce</btn><btn>prE</btn><btn>sccue</btn>
+  <btn>simeq</btn><btn>nsimeq</btn><btn>simne</btn><btn>asymp</btn><btn>NotCupCap</btn><btn>cire</btn>
+  <btn>wedgeq</btn><btn>veeeq</btn><btn>trie</btn><btn>nrtrie</btn><btn>equest</btn><btn>ltrie</btn>
+  <btn>rtrie</btn><btn>ltimes</btn><btn>rtimes</btn><btn>nltri</btn><btn>nrtri</btn><btn>nltrie</btn>
+</sub>
+<btn>SETTHEORYPALETTE</btn>
+ <sub size="s">
+  <incl name="#settheory"/>
+ </sub>
+<btn>LOGICPALETTE</btn>
+ <sub size="s" cols="3">
+  <incl name="#logic"/>
+  <incl name="#dashes"/>
+  <btn>there4</btn>
+  <btn>becaus</btn>
+</sub>
+<btn>LCGREEKPALETTE</btn>
+ <sub>
+  <btn>LCGREEKPALETTE</btn>
+   <sub size="s"><incl name="#greek"/></sub>
+  <btn>UCGREEKPALETTE</btn>
+   <sub size="s" inset=6><incl name="#Greek"/></sub>
+ </sub>
+<btn>VARIANTPALETTE</btn>
+ <sub>
+  <incl name="#variants"/>
+ </sub> 
+<btn>INVISIBLECHARSPALETTE</btn>
+ <sub size="ws" cols="2">
+  <incl name="#invisiblechars"/>
+ </sub>
+</tb>

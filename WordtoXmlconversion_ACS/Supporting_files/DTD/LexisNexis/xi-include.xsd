@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.w3.org/2001/XInclude">
+  <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/header"
+              schemaLocation="Precedent-metadata.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-Reference.xsd"/>
+  <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  <!--
+    
+    This file is part of the LexisNexis XML Precedent schema 
+    
+    This xi-include.rnc file provides the xi:include element, which is 
+    defined by the World Wide Web Consortium XML Inclusions 
+    recommendation. This is used in the LexisNexis Precedent schema to provide 
+    for content re-use applications. A full description of this 
+    element can be found at:
+    
+             http://www.w3.org/TR/2004/PR-xinclude-20040930.
+    
+  -->
+  <xs:element name="include">
+      <xs:complexType>
+         <xs:sequence>
+            <xs:element minOccurs="0" ref="xi:fallback"/>
+         </xs:sequence>
+         <xs:attribute name="href" use="required" type="xs:anyURI"/>
+      </xs:complexType>
+  </xs:element>
+  <xs:element name="fallback">
+      <xs:complexType mixed="true">
+         <xs:group minOccurs="0"
+                   maxOccurs="unbounded"
+                   ref="xi:xiInclude.fallback.model"/>
+      </xs:complexType>
+  </xs:element>
+  <xs:group name="xiInclude.fallback.model">
+      <xs:choice>
+         <xs:element ref="xi:include"/>
+         <xs:group ref="lnb-prec:inline.content.inner"/>
+      </xs:choice>
+  </xs:group>
+</xs:schema>

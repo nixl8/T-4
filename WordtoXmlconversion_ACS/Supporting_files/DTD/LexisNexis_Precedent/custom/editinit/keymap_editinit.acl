@@ -1,0 +1,40 @@
+#
+# _keymap_editinit.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package keymap_editinit;
+
+source keymap_cfg
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function init()
+{
+	
+	if (doc_type() == 'Precedent-Reference')
+	{
+		map Control+Shift+c keymap_cfg::insert_clause_text()
+		map Control+Shift+p keymap_cfg::insert_block_text()
+		map Control+p insert_tag lnb-prec:party
+		map Control+t insert_tag lnb-prec:term
+		map Control+3 insert_string -markup "&#8230;"
+	}
+
+}
+
+init();

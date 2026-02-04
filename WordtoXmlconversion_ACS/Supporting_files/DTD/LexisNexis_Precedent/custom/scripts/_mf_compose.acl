@@ -1,0 +1,111 @@
+#** for v6.0 M020
+# modified from comp_xslfo.acl
+
+package _mf_compose;
+require compose;
+
+# ---------------------------------------------------------------------
+# Function:	compose :: profiled_transform_to_xslfo
+# 
+# Purpose:	Transforms a document to an XSL-FO virtual document
+#		using profiling.
+# 
+# Parameters:	doc:		document to compose
+#		stylesheet	stylesheet to use
+#		profiling:	associative array of profile attributes
+#       target:     a variable to help decide the resolution of math images (pdf|screen)
+#                   (E.Tabacman, eduardot@dessci.com, 11/15/2002)
+# 
+# Result:	-1:	error
+#		>-1:	ID of xsl-fo vdoc
+# ---------------------------------------------------------------------
+function compose::profiled_transform_to_xslfo( doc, stylesheet, profiling[], target="screen") {
+  # Construct parameters to pass to composition pipeline
+  local params[];
+
+  params[ "stylesheet"      ] = stylesheet;
+  params[ "stylesheetType"  ] = "xsl";
+  params[ "outputVerbosity" ] = 2;
+  params["target"] = target;
+
+  # If we are running DCAM, set up composition pipeline.
+  local dcamSession		= 0;
+  local dcamParameter		= "dcamSessionId";
+  local dcamLocation		= "";
+  local dcamLocationParameter	= "dcamServiceLocation";
+  local dcamDocSetKey       = 0;
+  local dcamDocSetParameter = "dcamDocSetId";
+  
+  if ( main::dcam_is_enabled() ) {
+
+    if ( main::dcam_tags_in_doc() ) {
+
+      local isConnected = main::dcam_is_connected();
+
+      if ( isConnected ) {
+        dcamSession   = main::dcam_get_session_id();
+        dcamLocation  = main::dcam_get_service_location();
+        dcamDocSetKey = _dcam::get_default_doc_set_key(); # Set by previous dialog(s).
+      }
+    } 
+  }
+
+  params[ dcamParameter ]	      = dcamSession;
+  params[ dcamLocationParameter ] = dcamLocation;
+  params[ dcamDocSetParameter ]   = dcamDocSetKey;
+
+  # If we have profiling parameters, copy into composition pipeline
+  # paramter array
+  
+  # Create the logicalExpression parameter based on profiling[]	 
+  # Note: profiling[ "prof.resolutionGroupName" ] is not a filter param.
+  # We're using this param to process any Profile Resolution Group
+  # that might have been selected by the user while selecting
+  # profiles for composition.
+  # If a Resolution Group is selected, profiling[] will have only one entry
+  # and the array will look like: 
+  # profiling[ "resolutionGroupName" ] = 'resolutionGroupName=group-selected-by-user'.
+  # If the above format is found, profiling[] will be processed to resolve the
+  # group name selected.
+	 	 
+  if ( count( profiling ) > 0 ) {
+    
+    if ( count( profiling ) == 1					\
+	 && defined( profiling[ "resolutionGroupName" ] )		\
+       ) {
+      local val =  profiling[ "resolutionGroupName" ];
+	     
+      if ( val != "" && index( val, "resolutionGroupName=" ) ) {
+	local pos =  index( val, "=" ) + 1;
+	local groupName = substr( val, pos );
+	params[ "prof.resolutionGroupName" ] = groupName;
+	params[ "prof.logicalExpression" ]				\
+	  = set_profile_group( groupName, doc );
+	
+      }
+    } 
+    else {
+      params[ "prof.logicalExpression" ]				\
+	= audience::create_logical_string( profiling, doc );
+
+      delete(params[ "prof.resolutionGroupName" ]);
+    }
+  } 
+  else {
+    # reset the params
+    delete( inArray[ "prof.resolutionGroupName" ] );
+    delete( inArray[ "prof.logicalExpression" ] );
+  }
+
+  # For now, suppress composition with E3, since we don't yet support
+  # transmitting local stylesheets to E3
+  params[ "compose.suppress-e3-composition" ] = 1;
+
+  # Run the composition pipeline
+  if( compose::compose_for_xslfo( doc, params ) != 1 ) {
+    return -1;
+  }
+
+  return params[ "docID" ];
+}
+

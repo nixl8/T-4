@@ -1,0 +1,270 @@
+<!DOCTYPE document PUBLIC "-//ACS//DTD ACS Journal DTD v1.03 Production 20100329//EN" "ACSJournal-production-v103.dtd">
+<document xmlns:ACS="http://namespace.acs.org/2008/acs" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" nlm-article-type="research-article" dtd-version="1.03P" dtd-revision="f">
+  <metadata>
+    <journal-meta>
+      <journal-id>am</journal-id>
+      <publisher />
+    </journal-meta>
+    <document-meta>
+      <contributor-group msc-no="am5c01170">
+        <contributor>
+          <contributor-name>
+            <full_name>Dr. Surya N. Panda</full_name>
+            <last_name>Panda</last_name>
+          </contributor-name>
+          <contributor-email>surya.panda@cpfs.mpg.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="7335814" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="28270" source-system="pplus" />
+            <aff-info>Max-Planck-Institute for Chemical Physics of Solids, Nöthnitzer Str., 40, Dresden, Dresden, Deutschland, Germany, 01187</aff-info>
+            <inst>Max-Planck-Institute for Chemical Physics of Solids</inst>
+            <city>Dresden</city>
+            <postal-code>01187</postal-code>
+            <country country_code="DE">Germany</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Qun Yang</full_name>
+            <last_name>Yang</last_name>
+          </contributor-name>
+          <contributor-email>Qun.Yang@cpfs.mpg.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="4979861" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="28270" source-system="pplus" />
+            <aff-info>Max-Planck-Institute for Chemical Physics of Solids, Nöthnitzer Str. 40, Dresden, Dresden, Germany, 01187</aff-info>
+            <inst>Max-Planck-Institute for Chemical Physics of Solids</inst>
+            <city>Dresden</city>
+            <postal-code>01187</postal-code>
+            <country country_code="DE">Germany</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Darius Pohl</full_name>
+            <last_name>Pohl</last_name>
+          </contributor-name>
+          <contributor-email>darius.pohl@tu-dresden.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="1251647" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="28394" source-system="pplus" />
+            <aff-info>Leibniz-Institut fur Festkorper- und Werkstoffforschung Dresden eV, Helmholtzstrasse 20, Dresden, Germany, 01069 Dresden, +493514659758</aff-info>
+            <inst>Leibniz-Institut fur Festkorper- und Werkstoffforschung Dresden eV</inst>
+            <city>Dresden</city>
+            <postal-code>01069 Dresden</postal-code>
+            <country country_code="DE">Germany</country>
+            <phone>+493514659758</phone>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Dr. Hua Lv</full_name>
+            <last_name>Lv</last_name>
+          </contributor-name>
+          <contributor-email>hualv@pdi-berlin.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="7335828" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="28270" source-system="pplus" />
+            <aff-info>Max-Planck-Institute for Chemical Physics of Solids, Nöthnitzer Str., 40, Dresden, Dresden, Deutschland, Germany, 01187</aff-info>
+            <inst>Max-Planck-Institute for Chemical Physics of Solids</inst>
+            <city>Dresden</city>
+            <postal-code>01187</postal-code>
+            <country country_code="DE">Germany</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Iñigo Robredo</full_name>
+            <last_name>Robredo</last_name>
+          </contributor-name>
+          <contributor-email>Inigo.Robredo@cpfs.mpg.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="6544116" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="28270" source-system="pplus" />
+            <aff-info>Max-Planck-Institute for Chemical Physics of Solids, Nöthnitzer Str. 40, Dresden, Sachsen, Germany, 01187, +4935146463325</aff-info>
+            <inst>Max-Planck-Institute for Chemical Physics of Solids</inst>
+            <city>Dresden</city>
+            <postal-code>01187</postal-code>
+            <country country_code="DE">Germany</country>
+            <phone>+4935146463325</phone>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Dr. Rebeca Ibarra</full_name>
+            <last_name>Ibarra</last_name>
+          </contributor-name>
+          <contributor-email>rbkibarra1397@gmail.com</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="7335841" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="28270" source-system="pplus" />
+            <aff-info>Max-Planck-Institute for Chemical Physics of Solids, Nöthnitzer Str., 40, Dresden, Dresden, Deutschland, Germany, 01187</aff-info>
+            <inst>Max-Planck-Institute for Chemical Physics of Solids</inst>
+            <city>Dresden</city>
+            <postal-code>01187</postal-code>
+            <country country_code="DE">Germany</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Alexander Tahn</full_name>
+            <last_name>Tahn</last_name>
+          </contributor-name>
+          <contributor-email>alexander.tahn@tu-dresden.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="7335851" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <aff-info>TU Dresden, Dresden Center for Nanoalanysis (DCN), Barkhausenbau, Helmoltzstr. 18, Dresden, Saxony, Germany, 01069</aff-info>
+            <inst>TU Dresden</inst>
+            <city>Dresden</city>
+            <postal-code>01069</postal-code>
+            <country country_code="DE">Germany</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Bernd Rellinghaus</full_name>
+            <last_name>Rellinghaus</last_name>
+          </contributor-name>
+          <contributor-email>bernd.rellinghaus@tu-dresden.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="3751943" source-system="pplus-validated" />
+            <external-id id_type="orcid" id_value="http://orcid.org/0000-0002-1367-8545" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <aff-info>TU Dresden, Dresden Center for Nanoalanysis (DCN), Barkhausenbau, Helmoltzstr. 18, Dresden, Saxony, Germany, 01069, +49-351-463-32189</aff-info>
+            <inst>TU Dresden</inst>
+            <city>Dresden</city>
+            <postal-code>01069</postal-code>
+            <country country_code="DE">Germany</country>
+            <phone>+49-351-463-32189</phone>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Yan Sun</full_name>
+            <last_name>Sun</last_name>
+          </contributor-name>
+          <contributor-email>yansunning@outlook.com</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="5589793" source-system="pplus-validated" />
+            <external-id id_type="orcid" id_value="http://orcid.org/0000-0002-7142-8552" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="71123" source-system="pplus" />
+            <aff-info>Institute of Metal Research Chinese Academy of Sciences, Wenhua Road 72, Shenyang, China, 110016</aff-info>
+            <inst>Institute of Metal Research Chinese Academy of Sciences</inst>
+            <city>Shenyang</city>
+            <postal-code>110016</postal-code>
+            <country country_code="CN">China</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Dr. Binghai Yan</full_name>
+            <last_name>Yan</last_name>
+          </contributor-name>
+          <contributor-email>binghai.yan@weizmann.ac.il</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="1850771" source-system="pplus-validated" />
+            <external-id id_type="orcid" id_value="http://orcid.org/0000-0003-2164-5839" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="34976" source-system="pplus" />
+            <aff-info>Weizmann Institute of Science, Department of Condensed Matter Physics, Herzl St 234, Rehovot, Israel, 76100</aff-info>
+            <inst>Weizmann Institute of Science</inst>
+            <city>Rehovot</city>
+            <postal-code>76100</postal-code>
+            <country country_code="IL">Israel</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Anastasios Markou</full_name>
+            <last_name>Markou</last_name>
+          </contributor-name>
+          <contributor-email>amarkou@uoi.gr</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="7086222" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="37796" source-system="pplus" />
+            <aff-info>University of Ioannina, Department of Physics, Ioannina, Epirus, Greece, 45110</aff-info>
+            <inst>University of Ioannina</inst>
+            <city>Ioannina</city>
+            <postal-code>45110</postal-code>
+            <country country_code="GR">Greece</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Edouard Lesne</full_name>
+            <last_name>Lesne</last_name>
+          </contributor-name>
+          <contributor-email>Edouard.Lesne@cpfs.mpg.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="6347537" source-system="pplus-validated" />
+            <external-id id_type="orcid" id_value="http://orcid.org/0000-0002-3964-9128" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="28270" source-system="pplus" />
+            <aff-info>Max-Planck-Institute for Chemical Physics of Solids, Nöthnitzer Str., 40, Dresden, Dresden, Deutschland, Germany, 01187</aff-info>
+            <inst>Max-Planck-Institute for Chemical Physics of Solids</inst>
+            <city>Dresden</city>
+            <postal-code>01187</postal-code>
+            <country country_code="DE">Germany</country>
+          </affiliation>
+        </contributor>
+        <contributor>
+          <contributor-name>
+            <full_name>Claudia Felser</full_name>
+            <last_name>Felser</last_name>
+          </contributor-name>
+          <contributor-email>claudia.felser@cpfs.mpg.de</contributor-email>
+          <contrib-meta>
+            <external-id id_type="paragon-plus" id_value="7086066" source-system="pplus-validated" />
+          </contrib-meta>
+          <affiliation>
+            <external-id id_type="Ringgold" id_value="28270" source-system="pplus" />
+            <aff-info>Max-Planck-Institute for Chemical Physics of Solids, Dresden, Sachsen, Germany, 01187</aff-info>
+            <inst>Max-Planck-Institute for Chemical Physics of Solids</inst>
+            <city>Dresden</city>
+            <postal-code>01187</postal-code>
+            <country country_code="DE">Germany</country>
+          </affiliation>
+        </contributor>
+      </contributor-group>
+    </document-meta>
+    <processing-meta>
+      <document-id id-system="old-9">am5c01170</document-id>
+    </processing-meta>
+  </metadata>
+  <misc>
+    <attributeList>
+      <journal journalId="am" />
+      <levelOfEffort>1</levelOfEffort>
+      <levelOfEffortProbability1>0.9723617561135945</levelOfEffortProbability1>
+      <levelOfEffortProbability2>0.006581772971632943</levelOfEffortProbability2>
+      <levelOfEffortProbability3>0.02105647091477241</levelOfEffortProbability3>
+      <notesFromEO>Permission check completed - no forms required</notesFromEO>
+    </attributeList>
+    <fileList>
+      <contentFile extension="docx" name="am5c01170.docx" />
+      <contentRenditionFile extension="pdf" name="am5c01170.pdf" />
+      <authorInfoFile extension="xml" name="am5c01170_author_info.xml" />
+    </fileList>
+  </misc>
+</document>

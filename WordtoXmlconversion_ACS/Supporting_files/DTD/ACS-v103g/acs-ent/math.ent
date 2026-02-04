@@ -1,0 +1,184 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Math Element Classes                              -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Math Class Elements v1.01 20100329//EN"
+     Delivered as file "math.ent"                                  -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Names all elements in the math classes            -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Inline formula <inline-formula>                -->
+<!--             2) Display Formula <disp-formula>                 -->
+<!--             3) Technical Display File Pointer <tech-disp-file>-->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+<!-- ============================================================= -->
+<!--                    MATH ELEMENTS (PARAGRAPH LEVEL)            -->
+<!-- ============================================================= -->
+
+
+<!--                    FORMULA, INLINE                            -->
+<!--                    Inline element for a mathematical
+                        equation, expression, or formula           -->
+<!ENTITY % inline-formula-model-mix "" >
+<!ELEMENT  inline-formula            
+                       (#PCDATA | %emphasis.class; | 
+                        %inline-display.class; | %math.class; |
+                        %subsup.class; | %tech-display.class;
+                        %inline-formula-model-mix;)*      >
+<!ENTITY % inline-formula-atts "" >
+<!ATTLIST  inline-formula    
+                        %inline-formula-atts; >    
+
+<!--                    FORMULA, DISPLAY                           -->
+<!--                    Block-level (callout) element for a 
+                        mathematical equation, expression, or 
+                        formula including, e.g., Theorem, Lemma, 
+                        Proof, Postulate, Hypothesis, Proposition, 
+                        Corollary, or other formal statement, 
+                        identified as such with a label.  The 
+                        characters representing the
+                        equation may be present, or the equation
+                        could be a graphic.                        -->
+<!ELEMENT  disp-formula (#PCDATA | %caption.class; | %break.class; | 
+                         %display-meta.class; | %emphasis.class; |
+                         %ext-link.class; | %inline-display.class; |
+                         %inline-math.class; | %label.class; | 
+                         %math.class; | %simple-display.class; | 
+                         %subsup.class; | %tech-display.class; |
+                         %tie-bar.class;)*                           >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             position   Must this display object (figure, boxed text,
+                        etc.) be anchored in its exact location
+                        within the text or may it float, for example
+                        to the top of the next page, next column, or
+                        within a separate window?  Values are:
+                          anchor      Object must remain in place
+                                      This is the default value
+                          float       Object is not anchored and
+                                      may be moved to a new column,
+                                      a new window, etc.           
+  					     pre-labeled   
+					This attribute indicates that the image content
+						of this element already contains a label, so any 
+						associated <label> tag should not be rendered.
+						HOWEVER, it is advisable to still include the <label>
+						tag because it could be used by generated text
+						in any xrefs that refer to this element. -->
+
+<!ENTITY % other-disp-formula-atts "" >
+<!ATTLIST  disp-formula
+             id         ID                                 #IMPLIED  
+             %display-minor-atts;             						
+             %equation-atts;	 									
+             %other-disp-formula-atts;>
+
+
+<!--                    TECHNICAL DISPLAY FILE POINTER             -->
+<!--                    Pointer to external files that contain 
+                        MathML, TeX, or CML for display            -->
+<!ELEMENT  tech-disp-file
+                       EMPTY                                         >
+<!--         id         Unique identifier so the element may be
+                        referenced
+             file-type  Identifies the file type (or expression 
+                        language) of the technical display source 
+                        file (TeX, MML, CML, etc.)       
+             version    Which version of the expression language,
+                        such as TeX or LaTeX was used      
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename                -->   
+<!ATTLIST  tech-disp-file
+             id         ID                                #IMPLIED
+             file-type  (CML | LaTeX | MML | TeX)         #IMPLIED
+             version    CDATA                             #IMPLIED   
+             %link-atts;                                             >
+
+
+<!--                    ACS MARKER                            	   -->
+<!--                    A generic facility to allow additional 
+						capabilities in MathML layout, such as 
+						marking alignment points, integrand ranges,
+						etc....									  --> 
+
+<!ENTITY % ACS.marker.qname     " %ACS.pfx;marker "     			>
+                        
+<!ELEMENT  %ACS.marker.qname;   	(#PCDATA)*             			>
+
+<!--         id         Unique identifier so the element may be
+                        referenced
+             rid        May be used to point to other equations or 
+						markers.
+             marker-type    Required attribute to indicate what type of 
+						marker is being indicated.				-->   
+<!ATTLIST  %ACS.marker.qname;
+					    rid          IDREFS                   #IMPLIED  
+						id           ID                       #IMPLIED
+						marker-type  NMTOKEN 			      #REQUIRED >
+
+
+<!-- ============================================================= -->
+<!--                    TIE BAR MILESTONE ELEMENTS                 -->
+<!-- ============================================================= -->
+                         
+                         
+<!--                    Tie bar elements defined with ACS namespace
+						for inclusion into MathML.	See comments 
+						in format.ent for details.				   -->
+<!ENTITY % ACS.tie-bar-start.qname   " %ACS.pfx;tie-bar-start " >
+<!ELEMENT  %ACS.tie-bar-start.qname; %tie-bar-start-model;  	>
+<!ATTLIST  %ACS.tie-bar-start.qname; %tie-bar-start-atts; 		>
+
+<!ENTITY % ACS.tie-bar-end.qname     " %ACS.pfx;tie-bar-end " 	>
+<!ELEMENT  %ACS.tie-bar-end.qname; %tie-bar-end-model; 			>
+<!ATTLIST  %ACS.tie-bar-end.qname; %tie-bar-end-atts; 			>
+
+
+<!-- ============================================================= -->
+<!--                Define ACS Extensions into MathML 2.0	       -->
+<!--                See mathsetup.ent for actual integraion.       -->
+<!-- ============================================================= -->
+
+<!-- This will add elements to MathML2's %petoken; entity. -->   
+<!ENTITY  % ACS.math-pres-extension-model
+					   "%ACS.marker.qname; | 
+					    %ACS.tie-bar-start.qname; | 
+						%ACS.tie-bar-end.qname; "				>
+
+
+<!-- ================== End Math Class Module ==================== -->

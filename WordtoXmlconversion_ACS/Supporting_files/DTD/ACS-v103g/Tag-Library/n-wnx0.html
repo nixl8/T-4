@@ -1,0 +1,105 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Issue Stub Metadata Model</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;issue-stub-meta&gt;</h1>
+         <h1 class="elementname">Issue Stub Metadata Model</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Metadata for the issue-stub material that identifies the issue, for example, bibliographic
+            information such as the volume number, issue number, and publication date. An "issue-stub"
+            is issue-related information that is not specific to any given article (document)
+            and therefore
+            cannot be stored inside any individual article.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT issue-stub-meta (doi?, pub-date?, volume?, issue?,
+special-issue*, fpage?, lpage?, kwd-group*, conference*, weo*) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-9gu0.html"><span class="elementname">Digital Object Identifier</span></a> <a href="n-9gu0.html"><span class="elementtag">&lt;doi&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-8st0.html"><span class="elementname">Publication Date</span></a> <a href="n-8st0.html"><span class="elementtag">&lt;pub-date&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-65n0.html"><span class="elementname">Volume Number</span></a> <a href="n-65n0.html"><span class="elementtag">&lt;volume&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-wfx0.html"><span class="elementname">Issue Number</span></a> <a href="n-wfx0.html"><span class="elementtag">&lt;issue&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-xve0.html"><span class="elementname">Special Issue</span></a> <a href="n-xve0.html"><span class="elementtag">&lt;special-issue&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-p7w0.html"><span class="elementname">First Page</span></a> <a href="n-p7w0.html"><span class="elementtag">&lt;fpage&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-atv0.html"><span class="elementname">Last Page</span></a> <a href="n-atv0.html"><span class="elementtag">&lt;lpage&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-z3v0.html"><span class="elementname">Keyword Group</span></a> <a href="n-z3v0.html"><span class="elementtag">&lt;kwd-group&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-ih50.html"><span class="elementname">Conference Information</span></a> <a href="n-ih50.html"><span class="elementtag">&lt;conference&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-gfn0.html"><span class="elementname">Web Enhanced Object</span></a> <a href="n-gfn0.html"><span class="elementtag">&lt;weo&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-wgx0.html"><span class="elementtag">&lt;issue-stub&gt;</span></a> <a href="n-wgx0.html"><span class="elementname">Issue Stub Model</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;issue-stub dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;es&lt;/journal-id&gt;
+&lt;publisher&gt;&lt;publisher-name&gt;ACS&lt;/publisher-name&gt;&lt;/publisher&gt;
+&lt;/journal-meta&gt;
+<strong><span class="focus">&lt;issue-stub-meta&gt;
+&lt;volume&gt;39&lt;/volume&gt;&lt;issue&gt;17&lt;/issue&gt;
+&lt;special-issue&gt;Charles R. O'Melia Tribute&lt;/special-issue&gt;
+&lt;/issue-stub-meta&gt;</span></strong>
+&lt;cover-stub&gt;
+&lt;cover-desc&gt;Freelance artist Anthony Fernandez took artistic license with a 
+figure from a classic O'Melia paper. The cover depicts ... &lt;/cover-desc&gt;
+&lt;graphic href="http://pubs.acs.org/subscribe/journals/esthag-a/39/i17/toc/esthag_090105_big2.jpg"&gt;&lt;/graphic&gt;
+&lt;/cover-stub&gt;
+&lt;article-stub&gt;
+&lt;document-title&gt;Meetings calendar: &lt;/document-title&gt;
+&lt;synopsis&gt;An up-to-date listing of environmental conferences and 
+workshops is available free at &lt;uri&gt;http://pubs.acs.org/est&lt;/uri&gt;.&lt;/synopsis&gt;
+&lt;/article-stub&gt;
+&lt;/issue-stub&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">ACSJournal-stubWrapper.dtd</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

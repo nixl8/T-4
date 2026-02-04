@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Overview to Toolbar Configuration Language </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Overview to Toolbar Configuration LanguageImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('743');expand('4622');highlight('7737')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="743.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="748.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('743');expand('4622');highlight('7737')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h3 class="heading3">Overview to Toolbar Configuration Language</h3>
+<p class="bodytext">The MathFlow Editor has a configurable toolbar. A toolbar configuration is described by a <em class="emphasis">toolbar definition string</em> stored in a file, which you reference from the MathFlow Editor's Manage Custom Toolbar dialog. The full standard toolbar that ships with MathFlow is available for download at the <a class="jumpnewwindowtemplate" title="" href="javascript:void(9339)" target="_self" onClick="window.open('http://www.dessci.com/en/support/mathflow/downloads.htm#toolbars','','toolbar=yes, status=yes, resizable=yes, scrollbars=yes, width=800 ,height=400 ,top=100 ,left=100')">Design Science website</a>, if you'd like to refer to a complete example. This toolbar has expanded palettes for minor modifications.</p>
+<p class="bodytext">If you create a custom toolbar, use the examples and procedures shown in this section. Save the toolbar as an XML file in the directory shown in the previous paragraph.</p>
+<p class="bodytext">The toolbar definition string lists what templates, symbols and pull-down palettes should appear on the toolbar, and in what order and sizes. Definitions are written in the MathFlow toolbar definition language, a simple XML vocabulary described in the next section.</p>
+<p class="bodytext">A toolbar consists of four kinds of things. First, the toolbar can contain <em class="emphasis">template insertion buttons</em>. These buttons cause an editing template to be inserted at the current cursor location when the button is clicked.</p>
+<p class="bodytext"><img src="738.gif" alt="" height="217px" width="398px" vspace="3" hspace="3" align="bottom" border="0"></p>
+<p class="bodytext">The toolbar also usually contains some <em class="emphasis">symbol insertion buttons</em>. These buttons can be used to insert any MathML character MathFlow recognizes, including letters and numbers, and symbol characters.</p>
+<p class="bodytext"><img src="739.gif" alt="" height="217px" width="398px" vspace="3" hspace="3" align="bottom" border="0"></p>
+<p class="bodytext">A third category of predefined buttons is the <em class="emphasis">toolbox icons </em>category, which includes cut, copy, paste, and magnify for common editing functions. This category is seldom used, since the minitoolbar contains these icons.</p>
+<p class="bodytext"><img src="740.gif" alt="" height="220px" width="399px" vspace="3" hspace="3" align="bottom" border="0"></p>
+<p class="bodytext">The fourth type of toolbar object is the <em class="emphasis">pull-down palette</em> that groups together other symbols and templates. Palettes can be nested within palettes, and palettes, individual symbols and templates can be mixed together on the main toolbar.</p>
+<p class="bodytext"><img src="741.gif" alt="" height="301px" width="399px" vspace="3" hspace="3" align="bottom" border="0"></p>
+<p class="bodytext">Finally, to help visually group together related items on the toolbar, it is also possible to insert vertical dividers.</p>
+<p class="bodytext"><img src="742.gif" alt="" height="301px" width="399px" vspace="3" hspace="3" align="bottom" border="0"></p>
+<p class="bodytext"></p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="743.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="748.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('743');expand('4622');highlight('7737')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

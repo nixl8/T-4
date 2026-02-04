@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:mml="http://www.w3.org/1998/Math/MathML"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink"
+	elementFormDefault="qualified"
+	targetNamespace="http://specifications.silverchair.com/xsd/1/12/SCJATS-journalpublishing.xsd"
+	xmlns="http://specifications.silverchair.com/xsd/1/12/SCJATS-journalpublishing.xsd">
+	<xs:import namespace="http://www.w3.org/1998/Math/MathML"
+		schemaLocation="ncbi-mathml2/mathml2.xsd"/>
+	<xs:import namespace="http://www.w3.org/1999/xlink" schemaLocation="xlink.xsd"/>
+	<xs:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
+
+	<!-- 
+		*************************************************************************************************************
+		Redefine the types that are in common.xsd. Extensions and restrictions would go here, if any. 
+		*************************************************************************************************************
+	-->
+	<xs:redefine schemaLocation="SC-common.xsd"> </xs:redefine>
+
+	<!-- 
+		*************************************************************************************
+		Definition of types and declaration of elements specific to journal articles.
+		*************************************************************************************
+	-->
+	<xs:element name="article" type="sc-article-type"/>
+
+	<xs:complexType name="j-abbrev-journal-title-type" mixed="true">
+		<xs:attribute name="abbrev-type"/>
+		<xs:attribute name="specific-use"/>
+		<xs:attribute ref="xml:lang"/>
+	</xs:complexType>
+	<xs:complexType name="sc-abstract-type">
+		<xs:sequence>
+			<xs:element name="label" type="sc-label-type-body" minOccurs="0"/>
+			<xs:element name="title" type="sc-title-type" minOccurs="0"/>
+			<xs:element name="p" type="sc-p-type" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="sec" type="sc-sec-type" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:ID"/>
+		<xs:attribute name="abstract-type" use="optional">
+			<xs:simpleType>
+				<xs:restriction base="xs:string">
+					<xs:enumeration value="abstract"/>
+					<xs:enumeration value="precis"/>
+					<xs:enumeration value="teaser"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+		<xs:attribute name="specific-use"/>
+		<xs:attribute ref="xml:lang"/>
+	</xs:complexType>
+	<xs:complexType name="sc-article-type">
+		<xs:sequence>
+			<xs:element name="front" type="sc-front-type"/>
+			<xs:element name="body" type="sc-body-type" minOccurs="0"/>
+			<xs:element name="back" type="sc-back-type" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="article-type" use="required"/>
+		<xs:attribute ref="xml:lang" default="en"/>
+	</xs:complexType>
+	<xs:complexType name="sc-article-categories-type">
+		<xs:sequence>
+			<xs:element name="subj-group" type="sc-subj-group-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="sc-article-id-type" mixed="true">
+		<xs:attribute name="pub-id-type">
+			<xs:simpleType>
+				<xs:restriction base="xs:token">
+					<xs:enumeration value="arxiv"/>
+					<xs:enumeration value="doi"/>
+					<xs:enumeration value="publisher-id"/>
+					<xs:enumeration value="other"/>
+					<xs:enumeration value="pmid"/>
+					<xs:enumeration value="aid"/>
+				</xs:restriction>
+			</xs:simpleType>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="sc-article-meta-type">
+		<xs:sequence>
+			<xs:element name="article-id" type="sc-article-id-type" maxOccurs="unbounded"/>
+			<xs:element name="article-categories" type="sc-article-categories-type" minOccurs="0"/>
+			<xs:element name="title-group" type="sc-title-group-type"/>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="contrib-group" type="sc-contrib-group-type"/>
+				<xs:element name="aff" type="sc-aff-type"/>
+			</xs:choice>
+			<xs:element name="author-notes" type="sc-author-notes-type" minOccurs="0"/>
+			<xs:element name="pub-date" type="sc-pub-date-type" maxOccurs="unbounded"/>
+			<xs:element name="volume" type="sc-volume-type" minOccurs="0"/>
+			<xs:element name="issue" type="sc-issue-type" minOccurs="0"/>
+			<xs:element name="issue-id" type="j-issue-id-type" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="issue-title" type="j-issue-title-type" minOccurs="0"/>
+			<xs:choice minOccurs="0">
+				<xs:sequence>
+					<xs:element name="fpage" type="sc-fpage-type"/>
+					<xs:element name="lpage" type="sc-lpage-type" minOccurs="0"/>
+					<xs:element name="page-range" type="sc-page-range-type" minOccurs="0"/>
+				</xs:sequence>
+				<xs:element name="elocation-id" type="sc-elocation-id-type"/>
+			</xs:choice>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="product" type="sc-product-type"/>
+				<xs:element name="supplementary-material" type="sc-supplementary-material-type"
+					minOccurs="0">
+					<!-- We use full JATS defintion supplementary-material here because the tag is also used for featured figures, which create a sections record. -->
+				</xs:element>
+			</xs:choice>
+			<xs:element name="history" type="sc-history-type" minOccurs="0"/>
+			<xs:element name="permissions" type="sc-permissions-type" minOccurs="0"/>
+			<xs:element name="self-uri" type="sc-self-uri-type" minOccurs="0"/>
+			<xs:element name="related-article" type="sc-related-article-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="related-object" type="sc-related-object-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="abstract" type="sc-abstract-type" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="trans-abstract" type="sc-trans-abstract-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="kwd-group" type="sc-kwd-group-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="funding-group" type="sc-funding-group-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="conference" type="sc-conference-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="counts" type="sc-counts-type" minOccurs="0"/>
+			<xs:element name="custom-meta-group" type="sc-custom-meta-group-type" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="sc-body-type">
+		<xs:sequence>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="array" type="sc-array-type"/>
+				<xs:element name="boxed-text" type="sc-boxed-text-type"/>
+				<xs:element name="fig" type="sc-fig-type"/>
+				<xs:element name="fig-group" type="sc-fig-group-type"/>
+				<xs:element name="graphic" type="sc-graphic-type"/>
+				<xs:element name="media" type="sc-media-type"/>
+				<xs:element name="table-wrap" type="sc-table-wrap-type"/>
+				<xs:element name="table-wrap-group" type="sc-table-wrap-group-type"/>
+				<xs:element name="disp-formula" type="sc-disp-formula-type"/>
+				<xs:element name="p" type="sc-p-type"/>
+				<xs:element name="def-list" type="sc-def-list-type"/>
+				<xs:element name="list" type="sc-list-type"/>
+				<xs:element name="disp-quote" type="sc-disp-quote-type"/>
+				<xs:element name="speech" type="sc-speech-type"/>
+				<xs:element name="statement" type="sc-statement-type"/>
+				<xs:element name="verse-group" type="sc-verse-group-type"/>
+			</xs:choice>
+			<xs:element name="sec" type="sc-sec-type" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="sig-block" type="sc-sig-block-type" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="sc-conf-acronym-type" mixed="true"/>
+	<xs:complexType name="sc-conf-num-type" mixed="true"/>
+	<xs:complexType name="sc-conf-theme-type" mixed="true"/>
+	<xs:complexType name="sc-conference-type">
+		<xs:sequence>
+			<xs:element name="conf-date" type="sc-conf-date-type"/>
+			<xs:choice maxOccurs="unbounded">
+				<xs:element name="conf-name" type="sc-conf-name-type"/>
+				<xs:element name="conf-acronym" type="sc-conf-acronym-type"/>
+			</xs:choice>
+			<xs:element name="conf-num" type="sc-conf-num-type" minOccurs="0"/>
+			<xs:element name="conf-loc" type="sc-conf-loc-type" minOccurs="0"/>
+			<xs:element name="conf-sponsor" type="sc-conf-sponsor-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="conf-theme" type="sc-conf-theme-type" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="content-type"/>
+	</xs:complexType>
+	<xs:complexType name="sc-elocation-id-type" mixed="true"/>
+	<xs:complexType name="sc-front-type">
+		<xs:sequence>
+			<xs:element name="journal-meta" type="sc-journal-meta-type"/>
+			<xs:element name="article-meta" type="sc-article-meta-type"/>
+			<xs:element name="notes" type="sc-notes-type" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="sc-funding-group-type">
+		<xs:sequence>
+			<xs:element name="award-group" type="sc-award-group-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="sc-history-type">
+		<xs:sequence>
+			<xs:element name="date" type="sc-date-type" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="sc-issn-type" mixed="true">
+		<xs:attribute name="pub-type"/>
+	</xs:complexType>
+	<xs:complexType name="sc-journal-meta-type">
+		<xs:sequence>
+			<xs:element name="journal-id" type="j-journal-id-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="journal-title-group" type="j-journal-title-group-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element name="contrib-group" type="sc-contrib-group-type"/>
+				<xs:element name="aff" type="sc-aff-type"/>
+				<xs:element name="aff-alternatives" type="j-aff-alternatives-type"/>
+			</xs:choice>
+			<xs:element name="issn" type="sc-issn-type" maxOccurs="unbounded"/>
+			<xs:element name="issn-l" type="j-issn-l-type" minOccurs="0"/>
+			<xs:element name="isbn" type="sc-isbn-type" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="publisher" type="sc-publisher-type" minOccurs="0"/>
+			<xs:element name="notes" type="j-notes-type" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="self-uri" type="sc-self-uri-type" minOccurs="0" maxOccurs="unbounded"
+			/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="j-journal-subtitle-type" mixed="true">
+		<xs:attribute name="content-type"/>
+		<xs:attribute name="specific-use"/>
+		<xs:attribute ref="xml:lang"/>
+	</xs:complexType>
+	<xs:complexType name="j-journal-title-type" mixed="true">
+		<xs:attribute name="content-type"/>
+		<xs:attribute name="specific-use"/>
+		<xs:attribute ref="xml:lang"/>
+	</xs:complexType>
+	<xs:complexType name="j-journal-title-group-type">
+		<xs:sequence>
+			<xs:element name="journal-title" type="j-journal-title-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="journal-subtitle" type="j-journal-subtitle-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="trans-title-group" type="sc-trans-title-group-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+			<xs:element name="abbrev-journal-title" type="j-abbrev-journal-title-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="content-type"/>
+	</xs:complexType>
+	<xs:complexType name="sc-pub-date-type">
+		<xs:sequence>
+			<xs:choice minOccurs="0">
+				<xs:sequence>
+					<xs:element name="day" type="sc-day-type" minOccurs="0"/>
+					<xs:element name="month" type="sc-month-type" minOccurs="0"/>
+				</xs:sequence>
+				<xs:element name="season" type="sc-season-type"/>
+			</xs:choice>
+			<xs:element name="year" type="sc-year-type"/>
+		</xs:sequence>
+		<xs:attribute name="pub-type" use="required"/>
+		<xs:attribute name="iso-8601-date"/>
+	</xs:complexType>
+	<xs:complexType name="sc-trans-abstract-type">
+		<xs:sequence>
+			<xs:element name="label" type="sc-label-type-body" minOccurs="0"/>
+			<xs:element name="title" type="sc-title-type" minOccurs="0"/>
+			<xs:element name="p" type="sc-p-type" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="sec" type="sc-sec-type" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:ID"/>
+		<xs:attribute name="abstract-type"/>
+		<xs:attribute name="specific-use"/>
+		<xs:attribute ref="xml:lang"/>
+	</xs:complexType>
+	<xs:complexType name="sc-trans-subtitle-type" mixed="true">
+		<xs:choice minOccurs="0" maxOccurs="unbounded">
+			<xs:element name="email" type="j-email-type"/>
+			<xs:element name="ext-link" type="sc-ext-link-type"/>
+			<xs:element name="uri" type="j-uri-type"/>
+			<xs:element name="inline-supplementary-material"
+				type="sc-inline-supplementary-material-type"/>
+			<xs:element name="related-article" type="sc-related-article-type-body"/>
+			<xs:element name="related-object" type="sc-related-object-type-body"/>
+			<xs:element name="bold" type="sc-bold-type"/>
+			<xs:element name="italic" type="sc-italic-type"/>
+			<xs:element name="monospace" type="sc-monospace-type"/>
+			<xs:element name="overline" type="sc-overline-type"/>
+			<xs:element name="roman" type="sc-roman-type"/>
+			<xs:element name="sans-serif" type="sc-sans-serif-type"/>
+			<xs:element name="sc" type="sc-sc-type"/>
+			<xs:element name="strike" type="sc-strike-type"/>
+			<xs:element name="underline" type="sc-underline-type"/>
+			<xs:element name="alternatives" type="sc-alternatives-type"/>
+			<xs:element name="inline-graphic" type="j-inline-graphic-type"/>
+			<xs:element name="private-char" type="j-private-char-type"/>
+			<xs:element name="chem-struct" type="sc-chem-struct-type"/>
+			<xs:element name="inline-formula" type="sc-inline-formula-type"/>
+			<xs:element name="tex-math" type="j-tex-math-type"/>
+			<xs:element ref="mml:math"/>
+			<xs:element name="abbrev" type="j-abbrev-type"/>
+			<xs:element name="milestone-end" type="j-milestone-end-type"/>
+			<xs:element name="milestone-start" type="j-milestone-start-type"/>
+			<xs:element name="named-content" type="sc-named-content-type-body"/>
+			<xs:element name="styled-content" type="sc-styled-content-type"/>
+			<xs:element name="fn" type="sc-fn-type"/>
+			<xs:element name="target" type="sc-target-type"/>
+			<xs:element name="xref" type="sc-xref-type"/>
+			<xs:element name="sub" type="sc-sub-type"/>
+			<xs:element name="sup" type="sc-sup-type"/>
+			<xs:element name="break" type="j-break-type"/>
+		</xs:choice>
+		<xs:attribute name="specific-use"/>
+		<xs:attribute ref="xml:lang"/>
+	</xs:complexType>
+	<xs:complexType name="sc-title-group-type">
+		<xs:sequence>
+			<xs:element name="article-title" type="sc-article-title-type"/>
+			<xs:element name="subtitle" type="sc-subtitle-type" minOccurs="0"/>
+			<xs:element name="alt-title" type="sc-alt-title-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="sc-trans-title-group-type">
+		<xs:sequence>
+			<xs:element name="trans-title" type="sc-trans-title-type"/>
+			<xs:element name="trans-subtitle" type="sc-trans-subtitle-type" minOccurs="0"
+				maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:ID"/>
+		<xs:attribute name="content-type"/>
+		<xs:attribute name="specific-use"/>
+		<xs:attribute ref="xml:lang"/>
+	</xs:complexType>
+</xs:schema>

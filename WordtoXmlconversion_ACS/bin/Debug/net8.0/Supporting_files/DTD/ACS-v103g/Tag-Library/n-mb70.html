@@ -1,0 +1,121 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Section Metadata</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;sec-meta&gt;</h1>
+         <h1 class="elementname">Section Metadata</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Container element to hold metadata for sections. In some journals, sections <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a> of documents have their own authors, as though they were independent documents. This
+            element acts as a container for the metadata
+            for such special sections, for example, it can hold the author <a href="n-iy50.html"><span class="elementtag">&lt;contrib&gt;</span></a> information.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT sec-meta %sec-meta-model; &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-ab50.html"><span class="elementname">Contributor Group</span></a> <a href="n-ab50.html"><span class="elementtag">&lt;contrib-group&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-z3v0.html"><span class="elementname">Keyword Group</span></a> <a href="n-z3v0.html"><span class="elementtag">&lt;kwd-group&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-45t0.html"><span class="elementname">Product Information</span></a> <a href="n-45t0.html"><span class="elementtag">&lt;product&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-ufe0.html"><span class="elementname">Spotlight Teaser</span></a> <a href="n-ufe0.html"><span class="elementtag">&lt;spotlight-teaser&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-rmu0.html"><span class="elementname">Link to Expanded Web Version</span></a> <a href="n-rmu0.html"><span class="elementtag">&lt;expanded&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a> <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-eyt0.html"><span class="elementname">Related Document Information</span></a> <a href="n-eyt0.html"><span class="elementtag">&lt;related-document&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-piv0.html"><span class="elementname">Meta Section Graphic</span></a> <a href="n-piv0.html"><span class="elementtag">&lt;meta-sec-graphic&gt;</span></a>, zero or more</li>
+                  <li>
+                     		Either of:
+                     <ul class="bullist">
+                        <li>
+                           					<a href="n-szs0.html"><span class="elementname">Processing Alert</span></a> <a href="n-szs0.html"><span class="elementtag">&lt;processing-alert&gt;</span></a>, zero or more</li>
+                        <li>
+                           					<a href="n-akt0.html"><span class="elementname">Special Processing Requests</span></a> <a href="n-akt0.html"><span class="elementtag">&lt;processing-alerts&gt;</span></a>, zero or one</li>
+                     </ul>
+                  </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ep20.html"><span class="elementtag">&lt;app&gt;</span></a> <a href="n-ep20.html"><span class="elementname">Appendix</span></a>; <a href="n-dzc0.html"><span class="elementtag">&lt;boxed-text&gt;</span></a> <a href="n-dzc0.html"><span class="elementname">Boxed Text</span></a>; <a href="n-9440.html"><span class="elementtag">&lt;notes&gt;</span></a> <a href="n-9440.html"><span class="elementname">Notes</span></a>; <a href="n-jy70.html"><span class="elementtag">&lt;sec&gt;</span></a> <a href="n-jy70.html"><span class="elementname">Section</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/acschembio.5b00704&lt;/doi&gt;
+&lt;document-title&gt;Spotlights&lt;/document-title&gt;
+&lt;contrib-group&gt;
+&lt;contrib contrib-type="acs-staff" corresponding="yes" id="ath1"&gt; 
+&lt;name&gt;&lt;given-names&gt;Jitesh&lt;/given-names&gt;&lt;surname&gt;Soares&lt;/surname&gt;&lt;/name&gt;
+&lt;/contrib&gt;
+&lt;/contrib-group&gt;
+....
+&lt;/document-meta&gt;
+&lt;processing-meta msc-priority="2" msc-type="s"&gt;...&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1" space-saving="no" spotlight="nospot"&gt;
+&lt;head&gt;Biosynthesis of Opioids in Yeast Breaks New Ground&lt;/head&gt;
+<strong><span class="focus">&lt;sec-meta&gt;
+&lt;contrib-group&gt;
+&lt;contrib contrib-type="author" id="ath1a"&gt;&lt;name&gt;&lt;given-names&gt;Heidi
+A.&lt;/given-names&gt;&lt;surname&gt;Dahlmann&lt;/surname&gt;&lt;/name&gt;
+&lt;/contrib&gt;
+&lt;/contrib-group&gt;
+&lt;spotlight-teaser&gt;This August, researchers at Stanford University ...
+medications.&lt;/spotlight-teaser&gt;
+&lt;related-document href="cb8001107" id="cb8001107" 
+related-document-type="article"&gt;&lt;/related-document&gt;
+&lt;/sec-meta&gt;</span></strong>
+&lt;p&gt;This August... technology.&lt;/p&gt;
+...
+&lt;/sec&gt;
+...
+&lt;/body&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

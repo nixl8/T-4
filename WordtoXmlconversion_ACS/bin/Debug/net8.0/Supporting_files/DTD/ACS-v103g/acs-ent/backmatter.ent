@@ -1,0 +1,124 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Back Matter Elements                              -->
+<!--  VERSION:   1.02                                              -->
+<!--  DATE:      October 2006                                      -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Back Matter Elements v1.03 20100329//EN"
+     Delivered as file "backmatter.ent"                            -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Names elements that are not part of the main      -->
+<!--             textual flow of a work, but are considered to be  -->
+<!--             ancillary material.                               -->
+<!--                                                               -->
+<!-- CONTAINS:   1) List of the back matter elements in            -->
+<!--                alphabetical order                             -->
+<!--                 - Appendix <app>                              -->
+<!--                 - End Notes Group <end-notes-group>           -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+     =============================================================
+
+                                          (BTU) v1.02 (2006-10-31)
+5.  Added new PE "auto-numbering-atts" to <app> and 
+    <end-notes-group> to add attributes that control auromatic numbering
+4.  Updated version number, date, and formal public identifier 
+    for module
+
+                                                v1.01 (2006-08-01)
+3.  Added new attribute "auto-number" to <app> and <end-notes-group> 
+    elements
+2.  Changed content model for <app> to include %sec-opt-title-model; 
+    rather than %sec-model;
+1.  Updated version number, date, and formal public identifier 
+    for module
+                                                                   -->
+                                                                   
+
+<!-- ============================================================= -->
+<!--                    BACKMATTER ELEMENTS                        -->
+<!-- ============================================================= -->
+
+
+<!--ELEM   bio          Defined in %common.ent;                    -->
+<!--ELEM   ref-list     Defined in %references.ent;                -->
+<!--ELEM   sec          Defined in %section.ent;                   -->
+<!--ELEM   ack          Defined in %common.ent;                    -->
+
+
+<!-- ============================================================= -->
+<!--                    APPENDIX ELEMENTS                          -->
+<!-- ============================================================= -->
+
+
+<!--                    APPENDIX                                   -->
+<!ELEMENT  app          (%sec-opt-title-model;, 
+                         (%display-meta.class;)*)                    >
+<!--         auto-number
+                        Indicates whether a number should be 
+                        generated for material such as a Appendix
+                        <app>
+                        Values are:
+                          yes    - Generate a number.
+                          no     - Do not generate a number.
+             id         Unique identifier so the element may be
+                        referenced                                 -->
+
+<!ATTLIST  app
+             id         ID                                #REQUIRED 
+             %auto-numbering-atts;                                   >
+
+
+<!-- ============================================================= -->
+<!--                    FOOTNOTE GROUPING ELEMENTS                 -->
+<!-- ============================================================= -->
+
+
+<!--                    END NOTES GROUP                            -->
+<!--                    Footnotes in a journal document may be
+                        scattered throughout the text, at the places
+                        they occur, or collected in groups at the
+                        end of structural units.  This element is a
+                        wrapper tag for such groups of footnotes.  -->
+<!ELEMENT  end-notes-group     
+                        (title?, live-change*, (%fn.class;)+)        >
+<!--         auto-number
+                        Indicates whether a number should be 
+                        generated for material such as a Appendix
+                        <app>
+                        Values are:
+                          yes    - Generate a number.
+                          no     - Do not generate a number.       -->
+<!ATTLIST  end-notes-group
+             id         ID                                #IMPLIED 
+             %auto-numbering-atts;                                   >
+
+
+<!-- ================== End Back Matter Module =================== -->

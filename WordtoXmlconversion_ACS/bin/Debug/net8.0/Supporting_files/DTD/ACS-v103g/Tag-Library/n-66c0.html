@@ -1,0 +1,162 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Bibliographic X-Reference Group</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;bibref-group&gt;</h1>
+         <h1 class="elementname">Bibliographic X-Reference Group</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Container for a group of <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a> elements in the text of
+            a document, as well as for any words, characters, or punctuation associated with the
+            references, used when several references are cited together, such
+            as "8-12". </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">When more than one <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a> appears at the same
+            place in the text, they may be handled differently for the PDF and web displays. In
+            the PDF, only the
+            first and last numbers of a set of sequential references are displayed, with punctuation
+            between them. Similarly, in the PDF, <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a>s to
+            non-sequential references may be separated by punctuation. In web displays, links
+            to all of the
+            references cited may be shown, and the punctuation may be different or not displayed
+            at all. To make formatting <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a>s automatic, groups of <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a>s, including all punctuation used in PDF, should be
+            enclosed in a <span class="elementtag">&lt;bibref-group&gt;</span>. Any <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a>s that shouldn't show in the PDF should be identified with the
+            <a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> flag. </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">
+            Punctuation between bibref within <span class="elementname">Bibliographic X-Reference Group</span> is supplied in the XML content and is created as persistent generated text by system
+            tools. For groups of two consecutive or groups of more than two non-consecutive targets,
+            commas are generated between bibref elements. For groups of more than two consecutive
+            targets, endash is generated after the first bibref, intervening bibref have <a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> set to a value of "yes", and first and last bibref have <a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> left as default.</p>
+         <br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-c560.html"><span class="attrtag">added-from</span></a> <a href="n-c560.html"><span class="attrname">Added From</span></a></h5>
+         <h5 class="header"><a href="n-fzi0.html"><span class="attrtag">ref-style</span></a> <a href="n-fzi0.html"><span class="attrname">Reference Style</span></a></h5>
+         <h5 class="header"><a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> <a href="n-k9y0.html"><span class="attrname">Suppress in Print Flag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT bibref-group (#PCDATA | bibref)* &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Any combination of:
+               <ul class="bullist">
+                  <li>Text, numbers, or special characters</li>
+                  <li>
+                     <a href="n-jfc0.html"><span class="elementname">Reference Callout</span></a> <a href="n-jfc0.html"><span class="elementtag">&lt;bibref&gt;</span></a>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-b220.html"><span class="elementtag">&lt;ACS:tie-bar-start&gt;</span></a> <a href="n-b220.html"><span class="elementname">ACS Tie Bar Start</span></a>; <a href="n-q2c0.html"><span class="elementtag">&lt;article-title&gt;</span></a> <a href="n-q2c0.html"><span class="elementname">Article Title</span></a>; <a href="n-fqc0.html"><span class="elementtag">&lt;bold&gt;</span></a> <a href="n-fqc0.html"><span class="elementname">Bold</span></a>; <a href="n-ux30.html"><span class="elementtag">&lt;caution&gt;</span></a> <a href="n-ux30.html"><span class="elementname">Caution</span></a>; <a href="n-sr30.html"><span class="elementtag">&lt;chem-struct&gt;</span></a> <a href="n-sr30.html"><span class="elementname">Chemical Structure (Display)</span></a>; <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a> <a href="n-zz30.html"><span class="elementname">Citation</span></a>; <a href="n-qw50.html"><span class="elementtag">&lt;collab&gt;</span></a> <a href="n-qw50.html"><span class="elementname">Collaborative (Group) Author</span></a>; <a href="n-z280.html"><span class="elementtag">&lt;copyright-holder&gt;</span></a> <a href="n-z280.html"><span class="elementname">Copyright Holder(s)</span></a>; <a href="n-h380.html"><span class="elementtag">&lt;copyright-statement&gt;</span></a> <a href="n-h380.html"><span class="elementname">Copyright Statement</span></a>; <a href="n-ct80.html"><span class="elementtag">&lt;cover-desc&gt;</span></a> <a href="n-ct80.html"><span class="elementname">Cover Description</span></a>; <a href="n-xh80.html"><span class="elementtag">&lt;credits&gt;</span></a> <a href="n-xh80.html"><span class="elementname">Credits</span></a>; <a href="n-nua0.html"><span class="elementtag">&lt;def-head&gt;</span></a> <a href="n-nua0.html"><span class="elementname">Definition List: Definition Head</span></a>; <a href="n-97a0.html"><span class="elementtag">&lt;dek&gt;</span></a> <a href="n-97a0.html"><span class="elementname">Dek</span></a>; <a href="n-dau0.html"><span class="elementtag">&lt;document-subtitle&gt;</span></a> <a href="n-dau0.html"><span class="elementname">Document Subtitle</span></a>; <a href="n-r4u0.html"><span class="elementtag">&lt;document-title&gt;</span></a> <a href="n-r4u0.html"><span class="elementname">Document Title</span></a>; <a href="n-4hu0.html"><span class="elementtag">&lt;entry&gt;</span></a> <a href="n-4hu0.html"><span class="elementname">Table Entry (OASIS Table Model)</span></a>; <a href="n-9pw0.html"><span class="elementtag">&lt;head&gt;</span></a> <a href="n-9pw0.html"><span class="elementname">Heading of a Section</span></a>; <a href="n-c2x0.html"><span class="elementtag">&lt;hot-news-description&gt;</span></a> <a href="n-c2x0.html"><span class="elementname">Hot News Description</span></a>; <a href="n-p6x0.html"><span class="elementtag">&lt;italic&gt;</span></a> <a href="n-p6x0.html"><span class="elementname">Italic (formatting override)</span></a>; <a href="n-49x0.html"><span class="elementtag">&lt;keep-together&gt;</span></a> <a href="n-49x0.html"><span class="elementname">Keep Together</span></a>; <a href="n-pgv0.html"><span class="elementtag">&lt;meta-value&gt;</span></a> <a href="n-pgv0.html"><span class="elementname">Metadata Data Value for Custom Metadata</span></a>; <a href="n-3bv0.html"><span class="elementtag">&lt;monospace&gt;</span></a> <a href="n-3bv0.html"><span class="elementname">Monospace Text (Typewriter Text)</span></a>; <a href="n-q340.html"><span class="elementtag">&lt;named-content&gt;</span></a> <a href="n-q340.html"><span class="elementname">Named Special (Subject) Content</span></a>; <a href="n-di40.html"><span class="elementtag">&lt;overline&gt;</span></a> <a href="n-di40.html"><span class="elementname">Overline</span></a>; <a href="n-yb40.html"><span class="elementtag">&lt;ownership-statement&gt;</span></a> <a href="n-yb40.html"><span class="elementname">Ownership Statement</span></a>; <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a> <a href="n-8z40.html"><span class="elementname">Paragraph</span></a>; <a href="n-uas0.html"><span class="elementtag">&lt;paper-of-week-blurb&gt;</span></a> <a href="n-uas0.html"><span class="elementname">Paper of the Week Blurb</span></a>; <a href="n-zgs0.html"><span class="elementtag">&lt;plain-language-summary&gt;</span></a> <a href="n-zgs0.html"><span class="elementname">Plain Language Summary</span></a>; <a href="n-sft0.html"><span class="elementtag">&lt;pull-quote&gt;</span></a> <a href="n-sft0.html"><span class="elementname">Pull Quote</span></a>; <a href="n-p9t0.html"><span class="elementtag">&lt;role&gt;</span></a> <a href="n-p9t0.html"><span class="elementname">Role or Function Title of Contributor</span></a>; <a href="n-mc70.html"><span class="elementtag">&lt;rss-description&gt;</span></a> <a href="n-mc70.html"><span class="elementname">RSS Description</span></a>; <a href="n-pe70.html"><span class="elementtag">&lt;sc&gt;</span></a> <a href="n-pe70.html"><span class="elementname">Small Caps</span></a>; <a href="n-wwe0.html"><span class="elementtag">&lt;speaker&gt;</span></a> <a href="n-wwe0.html"><span class="elementname">Speaker</span></a>; <a href="n-ufe0.html"><span class="elementtag">&lt;spotlight-teaser&gt;</span></a> <a href="n-ufe0.html"><span class="elementname">Spotlight Teaser</span></a>; <a href="n-tie0.html"><span class="elementtag">&lt;strike&gt;</span></a> <a href="n-tie0.html"><span class="elementname">Strike Through</span></a>; <a href="n-wqe0.html"><span class="elementtag">&lt;style&gt;</span></a> <a href="n-wqe0.html"><span class="elementname">ACS Style</span></a>; <a href="n-y2f0.html"><span class="elementtag">&lt;sub&gt;</span></a> <a href="n-y2f0.html"><span class="elementname">Subscript</span></a>; <a href="n-qaf0.html"><span class="elementtag">&lt;sup&gt;</span></a> <a href="n-qaf0.html"><span class="elementname">Superscript</span></a>; <a href="n-7sf0.html"><span class="elementtag">&lt;synopsis&gt;</span></a> <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>; <a href="n-2pf0.html"><span class="elementtag">&lt;term&gt;</span></a> <a href="n-2pf0.html"><span class="elementname">Definition List: Term</span></a>; <a href="n-vzf0.html"><span class="elementtag">&lt;term-head&gt;</span></a> <a href="n-vzf0.html"><span class="elementname">Definition List: Term Head</span></a>; <a href="n-cag0.html"><span class="elementtag">&lt;tie-bar-start&gt;</span></a> <a href="n-cag0.html"><span class="elementname">Tie-Bar Start</span></a>; <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a> <a href="n-74g0.html"><span class="elementname">Title</span></a>; <a href="n-hjg0.html"><span class="elementtag">&lt;underline&gt;</span></a> <a href="n-hjg0.html"><span class="elementname">Underline</span></a>; <a href="n-98n0.html"><span class="elementtag">&lt;web-abstract&gt;</span></a> <a href="n-98n0.html"><span class="elementname">Web Abstract</span></a>; <a href="n-84n0.html"><span class="elementtag">&lt;web-title&gt;</span></a> <a href="n-84n0.html"><span class="elementname">Web Title</span></a>; <a href="n-bin0.html"><span class="elementtag">&lt;x&gt;</span></a> <a href="n-bin0.html"><span class="elementname">X - Generated Text and Punctuation</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;...&lt;/metadata&gt;
+&lt;body&gt;
+&lt;sec id="sec1"&gt;&lt;label&gt;1&lt;/label&gt;&lt;head&gt;Introduction&lt;/head&gt;
+&lt;p&gt;Attesting to the spectacular growth in the field of structural biology, the total
+number...the first week of March 2005.&lt;bibref rid="ref1"&gt;&lt;/bibref&gt; While X-ray 
+crystallography is the driving force behind this growth, NMR spectroscopy...difficult
+to obtain good diffracting crystals.&lt;bibref rid="ref2"&gt;&lt;/bibref&gt; On the other hand, 
+advances in enzymatic synthesis of RNA and DNA now allow the preparation of large 
+quantities of uniformly labeled [&lt;sup&gt;13&lt;/sup&gt;C-, &lt;sup&gt;15&lt;/sup&gt;N-] samples,
+<strong><span class="focus">&lt;bibref-group&gt;&lt;bibref rid="ref3"&gt;&lt;/bibref&gt;&lt;bibref rid="ref4" 
+suppress-in-print="yes"&gt;&lt;/bibref&gt;&amp;mdash;&lt;bibref rid="ref5"&gt;&lt;/bibref&gt;&lt;/bibref-group&gt;</span></strong>
+opening the door to...&lt;/p&gt;
+    ...
+&lt;/body&gt;
+&lt;back&gt;
+&lt;ref-list&gt;
+&lt;ref id="ref1"&gt;
+&lt;citation citation-type="weblink"&gt;&lt;uri&gt;http://www.rcsb.org/pdb/holdings.html&lt;/uri&gt;
+(accessed March 8, 2005).
+&lt;/citation&gt;
+&lt;/ref&gt;
+
+&lt;ref id="ref2"&gt;
+&lt;acs-titles&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Ferre-D'Amare&lt;/surname&gt;&lt;initials&gt;A. R.&lt;/initials&gt;
+&lt;/acs-cite-author&gt;&lt;etal/&gt;&lt;source&gt;J. Mol. Biol.&lt;/source&gt;
+&lt;year&gt;1998&lt;/year&gt;&lt;volume&gt;279&lt;/volume&gt;&lt;fpage&gt;621&lt;/fpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+
+&lt;ref id="ref3"&gt;
+&lt;acs-titles&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Batey&lt;/surname&gt;&lt;initials&gt;R. T.&lt;/initials&gt;
+&lt;/acs-cite-author&gt;&lt;etal/&gt;&lt;source&gt;Methods Enzymol.&lt;/source&gt;&lt;year&gt;1995&lt;/year&gt;
+&lt;volume&gt;261&lt;/volume&gt;&lt;fpage&gt;300&lt;/fpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+
+&lt;ref id="ref4"&gt;
+&lt;acs-titles&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Zimmer&lt;/surname&gt;&lt;initials&gt;D. P.&lt;/initials&gt;
+&lt;/acs-cite-author&gt;&lt;etal/&gt;&lt;article-title&gt;Discovery...Type 2 
+Diabetes&lt;/article-title&gt; &lt;source&gt;Proc. Natl. Acad. Sci. U.S.A.&lt;/source&gt;
+&lt;year&gt;1995&lt;/year&gt;&lt;volume&gt;92&lt;/volume&gt;&lt;fpage&gt;3091&lt;/fpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+
+&lt;ref id="ref5"&gt;
+&lt;acs-titles&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Werner&lt;/surname&gt;&lt;initials&gt;M. H.&lt;/initials&gt;
+&lt;/acs-cite-author&gt;&lt;etal/&gt;&lt;source&gt;Methods Enzymol.&lt;/source&gt;&lt;year&gt;2001&lt;/year&gt;
+&lt;volume&gt;338&lt;/volume&gt;&lt;fpage&gt;283&lt;/fpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+
+&lt;ref id="ref6"&gt;
+&lt;acs-titles&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Varani&lt;/surname&gt;&lt;initials&gt;G.&lt;/initials&gt;
+&lt;/acs-cite-author&gt;&lt;etal/&gt;&lt;source&gt;Prog. Nucl. Magn. Reson. 
+Spectrosc.&lt;/source&gt;&lt;year&gt;1996&lt;/year&gt;&lt;volume&gt;29&lt;/volume&gt;&lt;fpage&gt;51&lt;/fpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+...    
+&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">link.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

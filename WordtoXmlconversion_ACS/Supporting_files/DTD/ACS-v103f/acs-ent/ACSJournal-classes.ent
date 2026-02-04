@@ -1,0 +1,137 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Journal DTD Customize Classes Module          -->
+<!--  VERSION:   1.01                                              -->
+<!--  DATE:      August 2006                                       -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Journal DTD Customize Classes Module v1.01 20060801//EN"
+Delivered as file "ACSJournal-classes.ent"                         -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    To declare the Parameter Entities (PEs) used to   -->
+<!--             over-ride the named element classes for the       -->
+<!--             ACS Journal DTD, which was developed from         -->
+<!--             the ACS XML DTD Suite.                            -->
+<!--                                                               -->
+<!--             Note: Since PEs must be declared before they      -->
+<!--             are used, this module must be called before the   -->
+<!--             content modules that declare elements, and before -->
+<!--             the default classes module.                       -->
+<!--                                                               -->
+<!-- CONTAINS:   1) PEs for changing the contents of the default   -->
+<!--                element classes                                -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+                                                v1.01 (2006-08-01)
+2.  Module name changed from "ACSjournal-classes.ent" 
+    to "ACSJournal-classes.ent"
+
+1.  Updated version number, date, and formal public identifier 
+    for module to "v1.01 20060801".
+                                                                   -->
+
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR CLASS OVER-RIDES    -->
+<!-- ============================================================= -->
+
+
+<!--                    PROCESSING ALERTS MODEL                  -->
+<!--                    Allow either processing-alert or
+						processing-alerts.                       -->
+<!ENTITY % processing-alerts.class  
+                        "((processing-alert*) | (processing-alerts?))" >
+
+<!ENTITY % processing-alerts.mix  
+                        " processing-alert | processing-alerts" >
+
+<!--                    EMPHASIS/RENDITION ELEMENTS                -->
+<!--                    Elements concerning with marking the location
+                        of typographical emphasis (highlighting)
+                        DTD Design Note: There are no emphasis
+                        elements for <fractur>, <openface> (black
+                        board), <script>, etc. because this DTD
+                        recommends the use of the STIX extensions
+                        to accomplish these.                       -->
+<!ENTITY % emphasis.class   
+                        "bold | italic | monospace | overline | 
+                         sc | strike | underline |
+                         keep-together | style | x"  >
+
+
+<!--                    DISPLAY ELEMENT METADATA ELEMENTS          -->
+<!--                    Miscellaneous stuff at the end of a display
+                        element such as a figure or a boxed text
+                        element such as a sidebar                  
+                        Remarks: Some of the display metadata, such
+                        as the keywords and chemical names, will 
+                        provide enhanced discovery (searching) but
+                        are not intended for display.              -->
+<!ENTITY % display-meta.class
+                        "chemical-name | db-link | expanded | 
+                         kwd-group | live-change | 
+                         object-permissions | %processing-alerts.mix; "  >
+                                                    
+
+
+<!--                    BASIC PERSONAL NAMES CLASS                       -->
+<!--                    The element components of a person's name,
+                        for the name of a contributor; overridden from 
+						 default-classes.ent to include new alternate-name
+						 element.-->
+<!ENTITY % person-name-basic.class
+                        "given-names | initials | middle-names |
+                         prefix | surname | suffix"             >
+
+
+<!--                    PERSONAL NAMES CLASS                       -->
+<!--                    The element components of a person's name,
+                        for the name of a contributor; overridden from 
+						 default-classes.ent to include new alternate-name
+						 element.-->
+<!ENTITY % person-name.class
+                        "%person-name-basic.class; | alt-person-name"    >
+
+
+<!-- ============================================================= -->
+<!--                    OVER-RIDE INLINE CLASSES                   -->
+<!-- ============================================================= -->
+
+
+
+<!-- ============================================================= -->
+<!--                    OVER-RIDE PARAGRAPH-LIKE ELEMENT CLASSES   -->
+<!-- ============================================================= -->
+              
+              
+<!-- ================== End ACS Journal DTD Classes Customiz. ==== -->

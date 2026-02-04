@@ -1,0 +1,1 @@
+<sb:first-page>62</sb:first-page><sb:last-page>68</sb:last-page></sb:pages></sb:host></sb:reference><ce:source-text id="se0010">McGeer, T.: Passive dynamic walking. Int. J. Robot. Res. 9(2), 62â€“68 (1990).</ce:source-text></ce:bib-referenc

@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+ "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title> Content Markup </title>
+<link rel="stylesheet" type="text/css" href="mathstylesheet.css">
+<link rel="stylesheet" type="text/css" href="stylesheet.css">
+<meta name="Generator" content="Author-it">
+<meta name="Keywords" content="Content Markup, Syntax Checker, Validate MathMLImportant Files">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<script language="javascript" type="text/javascript" src="dhtml_toc.js"></script>
+<base target="BODY">
+</head>
+
+<body text="#000000" link="#003399" alink="#003399" vlink="#330066"  onload="if (isTOCLoaded()) {expand('687');expand('7752');expand('194');highlight('698')}">
+<table border="0" width="90%">
+  <tr valign="top"><td>
+    <table class="relatedtopics aboveheading" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="689.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="7778.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('687');expand('7752');expand('194');highlight('698')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+<h4 class="heading4">Content Markup</h4>
+<p class="bodytext">While the MathFlow Editor currently saves equations as Presentation Markup (as shown in the previous section), it is possible to bring Content (or Mixed) Markup into Arbortext from another source (since the MathML DTD allows this). This markup would appear in the Document Map and would be rendered in the Edit window.</p>
+<p class="bodytext">This markup can be edited by the MathFlow Editor. However, once a change is made to the equation, the MathFlow Editor will save it as Presentation Markup and the original markup will be lost. If, for some reason, you need to preserve the original markup, do not edit the equation with MathFlow Editor.</p>
+<p class="bodytext">It is fairly easy to tell if a given equation would generate valid Content MathML. In order to check this, create your equation and click on the checkmark symbol on the top right of the MathFlow toolbar. This is the syntax checker. Clicking on this will tell you whether or not the equation is able to be converted into its syntactic representation (Content markup) or not. In the example noted above, the syntax checker would complain about the plus sign at the end of the equation.</p>
+<p class="bodytext"><img src="691.gif" alt="" height="25px" width="341px" vspace="3" hspace="3" align="bottom" border="1"></p>
+<p class="bodytext">Here are a few examples of equations that would not generate valid Content Markup and the errors that they return.<br></p>
+<table width="422" cellpadding="2" cellspacing="0" border="1" style="border-collapse:collapse; border:1px solid #010101">
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" width="173"><p class="bodytext">Infix operator seems to be missing its right operand.</p>
+</td>
+<td style = "border:1px solid #010101;" width="121"><p class="bodytext"><img src="692.gif" alt="" height="32px" width="89px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+<td style = "border:1px solid #010101;" width="128"><p class="bodytext">The final operator must have an element on both the right and the left-hand sides.</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" width="173"><p class="bodytext">Malformed expression</p>
+</td>
+<td style = "border:1px solid #010101;" width="121"><p class="bodytext"><img src="693.gif" alt="" height="42px" width="43px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+<td style = "border:1px solid #010101;" width="128"><p class="bodytext">A template has been left unfilled. In this example, nothing was entered under the square root sign.</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" width="173"><p class="bodytext">Unknown prefix operator</p>
+</td>
+<td style = "border:1px solid #010101;" width="121"><p class="bodytext"><img src="694.gif" alt="" height="26px" width="48px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+<td style = "border:1px solid #010101;" width="128"><p class="bodytext">An unknown symbol was used as an operator.</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" width="173"><p class="bodytext">Infix operator seems to be missing both its operands</p>
+</td>
+<td style = "border:1px solid #010101;" width="121"><p class="bodytext"><img src="695.gif" alt="" height="21px" width="32px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+<td style = "border:1px solid #010101;" width="128"><p class="bodytext">A plus sign was added, nothing else.</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" width="173"><p class="bodytext">Operator appears to be out of context</p>
+</td>
+<td style = "border:1px solid #010101;" width="121"><p class="bodytext"><img src="696.gif" alt="" height="30px" width="28px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+<td style = "border:1px solid #010101;" width="128"><p class="bodytext">A comparison operator with nothing else.</p>
+</td>
+</tr>
+<tr align="left" valign="top">
+<td style = "border:1px solid #010101;" width="173"><p class="bodytext">Left fence has no matching right one</p>
+</td>
+<td style = "border:1px solid #010101;" width="121"><p class="bodytext"><img src="697.gif" alt="" height="31px" width="32px" vspace="0" hspace="0" align="bottom" border="0"></p>
+</td>
+<td style = "border:1px solid #010101;" width="128"><p class="bodytext">A [, { or ( must be balanced by a closing fence.</p>
+</td>
+</tr>
+
+</table>
+<p class="bodytext"></p>
+<table class="relatedtopics belowtopictext" cellpadding="0" cellspacing="0" border="0">
+<tr valign="top">
+<td width= "18">
+<p class="bodytext"><a href="689.htm" target="_self"><img src="125.gif" alt="Previous Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "18">
+<p class="bodytext"><a href="7778.htm" target="_self"><img src="124.gif" alt="Next Topic" height="17" width="18" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="javascript:expand('687');expand('7752');expand('194');highlight('698')" onclick="loadTOC()" target="_self"><img src="122.gif" alt="Book Contents" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+<td width= "48">
+<p class="bodytext"><a href="indexpage.htm" target="TOC"><img src="123.gif" alt="Book Index" height="17" width="48" vspace="0" hspace="0" align="bottom" border="0"></a></p></td>
+</tr>
+</table>
+
+
+  </td></tr>
+  <tr valign="bottom"><td>
+   <!-- *Common-Footer -->
+    <hr>
+    <a href="http://www.dessci.com"><img src="dessci_logo.gif" alt="[Design Science Home]" border="0"></a>
+    <br><font size="-2" face="Verdana, Arial, Helvetica, sans-serif">Copyright &#169; 1996-2012 Design Science, Inc. All rights reserved.</font>
+  </td></tr>
+</table>
+
+</body>
+</html>

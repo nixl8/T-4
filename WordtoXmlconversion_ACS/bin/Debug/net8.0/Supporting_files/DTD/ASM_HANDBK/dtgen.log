@@ -1,0 +1,19 @@
+
+Warning: Could not locate DTD entity '%ARTICLE'
+   Public Identifier: '-//ASM//DTD ARTICLE.ENT 19960930 Ver 3.0//EN'
+   System Identifier: '(none)'
+   No entry was found for the above public identifier
+   in any of these files:
+      D:\Program Files\PTC\Arbortext Editor\application\com.arbortext.sma\doctypes\catalog
+      D:\Program Files\PTC\Arbortext Editor\application\com.arbortext.dita\doctypes\catalog
+      D:\Program Files\PTC\Arbortext Editor\adapters\com.arbortext.adapters.ibmdm\doctypes\catalog
+      D:\Program Files\PTC\Arbortext Editor\adapters\com.ptc.prowt.arbortext\doctypes\catalog
+      D:\Program Files\PTC\Arbortext Editor\doctypes\catalog
+      D:\Program Files\PTC\Arbortext Editor\doctypes\catalog
+
+Dtgen.exe Parser Error:
+While parsing file \\spiina1003z\XML_Production\ASM\ASM-Handbook\ASM\Documentations\asmdtd\article.dtd:
+The current document name must be declared as an element within the DTD.
+(The parser needs this declaration to know where the model begins.
+(err:10  line:51  pos:3172)
+Compile failed - rc=36

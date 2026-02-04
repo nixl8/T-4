@@ -1,0 +1,77 @@
+
+<!--
+     File isoamsa.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+<!ENTITY cularr           "AMP#x021B6;" ><!--/curvearrowleft A: left curved arrow  -->
+<!ENTITY curarr           "AMP#x021B7;" ><!--/curvearrowright A: rt curved arrow  -->
+<!ENTITY dArr             "AMP#x021D3;" ><!--/Downarrow A: down dbl arrow  -->
+<!ENTITY darr2            "AMP#x021CA;" ><!--/downdownarrows A: two down arrows  -->
+<!ENTITY dharl            "AMP#x021C3;" ><!--/downleftharpoon A: dn harpoon-left  -->
+<!ENTITY dharr            "AMP#x021C2;" ><!--/downrightharpoon A: down harpoon-rt  -->
+<!ENTITY dlarr            "AMP#x02199;" ><!--/swarrow A: downward l arrow  -->
+<!ENTITY drarr            "AMP#x02198;" ><!--/searrow A: downward rt arrow  -->
+<!ENTITY hArr             "AMP#x021D4;" ><!--/Leftrightarrow A: l&r dbl arrow  -->
+<!ENTITY harr             "AMP#x02194;" ><!--/leftrightarrow A: l&r arrow  -->
+<!ENTITY harrw            "AMP#x021AD;" ><!--/leftrightsquigarrow A: l&r arr-wavy  -->
+<!ENTITY lAarr            "AMP#x021DA;" ><!--/Lleftarrow A: left triple arrow  -->
+<!ENTITY Larr             "AMP#x0219E;" ><!--/twoheadleftarrow A: -->
+<!ENTITY larr2            "AMP#x021C7;" ><!--/leftleftarrows A: two left arrows  -->
+<!ENTITY larrhk           "AMP#x021A9;" ><!--/hookleftarrow A: left arrow-hooked  -->
+<!ENTITY larrlp           "AMP#x021AB;" ><!--/looparrowleft A: left arrow-looped  -->
+<!ENTITY larrtl           "AMP#x021A2;" ><!--/leftarrowtail A: left arrow-tailed  -->
+<!ENTITY lhard            "AMP#x021BD;" ><!--/leftharpoondown A: l harpoon-down  -->
+<!ENTITY lharu            "AMP#x021BC;" ><!--/leftharpoonup A: left harpoon-up  -->
+<!ENTITY lrarr2           "AMP#x021C6;" ><!--/leftrightarrows A: l arr over r arr  -->
+<!ENTITY lrhar2           "AMP#x021CB;" ><!--/leftrightharpoons A: l harp over r  -->
+<!ENTITY lsh              "AMP#x021B0;" ><!--/Lsh A: -->
+<!ENTITY map              "AMP#x021A6;" ><!--/mapsto A: -->
+<!ENTITY mumap            "AMP#x022B8;" ><!--/multimap A: -->
+<!ENTITY nearr            "AMP#x02197;" ><!--/nearrow A: NE pointing arrow  -->
+<!ENTITY nhArr            "AMP#x021CE;" ><!--/nLeftrightarrow A: not l&r dbl arr  -->
+<!ENTITY nharr            "AMP#x021AE;" ><!--/nleftrightarrow A: not l&r arrow  -->
+<!ENTITY nlArr            "AMP#x021CD;" ><!--/nLeftarrow A: not implied by  -->
+<!ENTITY nlarr            "AMP#x0219A;" ><!--/nleftarrow A: not left arrow  -->
+<!ENTITY nrArr            "AMP#x021CF;" ><!--/nRightarrow A: not implies  -->
+<!ENTITY nrarr            "AMP#x0219B;" ><!--/nrightarrow A: not right arrow  -->
+<!ENTITY nwarr            "AMP#x02196;" ><!--/nwarrow A: NW pointing arrow  -->
+<!ENTITY olarr            "AMP#x021BA;" ><!--/circlearrowleft A: l arr in circle  -->
+<!ENTITY orarr            "AMP#x021BB;" ><!--/circlearrowright A: r arr in circle  -->
+<!ENTITY rAarr            "AMP#x021DB;" ><!--/Rrightarrow A: right triple arrow  -->
+<!ENTITY Rarr             "AMP#x021A0;" ><!--/twoheadrightarrow A: -->
+<!ENTITY rarr2            "AMP#x021C9;" ><!--/rightrightarrows A: two rt arrows  -->
+<!ENTITY rarrhk           "AMP#x021AA;" ><!--/hookrightarrow A: rt arrow-hooked  -->
+<!ENTITY rarrlp           "AMP#x021AC;" ><!--/looparrowright A: rt arrow-looped  -->
+<!ENTITY rarrtl           "AMP#x021A3;" ><!--/rightarrowtail A: rt arrow-tailed  -->
+<!ENTITY rarrw            "AMP#x0219D;" ><!--/squigarrowright A: rt arrow-wavy  -->
+<!ENTITY rhard            "AMP#x021C1;" ><!--/rightharpoondown A: rt harpoon-down  -->
+<!ENTITY rharu            "AMP#x021C0;" ><!--/rightharpoonup A: rt harpoon-up  -->
+<!ENTITY rlarr2           "AMP#x021C4;" ><!--/rightleftarrows A: r arr over l arr  -->
+<!ENTITY rlhar2           "AMP#x021CC;" ><!--/rightleftharpoons A: r harp over l  -->
+<!ENTITY rsh              "AMP#x021B1;" ><!--/Rsh A: -->
+<!ENTITY uArr             "AMP#x021D1;" ><!--/Uparrow A: up dbl arrow  -->
+<!ENTITY uarr2            "AMP#x021C8;" ><!--/upuparrows A: two up arrows  -->
+<!ENTITY uharl            "AMP#x021BF;" ><!--/upleftharpoon A: up harpoon-left  -->
+<!ENTITY uharr            "AMP#x021BE;" ><!--/uprightharpoon A: up harp-r -->
+<!ENTITY vArr             "AMP#x021D5;" ><!--/Updownarrow A: up&down dbl arrow  -->
+<!ENTITY varr             "AMP#x02195;" ><!--/updownarrow A: up&down arrow  -->
+<!ENTITY xhArr            "AMP#x027FA;" ><!--/Longleftrightarrow A: long l&r dbl arr -->
+<!ENTITY xharr            "AMP#x027F7;" ><!--/longleftrightarrow A: long l&r arr  -->
+<!ENTITY xlArr            "AMP#x027F8;" ><!--/Longleftarrow A: long l dbl arrow  -->
+<!ENTITY xrArr            "AMP#x027F9;" ><!--/Longrightarrow A: long rt dbl arr  -->

@@ -1,0 +1,40 @@
+#
+# _findreplacehouse_editinit.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package findreplacehouse_editinit;
+
+source parseConfig
+source findreplacehouse_dlg
+source configToJS
+source findReplaceRules
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function init()
+{
+	
+	alias FindReplaceRule findreplacehouse_dlg::load_dialog()
+	#Add the Menu in Tools
+	mad .Tools. "House Style Find&Replace" -cmd {findreplacehouse_dlg::load_dialog();}
+	map Control+Shift+f findreplacehouse_dlg::load_dialog()
+    parseConfig::parseConfigMethod();
+	return 1;
+}
+
+init();

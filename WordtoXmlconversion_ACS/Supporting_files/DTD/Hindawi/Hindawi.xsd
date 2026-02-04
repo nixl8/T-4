@@ -1,0 +1,2155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink" elementFormDefault="qualified">
+	<xs:import namespace="http://www.w3.org/1998/Math/MathML" schemaLocation="ncbi-mathml3/mathml3.xsd"/>
+	<xs:import namespace="http://www.w3.org/1999/xlink" schemaLocation="xlink.xsd"/>
+	<!-- Last modified at 15/05/2024 -->	
+	<!-- Modified at 22/01/2024 -->
+	<!-- Modified at 13/12/2023 -->
+	<!-- modified at 25/04/2023 -->
+	<!-- Modified at 07/10/2021 -->
+	<!-- Modified at 21/06/2021 -->
+	<!-- modified at 9/07/2018 -->
+	<!-- XSD import of namespace  suppressed, whee -->
+	<xs:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
+	<xs:element name="contrib-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="contrib" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="contrib">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="contrib-id" minOccurs="0" maxOccurs="1"/>
+				<xs:choice>
+					<xs:element ref="collab"/>
+					<xs:element ref="name"/>
+				</xs:choice>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="aff"/>
+					<xs:element ref="author-comment"/>
+					<xs:element ref="email"/>
+					<xs:element ref="ext-link"/>
+					<xs:element ref="role"/>
+					<xs:element ref="xref"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="contrib-type" use="required"/>
+			<xs:attribute name="id" type="xs:ID" use="optional"/>
+			<xs:attribute name="corresp">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="no"/>
+						<xs:enumeration value="yes"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="deceased">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="no"/>
+						<xs:enumeration value="yes"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="equal-contrib">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="yes"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="copyright-holder"/>
+	<xs:element name="copyright-year"/>
+	<xs:element name="license">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="license-p" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+			<xs:attribute ref="xlink:type"/>
+			<xs:attribute ref="xlink:href" use="required"/>
+			<xs:attribute ref="xlink:role"/>
+			<xs:attribute ref="xlink:title"/>
+			<xs:attribute ref="xlink:show"/>
+			<xs:attribute ref="xlink:actuate"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="license-p">
+		<xs:complexType mixed="true">
+			<xs:sequence>
+				<xs:element name="sup" type="xs:byte" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="permissions">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="copyright-year" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="copyright-holder" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="license" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="article-title">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+				<xs:element ref="break"/>
+				<xs:element ref="inline-graphic"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="subtitle">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+				<xs:element ref="break"/>
+				<xs:element ref="inline-graphic"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>	
+	<xs:element name="aff">
+		<xs:complexType mixed="true">
+			<xs:choice maxOccurs="unbounded">
+				<xs:element ref="sup" minOccurs="0"/>
+				<xs:element ref="institution" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="addr-line" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="city" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="state" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="postal-code" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="country" minOccurs="1" maxOccurs="1"/>
+				<xs:element ref="ext-link" minOccurs="0"/>
+			</xs:choice>
+			<xs:attribute name="id" type="xs:ID" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="conf-date">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="conf-loc">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="conf-name">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="issn">
+		<xs:complexType mixed="true">
+			<xs:attribute name="pub-type"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="issue">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="journal-id">
+		<xs:complexType mixed="true">
+			<xs:attribute name="journal-id-type"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="role">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="volume">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="etal">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="publisher">
+		<xs:complexType>
+			<xs:sequence maxOccurs="unbounded">
+				<xs:element ref="publisher-name"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="publisher-name">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="publisher-loc">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="fpage">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="lpage">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+   <xs:element name="institution">
+      <xs:complexType mixed="true">
+         <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:group ref="institution-elements"/>
+         </xs:choice>
+         <xs:attribute name="content-type" use="optional" type="xs:string"/>
+      </xs:complexType>
+   </xs:element>	
+	<xs:element name="addr-line">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+   <xs:element name="city">
+      <xs:complexType mixed="true"/>   
+   </xs:element>	
+   <xs:element name="state">
+      <xs:complexType mixed="true"/>   
+   </xs:element>	   
+	<xs:element name="postal-code">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="country">
+		<xs:simpleType>
+			<xs:restriction base="xs:string">
+				<xs:enumeration value="Afghanistan"/>
+				<xs:enumeration value="Albania"/>
+				<xs:enumeration value="Algeria"/>
+				<xs:enumeration value="American Somoa"/>
+				<xs:enumeration value="Andorra"/>
+				<xs:enumeration value="Angola"/>
+				<xs:enumeration value="Anguilla"/>
+				<xs:enumeration value="Antigua and Barbuda"/>
+				<xs:enumeration value="Argentina"/>
+				<xs:enumeration value="Armenia"/>
+				<xs:enumeration value="Aruba"/>
+				<xs:enumeration value="Australia"/>
+				<xs:enumeration value="Austria"/>
+				<xs:enumeration value="Azerbaijan"/>
+				<xs:enumeration value="Bahamas"/>
+				<xs:enumeration value="Bahrain"/>
+				<xs:enumeration value="Bangladesh"/>
+				<xs:enumeration value="Barbados"/>
+				<xs:enumeration value="Belarus"/>
+				<xs:enumeration value="Belgium"/>
+				<xs:enumeration value="Belize"/>
+				<xs:enumeration value="Benin"/>
+				<xs:enumeration value="Bermuda"/>
+				<xs:enumeration value="Bhutan"/>
+				<xs:enumeration value="Bolivia"/>
+				<xs:enumeration value="Bosnia and Herzegovina"/>
+				<xs:enumeration value="Botswana"/>
+				<xs:enumeration value="Brazil"/>
+				<xs:enumeration value="Brunei Darussalam"/>
+				<xs:enumeration value="Bulgaria"/>
+				<xs:enumeration value="Burkina Faso"/>
+				<xs:enumeration value="Burundi"/>
+				<xs:enumeration value="Cambodia"/>
+				<xs:enumeration value="Cameroon"/>
+				<xs:enumeration value="Canada"/>
+				<xs:enumeration value="Cape Verde"/>
+				<xs:enumeration value="Cayman Islands"/>
+				<xs:enumeration value="Central African Republic"/>
+				<xs:enumeration value="Chad"/>
+				<xs:enumeration value="Chile"/>
+				<xs:enumeration value="China"/>
+				<xs:enumeration value="Colombia"/>
+				<xs:enumeration value="Comoros"/>
+				<xs:enumeration value="Congo"/>
+				<xs:enumeration value="Republic of Korea"/>
+				<xs:enumeration value="Democratic Republic of the Congo"/>
+				<xs:enumeration value="Cook Islands"/>
+				<xs:enumeration value="Costa Rica"/>
+				<xs:enumeration value="C&#xf4;te d&#x2019;Ivoire"/>
+				<xs:enumeration value="Croatia"/>
+				<xs:enumeration value="Cuba"/>
+				<xs:enumeration value="Cyprus"/>
+				<xs:enumeration value="Czech Republic"/>
+				<xs:enumeration value="Denmark"/>
+				<xs:enumeration value="Djibouti"/>
+				<xs:enumeration value="Dominica"/>
+				<xs:enumeration value="Dominican Republic"/>
+				<xs:enumeration value="East Timor"/>
+				<xs:enumeration value="Ecuador"/>
+				<xs:enumeration value="Egypt"/>
+				<xs:enumeration value="El Salvador"/>
+				<xs:enumeration value="Equatorial Guinea"/>
+				<xs:enumeration value="Eritrea"/>
+				<xs:enumeration value="Estonia"/>
+				<xs:enumeration value="Ethiopia"/>
+				<xs:enumeration value="Faroe Islands"/>
+				<xs:enumeration value="Fiji"/>
+				<xs:enumeration value="Finland"/>
+				<xs:enumeration value="France"/>
+				<xs:enumeration value="French Guiana"/>
+				<xs:enumeration value="French Polynesia"/>
+				<xs:enumeration value="Fujian"/>
+				<xs:enumeration value="Gabon"/>
+				<xs:enumeration value="Gambia"/>
+				<xs:enumeration value="Georgia"/>
+				<xs:enumeration value="Germany"/>
+				<xs:enumeration value="Ghana"/>
+				<xs:enumeration value="Gibraltar"/>
+				<xs:enumeration value="Greece"/>
+				<xs:enumeration value="Greenland"/>
+				<xs:enumeration value="Grenada"/>
+				<xs:enumeration value="Guadeloupe"/>
+				<xs:enumeration value="Guam"/>
+				<xs:enumeration value="Guatemala"/>
+				<xs:enumeration value="Guinea"/>
+				<xs:enumeration value="Guinea-Bissau"/>
+				<xs:enumeration value="Guyana"/>
+				<xs:enumeration value="Haiti"/>
+				<xs:enumeration value="Honduras"/>
+				<xs:enumeration value="Hong Kong"/>
+				<xs:enumeration value="Hungary"/>
+				<xs:enumeration value="Iceland"/>
+				<xs:enumeration value="India"/>
+				<xs:enumeration value="Indonesia"/>
+				<xs:enumeration value="Iran"/>
+				<xs:enumeration value="Iraq"/>
+				<xs:enumeration value="Ireland"/>
+				<xs:enumeration value="Isle Of Man"/>
+				<xs:enumeration value="Israel"/>
+				<xs:enumeration value="Italy"/>
+				<xs:enumeration value="Jamaica"/>
+				<xs:enumeration value="Japan"/>
+				<xs:enumeration value="Jordan"/>
+				<xs:enumeration value="Kazakhstan"/>
+				<xs:enumeration value="Kenya"/>
+				<xs:enumeration value="Kiribati"/>
+				<xs:enumeration value="Democratic People&#x2019;s Republic of Korea"/>
+				<xs:enumeration value="Kuwait"/>
+				<xs:enumeration value="Kyrgyzstan"/>
+				<xs:enumeration value="Lao PDR"/>
+				<xs:enumeration value="Latvia"/>
+				<xs:enumeration value="Lebanon"/>
+				<xs:enumeration value="Lesotho"/>
+				<xs:enumeration value="Liberia"/>
+				<xs:enumeration value="Libya"/>
+				<xs:enumeration value="Liechtenstein"/>
+				<xs:enumeration value="Lithuania"/>
+				<xs:enumeration value="Luxembourg"/>
+				<xs:enumeration value="Macau"/>
+				<xs:enumeration value="North Macedonia"/>
+				<xs:enumeration value="Madagascar"/>
+				<xs:enumeration value="Malawi"/>
+				<xs:enumeration value="Malaysia"/>
+				<xs:enumeration value="Maldives"/>
+				<xs:enumeration value="Mali"/>
+				<xs:enumeration value="Malta"/>
+				<xs:enumeration value="Marshall Islands"/>
+				<xs:enumeration value="Martinique"/>
+				<xs:enumeration value="Mauritania"/>
+				<xs:enumeration value="Mauritius"/>
+				<xs:enumeration value="Mexico"/>
+				<xs:enumeration value="Moldova"/>
+				<xs:enumeration value="Monaco"/>
+				<xs:enumeration value="Mongolia"/>
+				<xs:enumeration value="Montserrat"/>
+				<xs:enumeration value="Morocco"/>
+				<xs:enumeration value="Mozambique"/>
+				<xs:enumeration value="Myanmar"/>
+				<xs:enumeration value="Namibia"/>
+				<xs:enumeration value="Nauru"/>
+				<xs:enumeration value="Nepal"/>
+				<xs:enumeration value="Netherlands Antilles"/>
+				<xs:enumeration value="New Caledonia"/>
+				<xs:enumeration value="New Zealand"/>
+				<xs:enumeration value="Nicaragua"/>
+				<xs:enumeration value="Niger"/>
+				<xs:enumeration value="Nigeria"/>
+				<xs:enumeration value="Niue"/>
+				<xs:enumeration value="Norway"/>
+				<xs:enumeration value="Oman"/>
+				<xs:enumeration value="Pakistan"/>
+				<xs:enumeration value="State of Palestine"/>
+				<xs:enumeration value="Panama"/>
+				<xs:enumeration value="Papua New Guinea"/>
+				<xs:enumeration value="Paraguay"/>
+				<xs:enumeration value="Peru"/>
+				<xs:enumeration value="Philippines"/>
+				<xs:enumeration value="Pitcairn Island"/>
+				<xs:enumeration value="Poland"/>
+				<xs:enumeration value="Portugal"/>
+				<xs:enumeration value="Puerto Rico"/>
+				<xs:enumeration value="Qatar"/>
+				<xs:enumeration value="R&#xe9;union"/>
+				<xs:enumeration value="Romania"/>
+				<xs:enumeration value="Russia"/>
+				<xs:enumeration value="Rwanda"/>
+				<xs:enumeration value="Saint Barth&#xe9;lemy"/>
+				<xs:enumeration value="Saint Martin"/>
+				<xs:enumeration value="Saint Kitts and Nevis"/>
+				<xs:enumeration value="Saint Lucia"/>
+				<xs:enumeration value="Saint Vincent and the Grenadines"/>
+				<xs:enumeration value="San Marino"/>
+				<xs:enumeration value="Sao Tome and Principe"/>
+				<xs:enumeration value="Saudi Arabia"/>
+				<xs:enumeration value="Senegal"/>
+				<xs:enumeration value="Serbia"/>
+				<xs:enumeration value="Kosovo"/>
+				<xs:enumeration value="Montenegro"/>
+				<xs:enumeration value="Seychelles"/>
+				<xs:enumeration value="Sierra Leone"/>
+				<xs:enumeration value="Singapore"/>
+				<xs:enumeration value="Slovakia"/>
+				<xs:enumeration value="Slovenia"/>
+				<xs:enumeration value="Solomon Islands"/>
+				<xs:enumeration value="Somalia"/>
+				<xs:enumeration value="Somaliland"/>
+				<xs:enumeration value="South Africa"/>
+				<xs:enumeration value="South Sudan"/>
+				<xs:enumeration value="Spain"/>
+				<xs:enumeration value="Sri Lanka"/>
+				<xs:enumeration value="Saint Helena"/>
+				<xs:enumeration value="Saint Pierre and Miquelon"/>
+				<xs:enumeration value="Sudan"/>
+				<xs:enumeration value="Suriname"/>
+				<xs:enumeration value="Eswatini"/>
+				<xs:enumeration value="Sweden"/>
+				<xs:enumeration value="Switzerland"/>
+				<xs:enumeration value="Syria"/>
+				<xs:enumeration value="Taiwan"/>
+				<xs:enumeration value="Taiwan (Province of China)"/>
+				<xs:enumeration value="Taiwan (ROC)"/>
+				<xs:enumeration value="Tajikistan"/>
+				<xs:enumeration value="Tanzania"/>
+				<xs:enumeration value="Thailand"/>
+				<xs:enumeration value="Netherlands"/>
+				<xs:enumeration value="Togo"/>
+				<xs:enumeration value="Tonga"/>
+				<xs:enumeration value="Trinidad and Tobago"/>
+				<xs:enumeration value="Tunisia"/>
+				<xs:enumeration value="Turkmenistan"/>
+				<xs:enumeration value="Turks and Caicos Islands"/>
+				<xs:enumeration value="Tuvalu"/>
+				<xs:enumeration value="Uganda"/>
+				<xs:enumeration value="Ukraine"/>
+				<xs:enumeration value="UAE"/>
+				<xs:enumeration value="UK"/>
+				<xs:enumeration value="Uruguay"/>
+				<xs:enumeration value="USA"/>
+				<xs:enumeration value="Uzbekistan"/>
+				<xs:enumeration value="Vanuatu"/>
+				<xs:enumeration value="Vatican City"/>
+				<xs:enumeration value="Venezuela"/>
+				<xs:enumeration value="Vietnam"/>
+				<xs:enumeration value="British Virgin Islands"/>
+				<xs:enumeration value="Wallis and Futuna Islands"/>
+				<xs:enumeration value="Yemen"/>
+				<xs:enumeration value="Zambia"/>
+				<xs:enumeration value="Zimbabwe"/>
+				<xs:enumeration value="T&#x00FC;rkiye"/>
+				<xs:enumeration value="Turkey"/>
+				<xs:enumeration value="Taiwan (POC)"/>
+				<xs:enumeration value="Taiwan (ROC)"/>
+			</xs:restriction>
+		</xs:simpleType>
+	</xs:element>
+	<xs:element name="email">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="supplement">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="date">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice minOccurs="0">
+					<xs:sequence>
+						<xs:element ref="day" minOccurs="0"/>
+						<xs:element ref="month" minOccurs="0"/>
+					</xs:sequence>
+				</xs:choice>
+				<xs:element ref="year"/>
+			</xs:sequence>
+			<xs:attribute name="date-type" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="received"/>
+						<xs:enumeration value="rev-recd"/>
+						<xs:enumeration value="accepted"/>
+						<xs:enumeration value="pub"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="day">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="month">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="year">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="contrib-id">
+		<xs:complexType mixed="true">
+			<xs:attribute name="contrib-id-type"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="name">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice>
+					<xs:sequence>
+						<xs:element ref="surname"/>
+						<xs:element ref="given-names" minOccurs="0"/>
+					</xs:sequence>
+					<xs:element ref="given-names"/>
+				</xs:choice>
+				<xs:element ref="prefix" minOccurs="0"/>
+				<xs:element ref="suffix" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="string-name">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice>
+					<xs:sequence>
+						<xs:element ref="surname"/>
+						<xs:element ref="given-names" minOccurs="0"/>
+					</xs:sequence>
+					<xs:element ref="given-names"/>
+				</xs:choice>
+				<xs:element ref="prefix" minOccurs="0"/>
+				<xs:element ref="suffix" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="given-names">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="surname">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="prefix">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="suffix">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="ext-link">
+		<xs:complexType mixed="true">
+			<xs:attribute name="ext-link-type"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+			<xs:attribute ref="xlink:type"/>
+			<xs:attribute ref="xlink:href"/>
+			<xs:attribute ref="xlink:role"/>
+			<xs:attribute ref="xlink:title"/>
+			<xs:attribute ref="xlink:show"/>
+			<xs:attribute ref="xlink:actuate"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="def">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="p" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="label"/>
+	<xs:element name="title">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="sc"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ack">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="title" minOccurs="0"/>
+				<xs:element ref="p" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="notes">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="sec" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="p" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID"/>
+			<xs:attribute name="notes-type"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="article-meta">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="article-id" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="article-categories" minOccurs="0"/>
+				<xs:element ref="title-group"/>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="contrib-group"/>
+					<xs:element ref="aff"/>
+				</xs:choice>
+				<xs:element ref="author-notes" minOccurs="0"/>
+				<xs:element ref="pub-date" maxOccurs="unbounded"/>
+				<xs:element ref="volume" minOccurs="0"/>
+				<xs:element ref="history" minOccurs="0"/>
+				<xs:element ref="permissions" minOccurs="0"/>
+				<xs:element ref="abstract" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="kwd-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="funding-group" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="counts" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="article-id">
+		<xs:complexType mixed="true">
+			<xs:attribute name="pub-id-type">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="art-access-id"/>
+						<xs:enumeration value="arxiv"/>
+						<xs:enumeration value="coden"/>
+						<xs:enumeration value="doaj"/>
+						<xs:enumeration value="doi"/>
+						<xs:enumeration value="isbn"/>
+						<xs:enumeration value="manuscript"/>
+						<xs:enumeration value="medline"/>
+						<xs:enumeration value="other"/>
+						<xs:enumeration value="pii"/>
+						<xs:enumeration value="pmcid"/>
+						<xs:enumeration value="pmid"/>
+						<xs:enumeration value="publisher-id"/>
+						<xs:enumeration value="sici"/>
+						<xs:enumeration value="std-designation"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="article-categories">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="subj-group" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="subj-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="subject"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="subj-group-type"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="subject"/>
+	<xs:element name="author-notes">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="fn" maxOccurs="1"/>
+				</xs:choice>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="history">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="date" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="abstract">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="p" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="kwd-group">
+		<xs:complexType>
+			<xs:group ref="kwd-group-model"/>
+			<xs:attribute name="id" use="optional" type="xs:ID"/>
+			<xs:attribute name="kwd-group-type" use="optional" type="xs:string"/>
+			<xs:attribute name="specific-use" use="optional" type="xs:string"/>
+			<xs:attribute ref="xml:lang" use="optional"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pub-date">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice minOccurs="0">
+					<xs:sequence>
+						<xs:element ref="day" minOccurs="0"/>
+						<xs:element ref="month" minOccurs="0"/>
+					</xs:sequence>
+				</xs:choice>
+				<xs:element ref="year"/>
+			</xs:sequence>
+			<xs:attribute name="pub-type"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="counts">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="fig-count" minOccurs="0"/>
+				<xs:element ref="table-count" minOccurs="0"/>
+				<xs:element ref="ref-count" minOccurs="0"/>
+				<xs:element ref="page-count" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ref-count">
+		<xs:complexType>
+			<xs:attribute name="count" type="xs:NMTOKEN" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="page-count">
+		<xs:complexType>
+			<xs:attribute name="count" type="xs:NMTOKEN" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="title-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="article-title"/>
+				<xs:element ref="subtitle" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="author-comment">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element minOccurs="0" ref="title"/>
+				<xs:element maxOccurs="unbounded" ref="p"/>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID"/>
+			<xs:attribute name="content-type"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>	
+	<xs:element name="app-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="app"/>
+				</xs:choice>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="app">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:sequence>
+					<xs:choice>
+						<xs:element ref="title"/>
+					</xs:choice>
+					<xs:choice minOccurs="0" maxOccurs="unbounded">
+						<xs:element ref="statement"/>
+						<xs:element ref="fig"/>
+						<xs:element ref="fig-group"/>
+						<xs:element ref="table-wrap"/>
+						<xs:element ref="table-wrap-group"/>
+						<xs:element ref="list"/>
+						<xs:element ref="p"/>
+					</xs:choice>
+					<xs:element ref="sec" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:sequence>
+				<xs:element ref="permissions" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="glossary">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="title" minOccurs="0"/>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="def-list"/>
+				</xs:choice>
+				<xs:element ref="glossary" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="fig-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="1"/>
+				<xs:element ref="caption" minOccurs="0"/>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element name="fig">
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element ref="label" minOccurs="0" maxOccurs="1"/>
+								<xs:element ref="caption" minOccurs="0"/>
+								<xs:element ref="graphic" minOccurs="1" maxOccurs="1"/>
+							</xs:sequence>
+							<xs:attribute name="id" type="xs:ID" use="required"/>
+						</xs:complexType>
+					</xs:element>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="fig">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="1"/>
+				<xs:element ref="caption" minOccurs="0"/>
+				<xs:element ref="graphic" minOccurs="1" maxOccurs="1"/>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="caption">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="p" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="graphic">
+		<xs:complexType>
+			<xs:attribute ref="xlink:href" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="inline-graphic">
+		<xs:complexType>
+			<xs:attribute name="content-type" use="optional"/>
+			<xs:attribute ref="xlink:href" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="supplementary-material">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="1"/>
+				<xs:element ref="caption" minOccurs="1"/>
+			</xs:sequence>
+			<xs:attribute name="id" use="required"/>
+			<xs:attribute name="mimetype"/>
+			<xs:attribute ref="xlink:href"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="table-wrap-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="0"/>
+				<xs:element ref="caption" minOccurs="0"/>
+				<xs:element ref="table-wrap" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID" use="required"/>
+			<xs:attribute name="content-type" type="xs:string" use="optional"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="table-wrap">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="0"/>
+				<xs:element ref="caption" minOccurs="0"/>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="table"/>
+				</xs:choice>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="table-wrap-foot"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID"/>
+			<xs:attribute name="position" default="float">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="anchor"/>
+						<xs:enumeration value="background"/>
+						<xs:enumeration value="float"/>
+						<xs:enumeration value="margin"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="content-type" type="xs:string" use="optional"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="table-wrap-foot">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="fn"/>
+				</xs:choice>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="hr">
+		<xs:complexType/>
+	</xs:element>
+	<xs:element name="break">
+		<xs:complexType/>
+	</xs:element>
+	<xs:element name="bold">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="italic">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="monospace">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="specific-use"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="roman">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="specific-use"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="sans-serif">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="specific-use"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="sc">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="specific-use"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="sub">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="arrange">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="stack"/>
+						<xs:enumeration value="stagger"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="specific-use"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="sup">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="arrange">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="stack"/>
+						<xs:enumeration value="stagger"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="specific-use"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="underline">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="underline-style"/>
+			<xs:attribute name="specific-use"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="funding-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="award-group" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="award-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="funding-source" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="award-id" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="funding-source">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute ref="xlink:href"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="award-id">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="rid" type="xs:IDREFS"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="journal-meta">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="journal-id" maxOccurs="unbounded"/>
+				<xs:element ref="journal-title-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xs:element ref="issn" maxOccurs="unbounded"/>
+				<xs:element ref="publisher" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="journal-title-group">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="journal-title" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="journal-title">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="kwd">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:group ref="kwd-elements"/>
+			</xs:choice>
+			<xs:attribute name="content-type" use="optional" type="xs:string"/>
+			<xs:attribute name="id" use="optional" type="xs:ID"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="fn">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="p" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="fn-type">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="abbr"/>
+						<xs:enumeration value="com"/>
+						<xs:enumeration value="con"/>
+						<xs:enumeration value="conflict"/>
+						<xs:enumeration value="corresp"/>
+						<xs:enumeration value="current-aff"/>
+						<xs:enumeration value="deceased"/>
+						<xs:enumeration value="edited-by"/>
+						<xs:enumeration value="equal"/>
+						<xs:enumeration value="financial-disclosure"/>
+						<xs:enumeration value="on-leave"/>
+						<xs:enumeration value="participating-researchers"/>
+						<xs:enumeration value="presented-at"/>
+						<xs:enumeration value="presented-by"/>
+						<xs:enumeration value="present-address"/>
+						<xs:enumeration value="previously-at"/>
+						<xs:enumeration value="study-group-members"/>
+						<xs:enumeration value="supplementary-material"/>
+						<xs:enumeration value="supported-by"/>
+						<xs:enumeration value="other"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="id" use="optional" type="xs:ID"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="xref">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="alt"/>
+			<xs:attribute name="ref-type">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="aff"/>
+						<xs:enumeration value="app"/>
+						<xs:enumeration value="author-notes"/>
+						<xs:enumeration value="bibr"/>
+						<xs:enumeration value="boxed-text"/>
+						<xs:enumeration value="chem"/>
+						<xs:enumeration value="contrib"/>
+						<xs:enumeration value="corresp"/>
+						<xs:enumeration value="disp-formula"/>
+						<xs:enumeration value="fig"/>
+						<xs:enumeration value="fn"/>
+						<xs:enumeration value="kwd"/>
+						<xs:enumeration value="list"/>
+						<xs:enumeration value="plate"/>
+						<xs:enumeration value="scheme"/>
+						<xs:enumeration value="sec"/>
+						<xs:enumeration value="statement"/>
+						<xs:enumeration value="supplementary-material"/>
+						<xs:enumeration value="table"/>
+						<xs:enumeration value="table-fn"/>
+						<xs:enumeration value="other"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="rid" type="xs:IDREFS" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="def-list">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="def-item" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="def-item">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="term"/>
+				<xs:element ref="def" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="term">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="rid" type="xs:IDREFS"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="list">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="title" minOccurs="0"/>
+				<xs:element ref="list-item" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="list-type"/>
+			<xs:attribute name="prefix-word"/>
+			<xs:attribute name="list-content"/>
+			<xs:attribute name="continued-from" type="xs:IDREF"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="list-item">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="0"/>
+				<xs:choice maxOccurs="1">
+					<xs:element ref="p"/>
+				</xs:choice>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="inline-formula">
+		<xs:complexType mixed="false">
+			<xs:choice minOccurs="0" maxOccurs="1">
+				<xs:element ref="mml:math"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="disp-formula">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="mml:math"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="element-citation">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="person-group"/>
+				</xs:choice>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="article-title"/>
+				</xs:choice>
+				<xs:element ref="source" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="year" minOccurs="0" maxOccurs="1"/>
+				<xs:choice>
+					<xs:sequence>
+						<xs:element ref="month" minOccurs="0" maxOccurs="1"/>
+						<xs:element ref="day" minOccurs="0" maxOccurs="1"/>
+					</xs:sequence>
+				</xs:choice>
+				<xs:element ref="volume" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="edition" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="conf-name" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="conf-date" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="conf-loc" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="issue" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="supplement" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="publisher-loc" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="publisher-name" minOccurs="0" maxOccurs="1"/>
+				<xs:sequence>
+					<xs:element ref="fpage" minOccurs="0" maxOccurs="1"/>
+					<xs:element ref="lpage" minOccurs="0" maxOccurs="1"/>
+				</xs:sequence>
+				<xs:element ref="series" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="comment" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="pub-id" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="publication-type" use="required">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="journal"/>
+						<xs:enumeration value="book"/>
+						<xs:enumeration value="confproc"/>
+						<xs:enumeration value="thesis"/>
+						<xs:enumeration value="gov"/>
+						<xs:enumeration value="other"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="mixed-citation">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="article-title"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="label"/>
+				<xs:element ref="volume"/>
+				<xs:element ref="issue"/>
+				<xs:element ref="collab"/>
+				<xs:element ref="source"/>
+				<xs:element ref="comment"/>
+				<xs:element ref="conf-date"/>
+				<xs:element ref="conf-loc"/>
+				<xs:element ref="conf-name"/>
+				<xs:element ref="date"/>
+				<xs:element ref="day"/>
+				<xs:element ref="edition"/>
+				<xs:element ref="email"/>
+				<xs:element ref="etal"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="fpage"/>
+				<xs:element ref="lpage"/>
+				<xs:element ref="month"/>
+				<xs:element ref="name"/>
+				<xs:element ref="string-name"/>
+				<xs:element ref="person-group"/>
+				<xs:element ref="pub-id"/>
+				<xs:element ref="publisher-loc"/>
+				<xs:element ref="publisher-name"/>
+				<xs:element ref="role"/>
+				<xs:element ref="year"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="id" type="xs:ID"/>
+			<xs:attribute name="publication-type"/>
+			<xs:attribute name="publisher-type"/>
+			<xs:attribute name="publication-format"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+			<xs:attribute ref="xlink:type"/>
+			<xs:attribute ref="xlink:href"/>
+			<xs:attribute ref="xlink:role"/>
+			<xs:attribute ref="xlink:title"/>
+			<xs:attribute ref="xlink:show"/>
+			<xs:attribute ref="xlink:actuate"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="p">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="email"/>
+				<xs:element ref="ext-link"/>
+				<xs:element ref="graphic"/>
+				<xs:element name="table-wrap">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element ref="label" minOccurs="0"/>
+							<xs:element ref="caption" minOccurs="0"/>
+							<xs:choice minOccurs="0" maxOccurs="unbounded">
+								<xs:element ref="table"/>
+							</xs:choice>
+							<xs:choice minOccurs="0" maxOccurs="unbounded">
+								<xs:element ref="table-wrap-foot"/>
+							</xs:choice>
+						</xs:sequence>
+						<xs:attribute name="id" type="xs:ID"/>
+						<xs:attribute name="position" use="required">
+							<xs:simpleType>
+								<xs:restriction base="xs:token">
+									<xs:enumeration value="float"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:attribute>
+					</xs:complexType>
+				</xs:element>
+				<xs:element ref="disp-formula"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="funding-source"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="def-list"/>
+				<xs:element ref="list"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="named-content"/>
+				<xs:element ref="disp-quote"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="id" type="xs:ID"/>
+			<xs:attribute name="content-type"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="disp-quote">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="0"/>
+				<xs:element ref="title" minOccurs="0"/>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="fig"/>
+					<xs:element ref="fig-group"/>
+					<xs:element ref="graphic"/>
+					<xs:element ref="table-wrap"/>
+					<xs:element ref="table-wrap-group"/>
+					<xs:element ref="disp-formula"/>
+					<xs:element ref="def-list"/>
+					<xs:element ref="list"/>
+					<xs:element ref="p"/>
+					<xs:element ref="disp-quote"/>
+					<xs:element ref="statement"/>
+				</xs:choice>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="permissions"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="content-type"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="statement">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="0"/>
+				<xs:element ref="title" minOccurs="0"/>
+				<xs:element ref="p" maxOccurs="unbounded"/>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="permissions"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID" use="required"/>
+			<xs:attribute name="content-type"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="named-content">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="inline-formula"/>
+			</xs:choice>
+			<xs:attribute name="content-type" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ref-list">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="ref" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ref">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="label" minOccurs="0"/>
+				<xs:choice maxOccurs="unbounded">
+					<xs:element ref="element-citation"/>
+					<xs:element ref="mixed-citation"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID" use="required"/>
+			<xs:attribute name="content-type" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="comment">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="ext-link"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="edition">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="person-group">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="1" maxOccurs="unbounded">
+				<xs:element ref="name"/>
+				<xs:element ref="etal"/>
+				<xs:element ref="role"/>
+			</xs:choice>
+			<xs:attribute name="person-group-type">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="allauthors"/>
+						<xs:enumeration value="assignee"/>
+						<xs:enumeration value="author"/>
+						<xs:enumeration value="compiler"/>
+						<xs:enumeration value="director"/>
+						<xs:enumeration value="editor"/>
+						<xs:enumeration value="guest-editor"/>
+						<xs:enumeration value="inventor"/>
+						<xs:enumeration value="translator"/>
+						<xs:enumeration value="transed"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="pub-id">
+		<xs:complexType mixed="true">
+			<xs:attribute name="pub-id-type">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="art-access-id"/>
+						<xs:enumeration value="arxiv"/>
+						<xs:enumeration value="coden"/>
+						<xs:enumeration value="doaj"/>
+						<xs:enumeration value="doi"/>
+						<xs:enumeration value="isbn"/>
+						<xs:enumeration value="manuscript"/>
+						<xs:enumeration value="medline"/>
+						<xs:enumeration value="other"/>
+						<xs:enumeration value="pii"/>
+						<xs:enumeration value="pmcid"/>
+						<xs:enumeration value="pmid"/>
+						<xs:enumeration value="publisher-id"/>
+						<xs:enumeration value="sici"/>
+						<xs:enumeration value="std-designation"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="series">
+		<xs:complexType mixed="true"/>
+	</xs:element>
+	<xs:element name="source">
+		<xs:complexType mixed="false">
+			<xs:sequence minOccurs="1" maxOccurs="1">
+				<xs:element ref="italic"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="sec">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice>
+					<xs:element ref="title"/>
+				</xs:choice>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="fig"/>
+					<xs:element ref="fig-group"/>
+					<xs:element ref="graphic"/>
+					<xs:element ref="supplementary-material"/>
+					<xs:element ref="table-wrap"/>
+					<xs:element ref="table-wrap-group"/>
+					<xs:element ref="disp-formula"/>
+					<xs:element ref="def-list"/>
+					<xs:element ref="list"/>
+					<xs:element ref="statement"/>
+					<xs:element ref="p"/>
+				</xs:choice>
+				<xs:element name="sec" type="secdepth1" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="id" type="xs:ID"/>
+			<xs:attribute name="sec-type"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="secdepth1">
+		<xs:sequence>
+			<xs:choice>
+				<xs:element ref="title"/>
+			</xs:choice>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="fig"/>
+				<xs:element ref="fig-group"/>
+				<xs:element ref="graphic"/>
+				<xs:element ref="table-wrap"/>
+				<xs:element ref="table-wrap-group"/>
+				<xs:element ref="disp-formula"/>
+				<xs:element ref="def-list"/>
+				<xs:element ref="list"/>
+				<xs:element ref="statement"/>
+				<xs:element ref="p"/>
+			</xs:choice>
+			<xs:element name="sec" type="secdepth2" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:ID"/>
+		<xs:attribute name="sec-type"/>
+	</xs:complexType>
+	<xs:complexType name="secdepth2">
+		<xs:sequence>
+			<xs:choice>
+				<xs:element ref="title"/>
+			</xs:choice>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="fig"/>
+				<xs:element ref="fig-group"/>
+				<xs:element ref="graphic"/>
+				<xs:element ref="table-wrap"/>
+				<xs:element ref="table-wrap-group"/>
+				<xs:element ref="disp-formula"/>
+				<xs:element ref="def-list"/>
+				<xs:element ref="list"/>
+				<xs:element ref="statement"/>
+				<xs:element ref="p"/>
+			</xs:choice>
+			<xs:element name="sec" type="secdepth3" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:ID"/>
+		<xs:attribute name="sec-type"/>
+	</xs:complexType>
+	<xs:complexType name="secdepth3">
+		<xs:sequence>
+			<xs:choice>
+				<xs:element ref="title"/>
+			</xs:choice>
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="fig"/>
+				<xs:element ref="fig-group"/>
+				<xs:element ref="graphic"/>
+				<xs:element ref="table-wrap"/>
+				<xs:element ref="table-wrap-group"/>
+				<xs:element ref="disp-formula"/>
+				<xs:element ref="def-list"/>
+				<xs:element ref="list"/>
+				<xs:element ref="statement"/>
+				<xs:element ref="p"/>
+			</xs:choice>
+			<xs:element name="sec" type="secdepth4" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:ID"/>
+		<xs:attribute name="sec-type"/>
+	</xs:complexType>
+	<xs:complexType name="secdepth4"/>
+	<xs:element name="table">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice>
+					<xs:sequence>
+						<xs:element ref="thead" minOccurs="0"/>
+						<xs:element ref="tbody" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:choice>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="thead">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="tr" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="tbody">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="tr" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="tr">
+		<xs:complexType>
+			<xs:choice maxOccurs="unbounded">
+				<xs:element ref="th"/>
+				<xs:element ref="td"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="th">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="hr"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="break"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="def-list"/>
+				<xs:element ref="list"/>
+				<xs:element ref="mml:math"/>
+				<xs:element ref="graphic"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+				<xs:element ref="ext-link"/>
+			</xs:choice>
+			<xs:attribute name="content-type"/>
+			<xs:attribute name="style"/>
+			<xs:attribute name="abbr"/>
+			<xs:attribute name="axis"/>
+			<xs:attribute name="headers" type="xs:IDREFS"/>
+			<xs:attribute name="scope">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="row"/>
+						<xs:enumeration value="col"/>
+						<xs:enumeration value="rowgroup"/>
+						<xs:enumeration value="colgroup"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="rowspan" default="1"/>
+			<xs:attribute name="colspan" default="1"/>
+			<xs:attribute name="align">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="left"/>
+						<xs:enumeration value="center"/>
+						<xs:enumeration value="right"/>
+						<xs:enumeration value="justify"/>
+						<xs:enumeration value="char"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="char"/>
+			<xs:attribute name="charoff"/>
+			<xs:attribute name="valign">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="top"/>
+						<xs:enumeration value="middle"/>
+						<xs:enumeration value="bottom"/>
+						<xs:enumeration value="baseline"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="td">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:element ref="ext-link"/>
+				<xs:element ref="hr"/>
+				<xs:element ref="break"/>
+				<xs:element ref="underline"/>
+				<xs:element ref="bold"/>
+				<xs:element ref="italic"/>
+				<xs:element ref="monospace"/>
+				<xs:element ref="roman"/>
+				<xs:element ref="sans-serif"/>
+				<xs:element ref="sc"/>
+				<xs:element ref="inline-formula"/>
+				<xs:element ref="def-list"/>
+				<xs:element ref="inline-graphic"/>
+				<xs:element ref="fn"/>
+				<xs:element ref="xref"/>
+				<xs:element ref="sub"/>
+				<xs:element ref="sup"/>
+			</xs:choice>
+			<xs:attribute name="content-type"/>
+			<xs:attribute name="style"/>
+			<xs:attribute name="abbr"/>
+			<xs:attribute name="axis"/>
+			<xs:attribute name="headers" type="xs:IDREFS"/>
+			<xs:attribute name="scope">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="row"/>
+						<xs:enumeration value="col"/>
+						<xs:enumeration value="rowgroup"/>
+						<xs:enumeration value="colgroup"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="rowspan" default="1"/>
+			<xs:attribute name="colspan" default="1"/>
+			<xs:attribute name="align">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="left"/>
+						<xs:enumeration value="center"/>
+						<xs:enumeration value="right"/>
+						<xs:enumeration value="justify"/>
+						<xs:enumeration value="char"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="char"/>
+			<xs:attribute name="charoff"/>
+			<xs:attribute name="valign">
+				<xs:simpleType>
+					<xs:restriction base="xs:token">
+						<xs:enumeration value="top"/>
+						<xs:enumeration value="middle"/>
+						<xs:enumeration value="bottom"/>
+						<xs:enumeration value="baseline"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="article">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="front"/>
+				<xs:element ref="body" minOccurs="0"/>
+				<xs:element ref="back" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="dtd-version" default="1.1">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="1.1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:attribute>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang" default="en"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="front">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="journal-meta"/>
+				<xs:element ref="article-meta"/>
+				<xs:element ref="notes" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="collab">
+		<xs:complexType mixed="true">
+			<xs:sequence>
+				<xs:element ref="named-content"/>
+				<xs:element ref="contrib-group" minOccurs="0"/>
+			</xs:sequence>
+			<xs:attribute name="collab-type"/>
+			<xs:attribute name="id" type="xs:ID"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+			<xs:attribute ref="xlink:type"/>
+			<xs:attribute ref="xlink:href"/>
+			<xs:attribute ref="xlink:role"/>
+			<xs:attribute ref="xlink:title"/>
+			<xs:attribute ref="xlink:show"/>
+			<xs:attribute ref="xlink:actuate"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="body">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="fig"/>
+					<xs:element ref="fig-group"/>
+					<xs:element ref="graphic"/>
+					<xs:element ref="table-wrap"/>
+					<xs:element ref="table-wrap-group"/>
+					<xs:element ref="disp-formula"/>
+					<!--<xs:element ref="def-list"/>-->
+					<xs:element ref="list"/>
+					<xs:element ref="p"/>
+				</xs:choice>
+				<xs:element ref="sec" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="back">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element ref="ack"/>
+					<xs:element ref="app-group"/>
+					<xs:element ref="glossary"/>
+					<xs:element ref="ref-list"/>
+					<xs:element ref="notes"/>
+					<xs:element ref="sec"/>
+				</xs:choice>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="sub-article">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:choice>
+					<xs:element ref="front"/>
+				</xs:choice>
+				<xs:element ref="body" minOccurs="0"/>
+				<xs:element ref="back" minOccurs="0"/>
+				<xs:choice>
+					<xs:element ref="sub-article" minOccurs="0" maxOccurs="unbounded"/>
+				</xs:choice>
+			</xs:sequence>
+			<xs:attribute name="article-type"/>
+			<xs:attribute name="id" type="xs:ID" use="required"/>
+			<xs:attribute name="specific-use"/>
+			<xs:attribute ref="xml:lang"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="fig-count">
+		<xs:complexType>
+			<xs:attribute name="count" type="xs:NMTOKEN" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="table-count">
+		<xs:complexType>
+			<xs:attribute name="count" type="xs:NMTOKEN" use="required"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:group name="kwd-elements">
+		<xs:choice>
+			<xs:group ref="emphasis.class"/>
+			<xs:group ref="phrase-content.class"/>
+			<xs:group ref="subsup.class"/>
+		</xs:choice>
+	</xs:group>	
+	<xs:group name="kwd-group-model">
+		<xs:sequence>
+			<xs:element ref="label" minOccurs="0"/>
+			<xs:element ref="title" minOccurs="0"/>
+			<xs:choice maxOccurs="unbounded">
+				<xs:group ref="kwd.class"/>
+			</xs:choice>
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="kwd.class">
+		<xs:choice>
+			<xs:element ref="kwd"/>
+			<xs:element ref="compound-kwd"/>
+			<xs:element ref="nested-kwd"/>
+		</xs:choice>
+	</xs:group>	
+	<xs:element name="compound-kwd">
+		<xs:complexType>
+			<xs:group ref="compound-kwd-model"/>
+			<xs:attribute name="content-type" use="optional" type="xs:string"/>
+			<xs:attribute name="id" use="optional" type="xs:ID"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:group name="compound-kwd-model">
+		<xs:choice>
+			<xs:element ref="compound-kwd-part" maxOccurs="unbounded"/>
+		</xs:choice>
+	</xs:group>	
+	<xs:element name="compound-kwd-part">
+		<xs:complexType mixed="true">
+			<xs:choice minOccurs="0" maxOccurs="unbounded">
+				<xs:group ref="compound-kwd-part-elements"/>
+			</xs:choice>
+			<xs:attribute name="content-type" use="optional" type="xs:string"/>
+			<xs:attribute name="id" use="optional" type="xs:ID"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="nested-kwd">
+		<xs:complexType>
+			<xs:group ref="nested-kwd-model"/>
+			<xs:attribute name="content-type" use="optional" type="xs:string"/>
+			<xs:attribute name="id" use="optional" type="xs:ID"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:group name="nested-kwd-model">
+		<xs:sequence>
+			<xs:choice maxOccurs="unbounded">
+				<xs:group ref="nested-kwd.class"/>
+			</xs:choice>
+			<xs:element ref="nested-kwd" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="nested-kwd.class">
+		<xs:choice>
+			<xs:element ref="kwd"/>
+			<xs:element ref="compound-kwd"/>
+		</xs:choice>
+	</xs:group>	
+	<xs:group name="compound-kwd-part-elements">
+		<xs:choice>
+			<xs:group ref="emphasis.class"/>
+			<xs:group ref="inline-display.class"/>
+			<xs:group ref="inline-math.class"/>
+			<xs:group ref="phrase-content.class"/>
+			<xs:group ref="simple-link.class"/>
+			<xs:group ref="subsup.class"/>
+		</xs:choice>
+	</xs:group>	
+	<xs:group name="emphasis.class">
+		<xs:choice>
+			<xs:element ref="bold"/>
+			<xs:element ref="italic"/>
+			<xs:element ref="monospace"/>
+			<xs:element ref="roman"/>
+			<xs:element ref="sans-serif"/>
+			<xs:element ref="sc"/>
+			<xs:element ref="underline"/>
+		</xs:choice>
+	</xs:group>
+	<xs:group name="inline-display.class">
+		<xs:choice>
+			<xs:element ref="inline-graphic"/>
+		</xs:choice>
+	</xs:group>
+	<xs:group name="inline-math.class">
+		<xs:choice>
+			<xs:element ref="inline-formula"/>
+		</xs:choice>
+	</xs:group>
+	<xs:group name="phrase.class">
+		<xs:choice>
+			<xs:element ref="named-content"/>
+		</xs:choice>
+	</xs:group>
+   <xs:group name="institution-elements">
+      <xs:choice>
+         <xs:group ref="subsup.class"/>
+      </xs:choice>
+   </xs:group>	 
+	<xs:group name="subsup.class">
+		<xs:choice>
+			<xs:element ref="sub"/>
+			<xs:element ref="sup"/>
+		</xs:choice>
+	</xs:group>	
+	<xs:group name="simple-link.class">
+		<xs:choice>
+			<xs:element ref="fn"/>
+			<xs:element ref="xref"/>
+		</xs:choice>
+	</xs:group>	
+	<xs:group name="phrase-content.class">
+		<xs:choice>
+			<xs:element ref="named-content"/>
+		</xs:choice>
+	</xs:group>
+</xs:schema>

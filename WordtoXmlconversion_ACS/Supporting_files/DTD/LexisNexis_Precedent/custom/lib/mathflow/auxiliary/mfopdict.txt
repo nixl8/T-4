@@ -1,0 +1,170 @@
+/////////////////////////////////////////////
+// Operator Dictionary for MathFlow
+/////////////////////////////////////////////
+// About the format of this file:
+// Empty lines are ignored.
+// Lines starting with // are considered comments and are ignored.
+// There are three keywords: INFIX, PREFIX and POSTFIX to indicate the 
+// beginning of each kind of table. Each should appear in a line by itself.
+// Each meaningful line is a comma-separated list, in the form
+//    opname, lspace, rspace [, largeop=true|false, stretchy=true|false, 
+//    accent=true|false, movablelimits=true|false]
+// opname is a character, a MathML entity name, or a numerical reference
+// (xNNNN foe hexadecimal, NNNN for decimal). For example, comma could be
+// represented by the name "comma", the character ",", or the numerical 
+// references x02C or 44.
+// lspace, rspace are numbers+unit, where the optional unit could be 
+// 'u' (1/100 em) or 'em'. Default is 'u'.
+// The other properties should come at the end of the line, and are
+// optional (they default to MathFlow's internal values if absent).
+//
+// Default spacings for each table can be given by using opname='default' 
+/////////////////////////////////////////////
+INFIX
+default, 17, 17
+InvisibleTimes, 0, 0
+ApplyFunction, 0, 0
+mid, 0, 0
+middot, 0, 0
+deg, 0, 0
+sol, 0, 0, largeop=false, stretchy=false
+,, 0, 17
+;, 3, 3
+verbar, 33, 33, largeop=true, stretchy=true
+larr, 33, 33, stretchy=true
+uarr, 33, 33, stretchy=true
+rarr, 33, 33, stretchy=true
+darr, 33, 33, stretchy=true
+harr, 33, 33, stretchy=true
+nharr, 33, 33, stretchy=true
+cularr, 33, 33, stretchy=true
+curarr, 33, 33, stretchy=true
+lhar, 33, 33, stretchy=true
+lhard, 33, 33, stretchy=true
+rhar, 33, 33, stretchy=true
+rhard, 33, 33, stretchy=true
+rlarr, 33, 33, stretchy=true
+lrarr, 33, 33, stretchy=true
+lrhar, 33, 33, stretchy=true
+rlhar, 33, 33, stretchy=true
+lArr, 33, 33, stretchy=true
+rArr, 33, 33, stretchy=true
+hArr, 33, 33, stretchy=true
+zigrarr, 33, 33, stretchy=true
+unrarr, 33, 33, stretchy=true
+unlarr, 33, 33, stretchy=true
+dwave, 33, 33, stretchy=true
+int, 33, 33, largeop=true, stretchy=true
+conint, 33, 33, largeop=true, stretchy=true
+radic, 33, 33, largeop=true, stretchy=true
+prod, 33, 33, largeop=true, stretchy=false
+sum, 33, 33, largeop=true, stretchy=false
+cup, 33, 33, largeop=true, stretchy=false
+cupdot, 33, 33, largeop=true, stretchy=false
+sub, 33, 33, largeop=true, stretchy=false
+sup, 33, 33, largeop=true, stretchy=false
+sube, 33, 33, largeop=true, stretchy=false
+supe, 33, 33, largeop=true, stretchy=false
+cap, 33, 33, largeop=true, stretchy=false
+equals, 33, 33
+minus, 33, 33
+plus, 33, 33
+PlusMinus, 33, 33
+dplus, 33, 33
+mnplus, 33, 33
+and, 33, 33
+not, 33, 33
+or, 33, 33
+lt, 33, 33
+gt, 33, 33
+le, 33, 33
+ge, 33, 33
+les, 33, 33
+ges, 33, 33
+lsim, 33, 33
+gsim, 33, 33
+Lt, 33, 33
+Gt, 33, 33
+divide, 33, 33
+times, 33, 33
+prop, 33, 33
+sim, 33, 33
+equiv, 33, 33
+ne, 33, 33
+wedgeq, 33, 33
+cong, 33, 33
+trie, 33, 33
+esdot, 33, 33
+sime, 33, 33
+ap, 33, 33
+perp, 33, 33
+par, 33, 33
+otimes, 33, 33
+oplus, 33, 33
+odot, 33, 33
+eDot, 33, 33
+isinv, 33, 33
+notin, 33, 33
+/////////////////////////////////////////////
+PREFIX
+/////////////////////////////////////////////
+default, 17, 17
+(, 100, 0, fence=true, stretchy=true
+[, 0, 0, fence=true, stretchy=true
+{, 0, 0, fence=true, stretchy=true
+rang, 0, 0, fence=true, stretchy=true
+lceil, 0, 0, fence=true, stretchy=true
+lfloor, 0, 0, fence=true, stretchy=true
+lang, 0, 0, fence=true, stretchy=true
+verbar, 0, 33, stretchy=true, largeop=true
+minus, 33, 3	
+plus, 33, 3
+deg, 0, 0
+/////////////////////////////////////////////
+POSTFIX
+/////////////////////////////////////////////
+default, 3, 17
+), 0, 100, fence=true
+], 0, 0, fence=true
+}, 0, 0, fence=true
+lang, 0, 0, fence=true	
+rceil, 0, 0, fence=true
+rfloor, 0, 0, fence=true
+verbar, 0, 0, fence=true
+mid, 0, 0
+;, 0, 0
+!!, 6, 0
+!, 6, 0
+mldr, 28, 0
+deg, 0, 0
+//  Accents Entries
+acute, 3, 17, accent=true
+Breve, 3, 17, accent=true
+breve, 3, 17, accent=true
+Cedilla, 3, 17, accent=true
+cedil, 3, 17, accent=true, stretchy=false
+circ, 3, 17, accent=true
+DoubleDot, 3, 17, accent=true, stretchy=false
+Hacek, 3, 17, accent=true
+caron, 3, 17, accent=true
+grave, 3, 17, accent=true
+Hat, 3, 17, accent=true
+macr, 3, 17, accent=true
+OverBar, 3, 17, accent=true
+OverBrace, 3, 17, accent=true
+TripleDot, 3, 17, accent=true, stretchy=false
+uml, 3, 17, accent=true, stretchy=false
+dot, 3, 17, accent=true, stretchy=false
+tdot, 3, 17, accent=true, stretchy=false
+ring, 3, 17, accent=true, stretchy=false
+UnderBar, 3, 17, accent=true
+UnderBrace, 3, 17, accent=true
+tilde, 3, 17, accent=true
+lowbar, 3, 17, accent=true
+arc, 3, 17, accent=true
+darracc, 3, 17, accent=true
+dacute, 3, 17, accent=true
+ddot, 3, 17, accent=true
+dbaro, 3, 17, accent=true
+larracc, 3, 17, accent=true
+rarracc, 3, 17, accent=true

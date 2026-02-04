@@ -1,0 +1,121 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Weo Metadata</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;weo-meta&gt;</h1>
+         <h1 class="elementname">Weo Metadata</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The descriptive metadata for a single <a href="n-gfn0.html"><span class="elementname">Web Enhanced Object</span></a>.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT weo-meta ((%id.class;)?, title?, weo-usage-flags?,
+weo-desc?, (%display-meta.class;)* ) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-9gu0.html"><span class="elementname">Digital Object Identifier</span></a> <a href="n-9gu0.html"><span class="elementtag">&lt;doi&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-74g0.html"><span class="elementname">Title</span></a> <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-win0.html"><span class="elementname">Weo Usage Flags</span></a> <a href="n-win0.html"><span class="elementtag">&lt;weo-usage-flags&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-ygn0.html"><span class="elementname">WEO Description</span></a> <a href="n-ygn0.html"><span class="elementtag">&lt;weo-desc&gt;</span></a>, zero or one</li>
+                  <li>Any combination of:
+                     <ul class="bullist">
+                        <li>
+                           <a href="n-3q30.html"><span class="elementname">Chemical Name</span></a> <a href="n-3q30.html"><span class="elementtag">&lt;chemical-name&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-mca0.html"><span class="elementname">Database Link</span></a> <a href="n-mca0.html"><span class="elementtag">&lt;db-link&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-rmu0.html"><span class="elementname">Link to Expanded Web Version</span></a> <a href="n-rmu0.html"><span class="elementtag">&lt;expanded&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-z3v0.html"><span class="elementname">Keyword Group</span></a> <a href="n-z3v0.html"><span class="elementtag">&lt;kwd-group&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-ksv0.html"><span class="elementname">Living Document Change</span></a> <a href="n-ksv0.html"><span class="elementtag">&lt;live-change&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-in40.html"><span class="elementname">Object Permissions</span></a> <a href="n-in40.html"><span class="elementtag">&lt;object-permissions&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-szs0.html"><span class="elementname">Processing Alert</span></a> <a href="n-szs0.html"><span class="elementtag">&lt;processing-alert&gt;</span></a>
+                           </li>
+                        <li>
+                           <a href="n-akt0.html"><span class="elementname">Special Processing Requests</span></a> <a href="n-akt0.html"><span class="elementtag">&lt;processing-alerts&gt;</span></a>
+                           </li>
+                     </ul>
+                     </li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-iyg0.html"><span class="elementtag">&lt;toc-weo&gt;</span></a> <a href="n-iyg0.html"><span class="elementname">ToC Web Enhanced Object</span></a>; <a href="n-gfn0.html"><span class="elementtag">&lt;weo&gt;</span></a> <a href="n-gfn0.html"><span class="elementname">Web Enhanced Object</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+... 
+
+&lt;p&gt;Space-filling views depicting the extended structure of 3d·(4-brbp) are shown 
+in &lt;xref rid="fig2"&gt;Figure &lt;xref rid="fig2"&gt;&lt;/xref&gt;. The components of each polymer ...&lt;/p&gt;
+
+&lt;fig id="fig2"&gt;&lt;label&gt;2&lt;/label&gt;
+&lt;caption&gt;&lt;p&gt;Space-filling view of the extended structure of 3d: (a) the elliptical 
+cavities created by the packing of the self-included chains and (b) the included 
+guests (a single orientation of each guest is shown for clarity). Color scheme: gray 
+yellow = included guests. 3D rotatable images of &lt;weo 
+href="http://pubs.acs.org/isubscribe/journals/cgdefu/1/i05/objects/cg0155245/f2a.xyz"
+id="weo2a"&gt;<strong><span class="focus">&lt;weo-meta&gt;&lt;title&gt;3D rotatable images of the elliptical cavities created 
+by the packing of the self-included chains&lt;/title&gt;&lt;weo-desc&gt;&lt;p&gt;Rotatable image showing
+self-included chains and ellipitcal cavities&lt;/p&gt;&lt;/weo-desc&gt;&lt;/weo-meta&gt;</span></strong>
+&lt;weo-link-text&gt;(a) the self-included chains&lt;/weo-link-text&gt;&lt;/weo&gt; and &lt;weo 
+href="http://pubs.acs.org/isubscribe/journals/cgdefu/1/i05/objects/cg0155245/f2b.xyz" 
+id="weo2b"&gt;<strong><span class="focus">&lt;weo-meta&gt;&lt;title&gt;3D rotatable images of the included guests&lt;/title&gt;
+&lt;weo-desc&gt;&lt;p&gt;Rotatable image showing the included guests&lt;/p&gt;&lt;/weo-desc&gt;&lt;/weo-meta&gt;</span></strong>
+&lt;weo-link-text&gt;(b) the included guests&lt;/weo-link-text&gt;&lt;/weo&gt; in xyz format are
+available.&lt;/p&gt;&lt;/caption&gt;
+&lt;graphic 
+href="http://pubs.acs.org/isubscribe/journals/cgdefu/1/i05/figures/cg0155245f00002.html"&gt;
+&lt;/graphic&gt;
+&lt;/fig&gt;
+... 
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">display.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

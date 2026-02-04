@@ -1,0 +1,59 @@
+#
+# _tdcp_editinit.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package _show_hide_dns_editinit;
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+
+source show_hide_dns;
+
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function init(){};
+
+global _STRICT_ = 1;
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function init()
+{
+	if (doc_type() == 'Precedent-Reference')
+	{
+		
+		if (!menu_exists('.$menu_bar_name') )
+		{
+			menu_add -menu -before .Help "Drafting-Notes";			  
+			menu_add .Drafting-Notes. "Toggle Drafting Notes" -cmd {show_hide_dns::show_hide_drafting_notes();}
+			set hidesuppressed=on
+		}
+	
+	}
+
+	return 1;
+}
+
+init();

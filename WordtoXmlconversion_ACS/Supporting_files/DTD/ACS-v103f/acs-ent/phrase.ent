@@ -1,0 +1,192 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Subject Phrase Class Elements                     -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Subject Phrase Class Elements v1.0 20060324//EN"
+     Delivered as file "phrase.ent"                                -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Defines the phrase.class, that is, names the      -->
+<!--             inline, subject-specific elements                 -->
+<!--                                                               -->
+<!--             If more specific subject words (such as "gene")   -->
+<!--             are added to later version of this DTD, they      -->
+<!--             should be added to the %phrase.class; entity and  -->
+<!--             defined in this module or in %common.ent;         -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Definition of the phrase class elements        -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE LISTS     -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    PHRASE-LEVEL ELEMENTS                      -->
+<!-- ============================================================= -->
+
+
+<!--                    CAUTION                                    -->
+<!--                    A word or phrase containing a caution or
+                        warning, for example, a HAZMAT or other 
+                        material warning. These could be given a 
+                        different typographic treatment or used 
+                        for searching.                             -->
+<!ELEMENT  caution      (#PCDATA %simple-phrase;)*                   >
+
+                         
+<!--                    CHEMICAL NAME                              -->
+<!--                    A chemical nomenclature name like 
+                        1,1-Dichloro-1-Nitroethane                 
+                        Remarks: Used both to identify portions of 
+                        the text as chemical names and (as metadata)
+                        to support enhanced discovery (searching) but
+                        (when in metadata) not intended for display-->
+<!ELEMENT  chemical-name
+                        (#PCDATA | %db-link.class; | 
+                         %emphasis.class; | %inline-display.class; |
+                         %inline-math.class; |%subsup.class; |
+                         %tie-bar.class;)*                           >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename                --> 
+<!ATTLIST  chemical-name
+             id         ID                                 #IMPLIED  
+             %might-link-atts;                                       >
+
+                         
+<!--                    CHEMICAL PROCESS                           -->
+<!--                    A chemical process (for example, adduction,
+                        methylation, or cycloaddition) that is
+                        used as a word or phrase within the text.
+                        Remarks: Used both to identify portions of 
+                        the text as chemical processes and to
+                        support enhanced discovery (searching)     -->
+<!ELEMENT  chemical-process
+                        (#PCDATA | %db-link.class; | 
+                         %emphasis.class; | %inline-display.class; |
+                         %inline-math.class; |%subsup.class; |
+                         %tie-bar.class;)*                           >
+<!--         href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename                --> 
+<!ATTLIST  chemical-process
+             %might-link-atts;                                       >
+
+
+<!--                    DATABASE LINK                              -->
+<!--                    Links to databases and identifiers in outside 
+                        systems and database                       -->
+<!ELEMENT  db-link      (#PCDATA %just-rendition;)*                  >
+<!--         db-name    The name of the database, information 
+                        service, or reference work (e.g., Wikipedia, 
+                        or a CAS glossary) being referenced. 
+                        This attribute may take any value necessary, 
+                        but suggested values include:
+                          BIND    Biomolecular Interaction Database
+                          CAS     Chemical Abstracts Service, used
+                                    for chemical structures, names, 
+                                    reactions, etc.
+                          CIF     CIF Database (from CCDC))
+                          CSD     Cambridge Structure Database
+                                    (from CCDC)
+                          PDB     Protein Databank
+                          Genbank The NIH genetic sequences database
+                          Nucleic The Nucleic Acid Database
+                          sprot   Swiss-Prot Protein knowledge base
+                                    http://www.ebi.ac.uk/swissprot/
+                          CIF     Crystallography Open Database 
+                          ThermoML
+                                  Database of thermodynamic and 
+                                  transport property data in the 
+                                  ThermoML markup language
+                          Wikipedia
+                                  A definition in the Wikipedia
+                          Similar database links that may be used can
+                          be found at the listing:
+                 http://dmoz.org/Science/Chemistry/Chemical_Databases/
+             db-identifier
+                        The identifier or key in the database or 
+                        information service, such as a CAS Registry
+                        Number or International Chemical Identifier 
+                        (InChI)
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename                --> 
+<!ATTLIST  db-link
+             db-name    CDATA                              #IMPLIED  
+             db-identifier
+                        CDATA                              #IMPLIED
+             %might-link-atts;                                       >
+                         
+                         
+<!--                    GENUS-SPECIES NAME                         -->
+<!--                    A word or phrase containing the scientific
+                        name of an organism, perhaps an actual
+                        genus-species combination (Escherichia coli),
+                        an abbreviated genus-species pairing (E. coli)
+                        just a genus, species, family name, etc.
+                        (Salmonella), or a more extended systematic 
+                        description as is sometimes used for
+                        microorganisms. In print or display, these are
+                        typically set in italics.                  -->
+<!ELEMENT  genus-species      
+                         (#PCDATA %just-rendition;)*                 >
+                         
+                         
+<!--                    PRODUCT NAME                               -->
+<!--                    A word or phrase containing the name of a
+                        product or service (typically trade-marked or
+                        patented)
+                        Particularly in technology source documents, 
+                        product and software reviews, and news alerts,
+                        there could be web-enhancement as well as 
+                        marketing value in identifying product names.
+                        For example, product names could link to a 
+                        corporate or product information website, 
+                        be used for targeting advertising, etc.    -->
+<!ELEMENT  product-name (#PCDATA %just-rendition;)*                  >
+<!--         href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example a URI or a filename                --> 
+<!ATTLIST  product-name
+             %might-link-atts;                                       >
+                         
+
+<!-- ================== End Phrase Class Module ================== -->

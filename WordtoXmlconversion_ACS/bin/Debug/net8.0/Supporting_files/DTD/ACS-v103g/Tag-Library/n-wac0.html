@@ -1,0 +1,160 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: ASCII Abstract</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;ascii-abstract&gt;</h1>
+         <h1 class="elementname">ASCII Abstract</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Document transliterated abstract (created because some consumers cannot accept special
+            characters, particularly in email feed or other ASCII uses)</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Section container</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br>
+         
+         <p class="para">
+            
+            <h3>Punctuation within the 3 "strict" ACS journal citation
+               models:</h3>
+            <br class="linebrk"> 
+            <strong>Example XML:</strong><br class="linebrk"> 
+            <br class="linebrk">  &lt;ref&gt;&lt;acs-titles&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;acs-cite-author&gt;&lt;surname&gt;Garey&lt;/surname&gt;&lt;initials&gt;R.&lt;/initials&gt;&lt;/acs-cite-author&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;acs-cite-author&gt;&lt;surname&gt;Johnson&lt;/surname&gt;&lt;initials&gt;D.&lt;/initials&gt;&lt;/acs-cite-author&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;article-title&gt;A Constant Time Algorithm for Estimating the Diversity of
+            Large Chemical Libraries&lt;/article-title&gt;<br class="linebrk">  &nbsp;&nbsp;&nbsp;&nbsp;&lt;source&gt;J. Chem.
+            Inf. Comput. Sci.&lt;/source&gt;<br class="linebrk">  &nbsp;&nbsp;&nbsp;&nbsp;&lt;year&gt;2001&lt;/year&gt;<br class="linebrk"> 
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;volume&gt;41&lt;/volume&gt;&lt;fpage&gt;159&lt;/fpage&gt;&lt;lpage&gt;167&lt;/lpage&gt;<br class="linebrk">  &lt;/acs-titles&gt;&lt;/ref&gt;<br class="linebrk"> 
+            <br class="linebrk"> 
+            <br class="linebrk"> 
+            <strong>Example Rendered:</strong><br class="linebrk"> 
+            <br class="linebrk">  Garey<font style="BACKGROUND-COLOR: 55FFFF">, </font>R.<font style="BACKGROUND-COLOR: 55FFFF">;
+               </font>Johnson<font style="BACKGROUND-COLOR: 55FFFF">, </font>D.<font style="BACKGROUND-COLOR: 55FFFF"> </font>A Constant Time Algorithm for Estimating the Diversity of Large Chemical
+            Libraries<font style="BACKGROUND-COLOR: 55FFFF">. </font>J. Chem. Inf. Comput. Sci.<font style="BACKGROUND-COLOR: 55FFFF"> </font>2001<font style="BACKGROUND-COLOR: 55FFFF">, </font>41<font style="BACKGROUND-COLOR: 55FFFF">, </font>159<font style="BACKGROUND-COLOR: 55FFFF">-</font>167<font style="BACKGROUND-COLOR: 55FFFF">.</font>
+            </p>
+         <br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="relatedelem">
+         <h2 class="header">Related Elements</h2>
+         <p class="para">The ACS Journal tagset provides several types of abstracts and summaries, all of which
+            are
+            stored in the metadata in a container element called the <a href="n-eg00.html"><span class="elementname">Abstract Group</span></a>. These include the abstract and the variations on the
+            <a href="n-st00.html"><span class="elementname">Abstract</span></a>: 
+            <ul class="bullist">
+               <li><a href="n-st00.html"><span class="elementname">Abstract</span></a>, the typical abstract that appears at
+                  the beginning of many research articles;</li>
+               <li><a href="n-wac0.html"><span class="elementname">ASCII Abstract</span></a>, an ASCII version of the
+                  <a href="n-st00.html"><span class="elementname">Abstract</span></a>, created because some consumers cannot
+                  accept special characters, particularly in email feed or other ASCII uses;</li>
+               <li><a href="n-zgs0.html"><span class="elementname">Plain Language Summary</span></a>, has been added for the
+                  Web Presence initiative; and</li>
+               <li><a href="n-98n0.html"><span class="elementname">Web Abstract</span></a>, the abstract for a web-only
+                  article.</li>
+            </ul>In addition, there are several other summaries or document descriptions that also
+            serve
+            to introduce or summarize a document:
+            <ul class="bullist">
+               <li><a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>, the short document summary included
+                  in the Table of Contents. </li>
+               <li><a href="n-vxc0.html"><span class="elementname">ASCII Synopsis</span></a>, the ASCII version of the
+                  <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>, created because some consumers cannot
+                  accept special characters, particularly in email feed or other ASCII uses</li>
+               <li><a href="n-9dg0.html"><span class="elementname">ToC Graphic</span></a>, a graphical synopsis of the
+                  content, often displayed with the <a href="n-7sf0.html"><span class="elementname">Synopsis</span></a>.</li>
+               <li><a href="n-97a0.html"><span class="elementname">Dek</span></a>, a short teaser intend to draw the readers
+                  into the document, which is used primarily for A-pages Feature Articles;</li>
+               <li><a href="n-ct80.html"><span class="elementname">Cover Description</span></a>, a short document summary, or
+                  blurb, describing the cover and intended to be used in the journal print issue and
+                  on the
+                  web;</li>
+               <li><a href="n-mc70.html"><span class="elementname">RSS Description</span></a>, the description of the
+                  document to be used in generating RSS or ATOM feeds;</li>
+               <li><a href="n-c2x0.html"><span class="elementname">Hot News Description</span></a>, descriptions of
+                  particularly news-worthy documents for marketing prominence.</li>
+            </ul>
+         </p>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT ascii-abstract (title?, p+) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-74g0.html"><span class="elementname">Title</span></a> <a href="n-74g0.html"><span class="elementtag">&lt;title&gt;</span></a>, zero or one</li>
+                  <li>
+                     <a href="n-8z40.html"><span class="elementname">Paragraph</span></a> <a href="n-8z40.html"><span class="elementtag">&lt;p&gt;</span></a>, one or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-eg00.html"><span class="elementtag">&lt;abstract-group&gt;</span></a> <a href="n-eg00.html"><span class="elementname">Abstract Group</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;document-title&gt;Rational Growth of Various &amp;#x3b1;-MnO2 Hierarchical Structures and &amp;beta;-MnO2
+Nanorods via a Homogeneous Catalytic Route&lt;/document-title&gt;
+...&lt;abstract-group&gt;
+&lt;abstract&gt;
+&lt;title&gt;Abstract: &lt;/title&gt;
+&lt;p&gt;Heterogeneous catalytic reactions involved in the ...
+synthesized at room temperature. &amp;#x3b1;-MnO&lt;sub&gt;2&lt;/sub&gt; nanorods were also ...&lt;/p&gt;
+&lt;/abstract&gt;
+
+<strong><span class="focus">&lt;ascii-abstract&gt;
+&lt;p&gt;Heterogeneous catalytic reactions involved in the ...
+synthesized at room temperature. alpha-MnO2 nanorods were also ...&lt;/p&gt;
+&lt;/ascii-abstract&gt;</span></strong>
+&lt;synopsis&gt;Various  &amp;#x3b1;-MnO&lt;sub&gt;2&lt;/sub&gt; hierarchical structures, including ...
+and &amp;#x3b2;-MnO&lt;sub&gt;2&lt;/sub&gt; nanorods ...&lt;/synopsis&gt;
+&lt;ascii-synopsis&gt;Various  alpha-MnO2 hierarchical structures, including ...
+and beta-MnO2 nanorods ...&lt;/ascii-synopsis&gt;
+&lt;/abstract-group&gt;
+&lt;/document-meta&gt;
+&lt;processing-meta&gt;
+&lt;title-group&gt;
+&lt;ascii-title&gt;Rational Growth of Various alpha-MnO2 Hierarchical Structures and beta-MnO2 
+Nanorods via a Homogeneous Catalytic Route&lt;/ascii-title&gt;
+&lt;/title-group&gt;
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

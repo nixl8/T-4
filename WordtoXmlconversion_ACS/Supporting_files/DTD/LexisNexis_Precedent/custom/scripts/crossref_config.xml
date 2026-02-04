@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<crossref_config>
+	<crossrefs>
+		<!--
+		Attributes: 
+			name = Drop down list name
+			xreftype = Can be clause or para
+			xpath = XPath to display
+	-->
+
+		<!-- N.B. precedent-front has no title, so this path won't exist -->
+		<crossref name="Parties" xreftype="clause"
+			parent_xpath="ancestor::lnb-prec:precedent-front/lnb-prec:title/lnb-prec:text"
+			xpath="/lnb-prec:precedent/lnb-prec:precedent-front/lnb-prec:party-group/lnb-prec:party-item/lnb-prec:block[1]/lnb-prec:text[1]"/>
+
+		<crossref name="Background and Recitals" xreftype="clause"
+			parent_xpath="ancestor::lnb-prec:precedent-front[1]/lnb-prec:title/lnb-prec:text"
+			xpath="/lnb-prec:precedent/lnb-prec:precedent-front/lnb-prec:background//lnb-prec:clause/lnb-prec:block[1]/lnb-prec:text[1]"/>
+
+		<crossref name="Precedent Body Clauses" xreftype="clause"
+			parent_xpath="ancestor::lnb-prec:body[1]/lnb-prec:title/lnb-prec:text"
+			xpath="/lnb-prec:precedent/lnb-prec:body//lnb-prec:clause-group[not(@number-type='line') and not(@number-type='disc') and not(@number-type='none') and not(@number-type='manual')]/lnb-prec:clause/lnb-prec:*[1]/lnb-prec:text[1]"/>
+		
+		<crossref name="Schedules" xreftype="schedule"
+			parent_xpath="ancestor::lnb-prec:attachment[@class='schedule']"
+			xpath="/lnb-prec:precedent/lnb-prec:attachments//lnb-prec:attachment[@class='schedule'][not(@manual-numbering='1') and not(@manual-numbering='true')]/lnb-prec:*[1]/lnb-prec:*[1]"/>
+
+		<crossref name="Appendices" xreftype="schedule"
+			parent_xpath="ancestor::lnb-prec:attachment[@class='appendix']"
+			xpath="/lnb-prec:precedent/lnb-prec:attachments/lnb-prec:attachment[@class='appendix'][not(@manual-numbering='1') and not(@manual-numbering='true')]/lnb-prec:*[1]/lnb-prec:*[1]"/>
+
+		<crossref name="Schedule Paragraphs" xreftype="para"
+			parent_xpath="ancestor::lnb-prec:attachment[@class='schedule']"
+			xpath="/lnb-prec:precedent/lnb-prec:attachments/lnb-prec:attachment[@class='schedule']//lnb-prec:clause/lnb-prec:*[1]/lnb-prec:text"/>
+
+		<crossref name="Appendix Paragraphs" xreftype="para"
+			parent_xpath="ancestor::lnb-prec:attachment[@class='appendix']"
+			xpath="/lnb-prec:precedent/lnb-prec:attachments/lnb-prec:attachment[@class='appendix']//lnb-prec:clause/lnb-prec:*[1]/lnb-prec:text"/>
+			
+		<crossref name="Drafting Notes" xreftype="drafting-note"
+			parent_xpath="ancestor::lnb-prec:inclusion"
+			xpath="//lnb-prec:inclusion/lnb-prec:*[1]/lnb-prec:text"/>
+
+		<crossref name="Schedule or Appendix Parts" xreftype="schedule"
+			parent_xpath="ancestor::lnb-prec:attachment"
+			xpath="/lnb-prec:precedent/lnb-prec:attachments/lnb-prec:attachment/lnb-prec:main-section/lnb-prec:title/lnb-prec:text"/>
+		
+		<crossref name="Definition List Items" xreftype="listitem"	
+			parent_xpath="ancestor::lnb-prec:definition"
+			xpath="//lnb-prec:def-list/lnb-prec:def-listitem/lnb-prec:*[1]/lnb-prec:text[1]"/>
+
+		<crossref name="Drafting Note List Items" xreftype="listitem"	
+			parent_xpath="ancestor::lnb-prec:inclusion/lnb-prec:note-list/lnb-prec:note-listitem"
+			xpath="//lnb-prec:inclusion/lnb-prec:note-list/lnb-prec:note-listitem/lnb-prec:*[1]/lnb-prec:text[1]"/>
+		
+		<crossref name="Shared Note List Items" xreftype="listitem"	
+			parent_xpath="ancestor::lnb-prec:shared-note//lnb-prec:shared-note-list/lnb-prec:shared-note-listitem"
+			xpath="//lnb-prec:shared-note//lnb-prec:shared-note-list//lnb-prec:shared-note-listitem/lnb-prec:*[1]/lnb-prec:text[1]"/>
+		
+		<crossref name="Third Party Clauses" xreftype="clause"
+			parent_xpath="ancestor::lnb-prec:clause-group"
+			xpath="/lnb-prec:precedent//lnb-prec:clause-group[@number-type='none']/lnb-prec:clause/lnb-prec:*[1]/lnb-prec:text[1]"/>
+
+		<crossref name="Third Party Schedules" xreftype="schedule"
+			parent_xpath="ancestor::lnb-prec:attachment[@class='schedule']"
+			xpath="/lnb-prec:precedent/lnb-prec:attachments/lnb-prec:attachment[@class='schedule'][@manual-numbering='1']/lnb-prec:title/lnb-prec:text"/>
+		
+		<crossref name="Third Party Appendices" xreftype="schedule"
+			parent_xpath="ancestor::lnb-prec:attachment[@class='appendix']"
+			xpath="/lnb-prec:precedent/lnb-prec:attachments/lnb-prec:attachment[@class='appendix'][@manual-numbering='1']/lnb-prec:title/lnb-prec:text"/>
+				
+	</crossrefs>
+	
+	<global_variables> 
+		<!-- Setting this to '1' brings up Administration menu options -->
+		<!-- '0' = OFF, '1' = ON -->
+		<variable name="INITIAL_DEBUG">0</variable>
+		<variable name="CLAUSE_ID_INSERT_ONLOAD">1</variable>
+		<variable name="PARTY_FIXUP_ONLOAD">1</variable>
+		<variable name="OBJECT_FIXUP_ONLOAD">1</variable>
+		<variable name="MENU_BAR_NAME">Linking</variable>
+		<variable name="MENU_XREF_NAME_1">Insert Cross Reference...</variable>
+		<variable name="MENU_XREF_NAME_2">Manage web links....</variable>
+		<variable name="PRECEEDING_ID_VALUE">ukContentItem</variable>
+		<variable name="PRECEEDING_OPTKEY_VALUE">optKey</variable>
+		<variable name="VALIDATE_MARKUP_LIST">lnb-prec:shared-note-listitem,lnb-prec:note-listitem,lnb-prec:clause,lnb-prec:def-listitem,lnb-prec:inclusion,lnb-prec:attachment,lnb-prec:main-section,lnb-prec:party-item</variable>
+		<variable name="CONFIRM_INSERT_MESSAGE">Are you sure you would like to insert this Cross Reference?</variable>
+		<!-- PARENT_MAX_PADDING = the maximum width to include spaces and name itself e.g. Schedule 12 -->
+		<variable name="PARENT_MAX_PADDING">14</variable>
+		<!-- The character after the Schedule 12 has been displayed -->
+		<variable name="PARENT_END_MARKER"> </variable>
+		<!-- This character is the fill character between the end of Schedule 12 and item -->
+		<variable name="PARENT_FILL_VALUE"></variable>
+		
+	</global_variables>
+</crossref_config>

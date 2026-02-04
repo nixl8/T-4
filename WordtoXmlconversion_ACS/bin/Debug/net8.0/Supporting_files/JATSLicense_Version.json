@@ -1,0 +1,54 @@
+{
+  "license_types": [
+    {
+      "JATSLicenseType": "NONE",
+      "copyright_statement": "© 2025 American Chemical Society",
+      "copyright_year": "2025",
+      "copyright_holder": "American Chemical Society",
+      "ali_free_to_read": "None",
+      "license": "None",
+      "ail_license_ref": "None",
+      "Text": "None"
+    },
+	{
+      "JATSLicenseType": "CCBY",
+      "copyright_statement": "© 2025 American Chemical Society",
+      "copyright_year": "2025",
+      "copyright_holder": "American Chemical Society",
+      "ali_free_to_read": "AuthorChoicev2",
+      "license": "VERSION_OF_RECORD",
+      "ail_license_ref": "ccby4_0",
+      "Text": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "JATSLicenseType": "CCBY12",
+      "copyright_statement": "© 2025 American Chemical Society",
+      "copyright_year": "2025",
+      "copyright_holder": "American Chemical Society",
+      "ali_free_to_read": "AuthorChoicev2",
+      "license": "VERSION_OF_RECORD",
+      "ail_license_ref": "ccby4_0",
+      "Text": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "JATSLicenseType": "CCBYNCND",
+      "copyright_statement": "© 2025 American Chemical Society",
+      "copyright_year": "2025",
+      "copyright_holder": "American Chemical Society",
+      "ali_free_to_read": "AuthorChoicev2",
+      "license": "VERSION_OF_RECORD",
+      "ail_license_ref": "ccbyncnd4_0",
+      "Text": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    },
+    {
+      "JATSLicenseType": "CCBYNCND12",
+      "copyright_statement": "© 2025 American Chemical Society",
+      "copyright_year": "2025",
+      "copyright_holder": "American Chemical Society",
+      "ali_free_to_read": "AuthorChoicev2",
+      "license": "VERSION_OF_RECORD",
+      "ail_license_ref": "ccbyncnd4_0",
+      "Text": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    }
+  ]
+}

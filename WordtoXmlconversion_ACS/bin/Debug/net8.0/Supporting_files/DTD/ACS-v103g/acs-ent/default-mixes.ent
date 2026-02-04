@@ -1,0 +1,191 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Default Element Mixes Module                      -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD Default Element Mixes Module v1.0 20060324//EN"
+Delivered as file "default-mixes.ent"                              -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Declares default values for all the element mixes -->
+<!--             used in the content models of the DTD Suite       -->
+<!--                                                               -->
+<!--             Mixes are Or-groups of classes, used in many      -->
+<!--             different content models. Mixes should not use    -->
+<!--             element names directly, only through classes.     -->
+<!--                                                               -->
+<!--             Note: Since PEs must be declared before they      -->
+<!--             are used, this module must be called after the    -->
+<!--             customize mixes module (if any).                  -->
+<!--                                                               -->
+<!-- CONTAINS:   1) PEs that define the element mixes (such as     -->
+<!--                phrase-level elements, para-level elements,    -->
+<!--                inside-a-table-cell elements)                  -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+                          
+                        
+
+<!-- ============================================================= -->
+<!--                    PARAGRAPH-LEVEL ELEMENT MIXES              -->
+<!-- ============================================================= -->
+
+
+<!--                    PARAGRAPH-LEVEL ELEMENTS                   -->
+<!--                    Elements that may be used at the same
+                        structural level as a paragraph, for 
+                        example inside a Section
+                        Note: There a major overlap between this
+                        parameter entity and that for the elements
+                        that are at the same level as a paragraph.
+                        Inline elements appear only inside a 
+                        paragraph, but block elements such as quotes 
+                        and lists may appear either within a 
+                        paragraph or at the same level as a 
+                        paragraph.                                 -->
+<!ENTITY % para-level   "%block-display.class; | %block-math.class; | 
+                         %just-para.class; | %list.class; | 
+                         %rest-of-para.class;"                       >
+
+                         
+<!-- ============================================================= -->
+<!--                    TABLE ELEMENT MIXES                        -->
+<!-- ============================================================= -->
+                          
+
+<!--                    INSIDE TABLE CELL ELEMENTS                 -->
+<!--                    Mixed with #PCDATA inside a table cell, the
+                        <entry> element in the OASIS CALS table model.
+                        This PE will be used as the %paracon;
+                        Parameter Entity.
+                        ### Usage Alert ###
+                        Design Note: Inside cell is an exception, an
+                        inline mix that does not start with an OR
+                        bar. This is because is used within the
+                        PE -%Flow.mix;, which is an inline mix
+                        defined in the course of the XHTML Table DTD,
+                        a DTD not under control of this DTD Suite. -->
+<!ENTITY % inside-cell  "%block-math.class; | %break.class; | 
+                         %citation.class; | %emphasis.class; |
+                         %ext-link.class; | %inline-display.class; |
+                         %inline-math.class; | %list.class; | 
+                         %phrase.class; | %simple-display.class; | 
+                         %simple-link.class; | %subsup.class; |
+                         %tie-bar.class; | %db-link.class;"          >
+
+
+<!--                    INSIDE TABLE WRAPPER ELEMENTS              -->
+<!--                    Usually a Table Wrapper contains a table,
+                        properly tagged with rows and columns, but
+                        sometimes, a structure that is labeled as
+                        a "table" is actually a list, or two
+                        paragraphs.  This Parameter Entity names
+                        all the alternatives to table that may 
+                        occur inside a table wrapper.              -->
+<!ENTITY % inside-table-wrapper
+                        "%just-para.class; | %list.class; | 
+                         %simple-intable-display.class;  |  
+                         %table.class;"                              >
+
+
+<!-- ============================================================= -->
+<!--                    INLINE ELEMENT MIXES                       -->
+<!-- ============================================================= -->
+
+
+<!--                    EMPHASIS MIX ELEMENTS                      -->
+<!--                    Elements that may be used inside most of the
+                        emphasis class elements                    
+                        Design Note: Inline mixes begin with an
+                        OR bar                                     -->
+<!ENTITY % emphasized-text  
+                        "| %emphasis.class; | %ext-link.class; | 
+                         %inline-display.class; | %inline-math.class;| 
+                         %phrase.class; | %simple-link.class; | 
+                         %subsup.class; |  %tie-bar.class;"          >
+                         
+
+<!--                    JUST RENDITION                             -->
+<!--                    Only the simplest of the typographic 
+                        emphasis elements, as well as subscript and
+                        superscript.  Usually used in a model that
+                        allows #PCDATA and this restricted mixture.
+                        Design Note: Inline mixes begin with an
+                        OR bar                                     -->
+<!ENTITY % just-rendition
+                        "| %emphasis.class;  | %subsup.class;"       >
+                         
+
+<!--                    RENDITION PLUS                             -->
+<!--                    Text that may only contain subscripts, 
+                        subscripts, and face markup (typographic
+                        emphasis) uses the mix %just-rendition;. This
+                        related mix adds just a little bit more, for
+                        text that may also contain a inline math.
+                        Design Note: Inline mixes begin with an
+                        OR bar                                     -->
+<!ENTITY % rendition-plus
+                        "| %emphasis.class;  | 
+                         %inline-display.class; |
+                         %inline-math.class; | %subsup.class;"       >
+
+
+<!--                    SIMPLE PHRASE-LEVEL TEXTUAL ELEMENTS       -->
+<!--                    Elements that may be used almost anywhere
+                        text is used, for example, inside a title.
+                        Simple text plus inline display and math 
+                        elements.                                  
+                        Design Note: Inline mixes begin with an
+                        OR bar                                     -->
+<!ENTITY % simple-phrase
+                        " | %emphasis.class; | %ext-link.class; |
+                         %inline-display.class; | %inline-math.class;|
+                         %phrase.class; |  %simple-link.class; | 
+                         %subsup.class;| %tech-display.class;| 
+                         %tie-bar.class;"       					 >
+
+
+<!--                    SIMPLE TEXTUAL CONTENT                     -->
+<!--                    Elements that may be used inside elements
+                        that are really expected to be #PCDATA and
+                        not to contain any of these things.
+                        Note that there is no math and no links.
+                        Simpler even than %simple-phrase;        
+                        Design Note: Inline mixes begin with an
+                        OR bar                                     -->
+<!ENTITY % simple-text  "| %emphasis.class; | %inline-display.class; |
+                         %inline-math.class; | %phrase.class; | 
+                         %subsup.class; "                            >
+
+
+<!-- ================== End ACS XML DTD Mixes Customization ====== -->

@@ -1,0 +1,105 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Conference Acronym</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;conf-acronym&gt;</h1>
+         <h1 class="elementname">Conference Acronym</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The short name, popular name, or "jargon name" for a conference, for example,
+            "Extreme" for "Extreme Markup Languages" or "SIGGRAPH" for
+            "Special Interest Group on Computer Graphics". Provided for searching convenience
+            when the
+            jargon name is better known than the full formal conference name. </p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para">A conference acronym often includes the year of the conference (e.g., "XML '06")
+            or, less often, the conference number (e.g., "AMBA 6"). Best practice is to exclude
+            the
+            year or number from the acronym, thus using "XML" or "AMBA" and putting the year
+            or number in the <a href="n-4750.html"><span class="elementtag">&lt;conf-date&gt;</span></a> and <a href="n-fn50.html"><span class="elementtag">&lt;conf-num&gt;</span></a> elements, respectively.</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Name container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT conf-acronym (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-ih50.html"><span class="elementtag">&lt;conference&gt;</span></a> <a href="n-ih50.html"><span class="elementname">Conference Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document dtd-version="1.02" xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+&lt;journal-id&gt;ie&lt;/journal-id&gt;
+&lt;abbrev-journal-title&gt;Ind. Eng. Chem. Res&lt;/abbrev-journal-title&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.1021/ie000916e&lt;/doi&gt;
+&lt;document-title&gt;SUPERCRITICAL FLUIDS CONFERENCE IN ATLANTA Preface&lt;/document-title&gt;
+&lt;volume&gt;39&lt;/volume&gt;
+&lt;issue&gt;12&lt;/issue&gt;
+&lt;special-issue&gt;Symposium on Supercritical Fluids&lt;/special-issue&gt;
+&lt;fpage&gt;4441&lt;/fpage&gt;&lt;lpage&gt;4441&lt;/lpage&gt;
+...
+&lt;kwd-group kwd-assigner="editor" level="issue"&gt;
+&lt;kwd&gt;Supercritical Fluids&lt;/kwd&gt;
+&lt;kwd&gt;ISSF&lt;/kwd&gt;
+&lt;kwd&gt;sustainable technology&lt;/kwd&gt;
+&lt;/kwd-group&gt;
+&lt;conference&gt;
+&lt;conf-date&gt;April, 2000&lt;/conf-date&gt;
+<strong><span class="focus">&lt;conf-acronym&gt;ISSF 2000&lt;/conf-acronym&gt;</span></strong>
+&lt;conf-name&gt;Supercritical Fluids&lt;/conf-name&gt;
+&lt;conf-num&gt;5&lt;/conf-num&gt;
+&lt;conf-loc&gt;Atlanta, GA&lt;/conf-loc&gt;
+&lt;conf-theme&gt;Supercritical Fluids for Sustainable Technology&lt;/conf-theme&gt;
+&lt;/conference&gt;
+&lt;related-document related-document-type="in-this-issue" href="10.1021/ie000915m"&gt;
+Commentary on Supercritical Fluids: Research and Applications&lt;/related-document&gt;
+&lt;related-document related-document-type="in-this-issue" 
+href="10.1021/ie000118o"&gt;Polymer Deposition from Supercritical Solutions 
+for Sensing Applications&lt;/related-document&gt;
+&lt;/document-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...
+&lt;/body&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

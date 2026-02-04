@@ -1,0 +1,152 @@
+<!-- ============================================================= -->
+<!--  MODULE:    Journal Metadata Elements                         -->
+<!--  VERSION:   1.0                                               -->
+<!--  DATE:      March 2006                                        -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Journal Metadata Elements v1.0 20060324//EN"
+     Delivered as file "journalmeta.ent"                           -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS XML DTD Suite                                 -->
+<!--                                                               -->
+<!-- PURPOSE:    Names all elements used to describe the journal   -->
+<!--             in which the journal document is published.       -->
+<!--                                                               -->
+<!-- CONTAINS:   1. Default values for attribute lists             -->
+<!--             2. Journal metadata content model                 -->
+<!--             3. Journal metadata elements in the order used in -->
+<!--                the journal metadata element                   -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah Lapeyre (Mulberry Technologies, Inc.)     -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+     =============================================================
+                        
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                                                   -->
+
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL METADATA                           -->
+<!-- ============================================================= -->
+
+
+<!--                    JOURNAL METADATA                           -->
+<!--                    Metadata that identifies the journal in which
+                        the document was published                 -->
+<!ELEMENT  journal-meta (journal-id+, journal-title*,
+                         journal-subtitle*, abbrev-journal-title*, 
+                         issn*, coden?, publisher, journal-uri?, kwd-group*)       >
+  
+
+<!--ELEM   issn         Defined in %common.ent;                    -->
+<!--ELEM   coden        Defined in %common.ent;                    -->
+<!--ELEM   publisher    Defined in %common.ent;                    -->
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL METADATA ELEMENTS                  -->
+<!-- ============================================================= -->
+
+
+<!--                    JOURNAL IDENTIFIER                         -->
+<!--                    Two character code that identifies the 
+                        journal                                    -->
+<!ELEMENT  journal-id   (#PCDATA)                                    >
+
+
+<!--                    JOURNAL TITLE (FULL)                       -->
+<!--                    The title of the journal in which the
+                        document is published.                     -->
+<!ELEMENT  journal-title 
+                        (#PCDATA)                                    >
+
+
+<!--                    JOURNAL SUBTITLE                           -->
+<!--                    The subtitle of the journal in which the
+                        document is published.                     -->
+<!ELEMENT  journal-subtitle 
+                        (#PCDATA)                                    >
+
+
+<!--                    ABBREVIATED JOURNAL TITLE                  -->
+<!--                    A short form of the title of the journal
+                        in which the document is published.
+                        Uses CASSI abbreviations.                  -->
+<!ELEMENT  abbrev-journal-title 
+                        (#PCDATA)                                    >
+                        
+
+
+<!--                    JOURNAL URI                              -->
+<!--                    Link to the journal's homepage.       -->
+<!ELEMENT  journal-uri     (#PCDATA %just-rendition;)*                  >
+<!--         id         Unique identifier so the element may be
+                        referenced 
+             added-from When used in references, source for any text 
+                        added to a citation as an enhancement 
+                        (from CrossRef et al.)
+             suppress-in-print
+                        When used in references, should this element 
+                        print? Use attribute only to suppress content.
+                        Values are: "yes"=Suppress and "no"=print  
+             ref-style  How should this element in this citation 
+                        be printed/displayed?
+                        Values are:
+                        superscript     Print/display as a 
+                                        superscript
+                        base-text       Print/display as base text 
+             href       Provides an address or identifier of the
+                        object to which the link points, for
+                        example, a URI or a filename               
+             xlink:title
+                        Describes the meaning of the link in a 
+                        human-readable and displayable fashion
+             xlink:show Describes the requested presentation when 
+                        the link is traversed.  
+                        Values are:
+                          embed    Load the new presentation in the
+                                   place of the link
+                          new      Load a new window, frame, pane, or 
+                                   other presentation
+                          none     No clue for the application
+                          other    Look to other markup for a clue
+                          replace  Load the new resource in the same
+                                   window, frame, pane, or other
+                                   presentation context as the link
+                                   started in
+             xmime:contentType
+                        Per IETF RFC 2045, indicates the expected 
+						format of the link target. 
+-->
+<!ATTLIST  journal-uri
+             id        ID                                 #IMPLIED
+             %reference-atts;  
+             %might-link-atts;                                       
+             %xlink-atts;											>
+
+
+<!-- ================== End Journal Metadata Elements  =========== -->

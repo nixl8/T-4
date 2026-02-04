@@ -1,0 +1,3079 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== -->
+<!--  VERSION:         2.4						    -->
+<!--  PROJECT:         CenDoc Schema                                        -->
+<!--  SCHEMA:          common.xsd                                           -->
+<!--  DESCRIPTION:     Schemas for common, reused elements                  -->
+<!--                                                                        -->
+<!-- ====================================================================== -->
+<!--
+     ======================================================================
+                                CHANGE HISTORY
+     ======================================================================
+	2.4		07/15/2013		js
+	1. Replaced "mml:" prefix for MathML with "m:" [GPMS-156].
+	2. Updated the schema version to 2.4 [GPMS-156].
+
+	2.3.4		03/11/2013		js
+	1. Added <cl:blockquote> as optional child of <cl:example> [GPMS-152].
+	2. Added <cl:simple-section> as optional child of <cl:example> [GPMS-153].
+
+	2.3.3		02/01/2013		js
+	1. Added the attribute "suppress" with the elements <cl:para>, <cl:activities>, <cl:chronology>, <cl:credits-list>, <cl:key-people-list>, 
+		<cl:key-term-list>, <cl:list>, <cl:learn-obj-list>, <cl:outline-list>, <cl:paired-list>, <cl:procedure>, <cl:ref-note-list>, <cl:reviewers-list> 
+		and  <cl:uri-list>  [GPMS-140].
+	2. Added <cl:example> as optional child of <cl:para> [GPMS-142].
+	3. Added "line-spacing" attribute to <cl:para> [GPMS-143].
+
+	2.3		10/24/2012		js/mb
+	1. Created new element <cl:excerpt> [GPMS-112].
+	2. Added <cl:format-group> in <cl:heading-model> [GPMS-114].
+	3. Updated the schema version to 2.3 [GPMS-117].
+	4. Removed element <cl:case> [GPMS-113].
+
+	2.2		09/17/2012		js
+	1. Updated the schema version to 2.2.
+
+	2.1.1		08/09/2012		js
+	1) Added <cl:simple-meta> as optional child of <cl:para> [GPMS-91].
+
+	2.1.0		07/16/2012		js
+	1. Updated schema version to 2.1 (CenDoc with NDH drug extensions) [GPMS-87].
+
+	2.0.11		07/03/2012		js
+	1) Added "suppress" attribute to the elements <cl:dialog>, <cl:epigraph>, <cl:verse-wrapper>, <cl:line-group> and <cl:line>  [GPMS-84].
+
+	2.0.10		06/26/2012		js
+	1) Replaced <extension base="cl:phrase-mixed-type"> in cl:key-term-def-model with unbounded <xsd:choice> that contain all groups from 
+		cl:phrase-mixed-type and added cl:link-group [GPMS-82].
+
+	2.0.5		05/08/2012		js
+	1) Replaced <extension base="cl:phrase-mixed-type"> in cl:learn-obj-model with unbounded <xsd:choice> that contain all groups from 
+		cl:phrase-mixed-type and cl:link-group [GPMS-73].
+
+	2.0.2		04/04/2012		js, mb
+	1) Added <cl:composed-content> as optional child of <cl:ref> [GPMS-67].
+	2) Added <cl:composed-content> as optional child of <cl:legal-citation> [GPMS-68].
+	3) Changed occurence of <xsd:choice> in <cl:ref> to unbounded [GPMS-67]
+
+	2.0		02/27/2012		js
+	1. Added the attribute group cl:suppress-atts in sidebar-model, blockquote-model and note-model. [GPMS-55]
+	2. Un-commented the phone type model [GPMS-56].
+	3. In "cl:event-item-model", replaced element "cl:event-list" with "cl:event-list-div" [GPMS-56].
+
+	2.0		02/17/2012		js
+	1. Updated the schema version number into 2.0 [GPMS-50].
+
+	 1.5.3.0		01/12/2012		js
+	1. Added element <cl:question-section> in <cl:para>. [GPMS-45]
+	2. Changes in <cl:learn-obj-list> [GPMS-44]:
+		- removed <cl:learn:obj-list> recursion
+		- moved <cl:learn-obj-div> so it can repeat as a choice under <cl:learn-obj-list>
+		- added cl:numeration-group, and cl:list-style-optional-group attributes to <cl:learn-obj-div>.
+		- added <cl:para> to <cl:learn-obj-div> model so it matches <cl:learn-obj-list>.
+
+	 1.5.3.0		01/12/2012		js
+	1. Created new attribute group  manual-label-att to accommodate the attribute 'manual-label'[GPMS-36].
+	2. Attribute groups cl:numeration-group, and cl:list-style-optional-group are added with <cl:learn-obj-list> [GPMS-36]
+	3. Made the local attribute manual-label into global attribute.
+     
+	 1.5.3.0		12/05/2011		js
+	1. Added cl:link-group in <cl:learn-obj>. [GPMS-6]
+	
+	 1.5.3.0		12/01/2011		js
+	1. Added element <cl:court> in <cl:legal-citation> model. [GPMS-5]
+	2. Added elements <cl:pagination>, <cl:volume-num>, and <cl:reporter> in <cl:case-citation-type> model. [GPMS-5]
+
+	 1.5.3.0		11/22/2011		js
+	1. Replaced "title-group" with <cl:simple-meta> in <cl:learn-obj-div>.[RFC-201]
+
+	 1.5.3.0		11/14/2011		js
+	1. Added <cl:heading> to <cl:activities> model. [RFC-191].
+	2. Replaced <cl:title-group> with <cl:simple-meta> in <cl:activities>. [RFC-184]
+	3. Replaced <cl:title-group> with <cl:simple-meta> in <cl:procedure> and <cl:step>.  [RFC-183]
+	4. Added optional "list-style" and "numeration" attribute groups to <cl:uri-list>, <cl:credits-list>, 
+		<cl:key-people-list>, <cl:key-term-list>, <cl:outline-list>, and <cl:reviewers-list> [RFC-181]
+
+	 1.5.3.0		10/22/2011		js
+	1. Replaced "title-group" with <cl:simple-mata> in <cl:chronology>. [RFC-196]
+	 
+	1.5.3.0		10/19/2011		js
+	1. Added <cl:footnote>, <cl:footnote-ref>, and the "format-group" of elements to <cl:date-freestyle> model. [RFC-192].
+
+	1.5.3.0	23/09/2011		js
+	1. Moved xref attributes into new attribute group "reference-atts" defined in datatypes.xsd, reused 
+		this group and added reference attributes to <cl:learn-obj>. [RFC-179].
+	2. Added <cl:simple-meta> to <cl:example>. [RFC-174].
+	3. Created attribute groups for "list-style" and "numeration" so they can be reused [RFC-177]
+
+	1.5.3.0	31/08/2011		js
+	1. Moved the complex type element phone-type into datataypes.xsd
+	2. Added new element event-list-div 'chronology model' 
+	3. Added new element event-list in 'Event Item model'
+	4. Removed the attribute speaker-name from speaker-model and speech-model [RFC-126]
+	5. Added the attribute 'type' with the element 'cl:speech' [RFC-127]
+	6. Added the elements bio, contribution in PERSON INFO GROUP
+	7. Added the element link-group in LINE MODEL
+	8. Added the element case-date in LEGAL CITATION  MODEL
+	9. Added the blocks CASE MODEL, CASE CITATION, CASE NAME
+	10. Added the element legal-citation in FOOTNOTE  MODEL
+	11. Added the element note-type in NOTE model
+	12. Added the element verse-wrapper in blockquote model
+	13. Added the blocks PULLED-CONTENT  MODEL, and PULLED-CONTENT
+	14. Elements bibcitation-fielded and bibcitation-freestyle from BIBCITATION GROUP block are changed as 'unbounded'
+
+	NG_1.5.2		04/29/2011		mb
+	1. Added new data type for phone element and new "phone" element with optional "type" attribute to fielded address model. [RFC-124].
+	2. Added new attributes "link-chapter" and "link-section" to xref model. [RFC-125]
+
+	NG_1.5.2		04/19/2011		mb
+	1. Added new "phrase" element with "type" and "position" attributes. [RFC-118] [RFC-120].
+	2. Updated comments.
+
+	NG_1.5.2		03/15/2011		wl
+	Added season element to calendar model to allow for the capture of seasons winter, spring, fall, summer etc. 
+
+	NG_1.5.2		03/11/2011		wl
+	1) added link-group to epigraph
+	2) added aux-ref to link group to handle auxillary reference that need to be supressed
+
+	NG_1.5.2		12/17/2010		wl
+	Added an attribute ordinal to xref to handle the capture of numeric references
+
+	NG_1.5.2		11/18/2010		wl
+	Added media to key-term, key-term-def and key-term entry 
+	
+	1.5.2   Version      CenDoc Production    02/11/10    	      wl
+     ====================================================================== 
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:cl-ext="http://xml.cengage-learning.com/cendoc-ext" xmlns:cl="http://xml.cengage-learning.com/cendoc-core" targetNamespace="http://xml.cengage-learning.com/cendoc-core" elementFormDefault="qualified" attributeFormDefault="unqualified" version="2.4">
+	<xsd:annotation>
+		<xsd:documentation>Common elements</xsd:documentation>
+	</xsd:annotation>
+	<!-- 
+	============================================================================   
+                    INCLUDES
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                   COMMON  COMPONENTS
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                    ADDRESS
+	============================================================================   
+	-->
+	<!--                    ADDRESS                                    -->
+	<xsd:element name="address-freestyle" type="cl:format-mixed-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>Unformatted version of a postal address for a person or an organization.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    STREET                                  -->
+	<xsd:element name="street" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Street name used in address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CITY                                    -->
+	<xsd:element name="city" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>City name used in address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    STATE                                 -->
+	<xsd:element name="state" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>State name used in address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    COUNTRY                             -->
+	<xsd:element name="country" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Country name used in address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    POSTAL CODE                             -->
+	<xsd:element name="postal-code" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Postal code used in address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SUBDIVISION                                -->
+	<xsd:element name="subdivision" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Subdivision name used in address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--          PHONE   TYPE                  -->
+	<xsd:complexType name="phone-type">
+		<xsd:annotation>
+			<xsd:documentation>Datatype for phone element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:string-type">
+				<xsd:attribute name="type" use="optional"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    PHONE                                -->
+	<xsd:element name="phone" type="cl:phone-type">
+		<xsd:annotation>
+			<xsd:documentation>Phone number of any type used in address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                  FIELDED ADDRESS MODEL          -->
+	<xsd:complexType name="address-fielded-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a fielded postal address element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:street" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:city" minOccurs="0"/>
+			<xsd:element ref="cl:state" minOccurs="0"/>
+			<xsd:element ref="cl:country" minOccurs="0"/>
+			<xsd:element ref="cl:postal-code" minOccurs="0"/>
+			<xsd:element ref="cl:subdivision" minOccurs="0"/>
+			<xsd:element ref="cl:phone" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  ADDRESS FIELDED                        -->
+	<xsd:element name="address-fielded" type="cl:address-fielded-model">
+		<xsd:annotation>
+			<xsd:documentation>Fielded version of a postal address for a person or an organization.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 ADDRESS  GROUP                       -->
+	<xsd:group name="address-group">
+		<xsd:annotation>
+			<xsd:documentation>A reused grouping of fielded and freestyle address elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:address-freestyle"/>
+			<xsd:element ref="cl:address-fielded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+				  CREDIT-BYLINE
+	============================================================================   
+	-->
+	<!--                    CREDIT-BYLINE  MODEL                      -->
+	<xsd:complexType name="credit-byline-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a credit or a byline statement.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:person-info" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:org" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    CREDIT-BYLINE                            -->
+	<xsd:element name="credit-byline" type="cl:credit-byline-model">
+		<xsd:annotation>
+			<xsd:documentation>A byline (a signature) of a creator of media, quote etc. or copyright credits info.</xsd:documentation>
+			<xsd:documentation>May include the name of the artist, the owner of the copyright, a permission statement, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    SOURCE
+	============================================================================   
+	-->
+	<!--                    SOURCE  MODEL                        -->
+	<xsd:complexType name="source-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a source element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type-with-id">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:group ref="cl:link-group"/>
+				</xsd:choice>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                   SOURCE                              -->
+	<xsd:element name="source" type="cl:source-model">
+		<xsd:annotation>
+			<xsd:documentation>Information about a resource from which the present content is derived.</xsd:documentation>
+			<xsd:documentation>May include a reference, a citation, the book or journal source of the material etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+				 COMPUTER CODE
+	============================================================================   
+	-->
+	<!--                   COMPUTER CODE MODEL                -->
+	<xsd:complexType name="computer-code-model">
+		<xsd:annotation>
+			<xsd:documentation>code model for the element code </xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:annotation"/>
+				<xsd:element ref="cl:line"/>
+				<xsd:element ref="cl:line-group"/>
+				<xsd:element ref="cl:media"/>
+			</xsd:choice>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  COMPUTER CODE ELEMENT                           -->
+	<xsd:element name="block-computer-code" type="cl:computer-code-model">
+		<xsd:annotation>
+			<xsd:documentation>The code element is an inline element for identifying small fragments of programming language code</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+			   INLINE COMPUTER CODE
+	============================================================================   
+	-->
+	<xsd:complexType name="inline-computer-code-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Inline programming code model for the element code</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:format-group"/>
+			<xsd:group ref="cl:link-group"/>
+			<xsd:element ref="cl:annotation"/>
+			<xsd:element ref="cl:reserved-word"/>
+			<xsd:element ref="cl:tag"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  INLINE COMPUTER CODE ELEMENT                           -->
+	<xsd:element name="inline-computer-code" type="cl:inline-computer-code-model">
+		<xsd:annotation>
+			<xsd:documentation>The code element is an inline element for identifying small fragments of programming language code</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+			    COMPUTER CODE ELEMENTS
+	============================================================================   
+	-->
+	<!--                   TAG  MODEL                           -->
+	<xsd:complexType name="tag-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for tag element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:any namespace="http://xml.cengage-learning.com/cendoc-ext" processContents="skip" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                   TAG  ELEMENT                           -->
+	<xsd:element name="tag" type="cl:tag-model">
+		<xsd:annotation>
+			<xsd:documentation>The tag element is an inline element that identifies an XML or SGML markup construct.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   RESERVED WORD MODEL                           -->
+	<xsd:complexType name="reserved-word-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for reserved word element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:format-group"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--                   RESERVED WORD  ELEMENT                           -->
+	<xsd:element name="reserved-word" type="cl:reserved-word-model">
+		<xsd:annotation>
+			<xsd:documentation>The reserved words element that captures words which have special meaning in the language and 
+			are predefined in the language’s formal specifications.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                                  DATE
+	============================================================================   
+	-->
+	<!--                    CALENDAR  DATE  MODEL                -->
+	<xsd:complexType name="calendar-date-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a calendar date element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:sequence>
+				<xsd:choice>
+					<xsd:element ref="cl:year"/>
+					<xsd:element ref="cl:date-range"/>
+				</xsd:choice>
+				<xsd:element ref="cl:season" minOccurs="0"/>
+				<xsd:element ref="cl:month" minOccurs="0"/>
+				<xsd:element ref="cl:day" minOccurs="0"/>
+			</xsd:sequence>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:date-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    FREESTYLE  DATE  MODEL                -->
+	<xsd:complexType name="freestyle-date-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a freestyle date element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+			<xsd:choice>
+				<xsd:element ref="cl:century" minOccurs="0"/>
+				<xsd:element ref="cl:year" minOccurs="0"/>
+				<xsd:element ref="cl:month" minOccurs="0"/>
+				<xsd:element ref="cl:day" minOccurs="0"/>
+				<xsd:element ref="cl:season" minOccurs="0"/>
+				<xsd:element ref="cl:time" minOccurs="0"/>
+				<xsd:group ref="cl:format-group" minOccurs="0"/>
+				<xsd:element ref="cl:footnote" minOccurs="0"/>
+				<xsd:element ref="cl:footnote-ref" minOccurs="0"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:date-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    SEASON                            -->
+	<xsd:element name="season" type="cl:non-empty-type">
+		<xsd:annotation>
+			<xsd:documentation>Container for season ( winter, fall, spring, summer) info as used in calendar date element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CENTURY                            -->
+	<xsd:element name="century" type="cl:non-empty-type">
+		<xsd:annotation>
+			<xsd:documentation>Container for century info as used in calendar date element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    TIME                            -->
+	<xsd:element name="time" type="cl:non-empty-type">
+		<xsd:annotation>
+			<xsd:documentation>Container for time info as used in calendar date element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CALENDAR  YEAR   MODEL                           -->
+	<xsd:complexType name="year-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a year element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:gYear">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--                    CALENDAR  YEAR                            -->
+	<xsd:element name="year" type="cl:year-model">
+		<xsd:annotation>
+			<xsd:documentation>Calendar year as used for example in calendar date element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CALENDAR  MONTH  MODEL                      -->
+	<xsd:simpleType name="private-month-type">
+		<xsd:annotation>
+			<xsd:documentation>Internal data type used for moth model, restricted to two digits
+			string that can have value between 01 and 12.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:positiveInteger">
+			<xsd:minInclusive value="01"/>
+			<xsd:maxInclusive value="12"/>
+			<xsd:totalDigits value="2" fixed="true"/>
+			<xsd:pattern value="[0-1][0-9]"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!--                    -->
+	<xsd:complexType name="month-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a moth element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="cl:private-month-type">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--                    CALENDAR  MONTH                              -->
+	<xsd:element name="month" type="cl:month-model">
+		<xsd:annotation>
+			<xsd:documentation>Calendar month as used in calendar date element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CALENDAR  DAY  MODEL                            -->
+	<xsd:simpleType name="private-day-type">
+		<xsd:annotation>
+			<xsd:documentation>Internal data type used for a day model, restricted to two digits
+			string that can have value between 01 and 31.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:restriction base="xsd:positiveInteger">
+			<xsd:minInclusive value="01"/>
+			<xsd:maxInclusive value="31"/>
+			<xsd:totalDigits value="2" fixed="true"/>
+			<xsd:pattern value="[0-3][0-9]"/>
+		</xsd:restriction>
+	</xsd:simpleType>
+	<!--                   -->
+	<xsd:complexType name="day-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a day element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="cl:private-day-type">
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--                    CALENDAR  DAY                              -->
+	<xsd:element name="day" type="cl:day-model">
+		<xsd:annotation>
+			<xsd:documentation>Calendar day as used in calendar date element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CALENDAR DATE                             -->
+	<xsd:element name="date-calendar" type="cl:calendar-date-model">
+		<xsd:annotation>
+			<xsd:documentation>A fielded version of the date that must have at least a year element and
+			can contain optional century, month, day and time elements.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   FREESTYLE  DATE                             -->
+	<xsd:element name="date-freestyle" type="cl:freestyle-date-model">
+		<xsd:annotation>
+			<xsd:documentation>A freestyle version of a date.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--               DATE  ATTRIBUTES                      -->
+	<xsd:attributeGroup name="date-atts">
+		<xsd:annotation>
+			<xsd:documentation>Attribute bce-flag: common or Christian Era</xsd:documentation>
+			<xsd:documentation>Attribute circa: used to indicate the degree of precision in the date.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attribute name="bce-flag" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="BCER"/>
+					<xsd:enumeration value="CE"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="circa" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="yes"/>
+					<xsd:enumeration value="no"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--                     DATE   GROUP                     -->
+	<xsd:group name="date-group">
+		<xsd:annotation>
+			<xsd:documentation>A reused grouping of a choice between formatted and freestyle dates.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:date-calendar" minOccurs="0"/>
+			<xsd:element ref="cl:date-freestyle" minOccurs="0"/>
+		</xsd:choice>
+	</xsd:group>
+	<!--            GENERIC   DATE   MODEL                     -->
+	<xsd:complexType name="common-date-model">
+		<xsd:annotation>
+			<xsd:documentation>A reused model of a date in any form.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:date-calendar" minOccurs="0"/>
+			<xsd:element ref="cl:date-freestyle" minOccurs="0"/>
+		</xsd:choice>
+	</xsd:complexType>
+	<!--                    DATE  RANGE   MODE                     -->
+	<xsd:complexType name="date-range-model">
+		<xsd:annotation>
+			<xsd:documentation>A model for date range</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:start-date"/>
+			<xsd:element ref="cl:end-date"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--             DATE  RANGE       -->
+	<xsd:element name="date-range" type="cl:date-range-model">
+		<xsd:annotation>
+			<xsd:documentation>A period of time with start and end date.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--           START  DATE     -->
+	<xsd:element name="start-date" type="cl:common-date-model">
+		<xsd:annotation>
+			<xsd:documentation>A starting point of a period of time.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--          END  DATE       -->
+	<xsd:element name="end-date" type="cl:common-date-model">
+		<xsd:annotation>
+			<xsd:documentation>An ending point of a period of time.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+                      LISTS  
+	============================================================= 
+	-->
+	<!-- 
+   ============================================================= 
+                    ORDINARY LISTS (NUMBER, BULLET, PLAIN)     
+  ============================================================= 
+   -->
+	<!--                    LIST MODEL                                 -->
+	<xsd:complexType name="list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an ordinary list of items</xsd:documentation>
+			<xsd:documentation>Attribute "list-style": Define what character should be placed before each item:
+				unordered	- use a bullet or other symbol character prefix
+				ordered -use a letter or a numeric sequential prefix
+				unformatted - use no prefix character
+				customized - use user-defined prefix.</xsd:documentation>
+			<xsd:documentation>Note:  When value "customized" is selected, the corresponding attribute "custom-label" 
+            must be used to provide the prefix for every item element in the list.</xsd:documentation>
+			<xsd:documentation>Attribute "prefix-word": If a list is a numbered or ordered list it might include a prefix word as well as
+			an ordinal before each item.  For example, "Issue 1", "Issue 2", or "Principle 11", "Principle 12".</xsd:documentation>
+			<xsd:documentation>Attribute "item-length": Are the items in this list long like a paragraph or short like a few words?
+			Values include, e.g., "short".</xsd:documentation>
+			<xsd:documentation>Attribute "continuation" specifies numbering: If "restarts" then numbering of this list should start at "1". 
+			If "continues" then numbering of this list should begin where preceeding list left off.</xsd:documentation>
+			<xsd:documentation>Attribute "folded" specifies can this list be folded (wrapped) to save space? The value is 
+			the number of columns used to display or print the list.</xsd:documentation>
+			<xsd:documentation>Indicates a table is to be printed in multi-column format, with enumerated 
+			values 1-4 indicating number of columns</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:item" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:source" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:list-style-required-group"/>
+		<xsd:attribute name="custom-label" type="cl:non-empty-string" use="optional"/>
+		<xsd:attribute name="prefix-word" type="cl:non-empty-string" use="optional"/>
+		<xsd:attribute name="item-length" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="long"/>
+					<xsd:enumeration value="short"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="folded">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="1"/>
+					<xsd:enumeration value="2"/>
+					<xsd:enumeration value="3"/>
+					<xsd:enumeration value="4"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="continuation" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="continues"/>
+					<xsd:enumeration value="restarts"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    LIST                                       -->
+	<xsd:element name="list" type="cl:list-model">
+		<xsd:annotation>
+			<xsd:documentation>A series of items, each of which may be preceded by a prefix character such as a bullet or a number.  
+			Most of the time,  those prefix characters will be generated automatically by the print or online display system, 
+			based on the values of the  "list-style" attribute.</xsd:documentation>
+			<xsd:documentation>If it is necessary to change the prefix style of an entire list, use the "list-style-override" attribute. 
+			This attribute is used for cases where the normal list item prefix style for this type of document, for example Arabic numbering 
+			for a numbered list, is not what is wanted, and the author needs to specify the prefix style explicitly. This should almost never
+			be used, since the "list-style" attribute should determine the type of list and the stylesheet for the entire document should
+			determine the prefix for that type of list in this context.</xsd:documentation>
+			<xsd:documentation> For the even more rare occasions when the prefix cannot be generated automatically, the attribute 
+			"list-style-override" should be set to "manual-override" and the prefix character(s) must be placed in the "manual-override-label" 
+			attribute of each Item element.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ITEM   MODEL                         -->
+	<xsd:complexType name="item-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an item of the numbered, plain or bulleted list.</xsd:documentation>
+			<xsd:documentation>Attribute "manual-label": Holds the value of the prefix string that  goes before the list item. This attribute
+			should almost never be used, since prefix characters are usually generated for print or display. This attribute should 
+			ONLY be used when the value of the "list-style" attribute of "list" element is set to "manual".</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:blockquote" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:figure" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:table-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:manual-label-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    LIST  ITEM                               -->
+	<xsd:element name="item" type="cl:item-model">
+		<xsd:annotation>
+			<xsd:documentation>One item in a numbered, bulleted, or plain list.</xsd:documentation>
+			<xsd:documentation>Each item may be preceded by a prefix character such as a bullet or a number, which will normally be generated 
+            automatically by the print or online display system.  For the rare case when the prefix character cannot be generated, use the
+            "manual-override-label"  attribute to hold the prefix characters,  including any punctuation, e.g., &lt; item manual-override-label="1a)." &gt; </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--         LIST STYLE ATTRIBUTE GROUP                          -->
+	<xsd:attributeGroup name="list-style-required-group">
+		<xsd:attribute name="list-style" use="required">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="Ordered"/>
+					<xsd:enumeration value="Unordered"/>
+					<xsd:enumeration value="Unformatted"/>
+					<xsd:enumeration value="Customized"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<xsd:attributeGroup name="list-style-optional-group">
+		<xsd:attribute name="list-style" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="Ordered"/>
+					<xsd:enumeration value="Unordered"/>
+					<xsd:enumeration value="Unformatted"/>
+					<xsd:enumeration value="Customized"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!--         LIST NUMERATION ATTRIBUTE GROUP                    -->
+	<xsd:attributeGroup name="numeration-group">
+		<xsd:attribute name="numeration" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="arabic"/>
+					<xsd:enumeration value="loweralpha"/>
+					<xsd:enumeration value="lowerroman"/>
+					<xsd:enumeration value="upperalpha"/>
+					<xsd:enumeration value="upperroman"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:attributeGroup>
+	<!-- 
+   ============================================================= 
+                     ACTIVITIES  LIST     
+   ============================================================= 
+   -->
+	<!--            ACTIVITIES MODEL     -->
+	<xsd:complexType name="activities-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for activities.</xsd:documentation>
+			<xsd:documentation>Attribute "activities-type" : Are the majority of activities in this list  activities to be performed by an individual, a group, in pairs, or is there no clear majority (mixed)?</xsd:documentation>
+			<xsd:documentation>Attribute "activities-group-numbered": Should an embedded activity listing (that is, an activity list inside 
+			another activity list) be numbered as if it were just another list item inside the containing list? Values include,  e.g., "number-as-activity".</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:table-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:heading" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+		</xsd:sequence>
+		<xsd:attribute name="activities-type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="group"/>
+					<xsd:enumeration value="individual"/>
+					<xsd:enumeration value="pair"/>
+					<xsd:enumeration value="mixed"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="activities-group-numbered">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="number-as-activity"/>
+					<xsd:enumeration value="nonumber"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--             ACTIVITIES           -->
+	<xsd:element name="activities" type="cl:activities-model">
+		<xsd:annotation>
+			<xsd:documentation>A list of things for students to perform or accomplish, e.g., interview a local business owner, write a report on
+             area politics.  These are exercises and experiential suggestions, not questions per se, and there are no answers.</xsd:documentation>
+			<xsd:documentation>This list is typically at the end of a chapter or a section, but can be the content of a section.</xsd:documentation>
+			<xsd:documentation>The items may be numbered sequentially.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--	
+	============================================================================   
+                                       CHRONOLOGY
+	============================================================================   	
+   -->
+	<!--                    CHRONOLOGY MODEL                         -->
+	<xsd:complexType name="chronology-model">
+		<xsd:annotation>
+			<xsd:documentation>The model that is called for chronology</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice>
+				<xsd:element ref="cl:event-list" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:event-list-div" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    CHRONOLOGY                               -->
+	<xsd:element name="chronology" type="cl:chronology-model">
+		<xsd:annotation>
+			<xsd:documentation>Container element for lists of events and all the associated elements. It may contain optional 
+			titles and caption and one or more list of events, for exmple "Nobel Prizes" chronology may contain 
+			"Literature Awards", "Peace Awards" etc. lists.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    EVENT LIST  MODEL                       -->
+	<xsd:complexType name="event-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for event list.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:title" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:event-item" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:event-list-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    EVENT LIST                              -->
+	<xsd:element name="event-list" type="cl:event-list-model">
+		<xsd:annotation>
+			<xsd:documentation>A list of chronological sequence of events, for example "Major Battles In Greek-Persian War" . 
+			It may contain title and a caption and might be organized in divisions. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    EVENT LIST  DIVISION                   -->
+	<xsd:element name="event-list-div" type="cl:event-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Some chronologies are divided into sections in which related events are grouped, e.g. by decade.  These
+            sections may begin with a title that describes the relationship or they may just be typographically distinct from other sections.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                  EVENT  DESCRIPTION                 -->
+	<xsd:element name="event-description" type="cl:para-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>Event-description content describes or names something that happened.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                  EVENT  ITEM   MODEL                  -->
+	<xsd:complexType name="event-item-model">
+		<xsd:annotation>
+			<xsd:documentation>The model for one item on the chronology list.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:title" minOccurs="0"/>
+			<xsd:choice>
+				<xsd:group ref="cl:date-group"/>
+				<xsd:element ref="cl:date-range"/>
+			</xsd:choice>
+			<xsd:element ref="cl:event-description" minOccurs="0"/>
+			<xsd:element ref="cl:event-list-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!--             EVENT  ITEM            -->
+	<xsd:element name="event-item" type="cl:event-item-model">
+		<xsd:annotation>
+			<xsd:documentation>An element that keeps a date paired with an associated event or group of events within a 
+			Chronology. Each event-item contains an optional title of the event, a a date (either a single date or date 
+			range) and one or more an event description of what occurred during that time.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================= 
+                    REVIEWERS AND CREDITS  LIST     
+   ============================================================= 
+   -->
+	<!--                    COLLABORATION LIST MODEL                      -->
+	<xsd:complexType name="collaboration-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a reviewers or credits list</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:collaboration-entry" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:collaboration-list-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    CREDITS  LIST                               -->
+	<xsd:element name="credits-list" type="cl:collaboration-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Lists of people and organizations that may appear in  the front matter or back matter of a printed document or 
+			on a credits page on a website, for example a list of  contributors, authors, editors, reviewers, sponsoring institutions, etc. 
+			that have contributed to this volume.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    REVIEWERS  LIST                               -->
+	<xsd:element name="reviewers-list" type="cl:collaboration-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Lists of people and organizations that may appear in  the front matter or back matter of a printed document or 
+			on a credits page on a website, for example a list of  contributors, authors, editors, reviewers, sponsoring institutions, 
+			etc. that have contributed to this volume.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CREDITS LIST  DIVISION                       -->
+	<xsd:element name="collaboration-list-div" type="cl:collaboration-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Some lists are divided into sections in which related entries are grouped, e.g. by letter 
+			in alphabetic order. These sections may begin with a title that describes the relationship or they may just be 
+			typographically distinct from other sections.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CREDITS LIST ENTRY MODEL              -->
+	<xsd:complexType name="collaboration-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for single entry of the collaboration list.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:creator" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:contributor" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:contribution" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:note" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:para" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    CREDITS LIST ENTRY                         -->
+	<xsd:element name="collaboration-entry" type="cl:collaboration-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>One contributor, reviewer, or institution that is listed in a Credits or Reviewers List</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   CONTRIBUTION  MODEL      -->
+	<xsd:complexType name="contribution-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for contribution</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type-with-id">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:element ref="cl:uri"/>
+					<xsd:group ref="cl:cross-reference-group" minOccurs="0" maxOccurs="unbounded"/>
+				</xsd:choice>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                 CONTRIBUTION  ELEMENT      -->
+	<xsd:element name="contribution" type="cl:contribution-model">
+		<xsd:annotation>
+			<xsd:documentation>Points to the chapter, sections, or other elements that the 
+                    creator/contributor  wrote, edited, etc. within this document</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================= 
+                     KEY PEOPLE LIST     
+   ============================================================= 
+   -->
+	<!--                    KEY PEOPLE LIST MODEL                      -->
+	<xsd:complexType name="key-people-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for key people list and for key people list divisions. </xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:key-person-entry" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:key-people-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    KEY PEOPLE LIST                            -->
+	<xsd:element name="key-people-list" type="cl:key-people-list-model">
+		<xsd:annotation>
+			<xsd:documentation>List contains short entries for Key People associated with the topic discussed in a chapter or a section 
+			within this document, significant people mentioned within this chapter or a part etc., for example "Sociology - Early 
+			Thinkers". This list is typically located at the end of a chapter, but it can be the content of a sidebar.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    KEY PEOPLE LIST DIVISION                  -->
+	<xsd:element name="key-people-div" type="cl:key-people-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Some lists are divided into sections in which related entries are grouped, e.g. by letter in 
+			alphabetic order. These sections may begin with a title that describes the relationship or they may just be 
+			typographically distinct from other sections.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    KEY PERSON ENTRY MODEL                     -->
+	<xsd:complexType name="key-person-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>Key person entry content model.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:person"/>
+			<xsd:group ref="cl:cross-reference-group"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    KEY PERSON ENTRY                           -->
+	<xsd:element name="key-person-entry" type="cl:key-person-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>Entry for a person within a Key People List. It holds an information about a person (name, bio, 
+			birth and death dates, affiliation etc.) and a cross-references to a page or a section within this document 
+			where the person is mentioned, described or discussed. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================= 
+                     KEY TERM   LIST     
+   ============================================================= 
+   -->
+	<!--                    KEY TERM LIST MODEL                        -->
+	<xsd:complexType name="key-term-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for key term list or key term list division</xsd:documentation>
+			<xsd:documentation>Attribute "key-list-type": Description of the list type, e.g. "term", "concepts".</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:term-head" minOccurs="0"/>
+			<xsd:element ref="cl:def-head" minOccurs="0"/>
+			<xsd:element ref="cl:key-term-entry" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:key-term-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attribute name="key-list-type" type="xsd:NMTOKEN"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    KEY TERM LIST                              -->
+	<xsd:element name="key-term-list" type="cl:key-term-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Provides an XML structure for a key term list for those cases where one is needed.  The list of key terms 
+			may be created manually or generated automatically.  If the list is generated automatically, this structure need not be used.</xsd:documentation>
+			<xsd:documentation>Key term list is a simple list, without any structural elements in term definition,  and without other components 
+			allowed in glossary list, e.g. hints, references, list divisions etc. It should be used for Key Terms, Key Concepts etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    KEY TERM LIST DIVISION                -->
+	<xsd:element name="key-term-div" type="cl:key-term-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Some lists are divided into sections in which related entries are grouped, e.g. by letter in alphabetic order.  These sections may begin with a title 
+			that describes the relationship or they may just be typographically distinct from other sections.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    KEY TERM LIST ENTRY MODEL                  -->
+	<xsd:complexType name="key-term-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>Key term entry content model</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:key-term"/>
+			<xsd:element ref="cl:aux-ref" minOccurs="0"/>
+			<xsd:element ref="cl:alt-term" minOccurs="0"/>
+			<xsd:element ref="cl:media" minOccurs="0"/>
+			<xsd:element ref="cl:pronunc" minOccurs="0"/>
+			<xsd:element ref="cl:key-term-def" minOccurs="0"/>
+			<xsd:group ref="cl:cross-reference-group"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    KEY TERM LIST ENTRY                        -->
+	<xsd:element name="key-term-entry" type="cl:key-term-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>One key term entry that is listed in a Key Terms List</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    KEY TERM  MODEL                             -->
+	<xsd:complexType name="key-term-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Key term content model</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:choice>
+					<xsd:element ref="cl:media" minOccurs="0"/>
+				</xsd:choice>
+				<xsd:attributeGroup ref="cl:link-optional-att"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+				<xsd:attribute name="role-term-indicator" type="xsd:string" use="optional"/>
+			</xsd:extension>
+		</xsd:complexContent>
+		<!-- Added the  attribute mixed="true" to the complexContent too allow Jouve to parse -->
+	</xsd:complexType>
+	<!--                    KEY TERM                                   -->
+	<xsd:element name="key-term" type="cl:key-term-model">
+		<xsd:annotation>
+			<xsd:documentation>A word, 
+			, term, symbol, etc. that has specific meaning in the subject area and may need to be linked 
+			to a definition, extracted to make a list of terms, or made typographically distinct.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ALT  KEY TERM                                   -->
+	<xsd:element name="alt-term" type="cl:key-term-model">
+		<xsd:annotation>
+			<xsd:documentation>Alternate key term.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    KEY DEFINITION  MODEL                             -->
+	<xsd:complexType name="key-term-def-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Key definition content model</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:phrase-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:media" minOccurs="0"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    KEY TERM DEFINITION                        -->
+	<xsd:element name="key-term-def" type="cl:key-term-def-model">
+		<xsd:annotation>
+			<xsd:documentation>Definition of the key term or concept.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ALTERNATE DEFINITION                       -->
+	<xsd:element name="alt-def" type="cl:key-term-def-model">
+		<xsd:annotation>
+			<xsd:documentation>Alternate definition of the term or concept.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================= 
+                     OUTLINE  LIST     
+   ============================================================= 
+   -->
+	<!--                    OUTLINE LIST MODEL                         -->
+	<xsd:complexType name="outline-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an outline list.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence maxOccurs="unbounded">
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:para" minOccurs="0"/>
+			<xsd:element ref="cl:item" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    OUTLINE LIST                               -->
+	<xsd:element name="outline-list" type="cl:outline-list-model">
+		<xsd:annotation>
+			<xsd:documentation>A list that expresses a hierarchical outline. Inside items are successive outline lists which 
+			create levels in an outline style.</xsd:documentation>
+			<xsd:documentation>Note: it is always possible to create an outline by nesting Lists within the Items of other lists.  
+			The outline structure is meant as a more formal version of that nesting, when the outline aspects are essential 
+			to the content or to the typography. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================= 
+                     PAIRED  LIST     
+   ============================================================= 
+   -->
+	<!--                    PAIRED   LIST  MODEL                       -->
+	<xsd:complexType name="paired-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for paired list.</xsd:documentation>
+			<xsd:documentation>Attribute "list-style": Define what character should be placed before each item:
+				unordered	- use a bullet or other symbol character prefix
+				ordered -use a letter or a numeric sequential prefix
+				unformatted - use no prefix character
+				customized - use user-defined prefix.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:term-head" minOccurs="0"/>
+			<xsd:element ref="cl:def-head" minOccurs="0"/>
+			<xsd:element ref="cl:paired-list-entry" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:source" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    PAIRED   LIST                              -->
+	<xsd:element name="paired-list" type="cl:paired-list-model">
+		<xsd:annotation>
+			<xsd:documentation>A two-part list in which each item consists of a word, phrase, term, symbol, multi-media element, 
+			sentence or paragraph followed by one of more descriptions, discussions, explanations or definitions of that term.</xsd:documentation>
+			<xsd:documentation>Unlike a Glossary, the descriptions do not have to be definitions; a Paired List Entry is merely a term 
+			and some information concerning that item</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    PAIRED  LIST ENTRY  MODEL                  -->
+	<xsd:complexType name="paired-list-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>Content modle for paired list entry.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:item" minOccurs="2" maxOccurs="2"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    PAIRED  LIST ENTRY                         -->
+	<xsd:element name="paired-list-entry" type="cl:paired-list-entry-model">
+		<xsd:annotation>
+			<xsd:documentation> An entry in a list of terms and definitions, containing one term and its definitions.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================= 
+                     PROCEDURE     
+   ============================================================= 
+   -->
+	<!--                    PROCEDURE MODEL                            -->
+	<xsd:complexType name="procedure-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for procedure.</xsd:documentation>
+			<xsd:documentation>Attribute "role": Specifies role of the procedure.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:steps"/>
+				<xsd:element ref="cl:condition"/>
+				<xsd:group ref="cl:float-group"/>
+			</xsd:choice>
+			<xsd:element ref="cl:source" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attribute name="role" type="cl:non-empty-string"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    PROCEDURE                               -->
+	<xsd:element name="procedure" type="cl:procedure-model">
+		<xsd:annotation>
+			<xsd:documentation>A list of steps that need to be performed in a sequence.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    STEPS MODEL                                -->
+	<xsd:complexType name="steps-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a group of steps.</xsd:documentation>
+			<xsd:documentation>Attribute "step-type": Specifies whether this set of steps represents sub-steps or alternative steps.</xsd:documentation>
+			<xsd:documentation>Attribute "performance": Specifies whether the steps have to be performed or not.</xsd:documentation>
+			<xsd:documentation>Attribute "role": Specifies the role of this step.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:step"/>
+				<xsd:element ref="cl:condition"/>
+				<xsd:group ref="cl:float-group"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attribute name="step-type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="alt-step"/>
+					<xsd:enumeration value="sub-step"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="performance">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="optional"/>
+					<xsd:enumeration value="required"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="role" type="cl:non-empty-string"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    STEPS                                    -->
+	<xsd:element name="steps" type="cl:steps-model">
+		<xsd:annotation>
+			<xsd:documentation> A set of steps performed within a procedure and conditions (preconditions, states, results etc.) for each step. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    STEP  MODEL                                -->
+	<xsd:complexType name="step-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for single precedure step.</xsd:documentation>
+			<xsd:documentation>Attribute "performance": Specifies whether the steps have to be performed or not.</xsd:documentation>
+			<xsd:documentation>Attribute "role": Specifies the role of this step.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:steps" minOccurs="0"/>
+				<xsd:element ref="cl:condition" minOccurs="0"/>
+				<xsd:element ref="cl:para" minOccurs="0"/>
+				<xsd:group ref="cl:float-group" minOccurs="0"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attribute name="performance">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="optional"/>
+					<xsd:enumeration value="required"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="role" type="cl:non-empty-string"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    STEP                                       -->
+	<xsd:element name="step" type="cl:step-model">
+		<xsd:annotation>
+			<xsd:documentation>A single step performed within a procedure.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CONDITION  MODEL                    -->
+	<xsd:complexType name="condition-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for condition within a procedure.</xsd:documentation>
+			<xsd:documentation>Attribute "role": Specifies the role of this condition, for example "procedure requirements", "step result".</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:para" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attribute name="role" type="cl:non-empty-string"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    CONDITION                                  -->
+	<xsd:element name="condition" type="cl:condition-model">
+		<xsd:annotation>
+			<xsd:documentation>A condition (prerequisite, state, status etc.) that is required or is a result of the step or the whole procedure.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   REFERENCE / ENDNOTES  LIST
+	============================================================================   
+	-->
+	<!--                    REFERENCES/ENDNOTES LIST MODEL             -->
+	<xsd:complexType name="ref-note-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for references or notes list element.</xsd:documentation>
+			<xsd:documentation>Attribute "ref-style":  If a prefix character needs to be placed before each reference item, the values are:
+                          numbered  - Yes, use a numeric prefix.
+                          citation - Use a constructed citation number that will be used to cite the reference.
+                          unnumbered - Use no prefix character.</xsd:documentation>
+			<xsd:documentation>Attribute "numbering":  Provides information whether to restart numbering with each ref-div or not. </xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:table-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:ref"/>
+				<xsd:element ref="cl:footnote"/>
+				<xsd:element ref="cl:note"/>
+			</xsd:choice>
+			<xsd:element ref="cl:ref-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attribute name="ref-style">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="numbered"/>
+					<xsd:enumeration value="unnumbered"/>
+					<xsd:enumeration value="citation"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="numbering" type="xsd:string"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    REFERENCES/NOTES LIST (BIBLIOGRAPHY)       -->
+	<xsd:element name="ref-note-list" type="cl:ref-note-list-model">
+		<xsd:annotation>
+			<xsd:documentation>A list of the references and/or end notes for a book, chapter, etc..  While "references" usually means cited 
+			references, this element may be used for any of the following lists: Endnotes, Recommended Reading, References, Bibliography, 
+			Additional Material, Suggested Reading, Notes, etc. (Used in conjunctions with the corresponding title element as well as nesting 
+			in a specific section.)</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    REFERENCE  MODEL                           -->
+	<xsd:complexType name="ref-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for reference element.</xsd:documentation>
+			<xsd:documentation>Attribute "ref-type identifies a type of the reference e.g. a book, a journal, a web site, etc.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:group ref="cl:bibcitation-group"/>
+			<xsd:element ref="cl:composed-content"/>
+		</xsd:choice>
+		<xsd:attribute name="ref-type" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="patent"/>
+					<xsd:enumeration value="journal"/>
+					<xsd:enumeration value="conference"/>
+					<xsd:enumeration value="standard"/>
+					<xsd:enumeration value="other"/>
+					<xsd:enumeration value="book"/>
+					<xsd:enumeration value="report"/>
+					<xsd:enumeration value="government"/>
+					<xsd:enumeration value="web"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<!--		<xsd:group ref="cl:bibcitation-group"/> -->
+	</xsd:complexType>
+	<!--                    REFERENCE                                  -->
+	<xsd:element name="ref" type="cl:ref-model">
+		<xsd:annotation>
+			<xsd:documentation>Bibliographic citation that describes a cited work or a suggested work.</xsd:documentation>
+			<xsd:documentation>References can be stored in two places: 1) at the point of reference (where the citation is), or 
+			2) in a references list that places the references all together in one place, usually at the end of a book or chapter.  
+			When the reference is stored at the first point of reference, subsequent citations to the same reference may point 
+			back to the first reference.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    REFERENCE  DIVISION  MODEL      -->
+	<xsd:complexType name="ref-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for reference list division element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:display-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:list-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:table-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:ref"/>
+				<xsd:element ref="cl:footnote"/>
+				<xsd:element ref="cl:note"/>
+			</xsd:choice>
+			<xsd:element ref="cl:ref-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    REFERENCE  DIVISION  MODEL      -->
+	<xsd:element name="ref-div" type="cl:ref-div-model">
+		<xsd:annotation>
+			<xsd:documentation>A collection of references within a References/Endnotes list, grouped together
+			and, potentially, introduced by a title and an explanatory paragraph.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+			 EMAIL  ADDRESS    
+	============================================================= 
+	-->
+	<!--                   EMAIL  ADDRESS  MODEL                            -->
+	<xsd:complexType name="email-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for email address element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attributeGroup ref="cl:link-required-att"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    EMAIL  ADDRESS                      -->
+	<xsd:element name="email" type="cl:email-model">
+		<xsd:annotation>
+			<xsd:documentation>Inline markup identifying an email address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================= 
+                     URI  LIST     
+	============================================================= 
+	-->
+	<!--                    URI LIST MODEL                             -->
+	<xsd:complexType name="uri-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a list of URI (Uniform Resource Indicators) - WWW addresses intended as active links. </xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:uri-entry" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:uri-list-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    URI LIST                                   -->
+	<xsd:element name="uri-list" type="cl:uri-list-model">
+		<xsd:annotation>
+			<xsd:documentation>A list of weblinks and their optional descriptions. It is used to produce web content, as a list of web 
+			resources and references, as an additional research  guide etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    URI LIST DIVISION  MODEL                   -->
+	<xsd:complexType name="uri-list-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for URI list division.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group" minOccurs="0"/>
+			<xsd:element ref="cl:caption" minOccurs="0"/>
+			<xsd:element ref="cl:uri-entry" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:uri-list-div" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    URI LIST DIVISION                          -->
+	<xsd:element name="uri-list-div" type="cl:uri-list-div-model">
+		<xsd:annotation>
+			<xsd:documentation>URI list can be divided into sections in which related links are grouped.  These sections may begin with a title 
+			and optional caption that describes the relationship or they may just be  typographically distinct from other sections.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    URI LIST ENTRY  MODEL                      -->
+	<xsd:complexType name="uri-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for URI list entry.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:uri"/>
+			<xsd:element ref="cl:uri-description" minOccurs="0"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    URI LIST ENTRY                             -->
+	<xsd:element name="uri-entry" type="cl:uri-entry-model">
+		<xsd:annotation>
+			<xsd:documentation>One entry in a URI list that holds one URI info and optional description.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    URI  DESCRIPTION                            -->
+	<xsd:complexType name="uri-description-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for URI description.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:para" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    URI  DESCRIPTION                            -->
+	<xsd:element name="uri-description" type="cl:uri-description-model">
+		<xsd:annotation>
+			<xsd:documentation>Textual description of the URI link. It can be printed after the actual link or used online as a "tool-tip”.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    URI LINK  MODEL                            -->
+	<xsd:complexType name="uri-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for URI link element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attributeGroup ref="cl:link-required-att"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    URI LINK                                 -->
+	<xsd:element name="uri" type="cl:uri-model">
+		<xsd:annotation>
+			<xsd:documentation>Uniform Resource Indicator, an address on the World Wide Web intended 
+			as a live link. Also used inside a list item in a uri-list. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================================   
+                   PARAGRAPH  LEVEL  ELEMENTS
+   ============================================================================   
+	-->
+	<!-- 
+   ============================================================================   
+                                ANNOTATION
+   ============================================================================   
+    -->
+	<!--                    ANNOTATION  MODEL                           -->
+	<xsd:complexType name="annotation-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an annotation element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attribute name="type" type="cl:non-empty-string">
+			<xsd:annotation>
+				<xsd:documentation>An optional attribute describing a type of the annotation. For example "AIE"
+				defines annotation type used in Annotated Instructor Edition.</xsd:documentation>
+			</xsd:annotation>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                    ANNOTATION                                  -->
+	<xsd:element name="annotation" type="cl:annotation-model">
+		<xsd:annotation>
+			<xsd:documentation>Annotations can be used within the text flow and within bibliographic citations.</xsd:documentation>
+			<xsd:documentation>Within a text flow the annotation is an additional note or remark inserted into the text that 
+			is created to service a specific activity or use or designated for a specific audience. Usually set 
+			off typographically and externalized from the text flow, for example in print by moving to the margin 
+			or gutter and online to a pop-up window.</xsd:documentation>
+			<xsd:documentation>Within bibliographic citations, the annotation describes the essential details of the work and 
+			its relevance to the topic. Usually printed below the bibliographic citation.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================================   
+                                BLOCKQUOTE
+   ============================================================================   
+    -->
+	<!--                    BLOCKQUOTE  MODEL                           -->
+	<xsd:complexType name="blockquote-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a blockquote element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:heading" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:verse-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:print-line-numbers-atts"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    BLOCKQUOTE                                  -->
+	<xsd:element name="blockquote" type="cl:blockquote-model">
+		<xsd:annotation>
+			<xsd:documentation>An extended quotation extracted from another source cited within the document.  
+			Usually set off typographically, for example by inset margins, space before and after, italics, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================================   
+                   PULLED- CONTENT
+   ============================================================================   
+  -->
+	<!--                    PULLED-CONTENT  MODEL                           -->
+	<xsd:complexType name="pulled-content-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a pulled content element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:heading" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:verse-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:sequence>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:print-line-numbers-atts"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+	</xsd:complexType>
+	<!--                    PULLED-CONTENT                                  -->
+	<xsd:element name="pulled-content" type="cl:pulled-content-model">
+		<xsd:annotation>
+			<xsd:documentation>content that is not quoted but pulled out from the text. sually set off typographically, 
+			for example by inset margins, space before and after, italics, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================================   
+                   DIALOG
+   ============================================================================   
+  -->
+	<!--                    DIALOG  MODEL                              -->
+	<xsd:complexType name="dialog-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for dialog.</xsd:documentation>
+			<xsd:documentation>Attribute "display-speaker": Is the speaker name displayed as part of the text?  Values include, 
+			e.g., "show-speaker".</xsd:documentation>
+			<xsd:documentation>Attribute "print-line-numbers": Determines whether line numbers should be added during typesetting. </xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:sequence minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:para" minOccurs="0"/>
+				<xsd:element ref="cl:speech" minOccurs="0"/>
+				<xsd:group ref="cl:float-group" minOccurs="0"/>
+			</xsd:sequence>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attribute name="display-speaker">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="hide"/>
+					<xsd:enumeration value="show"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:print-line-numbers-atts"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    DIALOG                                     -->
+	<xsd:element name="dialog" type="cl:dialog-model">
+		<xsd:annotation>
+			<xsd:documentation>An exchange, real or imaginary, between two or more entities, for example, between a doctor and a patient, 
+			between two people conducting commercial business, between a person and a machine, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SPEECH MODEL                               -->
+	<xsd:complexType name="speech-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for speach element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:speaker"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:para"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attribute name="type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:token">
+					<xsd:enumeration value="answer"/>
+					<xsd:enumeration value="question"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    SPEECH                                     -->
+	<xsd:element name="speech" type="cl:speech-model">
+		<xsd:annotation>
+			<xsd:documentation>One exchange in a dialog, modeled as a paragraph even if it is only a few words</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SPEAKER  MODEL                             -->
+	<xsd:complexType name="speaker-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for speaker element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:group ref="cl:person-name-group" minOccurs="0" maxOccurs="unbounded"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    SPEAKER                                    -->
+	<xsd:element name="speaker" type="cl:speaker-model">
+		<xsd:annotation>
+			<xsd:documentation>One who utters a speech as part of a dialog.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    STAGE DIRECTION                            -->
+	<xsd:element name="stage-direction" type="cl:format-mixed-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>A stage direction within a dialog.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+   ============================================================================   
+                   EPIGRAPH 
+   ============================================================================   
+	-->
+	<!--                    EPIGRAPH MODEL                             -->
+	<xsd:complexType name="epigraph-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for epigraph.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:sequence>
+					<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+					<xsd:choice minOccurs="0" maxOccurs="unbounded">
+						<xsd:element ref="cl:credit-byline"/>
+						<xsd:group ref="cl:link-group"/>
+						<xsd:element ref="cl:source"/>
+					</xsd:choice>
+				</xsd:sequence>
+				<xsd:attributeGroup ref="cl:numbering-atts"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+				<xsd:attributeGroup ref="cl:suppress-atts"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    EPIGRAPH                                   -->
+	<xsd:element name="epigraph" type="cl:epigraph-model">
+		<xsd:annotation>
+			<xsd:documentation>A quotation used at the start of a chapter or a section to make a point or set a tone.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   EXAMPLE
+	============================================================================   
+	-->
+	<!--                    EXAMPLE MODEL                              -->
+	<xsd:complexType name="example-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for an example and extract elements.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:para" minOccurs="0"/>
+				<xsd:element ref="cl:heading" minOccurs="0"/>
+				<xsd:element ref="cl:blockquote" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:float-group" minOccurs="0"/>
+			</xsd:choice>
+			<xsd:element ref="cl:simple-section" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    EXAMPLE                                    -->
+	<xsd:element name="example" type="cl:example-model">
+		<xsd:annotation>
+			<xsd:documentation>A formal, block example.  Usually set off typographically, for example by inset margins, 
+			space before and after, italics, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+		============================================================================   
+						EXCERPT
+		============================================================================   
+	-->
+	<!--                    EXCERPT  MODEL                           -->
+	<xsd:complexType name="excerpt-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a excerpt element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:heading" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:verse-wrapper" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:quiz" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:dialog" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+			<xsd:element ref="cl:simple-section" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:print-line-numbers-atts"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    EXCERPT                                  -->
+	<xsd:element name="excerpt" type="cl:excerpt-model">
+		<xsd:annotation>
+			<xsd:documentation>A segment copied from a longer work, such as a book, a speech or a play.
+			It can be as short as a couple sentences and as long as several print pages in length.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                  HEADING 
+	============================================================================   
+	-->
+	<!--                  HEADING  MODEL                                        -->
+	<xsd:complexType name="heading-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a heading element.</xsd:documentation>
+			<xsd:documentation>Attribute "head-level": Indicates heading levels. Within table cell it may be used by a formatting 
+			 system to set levels of indent in the stub cells or choose shading for an entire table or a table cell. Inside 
+			 blockquote or figure it may be used to typeset headings resembling a nested sections.</xsd:documentation>
+			<xsd:documentation>Attribute "head-type": Indicates heading type, e.g. "row" or "column"</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:phrase-group"/>
+			<xsd:group ref="cl:format-group"/>
+		</xsd:choice>
+		<xsd:attribute name="head-level">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="1"/>
+					<xsd:enumeration value="2"/>
+					<xsd:enumeration value="3"/>
+					<xsd:enumeration value="4"/>
+					<xsd:enumeration value="5"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="head-type" type="cl:non-empty-string"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                  HEADING                                                 -->
+	<xsd:element name="heading" type="cl:heading-model">
+		<xsd:annotation>
+			<xsd:documentation>A "heading" is used only within table cells or inside blockquote or figure. This is not part of the document hierarchy, 
+			but typically used to achieve a particular appearance or organize text in section-like fashion.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   LEARNING OBJECTIVES LIST
+	============================================================================   
+	-->
+	<!--                    LEARNING OBJECTIVES MODEL                  -->
+	<xsd:complexType name="learn-obj-list-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a list of learning objectives.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:learn-obj-div"/>
+				<xsd:element ref="cl:para"/>
+				<xsd:element ref="cl:learn-obj"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    LEARNING OBJECTIVES                        -->
+	<xsd:element name="learn-obj-list" type="cl:learn-obj-list-model">
+		<xsd:annotation>
+			<xsd:documentation>A statement, typically in list form, of the learning objectives of a document, a chapter, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    LEARNING OBJECTIVES DIVISION  MODEL        -->
+	<xsd:complexType name="learn-obj-div-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for learning objectives list division element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:learn-obj-div"/>
+				<xsd:element ref="cl:para"/>
+				<xsd:element ref="cl:learn-obj"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:numeration-group"/>
+		<xsd:attributeGroup ref="cl:list-style-optional-group"/>
+	</xsd:complexType>
+	<!--                    LEARNING OBJECTIVES DIVISION               -->
+	<xsd:element name="learn-obj-div" type="cl:learn-obj-div-model">
+		<xsd:annotation>
+			<xsd:documentation> A group of learning objectives, used as a wrapper element to enable nested, hierarchical learning objectives lists.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    LEARNING OBJECTIVE  MODEL                  -->
+	<xsd:complexType name="learn-obj-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a single learning objective..</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:phrase-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:format-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:break-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:reference-atts"/>
+		<xsd:attributeGroup ref="cl:manual-label-att"/>
+	</xsd:complexType>
+	<!--                    LEARNING OBJECTIVE                         -->
+	<xsd:element name="learn-obj" type="cl:learn-obj-model">
+		<xsd:annotation>
+			<xsd:documentation>The purpose of the paragraph, activity, etc. A statement of what the student will be able  do 
+			after completion of the chapter, section, etc.</xsd:documentation>
+			<xsd:documentation>This element is used in several ways: 1) As small display objects, used as marginal notes, 
+			inserted non-hierarchical headings, etc.;  2) used as part of a Learning Objectives featured object. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    NOTE
+	============================================================================   
+	-->
+	<!--                    NOTE  MODEL                               -->
+	<xsd:complexType name="note-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a note element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:attribute name="note-type" type="xsd:string"/>
+	</xsd:complexType>
+	<!--                    NOTE IN TEXT                               -->
+	<xsd:element name="note" type="cl:note-model">
+		<xsd:annotation>
+			<xsd:documentation>A note to the reader, either placed in the margin or inline with the text, typically headed 
+            with the automatically generated word "Note: " or a special note icon.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    PARAGRAPH 
+	============================================================================   
+	-->
+	<!--                    PARAGRAPH  MODEL                       -->
+	<xsd:complexType name="para-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for para element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:run-in-head" minOccurs="0"/>
+				<xsd:element ref="cl:question-section" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:example" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:group ref="cl:para-contents-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:any namespace="http://xml.cengage-learning.com/cendoc-ext" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:attributeGroup ref="cl:line-spacing-att"/>
+		<xsd:attribute name="restart" use="optional">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="yes"/>
+					<xsd:enumeration value="no"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                    PARAGRAPH                                  -->
+	<xsd:element name="para" type="cl:para-model">
+		<xsd:annotation>
+			<xsd:documentation>A textual paragraph.</xsd:documentation>
+			<xsd:documentation>Note: This is not a well-formed paragraph as defined in English class, this is a structural unit 
+               which may be only a few words in length.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                RUN IN PARA HEAD                                -->
+	<xsd:element name="run-in-head" type="cl:base-title-model">
+		<xsd:annotation>
+			<xsd:documentation>Used in a paragraph with a title often known as a run-in head</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    PERSON
+	============================================================================   
+	-->
+	<!--                PERSON INFO GROUP                         -->
+	<xsd:group name="person-info">
+		<xsd:annotation>
+			<xsd:documentation>Reused group of personal information.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:person-name"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:affiliation"/>
+				<xsd:element ref="cl:credentials"/>
+				<xsd:element ref="cl:uri"/>
+				<xsd:element ref="cl:bio"/>
+				<xsd:element ref="cl:contribution"/>
+			</xsd:choice>
+		</xsd:sequence>
+	</xsd:group>
+	<!--                    PERSON   MODEL                             -->
+	<xsd:complexType name="person-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a person element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:person-name"/>
+			<xsd:element ref="cl:birth-date" minOccurs="0"/>
+			<xsd:element ref="cl:death-date" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:para"/>
+				<xsd:element ref="cl:affiliation"/>
+				<xsd:element ref="cl:credentials"/>
+				<xsd:element ref="cl:uri"/>
+				<xsd:element ref="cl:bio"/>
+				<xsd:element ref="cl:media"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    PERSON                      -->
+	<xsd:element name="person" type="cl:person-model">
+		<xsd:annotation>
+			<xsd:documentation>A container for an information about individual. It contains persons name and optional
+			other details like for example birth and death info, credentials into, bio, picture etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    BIRTH DATE                  -->
+	<xsd:element name="birth-date" type="cl:freestyle-date-model">
+		<xsd:annotation>
+			<xsd:documentation>Container that holds person's birth date info.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DEATH DATE                   -->
+	<xsd:element name="death-date" type="cl:freestyle-date-model">
+		<xsd:annotation>
+			<xsd:documentation>Container that holds person's death date info.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CREDENTIALS                 -->
+	<xsd:element name="credentials" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Certifications, such an EMT, or Oracle certified.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    AFFILIATION  MODEL          -->
+	<xsd:complexType name="affil-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for affiliation  element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type-with-id">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:group ref="cl:address-group"/>
+				</xsd:choice>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    AFFILIATION                 -->
+	<xsd:element name="affiliation" type="cl:affil-model">
+		<xsd:annotation>
+			<xsd:documentation>complete or partial affiliation of a person. May include the academic title, the name of
+			an organization, institute, department, etc., and a full or partial institutional address.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                   BIO                          -->
+	<xsd:element name="bio" type="cl:para-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>Biographical sketch about a person, e.g. the author of a document or person
+			associated with a topic discussed in a section, a chapter or other section. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   READING PASSAGE
+	============================================================================   
+	-->
+	<!--                    READING PASSAGE  MODEL                    -->
+	<xsd:complexType name="reading-passage-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for reading passage.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice maxOccurs="unbounded">
+			<xsd:any namespace="##any" processContents="skip" minOccurs="0"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:anyAttribute namespace="##other" processContents="skip"/>
+	</xsd:complexType>
+	<!--                    READING PASSAGE                           -->
+	<xsd:element name="reading-passage" type="cl:reading-passage-model">
+		<xsd:annotation>
+			<xsd:documentation>An annotated extract from another publication with some comments, numbering or other additions to the source.</xsd:documentation>
+			<xsd:documentation>These may be line by line diagrammatic annotations, making the content  of this element just a graphic.  If not graphic, 
+			the content of this element could be any structure or combination.</xsd:documentation>
+			<xsd:documentation>Content of this element is not validated so it won't affect overall documument parsing.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   SIDEBAR
+	============================================================================   
+	-->
+	<!--                    SIDEBAR BODY MODEL                  -->
+	<xsd:complexType name="sidebar-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a sidebar, which is a structure that may be used at the paragraph level.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:complex-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:group ref="cl:para-level-group" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:simple-section" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:numbering-atts"/>
+		<xsd:attributeGroup ref="cl:position-atts"/>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                    SIDEBAR                              -->
+	<xsd:element name="sidebar" type="cl:sidebar-model">
+		<xsd:annotation>
+			<xsd:documentation>A piece of related content (a coherent topic) within the text that is NOT part of the document 
+			hierarchy and that is typically set off with special typographic treatment or other visual distinction, for example, 
+			boxed text, screened text, set in a  colored font, or as a separate pop-up window. Such floating content is 
+			structurally similar to other sections but differ in not being an explicit part of the hierarchy in the document. 
+			Rather they are standalone pieces that float within that hierarchy.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   VERSE  
+	============================================================================   
+	-->
+	<!--            VERSE  WRAPPER  MODEL               -->
+	<xsd:complexType name="verse-wrapper-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a verse wrapper.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:auto-generate" minOccurs="0"/>
+			<xsd:element ref="cl:simple-meta" minOccurs="0"/>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:element ref="cl:verse" maxOccurs="unbounded"/>
+			<xsd:group ref="cl:ending-group" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+	</xsd:complexType>
+	<!--                 VERSE  WRAPPER                 -->
+	<xsd:element name="verse-wrapper" type="cl:verse-wrapper-model">
+		<xsd:annotation>
+			<xsd:documentation>Container for a verse and elements associated with the verse (title, metadata, list of notes, author's name etc.)</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 VERSE  MODEL                   -->
+	<xsd:complexType name="verse-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a verse.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:epigraph" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:line" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:line-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:media" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:note" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:sidebar" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                       VERSE                    -->
+	<xsd:element name="verse" type="cl:verse-model">
+		<xsd:annotation>
+			<xsd:documentation>A poem, a song or other type of content representing a literary form written in 
+			metrical feet forming rhythmical lines.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--              LINE  GROUP  MODEL                -->
+	<xsd:complexType name="line-group-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for group of lines in a verse.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:group ref="cl:title-group"/>
+			<xsd:element ref="cl:epigraph" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:choice>
+				<xsd:element ref="cl:line" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:line-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:media" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:note" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:para" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:space" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:attribute name="line-group-type">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="canto"/>
+					<xsd:enumeration value="couplet"/>
+					<xsd:enumeration value="freeverse"/>
+					<xsd:enumeration value="octet"/>
+					<xsd:enumeration value="quatrain"/>
+					<xsd:enumeration value="quintain"/>
+					<xsd:enumeration value="refrain"/>
+					<xsd:enumeration value="sestet"/>
+					<xsd:enumeration value="sonnet"/>
+					<xsd:enumeration value="stanza"/>
+					<xsd:enumeration value="triplet"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                   LINE  GROUP                  -->
+	<xsd:element name="line-group" type="cl:line-group-model">
+		<xsd:annotation>
+			<xsd:documentation>The linegroup element pulls the lines of a content to form a group of text where each line 
+			has separate meaning. (i.e. stanza, freeverse or couplet.) This wraps the content of lines together to form 
+			needed display options or functional handling.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                 LINE   MODEL                   -->
+	<xsd:complexType name="line-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for single line of a verse.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:format-group"/>
+			<xsd:group ref="cl:link-group"/>
+			<xsd:element ref="cl:space"/>
+			<xsd:element ref="cl:tag"/>
+			<xsd:element ref="cl:note"/>
+			<xsd:element ref="cl:reserved-word"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:suppress-atts"/>
+		<xsd:attribute name="line-number" type="cl:non-empty-string"/>
+		<xsd:attribute name="justify">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="full"/>
+					<xsd:enumeration value="center"/>
+					<xsd:enumeration value="left"/>
+					<xsd:enumeration value="right"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attribute name="line-designator">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="first-line"/>
+					<xsd:enumeration value="last-line"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+	</xsd:complexType>
+	<!--                    LINE                        -->
+	<xsd:element name="line" type="cl:line-model">
+		<xsd:annotation>
+			<xsd:documentation>Handles a single line of a text (verse. Can be attributed with a line number 
+			or line designator to indicate its place within the verse.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                SPACE  MODEL                    -->
+	<xsd:complexType name="space-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for space element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:positiveInteger">
+				<xsd:attribute name="space-units">
+					<xsd:simpleType>
+						<xsd:restriction base="xsd:NMTOKEN">
+							<xsd:enumeration value="chars"/>
+							<xsd:enumeration value="lines"/>
+							<xsd:enumeration value="pages"/>
+							<xsd:enumeration value="paras"/>
+							<xsd:enumeration value="picas"/>
+							<xsd:enumeration value="points"/>
+							<xsd:enumeration value="words"/>
+						</xsd:restriction>
+					</xsd:simpleType>
+				</xsd:attribute>
+				<xsd:attribute name="axis">
+					<xsd:simpleType>
+						<xsd:restriction base="xsd:NMTOKEN">
+							<xsd:enumeration value="horizontal"/>
+							<xsd:enumeration value="vertical"/>
+						</xsd:restriction>
+					</xsd:simpleType>
+				</xsd:attribute>
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+	<!--                       SPACE                     -->
+	<xsd:element name="space" type="cl:space-model">
+		<xsd:annotation>
+			<xsd:documentation>Allows for the idendentation. Use most often in poetry to shows spacing of creator.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   PHRASE LEVEL ELEMENTS
+	============================================================================   
+	-->
+	<!--
+	============================================================================   
+                   ACRONYM
+	============================================================================   
+	-->
+	<!--                    ACRONYM  MODEL                              -->
+	<xsd:complexType name="acronym-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for the acronym element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    ACRONYM                                    -->
+	<xsd:element name="acronym" type="cl:acronym-model">
+		<xsd:annotation>
+			<xsd:documentation>This element indicates an acronym in text.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ACRONYM DEFINITION MODEL                -->
+	<xsd:complexType name="acronym-def-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for acronym element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:phrase-mixed-type">
+				<xsd:attributeGroup ref="cl:link-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    ACRONYM DEFINITION                         -->
+	<xsd:element name="acronym-def" type="cl:acronym-model">
+		<xsd:annotation>
+			<xsd:documentation>This element indicates an acronym definition in the text.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    LEGAL  CITATION
+	============================================================================   
+	-->
+	<!--                    LEGAL CITATION  MODEL                 -->
+	<xsd:complexType name="legal-citation-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for legal citation.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:element ref="cl:case-name"/>
+					<xsd:element ref="cl:court"/>
+					<xsd:element ref="cl:case-citation"/>
+					<xsd:element ref="cl:case-date"/>
+					<xsd:element ref="cl:composed-content"/>
+				</xsd:choice>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    LEGAL CITATION                             -->
+	<xsd:element name="legal-citation" type="cl:legal-citation-model">
+		<xsd:annotation>
+			<xsd:documentation>The name of the case and location of the case in a reporter</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+			CASE ELEMENTS 
+	============================================================================   
+	-->
+	<!--                    CASE DATE                              -->
+	<xsd:complexType name="case-date-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for the legal case date.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:element name="case-date" type="cl:case-date-type">
+		<xsd:annotation>
+			<xsd:documentation>Date of the legal case as cited in the reporter, usually a year of the decision.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    CASE CITATION                              -->
+	<xsd:complexType name="case-citation-type" mixed="true">
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+					<xsd:element ref="cl:pagination" minOccurs="0" maxOccurs="unbounded"/>
+					<xsd:element ref="cl:volume-num" minOccurs="0" maxOccurs="unbounded"/>
+					<xsd:element ref="cl:reporter" minOccurs="0" maxOccurs="unbounded"/>
+				</xsd:choice>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:element name="case-citation" type="cl:case-citation-type">
+		<xsd:annotation>
+			<xsd:documentation>The location of the case in a reporter.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:complexType name="case-name-type" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for the legal case name.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:group ref="cl:link-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    CASE NAME                                  -->
+	<xsd:element name="case-name" type="cl:case-name-type">
+		<xsd:annotation>
+			<xsd:documentation>A name for the case, possibly the full name, possibly an abbreviated name as shown in the reporter.</xsd:documentation>
+			<xsd:documentation>Note:  At the present time, there is not enough information to generate the Index of Cases from 
+			these names, since for some case names, the party names will need to be reversed in the Index. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:element name="case-meta" type="cl:case-meta-type">
+		<xsd:annotation>
+			<xsd:documentation>Legal metadata for a court case, containing legal citation, case date etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<xsd:complexType name="case-meta-type">
+		<xsd:annotation>
+			<xsd:documentation>Content model for case metadata.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:legal-citation" minOccurs="0"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:element ref="cl:case-date" minOccurs="0"/>
+				<xsd:element ref="cl:case-citation" minOccurs="0"/>
+				<xsd:element ref="cl:case-name" minOccurs="0"/>
+			</xsd:choice>
+		</xsd:sequence>
+	</xsd:complexType>
+	<!-- 
+	============================================================================   
+                    ORGANIZATION
+	============================================================================   
+	-->
+	<!--                    ORGANIZATION  NAME                     -->
+	<xsd:element name="org-name" type="cl:format-mixed-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>Name of the organizartion.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    ORGANIZATION  MODEL                     -->
+	<xsd:complexType name="org-model">
+		<xsd:sequence>
+			<xsd:element ref="cl:org-name"/>
+			<xsd:choice minOccurs="0" maxOccurs="unbounded">
+				<xsd:group ref="cl:address-group" minOccurs="0" maxOccurs="unbounded"/>
+				<xsd:element ref="cl:uri" minOccurs="0" maxOccurs="unbounded"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    ORGANIZATION                               -->
+	<xsd:element name="org" type="cl:org-model">
+		<xsd:annotation>
+			<xsd:documentation>An organization such as a university or a corporation that is associated with the chapter or document, 
+			for example as the creator of document content, when that creator is a committee, board, corporation, or other 
+			organization rather than a person.  Might be used to generate the company name index.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    PERSON  NAME
+	============================================================================   
+	-->
+	<!--              PERSON  NAME  GROUP                             -->
+	<xsd:group name="person-name-group">
+		<xsd:choice>
+			<xsd:element ref="cl:surname" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:given-names" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:degrees" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!--              PERSON  NAME  MODEL                             -->
+	<xsd:complexType name="person-name-model" mixed="true">
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:person-name-group"/>
+		</xsd:choice>
+		<xsd:attribute name="namestyle">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="western"/>
+					<xsd:enumeration value="islensk"/>
+					<xsd:enumeration value="eastern"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+		<xsd:attributeGroup ref="cl:link-optional-att"/>
+	</xsd:complexType>
+	<!--              PERSON  NAME                                  -->
+	<xsd:element name="person-name" type="cl:person-name-model">
+		<xsd:annotation>
+			<xsd:documentation>Container element to hold all the name information for an individual such as an author, 
+			editor, contributor, etc.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    SURNAME                                    -->
+	<xsd:element name="surname" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>he surname (family name) of an individual, for example "Williams" for "Chuck G. Williams, Jr." 
+			If a person has only one name (Cher, Pele) that is considered to be the surname.</xsd:documentation>
+			<xsd:documentation>Note: In this example the " Chuck G." is the &lt;given-names&gt; and the ", Jr." is merely data characters.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                GIVEN  NAMES                                   -->
+	<xsd:element name="given-names" type="cl:format-mixed-type">
+		<xsd:annotation>
+			<xsd:documentation>All the parts of an individuals name that are not the Last Name (surname/family name), 
+			for example "Chuck G." for "Chuck G. Williams, Jr.". Such names may include first names, middle names, 
+			maiden or birth names, previous spouse's name, etc.</xsd:documentation>
+			<xsd:documentation>Note: In this example the "Williams" is the &lt;surname&gt; and the ", Jr." is merely data characters. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    DEGREES                                    -->
+	<xsd:element name="degrees" type="cl:string-type">
+		<xsd:annotation>
+			<xsd:documentation>Academic titles, such as "MD", "PhD". "MSN", "RN", "CCRN" that may follow a name.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    PHRASE
+	============================================================================   
+	-->
+	<!--                    PHRASE  MODEL                            -->
+	<xsd:complexType name="phrase-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for phrase element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:element ref="cl:phrase" minOccurs="0" maxOccurs="unbounded"/>
+				</xsd:choice>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+				<xsd:attributeGroup ref="cl:position-atts"/>
+				<xsd:attribute name="type" type="xsd:string" use="optional"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    PHRASE                                      -->
+	<xsd:element name="phrase" type="cl:phrase-model">
+		<xsd:annotation>
+			<xsd:documentation>A span of text with no specific semantics, a generic wrapper for 
+			a group of words which may have styling and metadata specific to it. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                    QUOTE
+	============================================================================   
+	-->
+	<!--                    QUOTE  MODEL                            -->
+	<xsd:complexType name="quote-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for quote element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:choice minOccurs="0" maxOccurs="unbounded">
+					<xsd:element ref="cl:credit-byline" minOccurs="0" maxOccurs="unbounded"/>
+					<xsd:element ref="cl:source" minOccurs="0" maxOccurs="unbounded"/>
+				</xsd:choice>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    QUOTE                                      -->
+	<xsd:element name="quote" type="cl:quote-model">
+		<xsd:annotation>
+			<xsd:documentation>Verbatim material from another source that is iinserted inline within the text.  
+            Block quotes use the elements &lt;extract&gt; or &lt;epigraph&gt;. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   REFERENCES ELEMENTS
+	============================================================================   
+	-->
+	<!-- 
+	============================================================================   
+                    BIBCITATION
+	============================================================================   
+	-->
+	<!--                    FIELDED  BIBLIOGRAPHIC  CITATION  MODEL             -->
+	<xsd:complexType name="bibcitation-fielded-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a fielded bibiographic citation element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:element ref="cl:title" minOccurs="0"/>
+			<xsd:element ref="cl:subtitle" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:variant-title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:alt-title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:source-title" minOccurs="0"/>
+			<xsd:element ref="cl:creator" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:contributor" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:pub-date" minOccurs="0"/>
+			<xsd:element ref="cl:copyright-year" minOccurs="0"/>
+			<xsd:element ref="cl:edition" minOccurs="0"/>
+			<xsd:element ref="cl:volume-num" minOccurs="0"/>
+			<xsd:element ref="cl:part-num" minOccurs="0"/>
+			<xsd:element ref="cl:issue" minOccurs="0"/>
+			<xsd:element ref="cl:isbn" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:issn" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:doi" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:cip-data" minOccurs="0"/>
+			<xsd:element ref="cl:branding" minOccurs="0"/>
+			<xsd:element ref="cl:pagination" minOccurs="0"/>
+			<xsd:element ref="cl:uri" minOccurs="0"/>
+			<xsd:element ref="cl:annotation" minOccurs="0"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    FIELDED  BIBLIOGRAPHIC  CITATION  ELEMENT             -->
+	<xsd:element name="bibcitation-fielded" type="cl:bibcitation-fielded-model">
+		<xsd:annotation>
+			<xsd:documentation>Fielded bibliographic citation.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	-->
+	<!--               BIBCITATION  ELEMENTS  GROUP                -->
+	<xsd:group name="bibcitation-elements-group">
+		<xsd:annotation>
+			<xsd:documentation>Includes all components of bibliographic citation.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:subtitle" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:alt-title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:variant-title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:source-title" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:creator" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:contributor" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:pub-date" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:copyright-year" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:edition" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:volume-num" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:part-num" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:issue" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:isbn" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:issn" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:doi" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:cip-data" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:branding" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:pagination" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:uri" minOccurs="0" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:annotation" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!--                FREESTYLE   BIBLIOGRAPHIC  CITATION  MODEL             -->
+	<xsd:complexType name="bibcitation-freestyle-model" mixed="true">
+		<xsd:choice minOccurs="0" maxOccurs="unbounded">
+			<xsd:group ref="cl:bibcitation-elements-group"/>
+			<xsd:group ref="cl:format-group"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                    MIXED  BIBLIOGRAPHIC  CITATION  ELEMENT             -->
+	<xsd:element name="bibcitation-freestyle" type="cl:bibcitation-freestyle-model">
+		<xsd:annotation>
+			<xsd:documentation>Mixed content bibliographic citation.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	-->
+	<!--                    BIBCITATION GROUP                                 -->
+	<xsd:group name="bibcitation-group">
+		<xsd:choice>
+			<xsd:element ref="cl:bibcitation-fielded" maxOccurs="unbounded"/>
+			<xsd:element ref="cl:bibcitation-freestyle" maxOccurs="unbounded"/>
+		</xsd:choice>
+	</xsd:group>
+	<!-- 
+	============================================================================   
+                    ISSUE
+	============================================================================   
+	-->
+	<xsd:element name="issue" type="cl:para-type-with-id">
+		<xsd:annotation>
+			<xsd:documentation>The issue of a cited journal.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   PAGINATION
+	============================================================================   
+	-->
+	<!--                     PAGINATION  MODEL                        -->
+	<xsd:complexType name="pagination-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a pagination element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:choice>
+			<xsd:element ref="cl:consecutive-pages"/>
+			<xsd:element ref="cl:non-consecutive-pages"/>
+			<xsd:element ref="cl:system-pages"/>
+		</xsd:choice>
+		<xsd:attributeGroup ref="cl:id-optional-att"/>
+	</xsd:complexType>
+	<!--                     PAGINATION                               -->
+	<xsd:element name="pagination" type="cl:pagination-model">
+		<xsd:annotation>
+			<xsd:documentation>There are three generic types of pagination: consecutive, nonconsecutive for publications
+			in which advertising and illustrations interrupt pagination continuity, or system-generated "fake" 
+			page numbers that may be used for document ordering. </xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                     CONSECUTIVE PAGES  MODEL                     -->
+	<xsd:complexType name="consecutive-pages-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a consecutive pages element.</xsd:documentation>
+			<xsd:documentation>Attribute "begin-num": start page number.</xsd:documentation>
+			<xsd:documentation>Attribute "end-num": end page number.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:empty-type">
+				<xsd:attribute name="begin-num" type="xsd:NMTOKEN" use="required"/>
+				<xsd:attribute name="end-num" type="xsd:NMTOKEN"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                     CONSECUTIVE PAGES                      -->
+	<xsd:element name="consecutive-pages" type="cl:consecutive-pages-model">
+		<xsd:annotation>
+			<xsd:documentation>Uninterrupted printed pages of cited material.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                     NON-CONSECUTIVE PAGES  MODEL     -->
+	<xsd:complexType name="non-consecutive-pages-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a  element.</xsd:documentation>
+			<xsd:documentation>Attribute "begin-num": start page number.</xsd:documentation>
+			<xsd:documentation>Attribute "num-pages": number of pages.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:empty-type">
+				<xsd:attribute name="begin-num" type="xsd:NMTOKEN" use="required"/>
+				<xsd:attribute name="num-pages" type="xsd:NMTOKEN"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                     NON-CONSECUTIVE PAGES              -->
+	<xsd:element name="non-consecutive-pages" type="cl:non-consecutive-pages-model">
+		<xsd:annotation>
+			<xsd:documentation>Interrupted printed pages of cited material.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                     SYSTEM  PAGES  MODEL                     -->
+	<xsd:complexType name="system-pages-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for a system pages element.</xsd:documentation>
+			<xsd:documentation>Attribute "page-num": page number.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent>
+			<xsd:extension base="cl:empty-type">
+				<xsd:attribute name="page-num" type="xsd:NMTOKEN" use="required"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                     SYSTEM  PAGES                          -->
+	<xsd:element name="system-pages" type="cl:system-pages-model">
+		<xsd:annotation>
+			<xsd:documentation>System-generated pages of cited material.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--
+	============================================================================   
+                   CITATION  REFERENCE 
+	============================================================================   
+	-->
+	<!--                    CITATION  MODEL                              -->
+	<xsd:complexType name="citation-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for citation element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attributeGroup ref="cl:link-required-att"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    CITATION  MODEL                              -->
+	<xsd:element name="citation" type="cl:citation-model">
+		<xsd:annotation>
+			<xsd:documentation>Reference to one of the items in a References List (Bibliography, References, Endnotes, Additional Readings, etc.)</xsd:documentation>
+			<xsd:documentation>Note: There is no requirement that items in a References list or Bibliography be cited within the text.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   CROSS REFERENCES
+	============================================================================   
+	-->
+	<!-- 					  AUXILIARY  REFERENCE MODEL				 -->
+	<xsd:complexType name="aux-ref-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for auxiliary cross-reference</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type-with-id">
+				<xsd:attributeGroup ref="cl:link-required-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<xsd:element name="aux-ref" type="cl:aux-ref-model">
+		<xsd:annotation>
+			<xsd:documentation>Auxiliary reference used for things that don’t act as an active links, for example 
+			page references to a specific page numbers.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    EXTERNAL X(CROSS) REFERENCE  MODEL      -->
+	<xsd:complexType name="ext-xref-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for external cross-reference</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type-with-id">
+				<xsd:attributeGroup ref="cl:link-required-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    EXTERNAL X(CROSS) REFERENCE          -->
+	<xsd:element name="ext-xref" type="cl:ext-xref-model">
+		<xsd:annotation>
+			<xsd:documentation>Cross-reference to a page(s) or to a part, chapter, table etc. of an external
+			document (e.g. from test to textbook, or from textbook to complimentary CD). This element is used 
+			for print and may be hyperlinked and used online as a "hot" reference.</xsd:documentation>
+			<xsd:documentation>This element displays its content and doesn't auto fgenerate any text.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    X(CROSS) REFERENCE   MODEL              -->
+	<xsd:complexType name="xref-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for cross reference element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type">
+				<xsd:attributeGroup ref="cl:link-required-att"/>
+				<xsd:attributeGroup ref="cl:reference-atts"/>
+				<xsd:attributeGroup ref="cl:id-optional-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    X(CROSS) REFERENCE                         -->
+	<xsd:element name="xref" type="cl:xref-model">
+		<xsd:annotation>
+			<xsd:documentation>Cross-reference to another part of the document (for example to another section within 
+			chapter,  or to a figure, table, case study, etc.).</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!-- 
+	============================================================================   
+                   FOOTNOTE
+	============================================================================   
+	-->
+	<!--                    FOOTNOTE  MODEL                            -->
+	<xsd:complexType name="footnote-model">
+		<xsd:annotation>
+			<xsd:documentation>Content model for footnote or endnote element.</xsd:documentation>
+		</xsd:annotation>
+		<xsd:sequence>
+			<xsd:element ref="cl:metadata-wrapper" minOccurs="0"/>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element ref="cl:para"/>
+				<xsd:element ref="cl:blockquote" minOccurs="0"/>
+				<xsd:element ref="cl:legal-citation" minOccurs="0"/>
+			</xsd:choice>
+		</xsd:sequence>
+		<xsd:attribute name="footnote-override">
+			<xsd:simpleType>
+				<xsd:restriction base="xsd:NMTOKEN">
+					<xsd:enumeration value="footnote"/>
+					<xsd:enumeration value="endnote"/>
+				</xsd:restriction>
+			</xsd:simpleType>
+		</xsd:attribute>
+		<xsd:attributeGroup ref="cl:id-required-att"/>
+	</xsd:complexType>
+	<!--                    FOOTNOTE                        -->
+	<xsd:element name="footnote" type="cl:footnote-model">
+		<xsd:annotation>
+			<xsd:documentation>An annotation to the text, typically set at the bottom of the page in a printed book.
+			Footnotes within tables are typically placed after the table, at the bottom.</xsd:documentation>
+			<xsd:documentation>May also be collected at the end of a chapter or document as end notes 
+			in the Reference Note List.</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--                    FOOTNOTE REFERENCE   MODEL                      -->
+	<xsd:complexType name="footnote-ref-model" mixed="true">
+		<xsd:annotation>
+			<xsd:documentation>Content model for footnote ref</xsd:documentation>
+		</xsd:annotation>
+		<xsd:complexContent mixed="true">
+			<xsd:extension base="cl:format-mixed-type-with-id">
+				<xsd:attributeGroup ref="cl:link-required-att"/>
+			</xsd:extension>
+		</xsd:complexContent>
+	</xsd:complexType>
+	<!--                    FOOTNOTE REFERENCE                         -->
+	<xsd:element name="footnote-ref" type="cl:footnote-ref-model">
+		<xsd:annotation>
+			<xsd:documentation>Pointer to an annotation to the text.  The note being referenced may be positioned at
+			the bottom of the page, in a separate window, or collected into a Reference Note List</xsd:documentation>
+		</xsd:annotation>
+	</xsd:element>
+	<!--         MANUAL LABEL ATTRIBUTE GROUP                          -->
+	<xsd:attributeGroup name="manual-label-att">
+		<xsd:attribute name="manual-label"/>
+	</xsd:attributeGroup>
+	<!--
+	-->
+</xsd:schema>

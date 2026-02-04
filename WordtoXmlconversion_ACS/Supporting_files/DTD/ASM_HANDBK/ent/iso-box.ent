@@ -1,0 +1,61 @@
+
+<!--
+     File isobox.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+<!ENTITY boxDL            "AMP#x02557;" ><!--lower left quadrant -->
+<!ENTITY boxDl            "AMP#x02556;" ><!--lower left quadrant -->
+<!ENTITY boxdL            "AMP#x02555;" ><!--lower left quadrant -->
+<!ENTITY boxdl            "AMP#x02510;" ><!--lower left quadrant -->
+<!ENTITY boxDR            "AMP#x02554;" ><!--lower right quadrant -->
+<!ENTITY boxDr            "AMP#x02553;" ><!--lower right quadrant -->
+<!ENTITY boxdR            "AMP#x02552;" ><!--lower right quadrant -->
+<!ENTITY boxdr            "AMP#x0250C;" ><!--lower right quadrant -->
+<!ENTITY boxH             "AMP#x02550;" ><!--horizontal line -->
+<!ENTITY boxh             "AMP#x02500;" ><!--horizontal line  -->
+<!ENTITY boxHD            "AMP#x02566;" ><!--lower left and right quadrants -->
+<!ENTITY boxHd            "AMP#x02564;" ><!--lower left and right quadrants -->
+<!ENTITY boxhD            "AMP#x02565;" ><!--lower left and right quadrants -->
+<!ENTITY boxhd            "AMP#x0252C;" ><!--lower left and right quadrants -->
+<!ENTITY boxHU            "AMP#x02569;" ><!--upper left and right quadrants -->
+<!ENTITY boxHu            "AMP#x02567;" ><!--upper left and right quadrants -->
+<!ENTITY boxhU            "AMP#x02568;" ><!--upper left and right quadrants -->
+<!ENTITY boxhu            "AMP#x02534;" ><!--upper left and right quadrants -->
+<!ENTITY boxUL            "AMP#x0255D;" ><!--upper left quadrant -->
+<!ENTITY boxUl            "AMP#x0255C;" ><!--upper left quadrant -->
+<!ENTITY boxuL            "AMP#x0255B;" ><!--upper left quadrant -->
+<!ENTITY boxul            "AMP#x02518;" ><!--upper left quadrant -->
+<!ENTITY boxUR            "AMP#x0255A;" ><!--upper right quadrant -->
+<!ENTITY boxUr            "AMP#x02559;" ><!--upper right quadrant -->
+<!ENTITY boxuR            "AMP#x02558;" ><!--upper right quadrant -->
+<!ENTITY boxur            "AMP#x02514;" ><!--upper right quadrant -->
+<!ENTITY boxV             "AMP#x02551;" ><!--vertical line -->
+<!ENTITY boxv             "AMP#x02502;" ><!--vertical line -->
+<!ENTITY boxVH            "AMP#x0256C;" ><!--all four quadrants -->
+<!ENTITY boxVh            "AMP#x0256B;" ><!--all four quadrants -->
+<!ENTITY boxvH            "AMP#x0256A;" ><!--all four quadrants -->
+<!ENTITY boxvh            "AMP#x0253C;" ><!--all four quadrants -->
+<!ENTITY boxVL            "AMP#x02563;" ><!--upper and lower left quadrants -->
+<!ENTITY boxVl            "AMP#x02562;" ><!--upper and lower left quadrants -->
+<!ENTITY boxvL            "AMP#x02561;" ><!--upper and lower left quadrants -->
+<!ENTITY boxvl            "AMP#x02524;" ><!--upper and lower left quadrants -->
+<!ENTITY boxVR            "AMP#x02560;" ><!--upper and lower right quadrants -->
+<!ENTITY boxVr            "AMP#x0255F;" ><!--upper and lower right quadrants -->
+<!ENTITY boxvR            "AMP#x0255E;" ><!--upper and lower right quadrants -->
+<!ENTITY boxvr            "AMP#x0251C;" ><!--upper and lower right quadrants -->

@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!DOCTYPE Composer PUBLIC "-//Arbortext//DTD Composer 1.0//EN"
+			       "../doctypes/composer/composer.dtd"  
+[<!ENTITY % stock PUBLIC "-//Arbortext//DTD Fragment - ATI Stock filter list//EN" "../composer/stock.ent">
+%stock;
+<!ENTITY % mathml PUBLIC "-//Design Science//DTD Fragment - Math filter list//EN" "mathml.ent">
+%mathml;
+]>
+
+<Composer>
+  <Label>Compose using XSL Targeting FO</Label>
+  <Documentation>
+  </Documentation>
+  <Interface>
+
+    <!-- Parameters for Epic Generator filter -->   
+    <Parameter name="document" idref="epicGenerator.docId"/>
+    <Parameter name="graphicsHref" idref="epicGenerator.graphicsHref"/>
+    <Parameter name="graphicsPath" idref="epicGenerator.graphicsPath"/>
+    <Parameter name="entSubFname" idref="epicGenerator.entSubFname"/>
+    <Parameter name="generateEpicDirectives" idref="epicGenerator.generateEpicDirectives"/>
+    <Parameter name="generateDeclHandlerEvents" idref="epicGenerator.generateDeclHandlerEvents"/>
+    <Parameter name="dontCopyGraphics"
+	       idref="epicGenerator.dontCopyGraphics"/>
+    <Parameter name="dontModifyHref"
+	       idref="epicGenerator.dontModifyHref"/>
+    <Parameter name="changetracking" idref="epicGenerator.changetracking"/>
+    <Parameter name="resolveDitaConref"
+	       idref="epicGenerator.resolveDitaConref"/>
+	       	       
+    <!-- Parameters for DITA Postprocessing filter -->
+    <Parameter name="ditaProcessing"
+               idref="ditaPostprocessor.ditaProcessing" />
+    <Parameter name="ditaFilePath"
+               idref="ditaPostprocessor.filePath" />
+    <Parameter name="ditaRDSRootElement"
+               idref="ditaPostprocessor.ditaRDSRootElement" />
+    <Parameter name="ditaRDSKeyword"
+               idref="ditaPostprocessor.ditaRDSKeyword" />
+    <Parameter name="ditaRDSIdentifier"
+               idref="ditaPostprocessor.ditaRDSIdentifier" />
+    <Parameter name="ditaRDSStorage"
+               idref="ditaPostprocessor.ditaRDSStorage" />
+    <Parameter name="ditaTraceLevel"
+               idref="ditaPostprocessor.ditaTraceLevel" />
+
+    <!-- Parameters for Link Resolver filter -->
+    <Parameter name="dcamSessionId" idref="dcam.sessionId"/>
+    <Parameter name="dcamDocSetId" idref="dcam.docSetId"/>
+    <Parameter name="dcamUseRemoteSession" idref="dcam.useRemoteSession"/>
+    <Parameter name="dcamServiceLocation" idref="dcam.location"/>
+    <Parameter name="dcamDatabaseName" idref="dcam.databaseName"/>
+
+    <!-- Parameters for DITA Translator filter -->
+    <Parameter name="ditaStyledElementsFile"
+               idref="ditaStyledElementsTranslator.styledElementsFile" />
+    <Parameter name="ditaGeneralizeUnstyled"
+               idref="ditaStyledElementsTranslator.generalizeUnstyled" />
+
+    <!-- Parameters for the ATI Change Tracking filter -->	
+    <Parameter name="atictFilter.disable" type="boolean" required="no">
+      <Label>Disable the atict filter, allowing the markup to pass through.</Label>
+      <Documentation>Change tracking markup is normally converted into _font 
+tags, which are then processed by the xsl style sheet.  But
+FOSI formatting handles atict natively so we allow the atict
+markup through by setting this parameter to true.  The default
+is false.  This ccf parameter controls two filter parameters.
+      </Documentation>
+      <Value default="yes">false</Value>
+    </Parameter>
+    <Parameter name="atictFilter.hidedeletes" idref="atictFilter.hidedeletes"/>
+
+    <!-- Parameters for XSL Transformer filter -->
+    <Parameter name="stylesheet" idref="xslTransformer.stylesheet"/>
+    <Parameter name="transformerParams" 
+               idref="xslTransformer.transformerParams"/>
+
+    <!-- Parameters for Extension Handler filter -->
+    <Parameter name="extConfigFile" idref="extensionHandler.propsConfigFile"/>
+
+    <!-- Parameters for FO Propagator filter -->
+    <Parameter name="foConfigFile" idref="foPropagator.propsConfigFile"/>
+
+    <!-- Parameters for switch filter -->
+    <Parameter name="processingType"/>
+
+    <!-- Parameters for Epic Serializer filter -->
+    <Parameter name="docID" idref="epicSerializer.docId"/>
+	<Parameter name="convertPI" 
+	       idref="epicSerializer.convertPI"/>               
+
+    <!-- Parameters for File Serializer filter -->
+    <Parameter name="serializedOutputFile" 
+	       idref="fileSerializer.outputFile"/>
+    <Parameter name="html.entSubFname" 
+	       idref="fileSerializer.html.entSubFname"/>
+    <Parameter name="text.entSubFname" 
+	       idref="fileSerializer.text.entSubFname"/>
+    <Parameter name="xml.entSubFname" 
+	       idref="fileSerializer.xml.entSubFname"/>
+
+    <!-- Parameters for MathMLTransformer filter -->
+    <Parameter name="target" idref="mathmlTransformer.target"/>
+
+    &serverProfilerParameters;
+    &clientProfilerParameters;
+  </Interface>
+  <Resource>
+    <Label></Label>
+    <Documentation></Documentation>
+    &epicGenerator; 
+    &serverProfiler;
+    &clientProfiler;
+    &xslTransformer; 
+    &fileSerializer; 
+    &errorHandler;
+    &switch;
+    &mathmlTransformer;
+    &epicSerializer;
+    &namespaceFixer;
+    &atiEventConverter;
+    &foPropagator;
+    &extensionHandler;
+    &linkResolver;
+    &ditaPostProcessor;
+    &ditaStyledElementsTranslator;
+    &atictFilter;
+  </Resource>
+
+  <Pipeline     startFilters="epic_generator">
+    <Filter id="epic_generator" filterDefRef="epicGenerator">
+            <FilterParameter name="docId">
+        <ComposerParameter name="document"/>
+      </FilterParameter>
+      <FilterParameter name="entSubFname">
+        <ComposerParameter name="entSubFname"/>
+      </FilterParameter>
+      <FilterParameter name="graphicsHref">
+        <ComposerParameter name="graphicsHref"/>
+      </FilterParameter>
+      <FilterParameter name="graphicsPath">
+        <ComposerParameter name="graphicsPath"/>
+      </FilterParameter>
+      <FilterParameter name="generateEpicDirectives">
+        <ComposerParameter name="generateEpicDirectives"/>
+      </FilterParameter>
+      <FilterParameter name="generateDeclHandlerEvents">
+        <ComposerParameter name="generateDeclHandlerEvents"/>
+      </FilterParameter>
+      <FilterParameter name="changetracking">
+        <ComposerParameter name="changetracking"/>
+      </FilterParameter>
+      <FilterParameter name="resolveDitaConref">
+        <ComposerParameter name="resolveDitaConref"/>
+      </FilterParameter>            
+    </Filter>
+    
+    <Filter id="ditaPostprocessor" filterDefRef="ditaPostprocessor">
+      <FilterParameter name="ditaProcessing">
+        <ComposerParameter name="ditaProcessing" />
+      </FilterParameter>
+      <FilterParameter name="filePath" >
+        <ComposerParameter name="ditaFilePath" />
+      </FilterParameter>
+      <FilterParameter name="ditaRDSRootElement" >
+        <ComposerParameter name="ditaRDSRootElement" />
+      </FilterParameter>
+      <FilterParameter name="ditaRDSKeyword" >
+        <ComposerParameter name="ditaRDSKeyword" />
+      </FilterParameter>	  
+      <FilterParameter name="ditaRDSIdentifier" >
+        <ComposerParameter name="ditaRDSIdentifier" />
+      </FilterParameter>
+      <FilterParameter name="ditaRDSStorage" >
+        <ComposerParameter name="ditaRDSStorage" />
+      </FilterParameter>	  
+      <FilterParameter name="ditaTraceLevel">
+        <ComposerParameter name="ditaTraceLevel" />
+      </FilterParameter>
+      <Input filterRef="epic_generator" />
+    </Filter>
+
+    <Filter id="profiler1" filterDefRef="serverProfiler">
+      <FilterParameter name="logicalExpression">
+        <ComposerParameter name="prof.logicalExpression"/>
+      </FilterParameter>
+	  <FilterParameter name="docID">
+	    <ComposerParameter name="document"/>
+	  </FilterParameter>
+      <Input filterRef="ditaPostprocessor"/>
+    </Filter>
+
+    <Filter id="linkResolver" filterDefRef="linkresolver">
+      <FilterParameter name="dcam.docID">
+        <ComposerParameter name="document"/>
+      </FilterParameter>
+      <FilterParameter name="dcam.sessionId">
+        <ComposerParameter name="dcamSessionId"/>
+      </FilterParameter>
+      <FilterParameter name="dcam.docSetId">
+        <ComposerParameter name="dcamDocSetId"/>
+      </FilterParameter>
+      <FilterParameter name="dcam.location">
+        <ComposerParameter name="dcamServiceLocation"/>
+      </FilterParameter>
+      <FilterParameter name="dcam.databaseName">
+        <ComposerParameter name="dcamDatabaseName"/>
+      </FilterParameter>
+      <FilterParameter name="dcam.useRemoteSession">
+        <ComposerParameter name="dcamUseRemoteSession"/>
+      </FilterParameter>
+      <FilterParameter name="serverProfiler.logicalExpression">
+        <ComposerParameter name="prof.logicalExpression"/>
+      </FilterParameter>
+      <FilterParameter name="dcam.docID">
+	<ComposerParameter name="document"/>
+      </FilterParameter>
+      <FilterParameter name="serverProfiler.docID">
+	<ComposerParameter name="document"/>
+      </FilterParameter>
+      <Input filterRef="profiler1"/>
+    </Filter>
+
+    <Filter id="profiler2" filterDefRef="clientProfiler">
+      <FilterParameter name="targetAttributes">
+        <ComposerParameter name="prof.targetAttributes"/>
+	  </FilterParameter>
+	  <FilterParameter name="ProfilePIName">
+        <ComposerParameter name="prof.ProfilePIName"/>
+	  </FilterParameter>
+	  <FilterParameter name="ProfileValuesPIName">
+        <ComposerParameter name="prof.ProfileValuesPIName"/>
+	  </FilterParameter>
+	  <FilterParameter name="docID">
+	    <ComposerParameter name="document"/>
+	  </FilterParameter>
+	  <Input filterRef="linkResolver"/>
+    </Filter>
+
+    <Filter id="ditaTranslator" filterDefRef="ditaStyledElementsTranslator">
+      <FilterParameter name="ditaProcessing" >
+        <ComposerParameter name="ditaProcessing" />
+      </FilterParameter>
+      <FilterParameter name="styledElementsFile" >
+        <ComposerParameter name="ditaStyledElementsFile" />
+      </FilterParameter>
+      <FilterParameter name="generalizeUnstyled" >
+        <ComposerParameter name="ditaGeneralizeUnstyled" />
+      </FilterParameter>         
+      <FilterParameter name="ditaTraceLevel">
+        <ComposerParameter name="ditaTraceLevel" />
+      </FilterParameter>
+      <Input filterRef="profiler2" />
+    </Filter>
+
+    <Filter filterDefRef="atictFilter" id="changetracking">
+      <Label>Convert change tracking markup to _font processing instructions</Label>
+      <FilterParameter name="passatict">
+        <ComposerParameter name="atictFilter.disable"/>
+      </FilterParameter>
+      <FilterParameter name="disablefontpi">
+        <ComposerParameter name="atictFilter.disable"/>
+      </FilterParameter>
+      <FilterParameter name="hidedeletes">
+        <ComposerParameter name="atictFilter.hidedeletes"/>
+      </FilterParameter>
+      <Input filterRef="ditaTranslator"/>
+    </Filter>
+
+    <Filter id="xsl_transformer" filterDefRef="xslTransformer">
+      <FilterParameter name="stylesheet">
+        <ComposerParameter name="stylesheet"/>
+      </FilterParameter>
+      <FilterParameter name="transformerParams">
+        <ComposerParameter name="transformerParams"/>
+      </FilterParameter>
+      <FilterParameter name="foComposerVendor">
+        <Value>PTC/Arbortext</Value>
+      </FilterParameter>
+      <Input filterRef="changetracking"/>
+    </Filter>
+
+    <Filter id="ati_event_converter" filterDefRef="atiEventConverter">
+      <Input filterRef="xsl_transformer" />
+    </Filter>
+
+    <Filter id="namespace_fixer" filterDefRef="namespaceFixer">
+      <FilterParameter name="originNamespace">
+        <Value>http://www.w3.org/1999/XSL/Format</Value>
+      </FilterParameter>
+      <FilterParameter name="prefix">
+        <Value>fo</Value>
+      </FilterParameter>
+      <Input filterRef="ati_event_converter"/>
+    </Filter>
+
+    <Filter id="namespace_fixer2" filterDefRef="namespaceFixer">
+      <FilterParameter name="originNamespace">
+        <Value>http://www.arbortext.com/namespace/XslFoExtensions</Value>
+      </FilterParameter>
+      <FilterParameter name="prefix">
+        <Value>atixslfoext</Value>
+      </FilterParameter>
+      <Input filterRef="namespace_fixer"/>
+    </Filter>
+
+    <Filter id="mathml_transformer" filterDefRef="mathmlTransformer">
+      <FilterParameter name="target">
+        <Value>screen</Value>
+      </FilterParameter>
+      <Input filterRef="namespace_fixer2"/>
+    </Filter>
+
+    <Filter id="extension_handler" filterDefRef="extensionHandler">
+      <FilterParameter name="propsConfigFile">
+        <ComposerParameter name="extConfigFile"/>
+      </FilterParameter>
+      <Input filterRef="mathml_transformer"/>
+    </Filter>
+
+    <Filter id="fo_propagator" filterDefRef="foPropagator">
+      <FilterParameter name="propsConfigFile">
+        <ComposerParameter name="foConfigFile"/>
+      </FilterParameter>
+      <Input filterRef="extension_handler"/>
+    </Filter>
+
+    <Filter id="_switch" filterDefRef="switch">
+      <FilterParameter name="pipeName1">
+        <Value>smallDoc</Value>
+      </FilterParameter>
+      <FilterParameter name="pipeName2">
+        <Value>bigDoc</Value>
+      </FilterParameter>
+      <FilterParameter name="outputPipe">
+        <ComposerParameter name="processingType"/>
+      </FilterParameter>
+      <Input filterRef="fo_propagator"/>
+    </Filter>
+
+    <Filter id="epic_serializer" filterDefRef="epicSerializer">
+      <FilterParameter name="docId">
+        <ComposerParameter name="docID"/>
+      </FilterParameter> 
+      <FilterParameter name="convertPI">
+        <ComposerParameter name="convertPI"/>
+      </FilterParameter>
+      <Input filterRef="_switch" pipeName="pipe1"/>
+    </Filter>
+
+    <Filter id="file_serializer" filterDefRef="fileSerializer">
+      <FilterParameter name="doctype-public">
+        <Value>-//Arbortext//DTD XSL fo-result//EN</Value>
+      </FilterParameter> 
+      <FilterParameter name="doctype-system">
+        <Value>xsl-fo.dtd</Value>
+      </FilterParameter> 
+      <FilterParameter name="html.entSubFname">
+	<ComposerParameter name="html.entSubFname"/>
+      </FilterParameter> 
+      <FilterParameter name="method">
+	<Value>xml</Value>
+      </FilterParameter>
+      <FilterParameter name="outputFile">
+        <ComposerParameter name="serializedOutputFile"/>
+      </FilterParameter> 
+      <FilterParameter name="text.entSubFname">
+	<ComposerParameter name="text.entSubFname"/>
+      </FilterParameter>
+      <FilterParameter name="xml.entSubFname">
+	<ComposerParameter name="xml.entSubFname"/>
+      </FilterParameter> 
+      <Input filterRef="xsl_transformer" pipeName="outputProps"/> 
+      <Input filterRef="_switch" pipeName="pipe2"/>
+    </Filter>
+
+  </Pipeline>  
+</Composer>

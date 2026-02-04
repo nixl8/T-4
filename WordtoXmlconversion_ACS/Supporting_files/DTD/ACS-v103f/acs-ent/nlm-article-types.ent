@@ -1,0 +1,30 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Tagset - NLM Article Type Module              -->
+<!--  VERSION:   1.02                                              -->
+<!--  DATE:      Nov. 23, 2009                                     -->
+<!--                                                               -->
+<!-- Defines the allowed NLM article types, as defined in the 
+     public NLM Journal tagset.                                    -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite NLM Article Types v1.02 20091123//EN"
+Delivered as file "nlm-article-types.ent"
+-->
+<!ENTITY % nlm-article-types    
+                        "abstract | addendum | announcement | 
+                         article-commentary | book-review | 
+                         books-received | brief-report | calendar | 
+                         case-report | collection | correction | 
+                         discussion | dissertation | 
+                         editorial | in-brief | 
+                         introduction | letter | meeting-report | 
+                         news | obituary | oration | other | 
+                         partial-retraction | product-review | 
+                         rapid-communication | 
+                         reply | reprint | research-article | 
+                         retraction | review-article | translation"  >

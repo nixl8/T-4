@@ -1,0 +1,425 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Issue Stub DTD                                -->
+<!--  VERSION:   1.02                                              -->
+<!--  DATE:      October 2006                                      -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS Issue Stub DTD v1.02 20061031//EN"
+     Delivered as file "ACSissuestub.dtd"                          -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Issue Stub DTD (from the ACS DTD Suite)       -->
+<!--                                                               -->
+<!-- PURPOSE:    Holds issue-specific, non-document-related        -->
+<!--             information to be used in generating the print    -->
+<!--             Table of Contents for an issue of a journal       -->
+<!--                                                               -->
+<!--             Most information in a journal is directly related -->
+<!--             to a document (document title, corresponding      -->
+<!--             author, synopsis) or is better handled in         -->
+<!--             applications other than the XML document. However,-->
+<!--             there a few issue-related items of information    -->
+<!--             that are not associated with specific documents.  -->
+<!--             This DTD describes those elements:                -->
+<!--              - Cover Description: The cover description and   -->
+<!--                cover art for issues that are not tied to a    -->
+<!--                particular document.                           -->
+<!--              - Special Issue Keywords: Some special thematic  -->
+<!--                issues may have keywords assigned at the issue -->
+<!--                level. (Note: Such keywords are therefore      -->
+<!--                applicable to all documents in the issue, and  -->
+<!--                can be stored with each document as well as    -->
+<!--                described in this material.)                   -->
+<!--              - Table of Contents Stubs: Provide the ability   -->
+<!--                to insert material into a print Table of       -->
+<!--                Contents that does not have any other          -->
+<!--                expression in the issue, for example an        -->
+<!--                online-only news document or the latest        -->
+<!--                version of a Living Document.                  -->
+<!--                                                               -->
+<!-- CONTAINS:   1) Declare and invoke base Suite modules          -->
+<!--                (%modules.ent;) that names all the Suite       -->
+<!--                modules this DTD might invoke                  -->
+<!--             2) Invoke the class and mix modules (from Suite)  -->
+<!--             3) Invoke the Common Element Module (from Suite)  -->
+<!--             4) Declare and invoke the module                  -->
+<!--                %journal-processing.ent;, which declares the   -->
+<!--                %journalmeta.ent; (the two modules used from   -->
+<!--                the journal DTD).                              -->
+<!--             4) Invoke Suite modules (alpha order)             -->
+<!--             4) Define root element (Issue Stub <issue-stub>)  -->
+<!--             5) Define Issue Stub components (except the       -->
+<!--                element <journal-meta> which is in journal DTD)-->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             January 2006                                      -->
+<!--                                                               -->
+<!-- CREATED BY: Deborah A. Lapeyre (Mulberry Technologies, Inc.)  -->
+<!--             B. Tommie Usdin (Mulberry Technologies, Inc.)     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+     =============================================================
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+
+                                          (BTU)  v1.02 (2006-10-31)
+10. Added <weo> to <issue-stub-meta>
+
+9.  Added <fpage>, <lpage>, and <related-document> to model of
+    <article-stub>
+
+8.  In module declarations, updated formal public identifiers to 
+    new version number for changed modules
+
+7.  Fixed value for attribute "dtd-version" changed from 1.01 to
+    1.02 (attribute via PE %dtd-version;)
+
+6.  Updated version number, date, and formal public identifier 
+    for DTD
+ 
+
+                                                v1.01 (2006-08-01)
+5.  Fixed value for attribute "dtd-version" changed from 1.0 to
+    1.01 (attribute via PE %dtd-version;)
+
+4.  Call to new modules %related-document-types.ent; and 
+    %auto-number.ent; added
+
+3.  Updated formal public identifier information in declarations 
+    for modules declared by ACSIssuestub.dtd where those 
+    modules have been modified:
+    - modules.ent
+
+2.  Module name changed from "ACSissuestub.dtd" to "ACSIssuestub.dtd"
+
+1.  Updated version number, date, and formal public identifier 
+    in header comment for DTD to "v1.01 20060801"                  -->
+ 
+ 
+<!-- ============================================================= -->
+<!--                    DTD-SPECIFIC MODELS/ATTRIBUTES 
+                        CUSTOMIZATIONS MODULE                      -->
+<!-- ============================================================= -->
+
+ 
+<!-- ============================================================= -->
+<!--                    MODULES OF MODULES INVOKED                 -->
+<!-- ============================================================= -->
+
+
+<!--                    MODULE TO NAME THE MODULES                 -->
+<!--                    Declares all the external modules that are  
+                        part of the modular ACS XML DTD Suite. Thus 
+                        this module does NOT declare 
+                          - itself
+                          - the journal-;specific module-of-modules; 
+                          - or the journal-DTD-specific class, mix,
+                            or model over-ride modules. 
+                        These modules are declared in the journal-DTD
+                        -specific module of modules.
+                           Since this module declares but does not
+                        invoke modules, this DTD invokes the modules
+                        it uses by referencing the external 
+                        Parameter Entities that are defined in the 
+                        Module of Modules. To include a set of 
+                        elements (such as all the lists or all the 
+                        link elements) the Module of Modules  
+                        defines the external Parameter Entities for
+                        the module(s) that contain the lists or links
+                        declarations and then the DTD references that 
+                        entity.                                    -->
+<!ENTITY % modules.ent PUBLIC  
+"-//ACS//DTD ACS XML DTD Suite Module of Modules v1.03g 20220314//EN"
+"modules.ent"                                                        >
+%modules.ent;
+
+
+<!-- ============================================================= -->
+<!--                    CUSTOMIZATION MODULES INVOKED              -->
+<!--                    Note: These modules must be called after   -->
+<!--                    all Module of Modules but before any other -->
+<!--                    modules. Unlike any other grouping, order  -->
+<!--                    of these modules matters.                  -->
+<!-- ============================================================= -->
+
+
+<!--                    DEFAULT ELEMENT CLASSES MODULE             -->
+<!--                    Names the module that holds the standard
+                        class definitions for the ACS XML DTD Suite-->
+%default-classes.ent;
+
+
+<!--                    DEFAULT MIX CUSTOMIZATIONS MODULE          -->
+<!--                    Names the module that holds the standard
+                        mix definitions for the ACS XML DTD Suite. -->
+%default-mixes.ent;
+
+
+<!-- ============================================================= -->
+<!--                    RELATED DOCUMENT TYPE ATTRIBUTE VALUES     -->
+<!-- ============================================================= -->
+
+
+<!--                    RELATED DOCUMENT TYPES                     -->
+<!--                    Information classing attribute values for 
+                        the "related-document-type" attribute, used,
+                        to indicate the type of related document
+                        involved                                   -->
+%related-document-types.ent;  
+
+ 
+<!-- ============================================================= -->
+<!--                    AUTOMATED NUMBERING ATTRIBUTES             -->
+<!-- ============================================================= -->
+
+
+<!--                    AUTOMATED NUMBERING                        -->
+<!--                    Attributes indicating whether automated 
+                        numbering should occur within a document 
+                        and which structures should have generated 
+                        numbers.                                   -->
+%auto-number.ent; 
+
+ 
+<!-- ============================================================= -->
+<!--                    COMMON (SHARED) ELEMENTS MODULE INVOKED    -->
+<!-- ============================================================= -->
+
+
+<!--                    COMMON (SHARED) DECLARATIONS               -->
+<!--                    Declarations for elements, attributes, 
+                        entities, and Notations that are shared by
+                        more than one class module. Note: Must be 
+                        called before any of the class modules.    -->
+%common.ent;
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL-DTD-SPECIFIC MODULES               -->
+<!-- ============================================================= -->
+
+
+<!--                    JOURNAL PROCESSING-METADATA MODULE         -->
+<!--                    Processing metadata elements used on the
+                        journal model in the journal DTD           -->
+<!ENTITY % journal-processing.ent
+                        PUBLIC  
+"-//ACS//DTD ACS Journal DTD Processing Elements v1.03g 20220314//EN"
+"journal-processing.ent"                                             >
+%journal-processing.ent; 
+
+
+<!--                    JOURNAL METADATA ELEMENTS                  -->
+<!--                    Journal-level (as opposed to document-level
+                        or issue-level metadata, for example the
+                        abbreviated journal title                  -->
+%journalmeta.ent;
+
+ 
+<!-- ============================================================= -->
+<!--                    ACS DTD SUITE CLASS ELEMENTS (alpha order) -->
+<!-- ============================================================= -->
+
+
+<!--                    BACK MATTER ELEMENTS                       -->
+%backmatter.ent;
+
+
+<!--                    DISPLAY (GRAPHICAL) ELEMENTS               -->
+%display.ent;
+
+
+<!--                    FORMATTING ELEMENT CLASSES                 -->
+<!--                    Elements that change rendition/display.    -->
+%format.ent;
+
+
+<!--                    LINK CLASS ELEMENTS                        -->
+%link.ent;
+
+
+<!--                    LIST CLASS ELEMENTS                        -->
+%list.ent;
+
+
+<!--                    MATH ELEMENTS                              -->
+%math.ent;
+
+
+<!--                    PARAGRAPH-LEVEL ELEMENTS                   -->
+%para.ent;
+
+
+<!--                    PHRASE-LEVEL ELEMENTS                      -->
+%phrase.ent;
+
+
+<!--                    BIBLIOGRAPHIC REFERENCE (CITATION) 
+                        CLASS ELEMENTS                             -->
+%references.ent;
+
+
+<!--                    SECTION ELEMENTS                           -->
+%section.ent;
+
+ 
+<!-- ============================================================= -->
+<!--                    THE REST OF THE EXTERNAL MODULES INVOKED   -->
+<!-- ============================================================= -->
+
+
+<!--                    MATHML SETUP MODULE                        -->
+<!--                    Invoke the MathML modules                  -->
+%mathmlsetup.ent;                                            
+
+
+<!--                    OASIS CALS TABLE SETUP MODULE              -->
+<!--                    Set up the necessary Parameter Entity values
+                        and then invoke OASIS EXCHANGE module      -->
+%oasis-tablesetup.ent;
+
+
+<!--                    SPECIAL CHARACTERS DECLARATIONS            -->
+<!--                    Standard XML special character entities 
+                        used in this DTD                           -->
+%xmlspecchars.ent;   
+
+
+<!--                    CUSTOM SPECIAL CHARACTERS DECLARATIONS     -->
+<!--                    Custom special character entities created 
+                        specifically for use in this DTD Suite     -->
+%chars.ent;
+
+
+<!--                    NOTATION DECLARATIONS MODULE               -->
+%notat.ent;
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE VALUES    -->
+<!-- ============================================================= -->
+
+
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTE LISTS     -->
+<!-- ============================================================= -->
+
+
+<!--                    DTD VERSION                                -->
+<!--                    What version of this DTD was used to make
+                        the document instance under consideration.
+                        Note that this is a fixed value that should
+                        change every time the DTD changes versions or
+                        revisions.                                 -->
+<!ENTITY % dtd-version   
+            "dtd-version        
+                        CDATA                          #FIXED '1.02'" >
+
+
+<!-- ============================================================= -->
+<!--                    JOURNAL DOCUMENT ELEMENTS                  -->
+<!-- ============================================================= -->
+
+
+<!--                    ISSUE STUB MODEL                           -->
+<!--                    Top-level (document element) to hold issue-
+                        related information that is not specific to
+                        any given article and therefore cannot be 
+                        stored inside an article (Note: The
+                        special-issue keywords are the storage 
+                        exception, as they can be repeated with the 
+                        keywords of each individual article in the
+                        issue.)                                    -->
+<!ELEMENT  issue-stub   (journal-meta, issue-stub-meta, 
+                         cover-stub?, article-stub* )                >
+<!--         dtd-version 
+                        Which version of the DTD does this document
+                        use? The value is a #FIXED attribute, so
+                        the entire attribute definition is defined
+                        in a Parameter Entity, so the next version
+                        of the DTD can use a different #FIXED value.
+             xmlns      Set up the pseudo-attributes for the
+                        namespaces for any namespaces used in this
+                        DTD. These xmlns are called here because 
+                        certain older XML tools will not perform
+                        properly with namespaces unless they
+                        are declared on the top level element.
+                        Namespaces are declared for MathML (prefix
+                        "m" Note: the NLM DTDs use the prefix
+                        "mml" since that was the prefix the MathML
+                        spec was using when NLM added MathML. The
+                        MathML specs currently use the prefix "m".),
+                        prefix "xlink" for XLink, prefix "xsi" for 
+                        schema instances, and the default prefixless
+                        namespace for ACS.                         -->
+<!ATTLIST  issue-stub
+             %dtd-version;
+             %MATHML.xmlns.attrib;
+             xmlns:xlink
+                        CDATA   #FIXED 'http://www.w3.org/1999/xlink'
+             xmlns:xsi  CDATA   
+                 #FIXED 'http://www.w3.org/2001/XMLSchema-instance'  >
+             
+
+<!--                    ISSUE STUB METADATA MODEL                  -->
+<!--                    Metadata for the issue-stub material that 
+                        identifies the issue, for example, 
+                        bibliographic information such as the volume
+                        number, issue number, and publication date.
+                        An "issue-stub" is issue-related information 
+                        that is not specific to any given article and
+                        therefore cannot be stored inside any
+                        individual article.                        -->
+<!ELEMENT  issue-stub-meta 
+                        (doi?, pub-date?, volume?, issue?,
+                         special-issue*, fpage?, lpage?, kwd-group*, 
+                         conference*, weo*, media*)                          >
+
+
+<!--                    COVER STUB                                 -->
+<!--                    Information about the cover if that cover is
+                        not associated with an individual article in 
+                        the issue, so that the cover is only related
+                        to the issue as a whole.                   -->
+<!ELEMENT  cover-stub   (cover-desc, graphic)                        >
+
+
+<!--                    ARTICLE STUB                               -->
+<!--                    Used to insert material into a print Table 
+                        of Contents that does not have any other 
+                        expression in the issue, that is, the Table
+                        of Contents information is not associated with
+                        one of the articles in the issue and cannot
+                        be extracted automatically from inside a
+                        regular document to create a ToC. As an
+                        example, an <article-stub> might hold the
+                        description of an online-only news document 
+                        or the latest version of a Living Document.-->
+<!ELEMENT  article-stub (doi?, (document-title | web-title), 
+                         contrib-group*, document-id*, 
+                         document-type-name?, toc-category*, 
+                         toc-topic*, synopsis?, toc-graphic?, 
+                         processing-relationships?, fpage?, lpage?,
+                         related-document*)                          >
+                         
+
+<!-- ================== End ACS ISSUE STUB DTD =================== -->

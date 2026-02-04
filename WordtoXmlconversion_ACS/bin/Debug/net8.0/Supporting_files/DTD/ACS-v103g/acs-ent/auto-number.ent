@@ -1,0 +1,113 @@
+<!-- ============================================================= -->
+<!--  MODULE:    ACS Automated Numbering                           -->
+<!--  VERSION:   1.03                                              -->
+<!--  DATE:      December 2006                                     -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+<!-- ============================================================= -->
+<!--                    PUBLIC DOCUMENT TYPE DEFINITION            -->
+<!--                        TYPICAL INVOCATION                     -->
+<!--
+"-//ACS//DTD ACS XML DTD Suite Automated Numbering v1.03 20061201//EN"
+Delivered as file "auto-number.ent"                                -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!-- SYSTEM:     ACS Journal DTD of the ACS XML DTD Suite          -->
+<!--                                                               -->
+<!-- PURPOSE:    To name Parameter Entities used to indicate       -->
+<!--             whether automated numbering should occur within   -->
+<!--             a document and which structures should have       -->
+<!--             generated numbers.                                -->                
+<!--                                                               -->
+<!--             This Parameter Entity has been made into a        -->
+<!--             separate module for ease of maintenance.          -->
+<!--                                                               -->
+<!-- CONTAINS:   1) A Parameter Entity that indicates if automated -->
+<!--                numbering should occur for a document          -->
+<!--             2) A Parameter Entity that indicates whether a    -->
+<!--                specific structure should receive a generated  -->
+<!--                number                                         -->
+<!--                                                               -->
+<!-- CREATED FOR:                                                  -->
+<!--             American Chemical Society                         -->
+<!--                                                               -->
+<!-- ORIGINAL CREATION DATE:                                       -->
+<!--             August 2006                                       -->
+<!--                                                               -->
+<!-- CREATED BY:  Dan OBrien (American Chemical Society)           -->
+<!--                                                               -->
+<!-- ============================================================= -->
+
+
+<!-- ============================================================= -->
+<!--                    DTD VERSION/CHANGE HISTORY                 -->
+<!-- ============================================================= -->
+<!--
+
+Version  Reason/Occasion                   (who) vx.x (yyyy-mm-dd)
+
+     =============================================================
+                                           (BTU) v1.03 (2006-11-01)
+                                               
+3. Added auto-number to %auto-numbering-atts; so that it is 
+   available everywhere the other autonumbering infrastructure is
+   allowed. 
+                                           (BTU) v1.02 (2006-10-31)
+                                               
+2. Added new PE, %auto-numbering-atts; to use for adding 
+   all of the numbering-related attribute to sec and sec-like 
+   elements. 
+1. Updated version number, date, and formal public identifier 
+   for module
+                                                                   -->
+
+<!-- ============================================================= -->
+<!--                    PARAMETER ENTITIES FOR ATTRIBUTES          -->
+<!-- ============================================================= -->
+
+
+<!--                    AUTOMATED NUMBERING ATTRIBUTES             -->
+<!--                    auto-number
+                           Indicates that the <sec> (or whatever) 
+                           participates in the auto-numbering 
+                           sequence of its peers; if it's set to 
+                           "no", then the <sec> is omitted from 
+                           the numbering.      
+                        auto-numbering-enabled
+                           Indicates whether automated numbering 
+                           should occur throughout a structure        
+                        numbering-scale  
+                           The auto-numbering scheme used for numbering
+                           the given section. Values such as 1, I. i, 
+                           A, a, etc. 
+                        numbering-style 
+                           The display style of the auto-numbering, 
+                           e.g., whether it should reflect the parents'
+                           number(s) or not, and if so, what delimiter
+                           to use. E.g., "1", "A.1", "A:1", "A1".    
+                       sec-punctuation-style
+                           Identifies the desired punctuation style
+                           for auto-numbered sections.                
+                           Values are: 
+                               brackets
+                               colon
+                               parens
+                               period                               -->
+                       
+<!ENTITY % auto-numbering-atts   
+            "auto-number
+                        (yes | no)                        #IMPLIED
+            auto-numbering-enabled  
+                        (on | off)                        #IMPLIED
+             numbering-scale 
+                        CDATA                             #IMPLIED
+             numbering-style
+                        CDATA                             #IMPLIED
+             sec-punctuation-style
+                        (brackets | colon | parens | period)                        
+                                                          #IMPLIED"  >
+
+<!-- ================== ACS Automated Numbering ================== -->

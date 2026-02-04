@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Arbortext, Inc., 1988-2013, v.4002-->
+<!DOCTYPE window PUBLIC "-//Arbortext//DTD XUI XML 1.1//EN"
+ "xui.dtd" [
+<!ENTITY % xuidlgStrings PUBLIC "-//Arbortext//ENTITIES XUI XML 1.0//EN" "">
+%xuidlgStrings;
+]>
+<?Pub Inc?>
+<window backgroundcolor="#555555" dock="none" enabledocking="any"
+focus="PrecNo" height="200" id="renumtool" modal="false"
+orient="vertical" title="Renumbering" width="500" windowname="renum">
+<tabbox selection="prec-no-tab">
+<tabpanel id="prec-no-tab" label="Precedents Numbers" orient="vertical">
+<label label="Please enter Start Precedent Number"/>
+<textbox id="PrecNo" maxlength="3" width="100">
+<value id="PrecNoVal">1</value>
+</textbox>
+<spacer height="30" resize="none"/>
+<box>
+<button id="PrecNoRenumberButton" label="Renumber" type="accept">
+</button>
+<button ev:defaultAction="cancel" id="CloseButton" label="Close"
+type="cancel"></button>
+</box>
+</tabpanel>
+<tabpanel id="pnum-tab" label="Paragraph Numbers" orient="vertical">
+<label label="Please enter Start Paragraph Number"/>
+<textbox id="PnumStNo" maxlength="4" width="100">
+<value>1001</value>
+</textbox>
+<spacer height="30" resize="none"/>
+<box>
+<button ev:defaultAction="perform" id="PnumRenumberButton"
+label="Renumber" type="accept"></button>
+<button ev:defaultAction="cancel" id="PNUMCloseButton" label="Close"
+type="cancel"></button>
+</box>
+</tabpanel>
+</tabbox>
+</window>

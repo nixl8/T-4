@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:lnb-prec-cp="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+           xmlns:lnb-prec="http://www.lexisnexis.com/namespace/uk/precedent"
+           xmlns:core="http://www.lexisnexis.com/namespace/sslrp/core"
+           xmlns:xi="http://www.w3.org/2001/XInclude"
+           xmlns:header="http://www.lexisnexis.com/namespace/uk/header"
+           xmlns:lnci="http://www.lexisnexis.com/namespace/common/lnci"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.lexisnexis.com/namespace/uk/header">
+   <xs:import namespace="http://www.lexisnexis.com/namespace/common/lnci"
+              schemaLocation="Precedent-lnci.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/sslrp/core"
+              schemaLocation="Precedent-core.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent"
+              schemaLocation="Precedent-precedent.xsd"/>
+   <xs:import namespace="http://www.lexisnexis.com/namespace/uk/precedent-cp"
+              schemaLocation="Precedent-coverpage.xsd"/>
+   <xs:import namespace="http://www.w3.org/2001/XInclude"
+              schemaLocation="xi-include.xsd"/>
+   <xs:import namespace="http://www.w3.org/XML/1998/namespace"
+              schemaLocation="xml.xsd"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <xs:complexType name="metadata-itemType">
+      <xs:annotation>
+         <xs:documentation xmlns="http://www.w3.org/1999/xhtml">
+            <p>This file is part of the LexisNexis Precedent schema.</p>
+            <p>#LN: This lnb-metadata.rnc file provides elements for use by LexisNexis internal conversion applications.</p>
+            <p>#LN: This rnc file incorporates a number of basic metadata elements into the Precedents schema.</p>
+            <p>VERSION HISTORY</p>
+            <p>LexisNexis UK Data Architect: Hannah Clement, 28 January 2008</p>
+            <p>Override the dc metadata element.</p>
+            <p>LN: Call in LN metadata instead of eContracts DC metadata</p>
+            <p>LN: replace metadata.content with required (one or more) header:metadata-item element</p>
+            <p>Override the metadata content.</p>
+            <p>LN: The following is an LexisNexis generic Precedent metadata element set.</p>
+            <p>LN: The name attribute should contain a descriptive name for the metadata-item</p>
+            <p>LN: The value attribute should contain the metadata.</p>
+            <p>LN: The name and value attributes are CDATA which allows for any new metadata to be added without a schema change</p>
+         </xs:documentation>
+      </xs:annotation>
+      <xs:attributeGroup ref="header:metadata-item.attlist"/>
+    </xs:complexType>
+  <xs:attributeGroup name="metadata-item.attlist">
+    
+      <xs:attributeGroup ref="header:metadata-item.class.attribute"/>
+      <xs:attributeGroup ref="header:metadata-item.name.attribute"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="metadata-item.class.attribute">
+      <xs:attribute name="name" use="required" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="metadata-item.name.attribute">
+      <xs:attribute name="value" use="required" type="xs:string"/>
+  </xs:attributeGroup>
+  <xs:element name="metadata" type="header:metadataType">
+    
+  </xs:element>
+   <xs:complexType name="metadataType">
+      <xs:sequence>
+         <xs:element maxOccurs="unbounded"
+                     name="metadata-item"
+                     type="header:metadata-itemType"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="lnb-prec:metadata.attlist"/>
+    </xs:complexType>
+</xs:schema>

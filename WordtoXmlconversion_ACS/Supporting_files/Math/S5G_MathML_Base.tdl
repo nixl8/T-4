@@ -1,0 +1,2454 @@
+// Copyright (C) 2014-2017 SPi Global, Chennai, India
+
+// =====================================================
+// Top-level Equation Translation Rules
+// =====================================================
+
+comment			= "<!-- # -->";
+eqndatachars	= "@+=";
+
+eqn/eqndata			= "(BeginMathDisplay)(TransAndData)(EndMath)";
+eqn/eqndata/inline	= "(BeginMathInline)(TransAndData)(EndMath)";
+eqn					= "(BeginMathDisplay)#(EndMath)";
+eqn/inline			= "(BeginMathInline)#(EndMath)";
+
+// ============================================================
+// Default definitions for translation error handling
+// ============================================================
+
+// By default, there is nothing between a function name and its argument: <mi>sin</mi><mi>x</mi>
+// If an applyfunction is desired between them set the "appfunc" variable as
+// var/"appfunc"="<(ns)o>&$#x2061;</(ns)o>";
+var/"appfunc"="";
+
+// default function translation
+deffunc   =  "<(ns)o>#</(ns)o>(appfunc)";
+
+// default mathmode character translation
+defmathchar = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";
+
+// default textmode character translation
+deftextchar = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>";
+
+// Default character translation
+defchar   = "<(ns)e>(FullDesc)</(ns)e>";
+
+// default template translation
+deftmpl   = "<(ns)r><(ns)r>#1</(ns)r><(ns)e>(Desc)</(ns)e></(ns)r>";
+
+// default embellishment
+defemb    = "<(ns)r><(ns)r>#</(ns)r><(ns)e>(Desc)</(ns)e></(ns)r>";
+
+// =====================================================
+// Basic Translation Strings and Default Definitions
+// =====================================================
+
+// sepchar = "#"                                  // separator character
+// escchar = "$"                                  // escape character
+
+indent    = " ";                                  // string to output for each indent level
+
+// common multi-characters run definitions
+
+styletype/user1   = mathmode;                     // User1 style is treated as text
+styletype/user2   = mathmode;                     // User2 style is treated as text
+
+// =====================================================
+// By Hariharan
+// =====================================================
+run/extra_math/single  = "<(ns)s v='em'>#</(ns)s>";
+run/function/single    = "<(ns)s v='f'>#</(ns)s>";
+run/greek/single       = "<(ns)s v='g'>#</(ns)s>";
+run/lc_greek/single	   = "<(ns)s v='lg'>#</(ns)s>";
+run/text/single        = "<(ns)s v='t'>#</(ns)s>";
+run/uc_greek/single	   = "<(ns)s v='ug'>#</(ns)s>";
+run/user1style/single  = "<(ns)s v='u1'>#</(ns)s>";
+run/user2style/single  = "<(ns)s v='u2'>#</(ns)s>";
+run/variable/single    = "<(ns)s v='v'>#</(ns)s>";
+run/vector/single      = "<(ns)s v='vt'>#</(ns)s>";
+run/bold/single        = "<(ns)s v='b'>#</(ns)s>";
+run/bold_italic/single = "<(ns)s v='bold-italic'>#</(ns)s>";
+run/italic/single      = "<(ns)s v='i'>#</(ns)s>";
+run/plain/single       = "<(ns)s v='n'>#</(ns)s>";
+number                 = "<(ns)r>#</(ns)r>";
+
+// =====================================================
+// Slots in Various Locations
+// =====================================================
+
+//    No "lim" slot translation rules are given, since
+//    they require no special handling in MathML, and can be allowed
+//    to default to these cases.
+
+// default slot translation (empty, 1 char, and 1 char w/embell.)
+
+slot          = "<(ns)r>#</(ns)r>";               // default
+slot/0        = "<(ns)r></(ns)r>";                // 0 characters
+slot/1        = "#";                                    // 1 character
+slot/1/e      = "#";                                    // 1 character with embellishment
+
+// slots at the top level with a single character can be omited
+
+slot/t/0      = "<(ns)r></(ns)r>";
+slot/t/1      = "#";
+slot/t/1/e    = "#";
+
+// slots in piles will already be wrapped in <(ns)mtd>'s and
+// thus require no explicit mrow
+
+slot/p        = "#";                                  // default
+slot/p/0      = "<(ns)r></(ns)r>";              // 0 characters
+slot/p/1      = "#";                                  // 1 character
+slot/p/1/e    = "#";                                  // 1 character with embellishment
+
+// =====================================================
+// Matrices
+// =====================================================
+
+// matrix translation (left, center, right)
+matrix      = "<(ns)a ca='c'>#</(ns)a>";
+matrix/l    = "<(ns)a ca='l'>#</(ns)a>";
+matrix/c    = "<(ns)a ca='c'>#</(ns)a>";
+matrix/r    = "<(ns)a ca='r'>#</(ns)a>";
+
+// matrix line translation (left, center, right)
+matrow     = "<(ns)c ca='c'>#</(ns)c>";
+matrow/l   = "<(ns)c ca='l'>#</(ns)c>";
+matrow/c   = "<(ns)c ca='c'>#</(ns)c>";
+matrow/r   = "<(ns)c ca='r'>#</(ns)c>";
+
+// matrix element translation (except for last element) (left, center, right)
+matelem     = "<(ns)d ca='c'>#</(ns)d>";
+matelem/l   = "<(ns)d ca='l'>#</(ns)d>";
+matelem/c   = "<(ns)d ca='c'>#</(ns)d>";
+matelem/r   = "<(ns)d ca='r'>#</(ns)d>";
+
+// matrix element translation (last element only) (left, center, right)
+matelem/last     = "<(ns)d ca='c'>#</(ns)d>";
+matelem/last/l   = "<(ns)d ca='l'>#</(ns)d>";
+matelem/last/c   = "<(ns)d ca='c'>#</(ns)d>";
+matelem/last/r   = "<(ns)d ca='r'>#</(ns)d>";
+
+// ---------------- MathML Translation Warning -----------------------
+
+//  Matrix partition lines are handled in a different way in MathML
+//  so no direct translation from MathType to MathML is possible.
+//  Consequently these translation rule keys are ignored
+
+//  Horizontal matrix partition lines (solid, dashed, dotted)
+//  currently must be translated into MathML by hand, as attributes
+//  of the enclosing mtable, e.g. <(ns)mtable rowlines='none solid none'>...
+
+hline                   = "<(ns)l t='so'/>";
+hline/dash              = "<(ns)l t='da'/>";
+hline/dot               = "<(ns)l t='do'/>";
+
+//  Vertical matrix partition lines (solid, dashed, dotted)
+//  currently must be translated into MathML by hand, as attributes
+//  of the enclosing mtable, e.g. <(ns)mtable columnlines='none solid none'>...
+
+vline                   = "<(ns)h t='so'/>";
+vline/dash              = "<(ns)h t='da'/>";
+vline/dot               = "<(ns)h t='do'/>";
+
+// =====================================================
+// Pile translations (handled as tables in MathML)
+// =====================================================
+
+//    Only basic pile translation rules are specified, since
+//    top-level, and reduce-sized pile need no special handling
+//    in MathML, and can be allowed to default to these cases.
+
+//    embedded, without alignment marks (left, center, right)
+pile        = "<(ns)a ca='c'>"
+				"<(ns)c><(ns)d>#</(ns)d></(ns)c>"
+				"<(ns)c><(ns)d>#</(ns)d></(ns)c>"
+				"</(ns)a>";
+pile/l      = "<(ns)a ca='l'>"
+				"<(ns)c><(ns)d>#</(ns)d></(ns)c>"
+				"<(ns)c><(ns)d>#</(ns)d></(ns)c>"
+				"</(ns)a>";
+pile/c      = "<(ns)a ca='c'>"
+				"<(ns)c><(ns)d>#</(ns)d></(ns)c>"
+				"<(ns)c><(ns)d>#</(ns)d></(ns)c>"
+				"</(ns)a>";
+pile/r      = "<(ns)a ca='r'>"
+				"<(ns)c><(ns)d>#</(ns)d></(ns)c>"
+				"<(ns)c><(ns)d>#</(ns)d></(ns)c>"
+				"</(ns)a>";
+pile/eq      = "<(ns)a groupalign='equal'>"
+				"<(ns)c><(ns)d><(ns)g/>#</(ns)d></(ns)c>"
+				"<(ns)c><(ns)d><(ns)g/>#</(ns)d></(ns)c>"
+				"</(ns)a>";
+pile/dec    = "<(ns)a groupalign='decimalpoint'>"
+				"<(ns)c><(ns)d><(ns)g/>#</(ns)d></(ns)c>"
+				"<(ns)c><(ns)d><(ns)g/>#</(ns)d></(ns)c>"
+				"</(ns)a>";
+pile/al     = "<(ns)a>"
+				"<(ns)c><(ns)d><(ns)g/>#</(ns)d></(ns)c>"
+				"<(ns)c><(ns)d><(ns)g/>#</(ns)d></(ns)c>"
+				"</(ns)a>";
+
+// =====================================================
+// Fences, Intervals, etc.
+// =====================================================
+
+// In many cases, the fence related MathType templates
+// could be better translated as an <mfenced> MathML
+// contruction.  However, in general, the more basic
+// <mrow>/<mo> construction is probably more robust.
+
+// parentheses
+paren         = "<(ns)f o='(' c=')'><(ns)r>#1</(ns)r></(ns)f>";
+paren/l       = "<(ns)f o='(' c='ne'><(ns)r>#1</(ns)r></(ns)f>";
+paren/r       = "<(ns)f o='ne' c=')'><(ns)r>#1</(ns)r></(ns)f>";
+
+// brackets (both)
+brack         = "<(ns)f o='[' c=']'><(ns)r>#1</(ns)r></(ns)f>";
+brack/l       = "<(ns)f o='[' c='ne'><(ns)r>#1</(ns)r></(ns)f>";
+brack/r       = "<(ns)f o='ne' c=']'><(ns)r>#1</(ns)r></(ns)f>";
+
+// braces (both)
+brace         = "<(ns)f o='{' c='}'><(ns)r>#1</(ns)r></(ns)f>";
+brace/l       = "<(ns)f o='{' c='ne'><(ns)r>#1</(ns)r></(ns)f>";
+brace/r       = "<(ns)f o='ne' c='}'><(ns)r>#1</(ns)r></(ns)f>";
+
+// angle brackets
+abrack        = "<(ns)f o='&$#x2329;' c='&$#x232A;'><(ns)r>#1</(ns)r></(ns)f>";
+abrack/l      = "<(ns)f o='&$#x2329;' c='ne'><(ns)r>#1</(ns)r></(ns)f>";
+abrack/r      = "<(ns)f o='ne' c='&$#x232A;'><(ns)r>#1</(ns)r></(ns)f>";
+
+// bars (both)
+bar           = "<(ns)f o='|' c='|'><(ns)r>#1</(ns)r></(ns)f>";
+bar/l         = "<(ns)f o='|' c='ne'><(ns)r>#1</(ns)r></(ns)f>";
+bar/r         = "<(ns)f o='ne' c='|'><(ns)r>#1</(ns)r></(ns)f>";
+
+// floor
+floor         = "<(ns)f o='&$#x230A;' c='&$#x230B;'><(ns)r>#1</(ns)r></(ns)f>";
+
+// ceiling
+ceil          = "<(ns)f o='&$#x2308;' c='&$#x2309;'><(ns)r>#1</(ns)r></(ns)f>";
+
+// left bracket, left bracket interval
+intval/lblb   = "<(ns)f o='[' c='['><(ns)r>#1</(ns)r></(ns)f>";
+
+// right bracket, right bracket interval
+intval/rbrb   = "<(ns)f o=']' c=']'><(ns)r>#1</(ns)r></(ns)f>";
+
+// right bracket, left bracket interval
+intval/rblb   = "<(ns)f o=']' c='['><(ns)r>#1</(ns)r></(ns)f>";
+
+// left bracket, right paren interval
+intval/lbrp   = "<(ns)f o='[' c=')'><(ns)r>#1</(ns)r></(ns)f>";
+
+// left paren, right bracket interval
+intval/lprb   = "<(ns)f o='(' c=']'><(ns)r>#1</(ns)r></(ns)f>";
+
+// braket
+braket          = "<(ns)f o='&$#x2329;' c='&$#x232A;' separators='|'><(ns)r>#1</(ns)r><(ns)r>#2</(ns)r></(ns)f>";
+
+// dirac (left)
+braket/l        = "<(ns)f o='&$#x2329;' c='|'><(ns)r>#1</(ns)r></(ns)f>";
+
+// dirac (right)
+braket/r        = "<(ns)f o='|' c='&$#x232A;'><(ns)r>#2</(ns)r></(ns)f>";
+
+// double bars (both)
+dbar          = "<(ns)f o='&$#x2016;' c='&$#x2016;'><(ns)r>#1</(ns)r></(ns)f>";
+dbar/l        = "<(ns)f o='&$#x2016;' c='ne'><(ns)r>#1</(ns)r></(ns)f>";
+dbar/r        = "<(ns)f o='ne' c='&$#x2016;'><(ns)r>#1</(ns)r></(ns)f>";
+
+// Open brackets
+obrack        = "<(ns)f o='&$#x301A;' c='&$#x301B;'><(ns)r>#1</(ns)r></(ns)f>";
+obrack/l      = "<(ns)f o='&$#x301A;' c='ne'><(ns)r>#1</(ns)r></(ns)f>";
+obrack/r      = "<(ns)f o='ne' c='&$#x301B;'><(ns)r>#1</(ns)r></(ns)f>";
+
+// horizontal brace (lower)
+hbrace        = "<(ns)j>"
+					"<(ns)j au='1'>"
+						"<(ns)r>#1</(ns)r>"
+						"<(ns)o s='1'>&$#x23DF;</(ns)o>"
+					"</(ns)j>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// horizontal brace (top)
+hbrace/t      = "<(ns)k>"
+					"<(ns)k a='1'>"
+						"<(ns)r>#1</(ns)r>"
+						"<(ns)o s='1'>&$#x23DE;</(ns)o>"
+					"</(ns)k>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)k>";
+
+// horizontal bracket (lower) -- hbrack
+hbrack        = "<(ns)j>"
+					"<(ns)j au='1'>"
+						"<(ns)r>#1</(ns)r>"
+						"<(ns)o s='1'>&$#x23B5;</(ns)o>"
+					"</(ns)j>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// horizontal bracket (top) -- hbrack/t
+hbrack/t      = "<(ns)k>"
+					"<(ns)k a='1'>"
+						"<(ns)r>#1</(ns)r>"
+						"<(ns)o s='1'>&$#x23B4;</(ns)o>"
+					"</(ns)k>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)k>";
+
+// =====================================================
+// Fractions
+// =====================================================
+
+// fraction
+frac         = "<(ns)q>"
+					"<(ns)r>#1</(ns)r>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)q>";
+
+// small fraction
+frac/sm      = "<(ns)s sc='+1'>"
+					"<(ns)q>"
+						"<(ns)r>#1</(ns)r>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)q>"
+				"</(ns)s>";
+
+frac/sl/base = "<(ns)r>"
+					"<(ns)r>#1</(ns)r>"
+					"<(ns)o s='1'>/</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)r>";
+
+// diagonal fraction (normal)
+frac/sl      = "<(ns)q b='1'>"
+					"<(ns)r>#1</(ns)r>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)q>";
+
+// diagonal fraction (subscript-size)
+frac/sl/sm   = "<(ns)s sc='+1'>"
+					"<(ns)q b='1'>"
+						"<(ns)r>#1</(ns)r>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)q>"
+				"</(ns)s>";
+
+// =====================================================
+// Roots and Long Division
+// =====================================================
+
+root       = "<(ns)u>#1</(ns)u>";             // square root
+root/nth   = "<(ns)v>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)r>#2</(ns)r>"
+			"</(ns)v>";         // higher root
+
+// long division
+ldiv       = "<(ns)a>"
+				"<(ns)c><(ns)d ca='r'>#2</(ns)d></(ns)c>"
+				"<(ns)c><(ns)d ca='r'><(ns)en n='ld'>#1</(ns)en></(ns)d></(ns)c>"
+			"</(ns)a>";
+
+// long division (without upper slot)
+ldiv/nq    = "<(ns)en n='ld'>#1</(ns)en>";
+
+// =====================================================
+// Subscripts & Superscripts - we need scanning versions for MathML
+// =====================================================
+
+// superscript (normal, trailing)
+sup/scan         = "<(ns)x><(ns)r>#1</(ns)r><(ns)r>#3</(ns)r></(ns)x>";
+
+// subscript (normal, trailing)
+sub/scan         = "<(ns)y><(ns)r>#1</(ns)r><(ns)r>#2</(ns)r></(ns)y>";
+
+// both super- and subscripts (normal, trailing)
+subsup/scan      = "<(ns)si><(ns)r>#1</(ns)r><(ns)r>#2</(ns)r><(ns)r>#3</(ns)r></(ns)si>";
+
+// we need these non-scanning versions as workaround for 'nested' subsups: {x_0}^1 or {x^0}_1
+sup				 = "<(ns)x><(ns)r></(ns)r><(ns)r>#2</(ns)r></(ns)x>";
+sub				 = "<(ns)y><(ns)r></(ns)r><(ns)r>#1</(ns)r></(ns)y>";
+subsup			 = "<(ns)si><(ns)r></(ns)r><(ns)r>#1</(ns)r><(ns)r>#2</(ns)r></(ns)si>";
+
+// ============================================================
+// prescripts
+// ============================================================
+
+// superscript (leading)
+sup/scan/pre     = "<(ns)z><(ns)r>#1</(ns)r><(ns)ps/><(ns)n/><(ns)r>#3</(ns)r></(ns)z>";
+
+// subscript (leading)
+sub/scan/pre     = "<(ns)z><(ns)r>#1</(ns)r><(ns)ps/><(ns)r>#2</(ns)r><(ns)n/></(ns)z>";
+
+// both super- and subscripts (leading)
+subsup/scan/pre  = "<(ns)z><(ns)r>#1</(ns)r><(ns)ps/><(ns)r>#2</(ns)r><(ns)r>#3</(ns)r></(ns)z>";
+
+// we need these non-scanning versions as workaround for 'nested' sub/sups: {x_0}^1 or {x^0}_1
+sup/pre			 = "<(ns)z><(ns)r></(ns)r><(ns)ps/><(ns)n/><(ns)r>#2</(ns)r></(ns)z>";
+sub/pre			 = "<(ns)z><(ns)r></(ns)r><(ns)ps/><(ns)r>#1</(ns)r><(ns)n/></(ns)z>";
+subsup/pre		 = "<(ns)z><(ns)r></(ns)r><(ns)ps/><(ns)r>#1</(ns)r><(ns)r>#2</(ns)r></(ns)z>";
+
+// =====================================================
+// Limit-Like Structures - also allow scanning, but not needed here
+// =====================================================
+
+lim         = "<(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+lim/t       = "<(ns)k>"
+					"<(ns)r>#1</(ns)r>"
+					"<(ns)r>#3</(ns)r>"
+				"</(ns)k>";
+
+lim/tb      = "<(ns)p>"
+					"<(ns)r>#1</(ns)r>"
+					"<(ns)r>#2</(ns)r>"
+					"<(ns)r>#3</(ns)r>"
+				"</(ns)p>";
+
+
+// =====================================================
+// General Large Operators (like Integrals and Summations)
+// =====================================================
+
+// ---------------- MathML Translation Warning -----------------------
+
+// In MathML, most operators for which it is appropriate should
+// automatically be set in a larger font, according to the renderers operator
+// dictionary.  However, in many situations, the following translations
+// will produce the desired results.
+
+// -------------------------------------------------------------------
+
+// big integral-style operator (upper limit)
+intop/t   = "<(ns)s d='1'>"
+				"<(ns)x>"
+					"<(ns)r>#4</(ns)r>"
+					"<(ns)r>#3</(ns)r>"
+				"</(ns)x>"				
+			"</(ns)s>";
+
+// big integral-style operator (lower limit)
+intop/b   = "<(ns)s d='1'>"
+				"<(ns)y>"
+					"<(ns)r>#4</(ns)r>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)y>"
+			"</(ns)s>";
+
+// big integral-style operator (both limits)
+intop     = "<(ns)s d='1'>"
+				"<(ns)si>"
+					"<(ns)r>#4</(ns)r>"
+					"<(ns)r>#2</(ns)r>"
+					"<(ns)r>#3</(ns)r>"
+				"</(ns)si>"
+			"</(ns)s>";
+
+// big summation-style operator (upper limit)
+sumop/t   = "<(ns)s d='1'>"
+				"<(ns)k>"
+					"<(ns)r>#4</(ns)r>"
+					"<(ns)r>#3</(ns)r>"
+				"</(ns)k>"
+			"</(ns)s>";
+
+// big summation-style operator (lower limit)
+sumop/b   = "<(ns)s d='1'>"
+				"<(ns)j>"
+					"<(ns)r>#4</(ns)r>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>"
+			"</(ns)s>";
+
+// big summation-style operator (both limits)
+sumop     = "<(ns)s d='1'>"
+				"<(ns)p>"
+					"<(ns)r>#4</(ns)r>"
+					"<(ns)r>#2</(ns)r>"
+					"<(ns)r>#3</(ns)r>"
+				"</(ns)p>"
+			"</(ns)s>";
+
+// =====================================================
+// Summations
+// =====================================================
+
+// sum, no limits
+sum/nol     = "<(ns)s d='1'>"
+					"<(ns)mo>&$#x2211;</(ns)mo>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// sum, lower limit only
+sum/b       = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)mo>&$#x2211;</(ns)mo>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// sum, both limits
+sum         = "<(ns)s d='1'>"
+					"<(ns)p>"
+						"<(ns)mo>&$#x2211;</(ns)mo>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)p>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// sum, lower limit only (integral-style)
+sum/int/b   = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)mo>&$#x2211;</(ns)mo>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// sum, both limits (integral-style)
+sum/int     = "<(ns)s d='1'>"
+					"<(ns)si>"
+						"<(ns)o>&$#x2211;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)si>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// =====================================================
+// Integrals
+// =====================================================
+
+// single integral, no limits
+int/nol       = "<(ns)s d='1'>"
+					"<(ns)o>&$#x222B;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single stretchy integral, no limits
+int/ex/nol    = "<(ns)s d='1'>"
+					"<(ns)o s='1'>&$#x222B;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single summation-style integral, both limits
+int/sum       = "<(ns)s d='1'>"
+					"<(ns)p>"
+						"<(ns)o>&$#x222B;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)p>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single stretchy summation-style integral, both limits
+int/ex/sum    = "<(ns)s d='1'>"
+					"<(ns)p>"
+						"<(ns)o s='1'>&$#x222B;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)p>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single integral, both limits
+int           = "<(ns)s d='1'>"
+					"<(ns)si>"
+						"<(ns)o>&$#x222B;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)si>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single stretchy integral, both limits
+int/ex        = "<(ns)s d='1'>"
+					"<(ns)si>"
+						"<(ns)o s='1'>&$#x222B;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)si>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single summation-style integral, lower limit
+int/sum/b     = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x222B;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single stretchy summation-style integral, lower limit
+int/ex/sum/b  = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o s='1'>&$#x222B;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single integral, lower limit
+int/b         = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x222B;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// single stretchy integral, lower limit
+int/ex/b      = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o s='1'>&$#x222B;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// double integral, no limits
+int/2/nol     = "<(ns)s d='1'>"
+					"<(ns)o>&$#x222C;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// double integral, no limits
+int/2/ex/nol  = "<(ns)s d='1'>"
+					"<(ns)o s='1'>&$#x222C;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// double summation-style integral, lower limit
+int/2/sum     = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x222C;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// double stretchy summation-style integral, lower limit
+int/2/ex/sum  = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o s='1'>&$#x222C;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// double integral, lower limit
+int/2         = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x222C;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// double integral, lower limit
+int/2/ex      = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o s='1'>&$#x222C;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// triple integral, no limits
+int/3/nol     = "<(ns)s d='1'>"
+					"<(ns)o>&$#x222D;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// triple stretchy integral, no limits
+int/3/ex/nol  = "<(ns)s d='1'>"
+					"<(ns)o s='1'>&$#x222D;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// triple summation-style integral, lower limit
+int/3/sum     = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x222D;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// triple stretchy summation-style integral, lower limit
+int/3/ex/sum  = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o s='1'>&$#x222D;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// triple integral, lower limit
+int/3         = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x222D;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// triple integral, lower limit
+int/3/ex      = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o s='1'>&$#x222D;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// contour integral, no limits
+int/c/nol     = "<(ns)s d='1'>"
+					"<(ns)o>&$#x222E;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy contour integral, no limits
+int/ex/c/nol  = "<(ns)s d='1'>"
+					"<(ns)o s='1'>&$#x222E;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// contour summation-style integral, lower limit
+int/c/sum     = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x222E;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy contour summation-style integral, lower limit
+int/ex/c/sum  = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o s='1'>&$#x222E;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// contour integral, lower limit
+int/c         = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x222E;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy contour integral, lower limit
+int/ex/c      = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o s='1'>&$#x222E;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// area integral, no limits
+int/2/c/nol   = "<(ns)s d='1'>"
+					"<(ns)o>&$#x222F;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy area integral, no limits
+int/2/ex/c/nol = "<(ns)s d='1'>"
+					"<(ns)o s='1'>&$#x222F;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// area summation-style integral, lower limit
+int/2/c/sum   = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x222F;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy area summation-style integral, lower limit
+int/2/ex/c/sum = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o s='1'>&$#x222F;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// area integral, lower limit
+int/2/c       = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x222F;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy area integral, lower limit
+int/2/ex/c    = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o s='1'>&$#x222F;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// volume integral, no limits
+int/3/c/nol   = "<(ns)s d='1'>"
+					"<(ns)o>&$#x2230;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy volume integral, no limits
+int/3/ex/c/nol = "<(ns)s d='1'>"
+					"<(ns)o s='1'>&$#x2230;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// volume summation-style integral, lower limit
+int/3/c/sum   = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x2230;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy volume summation-style integral, lower limit
+int/3/ex/c/sum = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o s='1'>&$#x2230;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// volume integral, lower limit
+int/3/c       = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x2230;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy volume integral, lower limit
+int/3/ex/c    = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o s='1'>&$#x2230;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// counterclockwise contour integral
+int/ccw/nol   = "<(ns)s d='1'>"
+					"<(ns)o>&$#x2233;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy counterclockwise contour integral
+int/ex/ccw/nol = "<(ns)s d='1'>"
+					"<(ns)o s='1'>&$#x2233;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// counterclockwise contour integral, lower limit
+int/ccw/sum   = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x2233;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy counterclockwise contour integral, lower limit
+int/ex/ccw/sum = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o s='1'>&$#x2233;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// counterclockwise contour integral, subscript limit
+int/ccw       = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x2233;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy counterclockwise contour integral, subscript limit
+int/ex/ccw    = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o s='1'>&$#x2233;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// clockwise contour integral
+int/cw/nol    = "<(ns)s d='1'>"
+					"<(ns)o>&$#x2232;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy clockwise contour integral
+int/ex/cw/nol = "<(ns)s d='1'>"
+					"<(ns)o s='1'>&$#x2232;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// clockwise contour integral, lower limit
+int/cw/sum    = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x2232;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// stretchy clockwise contour integral, lower limit
+int/ex/cw/sum = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o s='1'>&$#x2232;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// clockwise contour integral, subscript limit
+int/cw        = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x2232;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// clockwise contour integral, subscript limit
+int/ex/cw     = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o s='1'>&$#x2232;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// ===========================================================
+// Bars Hats, Tildes, etc (wide ones, over several characters)
+// ===========================================================
+
+// Tilde -- note, there is a STIX character &wdtilde; that could be used here
+tilde     = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x02DC;</(ns)o>"
+			"</(ns)k>";
+
+// arc
+arc       = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x2322;</(ns)o>"
+			"</(ns)k>";
+
+// hat
+hat       = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x005E;</(ns)o>"
+			"</(ns)k>";
+
+// joint status
+jstat     = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x23E0;</(ns)o>"
+			"</(ns)k>";
+
+// over-bar
+obar      = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x00AF;</(ns)o>"
+			"</(ns)k>";
+
+// double over-bar
+obar/2    = "<(ns)k a='1'>"
+				"<(ns)k a='1'>"
+					"<(ns)r>#1</(ns)r>"
+					"<(ns)o s='1'>&$#x00AF;</(ns)o>"
+				"</(ns)k>"
+				"<(ns)o s='1'>&$#x00AF;</(ns)o>"
+			"</(ns)k>";
+
+// under-bar
+ubar      = "<(ns)j au='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x00AF;</(ns)o>"
+			"</(ns)j>";
+
+// double under-bar
+ubar/2   = "<(ns)j au='1'>"
+				"<(ns)j au='1'>"
+					"<(ns)r>#1</(ns)r>"
+					"<(ns)o s='1'>&$#x00AF;</(ns)o>"
+				"</(ns)j>"
+				"<(ns)o s='1'>&$#x00AF;</(ns)o>"
+			"</(ns)j>";
+
+// right arrow, box on top
+vec       = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x2192;</(ns)o>"
+			"</(ns)k>";
+
+// left arrow, box on top
+vec/l     = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x2190;</(ns)o>"
+			"</(ns)k>";
+
+// both arrow, box on top
+vec/lr    = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x2194;</(ns)o>"
+			"</(ns)k>";
+
+// harpoon right, box on top
+vec/h     = "<(ns)k a='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x21C0;</(ns)o>"
+			"</(ns)k>";
+
+// right arrow, box on bottom
+vec/u     = "<(ns)j au='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x2192;</(ns)o>"
+			"</(ns)j>";
+
+// left arrow, box on bottom
+vec/u/l   = "<(ns)j au='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x2190;</(ns)o>"
+			"</(ns)j>";
+
+// both arrow, box on bottom
+vec/u/lr  = "<(ns)j au='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x2194;</(ns)o>"
+			"</(ns)j>";
+
+// harpoon right, box on bottom
+vec/u/h   = "<(ns)j au='1'>"
+				"<(ns)r>#1</(ns)r>"
+				"<(ns)o s='1'>&$#x21C1;</(ns)o>"
+			"</(ns)j>";
+
+
+// =====================================================
+// Strike Outs
+// =====================================================
+
+// Mid-line strike-through --  strike/m
+strike/m = "<(ns)en n='hs'>#1</(ns)en>";
+
+// Strike-through -- strike
+strike = "<(ns)en n='uds'>#1</(ns)en>";
+
+// Strike-through (bottom-left to upper-right) -- strike/up
+strike/up = "<(ns)en n='us'>#1</(ns)en>";
+
+// Strike-through (top-left to bottom-right) -- strike/dn
+strike/dn = "<(ns)en n='dgs'>#1</(ns)en>";
+
+// =====================================================
+// Arrows with Slots Attached
+// =====================================================
+
+// Right arrow with upper & lower text slots
+arrow/tb      = "<(ns)p>"
+					"<(ns)o>&$#x2192;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)p>";
+
+// Left arrow with upper & lower text slots
+arrow/l/tb    = "<(ns)p>"
+					"<(ns)o>&$#x2190;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)p>";
+
+// Double-headed arrow arrow with upper & lower text slots
+arrow/lr/tb   = "<(ns)p>"
+					"<(ns)o>&$#x2194;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)p>";
+
+// Double arrow with upper & lower text slots
+arrow/2/tb    = "<(ns)p>"
+					"<(ns)o>&$#x21C4;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)p>";
+
+// Large over small arrow with upper & lower text slots
+arrow/2/los/tb = "<(ns)p au='1'>"
+						"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x2192;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)j>"
+							"<(ns)s sc='+1'>"
+								"<(ns)o>&$#x2190;</(ns)o>"
+							"</(ns)s>"
+							"<(ns)r>#2</(ns)r>"
+						"</(ns)j>"
+						"<(ns)r>#1</(ns)r>"
+					"</(ns)p>";
+
+// Small over large arrow with upper & lower text slots
+arrow/2/sol/tb = "<(ns)p au='1'>"
+						"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x2192;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)j>"
+							"<(ns)s sc='-1'>"
+								"<(ns)o>&$#x2190;</(ns)o>"
+							"</(ns)s>"
+							"<(ns)r>#2</(ns)r>"
+						"</(ns)j>"
+						"<(ns)r>#1</(ns)r>"
+					"</(ns)p>";
+
+// Harpoons with upper & lower text slots
+arrow/2/h/tb  =  "<(ns)p>"
+						"<(ns)o>&$#x21CC;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#1</(ns)r>"
+					"</(ns)p>";
+
+// Large over small harpoon with upper & lower text slots
+arrow/2/h/los/tb = "<(ns)p au='1'>"
+						"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x21C0;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)j>"
+							"<(ns)s sc='+1'>"
+								"<(ns)o>&$#x21BD;</(ns)o>"
+							"</(ns)s>"
+							"<(ns)r>#2</(ns)r>"
+						"</(ns)j>"
+						"<(ns)r>#1</(ns)r>"
+					"</(ns)p>";
+
+// Small over large harpoon with upper & lower text slots
+arrow/2/h/sol/tb = "<(ns)p au='1'>"
+						"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x21C0;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)j>"
+							"<(ns)s sc='-1'>"
+								"<(ns)o>&$#x21BD;</(ns)o>"
+							"</(ns)s>"
+							"<(ns)r>#2</(ns)r>"
+						"</(ns)j>"
+						"<(ns)r>#1</(ns)r>"
+					"</(ns)p>";
+
+// ------ upper only text slots
+
+// Right arrow with upper text slots
+arrow         = "<(ns)k>"
+					"<(ns)o>&$#x2192;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// Left arrow with upper text slots
+arrow/l       = "<(ns)k>"
+					"<(ns)o>&$#x2190;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// Double-headed arrow arrow with upper text slots
+arrow/lr      = "<(ns)k>"
+					"<(ns)o>&$#x2194;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// Double arrow with upper text slot
+arrow/2       = "<(ns)k>"
+					"<(ns)o>&$#x21C4;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// Large over small arrow with upper text slot
+arrow/2/los   = "<(ns)k>"
+					"<(ns)j au='1'>"
+						"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x2192;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x2190;</(ns)o>"
+						"</(ns)s>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// Small over large arrow with upper text slot
+arrow/2/sol   = "<(ns)k>"
+					"<(ns)j au='1'>"
+						"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x2192;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x2190;</(ns)o>"
+						"</(ns)s>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// Harpoons with upper text slot
+arrow/2/h     = "<(ns)k>"
+					"<(ns)o>&$#x21CC;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// Large over small harpoon with upper text slot
+arrow/2/h/los = "<(ns)k>"
+					"<(ns)j au='1'>"
+						"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x21C0;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x21BD;</(ns)o>"
+						"</(ns)s>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// Small over large harpoon with upper text slot
+arrow/2/h/sol = "<(ns)k>"
+					"<(ns)j au='1'>"
+						"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x21C0;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x21BD;</(ns)o>"
+						"</(ns)s>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)k>";
+
+// ------ lower only text slots
+
+// Right arrow with lower text slots
+arrow/b       = "<(ns)j>"
+					"<(ns)o>&$#x2192;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// Left arrow with lower text slots
+arrow/l/b     = "<(ns)j>"
+					"<(ns)o>&$#x2190;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// Double-headed arrow arrow with lower text slots
+arrow/lr/b    = "<(ns)j>"
+					"<(ns)o>&$#x2194;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// Double arrow with lower text slot
+arrow/2/b     = "<(ns)j>"
+					"<(ns)o>&$#x21C4;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// Large over small arrow with lower text slot
+arrow/2/los/b = "<(ns)j>"
+					"<(ns)j au='1'>"
+						"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x2192;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x2190;</(ns)o>"
+						"</(ns)s>"
+					"</(ns)j>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// Small over large arrow with lower text slot
+arrow/2/sol/b = "<(ns)j>"
+					"<(ns)j au='1'>"
+						"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x2192;</(ns)o>"
+						"</(ns)s>"
+						"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x2190;</(ns)o>"
+						"</(ns)s>"
+					"</(ns)j>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// Harpoons with lower text slot
+arrow/2/h/b   = "<(ns)j>"
+					"<(ns)o>&$#x21CC;</(ns)o>"
+					"<(ns)r>#2</(ns)r>"
+				"</(ns)j>";
+
+// Large over small harpoon with lower text slot
+arrow/2/h/los/b = "<(ns)j>"
+						"<(ns)j au='1'>"
+							"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x21C0;</(ns)o>"
+							"</(ns)s>"
+							"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x21BD;</(ns)o>"
+							"</(ns)s>"
+						"</(ns)j>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>";
+
+// Small over large harpoon with lower text slot
+arrow/2/h/sol/b = "<(ns)j>"
+						"<(ns)j au='1'>"
+							"<(ns)s sc='+1'>"
+							"<(ns)o>&$#x21C0;</(ns)o>"
+							"</(ns)s>"
+							"<(ns)s sc='-1'>"
+							"<(ns)o>&$#x21BD;</(ns)o>"
+							"</(ns)s>"
+						"</(ns)j>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>";
+
+// =====================================================
+// Products and Coproducts
+// =====================================================
+
+prod/nol     = "<(ns)s d='1'>"
+					"<(ns)o>&$#x220F;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// product, lower limit only
+prod/b       = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x220F;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// product, both limits
+prod         = "<(ns)s d='1'>"
+					"<(ns)p>"
+						"<(ns)o>&$#x220F;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)p>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// product (integral-style), lower limit only
+prod/int/b   = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x220F;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// product (integral-style), both limits
+prod/int     = "<(ns)s d='1'>"
+					"<(ns)si>"
+						"<(ns)o>&$#x220F;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)si>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// coproduct, no limits
+coprod/nol   = "<(ns)s d='1'>"
+					"<(ns)o>&$#x2210;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// coproduct, lower limit only
+coprod/b     = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x2210;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// coproduct, both limits
+coprod       = "<(ns)s d='1'>"
+					"<(ns)p>"
+						"<(ns)o>&$#x2210;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)p>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// coproduct (integral-style), lower limit only
+coprod/int/b = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x2210;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// coproduct (integral-style), both limits
+coprod/int   = "<(ns)s d='1'>"
+					"<(ns)si>"
+						"<(ns)o>&$#x2210;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)si>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// =====================================================
+// Unions and Intersections
+// =====================================================
+
+// intersection, no limits
+inter/nol   = "<(ns)s d='1'>"
+					"<(ns)o>&$#x2229;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// intersection, lower limit only
+inter/b     = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x2229;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// intersection, both limits
+inter       = "<(ns)s d='1'>"
+					"<(ns)p>"
+						"<(ns)o>&$#x2229;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)p>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// intersection (integral-style), lower limit only
+inter/int/b = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x2229;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// intersection (integral-style), both limits
+inter/int   = "<(ns)s d='1'>"
+					"<(ns)si>"
+						"<(ns)o>&$#x2229;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)si>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// union, no limits
+union/nol   = "<(ns)s d='1'>"
+					"<(ns)o>&$#x222A;</(ns)o>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// union, lower limit only
+union/b     = "<(ns)s d='1'>"
+					"<(ns)j>"
+						"<(ns)o>&$#x222A;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)j>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// union, both limits
+union       = "<(ns)s d='1'>"
+					"<(ns)p>"
+						"<(ns)o>&$#x222A;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)p>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// union (integral-style), lower limit only
+union/int/b = "<(ns)s d='1'>"
+					"<(ns)y>"
+						"<(ns)o>&$#x222A;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+					"</(ns)y>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+// union (integral-style), both limits
+union/int   = "<(ns)s d='1'>"
+					"<(ns)si>"
+						"<(ns)o>&$#x222A;</(ns)o>"
+						"<(ns)r>#2</(ns)r>"
+						"<(ns)r>#3</(ns)r>"
+					"</(ns)si>"
+					"<(ns)r>#1</(ns)r>"
+				"</(ns)s>";
+
+
+// =====================================================
+// Boxes
+// =====================================================
+
+// Box
+box = "<(ns)en n='x'>#1</(ns)en>";
+
+box/tl = "<(ns)en n='tl'>#1</(ns)en>";       // Box (top & left sides) &boxul;
+box/tr = "<(ns)en n='al'>#1</(ns)en>";      // Box (top & right sides) &boxur;
+box/bl = "<(ns)en n='bl'>#1</(ns)en>";    // Box (bottom & left sides) &boxdl;
+box/br = "<(ns)en n='br'>#1</(ns)en>";   // Box (bottom & right sides) &boxdr;
+
+// =====================================================
+// Embellishment Translations
+// =====================================================
+
+edot        = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x02D9;</(ns)o></(ns)k>";
+edot/2      = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x00A8;</(ns)o></(ns)k>";
+edot/3      = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x20DB;</(ns)o></(ns)k>";
+edot/4      = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x20DC;</(ns)o></(ns)k>";
+
+edot/u      = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x02D9;</(ns)o></(ns)j>";
+edot/u/2    = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x00A8;</(ns)o></(ns)j>";
+edot/u/3    = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x20DB;</(ns)o></(ns)j>";
+edot/u/4    = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x20DC;</(ns)o></(ns)j>";
+
+eprime      = "<(ns)x><(ns)r>#</(ns)r><(ns)o>&$#x2032;</(ns)o></(ns)x>";
+eprime/2    = "<(ns)x><(ns)r>#</(ns)r><(ns)o>&$#x2033;</(ns)o></(ns)x>";
+eprime/3    = "<(ns)x><(ns)r>#</(ns)r><(ns)o>&$#x2034;</(ns)o></(ns)x>";
+eprime/b    = "<(ns)z><(ns)r>#</(ns)r><(ns)ps/><(ns)n/><(ns)o>&$#x2035;</(ns)o></(ns)z>";
+
+etilde      = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x02DC;</(ns)o></(ns)k>";
+etilde/u    = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x02DC;</(ns)o></(ns)j>";
+
+ehat        = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x005E;</(ns)o></(ns)k>";
+
+evec        = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2192;</(ns)o></(ns)k>";
+evec/l      = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2190;</(ns)o></(ns)k>";
+evec/lr     = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2194;</(ns)o></(ns)k>";
+evec/h      = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x21C0;</(ns)o></(ns)k>";
+evec/h/l    = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x21BC;</(ns)o></(ns)k>";
+
+evec/u      = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2192;</(ns)o></(ns)j>";
+evec/u/l    = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2190;</(ns)o></(ns)j>";
+evec/u/lr   = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2194;</(ns)o></(ns)j>";
+evec/u/h    = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x21C1;</(ns)o></(ns)j>";
+evec/u/h/l  = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x21BD;</(ns)o></(ns)j>";
+
+eobar       = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x00AF;</(ns)o></(ns)k>";
+eubar       = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x00AF;</(ns)o></(ns)j>";
+
+earc        = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2322;</(ns)o></(ns)k>";
+earc/u      = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2322;</(ns)o></(ns)j>";
+earc/s      = "<(ns)k a='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2323;</(ns)o></(ns)k>";
+earc/u/s    = "<(ns)j au='1'><(ns)r>#</(ns)r><(ns)o s='1'>&$#x2323;</(ns)o></(ns)j>";
+
+enot        = "<(ns)en n='us'>#</(ns)en>";
+estrike     = "<(ns)en n='uds'>#</(ns)en>";
+estrike/m   = "<(ns)en n='hs'>#</(ns)en>";
+estrike/up  = "<(ns)en n='us'>#</(ns)en>";
+estrike/dn  = "<(ns)en n='dgs'>#</(ns)en>";
+
+
+// =====================================================
+// Function Translations
+// =====================================================
+
+func/"Im"       = "<(ns)i v='n' f='(Font)'>Im</(ns)i>(appfunc)";
+func/"Pr"       = "<(ns)i v='n' f='(Font)'>Pr</(ns)i>(appfunc)";
+func/"Re"       = "<(ns)i v='n' f='(Font)'>Re</(ns)i>(appfunc)";
+func/"arg"      = "<(ns)o>arg</(ns)o>(appfunc)";
+func/"sin"      = "<(ns)o>sin</(ns)o>(appfunc)";
+func/"cos"      = "<(ns)o>cos</(ns)o>(appfunc)";
+func/"tan"      = "<(ns)o>tan</(ns)o>(appfunc)";
+func/"sec"      = "<(ns)o>sec</(ns)o>(appfunc)";
+func/"csc"      = "<(ns)o>csc</(ns)o>(appfunc)";
+func/"cot"      = "<(ns)o>cot</(ns)o>(appfunc)";
+func/"arcsin"   = "<(ns)o>arcsin</(ns)o>(appfunc)";
+func/"arccos"   = "<(ns)o>arccos</(ns)o>(appfunc)";
+func/"arctan"   = "<(ns)o>arctan</(ns)o>(appfunc)";
+func/"arcsec"   = "<(ns)o>arcsec</(ns)o>(appfunc)";
+func/"arccsc"   = "<(ns)o>arccsc</(ns)o>(appfunc)";
+func/"arccot"   = "<(ns)o>arccot</(ns)o>(appfunc)";
+func/"sinh"     = "<(ns)o>sinh</(ns)o>(appfunc)";
+func/"cosh"     = "<(ns)o>cosh</(ns)o>(appfunc)";
+func/"tanh"     = "<(ns)o>tanh</(ns)o>(appfunc)";
+func/"sech"     = "<(ns)o>sech</(ns)o>(appfunc)";
+func/"csch"     = "<(ns)o>csch</(ns)o>(appfunc)";
+func/"coth"     = "<(ns)o>coth</(ns)o>(appfunc)";
+func/"arcsinh"  = "<(ns)o>arcsinh</(ns)o>(appfunc)";
+func/"arccosh"  = "<(ns)o>arccosh</(ns)o>(appfunc)";
+func/"arctanh"  = "<(ns)o>arctanh</(ns)o>(appfunc)";
+func/"arcsech"  = "<(ns)o>arcsech</(ns)o>(appfunc)";
+func/"arccsch"  = "<(ns)o>arccsch</(ns)o>(appfunc)";
+func/"arccoth"  = "<(ns)o>arccoth</(ns)o>(appfunc)";
+func/"cov"      = "<(ns)o>cov</(ns)o>(appfunc)";
+func/"deg"      = "<(ns)o>deg</(ns)o>(appfunc)";
+func/"det"      = "<(ns)o>det</(ns)o>(appfunc)";
+func/"dim"      = "<(ns)o>dim</(ns)o>(appfunc)";
+func/"exp"      = "<(ns)o>exp</(ns)o>(appfunc)";
+func/"gcd"      = "<(ns)o>gcd</(ns)o>(appfunc)";
+func/"glb"      = "<(ns)o>glb</(ns)o>(appfunc)";
+func/"hom"      = "<(ns)o>hom</(ns)o>(appfunc)";
+func/"inf"      = "<(ns)o>inf</(ns)o>(appfunc)";
+func/"int"      = "<(ns)o>int</(ns)o>(appfunc)";
+func/"ker"      = "<(ns)o>ker</(ns)o>(appfunc)";
+func/"ln"       = "<(ns)o>ln</(ns)o>(appfunc)";
+func/"lg"       = "<(ns)o>lg</(ns)o>(appfunc)";
+func/"lim"      = "<(ns)o>lim</(ns)o>(appfunc)";
+func/"log"      = "<(ns)o>log</(ns)o>(appfunc)";
+func/"lub"      = "<(ns)o>lub</(ns)o>(appfunc)";
+func/"max"      = "<(ns)o>max</(ns)o>(appfunc)";
+func/"min"      = "<(ns)o>min</(ns)o>(appfunc)";
+func/"mod"      = "<(ns)o>mod</(ns)o>(appfunc)";
+func/"sgn"      = "<(ns)o>sgn</(ns)o>(appfunc)";
+func/"sup"      = "<(ns)o>sup</(ns)o>(appfunc)";
+func/"var"      = "<(ns)o>var</(ns)o>(appfunc)";
+
+// ======================================================================
+// character translations
+// ======================================================================
+
+// We include all the named MathML chars defined in the spec here.
+// We also include many other Unicode characters of interest to math
+// both from the MathML 2.0 spec and elsewhere, translated as numerical
+// references
+
+// Many of the characters below will fail in current implementations...
+
+// Note that roman letters and numerals have several specialized
+// character translations, so that within <(ns)mtext> and <(ns)mn> tags,
+// individual characters and numerals are not further wrapped in
+// token tags.
+
+// Translation order is:
+//    - look for translation rule for char for current mode
+//    - look for translation rule for char for no mode
+//    - use default translation rule
+
+// Textmode translations cannot contain <mo>, <mi>, <mn> ... (only <mglyph> allowed),
+// so translations using these tags must be explicitly labeled mathmode.
+
+char/0x0000/0x0008          = "<(ns)e>(FullDesc)</(ns)e>";    // range: C0 Controls
+char/0x0000/0x0008/textmode = "<(ns)e>(FullDesc)</(ns)e>";    // range: C0 Controls
+char/0x0009/mathmode        = "<(ns)t>&$#x(CharHex);</(ns)t>";                  // HORIZONTAL TABULATION
+char/0x000A/mathmode        = "<(ns)t>&$#x(CharHex);</(ns)t>";                  // LINE FEED
+char/0x000B/0x001F          = "<(ns)e>(FullDesc)</(ns)e>";    // range: C0 Controls
+char/0x000B/0x001F/textmode = "<(ns)e>(FullDesc)</(ns)e>";    // range: C0 Controls
+
+char/0x0020/textmode        = "<(ns)t>&$#x00A0;</(ns)t>";                       // SPACE
+char/0x0021/mathmode        = "<(ns)o>(Char)</(ns)o>";                                // EXCLAMATION MARK
+char/0x0021/textmode        = "<(ns)t>(Char)</(ns)t>";                          // EXCLAMATION MARK
+char/0x0022/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // QUOTATION MARK
+char/0x0022/textmode        = "<(ns)t>&$#x(CharHex);</(ns)t>";                  // QUOTATION MARK
+char/0x0023/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // NUMBER SIGN
+char/0x0023/textmode        = "<(ns)t>(Char)</(ns)t>";                          // NUMBER SIGN
+char/0x0024/textmode        = "<(ns)t>(Char)</(ns)t>";                          // DOLLAR SIGN
+char/0x0025/textmode        = "<(ns)t>(Char)</(ns)t>";                          // PERCENT SIGN
+char/0x0026/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // AMPERSAND
+char/0x0026/textmode        = "<(ns)t>&$#x(CharHex);</(ns)t>";                  // AMPERSAND
+char/0x0027/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // APOSTROPHE
+char/0x0027/textmode        = "<(ns)t>&$#x(CharHex);</(ns)t>";                  // APOSTROPHE
+char/0x0028/mathmode        = "<(ns)o s='1'>(Char)</(ns)o>";                // LEFT PARENTHESIS / stretchy='false'
+char/0x0028/textmode        = "<(ns)o>(Char)</(ns)o>";                                // LEFT PARENTHESIS
+char/0x0029/mathmode        = "<(ns)o s='1'>(Char)</(ns)o>";                // RIGHT PARENTHESIS / stretchy='false'
+char/0x0029/textmode        = "<(ns)o>(Char)</(ns)o>";                                // RIGHT PARENTHESIS
+char/0x002A/mathmode        = "<(ns)o>(Char)</(ns)o>";                                // ASTERISK
+char/0x002A/textmode        = "<(ns)t>(Char)</(ns)t>";                          // ASTERISK
+char/0x002B/mathmode        = "<(ns)o>(Char)</(ns)o>";                                // PLUS SIGN
+char/0x002B/textmode        = "<(ns)t>(Char)</(ns)t>";                          // PLUS SIGN
+char/0x002C/mathmode        = "<(ns)o>(Char)</(ns)o>";                                // COMMA
+char/0x002C/textmode        = "<(ns)t>(Char)</(ns)t>";                          // COMMA
+char/0x002C/"number"        = "<(ns)b f='(Font)'>(Char)</(ns)b>";            // COMMA
+char/0x002D/mathmode        = "<(ns)o>&$#x2212;</(ns)o>";                             // HYPHEN-MINUS
+char/0x002D/textmode        = "<(ns)o>&$#x2010;</(ns)o>";                             // HYPHEN-MINUS
+char/0x002E/mathmode        = "<(ns)o>(Char)</(ns)o>";                                // FULL STOP
+char/0x002E/"number"        = "<(ns)b f='(Font)'>(Char)</(ns)b>";            // FULL STOP
+char/0x002E/textmode        = "<(ns)t>(Char)</(ns)t>";                          // FULL STOP
+char/0x002F/mathmode        = "<(ns)o s='1'>(Char)</(ns)o>";                // SOLIDUS
+char/0x002F/textmode        = "<(ns)o>(Char)</(ns)o>";                                // SOLIDUS
+char/0x0030/0x0039/mathmode = "<(ns)b f='(Font)'>(Char)</(ns)b>";            // (range) DIGITS 0-9
+char/0x0030/0x0039/"number" = "<(ns)b f='(Font)'>(Char)</(ns)b>";            // (range) DIGITS 0-9
+char/0x0030/0x0039/textmode = "<(ns)b f='(Font)'>(Char)</(ns)b>";            // (range) DIGITS 0-9
+char/0x003A/0x003B/mathmode = "<(ns)o>(Char)</(ns)o>";                                // (range) COLON, SEMICOLON
+char/0x003A/0x003B/textmode = "<(ns)o>(Char)</(ns)o>";                                // (range) COLON, SEMICOLON
+char/0x003C/mathmode        = "<(ns)o>&$#x003C;</(ns)o>";                             // LESS-THAN SIGN
+char/0x003C/textmode        = "<(ns)o>&$#x003C;</(ns)o>";                             // LESS-THAN SIGN
+char/0x003D/mathmode        = "<(ns)o>(Char)</(ns)o>";                                // EQUALS SIGN
+char/0x003D/textmode        = "<(ns)t>(Char)</(ns)t>";                          // EQUALS SIGN
+char/0x003E/mathmode        = "<(ns)o>&$#x003E;</(ns)o>";                             // GREATER-THAN SIGN
+char/0x003E/textmode        = "<(ns)o>&$#x003E;</(ns)o>";                             // GREATER-THAN SIGN
+char/0x003F/mathmode        = "<(ns)o>(Char)</(ns)o>";                                // QUESTION MARK
+char/0x003F/textmode        = "<(ns)t>(Char)</(ns)t>";                          // QUESTION MARK
+char/0x0040/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // COMMERCIAL AT
+char/0x0040/textmode        = "<(ns)t>(Char)</(ns)t>";                          // COMMERCIAL AT
+char/0x0041/0x005A/mathmode = "<(ns)i f='(Font)'>(Char)</(ns)i>";            // range: Basic Latin
+char/0x0041/0x005A/textmode = "<(ns)t f='(Font)'>(Char)</(ns)t>";      // range: Basic Latin
+char/0x005B/mathmode        = "<(ns)o s='1'>(Char)</(ns)o>";                // LEFT SQUARE BRACKET / stretchy='false'
+char/0x005B/textmode        = "<(ns)o>(Char)</(ns)o>";                                // LEFT SQUARE BRACKET
+char/0x005C/mathmode        = "<(ns)o s='1'>&$#x(CharHex);</(ns)o>";        // REVERSE SOLIDUS
+char/0x005C/textmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // REVERSE SOLIDUS
+char/0x005D/mathmode        = "<(ns)o s='1'>(Char)</(ns)o>";                // RIGHT SQUARE BRACKET / stretchy='false'
+char/0x005D/textmode        = "<(ns)o>(Char)</(ns)o>";                                // RIGHT SQUARE BRACKET
+char/0x005E/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // CIRCUMFLEX ACCENT
+char/0x005F/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // LOW LINE
+char/0x0060/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // GRAVE ACCENT
+char/0x0061/0x007A/mathmode = "<(ns)i f='(Font)'>(Char)</(ns)i>";            // range: Basic Latin
+char/0x0061/0x007A/textmode = "<(ns)t f='(Font)'>(Char)</(ns)t>";      // range: Basic Latin
+char/0x007B/mathmode        = "<(ns)o s='1'>&$#x(CharHex);</(ns)o>";        // LEFT CURLY BRACKET
+char/0x007B/textmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // LEFT CURLY BRACKET
+char/0x007C/mathmode        = "<(ns)o s='1'>&$#x(CharHex);</(ns)o>";        // VERTICAL LINE
+char/0x007C/textmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // VERTICAL LINE
+char/0x007D/mathmode        = "<(ns)o s='1'>&$#x(CharHex);</(ns)o>";        // RIGHT CURLY BRACKET
+char/0x007D/textmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // RIGHT CURLY BRACKET
+char/0x007E/mathmode        = "<(ns)o>(Char)</(ns)o>";                                // TILDE
+char/0x007F                 = "<(ns)e>(FullDesc)</(ns)e>";    // DELETE
+char/0x007F/textmode        = "<(ns)e>(FullDesc)</(ns)e>";    // DELETE
+char/0x0080/0x009F          = "<(ns)e>(FullDesc)</(ns)e>";    // range: C1 Controls
+char/0x0080/0x009F/textmode = "<(ns)e>(FullDesc)</(ns)e>";    // range: C1 Controls
+char/0x00A0/0x00B0/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";    // range: Latin-1 Supplement
+char/0x00B1/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Latin-1 Supplement
+char/0x00B2/0x00BB/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";    // range: Latin-1 Supplement
+char/0x00BC/0x00BE/mathmode = "<(ns)b f='(Font)'>&$#x(CharHex);</(ns)b>";    // range: Latin-1 Supplement
+char/0x00BF/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // INVERTED QUESTION MARK
+char/0x00D7/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // MULTIPLICATION SIGN
+char/0x00F7/mathmode        = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // DIVISION SIGN
+char/0x02C6/0x02FF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Spacing Modifier Letters
+char/0x0300/0x036F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Combining Diacritical Marks
+char/0x2000/0x200B/mathmode = "<(ns)t>&$#x(CharHex);</(ns)t>";                  // range: Spaces
+char/0x200C/0x200F/mathmode = "<(ns)e>(FullDesc)</(ns)e>";    				// range: Formatting Characters
+char/0x200C/0x200F/textmode = "<(ns)e>(FullDesc)</(ns)e>";    				// range: Formatting Characters
+char/0x2010/0x2027/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: General Punctuation
+char/0x2028/0x202F/mathmode = "<(ns)e>(FullDesc)</(ns)e>";    				// range: Formatting Characters
+char/0x2028/0x202F/textmode = "<(ns)e>(FullDesc)</(ns)e>";    				// range: Formatting Characters
+char/0x2030/0x2069/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: General Punctuation
+char/0x206A/0x206F/mathmode = "<(ns)e>(FullDesc)</(ns)e>";    				// range: Deprecated
+char/0x206A/0x206F/textmode = "<(ns)e>(FullDesc)</(ns)e>";    				// range: Deprecated
+char/0x2070/0x209F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Superscripts and Subscripts
+char/0x20A0/0x20CF/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";    // range: Currency Symbols
+char/0x20D0/0x20FF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Combining Diacritical Marks for Symbols
+char/0x2100/0x2101/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Letterlike Symbols
+// char/0x2102/mathmode        = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>"; // DOUBLE-STRUCK CAPITAL C
+// char/0x2103/0x210A/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                     // range: Letterlike Symbols
+char/0x2116/0x2117/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Letterlike Symbols
+char/0x213C/0x2146/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Letterlike Symbols
+char/0x2150/0x218F/mathmode = "<(ns)b f='(Font)'>&$#x(CharHex);</(ns)b>";    // range: Number Forms
+char/0x2190/0x21FF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Arrows
+char/0x2200/0x2211/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Mathematical Operators
+// skipped minus sign, it needs special translation in some MathML translators
+char/0x2213/0x221D/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Mathematical Operators
+char/0x221F/0x22FF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Mathematical Operators
+char/0x2300/0x23FF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Miscellaneous Technical
+char/0x2400/0x243F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Control Pictures
+char/0x2500/0x257F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Box Drawing
+char/0x2580/0x259F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Block Elements
+char/0x25A0/0x25FF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Geometric Shapes
+char/0x2600/0x267F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Miscellaneous Symbols
+char/0x2700/0x27BF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Dingbats
+char/0x27F0/0x27FF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Supplemental Arrows-A
+char/0x2900/0x297F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Supplemental Arrows-B
+char/0x2980/0x29AF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Miscellaneous Mathematical Symbols-B
+char/0x29B1/0x29DB/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Miscellaneous Mathematical Symbols-B
+char/0x29DD/0x29FF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Miscellaneous Mathematical Symbols-B
+char/0x2A00/0x2AFF/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: Supplemental Mathematical Operators
+char/0x3000/0x303F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";                        // range: CJK Symbols and Punctuation
+
+// ------------   Unicode Private Use Area -------------------------
+//
+// The following block of characters are in the Unicode Private Use Area,
+// and are used internally by MathType.  Some of the characters in this block
+// have been assigned official Unicode codepoints and MathML entity names.
+// starting with Unicode 3.2/MathML 2.0.  However, for backward compatibility
+// older MathType equations, the internal MathType representation has not
+// changed, and thus we need these rules even though many of these characters
+// also have rules using the official codepoints as well.
+
+char/0xE000/0xE900/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE000/0xE900/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE901/mathmode = "<(ns)o>&$#x2A72;</(ns)o>";                                          // PLUS ABOVE EQUALS
+char/0xE901/textmode = "<(ns)o>&$#x2A72;</(ns)o>";                                          // PLUS ABOVE EQUALS
+char/0xE902/mathmode = "<(ns)o>&$#x2A71;</(ns)o>";                                          // PLUS BELOW EQUALS
+char/0xE902/textmode = "<(ns)o>&$#x2A71;</(ns)o>";                                          // PLUS BELOW EQUALS
+char/0xE903/mathmode = "<(ns)o>&$#x2A26;</(ns)o>";                                          // PLUS ABOVE TILDE
+char/0xE903/textmode = "<(ns)o>&$#x2A26;</(ns)o>";                                          // PLUS ABOVE TILDE
+char/0xE904/mathmode = "<(ns)o>&$#x2A24;</(ns)o>";                                          // PLUS BELOW TILDE
+char/0xE904/textmode = "<(ns)o>&$#x2A24;</(ns)o>";                                          // PLUS BELOW TILDE
+char/0xE905/0xE90A/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE905/0xE90A/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE90B/mathmode = "<(ns)o>&$#x2287;</(ns)o>";                                          // SUPERSET OF OR EQUAL TO (DOUBLE)
+char/0xE90B/textmode = "<(ns)o>&$#x2287;</(ns)o>";                                          // SUPERSET OF OR EQUAL TO (DOUBLE)
+char/0xE90C/mathmode = "<(ns)o>&$#x2286;</(ns)o>";                                          // SUBSET OF OR EQUAL TO (DOUBLE)
+char/0xE90C/textmode = "<(ns)o>&$#x2286;</(ns)o>";                                          // SUBSET OF OR EQUAL TO (DOUBLE)
+char/0xE90D/0xE921/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE90D/0xE921/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE922/mathmode = "<(ns)o>&$#x22DA;</(ns)o>";                                          // LESS-THAN EQUAL TO (DOUBLE) OR GREATER-THAN
+char/0xE922/textmode = "<(ns)o>&$#x22DA;</(ns)o>";                                          // LESS-THAN EQUAL TO (DOUBLE) OR GREATER-THAN
+char/0xE923/mathmode = "<(ns)e>(FullDesc)</(ns)e>";                 // EQUIVALENT TO OR GREATER-THAN
+char/0xE923/textmode = "<(ns)e>(FullDesc)</(ns)e>";                 // EQUIVALENT TO OR GREATER-THAN
+char/0xE924/mathmode = "<(ns)o>&$#x2A6A;</(ns)o>";                                          // TILDE WITH DOT
+char/0xE924/textmode = "<(ns)o>&$#x2A6A;</(ns)o>";                                          // TILDE WITH DOT
+char/0xE925/mathmode = "<(ns)k a='1'><(ns)o>&$#x223B;</(ns)o><(ns)o s='1'>&$#x00A8;</(ns)o></(ns)k>"; // TILDE WITH TWO DOTS
+char/0xE925/textmode = "<(ns)e>(FullDesc)</(ns)e>";   // TILDE WITH TWO DOTS
+char/0xE926/0xE92C/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE926/0xE92C/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE92D/mathmode = "<(ns)o>&$#x22DB;</(ns)o>";                                          // GREATER-THAN EQUAL TO (DOUBLE) OR LESS-THAN
+char/0xE92D/textmode = "<(ns)o>&$#x22DB;</(ns)o>";                                          // GREATER-THAN EQUAL TO (DOUBLE) OR LESS-THAN
+char/0xE92E/0xE931/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE92E/0xE931/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE932/mathmode = "<(ns)o>&$#x2272;</(ns)o>";                                          // LESS-THAN OR APPROXIMATELY EQUAL TO
+char/0xE932/textmode = "<(ns)o>&$#x2272;</(ns)o>";                                          // LESS-THAN OR APPROXIMATELY EQUAL TO
+char/0xE933/mathmode = "<(ns)o>&$#x2273;</(ns)o>";                                          // GREATER-THAN OR APPROXIMATELY EQUAL TO
+char/0xE933/textmode = "<(ns)o>&$#x2273;</(ns)o>";                                          // GREATER-THAN OR APPROXIMATELY EQUAL TO
+char/0xE934/0xE939/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE934/0xE939/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE93A/mathmode = "<(ns)o>&$#x227E;</(ns)o>";                                          // PRECEDES OR EQUIVALENT TO (DOUBLE)
+char/0xE93A/textmode = "<(ns)o>&$#x227E;</(ns)o>";                                          // PRECEDES OR EQUIVALENT TO (DOUBLE)
+char/0xE93B/mathmode = "<(ns)o>&$#x227F;</(ns)o>";                                          // SUCCEEDS OR EQUIVALENT TO (DOUBLE)
+char/0xE93B/textmode = "<(ns)o>&$#x227F;</(ns)o>";                                          // SUCCEEDS OR EQUIVALENT TO (DOUBLE)
+char/0xE93C/0xE98E/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE93C/0xE98E/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE98F/mathmode = "<(ns)o>&$#x00B7;</(ns)o>";                                          // MEDIUM DOT OPERATOR (FREE RADICAL)
+char/0xE98F/textmode = "<(ns)o>&$#x00B7;</(ns)o>";                                          // MEDIUM DOT OPERATOR (FREE RADICAL)
+char/0xE990/0xEA05/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xE990/0xEA05/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA06/mathmode = "<(ns)o>&$#x2270;</(ns)o>";                                          // NOT LESS-THAN OR EQUAL TO (DOUBLE)
+char/0xEA06/textmode = "<(ns)o>&$#x2270;</(ns)o>";                                          // NOT LESS-THAN OR EQUAL TO (DOUBLE)
+char/0xEA07/mathmode = "<(ns)o>&$#x2271;</(ns)o>";                                          // NOT GREATER-THAN OR EQUAL TO (DOUBLE)
+char/0xEA07/textmode = "<(ns)o>&$#x2271;</(ns)o>";                                          // NOT GREATER-THAN OR EQUAL TO (DOUBLE)
+char/0xEA08/0xEA0A/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA08/0xEA0A/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA0B/mathmode = "<(ns)o>&$#x2289;</(ns)o>";                                          // NEITHER SUPERSET OF NOR EQUAL TO (DOUBLE)
+char/0xEA0B/textmode = "<(ns)o>&$#x2289;</(ns)o>";                                          // NEITHER SUPERSET OF NOR EQUAL TO (DOUBLE)
+char/0xEA0C/mathmode = "<(ns)o>&$#x2288;</(ns)o>";                                          // NEITHER SUBSET OF NOR EQUAL TO (DOUBLE)
+char/0xEA0C/textmode = "<(ns)o>&$#x2288;</(ns)o>";                                          // NEITHER SUBSET OF NOR EQUAL TO (DOUBLE)
+char/0xEA0D/0xEA31/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA0D/0xEA31/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA32/mathmode = "<(ns)o>&$#x2A89;</(ns)o>";                                          // LESS-THAN BUT NOT APPROXIMATELY EQUAL TO
+char/0xEA32/textmode = "<(ns)o>&$#x2A89;</(ns)o>";                                          // LESS-THAN BUT NOT APPROXIMATELY EQUAL TO
+char/0xEA33/mathmode = "<(ns)o>&$#x2A8A;</(ns)o>";                                          // GREATER-THAN BUT NOT APPROXIMATELY EQUAL TO
+char/0xEA33/textmode = "<(ns)o>&$#x2A8A;</(ns)o>";                                          // GREATER-THAN BUT NOT APPROXIMATELY EQUAL TO
+char/0xEA34/mathmode = "<(ns)o>&$#x2268;</(ns)o>";                                          // LESS-THAN OR NOT EQUAL TO (SINGLE)
+char/0xEA34/textmode = "<(ns)o>&$#x2268;</(ns)o>";                                          // LESS-THAN OR NOT EQUAL TO (SINGLE)
+char/0xEA35/mathmode = "<(ns)o>&$#x2269;</(ns)o>";                                          // GREATER-THAN OR NOT EQUAL TO (SINGLE)
+char/0xEA35/textmode = "<(ns)o>&$#x2269;</(ns)o>";                                          // GREATER-THAN OR NOT EQUAL TO (SINGLE)
+char/0xEA36/0xEA39/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA36/0xEA39/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA3A/mathmode = "<(ns)o>&$#x22E8;</(ns)o>";                                          // PRECEDES BUT NOT EQUIVALENT TO (DOUBLE)
+char/0xEA3A/textmode = "<(ns)o>&$#x22E8;</(ns)o>";                                          // PRECEDES BUT NOT EQUIVALENT TO (DOUBLE)
+char/0xEA3B/mathmode = "<(ns)o>&$#x22E9;</(ns)o>";                                          // SUCCEEDS BUT NOT EQUIVALENT TO (DOUBLE)
+char/0xEA3B/textmode = "<(ns)o>&$#x22E9;</(ns)o>";                                          // SUCCEEDS BUT NOT EQUIVALENT TO (DOUBLE)
+char/0xEA3C/0xEA3F/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA3C/0xEA3F/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA40/mathmode = "<(ns)o>&$#x2AB5;</(ns)o>";                                          // PRECEDES BUT NOT EQUAL TO (DOUBLE)
+char/0xEA40/textmode = "<(ns)o>&$#x2AB5;</(ns)o>";                                          // PRECEDES BUT NOT EQUAL TO (DOUBLE)
+char/0xEA41/mathmode = "<(ns)o>&$#x2AB6;</(ns)o>";                                          // SUCCEEDS BUT NOT EQUAL TO (DOUBLE)
+char/0xEA41/textmode = "<(ns)o>&$#x2AB6;</(ns)o>";                                          // SUCCEEDS BUT NOT EQUAL TO (DOUBLE)
+char/0xEA42/mathmode = "<(ns)o>&$#x2288;</(ns)o>";                                          // NOT SUBSET OF NOR EQUAL TO
+char/0xEA42/textmode = "<(ns)o>&$#x2288;</(ns)o>";                                          // NOT SUBSET OF NOR EQUAL TO
+char/0xEA43/mathmode = "<(ns)o>&$#x2289;</(ns)o>";                                          // NOT SUPERSET OF NOR EQUAL TO
+char/0xEA43/textmode = "<(ns)o>&$#x2289;</(ns)o>";                                          // NOT SUPERSET OF NOR EQUAL TO
+char/0xEA44/mathmode = "<(ns)o>&$#x228A;</(ns)o>";                                          // SUBSET OF OR NOT EQUAL TO (DOUBLE)
+char/0xEA44/textmode = "<(ns)o>&$#x228A;</(ns)o>";                                          // SUBSET OF OR NOT EQUAL TO (DOUBLE)
+char/0xEA45/mathmode = "<(ns)o>&$#x228B;</(ns)o>";                                          // SUPERSET OF OR NOT EQUAL TO (DOUBLE)
+char/0xEA45/textmode = "<(ns)o>&$#x228B;</(ns)o>";                                          // SUPERSET OF OR NOT EQUAL TO (DOUBLE)
+char/0xEA46/0xEB00/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEA46/0xEB00/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEB01/mathmode = "<(ns)o>&$#x2942;</(ns)o>";                                          // RIGHTWARDS ARROW ABOVE SHORT LEFTWARDS ARROW
+char/0xEB02/mathmode = "<(ns)o>&$#x2944;</(ns)o>";                                          // SHORT RIGHTWARDS ARROW ABOVE LEFTWARDS ARROW
+char/0xEB03/0xEB04/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEB03/0xEB04/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEB05/mathmode = "<(ns)o>&$#x2922;</(ns)o>";                                          // DOUBLE ARROW NORTHEAST SOUTHWEST
+char/0xEB06/mathmode = "<(ns)o>&$#x2921;</(ns)o>";                                          // DOUBLE ARROW NORTHWEST SOUTHEAST
+char/0xEB07/0xED09/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEB07/0xED09/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+// the hole in between these two ranges is addressed in the files that include this one
+char/0xED14/0xED15/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xED14/0xED15/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+// the hole in between these two ranges is addressed in the files that include this one
+char/0xED17/0xEE03/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xED17/0xEE03/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEE04/mathmode = "<(ns)o s='1'>&$#x02DC;</(ns)o>";                          // COMBINING TILDE TWO SPACE
+char/0xEE05/mathmode = "<(ns)o s='1'>&$#x02DC;</(ns)o>";                          // COMBINING TILDE THREE SPACE
+char/0xEE06/mathmode = "<(ns)o s='1'>&$#x02DC;</(ns)o>";                          // COMBINING TILDE FOUR SPACE
+char/0xEE07/mathmode = "<(ns)o s='1'>&$#x005E;</(ns)o>";                          // COMBINING CIRCUMFLEX TWO SPACE
+char/0xEE08/mathmode = "<(ns)o s='1'>&$#x005E;</(ns)o>";                          // COMBINING CIRCUMFLEX THREE SPACE
+char/0xEE09/mathmode = "<(ns)o s='1'>&$#x005E;</(ns)o>";                          // COMBINING CIRCUMFLEX FOUR SPACE
+char/0xEE0A/mathmode = "<(ns)o s='1'>&$#x2322;</(ns)o>";                          // COMBINING ARC TWO SPACE
+char/0xEE0B/mathmode = "<(ns)o s='1'>&$#x2322;</(ns)o>";                          // COMBINING ARC THREE SPACE
+char/0xEE0C/mathmode = "<(ns)o s='1'>&$#x2322;</(ns)o>";                          // COMBINING ARC FOUR SPACE
+char/0xEE04/0xEE0C/textmode = "<(ns)e>(FullDesc)</(ns)e>"; // range (COMBINING xxxx)
+
+char/0xEE0D/0xEE18/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEE0D/0xEE18/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEE19/mathmode = "<(ns)o>&$#x2057;</(ns)o>";                                          // QUADRUPLE PRIME
+char/0xEE19/textmode = "<(ns)o>&$#x2057;</(ns)o>";                                          // QUADRUPLE PRIME
+char/0xEE1A/0xEEFF/mathmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+char/0xEE1A/0xEEFF/textmode = "<(ns)e>(FullDesc)</(ns)e>";          // range: Private Use Area
+
+// Spaces, etc.
+
+char/0xEF00/mathmode = "<(ns)malignmark/>";										// ALIGNMENT MARK
+char/0xEF00/textmode = "<(ns)malignmark/>";										// ALIGNMENT MARK
+char/0xEF01/mathmode = "<(ns)t>&$#x200B;</(ns)t>";						// MT ZERO SPACE
+char/0xEF01/textmode = "<(ns)t>&$#x200B;</(ns)t>";						// MT ZERO SPACE
+char/0xEF02/mathmode = "<(ns)t>&$#x2009;</(ns)t>";						// MT THIN SPACE
+char/0xEF02/textmode = "<(ns)t>&$#x2009;</(ns)t>";						// MT THIN SPACE
+char/0xEF03/mathmode = "<(ns)t>&$#x2004;</(ns)t>";						// MT MEDIUM SPACE
+char/0xEF03/textmode = "<(ns)t>&$#x2004;</(ns)t>";						// MT MEDIUM SPACE
+char/0xEF04/mathmode = "<(ns)t>&$#x2002;</(ns)t>";						// MT THICK SPACE
+char/0xEF04/textmode = "<(ns)t>&$#x2002;</(ns)t>";						// MT THICK SPACE
+char/0xEF05/mathmode = "<(ns)t>&$#x2003;</(ns)t>";						// MT EM SPACE
+char/0xEF05/textmode = "<(ns)t>&$#x2003;</(ns)t>";						// MT EM SPACE
+char/0xEF06/mathmode = "<(ns)t>&$#x2003;&$#x2003;</(ns)t>";				// MT 2 EM SPACE
+char/0xEF06/textmode = "<(ns)t>&$#x2003;&$#x2003;</(ns)t>";				// MT 2 EM SPACE
+//char/0xEF07/mathmode = "<(ns)e>(FullDesc)</(ns)e>";	// range: Private Use Area  // As per Vinothkumar advise EFO7 -> &#x2009;
+//char/0xEF07/textmode = "<(ns)e>(FullDesc)</(ns)e>";	// range: Private Use Area  // As per Vinothkumar advise EFO7 -> &#x2009;
+char/0xEF07/mathmode = "<(ns)t>&$#x2009;</(ns)t>";	// range: Private Use Area
+char/0xEF07/textmode = "<(ns)t>&$#x2009;</(ns)t>";	// range: Private Use Area
+char/0xEF08/mathmode = "<(ns)t>&$#x200A;</(ns)t>";						// MT 1 POINT SPACE
+char/0xEF08/textmode = "<(ns)t>&$#x200A;</(ns)t>";						// MT 1 POINT SPACE
+char/0xEF09/0xEFFF/mathmode = "<(ns)e>(FullDesc)</(ns)e>";	// range: Private Use Area
+char/0xEF09/0xEFFF/textmode = "<(ns)e>(FullDesc)</(ns)e>";	// range: Private Use Area
+
+// Named characters with plane 1 unicodes
+// The codes here are internal mathtype codes, not the official
+// unicodes (except for the ones that are commented, which
+// have already appeared somewhere in the list above this and are
+// not used by MathType.)
+
+// Dont Add FONTFAMILY -- Hari -- Changed now
+//char/0x212D/mathmode = "<(ns)i v='fr'>C</(ns)i>";             // MATHEMATICAL FRAKTUR CAPITAL C
+//char/0x210C/mathmode = "<(ns)i v='fr'>H</(ns)i>";             // MATHEMATICAL FRAKTUR CAPITAL H
+//char/0x2111/mathmode = "<(ns)i v='fr'>I</(ns)i>";             // MATHEMATICAL FRAKTUR CAPITAL I
+//char/0x211C/mathmode = "<(ns)i v='fr'>R</(ns)i>";             // MATHEMATICAL FRAKTUR CAPITAL R
+//char/0x2128/mathmode = "<(ns)i v='fr'>Z</(ns)i>";             // MATHEMATICAL FRAKTUR CAPITAL Z
+//char/0x212D/textmode = "<(ns)t v='fr'>C</(ns)t>";       // MATHEMATICAL FRAKTUR CAPITAL C
+//char/0x210C/textmode = "<(ns)t v='fr'>H</(ns)t>";       // MATHEMATICAL FRAKTUR CAPITAL H
+//char/0x2111/textmode = "<(ns)t v='fr'>I</(ns)t>";       // MATHEMATICAL FRAKTUR CAPITAL I
+//char/0x211C/textmode = "<(ns)t v='fr'>R</(ns)t>";       // MATHEMATICAL FRAKTUR CAPITAL R
+//char/0x2128/textmode = "<(ns)t v='fr'>Z</(ns)t>";       // MATHEMATICAL FRAKTUR CAPITAL Z
+
+//char/0x2102/mathmode = "<(ns)i v='ds'>C</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL C
+//char/0x210D/mathmode = "<(ns)i v='ds'>H</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL H
+//char/0x2115/mathmode = "<(ns)i v='ds'>N</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL N
+//char/0x2119/mathmode = "<(ns)i v='ds'>P</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL P
+//char/0x211A/mathmode = "<(ns)i v='ds'>Q</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL Q
+//char/0x211D/mathmode = "<(ns)i v='ds'>R</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL R
+//char/0x2124/mathmode = "<(ns)i v='ds'>Z</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL Z
+//char/0x2102/textmode = "<(ns)t v='ds'>C</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL C
+//char/0x210D/textmode = "<(ns)t v='ds'>H</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL H
+//char/0x2115/textmode = "<(ns)t v='ds'>N</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL N
+//char/0x2119/textmode = "<(ns)t v='ds'>P</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL P
+//char/0x211A/textmode = "<(ns)t v='ds'>Q</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Q
+//char/0x211D/textmode = "<(ns)t v='ds'>R</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL R
+//char/0x2124/textmode = "<(ns)t v='ds'>Z</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Z
+
+//char/0x212C/mathmode = "<(ns)i v='s'>B</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL B
+//char/0x2130/mathmode = "<(ns)i v='s'>E</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL E
+//char/0x2131/mathmode = "<(ns)i v='s'>F</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL F
+//char/0x210B/mathmode = "<(ns)i v='s'>H</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL H
+//char/0x2110/mathmode = "<(ns)i v='s'>I</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL I
+//char/0x2112/mathmode = "<(ns)i v='s'>L</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL L
+//char/0x2133/mathmode = "<(ns)i v='s'>M</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL M
+//char/0x2118/mathmode = "<(ns)i v='s'>P</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL P
+//char/0x211B/mathmode = "<(ns)i v='s'>R</(ns)i>";              // MATHEMATICAL SCRIPT CAPITAL R
+//char/0x212F/mathmode = "<(ns)i v='s'>e</(ns)i>";              // MATHEMATICAL SCRIPT SMALL E
+//char/0x210A/mathmode = "<(ns)i v='s'>g</(ns)i>";              // MATHEMATICAL SCRIPT SMALL G
+//char/0x2113/mathmode = "<(ns)i v='s'>l</(ns)i>";              // MATHEMATICAL SCRIPT SMALL L
+//char/0x2134/mathmode = "<(ns)i v='s'>o</(ns)i>";              // MATHEMATICAL SCRIPT SMALL O
+//char/0x212C/textmode = "<(ns)t v='s'>B</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL B
+//char/0x2130/textmode = "<(ns)t v='s'>E</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL E
+//char/0x2131/textmode = "<(ns)t v='s'>F</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL F
+//char/0x210B/textmode = "<(ns)t v='s'>H</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL H
+//char/0x2110/textmode = "<(ns)t v='s'>I</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL I
+//char/0x2112/textmode = "<(ns)t v='s'>L</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL L
+//char/0x2133/textmode = "<(ns)t v='s'>M</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL M
+//char/0x2118/textmode = "<(ns)t v='s'>P</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL P
+//char/0x211B/textmode = "<(ns)t v='s'>R</(ns)t>";        // MATHEMATICAL SCRIPT CAPITAL R
+//char/0x212F/textmode = "<(ns)t v='s'>e</(ns)t>";        // MATHEMATICAL SCRIPT SMALL E
+//char/0x210A/textmode = "<(ns)t v='s'>g</(ns)t>";        // MATHEMATICAL SCRIPT SMALL G
+//char/0x2113/textmode = "<(ns)t v='s'>l</(ns)t>";        // MATHEMATICAL SCRIPT SMALL L
+//char/0x2134/textmode = "<(ns)t v='s'>o</(ns)t>";        // MATHEMATICAL SCRIPT SMALL O
+
+char/0x212D/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL FRAKTUR CAPITAL C
+char/0x210C/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL FRAKTUR CAPITAL H
+char/0x2111/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL FRAKTUR CAPITAL I
+char/0x211C/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL FRAKTUR CAPITAL R
+char/0x2128/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL FRAKTUR CAPITAL Z
+char/0x212D/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL FRAKTUR CAPITAL C
+char/0x210C/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL FRAKTUR CAPITAL H
+char/0x2111/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL FRAKTUR CAPITAL I
+char/0x211C/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL FRAKTUR CAPITAL R
+char/0x2128/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL FRAKTUR CAPITAL Z
+
+char/0x2102/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL C
+char/0x210D/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL H
+char/0x2115/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL N
+char/0x2119/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL P
+char/0x211A/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL Q
+char/0x211D/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL R
+char/0x2124/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL DOUBLE-STRUCK CAPITAL Z
+char/0x2102/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL C
+char/0x210D/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL H
+char/0x2115/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL N
+char/0x2119/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL P
+char/0x211A/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Q
+char/0x211D/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL R
+char/0x2124/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Z
+
+char/0x212C/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL B
+char/0x2130/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL E
+char/0x2131/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL F
+char/0x210B/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL H
+char/0x2110/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL I
+char/0x2112/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL L
+char/0x2133/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL M
+char/0x2118/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL P
+char/0x211B/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL R
+char/0x212F/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT SMALL E
+char/0x210A/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT SMALL G
+char/0x2113/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT SMALL L
+char/0x2134/mathmode = "<(ns)i f='(Font)'>&$#x(CharHex);</(ns)i>";       // MATHEMATICAL SCRIPT SMALL O
+char/0x212C/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL B
+char/0x2130/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL E
+char/0x2131/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL F
+char/0x210B/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL H
+char/0x2110/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL I
+char/0x2112/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL L
+char/0x2133/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL M
+char/0x2118/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL P
+char/0x211B/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT CAPITAL R
+char/0x212F/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT SMALL E
+char/0x210A/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT SMALL G
+char/0x2113/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT SMALL L
+char/0x2134/textmode = "<(ns)t f='(Font)'>&$#x(CharHex);</(ns)t>"; // MATHEMATICAL SCRIPT SMALL O
+
+// Fraktur alphabet
+
+// An error is generated if Fraktur characters are entered as text because the individual character
+// translations for text cannot insert a mathvariant parameter into their containing <mtext> tag.
+
+// char/0xF000/0xF033/textmode = error "Character not supported in Text Style: (FullDesc)";    // range: Private Use Area
+
+char/0xF000/mathmode = "<(ns)i v='fr' f='(Font)'>A</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL A
+char/0xF001/mathmode = "<(ns)i v='fr' f='(Font)'>B</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL B
+char/0xF002/mathmode = "<(ns)i v='fr' f='(Font)'>C</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL C
+char/0xF003/mathmode = "<(ns)i v='fr' f='(Font)'>D</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL D
+char/0xF004/mathmode = "<(ns)i v='fr' f='(Font)'>E</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL E
+char/0xF005/mathmode = "<(ns)i v='fr' f='(Font)'>F</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL F
+char/0xF006/mathmode = "<(ns)i v='fr' f='(Font)'>G</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL G
+char/0xF007/mathmode = "<(ns)i v='fr' f='(Font)'>H</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL H
+char/0xF008/mathmode = "<(ns)i v='fr' f='(Font)'>I</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL I
+char/0xF009/mathmode = "<(ns)i v='fr' f='(Font)'>J</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL J
+char/0xF00A/mathmode = "<(ns)i v='fr' f='(Font)'>K</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL K
+char/0xF00B/mathmode = "<(ns)i v='fr' f='(Font)'>L</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL L
+char/0xF00C/mathmode = "<(ns)i v='fr' f='(Font)'>M</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL M
+char/0xF00D/mathmode = "<(ns)i v='fr' f='(Font)'>N</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL N
+char/0xF00E/mathmode = "<(ns)i v='fr' f='(Font)'>O</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL O
+char/0xF00F/mathmode = "<(ns)i v='fr' f='(Font)'>P</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL P
+char/0xF010/mathmode = "<(ns)i v='fr' f='(Font)'>Q</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL Q
+char/0xF011/mathmode = "<(ns)i v='fr' f='(Font)'>R</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL R
+char/0xF012/mathmode = "<(ns)i v='fr' f='(Font)'>S</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL S
+char/0xF013/mathmode = "<(ns)i v='fr' f='(Font)'>T</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL T
+char/0xF014/mathmode = "<(ns)i v='fr' f='(Font)'>U</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL U
+char/0xF015/mathmode = "<(ns)i v='fr' f='(Font)'>V</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL V
+char/0xF016/mathmode = "<(ns)i v='fr' f='(Font)'>W</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL W
+char/0xF017/mathmode = "<(ns)i v='fr' f='(Font)'>X</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL X
+char/0xF018/mathmode = "<(ns)i v='fr' f='(Font)'>Y</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL Y
+char/0xF019/mathmode = "<(ns)i v='fr' f='(Font)'>Z</(ns)i>";      // MATHEMATICAL FRAKTUR CAPITAL Z
+char/0xF01A/mathmode = "<(ns)i v='fr' f='(Font)'>a</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL A
+char/0xF01B/mathmode = "<(ns)i v='fr' f='(Font)'>b</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL B
+char/0xF01C/mathmode = "<(ns)i v='fr' f='(Font)'>c</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL C
+char/0xF01D/mathmode = "<(ns)i v='fr' f='(Font)'>d</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL D
+char/0xF01E/mathmode = "<(ns)i v='fr' f='(Font)'>e</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL E
+char/0xF01F/mathmode = "<(ns)i v='fr' f='(Font)'>f</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL F
+char/0xF020/mathmode = "<(ns)i v='fr' f='(Font)'>g</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL G
+char/0xF021/mathmode = "<(ns)i v='fr' f='(Font)'>h</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL H
+char/0xF022/mathmode = "<(ns)i v='fr' f='(Font)'>i</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL I
+char/0xF023/mathmode = "<(ns)i v='fr' f='(Font)'>j</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL J
+char/0xF024/mathmode = "<(ns)i v='fr' f='(Font)'>k</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL K
+char/0xF025/mathmode = "<(ns)i v='fr' f='(Font)'>l</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL L
+char/0xF026/mathmode = "<(ns)i v='fr' f='(Font)'>m</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL M
+char/0xF027/mathmode = "<(ns)i v='fr' f='(Font)'>n</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL N
+char/0xF028/mathmode = "<(ns)i v='fr' f='(Font)'>o</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL O
+char/0xF029/mathmode = "<(ns)i v='fr' f='(Font)'>p</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL P
+char/0xF02A/mathmode = "<(ns)i v='fr' f='(Font)'>q</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL Q
+char/0xF02B/mathmode = "<(ns)i v='fr' f='(Font)'>r</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL R
+char/0xF02C/mathmode = "<(ns)i v='fr' f='(Font)'>s</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL S
+char/0xF02D/mathmode = "<(ns)i v='fr' f='(Font)'>t</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL T
+char/0xF02E/mathmode = "<(ns)i v='fr' f='(Font)'>u</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL U
+char/0xF02F/mathmode = "<(ns)i v='fr' f='(Font)'>v</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL V
+char/0xF030/mathmode = "<(ns)i v='fr' f='(Font)'>w</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL W
+char/0xF031/mathmode = "<(ns)i v='fr' f='(Font)'>x</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL X
+char/0xF032/mathmode = "<(ns)i v='fr' f='(Font)'>y</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL Y
+char/0xF033/mathmode = "<(ns)i v='fr' f='(Font)'>z</(ns)i>";      // MATHEMATICAL FRAKTUR SMALL Z
+char/0xF000/textmode = "<(ns)t v='fr' f='(Font)'>A</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL A
+char/0xF001/textmode = "<(ns)t v='fr' f='(Font)'>B</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL B
+char/0xF002/textmode = "<(ns)t v='fr' f='(Font)'>C</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL C
+char/0xF003/textmode = "<(ns)t v='fr' f='(Font)'>D</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL D
+char/0xF004/textmode = "<(ns)t v='fr' f='(Font)'>E</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL E
+char/0xF005/textmode = "<(ns)t v='fr' f='(Font)'>F</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL F
+char/0xF006/textmode = "<(ns)t v='fr' f='(Font)'>G</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL G
+char/0xF007/textmode = "<(ns)t v='fr' f='(Font)'>H</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL H
+char/0xF008/textmode = "<(ns)t v='fr' f='(Font)'>I</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL I
+char/0xF009/textmode = "<(ns)t v='fr' f='(Font)'>J</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL J
+char/0xF00A/textmode = "<(ns)t v='fr' f='(Font)'>K</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL K
+char/0xF00B/textmode = "<(ns)t v='fr' f='(Font)'>L</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL L
+char/0xF00C/textmode = "<(ns)t v='fr' f='(Font)'>M</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL M
+char/0xF00D/textmode = "<(ns)t v='fr' f='(Font)'>N</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL N
+char/0xF00E/textmode = "<(ns)t v='fr' f='(Font)'>O</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL O
+char/0xF00F/textmode = "<(ns)t v='fr' f='(Font)'>P</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL P
+char/0xF010/textmode = "<(ns)t v='fr' f='(Font)'>Q</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL Q
+char/0xF011/textmode = "<(ns)t v='fr' f='(Font)'>R</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL R
+char/0xF012/textmode = "<(ns)t v='fr' f='(Font)'>S</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL S
+char/0xF013/textmode = "<(ns)t v='fr' f='(Font)'>T</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL T
+char/0xF014/textmode = "<(ns)t v='fr' f='(Font)'>U</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL U
+char/0xF015/textmode = "<(ns)t v='fr' f='(Font)'>V</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL V
+char/0xF016/textmode = "<(ns)t v='fr' f='(Font)'>W</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL W
+char/0xF017/textmode = "<(ns)t v='fr' f='(Font)'>X</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL X
+char/0xF018/textmode = "<(ns)t v='fr' f='(Font)'>Y</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL Y
+char/0xF019/textmode = "<(ns)t v='fr' f='(Font)'>Z</(ns)t>";      // MATHEMATICAL FRAKTUR CAPITAL Z
+char/0xF01A/textmode = "<(ns)t v='fr' f='(Font)'>a</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL A
+char/0xF01B/textmode = "<(ns)t v='fr' f='(Font)'>b</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL B
+char/0xF01C/textmode = "<(ns)t v='fr' f='(Font)'>c</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL C
+char/0xF01D/textmode = "<(ns)t v='fr' f='(Font)'>d</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL D
+char/0xF01E/textmode = "<(ns)t v='fr' f='(Font)'>e</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL E
+char/0xF01F/textmode = "<(ns)t v='fr' f='(Font)'>f</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL F
+char/0xF020/textmode = "<(ns)t v='fr' f='(Font)'>g</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL G
+char/0xF021/textmode = "<(ns)t v='fr' f='(Font)'>h</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL H
+char/0xF022/textmode = "<(ns)t v='fr' f='(Font)'>i</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL I
+char/0xF023/textmode = "<(ns)t v='fr' f='(Font)'>j</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL J
+char/0xF024/textmode = "<(ns)t v='fr' f='(Font)'>k</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL K
+char/0xF025/textmode = "<(ns)t v='fr' f='(Font)'>l</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL L
+char/0xF026/textmode = "<(ns)t v='fr' f='(Font)'>m</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL M
+char/0xF027/textmode = "<(ns)t v='fr' f='(Font)'>n</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL N
+char/0xF028/textmode = "<(ns)t v='fr' f='(Font)'>o</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL O
+char/0xF029/textmode = "<(ns)t v='fr' f='(Font)'>p</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL P
+char/0xF02A/textmode = "<(ns)t v='fr' f='(Font)'>q</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL Q
+char/0xF02B/textmode = "<(ns)t v='fr' f='(Font)'>r</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL R
+char/0xF02C/textmode = "<(ns)t v='fr' f='(Font)'>s</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL S
+char/0xF02D/textmode = "<(ns)t v='fr' f='(Font)'>t</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL T
+char/0xF02E/textmode = "<(ns)t v='fr' f='(Font)'>u</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL U
+char/0xF02F/textmode = "<(ns)t v='fr' f='(Font)'>v</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL V
+char/0xF030/textmode = "<(ns)t v='fr' f='(Font)'>w</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL W
+char/0xF031/textmode = "<(ns)t v='fr' f='(Font)'>x</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL X
+char/0xF032/textmode = "<(ns)t v='fr' f='(Font)'>y</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL Y
+char/0xF033/textmode = "<(ns)t v='fr' f='(Font)'>z</(ns)t>";      // MATHEMATICAL FRAKTUR SMALL Z
+
+char/0xF034/0xF07F/mathmode = "<(ns)e>(FullDesc)</(ns)e>";        // range: Private Use Area
+char/0xF034/0xF07F/textmode = "<(ns)e>(FullDesc)</(ns)e>";        // range: Private Use Area
+
+// Blackboard Bold Roman alphabet
+
+// An error is generated if Blackboard Bold characters are entered as text because the individual
+// character translations for text cannot insert a mathvariant parameter into their containing
+// <mtext> tag.
+
+// char/0xF080/0xF0B3/textmode = error "Character not supported in Text Style: (FullDesc)";     // range: Private Use Area
+
+char/0xF080/mathmode = "<(ns)i v='ds' f='(Font)'>A</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL A
+char/0xF081/mathmode = "<(ns)i v='ds' f='(Font)'>B</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL B
+char/0xF082/mathmode = "<(ns)i v='ds' f='(Font)'>C</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL C
+char/0xF083/mathmode = "<(ns)i v='ds' f='(Font)'>D</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL D
+char/0xF084/mathmode = "<(ns)i v='ds' f='(Font)'>E</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL E
+char/0xF085/mathmode = "<(ns)i v='ds' f='(Font)'>F</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL F
+char/0xF086/mathmode = "<(ns)i v='ds' f='(Font)'>G</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL G
+char/0xF087/mathmode = "<(ns)i v='ds' f='(Font)'>H</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL H
+char/0xF088/mathmode = "<(ns)i v='ds' f='(Font)'>I</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL I
+char/0xF089/mathmode = "<(ns)i v='ds' f='(Font)'>J</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL J
+char/0xF08A/mathmode = "<(ns)i v='ds' f='(Font)'>K</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL K
+char/0xF08B/mathmode = "<(ns)i v='ds' f='(Font)'>L</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL L
+char/0xF08C/mathmode = "<(ns)i v='ds' f='(Font)'>M</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL M
+char/0xF08D/mathmode = "<(ns)i v='ds' f='(Font)'>N</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL N
+char/0xF08E/mathmode = "<(ns)i v='ds' f='(Font)'>O</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL O
+char/0xF08F/mathmode = "<(ns)i v='ds' f='(Font)'>P</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL P
+char/0xF090/mathmode = "<(ns)i v='ds' f='(Font)'>Q</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Q
+char/0xF091/mathmode = "<(ns)i v='ds' f='(Font)'>R</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL R
+char/0xF092/mathmode = "<(ns)i v='ds' f='(Font)'>S</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL S
+char/0xF093/mathmode = "<(ns)i v='ds' f='(Font)'>T</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL T
+char/0xF094/mathmode = "<(ns)i v='ds' f='(Font)'>U</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL U
+char/0xF095/mathmode = "<(ns)i v='ds' f='(Font)'>V</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL V
+char/0xF096/mathmode = "<(ns)i v='ds' f='(Font)'>W</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL W
+char/0xF097/mathmode = "<(ns)i v='ds' f='(Font)'>X</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL X
+char/0xF098/mathmode = "<(ns)i v='ds' f='(Font)'>Y</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Y
+char/0xF099/mathmode = "<(ns)i v='ds' f='(Font)'>Z</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Z
+char/0xF09A/mathmode = "<(ns)i v='ds' f='(Font)'>a</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL A
+char/0xF09B/mathmode = "<(ns)i v='ds' f='(Font)'>b</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL B
+char/0xF09C/mathmode = "<(ns)i v='ds' f='(Font)'>c</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL C
+char/0xF09D/mathmode = "<(ns)i v='ds' f='(Font)'>d</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL D
+char/0xF09E/mathmode = "<(ns)i v='ds' f='(Font)'>e</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL E
+char/0xF09F/mathmode = "<(ns)i v='ds' f='(Font)'>f</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL F
+char/0xF0A0/mathmode = "<(ns)i v='ds' f='(Font)'>g</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL G
+char/0xF0A1/mathmode = "<(ns)i v='ds' f='(Font)'>h</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL H
+char/0xF0A2/mathmode = "<(ns)i v='ds' f='(Font)'>i</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL I
+char/0xF0A3/mathmode = "<(ns)i v='ds' f='(Font)'>j</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL J
+char/0xF0A4/mathmode = "<(ns)i v='ds' f='(Font)'>k</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL K
+char/0xF0A5/mathmode = "<(ns)i v='ds' f='(Font)'>l</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL L
+char/0xF0A6/mathmode = "<(ns)i v='ds' f='(Font)'>m</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL M
+char/0xF0A7/mathmode = "<(ns)i v='ds' f='(Font)'>n</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL N
+char/0xF0A8/mathmode = "<(ns)i v='ds' f='(Font)'>o</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL O
+char/0xF0A9/mathmode = "<(ns)i v='ds' f='(Font)'>p</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL P
+char/0xF0AA/mathmode = "<(ns)i v='ds' f='(Font)'>q</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL Q
+char/0xF0AB/mathmode = "<(ns)i v='ds' f='(Font)'>r</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL R
+char/0xF0AC/mathmode = "<(ns)i v='ds' f='(Font)'>s</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL S
+char/0xF0AD/mathmode = "<(ns)i v='ds' f='(Font)'>t</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL T
+char/0xF0AE/mathmode = "<(ns)i v='ds' f='(Font)'>u</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL U
+char/0xF0AF/mathmode = "<(ns)i v='ds' f='(Font)'>v</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL V
+char/0xF0B0/mathmode = "<(ns)i v='ds' f='(Font)'>w</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL W
+char/0xF0B1/mathmode = "<(ns)i v='ds' f='(Font)'>x</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL X
+char/0xF0B2/mathmode = "<(ns)i v='ds' f='(Font)'>y</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL Y
+char/0xF0B3/mathmode = "<(ns)i v='ds' f='(Font)'>z</(ns)i>"; // MATHEMATICAL DOUBLE-STRUCK SMALL Z
+char/0xF080/textmode = "<(ns)t v='ds' f='(Font)'>A</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL A
+char/0xF081/textmode = "<(ns)t v='ds' f='(Font)'>B</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL B
+char/0xF082/textmode = "<(ns)t v='ds' f='(Font)'>C</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL C
+char/0xF083/textmode = "<(ns)t v='ds' f='(Font)'>D</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL D
+char/0xF084/textmode = "<(ns)t v='ds' f='(Font)'>E</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL E
+char/0xF085/textmode = "<(ns)t v='ds' f='(Font)'>F</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL F
+char/0xF086/textmode = "<(ns)t v='ds' f='(Font)'>G</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL G
+char/0xF087/textmode = "<(ns)t v='ds' f='(Font)'>H</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL H
+char/0xF088/textmode = "<(ns)t v='ds' f='(Font)'>I</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL I
+char/0xF089/textmode = "<(ns)t v='ds' f='(Font)'>J</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL J
+char/0xF08A/textmode = "<(ns)t v='ds' f='(Font)'>K</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL K
+char/0xF08B/textmode = "<(ns)t v='ds' f='(Font)'>L</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL L
+char/0xF08C/textmode = "<(ns)t v='ds' f='(Font)'>M</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL M
+char/0xF08D/textmode = "<(ns)t v='ds' f='(Font)'>N</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL N
+char/0xF08E/textmode = "<(ns)t v='ds' f='(Font)'>O</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL O
+char/0xF08F/textmode = "<(ns)t v='ds' f='(Font)'>P</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL P
+char/0xF090/textmode = "<(ns)t v='ds' f='(Font)'>Q</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Q
+char/0xF091/textmode = "<(ns)t v='ds' f='(Font)'>R</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL R
+char/0xF092/textmode = "<(ns)t v='ds' f='(Font)'>S</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL S
+char/0xF093/textmode = "<(ns)t v='ds' f='(Font)'>T</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL T
+char/0xF094/textmode = "<(ns)t v='ds' f='(Font)'>U</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL U
+char/0xF095/textmode = "<(ns)t v='ds' f='(Font)'>V</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL V
+char/0xF096/textmode = "<(ns)t v='ds' f='(Font)'>W</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL W
+char/0xF097/textmode = "<(ns)t v='ds' f='(Font)'>X</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL X
+char/0xF098/textmode = "<(ns)t v='ds' f='(Font)'>Y</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Y
+char/0xF099/textmode = "<(ns)t v='ds' f='(Font)'>Z</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK CAPITAL Z
+char/0xF09A/textmode = "<(ns)t v='ds' f='(Font)'>a</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL A
+char/0xF09B/textmode = "<(ns)t v='ds' f='(Font)'>b</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL B
+char/0xF09C/textmode = "<(ns)t v='ds' f='(Font)'>c</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL C
+char/0xF09D/textmode = "<(ns)t v='ds' f='(Font)'>d</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL D
+char/0xF09E/textmode = "<(ns)t v='ds' f='(Font)'>e</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL E
+char/0xF09F/textmode = "<(ns)t v='ds' f='(Font)'>f</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL F
+char/0xF0A0/textmode = "<(ns)t v='ds' f='(Font)'>g</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL G
+char/0xF0A1/textmode = "<(ns)t v='ds' f='(Font)'>h</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL H
+char/0xF0A2/textmode = "<(ns)t v='ds' f='(Font)'>i</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL I
+char/0xF0A3/textmode = "<(ns)t v='ds' f='(Font)'>j</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL J
+char/0xF0A4/textmode = "<(ns)t v='ds' f='(Font)'>k</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL K
+char/0xF0A5/textmode = "<(ns)t v='ds' f='(Font)'>l</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL L
+char/0xF0A6/textmode = "<(ns)t v='ds' f='(Font)'>m</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL M
+char/0xF0A7/textmode = "<(ns)t v='ds' f='(Font)'>n</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL N
+char/0xF0A8/textmode = "<(ns)t v='ds' f='(Font)'>o</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL O
+char/0xF0A9/textmode = "<(ns)t v='ds' f='(Font)'>p</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL P
+char/0xF0AA/textmode = "<(ns)t v='ds' f='(Font)'>q</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL Q
+char/0xF0AB/textmode = "<(ns)t v='ds' f='(Font)'>r</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL R
+char/0xF0AC/textmode = "<(ns)t v='ds' f='(Font)'>s</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL S
+char/0xF0AD/textmode = "<(ns)t v='ds' f='(Font)'>t</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL T
+char/0xF0AE/textmode = "<(ns)t v='ds' f='(Font)'>u</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL U
+char/0xF0AF/textmode = "<(ns)t v='ds' f='(Font)'>v</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL V
+char/0xF0B0/textmode = "<(ns)t v='ds' f='(Font)'>w</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL W
+char/0xF0B1/textmode = "<(ns)t v='ds' f='(Font)'>x</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL X
+char/0xF0B2/textmode = "<(ns)t v='ds' f='(Font)'>y</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL Y
+char/0xF0B3/textmode = "<(ns)t v='ds' f='(Font)'>z</(ns)t>"; // MATHEMATICAL DOUBLE-STRUCK SMALL Z
+
+char/0xF0B4/0xF0BF/mathmode = "<(ns)e>(FullDesc)</(ns)e>";         // range: Private Use Area
+char/0xF0B4/0xF0BF/textmode = "<(ns)e>(FullDesc)</(ns)e>";         // range: Private Use Area
+
+// An error is generated if Blackboard Bold characters are entered as text because the individual
+// character translations for text cannot insert a mathvariant parameter into their containing
+// <mtext> tag.
+//char/0xF0C0/0xF0C9/textmode = error "Character not supported in Text Style: (FullDesc)";     // range: Private Use Area
+
+char/0xF0C0/mathmode = "<(ns)b v='ds' f='(Font)'>0</(ns)b>";       // BLACKBOARD-BOLD DIGIT ZERO
+char/0xF0C1/mathmode = "<(ns)b v='ds' f='(Font)'>1</(ns)b>";       // BLACKBOARD-BOLD DIGIT ONE
+char/0xF0C2/mathmode = "<(ns)b v='ds' f='(Font)'>2</(ns)b>";       // BLACKBOARD-BOLD DIGIT TWO
+char/0xF0C3/mathmode = "<(ns)b v='ds' f='(Font)'>3</(ns)b>";       // BLACKBOARD-BOLD DIGIT THREE
+char/0xF0C4/mathmode = "<(ns)b v='ds' f='(Font)'>4</(ns)b>";       // BLACKBOARD-BOLD DIGIT FOUR
+char/0xF0C5/mathmode = "<(ns)b v='ds' f='(Font)'>5</(ns)b>";       // BLACKBOARD-BOLD DIGIT FIVE
+char/0xF0C6/mathmode = "<(ns)b v='ds' f='(Font)'>6</(ns)b>";       // BLACKBOARD-BOLD DIGIT SIX
+char/0xF0C7/mathmode = "<(ns)b v='ds' f='(Font)'>7</(ns)b>";       // BLACKBOARD-BOLD DIGIT SEVEN
+char/0xF0C8/mathmode = "<(ns)b v='ds' f='(Font)'>8</(ns)b>";       // BLACKBOARD-BOLD DIGIT EIGHT
+char/0xF0C9/mathmode = "<(ns)b v='ds' f='(Font)'>9</(ns)b>";       // BLACKBOARD-BOLD DIGIT NINE
+
+char/0xF0C0/textmode = "<(ns)t v='ds' f='(Font)'>0</(ns)t>"; // BLACKBOARD-BOLD DIGIT ZERO
+char/0xF0C1/textmode = "<(ns)t v='ds' f='(Font)'>1</(ns)t>"; // BLACKBOARD-BOLD DIGIT ONE
+char/0xF0C2/textmode = "<(ns)t v='ds' f='(Font)'>2</(ns)t>"; // BLACKBOARD-BOLD DIGIT TWO
+char/0xF0C3/textmode = "<(ns)t v='ds' f='(Font)'>3</(ns)t>"; // BLACKBOARD-BOLD DIGIT THREE
+char/0xF0C4/textmode = "<(ns)t v='ds' f='(Font)'>4</(ns)t>"; // BLACKBOARD-BOLD DIGIT FOUR
+char/0xF0C5/textmode = "<(ns)t v='ds' f='(Font)'>5</(ns)t>"; // BLACKBOARD-BOLD DIGIT FIVE
+char/0xF0C6/textmode = "<(ns)t v='ds' f='(Font)'>6</(ns)t>"; // BLACKBOARD-BOLD DIGIT SIX
+char/0xF0C7/textmode = "<(ns)t v='ds' f='(Font)'>7</(ns)t>"; // BLACKBOARD-BOLD DIGIT SEVEN
+char/0xF0C8/textmode = "<(ns)t v='ds' f='(Font)'>8</(ns)t>"; // BLACKBOARD-BOLD DIGIT EIGHT
+char/0xF0C9/textmode = "<(ns)t v='ds' f='(Font)'>9</(ns)t>"; // BLACKBOARD-BOLD DIGIT NINE
+
+char/0xF0CA/0xF0FF/mathmode = "<(ns)e>(FullDesc)</(ns)e>";         // range: Private Use Area
+char/0xF0CA/0xF0FF/textmode = "<(ns)e>(FullDesc)</(ns)e>";         // range: Private Use Area
+
+// Script alphabet
+
+// An error is generated if Blackboard Bold characters are entered as text because the individual
+// character translations for text cannot insert a mathvariant parameter into their containing
+// <mtext> tag.
+// char/0xF100/0xF133/textmode = error "Character not supported in Text Style: (FullDesc)";    // range: Private Use Area
+
+char/0xF100/mathmode = "<(ns)i v='s' f='(Font)'>A</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL A
+char/0xF101/mathmode = "<(ns)i v='s' f='(Font)'>B</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL B
+char/0xF102/mathmode = "<(ns)i v='s' f='(Font)'>C</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL C
+char/0xF103/mathmode = "<(ns)i v='s' f='(Font)'>D</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL D
+char/0xF104/mathmode = "<(ns)i v='s' f='(Font)'>E</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL E
+char/0xF105/mathmode = "<(ns)i v='s' f='(Font)'>F</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL F
+char/0xF106/mathmode = "<(ns)i v='s' f='(Font)'>G</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL G
+char/0xF107/mathmode = "<(ns)i v='s' f='(Font)'>H</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL H
+char/0xF108/mathmode = "<(ns)i v='s' f='(Font)'>I</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL I
+char/0xF109/mathmode = "<(ns)i v='s' f='(Font)'>J</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL J
+char/0xF10A/mathmode = "<(ns)i v='s' f='(Font)'>K</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL K
+char/0xF10B/mathmode = "<(ns)i v='s' f='(Font)'>L</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL L
+char/0xF10C/mathmode = "<(ns)i v='s' f='(Font)'>M</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL M
+char/0xF10D/mathmode = "<(ns)i v='s' f='(Font)'>N</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL N
+char/0xF10E/mathmode = "<(ns)i v='s' f='(Font)'>O</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL O
+char/0xF10F/mathmode = "<(ns)i v='s' f='(Font)'>P</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL P
+char/0xF110/mathmode = "<(ns)i v='s' f='(Font)'>Q</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL Q
+char/0xF111/mathmode = "<(ns)i v='s' f='(Font)'>R</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL R
+char/0xF112/mathmode = "<(ns)i v='s' f='(Font)'>S</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL S
+char/0xF113/mathmode = "<(ns)i v='s' f='(Font)'>T</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL T
+char/0xF114/mathmode = "<(ns)i v='s' f='(Font)'>U</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL U
+char/0xF115/mathmode = "<(ns)i v='s' f='(Font)'>V</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL V
+char/0xF116/mathmode = "<(ns)i v='s' f='(Font)'>W</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL W
+char/0xF117/mathmode = "<(ns)i v='s' f='(Font)'>X</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL X
+char/0xF118/mathmode = "<(ns)i v='s' f='(Font)'>Y</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL Y
+char/0xF119/mathmode = "<(ns)i v='s' f='(Font)'>Z</(ns)i>";       // MATHEMATICAL SCRIPT CAPITAL Z
+char/0xF11A/mathmode = "<(ns)i v='s' f='(Font)'>a</(ns)i>";       // MATHEMATICAL SCRIPT SMALL A
+char/0xF11B/mathmode = "<(ns)i v='s' f='(Font)'>b</(ns)i>";       // MATHEMATICAL SCRIPT SMALL B
+char/0xF11C/mathmode = "<(ns)i v='s' f='(Font)'>c</(ns)i>";       // MATHEMATICAL SCRIPT SMALL C
+char/0xF11D/mathmode = "<(ns)i v='s' f='(Font)'>d</(ns)i>";       // MATHEMATICAL SCRIPT SMALL D
+char/0xF11E/mathmode = "<(ns)i v='s' f='(Font)'>e</(ns)i>";       // MATHEMATICAL SCRIPT SMALL E
+char/0xF11F/mathmode = "<(ns)i v='s' f='(Font)'>f</(ns)i>";       // MATHEMATICAL SCRIPT SMALL F
+char/0xF120/mathmode = "<(ns)i v='s' f='(Font)'>g</(ns)i>";       // MATHEMATICAL SCRIPT SMALL G
+char/0xF121/mathmode = "<(ns)i v='s' f='(Font)'>h</(ns)i>";       // MATHEMATICAL SCRIPT SMALL H
+char/0xF122/mathmode = "<(ns)i v='s' f='(Font)'>i</(ns)i>";       // MATHEMATICAL SCRIPT SMALL I
+char/0xF123/mathmode = "<(ns)i v='s' f='(Font)'>j</(ns)i>";       // MATHEMATICAL SCRIPT SMALL J
+char/0xF124/mathmode = "<(ns)i v='s' f='(Font)'>k</(ns)i>";       // MATHEMATICAL SCRIPT SMALL K
+char/0xF125/mathmode = "<(ns)i v='s' f='(Font)'>l</(ns)i>";       // MATHEMATICAL SCRIPT SMALL L
+char/0xF126/mathmode = "<(ns)i v='s' f='(Font)'>m</(ns)i>";       // MATHEMATICAL SCRIPT SMALL M
+char/0xF127/mathmode = "<(ns)i v='s' f='(Font)'>n</(ns)i>";       // MATHEMATICAL SCRIPT SMALL N
+char/0xF128/mathmode = "<(ns)i v='s' f='(Font)'>o</(ns)i>";       // MATHEMATICAL SCRIPT SMALL O
+char/0xF129/mathmode = "<(ns)i v='s' f='(Font)'>p</(ns)i>";       // MATHEMATICAL SCRIPT SMALL P
+char/0xF12A/mathmode = "<(ns)i v='s' f='(Font)'>q</(ns)i>";       // MATHEMATICAL SCRIPT SMALL Q
+char/0xF12B/mathmode = "<(ns)i v='s' f='(Font)'>r</(ns)i>";       // MATHEMATICAL SCRIPT SMALL R
+char/0xF12C/mathmode = "<(ns)i v='s' f='(Font)'>s</(ns)i>";       // MATHEMATICAL SCRIPT SMALL S
+char/0xF12D/mathmode = "<(ns)i v='s' f='(Font)'>t</(ns)i>";       // MATHEMATICAL SCRIPT SMALL T
+char/0xF12E/mathmode = "<(ns)i v='s' f='(Font)'>u</(ns)i>";       // MATHEMATICAL SCRIPT SMALL U
+char/0xF12F/mathmode = "<(ns)i v='s' f='(Font)'>v</(ns)i>";       // MATHEMATICAL SCRIPT SMALL V
+char/0xF130/mathmode = "<(ns)i v='s' f='(Font)'>w</(ns)i>";       // MATHEMATICAL SCRIPT SMALL W
+char/0xF131/mathmode = "<(ns)i v='s' f='(Font)'>x</(ns)i>";       // MATHEMATICAL SCRIPT SMALL X
+char/0xF132/mathmode = "<(ns)i v='s' f='(Font)'>y</(ns)i>";       // MATHEMATICAL SCRIPT SMALL Y
+char/0xF133/mathmode = "<(ns)i v='s' f='(Font)'>z</(ns)i>";       // MATHEMATICAL SCRIPT SMALL Z
+char/0xF100/textmode = "<(ns)t v='s' f='(Font)'>A</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL A
+char/0xF101/textmode = "<(ns)t v='s' f='(Font)'>B</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL B
+char/0xF102/textmode = "<(ns)t v='s' f='(Font)'>C</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL C
+char/0xF103/textmode = "<(ns)t v='s' f='(Font)'>D</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL D
+char/0xF104/textmode = "<(ns)t v='s' f='(Font)'>E</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL E
+char/0xF105/textmode = "<(ns)t v='s' f='(Font)'>F</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL F
+char/0xF106/textmode = "<(ns)t v='s' f='(Font)'>G</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL G
+char/0xF107/textmode = "<(ns)t v='s' f='(Font)'>H</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL H
+char/0xF108/textmode = "<(ns)t v='s' f='(Font)'>I</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL I
+char/0xF109/textmode = "<(ns)t v='s' f='(Font)'>J</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL J
+char/0xF10A/textmode = "<(ns)t v='s' f='(Font)'>K</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL K
+char/0xF10B/textmode = "<(ns)t v='s' f='(Font)'>L</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL L
+char/0xF10C/textmode = "<(ns)t v='s' f='(Font)'>M</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL M
+char/0xF10D/textmode = "<(ns)t v='s' f='(Font)'>N</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL N
+char/0xF10E/textmode = "<(ns)t v='s' f='(Font)'>O</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL O
+char/0xF10F/textmode = "<(ns)t v='s' f='(Font)'>P</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL P
+char/0xF110/textmode = "<(ns)t v='s' f='(Font)'>Q</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL Q
+char/0xF111/textmode = "<(ns)t v='s' f='(Font)'>R</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL R
+char/0xF112/textmode = "<(ns)t v='s' f='(Font)'>S</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL S
+char/0xF113/textmode = "<(ns)t v='s' f='(Font)'>T</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL T
+char/0xF114/textmode = "<(ns)t v='s' f='(Font)'>U</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL U
+char/0xF115/textmode = "<(ns)t v='s' f='(Font)'>V</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL V
+char/0xF116/textmode = "<(ns)t v='s' f='(Font)'>W</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL W
+char/0xF117/textmode = "<(ns)t v='s' f='(Font)'>X</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL X
+char/0xF118/textmode = "<(ns)t v='s' f='(Font)'>Y</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL Y
+char/0xF119/textmode = "<(ns)t v='s' f='(Font)'>Z</(ns)t>";       // MATHEMATICAL SCRIPT CAPITAL Z
+char/0xF11A/textmode = "<(ns)t v='s' f='(Font)'>a</(ns)t>";       // MATHEMATICAL SCRIPT SMALL A
+char/0xF11B/textmode = "<(ns)t v='s' f='(Font)'>b</(ns)t>";       // MATHEMATICAL SCRIPT SMALL B
+char/0xF11C/textmode = "<(ns)t v='s' f='(Font)'>c</(ns)t>";       // MATHEMATICAL SCRIPT SMALL C
+char/0xF11D/textmode = "<(ns)t v='s' f='(Font)'>d</(ns)t>";       // MATHEMATICAL SCRIPT SMALL D
+char/0xF11E/textmode = "<(ns)t v='s' f='(Font)'>e</(ns)t>";       // MATHEMATICAL SCRIPT SMALL E
+char/0xF11F/textmode = "<(ns)t v='s' f='(Font)'>f</(ns)t>";       // MATHEMATICAL SCRIPT SMALL F
+char/0xF120/textmode = "<(ns)t v='s' f='(Font)'>g</(ns)t>";       // MATHEMATICAL SCRIPT SMALL G
+char/0xF121/textmode = "<(ns)t v='s' f='(Font)'>h</(ns)t>";       // MATHEMATICAL SCRIPT SMALL H
+char/0xF122/textmode = "<(ns)t v='s' f='(Font)'>i</(ns)t>";       // MATHEMATICAL SCRIPT SMALL I
+char/0xF123/textmode = "<(ns)t v='s' f='(Font)'>j</(ns)t>";       // MATHEMATICAL SCRIPT SMALL J
+char/0xF124/textmode = "<(ns)t v='s' f='(Font)'>k</(ns)t>";       // MATHEMATICAL SCRIPT SMALL K
+char/0xF125/textmode = "<(ns)t v='s' f='(Font)'>l</(ns)t>";       // MATHEMATICAL SCRIPT SMALL L
+char/0xF126/textmode = "<(ns)t v='s' f='(Font)'>m</(ns)t>";       // MATHEMATICAL SCRIPT SMALL M
+char/0xF127/textmode = "<(ns)t v='s' f='(Font)'>n</(ns)t>";       // MATHEMATICAL SCRIPT SMALL N
+char/0xF128/textmode = "<(ns)t v='s' f='(Font)'>o</(ns)t>";       // MATHEMATICAL SCRIPT SMALL O
+char/0xF129/textmode = "<(ns)t v='s' f='(Font)'>p</(ns)t>";       // MATHEMATICAL SCRIPT SMALL P
+char/0xF12A/textmode = "<(ns)t v='s' f='(Font)'>q</(ns)t>";       // MATHEMATICAL SCRIPT SMALL Q
+char/0xF12B/textmode = "<(ns)t v='s' f='(Font)'>r</(ns)t>";       // MATHEMATICAL SCRIPT SMALL R
+char/0xF12C/textmode = "<(ns)t v='s' f='(Font)'>s</(ns)t>";       // MATHEMATICAL SCRIPT SMALL S
+char/0xF12D/textmode = "<(ns)t v='s' f='(Font)'>t</(ns)t>";       // MATHEMATICAL SCRIPT SMALL T
+char/0xF12E/textmode = "<(ns)t v='s' f='(Font)'>u</(ns)t>";       // MATHEMATICAL SCRIPT SMALL U
+char/0xF12F/textmode = "<(ns)t v='s' f='(Font)'>v</(ns)t>";       // MATHEMATICAL SCRIPT SMALL V
+char/0xF130/textmode = "<(ns)t v='s' f='(Font)'>w</(ns)t>";       // MATHEMATICAL SCRIPT SMALL W
+char/0xF131/textmode = "<(ns)t v='s' f='(Font)'>x</(ns)t>";       // MATHEMATICAL SCRIPT SMALL X
+char/0xF132/textmode = "<(ns)t v='s' f='(Font)'>y</(ns)t>";       // MATHEMATICAL SCRIPT SMALL Y
+char/0xF133/textmode = "<(ns)t v='s' f='(Font)'>z</(ns)t>";       // MATHEMATICAL SCRIPT SMALL Z
+
+char/0xF134/0xF8FF/mathmode = "<(ns)e>(FullDesc)</(ns)e>";        // range: Private Use Area
+char/0xF134/0xF8FF/textmode = "<(ns)e>(FullDesc)</(ns)e>";        // range: Private Use Area
+
+// ------------   Unicode Private Use Area ends here-------------------------
+
+char/0xFB00/0xFB4F/mathmode = "<(ns)t>&$#x(CharHex);</(ns)t>";  // range: Alphabetic Presentation Forms
+char/0xFE35/0xFE4F/mathmode = "<(ns)o>&$#x(CharHex);</(ns)o>";        // range: CJK Compatibility Forms
+char/0xFEFF/mathmode        = "<(ns)t>&$#xFEFF;</(ns)t>";       // ZERO WIDTH NO-BREAK SPACE
+
+// characters that are not defined
+char/0x2212/mathmode = "<(ns)o>&$#x2212;</(ns)o>";        
+char/0xED10/mathmode = "<(ns)o>&$#x2146;</(ns)o>";                  // DifferentialD
+char/0xED10/textmode = "&$#x2146;";                                   // DifferentialD
+char/0xED11/mathmode = "<(ns)o>&$#x2147;</(ns)o>";                  // ExponentialE
+char/0xED11/textmode = "&$#x2147;";                                   // ExponentialE
+char/0xED12/mathmode = "<(ns)o>&$#x2148;</(ns)o>";                  // ImaginaryI
+char/0xED12/textmode = "&$#x2148;";                                   // ImaginaryI
+char/0xED13/mathmode = "<(ns)o>&$#x2149;</(ns)o>";                  // ImaginaryJ
+char/0xED13/textmode = "&$#x2149;";                                   // ImaginaryJ
+char/0xED16/mathmode = "<(ns)o>&$#x2145;</(ns)o>";                  // CapitalDifferentialD
+char/0xED16/textmode = "&$#x2145;";                                   // CapitalDifferentialD

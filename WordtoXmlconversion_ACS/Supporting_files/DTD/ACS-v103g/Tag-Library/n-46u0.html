@@ -1,0 +1,212 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Edition, Cited</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;edition&gt;</h1>
+         <h1 class="elementname">Edition, Cited</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">The edition number of a publication</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-c560.html"><span class="attrtag">added-from</span></a> <a href="n-c560.html"><span class="attrname">Added From</span></a></h5>
+         <h5 class="header"><a href="n-fzi0.html"><span class="attrtag">ref-style</span></a> <a href="n-fzi0.html"><span class="attrname">Reference Style</span></a></h5>
+         <h5 class="header"><a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> <a href="n-k9y0.html"><span class="attrname">Suppress in Print Flag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT edition (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a> <a href="n-zz30.html"><span class="elementname">Citation</span></a>; <a href="n-45t0.html"><span class="elementtag">&lt;product&gt;</span></a> <a href="n-45t0.html"><span class="elementname">Product Information</span></a>; <a href="n-eyt0.html"><span class="elementtag">&lt;related-document&gt;</span></a> <a href="n-eyt0.html"><span class="elementname">Related Document Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Examples</h2>
+         <div class="taggedex">
+            <h3 class="header">Example 1</h3>
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata/&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;
+&lt;ref-list&gt;
+&lt;ref id="ref1"&gt;
+&lt;acs-titles id="cit1a"&gt;&lt;label&gt;a&lt;/label&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Cabrera-Sanfelix&lt;/surname&gt;&lt;initials&gt;P.&lt;/initials&gt;
+&lt;suffix&gt;Jr.&lt;/suffix&gt;&lt;/acs-cite-author&gt;&lt;etal&gt;&lt;/etal&gt;
+&lt;article-title&gt;Water Adsorption on ... Calculations&lt;/article-title&gt;
+&lt;source&gt;Phys. Rev. B: Condens. Matter Mater. Phys.&lt;/source&gt;&lt;year&gt;2007&lt;/year&gt;
+&lt;volume&gt;76&lt;/volume&gt;&lt;fpage&gt;205438&lt;/fpage&gt;
+&lt;doi added-from="ae-tool" suppress-in-print="yes"&gt;10.1103/PhysRevB.76.205438&lt;/doi&gt;
+&lt;/acs-titles&gt;
+
+&lt;acs-titles id="cit1b"&gt;&lt;label&gt;b&lt;/label&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Shimizu&lt;/surname&gt;&lt;initials&gt;T. K.&lt;/initials&gt;&lt;/acs-cite-author&gt;  
+&lt;acs-cite-author&gt;&lt;surname&gt;Mugarza&lt;/surname&gt;&lt;initials&gt;A.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Cerda&lt;/surname&gt;&lt;initials&gt;J. I.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Heyde&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Qi&lt;/surname&gt;&lt;initials&gt;Y. B.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Schwarz&lt;/surname&gt;&lt;initials&gt;U. D.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Ogletree&lt;/surname&gt;&lt;initials&gt;D. F.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Salmeron&lt;/surname&gt;&lt;initials&gt;M.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Surface Species ... of Carbon Atoms Studied by STM&lt;/article-title&gt;
+&lt;source&gt;J. Phys. Chem. C&lt;/source&gt;&lt;year&gt;2008&lt;/year&gt;&lt;volume&gt;112&lt;/volume&gt;
+&lt;fpage&gt;7445&lt;/fpage&gt;&lt;issue&gt;19&lt;/issue&gt;&lt;lpage&gt;7454&lt;/lpage&gt;
+&lt;doi added-from="pre-edit" suppress-in-print="yes"&gt;10.1021/jp711097j&lt;/doi&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+    
+&lt;ref id="ref2"&gt;
+&lt;acs-titles id="cit2"&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Krevelen&lt;/surname&gt;&lt;initials&gt;D. V.&lt;/initials&gt;&lt;/acs-cite-author&gt;
+&lt;article-title&gt;Graphical-statistical ... and reaction processes of coal&lt;/article-title&gt;
+&lt;source&gt;Fuel&lt;/source&gt;&lt;year&gt;1950&lt;/year&gt;&lt;volume&gt;29&lt;/volume&gt;&lt;fpage&gt;269&lt;/fpage&gt;
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref10"&gt;
+&lt;citation citation-type="weblink"&gt;
+&lt;uri&gt;http://www.rcsb.org/pdb/holdings.html&lt;/uri&gt; (accessed March 8, 2005).
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref20"&gt;
+&lt;citation citation-type="book"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Garey&lt;/surname&gt;, 
+&lt;initials&gt;R.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Johnson&lt;/surname&gt;, 
+&lt;initials&gt;D.&lt;/initials&gt;, &lt;suffix&gt;III&lt;/suffix&gt;&lt;/name&gt;&lt;/person-group&gt; 
+&lt;source&gt;Computers and Intractibility&lt;/source&gt;; &lt;publisher-name&gt;W. H. 
+Freeman&lt;/publisher-name&gt;: &lt;publisher-loc&gt;New York&lt;/publisher-loc&gt;, &lt;year&gt;1979&lt;/year&gt;.
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref22"&gt;
+&lt;citation citation-type="book"&gt;
+&lt;person-group person-group-type="author"&gt;&lt;name&gt;&lt;surname&gt;de los Santos&lt;/surname&gt;, 
+&lt;initials&gt;C.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; In &lt;source&gt;Comprehensive 
+Natural Products Chemistry&lt;/source&gt;, <strong><span class="focus">&lt;edition&gt;2&lt;/edition&gt;</span></strong>nd ed.; 
+&lt;person-group person-group-type="editor"&gt;&lt;name&gt;&lt;surname&gt;Kool&lt;/surname&gt;, 
+&lt;initials&gt;E.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt;, Ed.; &lt;publisher-name&gt;Elsevier 
+Science Ltd.&lt;/publisher-name&gt;: &lt;publisher-loc&gt;Oxford, U.K.&lt;/publisher-loc&gt;, 
+&lt;year&gt;1999&lt;/year&gt;; Vol. &lt;volume&gt;7&lt;/volume&gt;, p &lt;fpage&gt;55&lt;/fpage&gt;.
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+
+&lt;ref id="ref29"&gt;
+&lt;citation citation-type="patent" id="cit29"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Innes&lt;/surname&gt;, 
+&lt;initials&gt;R. A.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Sugimoto&lt;/surname&gt;, 
+&lt;initials&gt;M.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Fukunaga&lt;/surname&gt;, 
+&lt;initials&gt;T.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; &lt;article-title&gt;Reforming process
+using monofunctional catalyst containing bismuth&lt;/article-title&gt;. 
+U.S. Patent No. &lt;patent number="5,851,379" office-code="US"&gt;5,851,379&lt;/patent&gt;, 
+December 22, &lt;year&gt;1998&lt;/year&gt;.
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+
+&lt;ref id="ref37"&gt;
+&lt;citation citation-type="patent" id="cit37"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Fernando&lt;/surname&gt;, 
+&lt;initials&gt;S.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Gunawardena&lt;/surname&gt;, 
+&lt;initials&gt;D. A.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; &lt;article-title&gt;Deoxygenation 
+of biomass derived oxygenates ... direct methane intervention&lt;/article-title&gt;. 
+U.S. Patent Application No. &lt;patent kind-code="A1" number="2011/0313219 " 
+office-code="US"&gt;US 2011/0313219 A1&lt;/patent&gt;, December 22, &lt;year&gt;2011&lt;/year&gt;.
+&lt;/citation&gt;
+&lt;/ref&gt;
+    
+...
+    
+&lt;ref id="ref89"&gt;
+&lt;citation citation-type="unpublished"&gt;
+&lt;person-group person-group-type="allauthors"&gt;&lt;name&gt;&lt;surname&gt;Hazel&lt;/surname&gt;, 
+&lt;initials&gt;R. D.&lt;/initials&gt;&lt;/name&gt;; &lt;name&gt;&lt;surname&gt;Tian&lt;/surname&gt;, 
+&lt;initials&gt;K.&lt;/initials&gt; &lt;/name&gt;; &lt;name&gt;&lt;surname&gt;de los Santos&lt;/surname&gt;, 
+&lt;initials&gt;C.&lt;/initials&gt;&lt;/name&gt;&lt;/person-group&gt; Unpublished work. 
+&lt;/citation&gt;
+&lt;/ref&gt;
+...   
+&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+         <div class="taggedex">
+            <h3 class="header">Example 2</h3>
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;document-title&gt;Book Review&lt;/document-title&gt;
+&lt;contrib-group&gt;...&lt;/contrib-group&gt;
+&lt;product product-type="Book"&gt;
+&lt;source&gt;Microwave Assisted Organic Synthesis&lt;/source&gt;, <strong><span class="focus">&lt;edition&gt;2&lt;/edition&gt;</span></strong>nd ed. Edited by 
+&lt;person-group person-group-type="editor"&gt;
+&lt;name&gt;
+&lt;given-names&gt;Jason P.&lt;/given-names&gt;&lt;surname&gt;Tierney&lt;/surname&gt;
+&lt;/name&gt; 
+(GlaxoSmithKline, Harlow, UK) and
+&lt;name&gt;
+&lt;given-names&gt;Pelle&lt;/given-names&gt;&lt;surname&gt;Lidstro&amp;#xf6;m&lt;/surname&gt;
+&lt;/name&gt; 
+(Biotage AB, Uppsala, Sweden)
+&lt;/person-group&gt;. 
+&lt;publisher-name&gt;Blackwell Publishing&lt;/publisher-name&gt; and &lt;publisher-name&gt;CRC 
+Press&lt;/publisher-name&gt;,&lt;publisher-loc&gt;Oxford, UK&lt;/publisher-loc&gt;, and 
+&lt;publisher-loc&gt;Boca Raton, FL, USA&lt;/publisher-loc&gt;. &lt;year&gt;2005&lt;/year&gt;. 
+xii + 280 pp. $149.95. ISBN &lt;isbn&gt;0-8493-2371-1&lt;/isbn&gt;.
+&lt;/product&gt;
+&lt;history&gt;...&lt;/history&gt;
+&lt;permissions&gt;...&lt;/permissions&gt;
+&lt;/document-meta&gt;
+&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;...&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">references.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

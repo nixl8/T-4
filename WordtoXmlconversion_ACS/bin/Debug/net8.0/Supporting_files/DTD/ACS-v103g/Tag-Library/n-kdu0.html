@@ -1,0 +1,93 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Electronic Location Identifier</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;elocation-id&gt;</h1>
+         <h1 class="elementname">Electronic Location Identifier</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Used to identify a document that does not have traditional page numbers. Historically,
+            citations have been identified for referencing using publication metadata including
+            the first page number (and sometimes also the last page number) of the published work.
+            Some journals, especially those that are electronic only and have no traditional issues,
+            have no page numbers, so this element is used as the
+            equivalent identifier, the "electronic page number" or article number, that helps
+            to identify the document.
+            The value could be an document identifier, a doi, etc., for example, "E70". </p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">String or rich text</p>
+         </div>
+      <div class="gentext">
+         <h2 class="header">Generated Text</h2><br><p class="para">When used in the strict citation model, <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a>, in place of <a href="n-p7w0.html"><span class="elementtag">&lt;fpage&gt;</span></a>, comma and space are generated between the preceding field (such as <a href="n-hk60.html"><span class="elementtag">&lt;year&gt;</span></a> or <a href="n-65n0.html"><span class="elementtag">&lt;volume&gt;</span></a>) and <span class="elementtag">&lt;elocation-id&gt;</span>.</p><br><br><br><b>Key:</b><br><br><font style="BACKGROUND-COLOR: 55FFFF">Directly generated text</font><br><font style="BACKGROUND-COLOR: FFFF00">Matches text from XML</font><br><font style="BACKGROUND-COLOR: FF55FF">Linked by ID</font><br><font style="BACKGROUND-COLOR: 55FF55">Derived text</font></div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-c560.html"><span class="attrtag">added-from</span></a> <a href="n-c560.html"><span class="attrname">Added From</span></a></h5>
+         <h5 class="header"><a href="n-fzi0.html"><span class="attrtag">ref-style</span></a> <a href="n-fzi0.html"><span class="attrname">Reference Style</span></a></h5>
+         <h5 class="header"><a href="n-k9y0.html"><span class="attrtag">suppress-in-print</span></a> <a href="n-k9y0.html"><span class="attrname">Suppress in Print Flag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT elocation-id (#PCDATA) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">Text, numbers, or special characters</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-kh00.html"><span class="elementtag">&lt;acs-biochem&gt;</span></a> <a href="n-kh00.html"><span class="elementname">ACS Strict Journal Reference - Biochemistry</span></a>; <a href="n-yb00.html"><span class="elementtag">&lt;acs-no-titles&gt;</span></a> <a href="n-yb00.html"><span class="elementname">ACS Strict Journal Citation - No Titles</span></a>; <a href="n-y820.html"><span class="elementtag">&lt;acs-titles&gt;</span></a> <a href="n-y820.html"><span class="elementname">ACS Strict Journal Reference - Titles</span></a>; <a href="n-zz30.html"><span class="elementtag">&lt;citation&gt;</span></a> <a href="n-zz30.html"><span class="elementname">Citation</span></a>; <a href="n-53u0.html"><span class="elementtag">&lt;document-meta&gt;</span></a> <a href="n-53u0.html"><span class="elementname">Document Content Metadata</span></a>; <a href="n-45t0.html"><span class="elementtag">&lt;product&gt;</span></a> <a href="n-45t0.html"><span class="elementname">Product Information</span></a>; <a href="n-eyt0.html"><span class="elementtag">&lt;related-document&gt;</span></a> <a href="n-eyt0.html"><span class="elementname">Related Document Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;...&lt;/metadata&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;back&gt;
+...
+&lt;ref-list&gt;
+&lt;ref id="ref1"&gt;
+&lt;acs-titles&gt;
+&lt;acs-cite-author&gt;&lt;surname&gt;Cabrera-Sanfelix&lt;/surname&gt;&lt;initials&gt;P.&lt;/initials&gt;
+&lt;/acs-cite-author&gt;
+&lt;etal/&gt;
+&lt;article-title&gt;Water Adsorption ... First-Principles Calculations&lt;/article-title&gt;
+&lt;source&gt;Phys. Rev. B: Condens. Matter Mater. Phys.&lt;/source&gt; 
+&lt;year&gt;2007&lt;/year&gt;
+&lt;volume&gt;76&lt;/volume&gt;
+<strong><span class="focus">&lt;elocation-id&gt;205438&lt;/elocation-id&gt;</span></strong>
+&lt;/acs-titles&gt;
+&lt;/ref&gt;
+...
+&lt;/ref-list&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">common.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

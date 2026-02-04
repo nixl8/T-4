@@ -1,0 +1,5 @@
+PUBLIC "-//Design Science//DTD Fragment - Math filter list//EN" "mathml.ent"
+PUBLIC "-//Design Science//ENTITIES MathML Transformer//EN" "mathmlTransformer.ent"
+PUBLIC "-//Design Science//ENTITIES MathPage Transformer//EN" "mathpageTransformer.ent"
+
+

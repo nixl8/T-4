@@ -1,0 +1,157 @@
+<!-- ===================================================================== -->
+<!--                                                                       -->
+<!-- VERSION       1.1                                                     -->
+<!--                                                                       -->
+<!--               Copyright (C) 2010, Jones and Bartlett Learning.        -->
+<!--               All rights reserved.                                    -->
+<!--                                                                       -->
+<!--               Copyright (C) 2010, Aptara Inc.                         -->
+<!--               All rights reserved.                                    -->
+<!--                                                                       -->
+<!-- DTD NAME      drug.ent                                                -->
+<!--                                                                       -->
+<!-- SYSTEM:       Basic Book DTD Suite                                    -->
+<!--               Jones and Bartlett Learning                             -->
+<!--                                                                       -->
+<!-- PURPOSE:      Names all of the unique elements found in               --> 
+<!--               books containing drug information                       -->
+<!--                                                                       -->
+<!-- CREATED FOR:  Jones and Bartlett Learning                             -->
+<!--                                                                       -->
+<!-- CREATED BY    DTD Development Cell                                    -->
+<!--               Technology Group, Aptara Inc.                           -->
+<!--                                                                       -->
+<!-- CREATION DATE May 19, 2010                                            -->
+<!--                                                                       -->
+<!-- LAST MODIFIED November 26, 2010                                       -->
+<!--                                                                       -->
+<!-- ===================================================================== -->
+
+<!-- ===================================================================== -->
+<!-- DTD Version/Change History (1.1)                                      -->
+<!-- mm-dd-yy: Descriptions of the modification                            -->
+<!--                                                                       -->
+<!-- Version 1.1                                                           --> 
+<!-- 08-12-10: Added 'chemical-structure' within drug content model to     -->
+<!--           capture structure of the drug                               -->
+<!-- 11-26-10: Added elements 'incompatiblity', 'contraindication' and     -->
+<!--           'adverse-reaction' within 'drug-monograph' content model    -->
+<!-- 11-26-10: Added elements 'composition' within 'drug' content model    -->
+<!-- 11-26-10: Allowed a new element 'bridgehead' and %setoff; within      -->
+<!--           'actions', 'incompatiblity', 'contraindication',            -->
+<!--           'resistance', 'absorption', 'distribution', 'metabolism',   -->
+<!--           'indications', 'dosage-range', 'interaction',               -->
+<!--           'adverse-reaction' 'interations' and 'considerations'       -->
+<!--           content model                                               -->
+<!--                                                                       -->
+<!-- ===================================================================== -->
+
+
+<!-- ===================================================================== -->
+<!-- Highest Level Drug Elements                                           -->
+<!-- ===================================================================== -->
+
+<!ELEMENT drug-monograph (drug, (actions|incompatiblity|contraindication|
+                          resistance|absorption|distribution|metabolism|
+                          indications|dosage-range|interaction|
+                          adverse-reaction|considerations|
+                          toxicity-group)*)>
+<!ATTLIST drug-monograph
+          xml:id         ID                             #IMPLIED>
+
+
+<!ELEMENT drug ((generic-name, composition?, pronunciation?, alternate-name*, 
+                 chemical-name*, chemical-structure?, trade-name*)+, 
+                classification?, category?, manufacturer?)>
+
+<!ELEMENT generic-name (%text;|mediaobject)*>
+<!ATTLIST generic-name
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT composition (%text;)*>
+<!ATTLIST composition
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT pronunciation (%text;)*>
+<!ATTLIST pronunciation
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT alternate-name (%text;)*>
+<!ATTLIST alternate-name
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT chemical-name (%text;)*>
+<!ATTLIST chemical-name
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT chemical-structure (mediaobject)>
+
+<!ELEMENT trade-name (%text;)*>
+<!ATTLIST trade-name
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT classification (%text;)*>
+<!ATTLIST classification
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT category (%text;)*>
+<!ATTLIST category
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT manufacturer (%text;)*>
+<!ATTLIST manufacturer
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT actions (para|bridgehead|%setoff;)*>
+<!ATTLIST actions
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT incompatiblity (para|bridgehead|%setoff;)*>
+<!ATTLIST incompatiblity
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT contraindication (para|bridgehead|%setoff;)*>
+<!ATTLIST contraindication
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT resistance (para|bridgehead|%setoff;)*>
+<!ATTLIST resistance
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT absorption (para|bridgehead|%setoff;)*>
+<!ATTLIST absorption
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT distribution (para|bridgehead|%setoff;)*>
+<!ATTLIST distribution
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT metabolism (para|bridgehead|%setoff;)*>
+<!ATTLIST metabolism
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT indications (para|bridgehead|%setoff;)*>
+<!ATTLIST indications
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT dosage-range (para|bridgehead|%setoff;)*>
+<!ATTLIST dosage-range
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT interaction (para|bridgehead|%setoff;)*>
+<!ATTLIST interaction
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT adverse-reaction (para|bridgehead|%setoff;)*>
+<!ATTLIST adverse-reaction
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT considerations (para|bridgehead|%setoff;)*>
+<!ATTLIST considerations
+          label    CDATA    #IMPLIED>
+
+<!ELEMENT toxicity-group (toxicity+)>
+
+<!ELEMENT toxicity (para+)>
+<!ATTLIST toxicity
+          label    CDATA    #IMPLIED>

@@ -1,0 +1,64 @@
+{
+	"XMLData": {
+		"Common": [
+			{
+				"Name": "DTDPath",
+				"Value": "DTD\\ACS-v103g\\ACSJournal-v103.dtd",
+				"client": "ACS"
+			},
+			{
+				"Name": "DTDPath",
+				"Value": "DTD\\JATS_JATS14\\JATS-archive-oasis-article1-4-mathml3.dtd",
+				"client": "JATS14"
+			},
+			{
+				"Name": "DTDPath",
+				"Value": "DTD\\JATS_JATS14\\JATS-journalpublishing1-4-mathml3.dtd",
+				"client": "AJTS14"
+			},
+			{
+				"Name": "DTDPath",
+				"Value": "DTD\\JATS_FRONTIERS\\JATS-journalpublishing1-3.dtd",
+				"client": "Frontiers"
+			}
+		]
+	},
+	"LLM": {
+		"LLM_TextPlay": "https://services.straive.com/llm_services/api/v1/textplay",
+		"LLM_TextPlay_Genes_Species_Prompt": "Extract Genus Species Text\nInput is below\nxxxx\noutput is in single line and multiple result separated with | symbol",
+		"LLM_TextPlay_bearer_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im11dGh1a3VtYXIuc2V0dHVAc3RyYWl2ZS5jb20ifQ.RhBM_330Y-UUEWIiCdBEHfK37O0EIripczldfy5lND4",
+		"LLM_TextPlay_bearer_key1": "",
+		"LLM_TextPlay_bearer_key2": "",
+		"LLM_TextPlay_ai_model": "openai:gpt-4o-mini",
+		"LLM_TextPlay_app_name": "Coast",
+		"LLM_ImageToMath": "https://services.straive.com/llm_services/api/v1/Img2MathEqn",
+		"LLM_ImageToMath_bearer_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im11dGh1a3VtYXIuc2V0dHVAc3RyYWl2ZS5jb20ifQ.RhBM_330Y-UUEWIiCdBEHfK37O0EIripczldfy5lND4",
+		"LLM_ImageToMath_app_name": "DocPrepImage2Math",
+		"LLM_ImageToMath_ai_model": "gemini:default",
+		"LLM_ImageToMath_type": "mml",
+		"LLM_ImageToTable": "https://services.straive.com/llm_services/api/v1/Img2Table",
+		"LLM_ImageToTable_bearer_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im11dGh1a3VtYXIuc2V0dHVAc3RyYWl2ZS5jb20ifQ.RhBM_330Y-UUEWIiCdBEHfK37O0EIripczldfy5lND4",
+		"LLM_ImageToTable_app_name": "DocPrepImg2Table",
+		"LLM_ImageToTable_ai_model": "gemini:default",
+		"LLM_VToken_API_Gemini": "https://labs.straive.com/llmfoundry/webservices_gemini.php/Get_Token",
+		"LLM_VToken_ProductName_Gemini": "doc_prep",
+		"LLM_VToken_AToken_Gemini_Uat": "rxyala8EtJZInjP2z6XbTBb4",
+		"LLM_VToken_AToken_Gemini_Live": "nbiwXMf33hD2KSOF8bMaxR9l",
+		"LLM_VToken_UserId": "e502614",
+		"Gemini_Api": "https://labs.straive.com/llmfoundry/webservices_gemini.php/get_gemini_model",
+		"Gemini_Environment": "google-live",
+		"Gemini_UAT_Environment": "google-uat",
+		"Gemini_APIKey": "",
+		"Service_Usage_Environment": "Live",
+		"Developers_ID": "e408843|e402897|e502614",
+		"LLM_VToken_AToken_Gpt4oMini_UAT": "8YcHW75AJeGIIHGjXP6x9Evt",
+		"LLM_VToken_AToken_Gpt4oMini_Live": "UbCvTMC6vTCKyQmt",
+		"LLM_VToken_ProductName_GPT": "acs",
+		"GPT_Environment_UAT": "azure_openai",
+		"GPT_Environment_Live": "azure_openai-live",
+		"GPT_APIKey": "",
+		"GPT_Api": "https://labs.straive.com/llmfoundry/webservices_gemini.php/get_azure_openai",
+		"Service_UsageRecord": "https://labs.straive.com/ace/api/services_usage.php/record_service_usage",
+		"Application_Name": "DocPrep"
+	}
+}

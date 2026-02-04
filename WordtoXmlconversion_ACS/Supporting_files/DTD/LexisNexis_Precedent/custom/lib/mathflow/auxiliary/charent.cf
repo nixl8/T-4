@@ -1,0 +1,1368 @@
+#
+# corrections to <Epic-path>/lib/charent.cf
+# need to set the APTCHENTPATH environment variable to 
+# %D;%H/custom/lib/mathflow/auxiliary/charent.cf
+# in order for this one to be used, too
+#
+chars:
+# error in arbotext's charent.cf
+ohm             ps_symbol       0127    unicode         0x2126
+# MathML entities names
+# We add them here so that these official names are used by epic when saving
+# Replace by other aliases if so desired
+Tab					-		-		unicode		0x00009		# CHARACTER TABULATION                          
+NewLine				-		-		unicode		0x0000A		# LINE FEED (LF)                                
+excl				-		-		unicode		0x00021		# EXCLAMATION MARK                              
+quot				-		-		unicode		0x00022		# QUOTATION MARK                                
+num					-		-		unicode		0x00023		# NUMBER SIGN                                   
+dollar				-		-		unicode		0x00024		# DOLLAR SIGN                                   
+percnt				-		-		unicode		0x00025		# PERCENT SIGN                                  
+amp					-		-		unicode		0x00026		# AMPERSAND                                     
+apos				-		-		unicode		0x00027		# APOSTROPHE                                    
+lpar				-		-		unicode		0x00028		# LEFT PARENTHESIS                              
+rpar				-		-		unicode		0x00029		# RIGHT PARENTHESIS                             
+ast					-		-		unicode		0x0002A		# ASTERISK                                , midast      
+plus				-		-		unicode		0x0002B		# PLUS SIGN                                     
+comma				-		-		unicode		0x0002C		# COMMA                                         
+period				-		-		unicode		0x0002E		# FULL STOP                                     
+sol					-		-		unicode		0x0002F		# SOLIDUS                                       
+colon				-		-		unicode		0x0003A		# COLON                                         
+semi				-		-		unicode		0x0003B		# SEMICOLON                                     
+lt					-		-		unicode		0x0003C		# LESS-THAN SIGN                                
+equals				-		-		unicode		0x0003D		# EQUALS SIGN                                   
+gt					-		-		unicode		0x0003E		# GREATER-THAN SIGN                             
+quest				-		-		unicode		0x0003F		# QUESTION MARK                                 
+commat				-		-		unicode		0x00040		# COMMERCIAL AT                                 
+lsqb				-		-		unicode		0x0005B		# LEFT SQUARE BRACKET                     , lbrack      
+bsol				-		-		unicode		0x0005C		# REVERSE SOLIDUS                               
+rsqb				-		-		unicode		0x0005D		# RIGHT SQUARE BRACKET                    , rbrack      
+Hat					-		-		unicode		0x0005E		# CIRCUMFLEX ACCENT                             
+lowbar				-		-		unicode		0x0005F		# LOW LINE                                      
+grave				-		-		unicode		0x00060		# GRAVE ACCENT                            , DiacriticalGrave      
+jmath				-		-		unicode		0x0006A		# LATIN SMALL LETTER J                          
+lcub				-		-		unicode		0x0007B		# LEFT CURLY BRACKET                      , lbrace      
+verbar				-		-		unicode		0x0007C		# VERTICAL LINE                           , vert, VerticalLine      
+rcub				-		-		unicode		0x0007D		# RIGHT CURLY BRACKET                     , rbrace      
+nbsp				-		-		unicode		0x000A0		# NO-BREAK SPACE                          , NonBreakingSpace      
+iexcl				-		-		unicode		0x000A1		# INVERTED EXCLAMATION MARK                     
+cent				-		-		unicode		0x000A2		# CENT SIGN                                     
+pound				-		-		unicode		0x000A3		# POUND SIGN                                    
+curren				-		-		unicode		0x000A4		# CURRENCY SIGN                                 
+yen					-		-		unicode		0x000A5		# YEN SIGN                                      
+brvbar				-		-		unicode		0x000A6		# BROKEN BAR                                    
+sect				-		-		unicode		0x000A7		# SECTION SIGN                                  
+Dot					-		-		unicode		0x000A8		# DIAERESIS                               , die, DoubleDot, uml      
+copy				-		-		unicode		0x000A9		# COPYRIGHT SIGN                                
+ordf				-		-		unicode		0x000AA		# FEMININE ORDINAL INDICATOR                    
+laquo				-		-		unicode		0x000AB		# LEFT-POINTING DOUBLE ANGLE QUOTATION MARK       
+not					-		-		unicode		0x000AC		# NOT SIGN                                      
+shy					-		-		unicode		0x000AD		# SOFT HYPHEN                                   
+reg					-		-		unicode		0x000AE		# REGISTERED SIGN                         , circledR      
+macr				-		-		unicode		0x000AF		# MACRON                                  , OverBar, strns      
+deg					-		-		unicode		0x000B0		# DEGREE SIGN                                   
+plusmn				-		-		unicode		0x000B1		# PLUS-MINUS SIGN                         , pm, PlusMinus      
+sup2				-		-		unicode		0x000B2		# SUPERSCRIPT TWO                               
+sup3				-		-		unicode		0x000B3		# SUPERSCRIPT THREE                             
+acute				-		-		unicode		0x000B4		# ACUTE ACCENT                            , DiacriticalAcute      
+micro				-		-		unicode		0x000B5		# MICRO SIGN                                    
+para				-		-		unicode		0x000B6		# PILCROW SIGN                                  
+middot				-		-		unicode		0x000B7		# MIDDLE DOT                              , centerdot, CenterDot      
+cedil				-		-		unicode		0x000B8		# CEDILLA                                 , Cedilla      
+sup1				-		-		unicode		0x000B9		# SUPERSCRIPT ONE                               
+ordm				-		-		unicode		0x000BA		# MASCULINE ORDINAL INDICATOR                   
+raquo				-		-		unicode		0x000BB		# RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK       
+frac14				-		-		unicode		0x000BC		# VULGAR FRACTION ONE QUARTER                   
+frac12				-		-		unicode		0x000BD		# VULGAR FRACTION ONE HALF                , half      
+frac34				-		-		unicode		0x000BE		# VULGAR FRACTION THREE QUARTERS                
+iquest				-		-		unicode		0x000BF		# INVERTED QUESTION MARK                        
+Agrave				-		-		unicode		0x000C0		# LATIN CAPITAL LETTER A WITH GRAVE             
+Aacute				-		-		unicode		0x000C1		# LATIN CAPITAL LETTER A WITH ACUTE             
+Acirc				-		-		unicode		0x000C2		# LATIN CAPITAL LETTER A WITH CIRCUMFLEX        
+Atilde				-		-		unicode		0x000C3		# LATIN CAPITAL LETTER A WITH TILDE             
+Auml				-		-		unicode		0x000C4		# LATIN CAPITAL LETTER A WITH DIAERESIS         
+Aring				-		-		unicode		0x000C5		# LATIN CAPITAL LETTER A WITH RING ABOVE        
+AElig				-		-		unicode		0x000C6		# LATIN CAPITAL LETTER AE                       
+Ccedil				-		-		unicode		0x000C7		# LATIN CAPITAL LETTER C WITH CEDILLA           
+Egrave				-		-		unicode		0x000C8		# LATIN CAPITAL LETTER E WITH GRAVE             
+Eacute				-		-		unicode		0x000C9		# LATIN CAPITAL LETTER E WITH ACUTE             
+Ecirc				-		-		unicode		0x000CA		# LATIN CAPITAL LETTER E WITH CIRCUMFLEX        
+Euml				-		-		unicode		0x000CB		# LATIN CAPITAL LETTER E WITH DIAERESIS         
+Igrave				-		-		unicode		0x000CC		# LATIN CAPITAL LETTER I WITH GRAVE             
+Iacute				-		-		unicode		0x000CD		# LATIN CAPITAL LETTER I WITH ACUTE             
+Icirc				-		-		unicode		0x000CE		# LATIN CAPITAL LETTER I WITH CIRCUMFLEX        
+Iuml				-		-		unicode		0x000CF		# LATIN CAPITAL LETTER I WITH DIAERESIS         
+ETH					-		-		unicode		0x000D0		# LATIN CAPITAL LETTER ETH                      
+Ntilde				-		-		unicode		0x000D1		# LATIN CAPITAL LETTER N WITH TILDE             
+Ograve				-		-		unicode		0x000D2		# LATIN CAPITAL LETTER O WITH GRAVE             
+Oacute				-		-		unicode		0x000D3		# LATIN CAPITAL LETTER O WITH ACUTE             
+Ocirc				-		-		unicode		0x000D4		# LATIN CAPITAL LETTER O WITH CIRCUMFLEX        
+Otilde				-		-		unicode		0x000D5		# LATIN CAPITAL LETTER O WITH TILDE             
+Ouml				-		-		unicode		0x000D6		# LATIN CAPITAL LETTER O WITH DIAERESIS         
+times				-		-		unicode		0x000D7		# MULTIPLICATION SIGN                           
+Oslash				-		-		unicode		0x000D8		# LATIN CAPITAL LETTER O WITH STROKE            
+Ugrave				-		-		unicode		0x000D9		# LATIN CAPITAL LETTER U WITH GRAVE             
+Uacute				-		-		unicode		0x000DA		# LATIN CAPITAL LETTER U WITH ACUTE             
+Ucirc				-		-		unicode		0x000DB		# LATIN CAPITAL LETTER U WITH CIRCUMFLEX        
+Uuml				-		-		unicode		0x000DC		# LATIN CAPITAL LETTER U WITH DIAERESIS         
+Yacute				-		-		unicode		0x000DD		# LATIN CAPITAL LETTER Y WITH ACUTE             
+THORN				-		-		unicode		0x000DE		# LATIN CAPITAL LETTER THORN                    
+szlig				-		-		unicode		0x000DF		# LATIN SMALL LETTER SHARP S                    
+agrave				-		-		unicode		0x000E0		# LATIN SMALL LETTER A WITH GRAVE               
+aacute				-		-		unicode		0x000E1		# LATIN SMALL LETTER A WITH ACUTE               
+acirc				-		-		unicode		0x000E2		# LATIN SMALL LETTER A WITH CIRCUMFLEX          
+atilde				-		-		unicode		0x000E3		# LATIN SMALL LETTER A WITH TILDE               
+auml				-		-		unicode		0x000E4		# LATIN SMALL LETTER A WITH DIAERESIS           
+aring				-		-		unicode		0x000E5		# LATIN SMALL LETTER A WITH RING ABOVE          
+aelig				-		-		unicode		0x000E6		# LATIN SMALL LETTER AE                         
+ccedil				-		-		unicode		0x000E7		# LATIN SMALL LETTER C WITH CEDILLA             
+egrave				-		-		unicode		0x000E8		# LATIN SMALL LETTER E WITH GRAVE               
+eacute				-		-		unicode		0x000E9		# LATIN SMALL LETTER E WITH ACUTE               
+ecirc				-		-		unicode		0x000EA		# LATIN SMALL LETTER E WITH CIRCUMFLEX          
+euml				-		-		unicode		0x000EB		# LATIN SMALL LETTER E WITH DIAERESIS           
+igrave				-		-		unicode		0x000EC		# LATIN SMALL LETTER I WITH GRAVE               
+iacute				-		-		unicode		0x000ED		# LATIN SMALL LETTER I WITH ACUTE               
+icirc				-		-		unicode		0x000EE		# LATIN SMALL LETTER I WITH CIRCUMFLEX          
+iuml				-		-		unicode		0x000EF		# LATIN SMALL LETTER I WITH DIAERESIS           
+eth					-		-		unicode		0x000F0		# LATIN SMALL LETTER ETH                        
+ntilde				-		-		unicode		0x000F1		# LATIN SMALL LETTER N WITH TILDE               
+ograve				-		-		unicode		0x000F2		# LATIN SMALL LETTER O WITH GRAVE               
+oacute				-		-		unicode		0x000F3		# LATIN SMALL LETTER O WITH ACUTE               
+ocirc				-		-		unicode		0x000F4		# LATIN SMALL LETTER O WITH CIRCUMFLEX          
+otilde				-		-		unicode		0x000F5		# LATIN SMALL LETTER O WITH TILDE               
+ouml				-		-		unicode		0x000F6		# LATIN SMALL LETTER O WITH DIAERESIS           
+divide				-		-		unicode		0x000F7		# DIVISION SIGN                           , div      
+oslash				-		-		unicode		0x000F8		# LATIN SMALL LETTER O WITH STROKE              
+ugrave				-		-		unicode		0x000F9		# LATIN SMALL LETTER U WITH GRAVE               
+uacute				-		-		unicode		0x000FA		# LATIN SMALL LETTER U WITH ACUTE               
+ucirc				-		-		unicode		0x000FB		# LATIN SMALL LETTER U WITH CIRCUMFLEX          
+uuml				-		-		unicode		0x000FC		# LATIN SMALL LETTER U WITH DIAERESIS           
+yacute				-		-		unicode		0x000FD		# LATIN SMALL LETTER Y WITH ACUTE               
+thorn				-		-		unicode		0x000FE		# LATIN SMALL LETTER THORN                      
+yuml				-		-		unicode		0x000FF		# LATIN SMALL LETTER Y WITH DIAERESIS           
+Amacr				-		-		unicode		0x00100		# LATIN CAPITAL LETTER A WITH MACRON            
+amacr				-		-		unicode		0x00101		# LATIN SMALL LETTER A WITH MACRON              
+Abreve				-		-		unicode		0x00102		# LATIN CAPITAL LETTER A WITH BREVE             
+abreve				-		-		unicode		0x00103		# LATIN SMALL LETTER A WITH BREVE               
+Aogon				-		-		unicode		0x00104		# LATIN CAPITAL LETTER A WITH OGONEK            
+aogon				-		-		unicode		0x00105		# LATIN SMALL LETTER A WITH OGONEK              
+Cacute				-		-		unicode		0x00106		# LATIN CAPITAL LETTER C WITH ACUTE             
+cacute				-		-		unicode		0x00107		# LATIN SMALL LETTER C WITH ACUTE               
+Ccirc				-		-		unicode		0x00108		# LATIN CAPITAL LETTER C WITH CIRCUMFLEX        
+ccirc				-		-		unicode		0x00109		# LATIN SMALL LETTER C WITH CIRCUMFLEX          
+Cdot				-		-		unicode		0x0010A		# LATIN CAPITAL LETTER C WITH DOT ABOVE         
+cdot				-		-		unicode		0x0010B		# LATIN SMALL LETTER C WITH DOT ABOVE           
+Ccaron				-		-		unicode		0x0010C		# LATIN CAPITAL LETTER C WITH CARON             
+ccaron				-		-		unicode		0x0010D		# LATIN SMALL LETTER C WITH CARON               
+Dcaron				-		-		unicode		0x0010E		# LATIN CAPITAL LETTER D WITH CARON             
+dcaron				-		-		unicode		0x0010F		# LATIN SMALL LETTER D WITH CARON               
+Dstrok				-		-		unicode		0x00110		# LATIN CAPITAL LETTER D WITH STROKE            
+dstrok				-		-		unicode		0x00111		# LATIN SMALL LETTER D WITH STROKE              
+Emacr				-		-		unicode		0x00112		# LATIN CAPITAL LETTER E WITH MACRON            
+emacr				-		-		unicode		0x00113		# LATIN SMALL LETTER E WITH MACRON              
+Edot				-		-		unicode		0x00116		# LATIN CAPITAL LETTER E WITH DOT ABOVE         
+edot				-		-		unicode		0x00117		# LATIN SMALL LETTER E WITH DOT ABOVE           
+Eogon				-		-		unicode		0x00118		# LATIN CAPITAL LETTER E WITH OGONEK            
+eogon				-		-		unicode		0x00119		# LATIN SMALL LETTER E WITH OGONEK              
+Ecaron				-		-		unicode		0x0011A		# LATIN CAPITAL LETTER E WITH CARON             
+ecaron				-		-		unicode		0x0011B		# LATIN SMALL LETTER E WITH CARON               
+Gcirc				-		-		unicode		0x0011C		# LATIN CAPITAL LETTER G WITH CIRCUMFLEX        
+gcirc				-		-		unicode		0x0011D		# LATIN SMALL LETTER G WITH CIRCUMFLEX          
+Gbreve				-		-		unicode		0x0011E		# LATIN CAPITAL LETTER G WITH BREVE             
+gbreve				-		-		unicode		0x0011F		# LATIN SMALL LETTER G WITH BREVE               
+Gdot				-		-		unicode		0x00120		# LATIN CAPITAL LETTER G WITH DOT ABOVE         
+gdot				-		-		unicode		0x00121		# LATIN SMALL LETTER G WITH DOT ABOVE           
+Gcedil				-		-		unicode		0x00122		# LATIN CAPITAL LETTER G WITH CEDILLA           
+Hcirc				-		-		unicode		0x00124		# LATIN CAPITAL LETTER H WITH CIRCUMFLEX        
+hcirc				-		-		unicode		0x00125		# LATIN SMALL LETTER H WITH CIRCUMFLEX          
+Hstrok				-		-		unicode		0x00126		# LATIN CAPITAL LETTER H WITH STROKE            
+hstrok				-		-		unicode		0x00127		# LATIN SMALL LETTER H WITH STROKE              
+Itilde				-		-		unicode		0x00128		# LATIN CAPITAL LETTER I WITH TILDE             
+itilde				-		-		unicode		0x00129		# LATIN SMALL LETTER I WITH TILDE               
+Imacr				-		-		unicode		0x0012A		# LATIN CAPITAL LETTER I WITH MACRON            
+imacr				-		-		unicode		0x0012B		# LATIN SMALL LETTER I WITH MACRON              
+Iogon				-		-		unicode		0x0012E		# LATIN CAPITAL LETTER I WITH OGONEK            
+iogon				-		-		unicode		0x0012F		# LATIN SMALL LETTER I WITH OGONEK              
+Idot				-		-		unicode		0x00130		# LATIN CAPITAL LETTER I WITH DOT ABOVE         
+imath				-		-		unicode		0x00131		# LATIN SMALL LETTER DOTLESS I            , inodot      
+IJlig				-		-		unicode		0x00132		# LATIN CAPITAL LIGATURE IJ                     
+ijlig				-		-		unicode		0x00133		# LATIN SMALL LIGATURE IJ                       
+Jcirc				-		-		unicode		0x00134		# LATIN CAPITAL LETTER J WITH CIRCUMFLEX        
+jcirc				-		-		unicode		0x00135		# LATIN SMALL LETTER J WITH CIRCUMFLEX          
+Kcedil				-		-		unicode		0x00136		# LATIN CAPITAL LETTER K WITH CEDILLA           
+kcedil				-		-		unicode		0x00137		# LATIN SMALL LETTER K WITH CEDILLA             
+kgreen				-		-		unicode		0x00138		# LATIN SMALL LETTER KRA                        
+Lacute				-		-		unicode		0x00139		# LATIN CAPITAL LETTER L WITH ACUTE             
+lacute				-		-		unicode		0x0013A		# LATIN SMALL LETTER L WITH ACUTE               
+Lcedil				-		-		unicode		0x0013B		# LATIN CAPITAL LETTER L WITH CEDILLA           
+lcedil				-		-		unicode		0x0013C		# LATIN SMALL LETTER L WITH CEDILLA             
+Lcaron				-		-		unicode		0x0013D		# LATIN CAPITAL LETTER L WITH CARON             
+lcaron				-		-		unicode		0x0013E		# LATIN SMALL LETTER L WITH CARON               
+Lmidot				-		-		unicode		0x0013F		# LATIN CAPITAL LETTER L WITH MIDDLE DOT        
+lmidot				-		-		unicode		0x00140		# LATIN SMALL LETTER L WITH MIDDLE DOT          
+Lstrok				-		-		unicode		0x00141		# LATIN CAPITAL LETTER L WITH STROKE            
+lstrok				-		-		unicode		0x00142		# LATIN SMALL LETTER L WITH STROKE              
+Nacute				-		-		unicode		0x00143		# LATIN CAPITAL LETTER N WITH ACUTE             
+nacute				-		-		unicode		0x00144		# LATIN SMALL LETTER N WITH ACUTE               
+Ncedil				-		-		unicode		0x00145		# LATIN CAPITAL LETTER N WITH CEDILLA           
+ncedil				-		-		unicode		0x00146		# LATIN SMALL LETTER N WITH CEDILLA             
+Ncaron				-		-		unicode		0x00147		# LATIN CAPITAL LETTER N WITH CARON             
+ncaron				-		-		unicode		0x00148		# LATIN SMALL LETTER N WITH CARON               
+napos				-		-		unicode		0x00149		# LATIN SMALL LETTER N PRECEDED BY APOSTROPHE       
+ENG					-		-		unicode		0x0014A		# LATIN CAPITAL LETTER ENG                      
+eng					-		-		unicode		0x0014B		# LATIN SMALL LETTER ENG                        
+Omacr				-		-		unicode		0x0014C		# LATIN CAPITAL LETTER O WITH MACRON            
+omacr				-		-		unicode		0x0014D		# LATIN SMALL LETTER O WITH MACRON              
+Odblac				-		-		unicode		0x00150		# LATIN CAPITAL LETTER O WITH DOUBLE ACUTE       
+odblac				-		-		unicode		0x00151		# LATIN SMALL LETTER O WITH DOUBLE ACUTE        
+OElig				-		-		unicode		0x00152		# LATIN CAPITAL LIGATURE OE                     
+oelig				-		-		unicode		0x00153		# LATIN SMALL LIGATURE OE                       
+Racute				-		-		unicode		0x00154		# LATIN CAPITAL LETTER R WITH ACUTE             
+racute				-		-		unicode		0x00155		# LATIN SMALL LETTER R WITH ACUTE               
+Rcedil				-		-		unicode		0x00156		# LATIN CAPITAL LETTER R WITH CEDILLA           
+rcedil				-		-		unicode		0x00157		# LATIN SMALL LETTER R WITH CEDILLA             
+Rcaron				-		-		unicode		0x00158		# LATIN CAPITAL LETTER R WITH CARON             
+rcaron				-		-		unicode		0x00159		# LATIN SMALL LETTER R WITH CARON               
+Sacute				-		-		unicode		0x0015A		# LATIN CAPITAL LETTER S WITH ACUTE             
+sacute				-		-		unicode		0x0015B		# LATIN SMALL LETTER S WITH ACUTE               
+Scirc				-		-		unicode		0x0015C		# LATIN CAPITAL LETTER S WITH CIRCUMFLEX        
+scirc				-		-		unicode		0x0015D		# LATIN SMALL LETTER S WITH CIRCUMFLEX          
+Scedil				-		-		unicode		0x0015E		# LATIN CAPITAL LETTER S WITH CEDILLA           
+scedil				-		-		unicode		0x0015F		# LATIN SMALL LETTER S WITH CEDILLA             
+Scaron				-		-		unicode		0x00160		# LATIN CAPITAL LETTER S WITH CARON             
+scaron				-		-		unicode		0x00161		# LATIN SMALL LETTER S WITH CARON               
+Tcedil				-		-		unicode		0x00162		# LATIN CAPITAL LETTER T WITH CEDILLA           
+tcedil				-		-		unicode		0x00163		# LATIN SMALL LETTER T WITH CEDILLA             
+Tcaron				-		-		unicode		0x00164		# LATIN CAPITAL LETTER T WITH CARON             
+tcaron				-		-		unicode		0x00165		# LATIN SMALL LETTER T WITH CARON               
+Tstrok				-		-		unicode		0x00166		# LATIN CAPITAL LETTER T WITH STROKE            
+tstrok				-		-		unicode		0x00167		# LATIN SMALL LETTER T WITH STROKE              
+Utilde				-		-		unicode		0x00168		# LATIN CAPITAL LETTER U WITH TILDE             
+utilde				-		-		unicode		0x00169		# LATIN SMALL LETTER U WITH TILDE               
+Umacr				-		-		unicode		0x0016A		# LATIN CAPITAL LETTER U WITH MACRON            
+umacr				-		-		unicode		0x0016B		# LATIN SMALL LETTER U WITH MACRON              
+Ubreve				-		-		unicode		0x0016C		# LATIN CAPITAL LETTER U WITH BREVE             
+ubreve				-		-		unicode		0x0016D		# LATIN SMALL LETTER U WITH BREVE               
+Uring				-		-		unicode		0x0016E		# LATIN CAPITAL LETTER U WITH RING ABOVE        
+uring				-		-		unicode		0x0016F		# LATIN SMALL LETTER U WITH RING ABOVE          
+Udblac				-		-		unicode		0x00170		# LATIN CAPITAL LETTER U WITH DOUBLE ACUTE       
+udblac				-		-		unicode		0x00171		# LATIN SMALL LETTER U WITH DOUBLE ACUTE        
+Uogon				-		-		unicode		0x00172		# LATIN CAPITAL LETTER U WITH OGONEK            
+uogon				-		-		unicode		0x00173		# LATIN SMALL LETTER U WITH OGONEK              
+Wcirc				-		-		unicode		0x00174		# LATIN CAPITAL LETTER W WITH CIRCUMFLEX        
+wcirc				-		-		unicode		0x00175		# LATIN SMALL LETTER W WITH CIRCUMFLEX          
+Ycirc				-		-		unicode		0x00176		# LATIN CAPITAL LETTER Y WITH CIRCUMFLEX        
+ycirc				-		-		unicode		0x00177		# LATIN SMALL LETTER Y WITH CIRCUMFLEX          
+Yuml				-		-		unicode		0x00178		# LATIN CAPITAL LETTER Y WITH DIAERESIS         
+Zacute				-		-		unicode		0x00179		# LATIN CAPITAL LETTER Z WITH ACUTE             
+zacute				-		-		unicode		0x0017A		# LATIN SMALL LETTER Z WITH ACUTE               
+Zdot				-		-		unicode		0x0017B		# LATIN CAPITAL LETTER Z WITH DOT ABOVE         
+zdot				-		-		unicode		0x0017C		# LATIN SMALL LETTER Z WITH DOT ABOVE           
+Zcaron				-		-		unicode		0x0017D		# LATIN CAPITAL LETTER Z WITH CARON             
+zcaron				-		-		unicode		0x0017E		# LATIN SMALL LETTER Z WITH CARON               
+fnof				-		-		unicode		0x00192		# LATIN SMALL LETTER F WITH HOOK                
+imped				-		-		unicode		0x001B5		# LATIN CAPITAL LETTER Z WITH STROKE            
+gacute				-		-		unicode		0x001F5		# LATIN SMALL LETTER G WITH ACUTE               
+circ				-		-		unicode		0x002C6		# MODIFIER LETTER CIRCUMFLEX ACCENT             
+caron				-		-		unicode		0x002C7		# CARON                                   , Hacek      
+breve				-		-		unicode		0x002D8		# BREVE                                   , Breve      
+dot					-		-		unicode		0x002D9		# DOT ABOVE                               , DiacriticalDot      
+ring				-		-		unicode		0x002DA		# RING ABOVE                                    
+ogon				-		-		unicode		0x002DB		# OGONEK                                        
+tilde				-		-		unicode		0x002DC		# SMALL TILDE                             , DiacriticalTilde      
+dblac				-		-		unicode		0x002DD		# DOUBLE ACUTE ACCENT                     , DiacriticalDoubleAcute      
+DownBreve			-		-		unicode		0x00311		# COMBINING INVERTED BREVE                      
+UnderBar			-		-		unicode		0x00332		# COMBINING LOW LINE                            
+Gamma				-		-		unicode		0x00393		# GREEK CAPITAL LETTER GAMMA                    
+Delta				-		-		unicode		0x00394		# GREEK CAPITAL LETTER DELTA                    
+Theta				-		-		unicode		0x00398		# GREEK CAPITAL LETTER THETA                    
+Lambda				-		-		unicode		0x0039B		# GREEK CAPITAL LETTER LAMDA                    
+Xi					-		-		unicode		0x0039E		# GREEK CAPITAL LETTER XI                       
+Pi					-		-		unicode		0x003A0		# GREEK CAPITAL LETTER PI                       
+Sigma				-		-		unicode		0x003A3		# GREEK CAPITAL LETTER SIGMA                    
+Upsilon				-		-		unicode		0x003A5		# GREEK CAPITAL LETTER UPSILON                  
+Phi					-		-		unicode		0x003A6		# GREEK CAPITAL LETTER PHI                      
+Psi					-		-		unicode		0x003A8		# GREEK CAPITAL LETTER PSI                      
+Omega				-		-		unicode		0x003A9		# GREEK CAPITAL LETTER OMEGA                    
+alpha				-		-		unicode		0x003B1		# GREEK SMALL LETTER ALPHA                      
+beta				-		-		unicode		0x003B2		# GREEK SMALL LETTER BETA                       
+gamma				-		-		unicode		0x003B3		# GREEK SMALL LETTER GAMMA                      
+delta				-		-		unicode		0x003B4		# GREEK SMALL LETTER DELTA                      
+epsiv				-		-		unicode		0x003B5		# GREEK SMALL LETTER EPSILON              , varepsilon      
+zeta				-		-		unicode		0x003B6		# GREEK SMALL LETTER ZETA                       
+eta					-		-		unicode		0x003B7		# GREEK SMALL LETTER ETA                        
+theta				-		-		unicode		0x003B8		# GREEK SMALL LETTER THETA                      
+iota				-		-		unicode		0x003B9		# GREEK SMALL LETTER IOTA                       
+kappa				-		-		unicode		0x003BA		# GREEK SMALL LETTER KAPPA                      
+lambda				-		-		unicode		0x003BB		# GREEK SMALL LETTER LAMDA                      
+mu					-		-		unicode		0x003BC		# GREEK SMALL LETTER MU                         
+nu					-		-		unicode		0x003BD		# GREEK SMALL LETTER NU                         
+xi					-		-		unicode		0x003BE		# GREEK SMALL LETTER XI                         
+pi					-		-		unicode		0x003C0		# GREEK SMALL LETTER PI                         
+rho					-		-		unicode		0x003C1		# GREEK SMALL LETTER RHO                        
+sigmav				-		-		unicode		0x003C2		# GREEK SMALL LETTER FINAL SIGMA          , varsigma      
+sigma				-		-		unicode		0x003C3		# GREEK SMALL LETTER SIGMA                      
+tau					-		-		unicode		0x003C4		# GREEK SMALL LETTER TAU                        
+upsi				-		-		unicode		0x003C5		# GREEK SMALL LETTER UPSILON              , upsilon      
+phiv				-		-		unicode		0x003C6		# GREEK SMALL LETTER PHI                  , varphi      
+chi					-		-		unicode		0x003C7		# GREEK SMALL LETTER CHI                        
+psi					-		-		unicode		0x003C8		# GREEK SMALL LETTER PSI                        
+omega				-		-		unicode		0x003C9		# GREEK SMALL LETTER OMEGA                      
+thetav				-		-		unicode		0x003D1		# GREEK THETA SYMBOL                      , vartheta      
+Upsi				-		-		unicode		0x003D2		# GREEK UPSILON WITH HOOK SYMBOL                
+phi					-		-		unicode		0x003D5		# GREEK PHI SYMBOL                        , straightphi      
+piv					-		-		unicode		0x003D6		# GREEK PI SYMBOL                         , varpi      
+Gammad				-		-		unicode		0x003DC		# GREEK LETTER DIGAMMA                          
+gammad				-		-		unicode		0x003DD		# GREEK SMALL LETTER DIGAMMA              , digamma      
+kappav				-		-		unicode		0x003F0		# GREEK KAPPA SYMBOL                      , varkappa      
+rhov				-		-		unicode		0x003F1		# GREEK RHO SYMBOL                        , varrho      
+epsi				-		-		unicode		0x003F5		# GREEK LUNATE EPSILON SYMBOL             , straightepsilon      
+bepsi				-		-		unicode		0x003F6		# GREEK REVERSED LUNATE EPSILON SYMBOL    , backepsilon      
+IOcy				-		-		unicode		0x00401		# CYRILLIC CAPITAL LETTER IO                    
+DJcy				-		-		unicode		0x00402		# CYRILLIC CAPITAL LETTER DJE                   
+GJcy				-		-		unicode		0x00403		# CYRILLIC CAPITAL LETTER GJE                   
+Jukcy				-		-		unicode		0x00404		# CYRILLIC CAPITAL LETTER UKRAINIAN IE          
+DScy				-		-		unicode		0x00405		# CYRILLIC CAPITAL LETTER DZE                   
+Iukcy				-		-		unicode		0x00406		# CYRILLIC CAPITAL LETTER BYELORUSSIAN-UKRAINIAN I       
+YIcy				-		-		unicode		0x00407		# CYRILLIC CAPITAL LETTER YI                    
+Jsercy				-		-		unicode		0x00408		# CYRILLIC CAPITAL LETTER JE                    
+LJcy				-		-		unicode		0x00409		# CYRILLIC CAPITAL LETTER LJE                   
+NJcy				-		-		unicode		0x0040A		# CYRILLIC CAPITAL LETTER NJE                   
+TSHcy				-		-		unicode		0x0040B		# CYRILLIC CAPITAL LETTER TSHE                  
+KJcy				-		-		unicode		0x0040C		# CYRILLIC CAPITAL LETTER KJE                   
+Ubrcy				-		-		unicode		0x0040E		# CYRILLIC CAPITAL LETTER SHORT U               
+DZcy				-		-		unicode		0x0040F		# CYRILLIC CAPITAL LETTER DZHE                  
+Acy					-		-		unicode		0x00410		# CYRILLIC CAPITAL LETTER A                     
+Bcy					-		-		unicode		0x00411		# CYRILLIC CAPITAL LETTER BE                    
+Vcy					-		-		unicode		0x00412		# CYRILLIC CAPITAL LETTER VE                    
+Gcy					-		-		unicode		0x00413		# CYRILLIC CAPITAL LETTER GHE                   
+Dcy					-		-		unicode		0x00414		# CYRILLIC CAPITAL LETTER DE                    
+IEcy				-		-		unicode		0x00415		# CYRILLIC CAPITAL LETTER IE                    
+ZHcy				-		-		unicode		0x00416		# CYRILLIC CAPITAL LETTER ZHE                   
+Zcy					-		-		unicode		0x00417		# CYRILLIC CAPITAL LETTER ZE                    
+Icy					-		-		unicode		0x00418		# CYRILLIC CAPITAL LETTER I                     
+Jcy					-		-		unicode		0x00419		# CYRILLIC CAPITAL LETTER SHORT I               
+Kcy					-		-		unicode		0x0041A		# CYRILLIC CAPITAL LETTER KA                    
+Lcy					-		-		unicode		0x0041B		# CYRILLIC CAPITAL LETTER EL                    
+Mcy					-		-		unicode		0x0041C		# CYRILLIC CAPITAL LETTER EM                    
+Ncy					-		-		unicode		0x0041D		# CYRILLIC CAPITAL LETTER EN                    
+Ocy					-		-		unicode		0x0041E		# CYRILLIC CAPITAL LETTER O                     
+Pcy					-		-		unicode		0x0041F		# CYRILLIC CAPITAL LETTER PE                    
+Rcy					-		-		unicode		0x00420		# CYRILLIC CAPITAL LETTER ER                    
+Scy					-		-		unicode		0x00421		# CYRILLIC CAPITAL LETTER ES                    
+Tcy					-		-		unicode		0x00422		# CYRILLIC CAPITAL LETTER TE                    
+Ucy					-		-		unicode		0x00423		# CYRILLIC CAPITAL LETTER U                     
+Fcy					-		-		unicode		0x00424		# CYRILLIC CAPITAL LETTER EF                    
+KHcy				-		-		unicode		0x00425		# CYRILLIC CAPITAL LETTER HA                    
+TScy				-		-		unicode		0x00426		# CYRILLIC CAPITAL LETTER TSE                   
+CHcy				-		-		unicode		0x00427		# CYRILLIC CAPITAL LETTER CHE                   
+SHcy				-		-		unicode		0x00428		# CYRILLIC CAPITAL LETTER SHA                   
+SHCHcy				-		-		unicode		0x00429		# CYRILLIC CAPITAL LETTER SHCHA                 
+HARDcy				-		-		unicode		0x0042A		# CYRILLIC CAPITAL LETTER HARD SIGN             
+Ycy					-		-		unicode		0x0042B		# CYRILLIC CAPITAL LETTER YERU                  
+SOFTcy				-		-		unicode		0x0042C		# CYRILLIC CAPITAL LETTER SOFT SIGN             
+Ecy					-		-		unicode		0x0042D		# CYRILLIC CAPITAL LETTER E                     
+YUcy				-		-		unicode		0x0042E		# CYRILLIC CAPITAL LETTER YU                    
+YAcy				-		-		unicode		0x0042F		# CYRILLIC CAPITAL LETTER YA                    
+acy					-		-		unicode		0x00430		# CYRILLIC SMALL LETTER A                       
+bcy					-		-		unicode		0x00431		# CYRILLIC SMALL LETTER BE                      
+vcy					-		-		unicode		0x00432		# CYRILLIC SMALL LETTER VE                      
+gcy					-		-		unicode		0x00433		# CYRILLIC SMALL LETTER GHE                     
+dcy					-		-		unicode		0x00434		# CYRILLIC SMALL LETTER DE                      
+iecy				-		-		unicode		0x00435		# CYRILLIC SMALL LETTER IE                      
+zhcy				-		-		unicode		0x00436		# CYRILLIC SMALL LETTER ZHE                     
+zcy					-		-		unicode		0x00437		# CYRILLIC SMALL LETTER ZE                      
+icy					-		-		unicode		0x00438		# CYRILLIC SMALL LETTER I                       
+jcy					-		-		unicode		0x00439		# CYRILLIC SMALL LETTER SHORT I                 
+kcy					-		-		unicode		0x0043A		# CYRILLIC SMALL LETTER KA                      
+lcy					-		-		unicode		0x0043B		# CYRILLIC SMALL LETTER EL                      
+mcy					-		-		unicode		0x0043C		# CYRILLIC SMALL LETTER EM                      
+ncy					-		-		unicode		0x0043D		# CYRILLIC SMALL LETTER EN                      
+ocy					-		-		unicode		0x0043E		# CYRILLIC SMALL LETTER O                       
+pcy					-		-		unicode		0x0043F		# CYRILLIC SMALL LETTER PE                      
+rcy					-		-		unicode		0x00440		# CYRILLIC SMALL LETTER ER                      
+scy					-		-		unicode		0x00441		# CYRILLIC SMALL LETTER ES                      
+tcy					-		-		unicode		0x00442		# CYRILLIC SMALL LETTER TE                      
+ucy					-		-		unicode		0x00443		# CYRILLIC SMALL LETTER U                       
+fcy					-		-		unicode		0x00444		# CYRILLIC SMALL LETTER EF                      
+khcy				-		-		unicode		0x00445		# CYRILLIC SMALL LETTER HA                      
+tscy				-		-		unicode		0x00446		# CYRILLIC SMALL LETTER TSE                     
+chcy				-		-		unicode		0x00447		# CYRILLIC SMALL LETTER CHE                     
+shcy				-		-		unicode		0x00448		# CYRILLIC SMALL LETTER SHA                     
+shchcy				-		-		unicode		0x00449		# CYRILLIC SMALL LETTER SHCHA                   
+hardcy				-		-		unicode		0x0044A		# CYRILLIC SMALL LETTER HARD SIGN               
+ycy					-		-		unicode		0x0044B		# CYRILLIC SMALL LETTER YERU                    
+softcy				-		-		unicode		0x0044C		# CYRILLIC SMALL LETTER SOFT SIGN               
+ecy					-		-		unicode		0x0044D		# CYRILLIC SMALL LETTER E                       
+yucy				-		-		unicode		0x0044E		# CYRILLIC SMALL LETTER YU                      
+yacy				-		-		unicode		0x0044F		# CYRILLIC SMALL LETTER YA                      
+iocy				-		-		unicode		0x00451		# CYRILLIC SMALL LETTER IO                      
+djcy				-		-		unicode		0x00452		# CYRILLIC SMALL LETTER DJE                     
+gjcy				-		-		unicode		0x00453		# CYRILLIC SMALL LETTER GJE                     
+jukcy				-		-		unicode		0x00454		# CYRILLIC SMALL LETTER UKRAINIAN IE            
+dscy				-		-		unicode		0x00455		# CYRILLIC SMALL LETTER DZE                     
+iukcy				-		-		unicode		0x00456		# CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I       
+yicy				-		-		unicode		0x00457		# CYRILLIC SMALL LETTER YI                      
+jsercy				-		-		unicode		0x00458		# CYRILLIC SMALL LETTER JE                      
+ljcy				-		-		unicode		0x00459		# CYRILLIC SMALL LETTER LJE                     
+njcy				-		-		unicode		0x0045A		# CYRILLIC SMALL LETTER NJE                     
+tshcy				-		-		unicode		0x0045B		# CYRILLIC SMALL LETTER TSHE                    
+kjcy				-		-		unicode		0x0045C		# CYRILLIC SMALL LETTER KJE                     
+ubrcy				-		-		unicode		0x0045E		# CYRILLIC SMALL LETTER SHORT U                 
+dzcy				-		-		unicode		0x0045F		# CYRILLIC SMALL LETTER DZHE                    
+ensp				-		-		unicode		0x02002		# EN SPACE                                      
+emsp				-		-		unicode		0x02003		# EM SPACE                                      
+emsp13				-		-		unicode		0x02004		# THREE-PER-EM SPACE                            
+emsp14				-		-		unicode		0x02005		# FOUR-PER-EM SPACE                             
+numsp				-		-		unicode		0x02007		# FIGURE SPACE                                  
+puncsp				-		-		unicode		0x02008		# PUNCTUATION SPACE                             
+ThinSpace			-		-		unicode		0x02009		# THIN SPACE                              , thinsp      
+hairsp				-		-		unicode		0x0200A		# HAIR SPACE                              , VeryThinSpace      
+ZeroWidthSpace		-		-		unicode		0x0200B		# ZERO WIDTH SPACE                        , NegativeVeryThinSpace, NegativeThinSpace, NegativeMediumSpace, NegativeThickSpace      
+hyphen				-		-		unicode		0x02010		# HYPHEN                                  , dash      
+ndash				-		-		unicode		0x02013		# EN DASH                                       
+mdash				-		-		unicode		0x02014		# EM DASH                                       
+horbar				-		-		unicode		0x02015		# HORIZONTAL BAR                                
+Verbar				-		-		unicode		0x02016		# DOUBLE VERTICAL LINE                    , Vert      
+lsquo				-		-		unicode		0x02018		# LEFT SINGLE QUOTATION MARK              , OpenCurlyQuote      
+rsquo				-		-		unicode		0x02019		# RIGHT SINGLE QUOTATION MARK             , rsquor, CloseCurlyQuote      
+lsquor				-		-		unicode		0x0201A		# SINGLE LOW-9 QUOTATION MARK                   
+ldquo				-		-		unicode		0x0201C		# LEFT DOUBLE QUOTATION MARK              , OpenCurlyDoubleQuote      
+rdquo				-		-		unicode		0x0201D		# RIGHT DOUBLE QUOTATION MARK             , rdquor, CloseCurlyDoubleQuote      
+ldquor				-		-		unicode		0x0201E		# DOUBLE LOW-9 QUOTATION MARK                   
+dagger				-		-		unicode		0x02020		# DAGGER                                  , dagger      
+Dagger				-		-		unicode		0x02021		# DOUBLE DAGGER                           , Dagger, ddagger      
+bull				-		-		unicode		0x02022		# BULLET                                  , bullet      
+nldr				-		-		unicode		0x02025		# TWO DOT LEADER                                
+hellip				-		-		unicode		0x02026		# HORIZONTAL ELLIPSIS                     , mldr      
+permil				-		-		unicode		0x02030		# PER MILLE SIGN                                
+pertenk				-		-		unicode		0x02031		# PER TEN THOUSAND SIGN                         
+prime				-		-		unicode		0x02032		# PRIME                                         
+Prime				-		-		unicode		0x02033		# DOUBLE PRIME                                  
+tprime				-		-		unicode		0x02034		# TRIPLE PRIME                                  
+bprime				-		-		unicode		0x02035		# REVERSED PRIME                          , backprime      
+caret				-		-		unicode		0x02041		# CARET INSERTION POINT                         
+hybull				-		-		unicode		0x02043		# HYPHEN BULLET                                 
+bsemi				-		-		unicode		0x0204F		# REVERSED SEMICOLON                            
+qprime				-		-		unicode		0x02057		# QUADRUPLE PRIME                               
+MediumSpace			-		-		unicode		0x0205F		# MEDIUM MATHEMATICAL SPACE                     
+NoBreak				-		-		unicode		0x02060		# WORD JOINER                                   
+ApplyFunction		-		-		unicode		0x02061		# FUNCTION APPLICATION                    , af      
+InvisibleTimes		-		-		unicode		0x02062		# INVISIBLE TIMES                         , it      
+InvisibleComma		-		-		unicode		0x02063		# INVISIBLE SEPARATOR                     , ic      
+tdot				-		-		unicode		0x020DB		# COMBINING THREE DOTS ABOVE              , TripleDot      
+DotDot				-		-		unicode		0x020DC		# COMBINING FOUR DOTS ABOVE                     
+Copf				-		-		unicode		0x02102		# DOUBLE-STRUCK CAPITAL C                 , complexes      
+incare				-		-		unicode		0x02105		# CARE OF                                       
+gscr				-		-		unicode		0x0210A		# SCRIPT SMALL G                                
+hamilt				-		-		unicode		0x0210B		# SCRIPT CAPITAL H                        , HilbertSpace, Hscr      
+Hfr					-		-		unicode		0x0210C		# BLACK-LETTER CAPITAL H                  , Poincareplane      
+quaternions			-		-		unicode		0x0210D		# DOUBLE-STRUCK CAPITAL H                 , Hopf      
+planckh				-		-		unicode		0x0210E		# PLANCK CONSTANT                               
+planck				-		-		unicode		0x0210F		# PLANCK CONSTANT OVER TWO PI             , hbar, plankv, hslash      
+Iscr				-		-		unicode		0x02110		# SCRIPT CAPITAL I                        , imagline      
+image				-		-		unicode		0x02111		# BLACK-LETTER CAPITAL I                  , Im, imagpart, Ifr      
+Lscr				-		-		unicode		0x02112		# SCRIPT CAPITAL L                        , lagran, Laplacetrf      
+ell					-		-		unicode		0x02113		# SCRIPT SMALL L                                
+Nopf				-		-		unicode		0x02115		# DOUBLE-STRUCK CAPITAL N                 , naturals      
+numero				-		-		unicode		0x02116		# NUMERO SIGN                                   
+copysr				-		-		unicode		0x02117		# SOUND RECORDING COPYRIGHT                     
+weierp				-		-		unicode		0x02118		# SCRIPT CAPITAL P                        , wp      
+Popf				-		-		unicode		0x02119		# DOUBLE-STRUCK CAPITAL P                 , primes      
+rationals			-		-		unicode		0x0211A		# DOUBLE-STRUCK CAPITAL Q                 , Qopf      
+Rscr				-		-		unicode		0x0211B		# SCRIPT CAPITAL R                        , realine      
+real				-		-		unicode		0x0211C		# BLACK-LETTER CAPITAL R                  , Re, realpart, Rfr      
+reals				-		-		unicode		0x0211D		# DOUBLE-STRUCK CAPITAL R                 , Ropf      
+rx					-		-		unicode		0x0211E		# PRESCRIPTION TAKE                             
+trade				-		-		unicode		0x02122		# TRADE MARK SIGN                               
+integers			-		-		unicode		0x02124		# DOUBLE-STRUCK CAPITAL Z                 , Zopf      
+ohm					-		-		unicode		0x02126		# OHM SIGN                                      
+mho					-		-		unicode		0x02127		# INVERTED OHM SIGN                             
+Zfr					-		-		unicode		0x02128		# BLACK-LETTER CAPITAL Z                  , zeetrf      
+iiota				-		-		unicode		0x02129		# TURNED GREEK SMALL LETTER IOTA                
+angst				-		-		unicode		0x0212B		# ANGSTROM SIGN                                 
+bernou				-		-		unicode		0x0212C		# SCRIPT CAPITAL B                        , Bernoullis, Bscr      
+Cfr					-		-		unicode		0x0212D		# BLACK-LETTER CAPITAL C                  , Cayleys      
+escr				-		-		unicode		0x0212F		# SCRIPT SMALL E                                
+Escr				-		-		unicode		0x02130		# SCRIPT CAPITAL E                        , expectation      
+Fscr				-		-		unicode		0x02131		# SCRIPT CAPITAL F                        , Fouriertrf      
+phmmat				-		-		unicode		0x02133		# SCRIPT CAPITAL M                        , Mellintrf, Mscr      
+order				-		-		unicode		0x02134		# SCRIPT SMALL O                          , orderof, oscr      
+aleph				-		-		unicode		0x02135		# ALEF SYMBOL                                   
+beth				-		-		unicode		0x02136		# BET SYMBOL                                    
+gimel				-		-		unicode		0x02137		# GIMEL SYMBOL                                  
+daleth				-		-		unicode		0x02138		# DALET SYMBOL                                  
+CapitalDifferentialD		-		-		unicode		0x02145		# DOUBLE-STRUCK ITALIC CAPITAL D          , DD      
+DifferentialD		-		-		unicode		0x02146		# DOUBLE-STRUCK ITALIC SMALL D            , dd      
+ExponentialE		-		-		unicode		0x02147		# DOUBLE-STRUCK ITALIC SMALL E            , exponentiale, ee      
+ImaginaryI			-		-		unicode		0x02148		# DOUBLE-STRUCK ITALIC SMALL I            , ii      
+frac13				-		-		unicode		0x02153		# VULGAR FRACTION ONE THIRD                     
+frac23				-		-		unicode		0x02154		# VULGAR FRACTION TWO THIRDS                    
+frac15				-		-		unicode		0x02155		# VULGAR FRACTION ONE FIFTH                     
+frac25				-		-		unicode		0x02156		# VULGAR FRACTION TWO FIFTHS                    
+frac35				-		-		unicode		0x02157		# VULGAR FRACTION THREE FIFTHS                  
+frac45				-		-		unicode		0x02158		# VULGAR FRACTION FOUR FIFTHS                   
+frac16				-		-		unicode		0x02159		# VULGAR FRACTION ONE SIXTH                     
+frac56				-		-		unicode		0x0215A		# VULGAR FRACTION FIVE SIXTHS                   
+frac18				-		-		unicode		0x0215B		# VULGAR FRACTION ONE EIGHTH                    
+frac38				-		-		unicode		0x0215C		# VULGAR FRACTION THREE EIGHTHS                 
+frac58				-		-		unicode		0x0215D		# VULGAR FRACTION FIVE EIGHTHS                  
+frac78				-		-		unicode		0x0215E		# VULGAR FRACTION SEVEN EIGHTHS                 
+larr				-		-		unicode		0x02190		# LEFTWARDS ARROW                         , leftarrow, LeftArrow, slarr, ShortLeftArrow      
+uarr				-		-		unicode		0x02191		# UPWARDS ARROW                           , uparrow, UpArrow, ShortUpArrow      
+rarr				-		-		unicode		0x02192		# RIGHTWARDS ARROW                        , rightarrow, RightArrow, srarr, ShortRightArrow      
+darr				-		-		unicode		0x02193		# DOWNWARDS ARROW                         , downarrow, DownArrow, ShortDownArrow      
+harr				-		-		unicode		0x02194		# LEFT RIGHT ARROW                        , leftrightarrow, LeftRightArrow      
+varr				-		-		unicode		0x02195		# UP DOWN ARROW                           , updownarrow, UpDownArrow      
+nwarr				-		-		unicode		0x02196		# NORTH WEST ARROW                        , UpperLeftArrow, nwarrow      
+nearr				-		-		unicode		0x02197		# NORTH EAST ARROW                        , UpperRightArrow, nearrow      
+searr				-		-		unicode		0x02198		# SOUTH EAST ARROW                        , searrow, LowerRightArrow      
+swarr				-		-		unicode		0x02199		# SOUTH WEST ARROW                        , swarrow, LowerLeftArrow      
+nlarr				-		-		unicode		0x0219A		# LEFTWARDS ARROW WITH STROKE             , nleftarrow      
+nrarr				-		-		unicode		0x0219B		# RIGHTWARDS ARROW WITH STROKE            , nrightarrow      
+rarrw				-		-		unicode		0x0219D		# RIGHTWARDS WAVE ARROW                   , rightsquigarrow      
+Larr				-		-		unicode		0x0219E		# LEFTWARDS TWO HEADED ARROW              , twoheadleftarrow      
+Uarr				-		-		unicode		0x0219F		# UPWARDS TWO HEADED ARROW                      
+Rarr				-		-		unicode		0x021A0		# RIGHTWARDS TWO HEADED ARROW             , twoheadrightarrow      
+Darr				-		-		unicode		0x021A1		# DOWNWARDS TWO HEADED ARROW                    
+larrtl				-		-		unicode		0x021A2		# LEFTWARDS ARROW WITH TAIL               , leftarrowtail      
+rarrtl				-		-		unicode		0x021A3		# RIGHTWARDS ARROW WITH TAIL              , rightarrowtail      
+LeftTeeArrow		-		-		unicode		0x021A4		# LEFTWARDS ARROW FROM BAR                , mapstoleft      
+UpTeeArrow			-		-		unicode		0x021A5		# UPWARDS ARROW FROM BAR                  , mapstoup      
+map					-		-		unicode		0x021A6		# RIGHTWARDS ARROW FROM BAR               , RightTeeArrow, mapsto      
+DownTeeArrow		-		-		unicode		0x021A7		# DOWNWARDS ARROW FROM BAR                , mapstodown      
+larrhk				-		-		unicode		0x021A9		# LEFTWARDS ARROW WITH HOOK               , hookleftarrow      
+rarrhk				-		-		unicode		0x021AA		# RIGHTWARDS ARROW WITH HOOK              , hookrightarrow      
+larrlp				-		-		unicode		0x021AB		# LEFTWARDS ARROW WITH LOOP               , looparrowleft      
+rarrlp				-		-		unicode		0x021AC		# RIGHTWARDS ARROW WITH LOOP              , looparrowright      
+harrw				-		-		unicode		0x021AD		# LEFT RIGHT WAVE ARROW                   , leftrightsquigarrow      
+nharr				-		-		unicode		0x021AE		# LEFT RIGHT ARROW WITH STROKE            , nleftrightarrow      
+lsh					-		-		unicode		0x021B0		# UPWARDS ARROW WITH TIP LEFTWARDS        , Lsh      
+rsh					-		-		unicode		0x021B1		# UPWARDS ARROW WITH TIP RIGHTWARDS       , Rsh      
+ldsh				-		-		unicode		0x021B2		# DOWNWARDS ARROW WITH TIP LEFTWARDS            
+rdsh				-		-		unicode		0x021B3		# DOWNWARDS ARROW WITH TIP RIGHTWARDS           
+cularr				-		-		unicode		0x021B6		# ANTICLOCKWISE TOP SEMICIRCLE ARROW      , curvearrowleft      
+curarr				-		-		unicode		0x021B7		# CLOCKWISE TOP SEMICIRCLE ARROW          , curvearrowright      
+olarr				-		-		unicode		0x021BA		# ANTICLOCKWISE OPEN CIRCLE ARROW         , circlearrowleft      
+orarr				-		-		unicode		0x021BB		# CLOCKWISE OPEN CIRCLE ARROW             , circlearrowright      
+lharu				-		-		unicode		0x021BC		# LEFTWARDS HARPOON WITH BARB UPWARDS     , LeftVector, leftharpoonup      
+lhard				-		-		unicode		0x021BD		# LEFTWARDS HARPOON WITH BARB DOWNWARDS   , leftharpoondown, DownLeftVector      
+uharr				-		-		unicode		0x021BE		# UPWARDS HARPOON WITH BARB RIGHTWARDS    , upharpoonright, RightUpVector      
+uharl				-		-		unicode		0x021BF		# UPWARDS HARPOON WITH BARB LEFTWARDS     , upharpoonleft, LeftUpVector      
+rharu				-		-		unicode		0x021C0		# RIGHTWARDS HARPOON WITH BARB UPWARDS    , RightVector, rightharpoonup      
+rhard				-		-		unicode		0x021C1		# RIGHTWARDS HARPOON WITH BARB DOWNWARDS  , rightharpoondown, DownRightVector      
+dharr				-		-		unicode		0x021C2		# DOWNWARDS HARPOON WITH BARB RIGHTWARDS  , RightDownVector, downharpoonright      
+dharl				-		-		unicode		0x021C3		# DOWNWARDS HARPOON WITH BARB LEFTWARDS   , LeftDownVector, downharpoonleft      
+rlarr				-		-		unicode		0x021C4		# RIGHTWARDS ARROW OVER LEFTWARDS ARROW   , rightleftarrows, RightArrowLeftArrow      
+udarr				-		-		unicode		0x021C5		# UPWARDS ARROW LEFTWARDS OF DOWNWARDS ARROW , UpArrowDownArrow      
+lrarr				-		-		unicode		0x021C6		# LEFTWARDS ARROW OVER RIGHTWARDS ARROW   , leftrightarrows, LeftArrowRightArrow      
+llarr				-		-		unicode		0x021C7		# LEFTWARDS PAIRED ARROWS                 , leftleftarrows      
+uuarr				-		-		unicode		0x021C8		# UPWARDS PAIRED ARROWS                   , upuparrows      
+rrarr				-		-		unicode		0x021C9		# RIGHTWARDS PAIRED ARROWS                , rightrightarrows      
+ddarr				-		-		unicode		0x021CA		# DOWNWARDS PAIRED ARROWS                 , downdownarrows      
+lrhar				-		-		unicode		0x021CB		# LEFTWARDS HARPOON OVER RIGHTWARDS HARPOON , ReverseEquilibrium, leftrightharpoons      
+rlhar				-		-		unicode		0x021CC		# RIGHTWARDS HARPOON OVER LEFTWARDS HARPOON , rightleftharpoons, Equilibrium      
+nlArr				-		-		unicode		0x021CD		# LEFTWARDS DOUBLE ARROW WITH STROKE      , nLeftarrow      
+nhArr				-		-		unicode		0x021CE		# LEFT RIGHT DOUBLE ARROW WITH STROKE     , nLeftrightarrow      
+nrArr				-		-		unicode		0x021CF		# RIGHTWARDS DOUBLE ARROW WITH STROKE     , nRightarrow      
+lArr				-		-		unicode		0x021D0		# LEFTWARDS DOUBLE ARROW                  , Leftarrow, DoubleLeftArrow      
+uArr				-		-		unicode		0x021D1		# UPWARDS DOUBLE ARROW                    , Uparrow, DoubleUpArrow      
+rArr				-		-		unicode		0x021D2		# RIGHTWARDS DOUBLE ARROW                 , Rightarrow, Implies, DoubleRightArrow      
+dArr				-		-		unicode		0x021D3		# DOWNWARDS DOUBLE ARROW                  , Downarrow, DoubleDownArrow      
+hArr				-		-		unicode		0x021D4		# LEFT RIGHT DOUBLE ARROW                 , Leftrightarrow, DoubleLeftRightArrow, iff      
+vArr				-		-		unicode		0x021D5		# UP DOWN DOUBLE ARROW                    , Updownarrow, DoubleUpDownArrow      
+nwArr				-		-		unicode		0x021D6		# NORTH WEST DOUBLE ARROW                       
+neArr				-		-		unicode		0x021D7		# NORTH EAST DOUBLE ARROW                       
+seArr				-		-		unicode		0x021D8		# SOUTH EAST DOUBLE ARROW                       
+swArr				-		-		unicode		0x021D9		# SOUTH WEST DOUBLE ARROW                       
+lAarr				-		-		unicode		0x021DA		# LEFTWARDS TRIPLE ARROW                  , Lleftarrow      
+rAarr				-		-		unicode		0x021DB		# RIGHTWARDS TRIPLE ARROW                 , Rrightarrow      
+zigrarr				-		-		unicode		0x021DD		# RIGHTWARDS SQUIGGLE ARROW                     
+larrb				-		-		unicode		0x021E4		# LEFTWARDS ARROW TO BAR                  , LeftArrowBar      
+rarrb				-		-		unicode		0x021E5		# RIGHTWARDS ARROW TO BAR                 , RightArrowBar      
+duarr				-		-		unicode		0x021F5		# DOWNWARDS ARROW LEFTWARDS OF UPWARDS ARROW , DownArrowUpArrow      
+loarr				-		-		unicode		0x021FD		# LEFTWARDS OPEN-HEADED ARROW                   
+roarr				-		-		unicode		0x021FE		# RIGHTWARDS OPEN-HEADED ARROW                  
+hoarr				-		-		unicode		0x021FF		# LEFT RIGHT OPEN-HEADED ARROW                  
+forall				-		-		unicode		0x02200		# FOR ALL                                 , ForAll      
+comp				-		-		unicode		0x02201		# COMPLEMENT                              , complement      
+part				-		-		unicode		0x02202		# PARTIAL DIFFERENTIAL                    , PartialD      
+exist				-		-		unicode		0x02203		# THERE EXISTS                            , Exists      
+nexist				-		-		unicode		0x02204		# THERE DOES NOT EXIST                    , NotExists, nexists      
+empty				-		-		unicode		0x02205		# EMPTY SET                               , emptyset, emptyv, varnothing      
+nabla				-		-		unicode		0x02207		# NABLA                                   , Del      
+isin				-		-		unicode		0x02208		# ELEMENT OF                              , isinv, Element, in      
+notin				-		-		unicode		0x02209		# NOT AN ELEMENT OF                       , NotElement, notinva      
+niv					-		-		unicode		0x0220B		# CONTAINS AS MEMBER                      , ReverseElement, ni, SuchThat      
+notni				-		-		unicode		0x0220C		# DOES NOT CONTAIN AS MEMBER              , notniva, NotReverseElement      
+prod				-		-		unicode		0x0220F		# N-ARY PRODUCT                           , Product      
+coprod				-		-		unicode		0x02210		# N-ARY COPRODUCT                         , Coproduct      
+sum					-		-		unicode		0x02211		# N-ARY SUMMATION                         , Sum      
+minus				-		-		unicode		0x02212		# MINUS SIGN                                    
+mnplus				-		-		unicode		0x02213		# MINUS-OR-PLUS SIGN                      , mp, MinusPlus      
+plusdo				-		-		unicode		0x02214		# DOT PLUS                                , dotplus      
+setmn				-		-		unicode		0x02216		# SET MINUS                               , setminus, Backslash, ssetmn, smallsetminus      
+lowast				-		-		unicode		0x02217		# ASTERISK OPERATOR                             
+compfn				-		-		unicode		0x02218		# RING OPERATOR                           , SmallCircle      
+radic				-		-		unicode		0x0221A		# SQUARE ROOT                             , Sqrt      
+prop				-		-		unicode		0x0221D		# PROPORTIONAL TO                         , propto, Proportional, vprop, varpropto      
+infin				-		-		unicode		0x0221E		# INFINITY                                      
+angrt				-		-		unicode		0x0221F		# RIGHT ANGLE                                   
+ang					-		-		unicode		0x02220		# ANGLE                                   , angle      
+angmsd				-		-		unicode		0x02221		# MEASURED ANGLE                          , measuredangle      
+angsph				-		-		unicode		0x02222		# SPHERICAL ANGLE                               
+mid					-		-		unicode		0x02223		# DIVIDES                                 , VerticalBar, smid, shortmid      
+nmid				-		-		unicode		0x02224		# DOES NOT DIVIDE                         , NotVerticalBar, nsmid, nshortmid      
+par					-		-		unicode		0x02225		# PARALLEL TO                             , parallel, DoubleVerticalBar, spar, shortparallel      
+npar				-		-		unicode		0x02226		# NOT PARALLEL TO                         , nparallel, NotDoubleVerticalBar, nspar, nshortparallel      
+and					-		-		unicode		0x02227		# LOGICAL AND                             , wedge      
+or					-		-		unicode		0x02228		# LOGICAL OR                              , vee      
+cap					-		-		unicode		0x02229		# INTERSECTION                                  
+cup					-		-		unicode		0x0222A		# UNION                                         
+int					-		-		unicode		0x0222B		# INTEGRAL                                , Integral      
+Int					-		-		unicode		0x0222C		# DOUBLE INTEGRAL                               
+tint				-		-		unicode		0x0222D		# TRIPLE INTEGRAL                         , iiint      
+conint				-		-		unicode		0x0222E		# CONTOUR INTEGRAL                        , oint, ContourIntegral      
+Conint				-		-		unicode		0x0222F		# SURFACE INTEGRAL                        , DoubleContourIntegral      
+Cconint				-		-		unicode		0x02230		# VOLUME INTEGRAL                               
+cwint				-		-		unicode		0x02231		# CLOCKWISE INTEGRAL                            
+cwconint			-		-		unicode		0x02232		# CLOCKWISE CONTOUR INTEGRAL              , ClockwiseContourIntegral      
+awconint			-		-		unicode		0x02233		# ANTICLOCKWISE CONTOUR INTEGRAL          , CounterClockwiseContourIntegral      
+there4				-		-		unicode		0x02234		# THEREFORE                               , therefore, Therefore      
+becaus				-		-		unicode		0x02235		# BECAUSE                                 , because, Because      
+ratio				-		-		unicode		0x02236		# RATIO                                         
+Colon				-		-		unicode		0x02237		# PROPORTION                              , Proportion      
+minusd				-		-		unicode		0x02238		# DOT MINUS                               , dotminus      
+mDDot				-		-		unicode		0x0223A		# GEOMETRIC PROPORTION                          
+homtht				-		-		unicode		0x0223B		# HOMOTHETIC                                    
+sim					-		-		unicode		0x0223C		# TILDE OPERATOR                          , Tilde, thksim, thicksim      
+bsim				-		-		unicode		0x0223D		# REVERSED TILDE                          , backsim      
+ac					-		-		unicode		0x0223E		# INVERTED LAZY S                         , mstpos      
+acd					-		-		unicode		0x0223F		# SINE WAVE                                     
+wreath				-		-		unicode		0x02240		# WREATH PRODUCT                          , VerticalTilde, wr      
+nsim				-		-		unicode		0x02241		# NOT TILDE                               , NotTilde      
+esim				-		-		unicode		0x02242		# MINUS TILDE                             , EqualTilde, eqsim      
+sime				-		-		unicode		0x02243		# ASYMPTOTICALLY EQUAL TO                 , TildeEqual, simeq      
+nsime				-		-		unicode		0x02244		# NOT ASYMPTOTICALLY EQUAL TO             , nsimeq, NotTildeEqual      
+cong				-		-		unicode		0x02245		# APPROXIMATELY EQUAL TO                  , TildeFullEqual      
+simne				-		-		unicode		0x02246		# APPROXIMATELY BUT NOT ACTUALLY EQUAL TO       
+ncong				-		-		unicode		0x02247		# NEITHER APPROXIMATELY NOR ACTUALLY EQUAL TO , NotTildeFullEqual      
+asymp				-		-		unicode		0x02248		# ALMOST EQUAL TO                         , ap, TildeTilde, approx, thkap, thickapprox      
+nap					-		-		unicode		0x02249		# NOT ALMOST EQUAL TO                     , NotTildeTilde, napprox      
+ape					-		-		unicode		0x0224A		# ALMOST EQUAL OR EQUAL TO                , approxeq      
+apid				-		-		unicode		0x0224B		# TRIPLE TILDE                                  
+bcong				-		-		unicode		0x0224C		# ALL EQUAL TO                            , backcong      
+asympeq				-		-		unicode		0x0224D		# EQUIVALENT TO                           , CupCap      
+bump				-		-		unicode		0x0224E		# GEOMETRICALLY EQUIVALENT TO             , HumpDownHump, Bumpeq      
+bumpe				-		-		unicode		0x0224F		# DIFFERENCE BETWEEN                      , HumpEqual, bumpeq      
+esdot				-		-		unicode		0x02250		# APPROACHES THE LIMIT                    , DotEqual, doteq      
+eDot				-		-		unicode		0x02251		# GEOMETRICALLY EQUAL TO                  , doteqdot      
+efDot				-		-		unicode		0x02252		# APPROXIMATELY EQUAL TO OR THE IMAGE OF  , fallingdotseq      
+erDot				-		-		unicode		0x02253		# IMAGE OF OR APPROXIMATELY EQUAL TO      , risingdotseq      
+colone				-		-		unicode		0x02254		# COLON EQUALS                            , coloneq, Assign      
+ecolon				-		-		unicode		0x02255		# EQUALS COLON                            , eqcolon      
+ecir				-		-		unicode		0x02256		# RING IN EQUAL TO                        , eqcirc      
+cire				-		-		unicode		0x02257		# RING EQUAL TO                           , circeq      
+wedgeq				-		-		unicode		0x02259		# ESTIMATES                                     
+veeeq				-		-		unicode		0x0225A		# EQUIANGULAR TO                                
+trie				-		-		unicode		0x0225C		# DELTA EQUAL TO                          , triangleq      
+equest				-		-		unicode		0x0225F		# QUESTIONED EQUAL TO                     , questeq      
+ne					-		-		unicode		0x02260		# NOT EQUAL TO                            , NotEqual      
+equiv				-		-		unicode		0x02261		# IDENTICAL TO                            , Congruent      
+nequiv				-		-		unicode		0x02262		# NOT IDENTICAL TO                        , NotCongruent      
+le					-		-		unicode		0x02264		# LESS-THAN OR EQUAL TO                   , leq      
+ge					-		-		unicode		0x02265		# GREATER-THAN OR EQUAL TO                , GreaterEqual, geq      
+lE					-		-		unicode		0x02266		# LESS-THAN OVER EQUAL TO                 , LessFullEqual, leqq      
+gE					-		-		unicode		0x02267		# GREATER-THAN OVER EQUAL TO              , GreaterFullEqual, geqq      
+lnE					-		-		unicode		0x02268		# LESS-THAN BUT NOT EQUAL TO              , lneqq      
+gnE					-		-		unicode		0x02269		# GREATER-THAN BUT NOT EQUAL TO           , gneqq      
+Lt					-		-		unicode		0x0226A		# MUCH LESS-THAN                          , NestedLessLess, ll      
+Gt					-		-		unicode		0x0226B		# MUCH GREATER-THAN                       , NestedGreaterGreater, gg      
+twixt				-		-		unicode		0x0226C		# BETWEEN                                 , between      
+NotCupCap			-		-		unicode		0x0226D		# NOT EQUIVALENT TO                             
+nlt					-		-		unicode		0x0226E		# NOT LESS-THAN                           , NotLess, nless      
+ngt					-		-		unicode		0x0226F		# NOT GREATER-THAN                        , NotGreater, ngtr      
+nle					-		-		unicode		0x02270		# NEITHER LESS-THAN NOR EQUAL TO          , NotLessEqual, nleq      
+nge					-		-		unicode		0x02271		# NEITHER GREATER-THAN NOR EQUAL TO       , NotGreaterEqual, ngeq      
+lsim				-		-		unicode		0x02272		# LESS-THAN OR EQUIVALENT TO              , LessTilde, lesssim      
+gsim				-		-		unicode		0x02273		# GREATER-THAN OR EQUIVALENT TO           , gtrsim, GreaterTilde      
+nlsim				-		-		unicode		0x02274		# NEITHER LESS-THAN NOR EQUIVALENT TO     , NotLessTilde      
+ngsim				-		-		unicode		0x02275		# NEITHER GREATER-THAN NOR EQUIVALENT TO  , NotGreaterTilde      
+lg					-		-		unicode		0x02276		# LESS-THAN OR GREATER-THAN               , lessgtr, LessGreater      
+gl					-		-		unicode		0x02277		# GREATER-THAN OR LESS-THAN               , gtrless, GreaterLess      
+ntlg				-		-		unicode		0x02278		# NEITHER LESS-THAN NOR GREATER-THAN      , NotLessGreater      
+ntgl				-		-		unicode		0x02279		# NEITHER GREATER-THAN NOR LESS-THAN      , NotGreaterLess      
+pr					-		-		unicode		0x0227A		# PRECEDES                                , Precedes, prec      
+sc					-		-		unicode		0x0227B		# SUCCEEDS                                , Succeeds, succ      
+prcue				-		-		unicode		0x0227C		# PRECEDES OR EQUAL TO                    , PrecedesSlantEqual, preccurlyeq      
+sccue				-		-		unicode		0x0227D		# SUCCEEDS OR EQUAL TO                    , SucceedsSlantEqual, succcurlyeq      
+prsim				-		-		unicode		0x0227E		# PRECEDES OR EQUIVALENT TO               , precsim, PrecedesTilde      
+scsim				-		-		unicode		0x0227F		# SUCCEEDS OR EQUIVALENT TO               , succsim, SucceedsTilde      
+npr					-		-		unicode		0x02280		# DOES NOT PRECEDE                        , nprec, NotPrecedes      
+nsc					-		-		unicode		0x02281		# DOES NOT SUCCEED                        , nsucc, NotSucceeds      
+sub					-		-		unicode		0x02282		# SUBSET OF                               , subset      
+sup					-		-		unicode		0x02283		# SUPERSET OF                             , supset, Superset      
+nsub				-		-		unicode		0x02284		# NOT A SUBSET OF                               
+nsup				-		-		unicode		0x02285		# NOT A SUPERSET OF                             
+sube				-		-		unicode		0x02286		# SUBSET OF OR EQUAL TO                   , SubsetEqual, subseteq      
+supe				-		-		unicode		0x02287		# SUPERSET OF OR EQUAL TO                 , supseteq, SupersetEqual      
+nsube				-		-		unicode		0x02288		# NEITHER A SUBSET OF NOR EQUAL TO        , nsubseteq, NotSubsetEqual      
+nsupe				-		-		unicode		0x02289		# NEITHER A SUPERSET OF NOR EQUAL TO      , nsupseteq, NotSupersetEqual      
+subne				-		-		unicode		0x0228A		# SUBSET OF WITH NOT EQUAL TO             , subsetneq      
+supne				-		-		unicode		0x0228B		# SUPERSET OF WITH NOT EQUAL TO           , supsetneq      
+cupdot				-		-		unicode		0x0228D		# MULTISET MULTIPLICATION                       
+uplus				-		-		unicode		0x0228E		# MULTISET UNION                          , UnionPlus      
+sqsub				-		-		unicode		0x0228F		# SQUARE IMAGE OF                         , SquareSubset, sqsubset      
+sqsup				-		-		unicode		0x02290		# SQUARE ORIGINAL OF                      , SquareSuperset, sqsupset      
+sqsube				-		-		unicode		0x02291		# SQUARE IMAGE OF OR EQUAL TO             , SquareSubsetEqual, sqsubseteq      
+sqsupe				-		-		unicode		0x02292		# SQUARE ORIGINAL OF OR EQUAL TO          , SquareSupersetEqual, sqsupseteq      
+sqcap				-		-		unicode		0x02293		# SQUARE CAP                              , SquareIntersection      
+sqcup				-		-		unicode		0x02294		# SQUARE CUP                              , SquareUnion      
+oplus				-		-		unicode		0x02295		# CIRCLED PLUS                            , CirclePlus      
+ominus				-		-		unicode		0x02296		# CIRCLED MINUS                           , CircleMinus      
+otimes				-		-		unicode		0x02297		# CIRCLED TIMES                           , CircleTimes      
+osol				-		-		unicode		0x02298		# CIRCLED DIVISION SLASH                        
+odot				-		-		unicode		0x02299		# CIRCLED DOT OPERATOR                    , CircleDot      
+ocir				-		-		unicode		0x0229A		# CIRCLED RING OPERATOR                   , circledcirc      
+oast				-		-		unicode		0x0229B		# CIRCLED ASTERISK OPERATOR               , circledast      
+odash				-		-		unicode		0x0229D		# CIRCLED DASH                            , circleddash      
+plusb				-		-		unicode		0x0229E		# SQUARED PLUS                            , boxplus      
+minusb				-		-		unicode		0x0229F		# SQUARED MINUS                           , boxminus      
+timesb				-		-		unicode		0x022A0		# SQUARED TIMES                           , boxtimes      
+sdotb				-		-		unicode		0x022A1		# SQUARED DOT OPERATOR                    , dotsquare      
+vdash				-		-		unicode		0x022A2		# RIGHT TACK                              , RightTee      
+dashv				-		-		unicode		0x022A3		# LEFT TACK                               , LeftTee      
+top					-		-		unicode		0x022A4		# DOWN TACK                               , DownTee      
+bottom				-		-		unicode		0x022A5		# UP TACK                                 , bot, perp, UpTee      
+models				-		-		unicode		0x022A7		# MODELS                                        
+vDash				-		-		unicode		0x022A8		# TRUE                                    , DoubleRightTee      
+Vdash				-		-		unicode		0x022A9		# FORCES                                        
+Vvdash				-		-		unicode		0x022AA		# TRIPLE VERTICAL BAR RIGHT TURNSTILE           
+VDash				-		-		unicode		0x022AB		# DOUBLE VERTICAL BAR DOUBLE RIGHT TURNSTILE       
+nvdash				-		-		unicode		0x022AC		# DOES NOT PROVE                                
+nvDash				-		-		unicode		0x022AD		# NOT TRUE                                      
+nVdash				-		-		unicode		0x022AE		# DOES NOT FORCE                                
+nVDash				-		-		unicode		0x022AF		# NEGATED DOUBLE VERTICAL BAR DOUBLE RIGHT TURNSTILE       
+prurel				-		-		unicode		0x022B0		# PRECEDES UNDER RELATION                       
+vltri				-		-		unicode		0x022B2		# NORMAL SUBGROUP OF                      , vartriangleleft, LeftTriangle      
+vrtri				-		-		unicode		0x022B3		# CONTAINS AS NORMAL SUBGROUP             , vartriangleright, RightTriangle      
+ltrie				-		-		unicode		0x022B4		# NORMAL SUBGROUP OF OR EQUAL TO          , trianglelefteq, LeftTriangleEqual      
+rtrie				-		-		unicode		0x022B5		# CONTAINS AS NORMAL SUBGROUP OR EQUAL TO , trianglerighteq, RightTriangleEqual      
+origof				-		-		unicode		0x022B6		# ORIGINAL OF                                   
+imof				-		-		unicode		0x022B7		# IMAGE OF                                      
+mumap				-		-		unicode		0x022B8		# MULTIMAP                                , multimap      
+hercon				-		-		unicode		0x022B9		# HERMITIAN CONJUGATE MATRIX                    
+intcal				-		-		unicode		0x022BA		# INTERCALATE                             , intercal      
+veebar				-		-		unicode		0x022BB		# XOR                                           
+barvee				-		-		unicode		0x022BD		# NOR                                           
+angrtvb				-		-		unicode		0x022BE		# RIGHT ANGLE WITH ARC                          
+lrtri				-		-		unicode		0x022BF		# RIGHT TRIANGLE                                
+xwedge				-		-		unicode		0x022C0		# N-ARY LOGICAL AND                       , Wedge, bigwedge      
+xvee				-		-		unicode		0x022C1		# N-ARY LOGICAL OR                        , Vee, bigvee      
+xcap				-		-		unicode		0x022C2		# N-ARY INTERSECTION                      , Intersection, bigcap      
+xcup				-		-		unicode		0x022C3		# N-ARY UNION                             , Union, bigcup      
+diam				-		-		unicode		0x022C4		# DIAMOND OPERATOR                        , diamond, Diamond      
+sdot				-		-		unicode		0x022C5		# DOT OPERATOR                                  
+sstarf				-		-		unicode		0x022C6		# STAR OPERATOR                           , Star      
+divonx				-		-		unicode		0x022C7		# DIVISION TIMES                          , divideontimes      
+bowtie				-		-		unicode		0x022C8		# BOWTIE                                        
+ltimes				-		-		unicode		0x022C9		# LEFT NORMAL FACTOR SEMIDIRECT PRODUCT         
+rtimes				-		-		unicode		0x022CA		# RIGHT NORMAL FACTOR SEMIDIRECT PRODUCT        
+lthree				-		-		unicode		0x022CB		# LEFT SEMIDIRECT PRODUCT                 , leftthreetimes      
+rthree				-		-		unicode		0x022CC		# RIGHT SEMIDIRECT PRODUCT                , rightthreetimes      
+bsime				-		-		unicode		0x022CD		# REVERSED TILDE EQUALS                   , backsimeq      
+cuvee				-		-		unicode		0x022CE		# CURLY LOGICAL OR                        , curlyvee      
+cuwed				-		-		unicode		0x022CF		# CURLY LOGICAL AND                       , curlywedge      
+Sub					-		-		unicode		0x022D0		# DOUBLE SUBSET                           , Subset      
+Sup					-		-		unicode		0x022D1		# DOUBLE SUPERSET                         , Supset      
+Cap					-		-		unicode		0x022D2		# DOUBLE INTERSECTION                           
+Cup					-		-		unicode		0x022D3		# DOUBLE UNION                                  
+fork				-		-		unicode		0x022D4		# PITCHFORK                               , pitchfork      
+epar				-		-		unicode		0x022D5		# EQUAL AND PARALLEL TO                         
+ltdot				-		-		unicode		0x022D6		# LESS-THAN WITH DOT                      , lessdot      
+gtdot				-		-		unicode		0x022D7		# GREATER-THAN WITH DOT                   , gtrdot      
+Ll					-		-		unicode		0x022D8		# VERY MUCH LESS-THAN                           
+Gg					-		-		unicode		0x022D9		# VERY MUCH GREATER-THAN                  , ggg      
+leg					-		-		unicode		0x022DA		# LESS-THAN EQUAL TO OR GREATER-THAN      , LessEqualGreater, lesseqgtr      
+gel					-		-		unicode		0x022DB		# GREATER-THAN EQUAL TO OR LESS-THAN      , gtreqless, GreaterEqualLess      
+cuepr				-		-		unicode		0x022DE		# EQUAL TO OR PRECEDES                    , curlyeqprec      
+cuesc				-		-		unicode		0x022DF		# EQUAL TO OR SUCCEEDS                    , curlyeqsucc      
+nprcue				-		-		unicode		0x022E0		# DOES NOT PRECEDE OR EQUAL               , NotPrecedesSlantEqual      
+nsccue				-		-		unicode		0x022E1		# DOES NOT SUCCEED OR EQUAL               , NotSucceedsSlantEqual      
+nsqsube				-		-		unicode		0x022E2		# NOT SQUARE IMAGE OF OR EQUAL TO         , NotSquareSubsetEqual      
+nsqsupe				-		-		unicode		0x022E3		# NOT SQUARE ORIGINAL OF OR EQUAL TO      , NotSquareSupersetEqual      
+lnsim				-		-		unicode		0x022E6		# LESS-THAN BUT NOT EQUIVALENT TO               
+gnsim				-		-		unicode		0x022E7		# GREATER-THAN BUT NOT EQUIVALENT TO            
+prnsim				-		-		unicode		0x022E8		# PRECEDES BUT NOT EQUIVALENT TO          , precnsim      
+scnsim				-		-		unicode		0x022E9		# SUCCEEDS BUT NOT EQUIVALENT TO          , succnsim      
+nltri				-		-		unicode		0x022EA		# NOT NORMAL SUBGROUP OF                  , ntriangleleft, NotLeftTriangle      
+nrtri				-		-		unicode		0x022EB		# DOES NOT CONTAIN AS NORMAL SUBGROUP     , ntriangleright, NotRightTriangle      
+nltrie				-		-		unicode		0x022EC		# NOT NORMAL SUBGROUP OF OR EQUAL TO      , ntrianglelefteq, NotLeftTriangleEqual      
+nrtrie				-		-		unicode		0x022ED		# DOES NOT CONTAIN AS NORMAL SUBGROUP OR EQUAL , ntrianglerighteq, NotRightTriangleEqual      
+vellip				-		-		unicode		0x022EE		# VERTICAL ELLIPSIS                             
+ctdot				-		-		unicode		0x022EF		# MIDLINE HORIZONTAL ELLIPSIS                   
+utdot				-		-		unicode		0x022F0		# UP RIGHT DIAGONAL ELLIPSIS                    
+dtdot				-		-		unicode		0x022F1		# DOWN RIGHT DIAGONAL ELLIPSIS                  
+disin				-		-		unicode		0x022F2		# ELEMENT OF WITH LONG HORIZONTAL STROKE        
+isinsv				-		-		unicode		0x022F3		# ELEMENT OF WITH VERTICAL BAR AT END OF HORIZONTAL STROKE       
+isins				-		-		unicode		0x022F4		# SMALL ELEMENT OF WITH VERTICAL BAR AT END OF HORIZONTAL STROKE       
+isindot				-		-		unicode		0x022F5		# ELEMENT OF WITH DOT ABOVE                     
+notinvc				-		-		unicode		0x022F6		# ELEMENT OF WITH OVERBAR                       
+notinvb				-		-		unicode		0x022F7		# SMALL ELEMENT OF WITH OVERBAR                 
+isinE				-		-		unicode		0x022F9		# ELEMENT OF WITH TWO HORIZONTAL STROKES        
+nisd				-		-		unicode		0x022FA		# CONTAINS WITH LONG HORIZONTAL STROKE          
+xnis				-		-		unicode		0x022FB		# CONTAINS WITH VERTICAL BAR AT END OF HORIZONTAL STROKE       
+nis					-		-		unicode		0x022FC		# SMALL CONTAINS WITH VERTICAL BAR AT END OF HORIZONTAL STROKE       
+notnivc				-		-		unicode		0x022FD		# CONTAINS WITH OVERBAR                         
+notnivb				-		-		unicode		0x022FE		# SMALL CONTAINS WITH OVERBAR                   
+barwed				-		-		unicode		0x02305		# PROJECTIVE                              , barwedge      
+Barwed				-		-		unicode		0x02306		# PERSPECTIVE                             , doublebarwedge      
+lceil				-		-		unicode		0x02308		# LEFT CEILING                            , LeftCeiling      
+rceil				-		-		unicode		0x02309		# RIGHT CEILING                           , RightCeiling      
+lfloor				-		-		unicode		0x0230A		# LEFT FLOOR                              , LeftFloor      
+rfloor				-		-		unicode		0x0230B		# RIGHT FLOOR                             , RightFloor      
+drcrop				-		-		unicode		0x0230C		# BOTTOM RIGHT CROP                             
+dlcrop				-		-		unicode		0x0230D		# BOTTOM LEFT CROP                              
+urcrop				-		-		unicode		0x0230E		# TOP RIGHT CROP                                
+ulcrop				-		-		unicode		0x0230F		# TOP LEFT CROP                                 
+bnot				-		-		unicode		0x02310		# REVERSED NOT SIGN                             
+profline			-		-		unicode		0x02312		# ARC                                           
+profsurf			-		-		unicode		0x02313		# SEGMENT                                       
+telrec				-		-		unicode		0x02315		# TELEPHONE RECORDER                            
+target				-		-		unicode		0x02316		# POSITION INDICATOR                            
+ulcorn				-		-		unicode		0x0231C		# TOP LEFT CORNER                         , ulcorner      
+urcorn				-		-		unicode		0x0231D		# TOP RIGHT CORNER                        , urcorner      
+dlcorn				-		-		unicode		0x0231E		# BOTTOM LEFT CORNER                      , llcorner      
+drcorn				-		-		unicode		0x0231F		# BOTTOM RIGHT CORNER                     , lrcorner      
+frown				-		-		unicode		0x02322		# FROWN                                   , sfrown      
+smile				-		-		unicode		0x02323		# SMILE                                   , ssmile      
+lang				-		-		unicode		0x02329		# LEFT-POINTING ANGLE BRACKET             , LeftAngleBracket, langle      
+rang				-		-		unicode		0x0232A		# RIGHT-POINTING ANGLE BRACKET            , RightAngleBracket, rangle      
+cylcty				-		-		unicode		0x0232D		# CYLINDRICITY                                  
+profalar			-		-		unicode		0x0232E		# ALL AROUND-PROFILE                            
+topbot				-		-		unicode		0x02336		# APL FUNCTIONAL SYMBOL I-BEAM                  
+ovbar				-		-		unicode		0x0233D		# APL FUNCTIONAL SYMBOL CIRCLE STILE            
+solbar				-		-		unicode		0x0233F		# APL FUNCTIONAL SYMBOL SLASH BAR               
+angzarr				-		-		unicode		0x0237C		# RIGHT ANGLE WITH DOWNWARDS ZIGZAG ARROW       
+lmoust				-		-		unicode		0x023B0		# UPPER LEFT OR LOWER RIGHT CURLY BRACKET SECTION , lmoustache      
+rmoust				-		-		unicode		0x023B1		# UPPER RIGHT OR LOWER LEFT CURLY BRACKET SECTION , rmoustache      
+tbrk				-		-		unicode		0x023B4		# TOP SQUARE BRACKET                      , OverBracket      
+bbrk				-		-		unicode		0x023B5		# BOTTOM SQUARE BRACKET                   , UnderBracket      
+bbrktbrk			-		-		unicode		0x023B6		# BOTTOM SQUARE BRACKET OVER TOP SQUARE BRACKET       
+blank				-		-		unicode		0x02423		# OPEN BOX                                      
+oS					-		-		unicode		0x024C8		# CIRCLED LATIN CAPITAL LETTER S          , circledS      
+boxh				-		-		unicode		0x02500		# BOX DRAWINGS LIGHT HORIZONTAL           , HorizontalLine      
+boxv				-		-		unicode		0x02502		# BOX DRAWINGS LIGHT VERTICAL                   
+boxdr				-		-		unicode		0x0250C		# BOX DRAWINGS LIGHT DOWN AND RIGHT             
+boxdl				-		-		unicode		0x02510		# BOX DRAWINGS LIGHT DOWN AND LEFT              
+boxur				-		-		unicode		0x02514		# BOX DRAWINGS LIGHT UP AND RIGHT               
+boxul				-		-		unicode		0x02518		# BOX DRAWINGS LIGHT UP AND LEFT                
+boxvr				-		-		unicode		0x0251C		# BOX DRAWINGS LIGHT VERTICAL AND RIGHT         
+boxvl				-		-		unicode		0x02524		# BOX DRAWINGS LIGHT VERTICAL AND LEFT          
+boxhd				-		-		unicode		0x0252C		# BOX DRAWINGS LIGHT DOWN AND HORIZONTAL        
+boxhu				-		-		unicode		0x02534		# BOX DRAWINGS LIGHT UP AND HORIZONTAL          
+boxvh				-		-		unicode		0x0253C		# BOX DRAWINGS LIGHT VERTICAL AND HORIZONTAL       
+boxH				-		-		unicode		0x02550		# BOX DRAWINGS DOUBLE HORIZONTAL                
+boxV				-		-		unicode		0x02551		# BOX DRAWINGS DOUBLE VERTICAL                  
+boxdR				-		-		unicode		0x02552		# BOX DRAWINGS DOWN SINGLE AND RIGHT DOUBLE       
+boxDr				-		-		unicode		0x02553		# BOX DRAWINGS DOWN DOUBLE AND RIGHT SINGLE       
+boxDR				-		-		unicode		0x02554		# BOX DRAWINGS DOUBLE DOWN AND RIGHT            
+boxdL				-		-		unicode		0x02555		# BOX DRAWINGS DOWN SINGLE AND LEFT DOUBLE       
+boxDl				-		-		unicode		0x02556		# BOX DRAWINGS DOWN DOUBLE AND LEFT SINGLE       
+boxDL				-		-		unicode		0x02557		# BOX DRAWINGS DOUBLE DOWN AND LEFT             
+boxuR				-		-		unicode		0x02558		# BOX DRAWINGS UP SINGLE AND RIGHT DOUBLE       
+boxUr				-		-		unicode		0x02559		# BOX DRAWINGS UP DOUBLE AND RIGHT SINGLE       
+boxUR				-		-		unicode		0x0255A		# BOX DRAWINGS DOUBLE UP AND RIGHT              
+boxuL				-		-		unicode		0x0255B		# BOX DRAWINGS UP SINGLE AND LEFT DOUBLE        
+boxUl				-		-		unicode		0x0255C		# BOX DRAWINGS UP DOUBLE AND LEFT SINGLE        
+boxUL				-		-		unicode		0x0255D		# BOX DRAWINGS DOUBLE UP AND LEFT               
+boxvR				-		-		unicode		0x0255E		# BOX DRAWINGS VERTICAL SINGLE AND RIGHT DOUBLE       
+boxVr				-		-		unicode		0x0255F		# BOX DRAWINGS VERTICAL DOUBLE AND RIGHT SINGLE       
+boxVR				-		-		unicode		0x02560		# BOX DRAWINGS DOUBLE VERTICAL AND RIGHT        
+boxvL				-		-		unicode		0x02561		# BOX DRAWINGS VERTICAL SINGLE AND LEFT DOUBLE       
+boxVl				-		-		unicode		0x02562		# BOX DRAWINGS VERTICAL DOUBLE AND LEFT SINGLE       
+boxVL				-		-		unicode		0x02563		# BOX DRAWINGS DOUBLE VERTICAL AND LEFT         
+boxHd				-		-		unicode		0x02564		# BOX DRAWINGS DOWN SINGLE AND HORIZONTAL DOUBLE       
+boxhD				-		-		unicode		0x02565		# BOX DRAWINGS DOWN DOUBLE AND HORIZONTAL SINGLE       
+boxHD				-		-		unicode		0x02566		# BOX DRAWINGS DOUBLE DOWN AND HORIZONTAL       
+boxHu				-		-		unicode		0x02567		# BOX DRAWINGS UP SINGLE AND HORIZONTAL DOUBLE       
+boxhU				-		-		unicode		0x02568		# BOX DRAWINGS UP DOUBLE AND HORIZONTAL SINGLE       
+boxHU				-		-		unicode		0x02569		# BOX DRAWINGS DOUBLE UP AND HORIZONTAL         
+boxvH				-		-		unicode		0x0256A		# BOX DRAWINGS VERTICAL SINGLE AND HORIZONTAL DOUBLE       
+boxVh				-		-		unicode		0x0256B		# BOX DRAWINGS VERTICAL DOUBLE AND HORIZONTAL SINGLE       
+boxVH				-		-		unicode		0x0256C		# BOX DRAWINGS DOUBLE VERTICAL AND HORIZONTAL       
+uhblk				-		-		unicode		0x02580		# UPPER HALF BLOCK                              
+lhblk				-		-		unicode		0x02584		# LOWER HALF BLOCK                              
+block				-		-		unicode		0x02588		# FULL BLOCK                                    
+blk14				-		-		unicode		0x02591		# LIGHT SHADE                                   
+blk12				-		-		unicode		0x02592		# MEDIUM SHADE                                  
+blk34				-		-		unicode		0x02593		# DARK SHADE                                    
+squ					-		-		unicode		0x025A1		# WHITE SQUARE                            , square, Square      
+squf				-		-		unicode		0x025AA		# BLACK SMALL SQUARE                      , squarf, blacksquare, FilledVerySmallSquare      
+EmptyVerySmallSquare		-		-		unicode		0x025AB		# WHITE SMALL SQUARE                            
+rect				-		-		unicode		0x025AD		# WHITE RECTANGLE                               
+marker				-		-		unicode		0x025AE		# BLACK VERTICAL RECTANGLE                      
+fltns				-		-		unicode		0x025B1		# WHITE PARALLELOGRAM                           
+xutri				-		-		unicode		0x025B3		# WHITE UP-POINTING TRIANGLE              , bigtriangleup      
+utrif				-		-		unicode		0x025B4		# BLACK UP-POINTING SMALL TRIANGLE        , blacktriangle      
+utri				-		-		unicode		0x025B5		# WHITE UP-POINTING SMALL TRIANGLE        , triangle      
+rtrif				-		-		unicode		0x025B8		# BLACK RIGHT-POINTING SMALL TRIANGLE     , blacktriangleright      
+rtri				-		-		unicode		0x025B9		# WHITE RIGHT-POINTING SMALL TRIANGLE     , triangleright      
+xdtri				-		-		unicode		0x025BD		# WHITE DOWN-POINTING TRIANGLE            , bigtriangledown      
+dtrif				-		-		unicode		0x025BE		# BLACK DOWN-POINTING SMALL TRIANGLE      , blacktriangledown      
+dtri				-		-		unicode		0x025BF		# WHITE DOWN-POINTING SMALL TRIANGLE      , triangledown      
+ltrif				-		-		unicode		0x025C2		# BLACK LEFT-POINTING SMALL TRIANGLE      , blacktriangleleft      
+ltri				-		-		unicode		0x025C3		# WHITE LEFT-POINTING SMALL TRIANGLE      , triangleleft      
+loz					-		-		unicode		0x025CA		# LOZENGE                                 , lozenge      
+cir					-		-		unicode		0x025CB		# WHITE CIRCLE                                  
+tridot				-		-		unicode		0x025EC		# WHITE UP-POINTING TRIANGLE WITH DOT           
+xcirc				-		-		unicode		0x025EF		# LARGE CIRCLE                            , bigcirc      
+ultri				-		-		unicode		0x025F8		# UPPER LEFT TRIANGLE                           
+urtri				-		-		unicode		0x025F9		# UPPER RIGHT TRIANGLE                          
+lltri				-		-		unicode		0x025FA		# LOWER LEFT TRIANGLE                           
+EmptySmallSquare	-		-		unicode		0x025FB		# WHITE MEDIUM SQUARE                           
+FilledSmallSquare	-		-		unicode		0x025FC		# BLACK MEDIUM SQUARE                           
+starf				-		-		unicode		0x02605		# BLACK STAR                              , bigstar      
+star				-		-		unicode		0x02606		# WHITE STAR                                    
+phone				-		-		unicode		0x0260E		# BLACK TELEPHONE                               
+female				-		-		unicode		0x02640		# FEMALE SIGN                                   
+male				-		-		unicode		0x02642		# MALE SIGN                                     
+spades				-		-		unicode		0x02660		# BLACK SPADE SUIT                        , spadesuit      
+clubs				-		-		unicode		0x02663		# BLACK CLUB SUIT                         , clubsuit      
+hearts				-		-		unicode		0x02665		# BLACK HEART SUIT                        , heartsuit      
+diams				-		-		unicode		0x02666		# BLACK DIAMOND SUIT                      , diamondsuit      
+sung				-		-		unicode		0x0266A		# EIGHTH NOTE                                   
+flat				-		-		unicode		0x0266D		# MUSIC FLAT SIGN                               
+natur				-		-		unicode		0x0266E		# MUSIC NATURAL SIGN                      , natural      
+sharp				-		-		unicode		0x0266F		# MUSIC SHARP SIGN                              
+check				-		-		unicode		0x02713		# CHECK MARK                              , checkmark      
+cross				-		-		unicode		0x02717		# BALLOT X                                      
+malt				-		-		unicode		0x02720		# MALTESE CROSS                           , maltese      
+sext				-		-		unicode		0x02736		# SIX POINTED BLACK STAR                        
+VerticalSeparator	-		-		unicode		0x02758		# LIGHT VERTICAL BAR                            
+xlarr				-		-		unicode		0x027F5		# LONG LEFTWARDS ARROW                    , longleftarrow, LongLeftArrow      
+xrarr				-		-		unicode		0x027F6		# LONG RIGHTWARDS ARROW                   , longrightarrow, LongRightArrow      
+xharr				-		-		unicode		0x027F7		# LONG LEFT RIGHT ARROW                   , longleftrightarrow, LongLeftRightArrow      
+xlArr				-		-		unicode		0x027F8		# LONG LEFTWARDS DOUBLE ARROW             , Longleftarrow, DoubleLongLeftArrow      
+xrArr				-		-		unicode		0x027F9		# LONG RIGHTWARDS DOUBLE ARROW            , Longrightarrow, DoubleLongRightArrow      
+xhArr				-		-		unicode		0x027FA		# LONG LEFT RIGHT DOUBLE ARROW            , Longleftrightarrow, DoubleLongLeftRightArrow      
+xmap				-		-		unicode		0x027FC		# LONG RIGHTWARDS ARROW FROM BAR          , longmapsto      
+dzigrarr			-		-		unicode		0x027FF		# LONG RIGHTWARDS SQUIGGLE ARROW                
+nvlArr				-		-		unicode		0x02902		# LEFTWARDS DOUBLE ARROW WITH VERTICAL STROKE       
+nvrArr				-		-		unicode		0x02903		# RIGHTWARDS DOUBLE ARROW WITH VERTICAL STROKE       
+nvHarr				-		-		unicode		0x02904		# LEFT RIGHT DOUBLE ARROW WITH VERTICAL STROKE       
+Map					-		-		unicode		0x02905		# RIGHTWARDS TWO-HEADED ARROW FROM BAR          
+lbarr				-		-		unicode		0x0290C		# LEFTWARDS DOUBLE DASH ARROW                   
+rbarr				-		-		unicode		0x0290D		# RIGHTWARDS DOUBLE DASH ARROW            , bkarow      
+lBarr				-		-		unicode		0x0290E		# LEFTWARDS TRIPLE DASH ARROW                   
+rBarr				-		-		unicode		0x0290F		# RIGHTWARDS TRIPLE DASH ARROW            , dbkarow      
+RBarr				-		-		unicode		0x02910		# RIGHTWARDS TWO-HEADED TRIPLE DASH ARROW , drbkarow      
+DDotrahd			-		-		unicode		0x02911		# RIGHTWARDS ARROW WITH DOTTED STEM             
+UpArrowBar			-		-		unicode		0x02912		# UPWARDS ARROW TO BAR                          
+DownArrowBar		-		-		unicode		0x02913		# DOWNWARDS ARROW TO BAR                        
+Rarrtl				-		-		unicode		0x02916		# RIGHTWARDS TWO-HEADED ARROW WITH TAIL         
+latail				-		-		unicode		0x02919		# LEFTWARDS ARROW-TAIL                          
+ratail				-		-		unicode		0x0291A		# RIGHTWARDS ARROW-TAIL                         
+lAtail				-		-		unicode		0x0291B		# LEFTWARDS DOUBLE ARROW-TAIL                   
+rAtail				-		-		unicode		0x0291C		# RIGHTWARDS DOUBLE ARROW-TAIL                  
+larrfs				-		-		unicode		0x0291D		# LEFTWARDS ARROW TO BLACK DIAMOND              
+rarrfs				-		-		unicode		0x0291E		# RIGHTWARDS ARROW TO BLACK DIAMOND             
+larrbfs				-		-		unicode		0x0291F		# LEFTWARDS ARROW FROM BAR TO BLACK DIAMOND       
+rarrbfs				-		-		unicode		0x02920		# RIGHTWARDS ARROW FROM BAR TO BLACK DIAMOND       
+nwarhk				-		-		unicode		0x02923		# NORTH WEST ARROW WITH HOOK                    
+nearhk				-		-		unicode		0x02924		# NORTH EAST ARROW WITH HOOK                    
+searhk				-		-		unicode		0x02925		# SOUTH EAST ARROW WITH HOOK              , hksearow      
+swarhk				-		-		unicode		0x02926		# SOUTH WEST ARROW WITH HOOK              , hkswarow      
+nwnear				-		-		unicode		0x02927		# NORTH WEST ARROW AND NORTH EAST ARROW         
+nesear				-		-		unicode		0x02928		# NORTH EAST ARROW AND SOUTH EAST ARROW   , toea      
+seswar				-		-		unicode		0x02929		# SOUTH EAST ARROW AND SOUTH WEST ARROW   , tosa      
+swnwar				-		-		unicode		0x0292A		# SOUTH WEST ARROW AND NORTH WEST ARROW         
+rarrc				-		-		unicode		0x02933		# WAVE ARROW POINTING DIRECTLY RIGHT            
+cudarrr				-		-		unicode		0x02935		# ARROW POINTING RIGHTWARDS THEN CURVING DOWNWARDS       
+ldca				-		-		unicode		0x02936		# ARROW POINTING DOWNWARDS THEN CURVING LEFTWARDS       
+rdca				-		-		unicode		0x02937		# ARROW POINTING DOWNWARDS THEN CURVING RIGHTWARDS       
+cudarrl				-		-		unicode		0x02938		# RIGHT-SIDE ARC CLOCKWISE ARROW                
+larrpl				-		-		unicode		0x02939		# LEFT-SIDE ARC ANTICLOCKWISE ARROW             
+curarrm				-		-		unicode		0x0293C		# TOP ARC CLOCKWISE ARROW WITH MINUS            
+cularrp				-		-		unicode		0x0293D		# TOP ARC ANTICLOCKWISE ARROW WITH PLUS         
+rarrpl				-		-		unicode		0x02945		# RIGHTWARDS ARROW WITH PLUS BELOW              
+harrcir				-		-		unicode		0x02948		# LEFT RIGHT ARROW THROUGH SMALL CIRCLE         
+Uarrocir			-		-		unicode		0x02949		# UPWARDS TWO-HEADED ARROW FROM SMALL CIRCLE       
+lurdshar			-		-		unicode		0x0294A		# LEFT BARB UP RIGHT BARB DOWN HARPOON          
+ldrushar			-		-		unicode		0x0294B		# LEFT BARB DOWN RIGHT BARB UP HARPOON          
+LeftRightVector		-		-		unicode		0x0294E		# LEFT BARB UP RIGHT BARB UP HARPOON            
+RightUpDownVector	-		-		unicode		0x0294F		# UP BARB RIGHT DOWN BARB RIGHT HARPOON         
+DownLeftRightVector	-		-		unicode		0x02950		# LEFT BARB DOWN RIGHT BARB DOWN HARPOON        
+LeftUpDownVector	-		-		unicode		0x02951		# UP BARB LEFT DOWN BARB LEFT HARPOON           
+LeftVectorBar		-		-		unicode		0x02952		# LEFTWARDS HARPOON WITH BARB UP TO BAR         
+RightVectorBar		-		-		unicode		0x02953		# RIGHTWARDS HARPOON WITH BARB UP TO BAR        
+RightUpVectorBar	-		-		unicode		0x02954		# UPWARDS HARPOON WITH BARB RIGHT TO BAR        
+RightDownVectorBar	-		-		unicode		0x02955		# DOWNWARDS HARPOON WITH BARB RIGHT TO BAR       
+DownLeftVectorBar	-		-		unicode		0x02956		# LEFTWARDS HARPOON WITH BARB DOWN TO BAR       
+DownRightVectorBar	-		-		unicode		0x02957		# RIGHTWARDS HARPOON WITH BARB DOWN TO BAR       
+LeftUpVectorBar		-		-		unicode		0x02958		# UPWARDS HARPOON WITH BARB LEFT TO BAR         
+LeftDownVectorBar	-		-		unicode		0x02959		# DOWNWARDS HARPOON WITH BARB LEFT TO BAR       
+LeftTeeVector		-		-		unicode		0x0295A		# LEFTWARDS HARPOON WITH BARB UP FROM BAR       
+RightTeeVector		-		-		unicode		0x0295B		# RIGHTWARDS HARPOON WITH BARB UP FROM BAR       
+RightUpTeeVector	-		-		unicode		0x0295C		# UPWARDS HARPOON WITH BARB RIGHT FROM BAR       
+RightDownTeeVector	-		-		unicode		0x0295D		# DOWNWARDS HARPOON WITH BARB RIGHT FROM BAR       
+DownLeftTeeVector	-		-		unicode		0x0295E		# LEFTWARDS HARPOON WITH BARB DOWN FROM BAR       
+DownRightTeeVector	-		-		unicode		0x0295F		# RIGHTWARDS HARPOON WITH BARB DOWN FROM BAR       
+LeftUpTeeVector		-		-		unicode		0x02960		# UPWARDS HARPOON WITH BARB LEFT FROM BAR       
+LeftDownTeeVector	-		-		unicode		0x02961		# DOWNWARDS HARPOON WITH BARB LEFT FROM BAR       
+lHar				-		-		unicode		0x02962		# LEFTWARDS HARPOON WITH BARB UP ABOVE LEFTWARDS HARPOON WITH BARB DOWN       
+uHar				-		-		unicode		0x02963		# UPWARDS HARPOON WITH BARB LEFT BESIDE UPWARDS HARPOON WITH BARB RIGHT       
+rHar				-		-		unicode		0x02964		# RIGHTWARDS HARPOON WITH BARB UP ABOVE RIGHTWARDS HARPOON WITH BARB DOWN       
+dHar				-		-		unicode		0x02965		# DOWNWARDS HARPOON WITH BARB LEFT BESIDE DOWNWARDS HARPOON WITH BARB RIGHT       
+luruhar				-		-		unicode		0x02966		# LEFTWARDS HARPOON WITH BARB UP ABOVE RIGHTWARDS HARPOON WITH BARB UP       
+ldrdhar				-		-		unicode		0x02967		# LEFTWARDS HARPOON WITH BARB DOWN ABOVE RIGHTWARDS HARPOON WITH BARB DOWN       
+ruluhar				-		-		unicode		0x02968		# RIGHTWARDS HARPOON WITH BARB UP ABOVE LEFTWARDS HARPOON WITH BARB UP       
+rdldhar				-		-		unicode		0x02969		# RIGHTWARDS HARPOON WITH BARB DOWN ABOVE LEFTWARDS HARPOON WITH BARB DOWN       
+lharul				-		-		unicode		0x0296A		# LEFTWARDS HARPOON WITH BARB UP ABOVE LONG DASH       
+llhard				-		-		unicode		0x0296B		# LEFTWARDS HARPOON WITH BARB DOWN BELOW LONG DASH       
+rharul				-		-		unicode		0x0296C		# RIGHTWARDS HARPOON WITH BARB UP ABOVE LONG DASH       
+lrhard				-		-		unicode		0x0296D		# RIGHTWARDS HARPOON WITH BARB DOWN BELOW LONG DASH       
+udhar				-		-		unicode		0x0296E		# UPWARDS HARPOON WITH BARB LEFT BESIDE DOWNWARDS HARPOON WITH BARB RIGHT , UpEquilibrium      
+duhar				-		-		unicode		0x0296F		# DOWNWARDS HARPOON WITH BARB LEFT BESIDE UPWARDS HARPOON WITH BARB RIGHT , ReverseUpEquilibrium      
+RoundImplies		-		-		unicode		0x02970		# RIGHT DOUBLE ARROW WITH ROUNDED HEAD          
+erarr				-		-		unicode		0x02971		# EQUALS SIGN ABOVE RIGHTWARDS ARROW            
+simrarr				-		-		unicode		0x02972		# TILDE OPERATOR ABOVE RIGHTWARDS ARROW         
+larrsim				-		-		unicode		0x02973		# LEFTWARDS ARROW ABOVE TILDE OPERATOR          
+rarrsim				-		-		unicode		0x02974		# RIGHTWARDS ARROW ABOVE TILDE OPERATOR         
+rarrap				-		-		unicode		0x02975		# RIGHTWARDS ARROW ABOVE ALMOST EQUAL TO        
+ltlarr				-		-		unicode		0x02976		# LESS-THAN ABOVE LEFTWARDS ARROW               
+gtrarr				-		-		unicode		0x02978		# GREATER-THAN ABOVE RIGHTWARDS ARROW           
+subrarr				-		-		unicode		0x02979		# SUBSET ABOVE RIGHTWARDS ARROW                 
+suplarr				-		-		unicode		0x0297B		# SUPERSET ABOVE LEFTWARDS ARROW                
+lfisht				-		-		unicode		0x0297C		# LEFT FISH TAIL                                
+rfisht				-		-		unicode		0x0297D		# RIGHT FISH TAIL                               
+ufisht				-		-		unicode		0x0297E		# UP FISH TAIL                                  
+dfisht				-		-		unicode		0x0297F		# DOWN FISH TAIL                                
+lopar				-		-		unicode		0x02985		# LEFT WHITE PARENTHESIS                        
+ropar				-		-		unicode		0x02986		# RIGHT WHITE PARENTHESIS                       
+lbrke				-		-		unicode		0x0298B		# LEFT SQUARE BRACKET WITH UNDERBAR             
+rbrke				-		-		unicode		0x0298C		# RIGHT SQUARE BRACKET WITH UNDERBAR            
+lbrkslu				-		-		unicode		0x0298D		# LEFT SQUARE BRACKET WITH TICK IN TOP CORNER       
+rbrksld				-		-		unicode		0x0298E		# RIGHT SQUARE BRACKET WITH TICK IN BOTTOM CORNER       
+lbrksld				-		-		unicode		0x0298F		# LEFT SQUARE BRACKET WITH TICK IN BOTTOM CORNER       
+rbrkslu				-		-		unicode		0x02990		# RIGHT SQUARE BRACKET WITH TICK IN TOP CORNER       
+langd				-		-		unicode		0x02991		# LEFT ANGLE BRACKET WITH DOT                   
+rangd				-		-		unicode		0x02992		# RIGHT ANGLE BRACKET WITH DOT                  
+lparlt				-		-		unicode		0x02993		# LEFT ARC LESS-THAN BRACKET                    
+rpargt				-		-		unicode		0x02994		# RIGHT ARC GREATER-THAN BRACKET                
+gtlPar				-		-		unicode		0x02995		# DOUBLE LEFT ARC GREATER-THAN BRACKET          
+ltrPar				-		-		unicode		0x02996		# DOUBLE RIGHT ARC LESS-THAN BRACKET            
+vzigzag				-		-		unicode		0x0299A		# VERTICAL ZIGZAG LINE                          
+vangrt				-		-		unicode		0x0299C		# RIGHT ANGLE VARIANT WITH SQUARE               
+angrtvbd			-		-		unicode		0x0299D		# MEASURED RIGHT ANGLE WITH DOT                 
+ange				-		-		unicode		0x029A4		# ANGLE WITH UNDERBAR                           
+range				-		-		unicode		0x029A5		# REVERSED ANGLE WITH UNDERBAR                  
+dwangle				-		-		unicode		0x029A6		# OBLIQUE ANGLE OPENING UP                      
+uwangle				-		-		unicode		0x029A7		# OBLIQUE ANGLE OPENING DOWN                    
+angmsdaa			-		-		unicode		0x029A8		# MEASURED ANGLE WITH OPEN ARM ENDING IN ARROW POINTING UP AND RIGHT       
+angmsdab			-		-		unicode		0x029A9		# MEASURED ANGLE WITH OPEN ARM ENDING IN ARROW POINTING UP AND LEFT       
+angmsdac			-		-		unicode		0x029AA		# MEASURED ANGLE WITH OPEN ARM ENDING IN ARROW POINTING DOWN AND RIGHT       
+angmsdad			-		-		unicode		0x029AB		# MEASURED ANGLE WITH OPEN ARM ENDING IN ARROW POINTING DOWN AND LEFT       
+angmsdae			-		-		unicode		0x029AC		# MEASURED ANGLE WITH OPEN ARM ENDING IN ARROW POINTING RIGHT AND UP       
+angmsdaf			-		-		unicode		0x029AD		# MEASURED ANGLE WITH OPEN ARM ENDING IN ARROW POINTING LEFT AND UP       
+angmsdag			-		-		unicode		0x029AE		# MEASURED ANGLE WITH OPEN ARM ENDING IN ARROW POINTING RIGHT AND DOWN       
+angmsdah			-		-		unicode		0x029AF		# MEASURED ANGLE WITH OPEN ARM ENDING IN ARROW POINTING LEFT AND DOWN       
+bemptyv				-		-		unicode		0x029B0		# REVERSED EMPTY SET                            
+demptyv				-		-		unicode		0x029B1		# EMPTY SET WITH OVERBAR                        
+cemptyv				-		-		unicode		0x029B2		# EMPTY SET WITH SMALL CIRCLE ABOVE             
+raemptyv			-		-		unicode		0x029B3		# EMPTY SET WITH RIGHT ARROW ABOVE              
+laemptyv			-		-		unicode		0x029B4		# EMPTY SET WITH LEFT ARROW ABOVE               
+ohbar				-		-		unicode		0x029B5		# CIRCLE WITH HORIZONTAL BAR                    
+omid				-		-		unicode		0x029B6		# CIRCLED VERTICAL BAR                          
+opar				-		-		unicode		0x029B7		# CIRCLED PARALLEL                              
+operp				-		-		unicode		0x029B9		# CIRCLED PERPENDICULAR                         
+olcross				-		-		unicode		0x029BB		# CIRCLE WITH SUPERIMPOSED X                    
+odsold				-		-		unicode		0x029BC		# CIRCLED ANTICLOCKWISE-ROTATED DIVISION SIGN       
+olcir				-		-		unicode		0x029BE		# CIRCLED WHITE BULLET                          
+ofcir				-		-		unicode		0x029BF		# CIRCLED BULLET                                
+olt					-		-		unicode		0x029C0		# CIRCLED LESS-THAN                             
+ogt					-		-		unicode		0x029C1		# CIRCLED GREATER-THAN                          
+cirscir				-		-		unicode		0x029C2		# CIRCLE WITH SMALL CIRCLE TO THE RIGHT         
+cirE				-		-		unicode		0x029C3		# CIRCLE WITH TWO HORIZONTAL STROKES TO THE RIGHT       
+solb				-		-		unicode		0x029C4		# SQUARED RISING DIAGONAL SLASH                 
+bsolb				-		-		unicode		0x029C5		# SQUARED FALLING DIAGONAL SLASH                
+boxbox				-		-		unicode		0x029C9		# TWO JOINED SQUARES                            
+trisb				-		-		unicode		0x029CD		# TRIANGLE WITH SERIFS AT BOTTOM                
+rtriltri			-		-		unicode		0x029CE		# RIGHT TRIANGLE ABOVE LEFT TRIANGLE            
+LeftTriangleBar		-		-		unicode		0x029CF		# LEFT TRIANGLE BESIDE VERTICAL BAR             
+RightTriangleBar	-		-		unicode		0x029D0		# VERTICAL BAR BESIDE RIGHT TRIANGLE            
+race				-		-		unicode		0x029DA		# LEFT DOUBLE WIGGLY FENCE                      
+iinfin				-		-		unicode		0x029DC		# INCOMPLETE INFINITY                           
+infintie			-		-		unicode		0x029DD		# TIE OVER INFINITY                             
+nvinfin				-		-		unicode		0x029DE		# INFINITY NEGATED WITH VERTICAL BAR            
+eparsl				-		-		unicode		0x029E3		# EQUALS SIGN AND SLANTED PARALLEL              
+smeparsl			-		-		unicode		0x029E4		# EQUALS SIGN AND SLANTED PARALLEL WITH TILDE ABOVE       
+eqvparsl			-		-		unicode		0x029E5		# IDENTICAL TO AND SLANTED PARALLEL             
+lozf				-		-		unicode		0x029EB		# BLACK LOZENGE                           , blacklozenge      
+RuleDelayed			-		-		unicode		0x029F4		# RULE-DELAYED                                  
+dsol				-		-		unicode		0x029F6		# SOLIDUS WITH OVERBAR                          
+xodot				-		-		unicode		0x02A00		# N-ARY CIRCLED DOT OPERATOR              , bigodot      
+xoplus				-		-		unicode		0x02A01		# N-ARY CIRCLED PLUS OPERATOR             , bigoplus      
+xotime				-		-		unicode		0x02A02		# N-ARY CIRCLED TIMES OPERATOR            , bigotimes      
+xuplus				-		-		unicode		0x02A04		# N-ARY UNION OPERATOR WITH PLUS          , biguplus      
+xsqcup				-		-		unicode		0x02A06		# N-ARY SQUARE UNION OPERATOR             , bigsqcup      
+qint				-		-		unicode		0x02A0C		# QUADRUPLE INTEGRAL OPERATOR             , iiiint      
+fpartint			-		-		unicode		0x02A0D		# FINITE PART INTEGRAL                          
+cirfnint			-		-		unicode		0x02A10		# CIRCULATION FUNCTION                          
+awint				-		-		unicode		0x02A11		# ANTICLOCKWISE INTEGRATION                     
+rppolint			-		-		unicode		0x02A12		# LINE INTEGRATION WITH RECTANGULAR PATH AROUND POLE       
+scpolint			-		-		unicode		0x02A13		# LINE INTEGRATION WITH SEMICIRCULAR PATH AROUND POLE       
+npolint				-		-		unicode		0x02A14		# LINE INTEGRATION NOT INCLUDING THE POLE       
+pointint			-		-		unicode		0x02A15		# INTEGRAL AROUND A POINT OPERATOR              
+quatint				-		-		unicode		0x02A16		# QUATERNION INTEGRAL OPERATOR                  
+intlarhk			-		-		unicode		0x02A17		# INTEGRAL WITH LEFTWARDS ARROW WITH HOOK       
+pluscir				-		-		unicode		0x02A22		# PLUS SIGN WITH SMALL CIRCLE ABOVE             
+plusacir			-		-		unicode		0x02A23		# PLUS SIGN WITH CIRCUMFLEX ACCENT ABOVE        
+simplus				-		-		unicode		0x02A24		# PLUS SIGN WITH TILDE ABOVE                    
+plusdu				-		-		unicode		0x02A25		# PLUS SIGN WITH DOT BELOW                      
+plussim				-		-		unicode		0x02A26		# PLUS SIGN WITH TILDE BELOW                    
+plustwo				-		-		unicode		0x02A27		# PLUS SIGN WITH SUBSCRIPT TWO                  
+mcomma				-		-		unicode		0x02A29		# MINUS SIGN WITH COMMA ABOVE                   
+minusdu				-		-		unicode		0x02A2A		# MINUS SIGN WITH DOT BELOW                     
+loplus				-		-		unicode		0x02A2D		# PLUS SIGN IN LEFT HALF CIRCLE                 
+roplus				-		-		unicode		0x02A2E		# PLUS SIGN IN RIGHT HALF CIRCLE                
+Cross				-		-		unicode		0x02A2F		# VECTOR OR CROSS PRODUCT                       
+timesd				-		-		unicode		0x02A30		# MULTIPLICATION SIGN WITH DOT ABOVE            
+timesbar			-		-		unicode		0x02A31		# MULTIPLICATION SIGN WITH UNDERBAR             
+smashp				-		-		unicode		0x02A33		# SMASH PRODUCT                                 
+lotimes				-		-		unicode		0x02A34		# MULTIPLICATION SIGN IN LEFT HALF CIRCLE       
+rotimes				-		-		unicode		0x02A35		# MULTIPLICATION SIGN IN RIGHT HALF CIRCLE       
+otimesas			-		-		unicode		0x02A36		# CIRCLED MULTIPLICATION SIGN WITH CIRCUMFLEX ACCENT       
+Otimes				-		-		unicode		0x02A37		# MULTIPLICATION SIGN IN DOUBLE CIRCLE          
+odiv				-		-		unicode		0x02A38		# CIRCLED DIVISION SIGN                         
+triplus				-		-		unicode		0x02A39		# PLUS SIGN IN TRIANGLE                         
+triminus			-		-		unicode		0x02A3A		# MINUS SIGN IN TRIANGLE                        
+tritime				-		-		unicode		0x02A3B		# MULTIPLICATION SIGN IN TRIANGLE               
+iprod				-		-		unicode		0x02A3C		# INTERIOR PRODUCT                        , intprod      
+amalg				-		-		unicode		0x02A3F		# AMALGAMATION OR COPRODUCT                     
+capdot				-		-		unicode		0x02A40		# INTERSECTION WITH DOT                         
+ncup				-		-		unicode		0x02A42		# UNION WITH OVERBAR                            
+ncap				-		-		unicode		0x02A43		# INTERSECTION WITH OVERBAR                     
+capand				-		-		unicode		0x02A44		# INTERSECTION WITH LOGICAL AND                 
+cupor				-		-		unicode		0x02A45		# UNION WITH LOGICAL OR                         
+cupcap				-		-		unicode		0x02A46		# UNION ABOVE INTERSECTION                      
+capcup				-		-		unicode		0x02A47		# INTERSECTION ABOVE UNION                      
+cupbrcap			-		-		unicode		0x02A48		# UNION ABOVE BAR ABOVE INTERSECTION            
+capbrcup			-		-		unicode		0x02A49		# INTERSECTION ABOVE BAR ABOVE UNION            
+cupcup				-		-		unicode		0x02A4A		# UNION BESIDE AND JOINED WITH UNION            
+capcap				-		-		unicode		0x02A4B		# INTERSECTION BESIDE AND JOINED WITH INTERSECTION       
+ccups				-		-		unicode		0x02A4C		# CLOSED UNION WITH SERIFS                      
+ccaps				-		-		unicode		0x02A4D		# CLOSED INTERSECTION WITH SERIFS               
+ccupssm				-		-		unicode		0x02A50		# CLOSED UNION WITH SERIFS AND SMASH PRODUCT       
+And					-		-		unicode		0x02A53		# DOUBLE LOGICAL AND                            
+Or					-		-		unicode		0x02A54		# DOUBLE LOGICAL OR                             
+andand				-		-		unicode		0x02A55		# TWO INTERSECTING LOGICAL AND                  
+oror				-		-		unicode		0x02A56		# TWO INTERSECTING LOGICAL OR                   
+orslope				-		-		unicode		0x02A57		# SLOPING LARGE OR                              
+andslope			-		-		unicode		0x02A58		# SLOPING LARGE AND                             
+andv				-		-		unicode		0x02A5A		# LOGICAL AND WITH MIDDLE STEM                  
+orv					-		-		unicode		0x02A5B		# LOGICAL OR WITH MIDDLE STEM                   
+andd				-		-		unicode		0x02A5C		# LOGICAL AND WITH HORIZONTAL DASH              
+ord					-		-		unicode		0x02A5D		# LOGICAL OR WITH HORIZONTAL DASH               
+wedbar				-		-		unicode		0x02A5F		# LOGICAL AND WITH UNDERBAR                     
+sdote				-		-		unicode		0x02A66		# EQUALS SIGN WITH DOT BELOW                    
+simdot				-		-		unicode		0x02A6A		# TILDE OPERATOR WITH DOT ABOVE                 
+congdot				-		-		unicode		0x02A6D		# CONGRUENT WITH DOT ABOVE                      
+easter				-		-		unicode		0x02A6E		# EQUALS WITH ASTERISK                          
+apacir				-		-		unicode		0x02A6F		# ALMOST EQUAL TO WITH CIRCUMFLEX ACCENT        
+apE					-		-		unicode		0x02A70		# APPROXIMATELY EQUAL OR EQUAL TO               
+eplus				-		-		unicode		0x02A71		# EQUALS SIGN ABOVE PLUS SIGN                   
+pluse				-		-		unicode		0x02A72		# PLUS SIGN ABOVE EQUALS SIGN                   
+Esim				-		-		unicode		0x02A73		# EQUALS SIGN ABOVE TILDE OPERATOR              
+Colone				-		-		unicode		0x02A74		# DOUBLE COLON EQUAL                            
+Equal				-		-		unicode		0x02A75		# TWO CONSECUTIVE EQUALS SIGNS                  
+eDDot				-		-		unicode		0x02A77		# EQUALS SIGN WITH TWO DOTS ABOVE AND TWO DOTS BELOW , ddotseq      
+equivDD				-		-		unicode		0x02A78		# EQUIVALENT WITH FOUR DOTS ABOVE               
+ltcir				-		-		unicode		0x02A79		# LESS-THAN WITH CIRCLE INSIDE                  
+gtcir				-		-		unicode		0x02A7A		# GREATER-THAN WITH CIRCLE INSIDE               
+ltquest				-		-		unicode		0x02A7B		# LESS-THAN WITH QUESTION MARK ABOVE            
+gtquest				-		-		unicode		0x02A7C		# GREATER-THAN WITH QUESTION MARK ABOVE         
+les					-		-		unicode		0x02A7D		# LESS-THAN OR SLANTED EQUAL TO           , LessSlantEqual, leqslant      
+ges					-		-		unicode		0x02A7E		# GREATER-THAN OR SLANTED EQUAL TO        , GreaterSlantEqual, geqslant      
+lesdot				-		-		unicode		0x02A7F		# LESS-THAN OR SLANTED EQUAL TO WITH DOT INSIDE       
+gesdot				-		-		unicode		0x02A80		# GREATER-THAN OR SLANTED EQUAL TO WITH DOT INSIDE       
+lesdoto				-		-		unicode		0x02A81		# LESS-THAN OR SLANTED EQUAL TO WITH DOT ABOVE       
+gesdoto				-		-		unicode		0x02A82		# GREATER-THAN OR SLANTED EQUAL TO WITH DOT ABOVE       
+lesdotor			-		-		unicode		0x02A83		# LESS-THAN OR SLANTED EQUAL TO WITH DOT ABOVE RIGHT       
+gesdotol			-		-		unicode		0x02A84		# GREATER-THAN OR SLANTED EQUAL TO WITH DOT ABOVE LEFT       
+lap					-		-		unicode		0x02A85		# LESS-THAN OR APPROXIMATE                , lessapprox      
+gap					-		-		unicode		0x02A86		# GREATER-THAN OR APPROXIMATE             , gtrapprox      
+lne					-		-		unicode		0x02A87		# LESS-THAN AND SINGLE-LINE NOT EQUAL TO  , lneq      
+gne					-		-		unicode		0x02A88		# GREATER-THAN AND SINGLE-LINE NOT EQUAL TO , gneq      
+lnap				-		-		unicode		0x02A89		# LESS-THAN AND NOT APPROXIMATE           , lnapprox      
+gnap				-		-		unicode		0x02A8A		# GREATER-THAN AND NOT APPROXIMATE        , gnapprox      
+lEg					-		-		unicode		0x02A8B		# LESS-THAN ABOVE DOUBLE-LINE EQUAL ABOVE GREATER-THAN , lesseqqgtr      
+gEl					-		-		unicode		0x02A8C		# GREATER-THAN ABOVE DOUBLE-LINE EQUAL ABOVE LESS-THAN , gtreqqless      
+lsime				-		-		unicode		0x02A8D		# LESS-THAN ABOVE SIMILAR OR EQUAL              
+gsime				-		-		unicode		0x02A8E		# GREATER-THAN ABOVE SIMILAR OR EQUAL           
+lsimg				-		-		unicode		0x02A8F		# LESS-THAN ABOVE SIMILAR ABOVE GREATER-THAN       
+gsiml				-		-		unicode		0x02A90		# GREATER-THAN ABOVE SIMILAR ABOVE LESS-THAN       
+lgE					-		-		unicode		0x02A91		# LESS-THAN ABOVE GREATER-THAN ABOVE DOUBLE-LINE EQUAL       
+glE					-		-		unicode		0x02A92		# GREATER-THAN ABOVE LESS-THAN ABOVE DOUBLE-LINE EQUAL       
+lesges				-		-		unicode		0x02A93		# LESS-THAN ABOVE SLANTED EQUAL ABOVE GREATER-THAN ABOVE SLANTED EQUAL       
+gesles				-		-		unicode		0x02A94		# GREATER-THAN ABOVE SLANTED EQUAL ABOVE LESS-THAN ABOVE SLANTED EQUAL       
+els					-		-		unicode		0x02A95		# SLANTED EQUAL TO OR LESS-THAN           , eqslantless      
+egs					-		-		unicode		0x02A96		# SLANTED EQUAL TO OR GREATER-THAN        , eqslantgtr      
+elsdot				-		-		unicode		0x02A97		# SLANTED EQUAL TO OR LESS-THAN WITH DOT INSIDE       
+egsdot				-		-		unicode		0x02A98		# SLANTED EQUAL TO OR GREATER-THAN WITH DOT INSIDE       
+el					-		-		unicode		0x02A99		# DOUBLE-LINE EQUAL TO OR LESS-THAN             
+eg					-		-		unicode		0x02A9A		# DOUBLE-LINE EQUAL TO OR GREATER-THAN          
+siml				-		-		unicode		0x02A9D		# SIMILAR OR LESS-THAN                          
+simg				-		-		unicode		0x02A9E		# SIMILAR OR GREATER-THAN                       
+simlE				-		-		unicode		0x02A9F		# SIMILAR ABOVE LESS-THAN ABOVE EQUALS SIGN       
+simgE				-		-		unicode		0x02AA0		# SIMILAR ABOVE GREATER-THAN ABOVE EQUALS SIGN       
+LessLess			-		-		unicode		0x02AA1		# DOUBLE NESTED LESS-THAN                       
+GreaterGreater		-		-		unicode		0x02AA2		# DOUBLE NESTED GREATER-THAN                    
+glj					-		-		unicode		0x02AA4		# GREATER-THAN OVERLAPPING LESS-THAN            
+gla					-		-		unicode		0x02AA5		# GREATER-THAN BESIDE LESS-THAN                 
+ltcc				-		-		unicode		0x02AA6		# LESS-THAN CLOSED BY CURVE                     
+gtcc				-		-		unicode		0x02AA7		# GREATER-THAN CLOSED BY CURVE                  
+lescc				-		-		unicode		0x02AA8		# LESS-THAN CLOSED BY CURVE ABOVE SLANTED EQUAL       
+gescc				-		-		unicode		0x02AA9		# GREATER-THAN CLOSED BY CURVE ABOVE SLANTED EQUAL       
+smt					-		-		unicode		0x02AAA		# SMALLER THAN                                  
+lat					-		-		unicode		0x02AAB		# LARGER THAN                                   
+smte				-		-		unicode		0x02AAC		# SMALLER THAN OR EQUAL TO                      
+late				-		-		unicode		0x02AAD		# LARGER THAN OR EQUAL TO                       
+bumpE				-		-		unicode		0x02AAE		# EQUALS SIGN WITH BUMPY ABOVE                  
+pre					-		-		unicode		0x02AAF		# PRECEDES ABOVE SINGLE-LINE EQUALS SIGN  , preceq, PrecedesEqual      
+sce					-		-		unicode		0x02AB0		# SUCCEEDS ABOVE SINGLE-LINE EQUALS SIGN  , succeq, SucceedsEqual      
+prE					-		-		unicode		0x02AB3		# PRECEDES ABOVE EQUALS SIGN                    
+scE					-		-		unicode		0x02AB4		# SUCCEEDS ABOVE EQUALS SIGN                    
+prnE				-		-		unicode		0x02AB5		# PRECEDES ABOVE NOT EQUAL TO             , precneqq      
+scnE				-		-		unicode		0x02AB6		# SUCCEEDS ABOVE NOT EQUAL TO             , succneqq      
+prap				-		-		unicode		0x02AB7		# PRECEDES ABOVE ALMOST EQUAL TO          , precapprox      
+scap				-		-		unicode		0x02AB8		# SUCCEEDS ABOVE ALMOST EQUAL TO          , succapprox      
+prnap				-		-		unicode		0x02AB9		# PRECEDES ABOVE NOT ALMOST EQUAL TO      , precnapprox      
+scnap				-		-		unicode		0x02ABA		# SUCCEEDS ABOVE NOT ALMOST EQUAL TO      , succnapprox      
+Pr					-		-		unicode		0x02ABB		# DOUBLE PRECEDES                               
+Sc					-		-		unicode		0x02ABC		# DOUBLE SUCCEEDS                               
+subdot				-		-		unicode		0x02ABD		# SUBSET WITH DOT                               
+supdot				-		-		unicode		0x02ABE		# SUPERSET WITH DOT                             
+subplus				-		-		unicode		0x02ABF		# SUBSET WITH PLUS SIGN BELOW                   
+supplus				-		-		unicode		0x02AC0		# SUPERSET WITH PLUS SIGN BELOW                 
+submult				-		-		unicode		0x02AC1		# SUBSET WITH MULTIPLICATION SIGN BELOW         
+supmult				-		-		unicode		0x02AC2		# SUPERSET WITH MULTIPLICATION SIGN BELOW       
+subedot				-		-		unicode		0x02AC3		# SUBSET OF OR EQUAL TO WITH DOT ABOVE          
+supedot				-		-		unicode		0x02AC4		# SUPERSET OF OR EQUAL TO WITH DOT ABOVE        
+subE				-		-		unicode		0x02AC5		# SUBSET OF ABOVE EQUALS SIGN             , subseteqq      
+supE				-		-		unicode		0x02AC6		# SUPERSET OF ABOVE EQUALS SIGN           , supseteqq      
+subsim				-		-		unicode		0x02AC7		# SUBSET OF ABOVE TILDE OPERATOR                
+supsim				-		-		unicode		0x02AC8		# SUPERSET OF ABOVE TILDE OPERATOR              
+subnE				-		-		unicode		0x02ACB		# SUBSET OF ABOVE NOT EQUAL TO            , subsetneqq      
+supnE				-		-		unicode		0x02ACC		# SUPERSET OF ABOVE NOT EQUAL TO          , supsetneqq      
+csub				-		-		unicode		0x02ACF		# CLOSED SUBSET                                 
+csup				-		-		unicode		0x02AD0		# CLOSED SUPERSET                               
+csube				-		-		unicode		0x02AD1		# CLOSED SUBSET OR EQUAL TO                     
+csupe				-		-		unicode		0x02AD2		# CLOSED SUPERSET OR EQUAL TO                   
+subsup				-		-		unicode		0x02AD3		# SUBSET ABOVE SUPERSET                         
+supsub				-		-		unicode		0x02AD4		# SUPERSET ABOVE SUBSET                         
+subsub				-		-		unicode		0x02AD5		# SUBSET ABOVE SUBSET                           
+supsup				-		-		unicode		0x02AD6		# SUPERSET ABOVE SUPERSET                       
+suphsub				-		-		unicode		0x02AD7		# SUPERSET BESIDE SUBSET                        
+supdsub				-		-		unicode		0x02AD8		# SUPERSET BESIDE AND JOINED BY DASH WITH SUBSET       
+forkv				-		-		unicode		0x02AD9		# ELEMENT OF OPENING DOWNWARDS                  
+topfork				-		-		unicode		0x02ADA		# PITCHFORK WITH TEE TOP                        
+mlcp				-		-		unicode		0x02ADB		# TRANSVERSAL INTERSECTION                      
+Dashv				-		-		unicode		0x02AE4		# VERTICAL BAR DOUBLE LEFT TURNSTILE      , DoubleLeftTee      
+Vdashl				-		-		unicode		0x02AE6		# LONG DASH FROM LEFT MEMBER OF DOUBLE VERTICAL       
+Barv				-		-		unicode		0x02AE7		# SHORT DOWN TACK WITH OVERBAR                  
+vBar				-		-		unicode		0x02AE8		# SHORT UP TACK WITH UNDERBAR                   
+vBarv				-		-		unicode		0x02AE9		# SHORT UP TACK ABOVE SHORT DOWN TACK           
+Vbar				-		-		unicode		0x02AEB		# DOUBLE UP TACK                                
+Not					-		-		unicode		0x02AEC		# DOUBLE STROKE NOT SIGN                        
+bNot				-		-		unicode		0x02AED		# REVERSED DOUBLE STROKE NOT SIGN               
+rnmid				-		-		unicode		0x02AEE		# DOES NOT DIVIDE WITH REVERSED NEGATION SLASH       
+cirmid				-		-		unicode		0x02AEF		# VERTICAL LINE WITH CIRCLE ABOVE               
+midcir				-		-		unicode		0x02AF0		# VERTICAL LINE WITH CIRCLE BELOW               
+topcir				-		-		unicode		0x02AF1		# DOWN TACK WITH CIRCLE BELOW                   
+nhpar				-		-		unicode		0x02AF2		# PARALLEL WITH HORIZONTAL STROKE               
+parsim				-		-		unicode		0x02AF3		# PARALLEL WITH TILDE OPERATOR                  
+parsl				-		-		unicode		0x02AFD		# DOUBLE SOLIDUS OPERATOR                       
+Lang				-		-		unicode		0x0300A		# LEFT DOUBLE ANGLE BRACKET                     
+Rang				-		-		unicode		0x0300B		# RIGHT DOUBLE ANGLE BRACKET                    
+lbbrk				-		-		unicode		0x03014		# LEFT TORTOISE SHELL BRACKET                   
+rbbrk				-		-		unicode		0x03015		# RIGHT TORTOISE SHELL BRACKET                  
+loang				-		-		unicode		0x03018		# LEFT WHITE TORTOISE SHELL BRACKET             
+roang				-		-		unicode		0x03019		# RIGHT WHITE TORTOISE SHELL BRACKET            
+lobrk				-		-		unicode		0x0301A		# LEFT WHITE SQUARE BRACKET               , LeftDoubleBracket      
+robrk				-		-		unicode		0x0301B		# RIGHT WHITE SQUARE BRACKET              , RightDoubleBracket      
+fflig				-		-		unicode		0x0FB00		# LATIN SMALL LIGATURE FF                       
+filig				-		-		unicode		0x0FB01		# LATIN SMALL LIGATURE FI                       
+fllig				-		-		unicode		0x0FB02		# LATIN SMALL LIGATURE FL                       
+ffilig				-		-		unicode		0x0FB03		# LATIN SMALL LIGATURE FFI                      
+ffllig				-		-		unicode		0x0FB04		# LATIN SMALL LIGATURE FFL                      
+OverParenthesis		-		-		unicode		0x0FE35		# PRESENTATION FORM FOR VERTICAL LEFT PARENTHESIS       
+UnderParenthesis	-		-		unicode		0x0FE36		# PRESENTATION FORM FOR VERTICAL RIGHT PARENTHESIS       
+OverBrace			-		-		unicode		0x0FE37		# PRESENTATION FORM FOR VERTICAL LEFT CURLY BRACKET       
+UnderBrace			-		-		unicode		0x0FE38		# PRESENTATION FORM FOR VERTICAL RIGHT CURLY BRACKET       
+elinters			-		-		unicode		0x0FFFD		# REPLACEMENT CHARACTER                   , trpezium      
+############################################
+# official unicodes
+Pscr          -               -       unicode         0x2118
+# private use (mathtype)
+Aopf          -               -       unicode         0xF080
+Bopf          -               -       unicode         0xF081
+Dopf          -               -       unicode         0xF083
+Eopf          -               -       unicode         0xF084
+Fopf          -               -       unicode         0xF085
+Gopf          -               -       unicode         0xF086
+Iopf          -               -       unicode         0xF088
+Jopf          -               -       unicode         0xF089
+Kopf          -               -       unicode         0xF08A
+Lopf          -               -       unicode         0xF08B
+Mopf          -               -       unicode         0xF08C
+Oopf          -               -       unicode         0xF08E
+Sopf          -               -       unicode         0xF092
+Topf          -               -       unicode         0xF093
+Uopf          -               -       unicode         0xF094
+Vopf          -               -       unicode         0xF095
+Wopf          -               -       unicode         0xF096
+Xopf          -               -       unicode         0xF097
+Yopf          -               -       unicode         0xF098
+aopf          -               -       unicode         0xF09A
+bopf          -               -       unicode         0xF09B
+copf          -               -       unicode         0xF09C
+dopf          -               -       unicode         0xF09D
+eopf          -               -       unicode         0xF09E
+fopf          -               -       unicode         0xF09F
+gopf          -               -       unicode         0xF0A0
+hopf          -               -       unicode         0xF0A1
+iopf          -               -       unicode         0xF0A2
+jopf          -               -       unicode         0xF0A3
+kopf          -               -       unicode         0xF0A4
+lopf          -               -       unicode         0xF0A5
+mopf          -               -       unicode         0xF0A6
+nopf          -               -       unicode         0xF0A7
+oopf          -               -       unicode         0xF0A8
+popf          -               -       unicode         0xF0A9
+qopf          -               -       unicode         0xF0AA
+ropf          -               -       unicode         0xF0AB
+sopf          -               -       unicode         0xF0AC
+topf          -               -       unicode         0xF0AD
+uopf          -               -       unicode         0xF0AE
+vopf          -               -       unicode         0xF0AF
+wopf          -               -       unicode         0xF0B0
+xopf          -               -       unicode         0xF0B1
+yopf          -               -       unicode         0xF0B2
+zopf          -               -       unicode         0xF0B3
+Ascr          -               -       unicode         0xF100
+Cscr          -               -       unicode         0xF102
+Dscr          -               -       unicode         0xF103
+Gscr          -               -       unicode         0xF106
+Jscr          -               -       unicode         0xF109
+Kscr          -               -       unicode         0xF10A
+Nscr          -               -       unicode         0xF10D
+Oscr          -               -       unicode         0xF10E
+Qscr          -               -       unicode         0xF110
+Sscr          -               -       unicode         0xF112
+Tscr          -               -       unicode         0xF113
+Uscr          -               -       unicode         0xF114
+Vscr          -               -       unicode         0xF115
+Wscr          -               -       unicode         0xF116
+Xscr          -               -       unicode         0xF117
+Yscr          -               -       unicode         0xF118
+Zscr          -               -       unicode         0xF119

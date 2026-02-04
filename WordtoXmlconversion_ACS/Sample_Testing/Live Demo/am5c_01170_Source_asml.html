@@ -1,0 +1,2183 @@
+<article>
+  <p class="BC_Author_Address" aid="1">
+    <b>Spin-to-charge conversion in orthorhombic RhSi crystalline thin films</b>
+  </p>
+  <p class="Normal" aid="2">Surya N. Panda<sup>1*</sup>, Qun Yang<sup>2</sup>, Darius Pohl<sup>3</sup>, Hua Lv<sup>1</sup>, Iñigo Robredo<sup>1</sup>, Rebeca Ibarra<sup>1</sup>, Alexander Tahn<sup>3</sup>, Bernd Rellinghaus<sup>3</sup>, Yan Sun<sup>4</sup>, Binghai Yan<sup>5</sup>, Anastasios Markou<sup>1,6</sup>, Edouard Lesne<sup>1*</sup>, and Claudia Felser<sup>1*</sup></p>
+  <p class="Normal" aid="3">
+    <sup>1</sup>Max Planck Institute for Chemical Physics of Solids, Nöthnitzer Str. 40, 01187 Dresden, Germany</p>
+  <p class="Normal" aid="4">
+    <sup>2</sup>College of Letters and Science, University of California, Los Angeles, California 90095, USA</p>
+  <p class="Normal" aid="5">
+    <sup>3</sup>Dresden Center for Nanoanalysis (DCN), Center for Advancing Electronics Dresden (CFAED), TUD Dresden University of Technology, D-01062 Dresden, Germany</p>
+  <p class="Normal" aid="6">
+    <sup>4</sup>Institute of Metal Research, Chinese Academy of Science, Shenyang, Liaoning, 110016, China</p>
+  <p class="Normal" aid="7">
+    <sup>5</sup>Department of Condensed Matter Physics, Weizmann Institute of Science, Rehovot, 7610001, Israel</p>
+  <p class="Normal" aid="8">
+    <sup>6</sup>Physics Department, University of Ioannina, 45110 Ioannina, Greece</p>
+  <p class="Normal" aid="9">
+    <b>Abstract</b>
+  </p>
+  <p class="FA_Corresponding_Author_Footnote" aid="10">The rise of non-magnetic topological semimetals, which provide a promising platform for observing and controlling various spin-orbit effects, has led to significant advancements in the field of topological spintronics. RhSi exists in two distinct polymorphs: cubic and orthorhombic crystal structures. The noncentrosymmetric B20 cubic structure has been extensively studied in the bulk for hosting unconventional multifold fermions. In contrast, the orthorhombic structure, which crystallizes in the Pnma space group (No. 62), remains less explored and belongs to the family of topological Dirac semimetals. In this work, we investigate the structural, magnetic, and electrical properties of RhSi textured-epitaxial films grown on Si(111) substrates, which crystallize in the orthorhombic structure. We investigate the efficiency of pure spin current transport across RhSi/permalloy interfaces and the subsequent spin-to-charge current conversion via inverse spin Hall effect measurements. The experimentally determined spin Hall conductivity in orthorhombic RhSi reaches a maximum value of 126 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mfrac><mrow><mi mathvariant="normal">ℏ</mi></mrow><mrow><mi mathvariant="normal">e</mi></mrow></mfrac><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>.</mo><mi>cm</mi><mo>)</mo></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></math> at 10 K, which aligns reasonably well with first-principles calculations that attribute the spin Hall effect in RhSi to the spin Berry curvature mechanism. Additionally, we demonstrate the ability to achieve a sizable spin-mixing conductance (34.7 nm<sup>-2</sup>) and an exceptionally high interfacial spin transparency of 88% in this heterostructure, underlining its potential for spin-orbit torque switching applications. Overall, this study broadens the scope of topological spintronics, emphasizing the controlled interfacial spin-transport processes and subsequent spin-to-charge conversion in a previously unexplored topological Dirac semimetal RhSi/ferromagnet heterostructure.</p>
+  <p class="Normal" aid="11">
+    <b>Keywords</b>
+  </p>
+  <p class="Normal" aid="12">Spin-pumping, Ferromagnetic resonance, inverse Spin Hall effect, Epitaxial thin films, spin Berry curvature.</p>
+  <p class="FA_Corresponding_Author_Footnote" aid="13">
+    <label>1.</label>
+    <b>Introduction</b>
+  </p>
+  <p class="FA_Corresponding_Author_Footnote" aid="14">Topological semimetals are a novel class of quantum materials characterized by topologically non-trivial band structures<sup>1</sup>, hosting Dirac<sup>2</sup>, Weyl<sup>3</sup>, or unconventional multifold fermions <sup>4</sup>, which have been the focus of extensive research in recent years. These semimetals provide a promising alternative for efficient spin current generation in spin-orbit torque (SOT) devices due to their intrinsically large spin Hall and orbital Hall conductivities, which originate from Berry curvature effects<sup>5-11</sup>. Within the broader category of topological semimetals, transition metal-metalloid compounds (<i>e.g.</i>, RhSi, CoSi, PdGa, PtAl) have attracted significant attention for their ability to host unconventional chiral multifold fermions<sup>12-14</sup> when crystallized in the noncentrosymmetric cubic B20 structure with a chiral P2<sub>1</sub>3 space group (No. 198). This multifold fermionic behavior emerges from topologically protected band crossings (with four- and six-fold degeneracies) at certain high-symmetry points in the Brillouin zone, giving rise to several remarkable effects that are otherwise absent in other topological quantum materials<sup>15-19</sup>.</p>
+  <p class="Normal" aid="15">RhSi is particularly notable because it also functions as a topological Dirac semimetal when it crystallizes in its orthorhombic rather than cubic structure. Geller <i>et al. </i>initially reported the cubic B20 crystal structure in RhSi-like transition metal-metalloid composite structures<sup>20</sup>. However, subsequent investigations by Schubert <i>et al.</i><sup>21</sup> revealed that these compounds can also adopt a B31-type orthorhombic crystal structure with a Pnma space group (No. 62). Moreover, Mozaffari <i>et al.</i><sup>22</sup> uncovered topological characteristics in the electronic band structure of orthorhombic RhSi, including a symmetry-protected Dirac nodal line and symmetry-enforced Dirac nodes at the S-point of the Brillouin zone. These Dirac nodes, which can be revealed by external magnetic fields, lead to anomalies in magnetic torque<sup>22-24</sup>. Despite these intriguing properties, driven by the topology of its electronic band structure, orthorhombic RhSi has not yet been explored for its potential in spin-charge current interconversion or in the broader field of topological spintronics. Among transition metal-metalloid Weyl semimetals (<i>e.g.</i>, RhSi, CoSi, PdGa, PtGa, PtAl), spin-to-charge interconversion has only been studied in polycrystalline cubic B20 CoSi thin films, using spin Hall magnetoresistance and harmonic Hall voltage measurement techniques<sup>25</sup>. However, detailed investigations to elucidate the magnitude of spin-mixing conductance, interfacial spin transparency, and the spin Hall angle in these B20-based heterostructures along with their temperature dependence are still lacking. Such studies would shed light on the microscopic mechanisms of spin relaxation and spin-to-charge interconversion.</p>
+  <p class="Normal" aid="16">In this work, we investigate non-magnetic topological semimetal RhSi/Ni<sub>81</sub>Fe<sub>19</sub> (permalloy, hereafter Py) thin film heterostructures, grown via magnetron sputtering, using a combined ferromagnetic resonance (FMR)-driven spin-pumping generation and inverse spin Hall effect detection method. We experimentally determine the temperature dependence of the spin Hall angle (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>), spin diffusion length (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math>), and spin Hall conductivity (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>) in RhSi. Transmission electron microscopy and X-ray diffraction reveal that RhSi crystallizes in an orthorhombic structure with an achiral centrosymmetric Pnma space group (No. 62), as depicted in Figure 1(a), which contradicts a previous report<sup>26</sup>. We observe that lowering the temperature significantly enhances <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math>, while also affecting spin-mixing conductance and interfacial spin transparency. From the temperature dependence of the effective Gilbert damping, we conclude that intra-band conductivity-like scattering contributions dominate magnetization damping in Py thin films, while the enhanced Gilbert damping in RhSi/Py heterostructures is attributed to the spin-pumping mechanism. Furthermore, we examine the relative contributions of extrinsic mechanisms, such as spin-memory loss and two-magnon scattering, to the spin-pumping effect in RhSi/Py heterostructures.</p>
+  <p class="Normal" aid="17">
+    <b>2. Results and Discussions</b>
+  </p>
+  <p class="Normal" aid="18">
+    <b>Samples characterization: X-ray diffraction (XRD). </b>The magnetron sputtering growth process of RhSi films and RhSi/Py heterostructures is detailed in the Methods section. The structure, crystallinity, and epitaxial relationship between the substrate and the sputter-deposited RhSi thin films were characterized using XRD measurements. Figure 1(b) shows 2<i>θ</i>-<i>ω</i> XRD scans of RhSi films with varying thicknesses (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>t</mi></mrow><mrow><mi>RhSi</mi></mrow></msub></math>), each with a 3 nm-thick Si capping layer. In addition to the (111) and (222) reflections from the (111)-Si substrate, all samples exhibit the (200) and (400) reflections of orthorhombic B31-RhSi at 2<i>θ</i> ≈ 32.2° and 67.2°, respectively, indicating a preferred (100)-oriented growth of the RhSi films. We also observe a low-intensity broad peak at 2<i>θ</i> ≈ 46.4°, which corresponds to the (211) Bragg diffraction peak of orthorhombic RhSi. This finding contrasts with a previous report, which discussed RhSi films grown under similar conditions on Si(111) substrates as exhibiting a cubic B20-type structure<sup>26</sup>. The interpretation of the XRD data is supported by transmission electron microscopy (TEM) refinements of the structure of our films, as discussed later. Furthermore, the confirmation of textured-epitaxial growth in these RhSi thin films is evidenced by the asymmetric XRD <i>φ</i>-scan (depicted in Figure 1(c)), which displays a six-fold periodicity of the {202} family of planes that coincides in <i>φ</i> with the three-fold periodic {220} Bragg family of planes in the Si substrate. This suggests the presence of twin domains in the RhSi films, further confirmed by TEM analysis.</p>
+  <p class="Normal" aid="19">
+    <graphic>Display Image</graphic>
+  </p>
+  <p class="No Spacing" aid="20">
+    <b>Figure 1:</b> (a) Illustration of RhSi crystal structure that belongs to space group Pnma (No. 62). Grey and blue spheres denote Rh and Si atoms, respectively. (b) 2<i>θ</i>-<i>ω</i> XRD-pattern of RhSi thin films of different thicknesses grown on Si(111) single-crystal substrates (whose Bragg diffraction peaks are labeled by asterisks). (c) <i>ϕ</i>-scan patterns of {220} family of planes from a 49 nm-thick RhSi film and {120} family of planes from the Si substrate (d) AFM-image of an uncapped 25 nm-thick RhSi film showing surface topography. Color bar encodes height. (e) High-resolution TEM image of a 49 nm-thick RhSi/Py(6.6 nm) heterostructure acquired along the [010] zone axis of the RhSi film. Blue dashed square marks the area for fast Fourier transform analysis in panel (f). (f) FFT of RhSi film with identified reflections consistent with lattice spacings of orthorhombic space group Pnma (No. 62).</p>
+  <p class="Normal" aid="21">
+    <b>Samples characterization: Atomic force microscopy (AFM). </b>We conducted surface topography mapping of the RhSi films using AFM on replicas of films with nominally identical thicknesses as those studied in this research, but without a Si capping layer. AFM imaging was conducted immediately after the films were removed from the deposition chamber to avoid potential surface degradation from prolonged exposure to ambient air. In Figure 1(d), an AFM-image of a 25 nm-thick RhSi film is presented, revealing an average root-mean-square roughness of 2.7 nm. Notably, the roughness was observed to increase slightly with increasing RhSi thickness. However, across the thickness range investigated in this study, no evidence of large-scale non-uniformity, discontinuity, or dislocations was detected.</p>
+  <p class="Normal" aid="22">
+    <b>Samples characterization: Transmission electron microscopy (TEM). </b>To further support the XRD analysis of the crystalline structure of RhSi, we performed high-resolution TEM (HRTEM) imaging of a 49 nm-thick RhSi film interfaced with a permalloy overlayer (see Methods for details). Figure 1(e) shows the resulting HRTEM image, focusing on a contoured region of interest within the RhSi film, for which a fast Fourier transform (FFT) analysis has been post-processed. The FFT image, presented in Figure 1(f), confirms that RhSi grows textured in its orthorhombic crystal structure (space group No. 62), with the [100] direction (<i>i.e.</i>, <i>a</i>-axis) aligned parallel to the [111] normal of the Si substrate. The detailed analysis of adjacent grains (see Supplementary Figure S1) reveals that they grow with either the [010] or [001] in-plane direction aligned parallel to the fixed [<math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn><mover accent="true"><mrow><mn>1</mn></mrow><mo>̅</mo></mover><mn>0</mn></math>] zone axis of the Si substrate. This confirms the presence of twin domains in the RhSi films, with the <i>b</i>-axis and <i>c</i>-axis of the orthorhombic B31 structure lying within the plane of the film. Additionally, this allows us to determine the RhSi film’s lattice parameters <i>a</i> = 5.53 Å, <i>b</i> = 2.90 Å and <i>c</i> = 6.49 Å.</p>
+  <p class="Normal" aid="23">
+    <b>Samples characterization: DC electrical transport. </b>We also conducted temperature-dependent measurements of the longitudinal resistivity of RhSi films using a van der Pauw configuration. Across all thicknesses investigated, metallic behavior was observed, characterized by a continuous decrease in longitudinal resistivity as the temperature decreased from 320 K to 2 K. We found residual resistivity values as low as 55 µΩ.cm at 2 K, with minimal variation for films thicker than 20 nm (see Supplementary Figure S2). Notably, films of RhSi thinner than 19 nm exhibited higher resistivities and degraded metallic behavior, possibly due to surface and grain boundary scattering in the ultra-thin limit<sup>27</sup>. Therefore, we restricted our investigation to RhSi films thicker than 19 nm, which establishes an estimated thickness threshold for assessing the intrinsic electronic and spin-transport properties of these films.</p>
+  <p class="Normal" aid="24">
+    <b>FMR-driven spin-pumping and inverse spin Hall measurements. </b>To harness the unique properties of non-magnetic topological semimetals in spin-based devices, it is necessary to investigate the efficiency of pure spin current generation and its subsequent transport across the interface with a ferromagnet (FM)<sup> 28</sup>. Pure spin currents, which involve the flow of spins without any net charge flow, are critical for developing energy-efficient spin-based electronics, as they alleviate the limitations of charge-based devices, such as Joule heating and stray Oersted fields. Among the various mechanisms for generating spin currents<sup>29</sup>, the “spin-pumping” phenomenon<sup>30, 31</sup>  is particularly effective at generating pure spin currents at non-magnetic (NM)/FM interfaces, as it avoids the well-known impedance mismatch problem<sup>32, 33</sup>. In the FMR-driven spin-pumping process, the precession of magnetization in the FM layer induces a finite electrochemical potential at the NM/FM interface, caused by the asymmetric accumulation of majority and minority spins. This non-equilibrium spin accumulation generates a pure spin current that diffuses into the NM layer, where it can undergo spin-to-charge current conversion, as spin angular momentum is not conserved. This diffusive spin current provides an additional channel for damping the out-of-equilibrium magnetization driven by FMR, typically leading to an increase in the FM layer's Gilbert damping. The efficiency of the spin-pumping mechanism is primarily determined by the spin-mixing conductance (denoted <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow></msub></math>)<sup> 34</sup>, while the magnitude of the injected spin current across the NM/FM interface is controlled by the interfacial spin transparency (denoted <i>η</i>)<sup> 35</sup>.</p>
+  <p class="Normal" aid="25">The FMR-driven spin-pumping approach has been extensively used to evaluate the primary spin-to-charge interconversion mechanisms and corresponding efficiencies<sup>36</sup>, such as the inverse spin Hall effect (ISHE) and the associated spin Hall angle, and the inverse spin/orbital Rashba-Edelstein effect and corresponding Edelstein lengths. These processes convert a longitudinal spin current into a transverse electrical current<sup>37-38</sup>. In the NM layer, the charge current resulting from ISHE produces a measurable voltage corresponding to the electromotive force, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mi>ISHE</mi></mrow></msub></math>, which follows the relation<sup>39</sup>: <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mi mathvariant="italic">ISHE</mi></mrow></msub><mo>∝</mo><mfenced separators="|"><mrow><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub><msub><mrow><mo>.</mo><mi mathvariant="italic"> g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow></msub></mrow></mfenced></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> is the spin Hall angle of the NM material, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow></msub></math> is the spin-mixing conductance at the NM/FM interface. For pure spin current-based device applications, it is necessary not only to identify NM materials with a high spin Hall angle but also to engineer NM/FM heterointerfaces with high interfacial spin transparency and spin-mixing conductance.</p>
+  <p class="Normal" aid="26">In this study, the magnetization dynamics and the resulting Gilbert damping were measured using a NanOsc Instruments cryo-FMR setup (see Methods section). A typical FMR spectrum for a RhSi(49 nm)/Py(6.6 nm) sample measured at various excitation frequencies is shown in Figure 2(a) for the range of 4–20 GHz. The collected FMR spectra represent the field-derivative of the imaginary part of the dynamic magnetic susceptibility <i>χ</i> as a function of the applied field (<i>μ</i><sub>0</sub><i>H</i>). To determine the values of resonance field (<i>H</i><sub><i>res</i></sub>) and linewidth (<i>ΔH</i>) from the FMR spectra, the data were fitted using the following formula<sup>36</sup>:</p>
+  <p class="No Spacing" aid="27">
+    <graphic>Display Image</graphic>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <mfrac>
+        <mrow>
+          <mi mathvariant="normal">d</mi>
+          <mi mathvariant="italic">χ"</mi>
+        </mrow>
+        <mrow>
+          <mi mathvariant="normal">d</mi>
+          <mi>H</mi>
+        </mrow>
+      </mfrac>
+      <mo>(</mo>
+      <mi>H</mi>
+      <mo>)</mo>
+      <mo>=</mo>
+      <mo>-</mo>
+      <msub>
+        <mrow>
+          <mi>K</mi>
+        </mrow>
+        <mrow>
+          <mi>abs</mi>
+        </mrow>
+      </msub>
+      <mfrac>
+        <mrow>
+          <msup>
+            <mrow>
+              <mfenced separators="|">
+                <mrow>
+                  <mo>∆</mo>
+                  <mi>H</mi>
+                </mrow>
+              </mfenced>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+            </mrow>
+          </msup>
+          <mo>-</mo>
+          <mi> </mi>
+          <mn>4</mn>
+          <msup>
+            <mrow>
+              <mfenced separators="|">
+                <mrow>
+                  <mi>H</mi>
+                  <mo>-</mo>
+                  <msub>
+                    <mrow>
+                      <mi>H</mi>
+                    </mrow>
+                    <mrow>
+                      <mi mathvariant="italic">res</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfenced>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+            </mrow>
+          </msup>
+        </mrow>
+        <mrow>
+          <msup>
+            <mrow>
+              <mfenced open="[" close="]" separators="|">
+                <mrow>
+                  <mn>4</mn>
+                  <msup>
+                    <mrow>
+                      <mfenced separators="|">
+                        <mrow>
+                          <mi>H</mi>
+                          <mo>-</mo>
+                          <msub>
+                            <mrow>
+                              <mi>H</mi>
+                            </mrow>
+                            <mrow>
+                              <mi mathvariant="italic">res</mi>
+                            </mrow>
+                          </msub>
+                        </mrow>
+                      </mfenced>
+                    </mrow>
+                    <mrow>
+                      <mn>2</mn>
+                    </mrow>
+                  </msup>
+                  <msup>
+                    <mrow>
+                      <mo>+</mo>
+                      <mfenced separators="|">
+                        <mrow>
+                          <mo>∆</mo>
+                          <mi>H</mi>
+                        </mrow>
+                      </mfenced>
+                    </mrow>
+                    <mrow>
+                      <mn>2</mn>
+                    </mrow>
+                  </msup>
+                </mrow>
+              </mfenced>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+            </mrow>
+          </msup>
+        </mrow>
+      </mfrac>
+      <mo>+</mo>
+      <msub>
+        <mrow>
+          <mi>K</mi>
+        </mrow>
+        <mrow>
+          <mi>dis</mi>
+        </mrow>
+      </msub>
+      <mfrac>
+        <mrow>
+          <mn>4</mn>
+          <mo>∆</mo>
+          <mi>H</mi>
+          <mfenced separators="|">
+            <mrow>
+              <mi>H</mi>
+              <mo>-</mo>
+              <msub>
+                <mrow>
+                  <mi>H</mi>
+                </mrow>
+                <mrow>
+                  <mi mathvariant="italic">res</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfenced>
+        </mrow>
+        <mrow>
+          <msup>
+            <mrow>
+              <mfenced open="[" close="]" separators="|">
+                <mrow>
+                  <mn>4</mn>
+                  <msup>
+                    <mrow>
+                      <mfenced separators="|">
+                        <mrow>
+                          <mi>H</mi>
+                          <mo>-</mo>
+                          <msub>
+                            <mrow>
+                              <mi>H</mi>
+                            </mrow>
+                            <mrow>
+                              <mi mathvariant="italic">res</mi>
+                            </mrow>
+                          </msub>
+                        </mrow>
+                      </mfenced>
+                    </mrow>
+                    <mrow>
+                      <mn>2</mn>
+                    </mrow>
+                  </msup>
+                  <msup>
+                    <mrow>
+                      <mo>+</mo>
+                      <mfenced separators="|">
+                        <mrow>
+                          <mo>∆</mo>
+                          <mi>H</mi>
+                        </mrow>
+                      </mfenced>
+                    </mrow>
+                    <mrow>
+                      <mn>2</mn>
+                    </mrow>
+                  </msup>
+                </mrow>
+              </mfenced>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+            </mrow>
+          </msup>
+        </mrow>
+      </mfrac>
+      <mi> </mi>
+    </math> ,                             (1)</p>
+  <p class="No Spacing" aid="28">where <i>K</i><sub>abs</sub> and <i>K</i><sub>dis</sub> are coefficients of the symmetric Lorentzian and antisymmetric components, corresponding to the absorption and dispersion contributions to the magnetic susceptibility, respectively. The effective saturation magnetization (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>M</mi></mrow><mrow><mi>eff</mi></mrow></msub></math>) and anisotropy field (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mi>k</mi></mrow></msub></math>) are obtained from the dispersion relation of the resonance frequency vs. field <i>f</i><sub>res</sub>(<i>H</i><sub>res</sub>), as described by Kittel’s formula<sup>40</sup>:</p>
+  <p class="Normal" aid="29">               <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>f</mi></mrow><mrow><mi>res</mi></mrow></msub><mo>=</mo><mi mathvariant="normal"> </mi><mfrac><mrow><mi>γ</mi><msub><mrow><mi mathvariant="normal">μ</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow><mrow><mn>2</mn><mi mathvariant="normal">π</mi></mrow></mfrac><msqrt><mrow><mfenced separators="|"><mrow><msub><mrow><mi>H</mi></mrow><mrow><mi>res</mi></mrow></msub><mo>+</mo><msub><mrow><mi>H</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></mfenced><mfenced separators="|"><mrow><msub><mrow><mi>H</mi></mrow><mrow><mi>res</mi></mrow></msub><mo>+</mo><msub><mrow><mi>H</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>+</mo><mn>4</mn><mi mathvariant="normal">π</mi><msub><mrow><mi>M</mi></mrow><mrow><mi>eff</mi></mrow></msub></mrow></mfenced></mrow></msqrt></math>  ,                                    (2)</p>
+  <p class="No Spacing" aid="30">where <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>γ</mi><mo>=</mo><mfrac><mrow><mi>g</mi><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="normal">B</mi></mrow></msub></mrow><mrow><mi>ℏ</mi></mrow></mfrac></math> is the gyromagnetic ratio, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>μ</mi></mrow><mrow><mi mathvariant="normal">B</mi></mrow></msub><mi> </mi></math>and ℏ are the Bohr magneton and reduced Planck constant, respectively. <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi><mi> </mi></math>is the Landé <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>-factor for the ferromagnetic layer. Using this fitting, <i>M</i><sub>eff</sub>,<i> </i><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mi>k</mi></mrow></msub></math> are determined as fitting parameters. Figure 2(b) shows the dispersion relation <i>f</i><sub>res</sub> vs. <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mi mathvariant="italic">res</mi></mrow></msub></math> for the RhSi(49 nm)/Py(6.6 nm) and Py(6.6 nm) samples. The open symbols show the experimental data, while the solid lines represent the fit using Equation (2). From these fits, we obtain values of <i>M</i><sub>eff</sub> ≈ 630 ± 8 kA m<sup>-1</sup> in the presence of RhSi, and (692 ± 10) kA m<sup>-1</sup> in its absence. This decrease in <i>M</i><sub>eff</sub> suggests a change in interfacial anisotropy, possibly due to modified interfacial spin-orbit interaction strength in the presence of RhSi<sup>41</sup>. The effective electron<i> </i><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math>-factor is found to be 2.11± 0.01 for both samples, a typical value for permalloy<sup>42</sup>. In the absence and presence of RhSi the anisotropy field (<i>H</i><sub>k</sub>) value is 2.1 and 1.1 mT, respectively.</p>
+  <p class="Normal" aid="31">The overall magnetization dynamics in the presence of spin pumping can be described by a modified version of the Landau–Lifshitz–Gilbert equation, given by<sup>30, 31</sup>:</p>
+  <p class="Normal" aid="32">      <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mi>d</mi><mi mathvariant="bold-italic">m</mi></mrow><mrow><mi mathvariant="italic">dt</mi></mrow></mfrac><mo>=</mo><mo>-</mo><mi>γ</mi><mfenced separators="|"><mrow><mi>m</mi><mo>×</mo><msub><mrow><mi>H</mi></mrow><mrow><mi>eff</mi></mrow></msub></mrow></mfenced><mo>+</mo><msub><mrow><mi>α</mi></mrow><mrow><mi>int</mi></mrow></msub><mfenced separators="|"><mrow><mi>m</mi><mo>×</mo><mfrac><mrow><mi mathvariant="italic">dm</mi></mrow><mrow><mi mathvariant="italic">dt</mi></mrow></mfrac></mrow></mfenced><mo>+</mo><mfrac><mrow><mi>γ</mi></mrow><mrow><mi>V</mi><msub><mrow><mi>M</mi></mrow><mrow><mi>s</mi></mrow></msub></mrow></mfrac><mfenced separators="|"><mrow><msubsup><mrow><mi>I</mi></mrow><mrow><mi>s</mi></mrow><mrow><mi>pump</mi></mrow></msubsup><mo>-</mo><msubsup><mrow><mi>I</mi></mrow><mrow><mi>s</mi></mrow><mrow><mi>back</mi></mrow></msubsup></mrow></mfenced></math> ,                       (3)</p>
+  <p class="No Spacing" aid="33">where <i>V</i> is the volume of the FM, <i>M</i><sub><i>s</i></sub> is its saturation magnetization, <i>I</i><sub><i>s</i></sub><sup>pump</sup><sup><i /></sup> is the spin current injected into the NM layer, and <i>I</i><sub><i>s</i></sub><sup>back</sup> is the backflow spin current returning to the FM layer. <i>m</i> denotes the magnetization (<math xmlns="http://www.w3.org/1998/Math/MathML"><mover accent="true"><mrow><mi>M</mi></mrow><mo>⃗</mo></mover></math>) unit vector, <i>i.e.</i>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>m</mi><mo>=</mo><mfrac><mrow><mover accent="true"><mrow><mi>M</mi></mrow><mo>⃗</mo></mover></mrow><mrow><mfenced open="|" close="|" separators="|"><mrow><mover accent="true"><mrow><mi>M</mi></mrow><mo>⃗</mo></mover></mrow></mfenced></mrow></mfrac></math>. The net spin angular momentum flow across the NM/FM interface is determined by the balance between <i>I</i><sub><i>s</i></sub><sup>pump</sup> and <i>I</i><sub><i>s</i></sub><sup>back</sup>.</p>
+  <p class="No Spacing" aid="34">
+    <graphic>Display Image</graphic>
+  </p>
+  <p class="No Spacing" aid="35">
+    <b>Figure 2:</b> (a) FMR spectra of RhSi(49 nm)/Py(6.6 nm) sample measured at different resonant excitation frequencies (<i>f</i><sub>res</sub>). The symbols correspond to experimental data and solid lines are the best fit using Eq. (1). (b) Field dependence of resonance frequency for RhSi(49 nm)/Py(6.6 nm) and Py(6.6 nm) samples. Solid lines are fitting results using Kittel’s formula, Eq. (2), which is parameterized by <i>M</i><sub>eff</sub>. (c) Linewidth vs. resonance frequency of FMR response. Solid lines indicate best fit using Eq. (4), whose slope corresponds to the Gilbert damping <i>α</i>.</p>
+  <p class="No Spacing" aid="36">The Gilbert damping parameter (<i>α</i>) is calculated by fitting the <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>f</mi></math>-dependent <i>ΔH</i> using the relationship<sup>43</sup>:</p>
+  <p class="Normal (Web)" aid="37">                                        <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∆</mo><mi>H</mi><mo>=</mo><mi mathvariant="normal"> </mi><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mrow><mi>γ</mi></mrow></mfrac><mi>α</mi><msub><mrow><mi>f</mi></mrow><mrow><mi>res</mi></mrow></msub><mo>+</mo><msub><mrow><mi>H</mi></mrow><mrow><mn>0</mn><mi> </mi></mrow></msub></math>                                                       (4)                                                          </p>
+  <p class="Normal" aid="38">where <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mn>0</mn></mrow></msub><mi> </mi></math>denotes the frequency-independent linewidth broadening, which depends on magnetic inhomogeneities within the sample. The effective Gilbert damping parameter <i>α</i> obtained from this analysis includes contributions from intrinsic spin-pumping and extrinsic effects including spin-memory loss, two-magnon scattering, interfacial band hybridization, and magnetic proximity effects. Figure 2(c) shows the <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∆</mo><mi>H</mi></math> vs. <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>f</mi></mrow><mrow><mi>res</mi></mrow></msub></math> dispersion relation for the RhSi(49.1 nm)/Py(6.6 nm) and Py(6.6 nm) samples. The linear behavior of <i>ΔH</i>(<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>f</mi></mrow><mrow><mi>res</mi></mrow></msub></math>) implies good homogeneity in our samples. <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>H</mi></mrow><mrow><mn>0</mn></mrow></msub></math> value is found to be less than 1 mT in both the presence and absence of the RhSi underlayer. The determined value of <i>α</i> for RhSi(49.1 nm)/Py(6.6 nm) is 0.0172 ± 0.0005, which is significantly higher than the Gilbert damping parameter for the Py(6.6 nm) reference sample 0.0068 ± 0.0004). This difference is consistent with the presence of an efficient spin-pumping effect, as discussed further. However, it is important to note that other extrinsic factors may also contribute to the observed enhancement in <i>α</i>.</p>
+  <p class="Normal" aid="39">The transfer of spin angular momentum across the NM/FM interface, without any spin backflow effect, is characterized by the intrinsic spin-mixing conductance, denoted as <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow></msub></math>. This intrinsic <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow></msub><mi> </mi></math>represents the conductance properties of spin channels at the NM/FM interface when the NM layer thickness (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>t</mi></mrow><mrow><mi>NM</mi></mrow></msub></math>) is much greater than the spin diffusion length (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math>), which represents the characteristic distance traveled by spin currents before dissipation in the NM layer. In the presence of spin backflow (where <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>t</mi></mrow><mrow><mi>NM</mi></mrow></msub></math><sub><i> </i></sub><i>≤</i><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi mathvariant="italic"> λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math>), spin transport through the interfacial spin channels is described by an effective spin-mixing conductance (<math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math>), which depends on the material properties, the interface, and the thickness of the NM layer. The flow of spin angular momentum across the interface exerts a damping-like torque on the magnetization, leading to an increase in the Gilbert damping parameter. The modulation of the Gilbert damping parameter, <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">Δ</mi><mi>α</mi><mo>=</mo><mo>(</mo><msub><mrow><mi mathvariant="normal">α</mi></mrow><mrow><mi>NM</mi><mo>/</mo><mi>FM</mi></mrow></msub><mo>-</mo><msub><mrow><mi>α</mi></mrow><mrow><mi>FM</mi></mrow></msub></math>), can be related to the spin-mixing conductance as follows<sup>36, 44</sup>:</p>
+  <p class="Paragraph" aid="40">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <mi mathvariant="normal">Δ</mi>
+      <mi>α</mi>
+      <mo>=</mo>
+      <mfrac>
+        <mrow>
+          <msub>
+            <mrow>
+              <mi mathvariant="italic">gμ</mi>
+            </mrow>
+            <mrow>
+              <mi>B</mi>
+            </mrow>
+          </msub>
+        </mrow>
+        <mrow>
+          <mn>4</mn>
+          <mi>π</mi>
+          <msub>
+            <mrow>
+              <msub>
+                <mrow>
+                  <mi>t</mi>
+                </mrow>
+                <mrow>
+                  <mi>FM</mi>
+                </mrow>
+              </msub>
+              <mtext>M</mtext>
+            </mrow>
+            <mrow>
+              <mi>s</mi>
+            </mrow>
+          </msub>
+        </mrow>
+      </mfrac>
+      <msubsup>
+        <mrow>
+          <mi>g</mi>
+        </mrow>
+        <mrow>
+          <mo>↑</mo>
+          <mo>↓</mo>
+        </mrow>
+        <mrow>
+          <mi>eff</mi>
+        </mrow>
+      </msubsup>
+    </math> ,                                                         (5)</p>
+  <p class="Paragraph" aid="41">where<math xmlns="http://www.w3.org/1998/Math/MathML"><mi> </mi><msub><mrow><mi>t</mi></mrow><mrow><mi>FM</mi></mrow></msub></math> is the thickness of the FM layer. In the presence of the spin-pumping effect, <i>α</i> increases non-monotonically and saturates as the thickness of the NM layer increases. It is important to note that this description of the spin-pumping effect assumes a constant and thickness-independent resistivity of the NM layer. However, the effective Gilbert damping in NM/FM can be affected sensitively by changes in resistivity of either or both the NM and FM layers<sup>45, 46</sup>. In this study, we have taken care of maintaining the thickness and resistivity of the Py layer constant, and have carefully measured the temperature-dependent resistivity of our RhSi films across the entire thickness series. Therefore, for films thicker than 19 nm, as studied here, the observed enhancements in <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math> primarily reflect the efficiency of the spin-pumping effect. Some studies<sup>47</sup> have indicated that thermal gradients in thin film heterostructures can lead to spin Seebeck effect and anomalous Nernst effect. However, in Py-based systems, and for spatially extended blanket films of several mm<sup>2</sup> studied here (see Methods), such prospective thermal gradients are very small<sup>48</sup>, and the temperature elevation of the sample at resonance negligible (of the order of hundreds of mK). Thus, the aforementioned thermally-driven effects are not expected to contribute relevantly to the overall spin-pumping signal.</p>
+  <p class="Normal" aid="42">
+    <b>ISHE measurements and determination of spin Hall conductivity. </b>In NM materials exhibiting a sizable SHE, an efficient spin-pumping effect is accompanied by a characteristic voltage drop, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>V</mi></mrow><mrow><mi>ISHE</mi></mrow></msub></math> due to the ISHE<sup>37</sup>. This effect causes the generated spin current density, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>J</mi></mrow><mrow><mi>s</mi></mrow></msub></math>, to be converted into a transverse charge current density, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>J</mi></mrow><mrow><mi>c</mi></mrow></msub></math> (or a DC voltage in an open circuit), within the high SOC material. The efficiency of this interconversion mechanism is parametrized by the spin Hall angle <i>θ</i><sub>SH</sub> = <math xmlns="http://www.w3.org/1998/Math/MathML"><mfenced separators="|"><mrow><mfrac bevelled="true"><mrow><msub><mrow><mi>I</mi></mrow><mrow><mi>s</mi></mrow></msub></mrow><mrow><msub><mrow><mi>I</mi></mrow><mrow><mi>c</mi></mrow></msub></mrow></mfrac></mrow></mfenced></math>. The schematic experimental geometry of the spin-pumping and combined ISHE measurement configuration is shown in Figure 3(a); see the Methods section for further details. The overall voltage drop (denoted Δ<i>V</i>) is composed of both field-symmetric and antisymmetric components (see Supplementary Figure S3), which can be separated by fitting the experimental data with a combination of (anti)Lorentzian functions<sup>49-50</sup>:</p>
+  <p class="Normal" aid="43">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <mi mathvariant="italic">ΔV</mi>
+      <mo>=</mo>
+      <msub>
+        <mrow>
+          <mi>V</mi>
+        </mrow>
+        <mrow>
+          <mi>sym</mi>
+        </mrow>
+      </msub>
+      <mfenced open="[" close="]" separators="|">
+        <mrow>
+          <mfrac>
+            <mrow>
+              <msup>
+                <mrow>
+                  <mfenced separators="|">
+                    <mrow>
+                      <mo>∆</mo>
+                      <mi>H</mi>
+                    </mrow>
+                  </mfenced>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+            <mrow>
+              <msup>
+                <mrow>
+                  <mfenced separators="|">
+                    <mrow>
+                      <mi>H</mi>
+                      <mo>-</mo>
+                      <msub>
+                        <mrow>
+                          <mi>H</mi>
+                        </mrow>
+                        <mrow>
+                          <mi mathvariant="italic">res</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                  </mfenced>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+              <mo>+</mo>
+              <msup>
+                <mrow>
+                  <mfenced separators="|">
+                    <mrow>
+                      <mo>∆</mo>
+                      <mi>H</mi>
+                    </mrow>
+                  </mfenced>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mfenced>
+      <mo>+</mo>
+      <msub>
+        <mrow>
+          <mi>V</mi>
+        </mrow>
+        <mrow>
+          <mi>asym</mi>
+        </mrow>
+      </msub>
+      <mfenced open="[" close="]" separators="|">
+        <mrow>
+          <mfrac>
+            <mrow>
+              <mo>∆</mo>
+              <mi>H</mi>
+              <mfenced separators="|">
+                <mrow>
+                  <mi>H</mi>
+                  <mo>-</mo>
+                  <msub>
+                    <mrow>
+                      <mi>H</mi>
+                    </mrow>
+                    <mrow>
+                      <mi mathvariant="italic">res</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfenced>
+            </mrow>
+            <mrow>
+              <msup>
+                <mrow>
+                  <mfenced separators="|">
+                    <mrow>
+                      <mi>H</mi>
+                      <mo>-</mo>
+                      <msub>
+                        <mrow>
+                          <mi>H</mi>
+                        </mrow>
+                        <mrow>
+                          <mi mathvariant="italic">res</mi>
+                        </mrow>
+                      </msub>
+                    </mrow>
+                  </mfenced>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+              <mo>+</mo>
+              <msup>
+                <mrow>
+                  <mfenced separators="|">
+                    <mrow>
+                      <mo>∆</mo>
+                      <mi>H</mi>
+                    </mrow>
+                  </mfenced>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mfenced>
+    </math> .                               (6)                                       </p>
+  <p class="Paragraph" aid="44">where <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>V</mi></mrow><mrow><mi>sym</mi></mrow></msub></math> is attributed to the ISHE contribution<sup>30, 31, 36</sup>, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>V</mi></mrow><mrow><mi>asym</mi></mrow></msub></math> represents contributions from other extrinsic effects, such as rectification<sup>51</sup>. The generated charge current, <i>I</i><sub>c</sub>, within the RhSi layer is given by the ratio between <i>V</i><sub>ISHE</sub> and the sheet resistance of the RhSi film, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mrow><mi>I</mi></mrow><mrow><mi mathvariant="normal">c</mi></mrow></msub><mo>=</mo><msub><mrow><mi>V</mi></mrow><mrow><mi>ISHE</mi></mrow></msub></mrow><mo>/</mo><mrow><msub><mrow><mo>(</mo><mi>ρ</mi></mrow><mrow><mi>RhSi</mi></mrow></msub><mo>.</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>RhSi</mi></mrow></msub></mrow></mrow></math>). Figure 3(b) displays the measured voltage drop minus an offset voltage (<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∆</mo><mi>V</mi></math>), at 300 K for a series of RhSi films with various thicknesses (ranging from 20 to 49 nm), measured during FMR-spin pumping and ISHE experiments conducted at 8 GHz. Additionally, the temperature dependence of <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∆</mo><mi>V</mi></math> is shown in Figure 3(c), where the overall amplitude of <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∆</mo><mi>V</mi></math> monotonically increases as the system temperature decreases from 300 K to 10 K.</p>
+  <p class="No Spacing" aid="45">
+    <graphic>Display Image</graphic>
+  </p>
+  <p class="No Spacing" aid="46">
+    <b>Figure 3:</b> (a) Schematic of sample structure and measurement geometry for FMR-driven spin pumping and inverse spin Hall effect (ISHE) measurements. Voltage drop detected in FMR-spin pumping experiments at 8 GHz (b) for RhSi(<i>t</i><sub>RhSi</sub>)/Py(6.6 nm) heterostructures at 300 K, and (c) at various temperatures (10–300 K) for a 49 nm-thick RhSi/Py(6.6 nm) sample. (d) RhSi-thickness-dependent modulation of ISHE-induced charge current fitted using Eq. (7) (solid red lines), at various temperatures. </p>
+  <p class="Paragraph" aid="47">In Figure 3(d), we have plotted the RhSi thickness dependence of the ISHE-induced charge current <i>I</i><sub>c</sub><sub><i> </i></sub>at different temperatures. We observe that <i>I</i><sub>c</sub><sub><i> </i></sub>increases monotonically with increasing RhSi thickness and eventually saturates at higher thicknesses, in agreement with Eq. (7) under the ISHE mechanism. Additionally, the magnitude of <i>I</i><sub>c</sub> systematically increases as temperature decreases, indicating enhanced spin-to-charge interconversion efficiency at lower temperatures in our RhSi thin films, as discussed in the next section.</p>
+  <p class="Paragraph" aid="48">The reported RhSi thickness-dependent <i>I</i><sub>c</sub> can be used to extract the characteristic spin Hall angle (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>) and spin diffusion length (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math>) of RhSi, which are related by the following expression<sup>52, 53</sup>:</p>
+  <p class="Normal (Web)" aid="49">    <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>I</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>=</mo><msub><mrow><mi>I</mi></mrow><mrow><mi>s</mi></mrow></msub><msub><mrow><mi mathvariant="italic"> w </mi><msubsup><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow><mrow><mi>eff</mi></mrow></msubsup><mi mathvariant="italic"> λ</mi></mrow><mrow><mi>sd</mi></mrow></msub><mo>.</mo><mi>tanh</mi><mfenced open="[" close="]" separators="|"><mrow><mfrac><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>RhSi</mi></mrow></msub></mrow><mrow><mn>2</mn><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></mrow></mfrac></mrow></mfenced></math> ,                                                          (7)</p>
+  <p class="Paragraph" aid="50">where <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>I</mi></mrow><mrow><mi mathvariant="normal">s</mi></mrow></msub></math>, the spin current generated by spin pumping, is given by:</p>
+  <p class="Paragraph" aid="51">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <msub>
+        <mrow>
+          <mi>I</mi>
+        </mrow>
+        <mrow>
+          <mi mathvariant="normal">s</mi>
+        </mrow>
+      </msub>
+      <mo>=</mo>
+      <mfrac>
+        <mrow>
+          <mn>2</mn>
+          <mi>e</mi>
+        </mrow>
+        <mrow>
+          <mi>ℏ</mi>
+        </mrow>
+      </mfrac>
+      <mfenced separators="|">
+        <mrow>
+          <mfrac>
+            <mrow>
+              <msubsup>
+                <mrow>
+                  <mi>g</mi>
+                </mrow>
+                <mrow>
+                  <mo>↑</mo>
+                  <mo>↓</mo>
+                </mrow>
+                <mrow>
+                  <mi>eff</mi>
+                </mrow>
+              </msubsup>
+              <mi>ℏ</mi>
+            </mrow>
+            <mrow>
+              <mn>8</mn>
+              <mi>π</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mfenced>
+      <msup>
+        <mrow>
+          <mfenced separators="|">
+            <mrow>
+              <mfrac>
+                <mrow>
+                  <msub>
+                    <mrow>
+                      <mi>μ</mi>
+                    </mrow>
+                    <mrow>
+                      <mn>0</mn>
+                    </mrow>
+                  </msub>
+                  <msub>
+                    <mrow>
+                      <mi>h</mi>
+                    </mrow>
+                    <mrow>
+                      <mi>rf</mi>
+                    </mrow>
+                  </msub>
+                  <mi>γ</mi>
+                </mrow>
+                <mrow>
+                  <mi>α</mi>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </mfenced>
+        </mrow>
+        <mrow>
+          <mn>2</mn>
+        </mrow>
+      </msup>
+      <mfenced open="[" close="]" separators="|">
+        <mrow>
+          <mfrac>
+            <mrow>
+              <msub>
+                <mrow>
+                  <mi>μ</mi>
+                </mrow>
+                <mrow>
+                  <mn>0</mn>
+                </mrow>
+              </msub>
+              <msub>
+                <mrow>
+                  <mi>M</mi>
+                </mrow>
+                <mrow>
+                  <mi>eff</mi>
+                </mrow>
+              </msub>
+              <mi>γ</mi>
+              <mo>+</mo>
+              <msqrt>
+                <mrow>
+                  <msup>
+                    <mrow>
+                      <mfenced separators="|">
+                        <mrow>
+                          <msub>
+                            <mrow>
+                              <mi>μ</mi>
+                            </mrow>
+                            <mrow>
+                              <mn>0</mn>
+                            </mrow>
+                          </msub>
+                          <msub>
+                            <mrow>
+                              <mi>M</mi>
+                            </mrow>
+                            <mrow>
+                              <mi>eff</mi>
+                            </mrow>
+                          </msub>
+                          <mi>γ</mi>
+                        </mrow>
+                      </mfenced>
+                    </mrow>
+                    <mrow>
+                      <mn>2</mn>
+                    </mrow>
+                  </msup>
+                  <mo>+</mo>
+                  <msup>
+                    <mrow>
+                      <mfenced separators="|">
+                        <mrow>
+                          <mn>4</mn>
+                          <mi mathvariant="italic">πf</mi>
+                        </mrow>
+                      </mfenced>
+                    </mrow>
+                    <mrow>
+                      <mn>2</mn>
+                    </mrow>
+                  </msup>
+                </mrow>
+              </msqrt>
+            </mrow>
+            <mrow>
+              <msup>
+                <mrow>
+                  <mfenced separators="|">
+                    <mrow>
+                      <msub>
+                        <mrow>
+                          <mi>μ</mi>
+                        </mrow>
+                        <mrow>
+                          <mn>0</mn>
+                        </mrow>
+                      </msub>
+                      <msub>
+                        <mrow>
+                          <mi>M</mi>
+                        </mrow>
+                        <mrow>
+                          <mi>eff</mi>
+                        </mrow>
+                      </msub>
+                      <mi>γ</mi>
+                    </mrow>
+                  </mfenced>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+              <mo>+</mo>
+              <msup>
+                <mrow>
+                  <mfenced separators="|">
+                    <mrow>
+                      <mn>4</mn>
+                      <mi mathvariant="italic">πf</mi>
+                    </mrow>
+                  </mfenced>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mfenced>
+    </math>	.                              (8)</p>
+  <p class="Paragraph" aid="52">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <mi>w</mi>
+    </math> is the width of the sample, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>h</mi></mrow><mrow><mi>rf</mi></mrow></msub></math> is the magnitude of the radiofrequency (RF) magnetic field. According to the calibration (see Methods), <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>h</mi></mrow><mrow><mi>rf</mi></mrow></msub></math>  ≈ 60 µT. We denote <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow><mrow><mi>eff</mi></mrow></msubsup></math> the effective SH angle extracted using this formalism. As will be discussed later, the estimation of an intrinsic <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub><mi> </mi></math>value requires considering additional mechanisms (<i>e.g.</i>, interfacial spin transparency), which can affect its magnitude and cause <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> to differ from the measured <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow><mrow><mi>eff</mi></mrow></msubsup></math>. The behavior of the measured <i>I</i><sub>c</sub> vs. <i>t</i><sub>RhSi</sub> is well described by Eq. (7) at all measurement temperatures, as shown by the solid red lines in Figure 3(d). The value of <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math>, extracted from Eq. (5), is used in Eq. (8) to extract the magnitude of the spin current density <i>J</i><sub>s</sub> = <i>I</i><sub>s</sub> / (<i>t</i><sub>RhSi</sub>.<i>w</i>) at each temperature.</p>
+  <p class="Paragraph" aid="53">Figure 4(a) shows the variation of <i>J</i><sub>s</sub> and <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math> with temperature. We observe that <i>J</i><sub>s</sub> decreases whereas <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math> increases with increasing temperatures. The decrease in <i>J</i><sub>s</sub> can be attributed to increased dissipation of accumulated spin densities at the interface due to both bulk and interfacial spin scattering, which also leads to the observed increase in <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>α</mi></math><sup>54</sup>. The rise in <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math> with temperature signifies a higher probability of spin transfer and increased losses of spin angular momentum from the FM at elevated temperatures. This trend in <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math> also indicates that interfacial spin accumulation decreases with increasing temperature facilitating a more efficient spin transfer between Py and RhSi at higher temperatures. This trend in <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math> could be further attributed to the presence of some level of interfacial disorder (both structural and electronic) whose impact is more pronounced at lower temperature and which consequently reduces the spin-mixing conductance in our Py/RhSi samples. Figure 4(b) shows the temperature dependence of <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math> extracted from the fitting of <i>I</i><sub><i>c</i></sub> vs. <i>t</i><sub><i>RhSi</i></sub> in Figure 3(d). We chose to display <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> as the measured effective spin Hall angle, corrected by the estimated value of the interfacial spin transparency <i>η </i>(as discussed in the following section). Regardless, we observe that both <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math>  decrease with increasing temperatures. The decrease in <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub><mi> </mi></math>with temperature is more straightforward to understand and is expected when the Elliott-Yafet (EY) scattering mechanism dominates the spin relaxation process. Within the EY mechanism, the spin scattering probability scales with the momentum relaxation rate<sup>55</sup>, leading to <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub><mo>∝</mo><msup><mrow><mfenced separators="|"><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi>RhSi</mi></mrow></msub></mrow></mfenced></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></math>, where <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ρ</mi></mrow><mrow><mi mathvariant="italic">RhSi</mi></mrow></msub></math> is the longitudinal resistivity of the RhSi films. We measured <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ρ</mi></mrow><mrow><mi>RhSi</mi></mrow></msub></math>= 109.2 μΩ.cm (56.7 μΩ.cm) at 300 K (10 K), resulting in <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub><mo>=</mo><mi> </mi></math>4.9 nm (7.5 nm). This shorter <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math> at higher temperatures is also due to higher spin resistance (<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>∝</mo><mfrac><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi mathvariant="italic">RhSi</mi></mrow></msub></mrow><mrow><mi>V</mi></mrow></mfrac></math>), where <i>V</i> is the volume in which the spin current diffuses, as predicted by the spin diffusion model<sup>56</sup>. The temperature dependence of <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> and the spin Hall conductivity (SHC), <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>, in RhSi clarifies the mechanisms contributing to the ISHE in our heterostructures. Notably, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> decreases from 1.8% at 10 K to a moderate 0.6% at RT, a behavior similar to that observed in Au films<sup>56</sup>, which are known to exhibit very low intrinsic SHC. </p>
+  <p class="Paragraph" aid="54">Furthermore, it is possible to estimate the SHC of RhSi films. Under the condition where the longitudinal resistivity <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ρ</mi></mrow><mrow><mi>RhSi</mi></mrow></msub><mo>≫</mo><msub><mrow><mi>ρ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>, the SHC is given by: <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></mrow><mrow><msub><mrow><mi>ρ</mi></mrow><mrow><mi>RhSi</mi></mrow></msub></mrow></mfrac><mfenced separators="|"><mrow><mfrac><mrow><mi>ℏ</mi></mrow><mrow><mi>e</mi></mrow></mfrac></mrow></mfenced></math>. The temperature dependence of <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> is displayed in Figure 4(c). The value of <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> decreases from 106 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mfrac><mrow><mi mathvariant="normal">ℏ</mi></mrow><mrow><mi mathvariant="normal">e</mi></mrow></mfrac><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>.</mo><mi>cm</mi><mo>)</mo></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></math> at 10 K to 25<math xmlns="http://www.w3.org/1998/Math/MathML"><mi> </mi><msup><mrow><mfrac><mrow><mi mathvariant="normal">ℏ</mi></mrow><mrow><mi mathvariant="normal">e</mi></mrow></mfrac><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>.</mo><mi>cm</mi><mo>)</mo></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></math>as the temperature increases to 300 K, as shown in Figure 5(c). The total <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>, is characteristically the sum of intrinsic and extrinsic contributions, acting as parallel channels (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub><mo>=</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow><mrow><mi>int</mi></mrow></msubsup><mo>+</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow><mrow><mi>ext</mi></mrow></msubsup></math>). The intrinsic <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow><mrow><mi>int</mi></mrow></msubsup></math>, originating from the spin Berry curvature mechanism, is temperature-independent because it does not rely on the momentum relaxation time and thus is not expected to depend on <i>ρ</i><sub>RhSi</sub>. However, the extrinsic term <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow><mrow><mi>ext</mi></mrow></msubsup></math> originates from various extrinsic scattering mechanisms, such as skew scattering at impurities and phonons, or side-jump scattering in highly resistive materials. This extrinsic contribution is expected to display a temperature dependence that reflects its multiple originating mechanisms. Although we cannot entirely rule out these contributions to the measured signal, assessing their individual contributions remains challenging. For these reasons, in a following section, we rather decide to focus the discussion on the intrinsic Berry curvature source of SHE in RhSi in the context of first-principles calculations.</p>
+  <p class="Paragraph" aid="55">
+    <b>Role of interfacial spin transparency in spin transport across RhSi/Py interface. </b>The generation of a pure spin current through spin pumping does not necessarily ensure that all the spins accumulating at the NM/FM interface will successfully diffuse through the NM layer and undergo spin-to-charge conversion therein. Factors such as electronic band alignment, disorder, and intermixing at the NM/FM interface play a crucial role in determining the probability of spin transmission across the interface. The concept of interfacial spin transparency, denoted <i>η</i>, accounts for all these effects, which influence whether electrons are reflected from the interface or transmitted during spin transport. In the diffusive spin-transport model, <i>η</i> can be expressed as a function of <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi mathvariant="italic">sd</mi></mrow></msub></math> using the following relation<sup>35,57</sup>:</p>
+  <p class="Normal" aid="56">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <mi>η</mi>
+      <mo>=</mo>
+      <mfrac>
+        <mrow>
+          <msubsup>
+            <mrow>
+              <mi>g</mi>
+            </mrow>
+            <mrow>
+              <mo>↑</mo>
+              <mo>↓</mo>
+            </mrow>
+            <mrow>
+              <mi>eff</mi>
+            </mrow>
+          </msubsup>
+          <mtext>  </mtext>
+          <mtext>tanh</mtext>
+          <mfenced separators="|">
+            <mrow>
+              <mfrac>
+                <mrow>
+                  <msub>
+                    <mrow>
+                      <mi>t</mi>
+                    </mrow>
+                    <mrow>
+                      <mi>NM</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                  <msub>
+                    <mrow>
+                      <mi>λ</mi>
+                    </mrow>
+                    <mrow>
+                      <mi>sd</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </mfenced>
+        </mrow>
+        <mrow>
+          <msubsup>
+            <mrow>
+              <mi>g</mi>
+            </mrow>
+            <mrow>
+              <mo>↑</mo>
+              <mo>↓</mo>
+            </mrow>
+            <mrow>
+              <mi>eff</mi>
+            </mrow>
+          </msubsup>
+          <mtext>coth</mtext>
+          <mfenced separators="|">
+            <mrow>
+              <mfrac>
+                <mrow>
+                  <msub>
+                    <mrow>
+                      <mi>t</mi>
+                    </mrow>
+                    <mrow>
+                      <mi>NM</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+                <mrow>
+                  <msub>
+                    <mrow>
+                      <mi>λ</mi>
+                    </mrow>
+                    <mrow>
+                      <mi>sd</mi>
+                    </mrow>
+                  </msub>
+                </mrow>
+              </mfrac>
+            </mrow>
+          </mfenced>
+          <mo>+</mo>
+          <mfrac>
+            <mrow>
+              <mi>h</mi>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <msup>
+                <mrow>
+                  <msub>
+                    <mrow>
+                      <mi>λ</mi>
+                    </mrow>
+                    <mrow>
+                      <mi>sd</mi>
+                    </mrow>
+                  </msub>
+                  <mi>e</mi>
+                </mrow>
+                <mrow>
+                  <mn>2</mn>
+                </mrow>
+              </msup>
+              <msub>
+                <mrow>
+                  <mi>ρ</mi>
+                </mrow>
+                <mrow>
+                  <mi>NM</mi>
+                </mrow>
+              </msub>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </mfrac>
+    </math>  ,                                                       (10) </p>
+  <p class="Normal" aid="57">where <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>ρ</mi></mrow><mrow><mi>NM</mi></mrow></msub></math> is the resistivity of the NM layer, <i>h </i>is Plank’s constant, and <i>e</i> is the elementary charge.</p>
+  <p class="No Spacing" aid="58">
+    <graphic>Display Image</graphic>
+  </p>
+  <p class="No Spacing" aid="59">
+    <b>Figure 4:</b> Temperature-dependent variation of (a) effective spin-mixing conductance (left axis) and generated charge current via spin pumping (right axis), (b) spin Hall angle (left) and spin diffusion length (right) of RhSi, (c) spin Hall conductivity of orthorhombic RhSi films, and (d) interfacial spin transparency of RhSi/Py heterostructures.</p>
+  <p class="Normal" aid="60">The magnitude of <i>η</i> provides a qualitative measure of the spin transparency at the RhSi/Py interfaces. Recent studies suggest that in NM/FM heterostructures, both <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math> and the strength of the SOT are dependent on the precise value of <i>η</i> <sup>35, 58,59</sup>. In Figure 4(d), we display the <i>η</i>-value for RhSi/Py heterointerfaces, which shows a monotonic increase with rising temperature. The spin transparency remains consistently high, varying from 77% at 10 K to 88% at 300 K. This increase in interfacial spin transparency <i>η</i> may be attributed to improved electronic band matching at higher temperatures and the activation of thermally activated spin-transport mechanisms across the interface. Consequently, the spin transport becomes less sensitive to local disorder or imperfections that could otherwise hinder interfacial spin transmission.</p>
+  <p class="Normal" aid="61">We stress out that the specific temperature dependence of each spin-dependent quantity reported in Figure 4 cannot be easily attributed uniquely to one given microscopic mechanism, nor can we exclude some level of extrinsic contribution, as mentioned earlier. This includes spin-dependent scattering at defects and impurities and their rate of change due to temperature-dependent electron-phonon interactions or screening effects. Additional contributions due to thermal expansion (and their mismatch at interfaces), changes in lattice parameters and their impact on strain and the electronic band structure (of both RhSi and the spin-active interfacial region), as well as on the position of the Fermi level are beyond the scope of the present experimental investigation, but could warrant further attention.</p>
+  <p class="Normal" aid="62">
+    <b>Electronic band structure and SHC calculations. </b>To gain insights into the intrinsic origin of spin-to-charge interconversion in RhSi, which is driven by the spin Berry curvature, we performed density functional theory (DFT) calculations using the Vienna Ab<i> initio</i> simulation package for orthorhombic RhSi (space group No. 62) <sup>59, 60</sup>, with the experimentally determined lattice parameter values. Within the framework of the SHE, the externally applied electric field along the <i>β</i>-direction (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mi mathvariant="normal">β</mi></mrow></msub></math>) and the induced spin current along the α-direction, with spin polarization along the <i>γ</i>-direction (<math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>J</mi></mrow><mrow><mi>α</mi></mrow><mrow><mi>γ</mi></mrow></msubsup></math>), are related by the SHC tensor (<math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>αβ</mi></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msubsup></math>) as <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>J</mi></mrow><mrow><mi mathvariant="normal">α</mi></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msubsup></math>=<math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>αβ</mi></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msubsup><msub><mrow><mi>E</mi></mrow><mrow><mi mathvariant="normal">β</mi></mrow></msub></math>. We reframe (<i>α</i>,<i>β</i>,<i>γ</i>) to align with the natural coordinate system (<i>x</i>, <i>y</i>, <i>z</i>), constrained by the experimental geometry and the preferential <i>a</i>-axis texture of the RhSi films (see Figure 3(a)). In this system, the <i>z</i>-axis aligns with the <i>a</i>-axis of RhSi (which also corresponds to the direction of the spin current density, <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mi>J</mi></mrow><mrow><mi>z</mi></mrow></msup></math>), whereas the <i>x</i>- and <i>y</i>-axes lie within the film plane, corresponding to the <i>c</i>- and <i>b</i>-axis directions of RhSi, respectively. Thus, the SHC matrix elements <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">zx</mi></mrow><mrow><mi>y</mi></mrow></msubsup></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">zy</mi></mrow><mrow><mi>x</mi></mrow></msubsup></math> are the relevant components accessible through the experimental technique and geometry (see Table 1). We calculated <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">zx</mi></mrow><mrow><mi>y</mi></mrow></msubsup></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">zy</mi></mrow><mrow><mi>x</mi></mrow></msubsup></math> to be -65 and 190 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mfrac><mrow><mi mathvariant="normal">ℏ</mi></mrow><mrow><mi mathvariant="normal">e</mi></mrow></mfrac><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>.</mo><mi>cm</mi><mo>)</mo></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></math>, respectively, at the Fermi level.</p>
+  <p class="Normal" aid="63">Notably, the experimental value of <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>  at 10 K (126 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mfrac><mrow><mi mathvariant="normal">ℏ</mi></mrow><mrow><mi mathvariant="normal">e</mi></mrow></mfrac><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>.</mo><mi>cm</mi><mo>)</mo></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></math>) closely matches the average of these two inequivalent SHC tensor components. This agreement is consistent with the presence of twin domains oriented in-plane along either the [001] or [010] principal axis directions of RhSi, as supported by XRD and TEM characterizations (see Figure 1 and Supplementary Figure S1). Beyond the quantitative agreement between experiment and theory, the sign and magnitude of the measured SHC are fully consistent with expectations from an intrinsic spin Berry curvature mechanism for a twinned (100)-textured RhSi orthorhombic crystal.</p>
+  <p class="Paragraph" aid="64">
+    <b>Table 1: </b>Calculated spin Hall conductivity of orthorhombic RhSi at the Fermi level. SHC magnitude in units of <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mfrac><mrow><mi mathvariant="normal">ℏ</mi></mrow><mrow><mi mathvariant="normal">e</mi></mrow></mfrac><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>.</mo><mi>cm</mi><mo>)</mo></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></math>. <i>z</i>-direction (<i>x</i> and <i>y</i>) corresponds to [100] axis (in-plane [001] and [010]) of RhSi</p>
+  <table>
+    <tgroup cols="4" frame="all" rowsep="1" colsep="1">
+      <colspec align="left" colname="col1" colnum="1" width="21%" colsep="1" rowsep="1" />
+      <colspec align="left" colname="col2" colnum="2" width="26%" colsep="1" rowsep="1" />
+      <colspec align="left" colname="col3" colnum="3" width="26%" colsep="1" rowsep="1" />
+      <colspec align="left" colname="col4" colnum="4" width="27%" colsep="1" rowsep="1" />
+      <thead>
+        <row rowsep="1">
+          <entry colname="col1" align="left" valign="middle" fill="C0C0C0">
+            <p style="Normal" text_align="left" aid="65" />
+          </entry>
+          <entry colname="col2" align="left" valign="middle" fill="C0C0C0" colsep="0">
+            <p style="Normal" text_align="left" aid="66">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:msup>
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mi mathvariant="italic">σ</mml:mi>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mi mathvariant="italic">x</mml:mi>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:msup>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+          <entry colname="col3" align="left" valign="middle" fill="C0C0C0" colsep="0">
+            <p style="Normal" text_align="left" aid="67">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:msup>
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mi mathvariant="italic">σ</mml:mi>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mi mathvariant="italic">y</mml:mi>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:msup>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+          <entry colname="col4" align="left" valign="middle" fill="C0C0C0" colsep="0">
+            <p style="Normal" text_align="left" aid="68">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:msup>
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mi mathvariant="italic">σ</mml:mi>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mi mathvariant="italic">z</mml:mi>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:msup>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+        </row>
+      </thead>
+      <tbody>
+        <row>
+          <entry colname="col1" align="left" valign="middle">
+            <p style="Normal" text_align="left" aid="69">SG 62</p>
+            <p style="Normal" text_align="left" aid="70">6 independent components</p>
+          </entry>
+          <entry colname="col2" align="left" valign="middle" colsep="0">
+            <p style="Normal" text_align="left" aid="71">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:mfenced separators="|">
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mtable>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:msubsup>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">σ</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">y</mml:mi>
+                                              <mml:mi mathvariant="italic">z</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">x</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                      </mml:msubsup>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:msubsup>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">σ</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">z</mml:mi>
+                                              <mml:mi mathvariant="italic">y</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">x</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                      </mml:msubsup>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                            </mml:mtable>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:mfenced>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+          <entry colname="col3" align="left" valign="middle" colsep="0">
+            <p style="Normal" text_align="left" aid="72">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:mfenced separators="|">
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mtable>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:msubsup>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">σ</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">x</mml:mi>
+                                              <mml:mi mathvariant="italic">z</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">y</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                      </mml:msubsup>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:msubsup>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">σ</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">z</mml:mi>
+                                              <mml:mi mathvariant="italic">x</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">y</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                      </mml:msubsup>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                            </mml:mtable>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:mfenced>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+          <entry colname="col4" align="left" valign="middle" colsep="0">
+            <p style="Normal" text_align="left" aid="73">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:mfenced separators="|">
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mtable>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:msubsup>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">σ</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">x</mml:mi>
+                                              <mml:mi mathvariant="italic">y</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">z</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                      </mml:msubsup>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:msubsup>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">σ</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">y</mml:mi>
+                                              <mml:mi mathvariant="italic">x</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                        <mml:mrow>
+                                          <mml:mstyle>
+                                            <mml:mstyle>
+                                              <mml:mi mathvariant="italic">z</mml:mi>
+                                            </mml:mstyle>
+                                          </mml:mstyle>
+                                        </mml:mrow>
+                                      </mml:msubsup>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn mathvariant="normal">0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                            </mml:mtable>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:mfenced>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="middle">
+            <p style="Normal" text_align="left" aid="74">z [100]</p>
+          </entry>
+          <entry colname="col2" align="left" valign="middle" colsep="0">
+            <p style="Normal" text_align="left" aid="75">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:mfenced separators="|">
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mtable>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mo mathvariant="normal">−</mml:mo>
+                                      <mml:mn mathvariant="normal">190</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>190</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                            </mml:mtable>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:mfenced>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+          <entry colname="col3" align="left" valign="top" colsep="0">
+            <p style="Normal" text_align="left" aid="76">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:mfenced separators="|">
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mtable>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>61</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mo>−</mml:mo>
+                                      <mml:mn>65</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                            </mml:mtable>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:mfenced>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+          <entry colname="col4" align="left" valign="top" colsep="0">
+            <p style="Normal" text_align="left" aid="77">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:mfenced separators="|">
+                      <mml:mrow>
+                        <mml:mstyle>
+                          <mml:mstyle>
+                            <mml:mtable>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mo>−</mml:mo>
+                                      <mml:mn>166</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>185</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                              <mml:mtr>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                                <mml:mtd>
+                                  <mml:mstyle>
+                                    <mml:mstyle>
+                                      <mml:mn>0</mml:mn>
+                                    </mml:mstyle>
+                                  </mml:mstyle>
+                                </mml:mtd>
+                              </mml:mtr>
+                            </mml:mtable>
+                          </mml:mstyle>
+                        </mml:mstyle>
+                      </mml:mrow>
+                    </mml:mfenced>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+        </row>
+      </tbody>
+    </tgroup>
+  </table>
+  <p class="Paragraph" aid="78">We calculated the <i>k</i>-resolved spin Berry curvature of the band structure and the energy-dependent SHC. As shown in Figures 5(a) and 5(b), the red and blue color-coded scales denote significant positive and negative contributions to the spin Berry curvature, respectively. Orthorhombic B31-RhSi exhibits topological features with multiple Dirac nodes and a symmetry-protected Dirac nodal line in its band structure<sup>22</sup>. Specifically, the band structure reveals multiple band crossings along high-symmetry (HS) lines, starting from the HS point <i>S</i> in its 3D Brillouin Zone (BZ). Additionally, symmetry-protected band crossings occur along the SX lines near the Fermi energy, leading to a symmetry-protected nodal line around the <i>S</i>-point on the <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>k</mi></mrow><mrow><mi>x</mi></mrow></msub><mo>=</mo><mi>π</mi></math> plane. Moreover, the SY, TR, and RU HS lines are identified as fourfold-degenerate HS lines enforced by the crystal symmetries. As shown clearly in Figures 5(a) and 5(b), these fourfold-degenerate HS lines serve as sources of substantial spin Berry curvature distributions <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi mathvariant="normal">Ω</mi></mrow><mrow><mi mathvariant="italic">zy</mi></mrow><mrow><mi>x</mi></mrow></msubsup></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi mathvariant="normal">Ω</mi></mrow><mrow><mi mathvariant="italic">zx</mi></mrow><mrow><mi>y</mi></mrow></msubsup></math>. Moreover, because the SHC depends on the Fermi level, it varies rapidly when the Fermi energy shifts by only a few tens of meV. Figures 5(c) and 5(d) illustrate that both <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">zy</mi></mrow><mrow><mi>x</mi></mrow></msubsup></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">zx</mi></mrow><mrow><mi>y</mi></mrow></msubsup></math> exhibit peaks of 587 and -137 <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mfrac><mrow><mi mathvariant="normal">ℏ</mi></mrow><mrow><mi mathvariant="normal">e</mi></mrow></mfrac><mo>(</mo><mi mathvariant="normal">Ω</mi><mo>.</mo><mi>cm</mi><mo>)</mo></mrow><mrow><mo>-</mo><mn>1</mn></mrow></msup></math>, respectively, when the Fermi energy is positioned at approximately -0.1 eV, which is near the band crossing points along the SX lines. This energy-dependent analysis indicates a potential strategy for enhancing the SHE in RhSi by fine-tuning the Fermi level position, which could be achieved through techniques such as epitaxial strain, external pressure, substitutional doping or electrostatic gating. </p>
+  <p class="Paragraph" aid="79">
+    <graphic>Display Image</graphic>
+  </p>
+  <p class="Paragraph" aid="80">
+    <b>Figure 5</b>: Spin Berry curvature resolved band structure along high-symmetry lines of the BZ for (a) <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi mathvariant="normal">Ω</mi></mrow><mrow><mi mathvariant="italic">zy</mi></mrow><mrow><mi>x</mi></mrow></msubsup></math> and (b) <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi mathvariant="normal">Ω</mi></mrow><mrow><mi mathvariant="italic">zx</mi></mrow><mrow><mi>y</mi></mrow></msubsup></math> of orthorhombic RhSi. Red (blue) denotes positive (negative) contributions. (c, d) Corresponding energy-dependent <i>k</i>-integrated SHC tensor elements accessible experimentally.</p>
+  <p class="No Spacing" aid="81">
+    <label>3.</label>
+    <b>Conclusions </b>
+  </p>
+  <p class="No Spacing" aid="82">In summary, we investigated spin pumping and the ISHE in textured-epitaxial (100)-RhSi topological semimetal thin films, grown on Si(111) substrates, which crystallized in the orthorhombic structure with the Pnma space group No. 62. We demonstrated that, in the presence of RhSi, the magnetization dynamics are dominated by the spin-pumping effect, which can be adjusted by changing the thickness of RhSi and Py. We evaluated the Gilbert damping parameter, spin-mixing conductance, interfacial spin transparency, spin Hall angle, and SHC for the RhSi/Py system by modeling the experimental results. Additionally, we achieved broad tunability of these parameters with system temperature and RhSi thickness. At the lowest accessible temperature (10 K), RhSi/Py heterostructures displayed a maximum spin Hall angle of 1.8% for RhSi, a spin-mixing conductance of 34.7 nm⁻², and an interfacial spin transparency of 88%. The substantial intrinsic SHC, along with the high interfacial spin transparency in RhSi/Py, suggest that orthorhombic RhSi is a promising material for pure spin current-based spintronics and spin-orbitronics applications. The values of <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow><mrow><mi>eff</mi></mrow></msubsup></math>  and <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>η</mi></math> for the RhSi/Py interface are significantly higher than those of the widely used Pt/Py interface and compare positively with a number of other canonical (<i>e.g.</i>, Pt/YIG) and more exotic NM/FM heterostructures, such as: incorporating topological insulators, van der Waals layered transition metal dichalcogenides or Heusler alloys, and frequently studied in spintronic devices (as summarized in Table 2). This further confirms that RhSi serves as an excellent spin sink, resulting in a robust spin pumping effect. The temperature dependence of <i>η</i>, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>σ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>, <i>M</i><sub>eff</sub>, <i>α</i>,<i> </i><math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow></msub></math> provides essential guidance for selecting the appropriate material combination for spintronics devices with desired operating conditions. However, for spin-based device applications, these parameters can be further optimized by selecting different NM topological semimetals, engineering interfacial layers (<i>e.g.</i>, to tailor Rashba spin-orbit coupling<sup>61</sup>, or enhance interfacial spin transparency), and adjusting their thicknesses, in conjunction with a chosen FM layer. Therefore, the parameter space for enhancing the functionalities and performance of topological semimetal/FM interfaces for spintronics remains largely unexplored.</p>
+  <p class="Normal" aid="83">Our findings may pave the way for the development of spin-orbitronics devices based on newly synthesized topological Dirac semimetals in thin film form, especially in applications such as SOT magnetic random-access memories, where <i>η</i>, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>, and <i>α</i> play a critical role in enhancing switching speed and overall efficiency. We believe that various strategies, such choosing specific combinations of FM and NM materials, electrostatic field effect, strain, or tuning materials’ composition and Fermi level via chemical doping, could enhance the intrinsic SHC, improve interfacial spin current transport, as well as increase the overall efficiency of spin-to-charge current conversion. Furthermore, disentangling the contributions of the putative orbital Hall effect<sup>62, 63</sup> where finite spin-orbit interaction is not required from the overall transverse signal attributed to the SHE opens up new possibilities in the emerging field of orbitronics, potentially allowing the generation and propagation of orbital rather than spin information over distances far exceeding characteristic spin diffusion lengths<sup>64</sup>.</p>
+  <p class="Normal" aid="84">
+    <b>Table 2:</b> Comparison of the (effective) spin-mixing conductance (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>g</mi></mrow><mrow><mo>↑</mo><mo>↓</mo></mrow></msub></math>), spin diffusion length (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>λ</mi></mrow><mrow><mi>sd</mi></mrow></msub></math>), spin Hall angle (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>θ</mi></mrow><mrow><mi>SH</mi></mrow></msub></math>) and interfacial spin transparency (<math xmlns="http://www.w3.org/1998/Math/MathML"><mi>η</mi></math>) of the RhSi/Py samples studied here with selected values at spin Hall material/FM interfaces taken from the literature. N.A. stands for data not available. </p>
+  <table>
+    <tgroup cols="5" frame="all" rowsep="1" colsep="1">
+      <colspec align="left" colname="col1" colnum="1" width="34%" colsep="1" rowsep="1" />
+      <colspec align="left" colname="col2" colnum="2" width="18%" colsep="1" rowsep="1" />
+      <colspec align="left" colname="col3" colnum="3" width="16%" colsep="1" rowsep="1" />
+      <colspec align="left" colname="col4" colnum="4" width="16%" colsep="1" rowsep="1" />
+      <colspec align="left" colname="col5" colnum="5" width="16%" colsep="1" rowsep="1" />
+      <thead>
+        <row rowsep="1">
+          <entry colname="col1" align="left" valign="top" fill="C0C0C0">
+            <p style="Normal" text_align="left" aid="85">Heterostructures</p>
+          </entry>
+          <entry colname="col2" align="left" valign="top" fill="C0C0C0">
+            <p style="Normal" text_align="left" aid="86">
+              <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                <mml:mstyle>
+                  <mml:msub>
+                    <mml:mrow>
+                      <mml:mstyle>
+                        <mml:mstyle>
+                          <mml:mi mathvariant="italic">g</mml:mi>
+                        </mml:mstyle>
+                      </mml:mstyle>
+                    </mml:mrow>
+                    <mml:mrow>
+                      <mml:mstyle>
+                        <mml:mstyle>
+                          <mml:mo>↑</mml:mo>
+                          <mml:mo>↓</mml:mo>
+                        </mml:mstyle>
+                      </mml:mstyle>
+                    </mml:mrow>
+                  </mml:msub>
+                </mml:mstyle>
+              </mml:math> (nm<sup>-2</sup>)</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top" fill="C0C0C0">
+            <p style="Normal" text_align="left" aid="87">
+              <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                <mml:mstyle>
+                  <mml:msub>
+                    <mml:mrow>
+                      <mml:mstyle>
+                        <mml:mstyle>
+                          <mml:mi mathvariant="italic">λ</mml:mi>
+                        </mml:mstyle>
+                      </mml:mstyle>
+                    </mml:mrow>
+                    <mml:mrow>
+                      <mml:mstyle>
+                        <mml:mstyle>
+                          <mml:mi mathvariant="normal">s</mml:mi>
+                          <mml:mi mathvariant="normal">d</mml:mi>
+                        </mml:mstyle>
+                      </mml:mstyle>
+                    </mml:mrow>
+                  </mml:msub>
+                </mml:mstyle>
+              </mml:math> (nm)</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top" fill="C0C0C0">
+            <p style="Normal" text_align="left" aid="88">
+              <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                <mml:mstyle>
+                  <mml:msub>
+                    <mml:mrow>
+                      <mml:mstyle>
+                        <mml:mstyle>
+                          <mml:mi mathvariant="italic">θ</mml:mi>
+                        </mml:mstyle>
+                      </mml:mstyle>
+                    </mml:mrow>
+                    <mml:mrow>
+                      <mml:mstyle>
+                        <mml:mstyle>
+                          <mml:mi mathvariant="normal">S</mml:mi>
+                          <mml:mi mathvariant="normal">H</mml:mi>
+                        </mml:mstyle>
+                      </mml:mstyle>
+                    </mml:mrow>
+                  </mml:msub>
+                </mml:mstyle>
+              </mml:math> (%)</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top" fill="C0C0C0">
+            <p style="Normal" text_align="left" aid="89">
+              <display type="math">
+                <mml:math alttext="oMath" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+                  <mml:mstyle>
+                    <mml:mi mathvariant="italic">η</mml:mi>
+                  </mml:mstyle>
+                </mml:math>
+              </display>
+            </p>
+          </entry>
+        </row>
+      </thead>
+      <tbody>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="90">RhSi/Py (This work)</p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="91">34.7 </p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="92">7.5</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="93">1.8 </p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="94">0.88</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="95">Pt/Py<sup>37</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="96">15.2</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="97">1.4</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="98">19</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="99">0.25</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="100">Pd/Py<sup>65</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="101">14.0</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="102">5.8</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="103">N.A.</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="104">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="105">Au/YIG<sup>66</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="106">2.7</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="107">60</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="108">8.4</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="109">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="110">Ag/YIG<sup>66</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="111">5.2</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="112">700</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="113">0.68</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="114">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="115">W/YIG<sup>66</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="116">4.5</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="117">2.1</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="118">14</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="119">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="120">Ta/YIG<sup>66</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="121">5.4</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="122">1.9</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="123">7.1</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="124">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="125">Pt/YIG<sup>66</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="126">6.9</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="127">7.3</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="128">10</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="129">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="130">Bi<sub>2</sub>Se<sub>3</sub>/CoFeB<sup>67</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="131">12</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="132">5.0</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="133">43</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="134">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="135">CoSi/CoFeB<sup>25</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="136">N.A.</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="137">4.4</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="138">3.4</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="139">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="140">MoS<sub>2</sub>/CoFeB<sup>68</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="141">14.3</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="142">7.83</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="143">N.A.</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="144">N.A.</p>
+          </entry>
+        </row>
+        <row>
+          <entry colname="col1" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="145">Pt/Co<sub>2</sub>FeAl<sub>0.5</sub>Si<sub>0.5</sub><sup>51</sup></p>
+          </entry>
+          <entry colname="col2" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="146">3.7</p>
+          </entry>
+          <entry colname="col3" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="147">3.06</p>
+          </entry>
+          <entry colname="col4" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="148">1.6</p>
+          </entry>
+          <entry colname="col5" align="left" valign="top">
+            <p style="Normal" text_align="left" aid="149">N.A.</p>
+          </entry>
+        </row>
+      </tbody>
+    </tgroup>
+  </table>
+  <p class="Normal" aid="150">
+    <b>4. Methods</b>
+  </p>
+  <p class="Normal" aid="151">
+    <b>A. Magnetron sputtering growth</b>
+  </p>
+  <p class="No Spacing" aid="152">Thin films of RhSi(<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>t</mi></mrow><mrow><mi>RhSi</mi></mrow></msub></math>)/Py(<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>t</mi></mrow><mrow><mi>Py</mi></mrow></msub></math>)/SiO<sub>x</sub>(3 nm) were grown employing a BESTEC UHV magnetron sputtering system on (111)-oriented Si single-crystal substrates. The thickness of the RhSi layer was varied from 19 nm to 55 nm, and the Py layer thickness ranged from 6.6 nm to 30 nm. Before the deposition process began, the chamber was evacuated to a base pressure of less than 5 × 10<sup>-9</sup> mbar, with the process gas (Ar 5 N) pressure set to 3 × 10<sup>-3</sup> mbar. The target-to-substrate distance was maintained at 18.6 cm to ensure optimal sputtering conditions. To achieve spatial uniformity, the substrate was rotated at 24 rpm during deposition. The growth of (100)-oriented RhSi films was conducted at 680°C, with Rh and Si sources in confocal geometry operated at 15 W DC power and 80 W RF power, respectively. Following the RhSi deposition, the ferromagnetic Py layer was deposited at room temperature using a DC power of 40 W applied to a Ni<sub>81</sub>Fe<sub>19</sub> target. Each sample was capped <i>in situ</i> with a protective Si layer to prevent oxidation of the metallic silicide or permalloy films. The deposition conditions were carefully optimized and maintained consistently for all samples.</p>
+  <p class="Normal" aid="153">
+    <b>B. Characterizations</b>
+  </p>
+  <p class="Normal" aid="154">Symmetric and asymmetric X-ray diffraction (XRD) scans were carried out using a Panalytical XPert<sup>3</sup> XRD diffractometer with Cu Kα<sub>1</sub> radiation (λ = 1.5406 Å). The electron density, interface roughness, and layer thicknesses were determined through X-ray reflectivity measurements. Surface topography was analyzed using atomic force microscopy (AFM) with an MFP-3D Origin microscope from Asylum Research (Oxford Instruments). TEM was conducted with a JEOL JEM F200, operated at an acceleration voltage of 200 kV and equipped with a GATAN OneView CMOS camera for fast imaging. Local EDS analysis was performed using a dual 100 mm<sup>2</sup> window-less silicon drift detector.</p>
+  <p class="Normal" aid="155">For longitudinal resistivity measurements, we employed a Physical Properties Measurement System (PPMS) Quantum Design cryostat and ultrasonically bonded aluminum wires to the corners of the square samples in a van der Pauw geometry. Frequency-dependent FMR measurements were conducted with a NanOsc FMR setup, integrated with a Quantum Design PPMS. The sample, typically 3 mm x 5 mm in size, was positioned in a flip-chip configuration atop a 200 μm wide coplanar waveguide (CPW). FMR measurements were conducted across frequencies ranging from 4 to 20 GHz (and up to 40 GHz), spanning temperatures from 10 K to 300 K, in an in-plane geometry. As per the careful RF power <i>vs.</i> frequency calibration provided by the FMR spectrometer instrument provider (NanOsc), the RF field magnitude is estimated to be 60 µT and nearly frequency-independent in the 4 to 20 GHz range used for this study. The magnetic field was swept across a predefined range while the frequency remained constant. To measure the ISHE, electrical contacts were established on opposite sides of the long edge of the sample using silver paste and platinum wires, and the ISH voltage was measured using a Keithley 2182A nanovoltmeter. We have also carefully verified and optimized the response of our cryogenic NanOsc FMR setup using standard Ni<sub>81</sub>Fe<sub>19</sub>/Pt thin film heterostructures, which yield values of spin-mixing conductance, spin Hall angle and spin diffusion length within the characteristically reported values in the literature for this specific benchmark system for spin-pumping/ISHE experiments.</p>
+  <p class="Normal" aid="156">
+    <b>C. First-principles calculations</b>
+  </p>
+  <p class="Paragraph" aid="157">The exchange-correlation potential was described using the generalized gradient approximation, following the Perdew-Burke-Ernzerhof parametrization scheme<sup>69</sup>. A <i>k</i>-point grid of 8 × 8 × 8 was employed, and the total energy convergence criterion was set to <math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mrow><mn>10</mn></mrow><mrow><mo>-</mo><mn>6</mn></mrow></msup></math> eV. From DFT calculations, we projected the ab initio DFT Bloch wavefunctions into highly symmetric atomic-orbital-like Wannier functions using a full-potential local-orbital minimum-basis code (FPLO)<sup>70</sup>. This allowed us to generate the corresponding tight-binding (TB) model Hamiltonian, which fully respects the symmetry of the materials under study. In the context of SHE, the applied electric field along the <i>β</i>-direction (<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>E</mi></mrow><mrow><mi>β</mi></mrow></msub></math>) and the induced spin current along the α-direction with spin polarization along the <i>γ</i>-direction (<math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>J</mi></mrow><mrow><mi>α</mi></mrow><mrow><mi>γ</mi></mrow></msubsup></math>) are related by the SHC tensor (<math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">αβ</mi></mrow><mrow><mi>γ</mi></mrow></msubsup></math>) as <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>J</mi></mrow><mrow><mi>α</mi></mrow><mrow><mi>γ</mi></mrow></msubsup></math><i>=</i><math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">αβ</mi></mrow><mrow><mi>γ</mi></mrow></msubsup><msub><mrow><mi>E</mi></mrow><mrow><mi>β</mi></mrow></msub></math>. Using the obtained TB Hamiltonian, the intrinsic SHC tensor <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi mathvariant="normal">σ</mi></mrow><mrow><mi>αβ</mi></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msubsup></math> was calculated via the Kubo formula:</p>
+  <p class="Normal" aid="158">        <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi>σ</mi></mrow><mrow><mi mathvariant="italic">αβ</mi></mrow><mrow><mi>γ</mi></mrow></msubsup><mo>=</mo><mi>e</mi><mi mathvariant="normal">ℏ</mi><msub><mo>∫</mo><mrow><mi mathvariant="italic">BZ</mi></mrow></msub><mrow><mfrac><mrow><mi>d</mi><mi mathvariant="bold-italic">k</mi></mrow><mrow><mo>(</mo><msup><mrow><mn>2</mn><mi>π</mi><mo>)</mo></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow><munder><mo>∑</mo><mrow><mi>n</mi></mrow></munder><mrow><msub><mrow><mi>f</mi></mrow><mrow><mi>n</mi><mi mathvariant="bold-italic">k</mi></mrow></msub></mrow><msubsup><mrow><mi mathvariant="normal">Ω</mi></mrow><mrow><mi mathvariant="normal">n</mi><mo>,</mo><mi>αβ</mi></mrow><mrow><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">S</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msub></mrow></msubsup><mfenced separators="|"><mrow><mi mathvariant="bold">k</mi></mrow></mfenced><mo>,</mo><mi mathvariant="normal"> </mi><mi mathvariant="normal"> </mi></math>                                                     (11)</p>
+  <p class="Normal" aid="159">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <msubsup>
+        <mrow>
+          <mi mathvariant="normal">Ω</mi>
+        </mrow>
+        <mrow>
+          <mi mathvariant="normal">n</mi>
+          <mo>,</mo>
+          <mi>αβ</mi>
+        </mrow>
+        <mrow>
+          <msub>
+            <mrow>
+              <mover accent="true">
+                <mrow>
+                  <mi mathvariant="normal">S</mi>
+                </mrow>
+                <mo>̂</mo>
+              </mover>
+            </mrow>
+            <mrow>
+              <mi mathvariant="normal">γ</mi>
+            </mrow>
+          </msub>
+        </mrow>
+      </msubsup>
+      <mfenced separators="|">
+        <mrow>
+          <mi mathvariant="bold">k</mi>
+        </mrow>
+      </mfenced>
+      <mo>=</mo>
+      <mo>-</mo>
+      <mn>2</mn>
+      <mi>Im</mi>
+      <munder>
+        <mo>∑</mo>
+        <mrow>
+          <mi mathvariant="normal">m</mi>
+          <mo>≠</mo>
+          <mi mathvariant="normal">n</mi>
+        </mrow>
+      </munder>
+      <mrow>
+        <mfrac>
+          <mrow>
+            <mo>&lt;</mo>
+            <mi mathvariant="normal">n</mi>
+            <mfenced separators="|">
+              <mrow>
+                <mi mathvariant="bold">k</mi>
+              </mrow>
+            </mfenced>
+            <mfenced open="|" close="|" separators="|">
+              <mrow>
+                <msubsup>
+                  <mrow>
+                    <mi>j</mi>
+                  </mrow>
+                  <mrow>
+                    <mi mathvariant="normal">α</mi>
+                  </mrow>
+                  <mrow>
+                    <msub>
+                      <mrow>
+                        <mover accent="true">
+                          <mrow>
+                            <mi mathvariant="normal">S</mi>
+                          </mrow>
+                          <mo>̂</mo>
+                        </mover>
+                      </mrow>
+                      <mrow>
+                        <mi mathvariant="normal">γ</mi>
+                      </mrow>
+                    </msub>
+                  </mrow>
+                </msubsup>
+              </mrow>
+            </mfenced>
+            <mi mathvariant="normal">m</mi>
+            <mfenced separators="|">
+              <mrow>
+                <mi mathvariant="bold">k</mi>
+              </mrow>
+            </mfenced>
+            <mo>&gt;</mo>
+            <mo>&lt;</mo>
+            <mi mathvariant="normal">m</mi>
+            <mfenced separators="|">
+              <mrow>
+                <mi mathvariant="bold">k</mi>
+              </mrow>
+            </mfenced>
+            <mfenced open="|" close="|" separators="|">
+              <mrow>
+                <msub>
+                  <mrow>
+                    <mover accent="true">
+                      <mrow>
+                        <mi mathvariant="normal">v</mi>
+                      </mrow>
+                      <mo>̂</mo>
+                    </mover>
+                  </mrow>
+                  <mrow>
+                    <mi mathvariant="normal">β</mi>
+                  </mrow>
+                </msub>
+              </mrow>
+            </mfenced>
+            <mi mathvariant="normal">n</mi>
+            <mfenced separators="|">
+              <mrow>
+                <mi mathvariant="bold">k</mi>
+              </mrow>
+            </mfenced>
+            <mo>&gt;</mo>
+          </mrow>
+          <mrow>
+            <msup>
+              <mrow>
+                <mo>(</mo>
+                <msub>
+                  <mrow>
+                    <mi mathvariant="normal">E</mi>
+                  </mrow>
+                  <mrow>
+                    <mi mathvariant="normal">n</mi>
+                  </mrow>
+                </msub>
+                <mfenced separators="|">
+                  <mrow>
+                    <mi mathvariant="bold">k</mi>
+                  </mrow>
+                </mfenced>
+                <mo>-</mo>
+                <msub>
+                  <mrow>
+                    <mi mathvariant="normal">E</mi>
+                  </mrow>
+                  <mrow>
+                    <mi mathvariant="normal">m</mi>
+                  </mrow>
+                </msub>
+                <mfenced separators="|">
+                  <mrow>
+                    <mi mathvariant="bold">k</mi>
+                  </mrow>
+                </mfenced>
+                <mo>)</mo>
+              </mrow>
+              <mrow>
+                <mn>2</mn>
+              </mrow>
+            </msup>
+          </mrow>
+        </mfrac>
+        <mo>.</mo>
+      </mrow>
+    </math>                                (12)</p>
+  <p class="Normal" aid="160">where <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mover accent="true"><mrow><mi>j</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">α</mi></mrow><mrow><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">S</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msub></mrow></msubsup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>{</mo><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">v</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">α</mi></mrow></msub><mo>,</mo><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">S</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msub><mo>}</mo></math> is the conventional spin current operator, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mi mathvariant="normal">Ω</mi></mrow><mrow><mi mathvariant="normal">n</mi><mo>,</mo><mi> αβ</mi></mrow><mrow><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">S</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msub></mrow></msubsup><mfenced separators="|"><mrow><mi mathvariant="bold">k</mi></mrow></mfenced></math> represents the spin Berry curvature. <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">S</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">γ</mi></mrow></msub></math> is the spin operator, <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi mathvariant="normal">E</mi></mrow><mrow><mi mathvariant="normal">n</mi></mrow></msub><mfenced separators="|"><mrow><mi mathvariant="bold">k</mi></mrow></mfenced></math> is the eigenvalue for the <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi mathvariant="normal">n</mi></mrow><mrow><mi>th</mi></mrow></msub></math> eigenstate <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>|</mo><mi mathvariant="normal">n</mi><mfenced separators="|"><mrow><mi mathvariant="bold">k</mi></mrow></mfenced><mo>&gt;</mo></math> at momentum <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="bold">k</mi></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">v</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">α</mi><mfenced separators="|"><mrow><mi mathvariant="normal">β</mi></mrow></mfenced></mrow></msub></math> is the <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">α</mi><mo>(</mo><mi mathvariant="normal">β</mi></math>) component of the band velocity operator defined by <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mover accent="true"><mrow><mi mathvariant="normal">v</mi></mrow><mo>̂</mo></mover></mrow><mrow><mi mathvariant="normal">α</mi><mfenced separators="|"><mrow><mi mathvariant="normal">β</mi></mrow></mfenced></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi mathvariant="normal">ℏ</mi></mrow></mfrac><mfrac><mrow><mo>∂</mo><mover accent="true"><mrow><mi>H</mi></mrow><mo>̂</mo></mover><mfenced separators="|"><mrow><mi mathvariant="bold-italic">k</mi></mrow></mfenced></mrow><mrow><mo>∂</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>α</mi><mo>(</mo><mi>β</mi><mo>)</mo></mrow></msub></mrow></mfrac></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>f</mi></mrow><mrow><mi>n</mi><mi mathvariant="bold-italic">k</mi></mrow></msub></math> is the Fermi-Dirac distribution function. For the integration in Eq. (11), a uniform 240<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>×</mo></math>240<math xmlns="http://www.w3.org/1998/Math/MathML"><mo>×</mo></math>240 <i>k</i>-grid was used to perform the k-space summation.</p>
+  <p class="Paragraph" aid="161">We aligned the <i>z</i>-axis with the crystallographic a-axis, corresponding to the experimental setup where the spin current flows along the <i>z</i>-axis (crystallographic <i>a</i>-axis) and the charge current flows along either the <i>x</i>- or <i>y</i>-axis. Orthorhombic RhSi belongs to the space group Pnma, which is defined by the twofold screw rotations {<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mn>2</mn></mrow><mrow><mn>001</mn></mrow></msub></math> | <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, 0, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>}, {<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mn>2</mn></mrow><mrow><mn>010</mn></mrow></msub></math> | 0, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, 0} and inversion symmetry <math xmlns="http://www.w3.org/1998/Math/MathML"><mfenced open="{" close="|" separators="|"><mrow><mo>-</mo><mn>1</mn><mi mathvariant="normal"> </mi></mrow></mfenced><mi mathvariant="normal"> </mi><mn>0</mn></math>}. These symmetries combine to give three screw axis operations {<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mn>2</mn></mrow><mrow><mn>001</mn></mrow></msub></math> | <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, 0, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>}, {<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mn>2</mn></mrow><mrow><mn>100</mn></mrow></msub></math> | <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>}, and {<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mn>2</mn></mrow><mrow><mn>010</mn></mrow></msub></math> | 0, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, 0}, as well as three glide plane operations {<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>m</mi></mrow><mrow><mn>001</mn></mrow></msub></math> | <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, 0, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>}, {<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>m</mi></mrow><mrow><mn>100</mn></mrow></msub></math> | <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>}, and {<math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mrow><mi>m</mi></mrow><mrow><mn>010</mn></mrow></msub></math> | 0, <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></math>, 0}. The material also exhibits time-reversal symmetry. Constrained by these symmetry operations, many SHC tensor elements are forced to zero, leaving only six independent non-zero elements, as shown in Table 1.</p>
+  <p class="Normal" aid="162">
+    <b>Supporting Information</b>
+  </p>
+  <p class="Normal" aid="163">RhSi TEM grain analysis; longitudinal resistivity of RhSi crystalline thin films; temperature- and thickness-dependence of Gilbert damping parameter and saturation magnetization; Permalloy thickness-dependent FMR; symmetric and antisymmetric components of ISH voltage measurements.</p>
+  <p class="Normal" aid="164">
+    <b>Corresponding Authors</b>
+  </p>
+  <p class="Normal" aid="165">Surya N. Panda: <underline> HYPERLINK "mailto:surya.panda@cpfs.mpg.de" </underline><underline>surya.panda@cpfs.mpg.de</underline></p>
+  <p class="Normal" aid="166">Edouard Lesne: <underline> HYPERLINK "mailto:edouard.lesne@cpfs.mpg.de" </underline><underline>edouard.lesne@cpfs.mpg.de</underline></p>
+  <p class="Normal" aid="167">Claudia Felser: <underline> HYPERLINK "mailto:claudia.felser@cpfs.mpg.de" </underline><underline>claudia.felser@cpfs.mpg.de</underline></p>
+  <p class="Normal" aid="168">
+    <b>Notes</b>
+  </p>
+  <p class="Normal" aid="169">The authors declare no competing financial interest.</p>
+  <p class="Normal" aid="170">
+    <b>Acknowledgments</b>
+  </p>
+  <p class="Normal" aid="171">This work was supported by the Horizon 2020 FETPROAC Project No. SKYTOP-824123, “Skyrmion-Topological Insulator and Weyl Semimetal Technology” and the Sächsische Aufbaubank - Förderbank (SAB) project “Topologische Spintronic: CMOS-kompatible Materialien aus der B20-Familie (TOP20),” Cluster No. 4188. Q.Y. gratefully acknowledges funding from the Otto Hahn Award of the Max Planck Society, under funding No. 85931. We acknowledge the use of the facilities in the Dresden Center for Nanoanalysis (DCN) at the Technische Universität Dresden.</p>
+  <p class="Normal" aid="172">
+    <b>References</b>
+  </p>
+  <p class="Normal" aid="173">(1) Burkov, A. A.  Topological Semimetals. <i>Nat. Mater.</i> <b>2016</b>, 15, 1145-1148.</p>
+  <p class="Normal" aid="174">(2) Vafek O.; Vishwanath A. Dirac Fermions in Solids: From High-Tc Cuprates and Graphene to Topological Insulators and Weyl Semimetals. <i>Annu. Rev. Condens. Matter Phys.</i> <b>2014</b>, 5, 83-112.</p>
+  <p class="Normal" aid="175">(3) Yan, B.; Felser C. Topological Materials: Weyl Semimetals. <i>Annu. Rev. Condens. Matter Phys.</i> <b>2017</b>, 8, 337-354.</p>
+  <p class="Normal" aid="176">(4) Bradlyn, B.; Cano, J.; Wang, Z.; Vergniory, M. G.; Felser, C.; Cava, R. J.; Bernevig, B. A. Beyond Dirac and Weyl Fermions: Unconventional Quasiparticles in Conventional Crystals. <i>Science</i> <b>2016</b>, 353, aaf5037.</p>
+  <p class="Normal" aid="177">(5) Soumyanarayanan, A.; Reyren, N.; Fert, A.; Panagopoulos C. Emergent Phenomena Induced by Spin-Orbit Coupling at Surfaces and Interfaces. <i>Nature</i> <b>2016</b>, 539, 509-517.</p>
+  <p class="Normal" aid="178">(6) Pezo, A.; Ovalle, D. G.; Manchon, A. Orbital Hall Physics in Two-Dimensional Dirac Materials. <i>Phys. Rev. B</i> <b>2023</b>, 108, 075427.</p>
+  <p class="Normal" aid="179">(7) Sun, Y.; Zhang, Y.; Felser, C.; Yan, B. Strong Intrinsic Spin Hall Effect in the TaAs Family of Weyl Semimetals. <i>Phys. Rev. Lett.</i> <b>2016</b>, 117, 146403.</p>
+  <p class="Normal" aid="180">(8) Gilbert, M. J. Topological Electronics. <i>Commun. Phys.</i> <b>2021</b>, 4, 70. </p>
+  <p class="Normal" aid="181">(9) Duan, J.; Hu, S.; Wang, P.; Zhang, D.; Jiang, Y. Topological Quantum Materials for Spintronics. <i>Metal Mat.</i> <b>2024</b>, 1, e24.</p>
+  <p class="Normal" aid="182">(10) Wang, Y.; Yang, H. Spin-Orbit Torques Based on Topological Materials. <i>Acc. Mater. Res.</i> <b>2022</b>, 3, 1061-1072.</p>
+  <p class="Normal" aid="183">(11) Jin, K. H.; Jiang, W.; Sethi, G.; Liu, F. Topological Quantum Devices: A Review. <i>Nanoscale</i> <b>2023</b>, 15, 12787.</p>
+  <p class="Normal" aid="184">(12) Hasan, M. Z.; Chang, G.; Belopolski, I.; Bian, G.; Xu, S.-Y.; Yin, J.-X. Weyl, Dirac and High-Fold Chiral Fermions in Topological Quantum Matter. <i>Nat. Rev. Mater.</i> <b>2021</b>, 6, 784-803.</p>
+  <p class="Normal" aid="185">(13) Chang, G.; Xu, S.-Y.; Wieder, B. J.; Sanchez, D. S.; Huang, S.-M.; Belopolski, I.; Chang, T.-R.; Zhang, S.; Bansil, A.; Lin, H.; Hasan, M. Z. Unconventional Chiral Fermions and Large Topological Fermi Arcs in RhSi. <i>Phys. Rev. Lett.</i> <b>2017</b>, 119, 206401.</p>
+  <p class="Normal" aid="186">(14) Rao, Z.; Li, H.; Zhang, T.; Tian, S.; Li, C.; Fu, B.; Tang, C.; Wang, L.; Li, Z.; Fan, W.; Li, J.; Huang, Y.; Liu, Z.; Long, Y.; Fang, C.; Weng, H.; Shi, Y.; Lei, H.; Sun, Y.; Qian, T.; Ding, H. Observation of Unconventional Chiral Fermions with Long Fermi Arcs in CoSi. <i>Nature</i> <b>2019</b>, 567, 496-499.</p>
+  <p class="Normal" aid="187">(15) Yuan, Q.; Zhou, L.; Rao, Z.; Tian, S.; Zhao, W.; Xue, C.; Liu, Y.; Zhang, T.; Tang, C.; Shi, Z.; Jia, Z.; Weng, H.; Ding, H.; Sun, Y.; Lei, H.; Li, S. Quasiparticle Interference Evidence of the Topological Fermi Arc States in Chiral Fermionic Semimetal CoSi. <i>Sci. Adv.</i> <b>2019</b>, 5, eaaw9485.</p>
+  <p class="Normal" aid="188">(16) Li, P.; Wu, W.; Wen, Y.; Zhang, C.; Zhang, J.; Zhang, S.; Yu, Z.; Yang, S. A.; Manchon, A.; Zhang, X. Spin-Momentum Locking and Spin-Orbit Torques in Magnetic Nano-Heterojunctions Composed of Weyl Semimetal WTe<sub>2</sub>. <i>Nat. Commun.</i> <b>2018</b>, 9, 3990.</p>
+  <p class="Normal" aid="189">(17) Juan, F. D.; Grushin, A. G.; Morimoto, T.; Moore, J. E. Quantized Circular Photogalvanic Effect in Weyl Semimetals. <i>Nat. Commun.</i> <b>2017</b>, 8, 15995.</p>
+  <p class="Normal" aid="190">(18) Zhong, S.; Moore, J. E.; Souza, I. Gyrotropic Magnetic Effect and the Magnetic Moment on the Fermi Surface. <i>Phys. Rev. Lett.</i> <b>2016</b>, 116, 077201.</p>
+  <p class="Normal" aid="191">(19) Ma, J.; Pesin, D. A. Chiral Magnetic Effect and Natural Optical Activity in Metals with or without Weyl Points. <i>Phys. Rev. B</i> <b>2015</b>, 92, 235205.</p>
+  <p class="Normal" aid="192">(20) Geller, S.; Wood, E. A. The Crystal Structure of Rhodium Silicide RhSi. <i>Acta Cryst.</i> <b>1954</b>, 7, 441-443.</p>
+  <p class="Normal" aid="193">(21) Schubert, K.; Bhan, S.; Burkhardt, W.; Gohle, R.; Meissner, H.; Poetzschke, M.; Stolz, E. Einige Strukturelle Ergebnisse an Metallischen Phasen. <i>Naturwissenschaften</i> <b>1960</b>, 47, 303.</p>
+  <p class="Normal" aid="194">(22) Mozaffari, S.; Aryal, N.; Schönemann, R.; Chen, K.; Zheng, W.; Chan, J. Y.; Manousakis, E.; Balicas, L. Multiple Dirac Nodes and Symmetry Protected Dirac Nodal Line in Orthorhombic RhSi. Phys. Rev. B <b>2020</b>, 102, 115131.</p>
+  <p class="Normal" aid="195">(23) Altintas, B. A Comparative Study on Electronic and Structural Properties of Transition Metal Monosilicides, CrSi(B20-type), RhSi(B20-type), RhSi(B31-type) and RhSi(B2-type). <i>J. Phys. Chem. Solids</i> <b>2011</b>, 72, 1325-1329.</p>
+  <p class="Normal" aid="196">(24) Bradlyn, B.; Elcoro, L.; Cano, J.; Vergniory, M. G.; Wang, Z.; Felser, C.; Aroyo, M. I.; Bernevig, B. A. Topological Quantum Chemistry. <i>Nature</i> <b>2017</b>, 547, 298-305.</p>
+  <p class="Normal" aid="197">(25) Tang, K.; Lau, Y.-C.; Nawa, K.; Wen, Z.; Xiang, Q.; Sukegawa, H.; Seki, T.; Miura, Y.; Takanashi, K.; Mitani, S. Spin Hall Effect in a Spin-1 Chiral Semimetal. <i>Phys. Rev. Res.</i> <b>2021</b>, 3, 033101.</p>
+  <p class="Normal" aid="198">(26) Lv, H.; Lesne, E.; Ibarra, R.; Sun, Y.; Markou, A.; Felser, C. Realization of Chiral Multifold Semimetal RhSi Crystalline Thin Films. <i>Phys. Rev. Mater.</i> <b>2023</b>, 7, 054201.</p>
+  <p class="Normal" aid="199">(27) Dutta, S.; Sankaran, K.; Moors, K.; Pourtois, G.; Van Elshocht, S.; Bömmels, J.; Vandervorst, W.; Tőkei, Z.; Adelmann, C. Thickness Dependence of the Resistivity of Platinum-Group Metal Thin Films. <i>J. Appl. Phys.</i> <b>2017</b>, 122, 025107.</p>
+  <p class="Normal" aid="200">(28) Manchon, A.; Železný, J.; Miron, I. M.; Jungwirth, T.; Sinova, J.; Thiaville, A.; Garello, K.; Gambardella, P. Current-Induced Spin-Orbit Torques in Ferromagnetic and Antiferromagnetic Systems. <i>Rev. Mod. Phys.</i> <b>2019</b>, 91, 035004. </p>
+  <p class="Normal" aid="201">(29) Maekawa, S.; Kikkawa, T.; Chudo, H.; Ieda, J.; Saitoh, E. Spin and Spin Current from Fundamentals to Recent Progress.<i> J. Appl. Phys.</i> <b>2023</b>, 133, 020902.</p>
+  <p class="Normal" aid="202">(30) Tserkovnyak, Y.; Brataas, A.; Bauer, G. E. W. Enhanced Gilbert Damping in Thin Ferromagnetic Films. <i>Phys. Rev. Lett.</i> <b>2002</b>, 88, 117601.</p>
+  <p class="Normal" aid="203">(31) Tserkovnyak, Y.; Brataas, A.; Bauer, G. E. W. Spin Pumping and Magnetization Dynamics in Metallic Multilayers. <i>Phys. Rev. B</i> <b>2002</b>, 66, 224403. </p>
+  <p class="Normal" aid="204">(32) Schmidt, G.; Ferrand, D.; Molenkamp, L. W.; Filip, A. T.; van Wees, B. J. Fundamental Obstacle for Electrical Spin Injection from a Ferromagnetic Metal into a Diffusive Semiconductor. <i>Phys. Rev. B</i> <b>2000</b>, 62, R4790(R).</p>
+  <p class="Normal" aid="205">(33) Ando, K.; Takahashi, S.; Ieda, J.; Kurebayashi, H.; Trypiniotis, T.; Barnes, C. H. W.; Maekawa, S.; Saitoh, E. Electrically Tunable Spin Injector Free from the Impedance Mismatch Problem. <i>Nat. Mater.</i> <b>2011</b>, 10, 655-659. </p>
+  <p class="Normal" aid="206">(34) Brataas, A.; Nazarov, Y. V.; Bauer, G. E. W. Finite-Element Theory of Transport in Ferromagnet–Normal Metal Systems. <i>Phys. Rev. Lett.</i> <b>2000</b>, 84, 2481-2484. </p>
+  <p class="Normal" aid="207">(35) Zhang, W.; Han, W.; Jiang, X.; Yang, S.-H.; Parkin, S. S. P. Role of Transparency of Platinum-Ferromagnet Interface in Determining Intrinsic Magnitude of Spin Hall Effect. <i>Nat. Phys.</i> <b>2015</b>, 11, 496-502.</p>
+  <p class="Normal" aid="208">(36) Tserkovnyak, Y.; Brataas, A.; Bauer, G. E. W.; Halperin, B. I. Nonlocal Magnetization Dynamics in Ferromagnetic Heterostructures. <i>Rev. Mod. Phys.</i> <b>2005</b>, 77, 1375-1421.</p>
+  <p class="Normal" aid="209">(37) Saitoh, E.; Ueda, M.; Miyajima, H.; Tatara, G. Conversion of Spin Current into Charge Current at Room Temperature: Inverse Spin-Hall Effect. <i>Appl. Phys. Lett.</i> <b>2006</b>, 88, 182509.</p>
+  <p class="Normal" aid="210">(38) Rojas-Sánchez, J.-C.; Fert, A. Compared Efficiencies of Conversions between Charge and Spin Current by Spin-Orbit Interactions in Two- and Three-Dimensional Systems. <i>Phys. Rev. Appl.</i> <b>2019</b>, 11, 054049. </p>
+  <p class="Normal" aid="211">(39) Rojas-Sánchez, J.-C.; Reyren, N.; Laczkowski, P.; Savero, W.; Attané, J.-P.; Deranlot, C.; Jamet, M.; George, J. M.; Vila, L.; Jaffrès, H. Spin Pumping and Inverse Spin Hall Effect in Platinum: The Essential Role of Spin-Memory Loss at Metallic Interfaces. <i>Phys. Rev. Lett.</i> <b>2014</b>, 112, 106602. </p>
+  <p class="Normal" aid="212">(40) Kittel, C. On the Theory of Ferromagnetic Resonance Absorption. <i>Phys. Rev.</i> <b>1948</b>, 73, 155-161.</p>
+  <p class="Normal" aid="213">(41) Wu, G.; Ren, Y.; He, X.; Zhang, Y.; Xue, H.; Ji, Z.; Jin, Q. Y.; Zhang, Z. Tuning Magnetization Dynamics with Strong Spin-Orbit Coupling in Transition-Metal Dichalcogenide/Co-Fe-B Heterostructures. <i>Phys. Rev. Appl.</i> <b>2020</b>, 13, 024027. </p>
+  <p class="Normal" aid="214">(42) Shaw, J. M.; Nembach, H. T.; Silva, T. J.; Boone, C. T. Precise Determination of the Spectroscopic g-Factor by Use of Broadband Ferromagnetic Resonance Spectroscopy.<i> J. Appl. Phys.</i> <b>2013</b>, 114, 243906.</p>
+  <p class="Normal" aid="215">(43) Heinrich, B.; Cochran, J. F.; Hasegawa, R. FMR Line Broadening in Metals due to Two‐Magnon Scattering. <i>J. Appl. Phys.</i> <b>1985</b>, 57, 3690-3692.</p>
+  <p class="Normal" aid="216">(44) Mosendz, O.; Vlaminck, V.; Pearson, J. E.; Fradin, F. Y.; Bauer, G. E. W.; Bader, S. D.; Hoffmann, A. Detection and Quantification of Inverse Spin Hall Effect from Spin Pumping in Permalloy/Normal Metal Bilayers. <i>Phys. Rev. B</i> <b>2010</b>, 82, 214403. </p>
+  <p class="Normal" aid="217">(45) Liu, Y.; Yuan, Z.; Wesselink, R. J. H.; Starikov, A. A.; Kelly, P. J. Interface Enhancement of Gilbert Damping from First Principles. <i>Phys. Rev. Lett.</i> <b>2014</b>, 113, 207202.</p>
+  <p class="Normal" aid="218">(46) Zhao, Y.; Song, Q.; Yang, S.-H.; Su, T.; Yuan, W.; Parkin, S. S. P.; Shi, J.; Han, W. Experimental Investigation of Temperature-Dependent Gilbert Damping in Permalloy Thin Films. <i>Sci. Rep.</i> <b>2016</b>, 6, 22890.</p>
+  <p class="Normal" aid="219">(47) Yamanoi, K.; Yokotani, Y.; Kimura, T. Dynamical Spin Injection Based on Heating Effect due to Ferromagnetic Resonance. <i>Phys. Rev. Appl.</i> <b>2017</b>, 8, 054031.</p>
+  <p class="Normal" aid="220">(48) Noël, P.; Cosset-Cheneau, M.; Haspot, V.; Maurel, V.; Lombard, C.; Bibes, M.; Barthelemy, A.; Vila, L.; Attané, J.-P. Negligible Thermal Contributions to the Spin Pumping Signal in Ferromagnetic Metal–Platinum Bilayers. <i>J. Appl. Phys.</i> <b>2020</b>, 127, 163907. </p>
+  <p class="Normal" aid="221">(49) Azevedo, A.; Vilela-Leão, L. H.; Rodríguez-Suárez, R. L.; Santos, A. F. L.; Rezende, S. M. Spin Pumping and Anisotropic Magnetoresistance Voltages in Magnetic Bilayers: Theory and Experiment. <i>Phys. Rev. B</i> <b>2011</b>, 83, 144402. </p>
+  <p class="Normal" aid="222">(50) Harder, M.; Cao, Z. X.; Gui, Y. S.; Fan, X. L.; Hu, C.-M. Analysis of the Line Shape of Electrically Detected Ferromagnetic Resonance. <i>Phys. Rev. B</i> <b>2011</b>, 84, 054423.</p>
+  <p class="Normal" aid="223">(51) Singh, B. B.; Roy, K.; Gupta, P.; Seki, T.; Takanashi, K.; Bedanta, S. High Spin Mixing Conductance and Spin Interface Transparency at the Interface of a Co<sub>2</sub>Fe<sub>0.4</sub>Mn<sub>0.6</sub>Si Heusler Alloy and Pt. <i>NPG Asia Mater.</i> <b>2021</b>, 13, 9.</p>
+  <p class="Normal" aid="224">(52) Rogdakis, K.; Sud, A.; Amado, M.; Lee, C. M.; McKenzie-Sell, L.; Jeon, K. R.; Cubukcu, M.; Blamire, M. G.; Robinson, J. W. A.; Cohen, L. F.; Kurebayashi, H. Spin Transport Parameters of NbN Thin Films Characterized by Spin Pumping Experiments. <i>Phys. Rev. Mater.</i> <b>2019</b>, 3, 014406. </p>
+  <p class="Normal" aid="225">(53) Jeon, K.-R.; Ciccarelli, C.; Kurebayashi, H.; Wunderlich, J.; Cohen, L. F.; Komori, S.; Robinson, J. W. A.; Blamire, M. G. Spin-Pumping-Induced Inverse Spin Hall Effect in Nb/Ni<sub>80</sub>Fe<sub>20</sub> Bilayers and its Strong Decay Across the Superconducting Transition Temperature. <i>Phys. Rev. Appl.</i> <b>2018</b>, 10, 014029. </p>
+  <p class="Normal" aid="226">(54) Nakayama, H.; Ando, K.; Harii, K.; Yoshino, T.; Takahashi, R.; Kajiwara, Y.; Uchida, K.; Fujikawa, Y.; Saitoh, E. Geometry Dependence on Inverse Spin Hall Effect Induced by Spin Pumping in Ni<sub>81</sub>Fe<sub>19</sub>/Pt Films. <i>Phys. Rev. B</i> <b>2012</b>, 85, 144408. </p>
+  <p class="Normal" aid="227">(55) Beuneu, F.; Monod, P. The Elliott Relation in Pure Metals. <i>Phys. Rev. B</i> <b>1978</b>, 18, 2422.</p>
+  <p class="Normal" aid="228">(56) Isasa, M.; Villamor, E.; Hueso, L. E.; Gradhand, M.; Casanova, F. Temperature Dependence of Spin Diffusion Length and Spin Hall Angle in Au and Pt. <i>Phys. Rev. B</i> <b>2015</b>, 91, 024402.</p>
+  <p class="Normal" aid="229">(57) Pai, C. F.; Ou, Y.; Vilela-Leão, L. H.; Ralph, D. C.; Buhrman, R. A. Dependence of the Efficiency of Spin Hall Torque on the Transparency of Pt/Ferromagnetic Layer Interfaces. <i>Phys. Rev. B</i> <b>2015</b>, 92, 064426.</p>
+  <p class="Normal" aid="230">(58) Zhu, L.; Ralph, D. C.; Buhrman, R. A. Enhancement of Spin Transparency by Interfacial Alloying. <i>Phys. Rev. B</i> <b>2019</b>, 99, 180404.</p>
+  <p class="Normal" aid="231">(59) Kresse, G.; Furthmüller, J. Efficiency of Ab-Initio Total Energy Calculations for Metals and Semiconductors using a Plane-Wave Basis Set. <i>Comput. Mater. Sci.</i> <b>1996</b>, 6, 15-50.</p>
+  <p class="Normal" aid="232">(60) Kresse, G.; Furthmüller, J. Efficient Iterative Schemes for Ab-Initio Total-Energy Calculations using a Plane-Wave Basis Set. <i>Phys. Rev. B</i> <b>1996</b>, 54, 11169-11186.</p>
+  <p class="Normal" aid="233">(61) Rojas-Sánchez, J. C.; Vila, L.; Desfonds, G.; Gambarelli, S.; Attané, J. P.; De Teresa, J. M.; Magén, C.; Fert, A. Spin-to-Charge Conversion using Rashba Coupling at the Interface between Non-Magnetic Materials. <i>Nat. Commun.</i> <b>2013</b>, 4, 2944.</p>
+  <p class="Normal" aid="234">(62) Zhang, S.; Yang, Z. Intrinsic Spin and Orbital Angular Momentum Hall Effect. <i>Phys. Rev. Lett.</i> <b>2005</b>, 94, 066602.</p>
+  <p class="Normal" aid="235">(63) Go, D.; Jo, D.; Lee, H. W.; Kläui, M.; Mokrousov, Y. Orbitronics: Orbital Currents in Solids. <i>Europhys. Lett.</i> <b>2021</b>, 135, 37001.</p>
+  <p class="Normal" aid="236">(64) Choi, Y. G.; Jo, D.; Ko, K. H.; Go, D.; Kim, K. H.; Park, H. G.; Kim, C.; Min, B. C.; Choi, G. M.; Lee, H. W. Observation of the Orbital Hall Effect in a Light Metal Ti. <i>Nature</i> <b>2023</b>, 619, 52-56.</p>
+  <p class="Normal" aid="237">(65) Caminale, M.; Ghosh, A.; Auffret, S.; Ebels, U.; Ollefs, K.; Wilhelm, F.; Rogalev, A.; Bailey, W. E. Spin Pumping Damping and Magnetic Proximity Effect in Pd and Pt Spin-Sink Layers. <i>Phys. Rev. B</i> <b>2016</b>, 94, 014414.</p>
+  <p class="Normal" aid="238">(66) Wang, H. L.; Du, C. H.; Pu, Y.; Adur, R.; Hammel, P. C.; Yang, F. Y. Scaling of Spin Hall Angle in 3d, 4d, and 5d Metals from Y₃Fe₅O₁₂/Metal Spin Pumping. <i>Phys. Rev. Lett.</i> <b>2014</b>, 112, 197201.</p>
+  <p class="Normal" aid="239">(67) Jamali, M.; Lee, J. S.; Jeong, J. S.; Mahfouzi, F.; Lv, Y.; Zhao, Z.; Nikolić, B. K.; Mkhoyan, K. A.; Samarth, N.; Wang, J. P. Giant Spin Pumping and Inverse Spin Hall Effect in the Presence of Surface and Bulk Spin-Orbit Coupling of Topological Insulator Bi<sub>2</sub>Se<sub>3</sub>. <i>Nano Lett.</i> <b>2015</b>, 15 (10), 7126–7132.</p>
+  <p class="Normal" aid="240">(68) Mishra, A.; Gupta, P.; Thiruvengadam, V.; Singh, B. B.; Bedanta, S. Spin Pumping and Inverse Spin Hall Effect in Magnetron-Sputtered Large Area MoS₂/Co₄₀Fe₄₀B₂₀ Bilayers. <i>J. Alloys Compd.</i> <b>2024</b>, 970, 172076.</p>
+  <p class="Normal" aid="241">(69) Perdew, J. P.; Burke, K.; Ernzerhof, M. Generalized Gradient Approximation Made Simple. <i>Phys. Rev. Lett.</i> <b>1996</b>, 77, 3865-3868.</p>
+  <p class="Normal" aid="242">(70) Koepernik, K.; Eschrig, H. Full-Potential Nonorthogonal Local-Orbital Minimum-Basis Band-Structure Scheme. <i>Phys. Rev. B</i> <b>1999</b>, 59, 1743-1757.</p>
+</article>

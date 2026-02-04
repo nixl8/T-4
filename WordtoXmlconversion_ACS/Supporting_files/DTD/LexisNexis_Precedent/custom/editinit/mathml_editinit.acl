@@ -1,0 +1,21 @@
+package mathml;
+
+# L. Bisson, storing doc-level callback code in a function
+function init()
+{
+	## Registration of hooks and callbacks
+	doc_add_callback(0,'create','mathml::on_open');
+	doc_add_callback(0,'destroy','mathml::on_close');
+	doc_add_callback(0,'paste','mathml::paste_math');
+	#doc_add_callback(0,'insert_tag','mathml::insert_math');
+	doc_add_callback(current_doc(),'save','mathml::save_no_attr');
+	doc_add_callback(current_doc(),'saveas','mathml::saveas_no_attr');
+	doc_add_callback(0,'cut','mathml::cut_math');
+	doc_add_callback(current_doc(),'conref_content','mathml::resolve_conref');	
+    # a hook to resolve equation images in dita maps
+    add_hook("editfilehook","mathml::on_edit_file");
+}
+
+init();
+
+

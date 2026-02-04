@@ -1,0 +1,2691 @@
+<html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <title>Precedent-Reference-Arbortext.sch</title><style type="text/css">
+			table {
+				border-collapse: collapse;
+			}
+			th,
+			td {
+				border: 1px solid black;
+				margin: 0;
+				padding: 0.25em;
+			}
+			th, 
+			td {
+				text-align: center;
+			}
+			th.message, 
+			td.message {
+				text-align: left;
+			}
+			#summary th.role, 
+			#summary td.role {
+				text-align: left;
+			}
+			#summary td.rules {
+				text-align: right;
+			}
+			#summary tr.total {
+				border-top-style: double;
+			}
+			#summary tr.total td {
+				font-weight: bold;
+			}
+			.none	{
+				font-style: italic;
+			}
+			.name,
+			.value-of	{
+				color: black;
+				background-color: #F5DEB3;
+			}</style></head>
+   <body>
+      <h1>Precedent-Reference-Arbortext.sch</h1>
+      <section>
+         <h1>Editorial Precedents Schematron</h1>
+         <section id="summary">
+            <h1>Summary</h1>
+            <table>
+               <thead>
+                  <tr>
+                     <th class="role">Role</th>
+                     <th class="rules">Total Rules</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr class="fatal">
+                     <td class="role">fatal</td>
+                     <td class="rules">130</td>
+                  </tr>
+                  <tr class="warning">
+                     <td class="role">warning</td>
+                     <td class="rules">64</td>
+                  </tr>
+                  <tr class="info">
+                     <td class="role">info</td>
+                     <td class="rules">1</td>
+                  </tr>
+                  <tr class="none">
+                     <td class="role">(none)</td>
+                     <td class="rules">0</td>
+                  </tr>
+                  <tr class="total">
+                     <td class="role">Total</td>
+                     <td class="rules">195</td>
+                  </tr>
+               </tbody>
+            </table>
+         </section>
+         <section id="rules">
+            <h1>Rules</h1>
+            <p>All the active rules in this schema, unsorted.</p>
+            <section>
+               <h1>Optional and Alternative Content</h1>
+               <p>Rules that apply to use of alternative and optional block level markup.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">possible alternative or optional content . An identifier has been used that typically identifies Optional or Alternative content.
+                           Please review. [ID: ED-PREC-gen-prec-opt-alt-blocks-7M4CHT1eZD]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-7M4CHT1eZD</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">possible alternative content . An identifier has been used that typically identifies Alternative content. This
+                           could be alternative content which should be marked up as type = 'alt'. [ID: ED-PREC-gen-prec-opt-alt-blocks-NTJIM4vWw0]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-NTJIM4vWw0</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">found mis-matching Alternative connector . Found mixed AND and OR Alternative connector in one group. Please Review. [ID: ED-PREC-gen-prec-opt-alt-blocks-KN1GORURbl]</td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-KN1GORURbl</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">found mis-matching Alternative connector . Found mixed AND and OR Alternative connector in one group. Please Review. [ID: ED-PREC-gen-prec-opt-alt-blocks-LGMT6BUJIG]</td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-LGMT6BUJIG</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">found mis-matching Alternative connector . Found mixed AND/OR and OR Alternative connector in one group. Please Review. [ID:
+                           ED-PREC-gen-prec-opt-alt-blocks-6QDNFIDstJ]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-6QDNFIDstJ</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">found mis-matching Alternative connector . Found mixed AND/OR and OR Alternative connector in one group. Please Review. [ID:
+                           ED-PREC-gen-prec-opt-alt-blocks-IKHD8RwDN4]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-IKHD8RwDN4</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">found mis-matching Alternative connector . Found mixed AND/OR and OR Alternative connector in one group. Please Review. [ID:
+                           ED-PREC-gen-prec-opt-alt-blocks-5R7EO06Oau]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-5R7EO06Oau</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">found mis-matching Alternative connector . Found mixed AND/OR and OR Alternative connector in one group. Please Review. [ID:
+                           ED-PREC-gen-prec-opt-alt-blocks-O6UH4KiGtw]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-O6UH4KiGtw</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Alternative content with no Alternatives . An element has been marked up using the Alternative markup by has no siblings as
+                           Alternatives. Please Review. [ID: ED-PREC-gen-prec-opt-alt-blocks-1E8RI3DYP6]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-opt-alt-blocks-1E8RI3DYP6</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Grouped Optionals</h1>
+               <p>Rules that apply to elements with type='alt' and type='opt'.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Missing alt-key attribute where attribute type='alt' exists. [ID: ED-PREC-grouped-optionals-1DPH5MN]</td>
+                        <td class="id">ED-PREC-grouped-optionals-1DPH5MN</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Redundant attribute type='alt'. This is implied by presence of alt-key attribute.
+                           [ID: ED-PREC-grouped-optionals-6T4PL9]
+                        </td>
+                        <td class="id">ED-PREC-grouped-optionals-6T4PL9</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Redundant attribute type='opt'. This should be replaced with opt-key attribute. [ID:
+                           ED-PREC-grouped-optionals-1M7LMBO]
+                        </td>
+                        <td class="id">ED-PREC-grouped-optionals-1M7LMBO</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Redundant attribute type='opt'. This should be replaced with opt-key attribute. [ID:
+                           ED-PREC-grouped-optionals-1G0ORAM]
+                        </td>
+                        <td class="id">ED-PREC-grouped-optionals-1G0ORAM</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Attribute alt-key is missing a key value. [ID: ED-PREC-grouped-optionals-1CR4UTT]</td>
+                        <td class="id">ED-PREC-grouped-optionals-1CR4UTT</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Cover page</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">The cover page lacks a prompt for the cover date . Consider inserting an [lnb-prec:field] element into the [lnb-prec-cp:front]/[lnb-prec:date]
+                           element. [ID: ED-PREC-gen-prec-cover-page-1TV5A3DzXl]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-cover-page-1TV5A3DzXl</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">List is used in cover page . Lists are not valid cover page content. [ID: ED-PREC-gen-prec-cover-page-68Q6F4cRtV]</td>
+                        <td class="id">ED-PREC-gen-prec-cover-page-68Q6F4cRtV</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Non-standard cover page content . Consider removing this content from the cover page or check whether it should be
+                           marked-up differently. All valid paragraph blocks in this content must have class
+                           attribute with one of the following values “pnum”, “prec_no” or “ammendments-summary”.
+                           [ID: ED-PREC-gen-prec-cover-page-KFM83I2b01]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-cover-page-KFM83I2b01</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Related Content Pod</h1>
+               <p>Expected context and components for the related content pod.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">(related-content @class = 'further-reading') contains a child other than
+                           (references-block @class='further-reading') . Further reading links are only for [url] links to Lexis Library content and so must
+                           be additionally marked up within [references-block class='further-reading'] in order
+                           to be flagged for scanning by the Broken Links Checker. [ID: ED-PREC-gen-prec-related-content-pod-1P6LAB7ysp]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-related-content-pod-1P6LAB7ysp</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">(url) within (related-content @type='related-documents) . The related-content/related-documents area should only contain links to internal
+                           PSL-authored content, FGMS forms or excerpts. [ID: ED-PREC-gen-prec-related-content-pod-1Q3FJEIw1G]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-related-content-pod-1Q3FJEIw1G</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Related documents/external links area contains element besides (url) . An internal reference has been used within the related-content/external-documents
+                           area. [ID: ED-PREC-gen-prec-related-content-pod-1GUMA06KjW]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-related-content-pod-1GUMA06KjW</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">image is missing . The 'recommended by' section must contain an image of the lawyer recommending, followed
+                           by the recommendations. [ID: ED-PREC-gen-prec-related-content-pod-HBTFPKZjSJ]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-related-content-pod-HBTFPKZjSJ</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Mini-summary</h1>
+               <p>Checks for presence of mini-summary and that it does not exceed 1000 characters. </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">document lacks a mini-summary . [ID: ED-PREC-gen-prec-mini-summary-AQCLI1nTOA]</td>
+                        <td class="id">ED-PREC-gen-prec-mini-summary-AQCLI1nTOA</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the mini-summary is more than 1000 characters including spaces . Consider re-writing the mini-summary to fit within this limit. [ID: ED-PREC-gen-prec-mini-summary-D2GE32IZaP]</td>
+                        <td class="id">ED-PREC-gen-prec-mini-summary-D2GE32IZaP</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Clause group</h1>
+               <p>Expected placement and content of clause groups.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">[clause-group] is not allowed as a child of another [clause-group] . Restructure this content. Potential quick fix: add a [clause] to wrap this [clause-group].
+                           [ID: ED-PREC-gen-prec-clause-group-1QO76LDAV5]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-1QO76LDAV5</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[clause group] is not allowed inside a table . [ID: ED-PREC-gen-prec-clause-group-C1QJRSgN61]</td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-C1QJRSgN61</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">a [clause-group] must contain at least one [clause] . [ID: ED-PREC-gen-prec-clause-group-K8O7D76RCa]</td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-K8O7D76RCa</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[clause-group] uses deprecated @number-type='disc' . Please use clauses only for precedents, or [list-group @number-type="bullet"] for
+                           first-level bullets in drafting notes and letters. [ID: ED-PREC-gen-prec-clause-group-SB9N7COKcU]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-SB9N7COKcU</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[clause-group] uses deprecated @number-type='line' . Please use clauses only for precedents or [list-group number-type="line"] for second-level
+                           bullets in drafting notes and letters. [ID: ED-PREC-gen-prec-clause-group-P020MQpZQt]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-P020MQpZQt</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[clause-group] uses deprecated @number-type='manual' . For Third Party numbering please use @number-type='none', then every clause must
+                           have a valid @number. [ID: ED-PREC-gen-prec-clause-group-N9SLB8Yz5k]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-N9SLB8Yz5k</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Standard Clause Group (Level-specific rules)</h1>
+               <p>Expected placement and content of clause groups other than parties clause
+                  groups.
+               </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">wrong number type . The value of the @number-type attribute on a level-1 [clause-group] is expected
+                           to be 'number' or 'none'. [ID: ED-PREC-gen-prec-clause-group-std-levels-Q3F3GSFfHb]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-std-levels-Q3F3GSFfHb</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">wrong number type . The value of the @number-type attribute on a level-2 [clause-group] is expected
+                           to be 'number' or 'none'. [ID: ED-PREC-gen-prec-clause-group-std-levels-CLICO7v9OJ]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-std-levels-CLICO7v9OJ</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">wrong number type . The value of the @number-type attribute on a level-3 [clause-group] is expected
+                           to be 'number' or 'none'. [ID: ED-PREC-gen-prec-clause-group-std-levels-1SQOTF8pne]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-std-levels-1SQOTF8pne</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">wrong number type . The value of the @number-type attribute on a level-4 [clause-group] is expected
+                           to be 'loweralpha'. [ID: ED-PREC-gen-prec-clause-group-std-levels-QM4RJBWBj1]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-std-levels-QM4RJBWBj1</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">wrong number type . The value of the @number-type attribute on a level-5 [clause-group] is expected
+                           to be 'lowerroman'. [ID: ED-PREC-gen-prec-clause-group-std-levels-VIPC2PIaAW]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-std-levels-VIPC2PIaAW</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">wrong number type . The value of the @number-type attribute on a level-6 [clause-group] is expected
+                           to be 'upperalpha'. [ID: ED-PREC-gen-prec-clause-group-std-levels-7VN513crmq]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-std-levels-7VN513crmq</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">clauses may only be nested up to six levels deep (inclusive). Level-<span class="value-of">{count(ancestor-or-self::lnb-prec:clause-group)}</span> detected. [ID: ED-PREC-gen-prec-clause-group-std-levels-L161G6SQa8]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-std-levels-L161G6SQa8</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Recitals clause group</h1>
+               <p>Expected placement and content of clause groups other than parties clause
+                  groups.
+               </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">[background] has no [title] . [background] must have a title of either 'Background' or 'Recitals'. [ID: ED-PREC-gen-prec-clause-group-recitals-NPMP1ruHIF]</td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-recitals-NPMP1ruHIF</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[background] has an empty [title]. [background] must have a title of either 'Background'
+                           or 'Recitals'. [ID: ED-PREC-gen-prec-clause-group-recitals-1IPPM3FT9I]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-recitals-1IPPM3FT9I</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Unexpected [title] for [background]. [background] must have a title of either 'Background'
+                           or 'Recitals'. [ID: ED-PREC-gen-prec-clause-group-recitals-1955DSUQ6x]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-recitals-1955DSUQ6x</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">recitals clause-group is more than three levels deep, the maximum supported by YourStyle.
+                           [ID: ED-PREC-gen-prec-clause-group-recitals-1VM7J892al]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-recitals-1VM7J892al</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">text begins with word 'recitals' but isn't in [background]. If this text signifies
+                           a 'Recitals' section it should be within [background]. [ID: ED-PREC-gen-prec-clause-group-recitals-1JLKSPHIgi]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-recitals-1JLKSPHIgi</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Clause</h1>
+               <p>Rules that apply to all clauses.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">[clause] is missing @id attribute . Select clause, press Ctrl+D and fillin "id:" field by pressing "Generate ID" button.
+                           Then confirm by pressing "OK" button. [ID: ED-PREC-gen-prec-clause-1JF2UG1UBL]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-1JF2UG1UBL</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[clause] in a manually-numbered [clause-group] lacks a number . Please use auto-numbering house-style clause types only. If the number needs to
+                           be manually specified because the precedent is controlled by a third-party, every
+                           clause must have a valid @number. [ID: ED-PREC-gen-prec-clause-1DOEJ8QZ5s]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-1DOEJ8QZ5s</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[clause] has a manual number . Please use auto-numbering house-style clause types only. If the number needs to
+                           be manually specified because the precedent is controlled by a third-party, [clause-group]
+                           element must have number-type='none'. [ID: ED-PREC-gen-prec-clause-1TOEJ8BfyS]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-1TOEJ8BfyS</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[clause] has a @stop-contents attribute . This will be ignored. Please delete it. [ID: ED-PREC-gen-prec-clause-6VKD3PPDsj]</td>
+                        <td class="id">ED-PREC-gen-prec-clause-6VKD3PPDsj</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Clause components (standard)</h1>
+               <p>Expected components for all clauses other than party and prayer clauses.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">First-level clause does not have a title . Automated Table of Contents and Outline view in Word will not display correctly
+                           unless these are present for every first-level clause. Title the clauses or use main-section
+                           title for grouping clauses if necessary. [ID: ED-PREC-gen-prec-clause-std-105VRN14be]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-std-105VRN14be</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Processing Instruction for Laytons' Custom Headings</h1>
+               <p>Expected placement and content of processing instructions for custom headings.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Incorrectly placed [processing-instruction]. A custom title for Laytons in YourStyle
+                           must be a child of a level-2 [clause] element. If this [processing-instruction] isn't
+                           moved it won't be displayed on the product. [ID: ED-PREC-gen-prec-clause-group-pi-1M7J8BQaXF]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-clause-group-pi-1M7J8BQaXF</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Party Group</h1>
+               <p>Clauses defining the parties of the Precedent document.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">A party group must contain at least one [party-item] element. [ID: ED-PREC-gen-prec-party-group-4H7R57IBm9]</td>
+                        <td class="id">ED-PREC-gen-prec-party-group-4H7R57IBm9</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">text begins with the word 'parties' but is neither a [title] or within the
+                           [party-group] . If this text signifies a 'Parties' section it should be a [title] within a [party-group].
+                           [ID: ED-PREC-gen-prec-party-group-1PH5SD6HNK]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-party-group-1PH5SD6HNK</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">text begins with the word 'between' but is neither a [title] or within the
+                           [party-group] . If this text signifies a 'Parties' section it should be the word 'Parties' and also
+                           a [title] within a [party-group]. [ID: ED-PREC-gen-prec-party-group-1HFUGEQwEM]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-party-group-1HFUGEQwEM</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Party Group Levels</h1>
+               <p>Rules that apply to managing levels of party-groups.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">[party-group] elements may only be nested in litigation Precedents. If this is a litigation
+                           Precedent, please add @class = 'litigation' to the topmost [party-group] element.
+                           If this isn't a litigation Precedent, you must restructure your content so that this
+                           [party-group] is no longer nested or contact Content Architecture if you require nesting
+                           of party-groups in non-litigation Precedents (LNG-UKPrecedentsContentArchitecture@ReedElsevier.com).
+                           [ID: ED-PREC-gen-prec-party-group-levels-C2RID3oSqj]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-party-group-levels-C2RID3oSqj</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>(Anonymous Pattern)</h1>
+               <p class="none">(no rules)</p>
+            </section>
+            <section>
+               <h1>Heading</h1>
+               <p>Rules that apply to all headings.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Title is blank . Remove this element or add content. [ID: ED-PREC-gen-prec-heading-M6NGOJUyHx]</td>
+                        <td class="id">ED-PREC-gen-prec-heading-M6NGOJUyHx</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Table</h1>
+               <h1>Table</h1>
+               <p>Expected context and components for a table.</p>
+               <p>Expected context and components for a table.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">a table is not allowed in a level- <span class="value-of">{count(ancestor::lnb-prec:clause-group)}</span> clause. Level-3 is the highest level currently supported. [ID: ED-PREC-gen-prec-table-6T74L6KeVV]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-table-6T74L6KeVV</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">table has no content . Add content or remove element - manual padding to create whitespace should also
+                           be avoided. [ID: ED-PREC-gen-prec-table-1Q33BKHzUk]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-table-1Q33BKHzUk</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">manual bold emphasis within first row of table body . This suggests that this row should be converted to a header row. [ID: ED-PREC-gen-prec-table-QVB5U1cW4l]</td>
+                        <td class="id">ED-PREC-gen-prec-table-QVB5U1cW4l</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">@colname starts with 'COLSPEC' or does not begin with 'col' . This is an old-style naming convention for columns, which Arbortext should have
+                           corrected automatically. Try saving and re-checking the document. If that doesn't
+                           work, please contact your next-level support. [ID: ED-PREC-gen-prec-table-17B3K1VQ03]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-table-17B3K1VQ03</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">@colwidth not present or empty . A table column is missing the @colwidth attribute, which Arbortext should have corrected
+                           automatically. Try saving and re-checking the document. If that doesn't work, please
+                           contact your next-level support. [ID: ED-PREC-gen-prec-table-1H263KAUVi]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-table-1H263KAUVi</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">@colwidth does not contain a ratio (*) value . Please change the width of each column in this table to ratio values (eg "1*", or
+                           1x the size of the smallest column). [ID: ED-PREC-gen-prec-table-1JM18NUPjT]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-table-1JM18NUPjT</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">manual bold emphasis within a header row . There should be no local formatting within a table header row, as bold will be implied
+                           on output. [ID: ED-PREC-gen-prec-table-ORL4TObV1q]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-table-ORL4TObV1q</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Table Definitions List</h1>
+               <p>Expected context and components for a table definitions list.</p>
+               <p class="none">(no rules)</p>
+            </section>
+            <section>
+               <h1>Block Definitions List</h1>
+               <p>Expected context and components for a block definitions list.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">List Group mark-up used within Definitions . Please use Definition List mark-up where possible if you require lists within Definitions.
+                           [ID: ED-PREC-gen-prec-def-list-block-18GA15RJbB]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-def-list-block-18GA15RJbB</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Unexpected lone sub-definition. Please restructure this content or alert the Content
+                           Architecture team if you believe this to be a valid use case (LNG-UKPrecedentsContentArchitecture@ReedElsevier.com).
+                           [ID: ED-PREC-gen-prec-def-list-block-S4JKSQDQjg]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-def-list-block-S4JKSQDQjg</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Definition List</h1>
+               <p>Expected context and components for a definition list.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Definition description is empty [ID: ED-PREC-gen-prec-def-list-GFKL0DgKa3]</td>
+                        <td class="id">ED-PREC-gen-prec-def-list-GFKL0DgKa3</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Definition description is empty [ID: ED-PREC-gen-prec-def-list-1EH4A2Lx6g]</td>
+                        <td class="id">ED-PREC-gen-prec-def-list-1EH4A2Lx6g</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Definition Sub-list</h1>
+               <p>Expected context and components for an ordered list within a definition
+                  description.
+               </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">a definitions list is not allowed at nesting level <span class="value-of">{count(ancestor::lnb-prec:def-list)}</span> . Just two levels of nesting are allowed for definition lists. [ID: ED-PREC-gen-prec-list-ordered-def-sub-list-ABULHBCrJM]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-list-ordered-def-sub-list-ABULHBCrJM</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">a definitions list is not allowed as a child of a nested definition. [ID: ED-PREC-gen-prec-list-ordered-def-sub-list-1Q7GAM017M]</td>
+                        <td class="id">ED-PREC-gen-prec-list-ordered-def-sub-list-1Q7GAM017M</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">this definition list must have a number-type of loweralpha [ID: ED-PREC-gen-prec-list-ordered-def-sub-list-O8D75DgANI]</td>
+                        <td class="id">ED-PREC-gen-prec-list-ordered-def-sub-list-O8D75DgANI</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">this definition list must have a number-type of lowerroman [ID: ED-PREC-gen-prec-list-ordered-def-sub-list-94S6RCt3gt]</td>
+                        <td class="id">ED-PREC-gen-prec-list-ordered-def-sub-list-94S6RCt3gt</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">this definition list must have a number-type of upperalpha [ID: ED-PREC-gen-prec-list-ordered-def-sub-list-M185O2aRkj]</td>
+                        <td class="id">ED-PREC-gen-prec-list-ordered-def-sub-list-M185O2aRkj</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">use of special characters for lists is not permitted, please remove [ID: ED-PREC-gen-prec-list-ordered-def-sub-list-P6I27IkMQq]</td>
+                        <td class="id">ED-PREC-gen-prec-list-ordered-def-sub-list-P6I27IkMQq</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Sub definitions are not allowed as a child of a Definition List. [ID: ED-PREC-gen-prec-list-ordered-def-sub-list-11KVNLLNyz]</td>
+                        <td class="id">ED-PREC-gen-prec-list-ordered-def-sub-list-11KVNLLNyz</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Bulleted List</h1>
+               <p>Rules that apply to use of bulleted lists.</p>
+               <p>See list-bulleted-levels.incl for rules that test conditions specific to the depth
+                  of a
+                  list.
+               </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">use of special characters for lists is not permitted, please remove [ID: ED-PREC-gen-prec-list-bulleted-50QBBAR5hT]</td>
+                        <td class="id">ED-PREC-gen-prec-list-bulleted-50QBBAR5hT</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">paragraph sandwiched between list items . Best practice is to avoid orphan paragraphs between list items. [ID: ED-PREC-gen-prec-list-bulleted-11EMAPH8Tr]</td>
+                        <td class="id">ED-PREC-gen-prec-list-bulleted-11EMAPH8Tr</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Bulleted List Levels</h1>
+               <p>Rules that test conditions specific to the depth of a list.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">wrong bullet type . The value of the @number-type attribute on a level-1 bulleted [list] is expected
+                           to be 'disc'. [ID: ED-PREC-gen-prec-list-bulleted-bullets-1L5RL0VygU]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-list-bulleted-bullets-1L5RL0VygU</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">wrong bullet type . The value of the @number-type attribute on a level-2 bulleted [list] is expected
+                           to be 'line'. [ID: ED-PREC-gen-prec-list-bulleted-bullets-P9VIJD1KYd]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-list-bulleted-bullets-P9VIJD1KYd</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Bulleted List Levels</h1>
+               <p>Rules that test conditions specific to the depth of a list.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">bulleted lists may only be nested up to two levels deep (inclusive). Level-<span class="value-of">{count(ancestor-or-self::lnb-prec:list)}</span> detected [ID: ED-PREC-gen-prec-list-bulleted-levels-EAS7QMnGOb]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-list-bulleted-levels-EAS7QMnGOb</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Field</h1>
+               <p>Rules that apply to use of field in general.</p>
+               <p>See also: field-insert; field-option</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">alternative fields must not be separated by spaces. [ID: ED-PREC-gen-prec-field-1SQDFMVtSe]</td>
+                        <td class="id">ED-PREC-gen-prec-field-1SQDFMVtSe</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Field insert</h1>
+               <h1>Insert</h1>
+               <p>Clauses defining the parties of the Precedent document.</p>
+               <p>Rules that apply to use of insert field.</p>
+               <p>This rule: 1. checks the existence of square braces in preceding lnb-prec:text </p>
+               <p>2. Checks the value in @type attribute of lnb-prec:field and determines whether it
+                  contains
+                  any number or • (bullet)
+               </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">[Insert] element is wrapped in square braces . Please remove them for consistency of house style. [ID: ED-PREC-gen-prec-field-ins-1OGSOAYYtU]</td>
+                        <td class="id">ED-PREC-gen-prec-field-ins-1OGSOAYYtU</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Insert] element is identified as a Fillable Field with no Siblings with a matching
+                           name. Please add additional Inserts with matching name attributes or remove the name
+                           attribute for this Insert. [ID: ED-PREC-gen-prec-fillable-field-6660-a7b0-4fe0-a7c9-6596a5a1]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-6660-a7b0-4fe0-a7c9-6596a5a1</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element has action='true' but no name. Attribute action='true' should
+                           only be present when name attribute is also present. [ID: ED-PREC-gen-prec-fillable-field-76a7d927]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-76a7d927</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element requires both "name" and "type" to be present. If the insert
+                           field does not refer to a name, date, number or jurisdiction, please enter type="text"
+                           [ID: ED-PREC-gen-prec-fillable-field-783445f0]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-783445f0</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element has a name attribute and the action attribute is not set
+                           to true. Fillable Fields must have action='true'. [ID: ED-PREC-gen-prec-fillable-field-78f32be3]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-78f32be3</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element contains the word "number" but does not have type attribute
+                           value of number. Please review. [ID: ED-PREC-gen-prec-fillable-field-ea02c2d4]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-ea02c2d4</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element contains the word "insert number" but does not have type
+                           attribute value of number. Please review. [ID: ED-PREC-gen-prec-fillable-field-7f901084]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-7f901084</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element contains the word "address" but does not have type attribute
+                           value of address. Please review. [ID: ED-PREC-gen-prec-fillable-field-2dd5898e]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-2dd5898e</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element contains the word "insert address" but does not have type
+                           attribute value of address. Please review. [ID: ED-PREC-gen-prec-fillable-field-dd229b97]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-dd229b97</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element contains the word "insert date" but does not have type attribute
+                           value of date. Please review. [ID: ED-PREC-gen-prec-fillable-field-4bb71286]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-4bb71286</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element contains the word "date" but does not have type attribute
+                           value of date. Please review. [ID: ED-PREC-gen-prec-fillable-field-8b5b0ae3]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-8b5b0ae3</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element contains the words "insert name" but does not have type attribute
+                           value of name. Please review. [ID: ED-PREC-gen-prec-fillable-field-6596a5a6]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-6596a5a6</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[Fillable Field] element contains the word "name" but does not have type attribute
+                           value of name. Please review. [ID: ED-PREC-gen-prec-fillable-field-c1ffa2df]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-fillable-field-c1ffa2df</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Deprecated use of field/@type</h1>
+               <p>Checking for deprecated use of @type='ins'.</p>
+               <p>For @type=ins, no need for anything special, basically. Insert is impled.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Deprecated usage . The use of a [field] of type 'ins' to indicate an insertable field is redundant.
+                           [ID: ED-PREC-gen-prec-field-type-C0UJ12]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-field-type-C0UJ12</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Inline option</h1>
+               <p>Rules that apply to use of option field inline.</p>
+               <p class="none">(no rules)</p>
+            </section>
+            <section>
+               <h1>Inline option</h1>
+               <p>Rules that apply to use of alternative field inline.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">possible alternative content . A [field] of type 'opt' is preceded or followed by an alternative connector word.
+                           This could be alternative content which should be marked up as type = 'alt'. [ID:
+                           ED-PREC-gen-prec-field-alt-13HP0TEthX]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-field-alt-13HP0TEthX</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">possible alternative content . A [field] of type 'opt' contains an alternative connector word. This could be alternative
+                           content which should be marked up as type = 'alt'. [ID: ED-PREC-gen-prec-field-alt-16NU292pB3]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-field-alt-16NU292pB3</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">possible manual connectors . A [field] of type 'alt' automatically generates the connectors. Please remove any
+                           manually entered connectors such as 'OR'. [ID: ED-PREC-gen-prec-field-alt-55O1R8oDUo]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-field-alt-55O1R8oDUo</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Emphasis</h1>
+               <p>Rules that apply to use of emphasis in general.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">One [emphasis] element nested within another . One emphasis type has been used within another, when both could be better specified
+                           by a single [emphasis] element - only one will be retained in the Word version. [ID:
+                           ED-PREC-gen-prec-emphasis-1OBH43Sr9f]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-emphasis-1OBH43Sr9f</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Text 'B E T W E E N' written with spacing/capitals (deprecated) . If this text signifies a 'Parties' section it should be the word 'Parties' in [title]
+                           Markup within a [party-group]. [ID: ED-PREC-gen-prec-emphasis-1E8DB6VUnb]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-emphasis-1E8DB6VUnb</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>URL</h1>
+               <p>Expected context and components for a URL.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">URL href attribute starts 'http://' . Please delete the 'http://' prefix as it will be added automatically during fabrication.
+                           [ID: ED-PREC-gen-prec-url-1CISIEOqxN]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-url-1CISIEOqxN</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">URL contains spaces . Please ensure that any spaces in the 'href' attribute are entered as '%20'. [ID:
+                           ED-PREC-gen-prec-url-HKSUK14YNN]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-url-HKSUK14YNN</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Attachment group</h1>
+               <h1>Attachments</h1>
+               <p>Generic rule to check the order of the attachments within a group. </p>
+               <p>Rules that apply to the attachments group.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">[attachments] group is used more than once . The document should contain only one [lnb-prec:attachments] element to group all
+                           of the attachment types together. [ID: ED-PREC-gen-prec-attachment-group-17LGKKVXKS]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-group-17LGKKVXKS</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">schedules must be positioned before appendices [ID: ED-PREC-gen-prec-attachment-group-88O92WwxBR]</td>
+                        <td class="id">ED-PREC-gen-prec-attachment-group-88O92WwxBR</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Incorrectly positioned attestation clause . Attestation clauses can be positioned first or last in the Attachments block. [ID:
+                           ED-PREC-gen-prec-attachment-group-1459ADBI6b]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-group-1459ADBI6b</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Attachment</h1>
+               <p>Rules that apply to all attachments (schedule, appendix, attestation clause).</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Appendices should follow Schedules where possible. [ID: ED-PREC-gen-prec-attachment-15O4M7VKR7]</td>
+                        <td class="id">ED-PREC-gen-prec-attachment-15O4M7VKR7</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[subtitle] element is present within an attachment. Please check that the subtitle
+                           is still necessary. 'Schedule/Part/Appendix x' are implied automatically, so in most
+                           cases [title] should be the narrative title and [subtitle] should be deleted. [ID:
+                           ED-PREC-gen-prec-attachment-7TG9C41VVC]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-7TG9C41VVC</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[main-section] in <span class="value-of">{parent::lnb-prec:attachment/@class}</span> [attachment]. Only Schedules or Appendices should be split up using [main-section]
+                           markup. [ID: ED-PREC-gen-prec-attachment-OD1GPANDKx]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-OD1GPANDKx</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">The word 'this deed' or 'this guarantee' or 'this agreement' has been found within
+                           an Attachment with @class='schedule'. Please check that all Schedules that contain
+                           this word could be a Precedent appearing within an Attachment, and should ideally
+                           be marked up as a precedent. [ID: ED-PREC-gen-prec-attachment-1DSEFOU]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-1DSEFOU</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">attachment part [title] contains typed word 'Part' . The word 'Part' and its number should not be hard-coded into the section [title]
+                           element as it will be auto-generated in format 'Part x' by output systems. It should
+                           be removed and the actual prose title of the Part written instead. This information
+                           may already be present in the [subtitle] element, in which case the [subtitle] element
+                           should subsequently be deleted. [ID: ED-PREC-gen-prec-attachment-1CBD1ME3XC]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-1CBD1ME3XC</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Schedule</h1>
+               <p>Rules that apply to all schedules.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">attachment [title] contains typed word 'Schedule' . The word 'Schedule' and its number should not be hard-coded into the schedule [title]
+                           element as it will be auto-generated in format 'Schedule x' by output systems. It
+                           should be removed and the actual title of the Schedule written instead. This information
+                           may already be present in the [sub-title] element, in which case the [sub-title] element
+                           should subsequently be deleted. [ID: ED-PREC-gen-prec-attachment-schedule-1HBEE65MVB]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-schedule-1HBEE65MVB</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[main-section] used only once in an attachment . This is not necessary as there are no sections to split - use the schedule [title]
+                           mark-up to label this instead. [ID: ED-PREC-gen-prec-attachment-schedule-10O6HAKK5O]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-schedule-10O6HAKK5O</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">section title starts with typed word 'Schedule' . This text should be removed as it will be implied automatically. The narrative title
+                           should be typed here. [ID: ED-PREC-gen-prec-attachment-schedule-1D00L3JGrO]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-schedule-1D00L3JGrO</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">The word 'schedule' has been found within a title that's not part of a
+                           Schedule . Please check that all Schedules have been marked-up using [attachment/@class = 'schedule'].
+                           [ID: ED-PREC-gen-prec-attachment-schedule-1CTBF1UEkO]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-schedule-1CTBF1UEkO</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Appendix</h1>
+               <p>Rules that apply to all appendices.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">attachment [title] contains typed word 'Appendix' . The word 'Appendix' and its number should not be hard-coded into the appendix [title]
+                           element as it will be auto-generated in format 'Appendix x' by output systems. It
+                           should be removed and the actual title of the Appendix written instead. This information
+                           may already be present in the [sub-title] element, in which case the [sub-title] element
+                           should subsequently be deleted. [ID: ED-PREC-gen-prec-attachment-appendix-H2OTM1Wfy0]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-appendix-H2OTM1Wfy0</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message"> section title starts with typed word 'Appendix' . This text should be removed as it will be implied automatically. The narrative title
+                           should be typed here. [ID: ED-PREC-gen-prec-attachment-appendix-KH0Q78mYxI]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-appendix-KH0Q78mYxI</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">The word 'appendix' has been found within a title that's not part of an
+                           Appendix . Please check that all Appendices have been marked-up using [attachment/@class =
+                           'appendix']. [ID: ED-PREC-gen-prec-attachment-appendix-FSU3QNn8KY]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-appendix-FSU3QNn8KY</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Attestation clause</h1>
+               <p>Rules that apply to all attestation clauses.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">As this document has a testimonium the signatures must be in an attestation clause.
+                           [ID: ED-PREC-gen-prec-attachment-attestation-ISA04CDXTa]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-attachment-attestation-ISA04CDXTa</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Punctuation</h1>
+               <p>Checks for incorrect punctionation.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Text contains double spaces . Manual padding to create whitespace should be avoided. [ID: ED-PREC-gen-prec-punctuation-1Q3DJAKWyb]</td>
+                        <td class="id">ED-PREC-gen-prec-punctuation-1Q3DJAKWyb</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Text contains a comma preceded by a space . this should be avoided. [ID: ED-PREC-gen-prec-punctuation-5VE5JBoQdz]</td>
+                        <td class="id">ED-PREC-gen-prec-punctuation-5VE5JBoQdz</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[text] contains a colon preceded by a space . this should be avoided. [ID: ED-PREC-gen-prec-punctuation-1T1LOF2Pqb]</td>
+                        <td class="id">ED-PREC-gen-prec-punctuation-1T1LOF2Pqb</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[text] contains a semi colon preceded by a space . this should be avoided. [ID: ED-PREC-gen-prec-punctuation-S0BH3AfL1g]</td>
+                        <td class="id">ED-PREC-gen-prec-punctuation-S0BH3AfL1g</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Inclusion</h1>
+               <p>Rules that apply to all drafting notes.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Further reading element present within drafting notes . This would not appear correctly online and perhaps should have been added to the
+                           document-level related-content area. [ID: ED-PREC-gen-prec-inclusion-18G287CWTM]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-inclusion-18G287CWTM</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Note text starts with bracketed numbers or characters, please remove as these are
+                           not required as numbering is automatic. [ID: ED-PREC-gen-prec-inclusion-list-1-14G087BWUM]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-inclusion-list-1-14G087BWUM</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Note text starts with numbers or characters, please remove as these are not required
+                           as numbering is automatic. [ID: ED-PREC-gen-prec-inclusion-list-1-63G097BXUG]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-inclusion-list-1-63G097BXUG</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Note text starts with bracketed numbers or characters, please remove as these are
+                           not required as numbering is automatic. [ID: ED-PREC-gen-prec-inclusion-list-2-15F087AWUZ]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-inclusion-list-2-15F087AWUZ</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Note text starts with numbers or characters, please remove as these are not required
+                           as numbering is automatic. [ID: ED-PREC-gen-prec-inclusion-list-2-64G187BHUG]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-inclusion-list-2-64G187BHUG</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[block] begins with a number . This suggests a manually numbered list, which should be changed to a note list using
+                           [note-listitem] markup. [ID: ED-PREC-note-manual-numbering-2FMJMQLaBZ]
+                        </td>
+                        <td class="id">ED-PREC-note-manual-numbering-2FMJMQLaBZ</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[block] begins with a round bracket . This suggests a manually numbered list, which should be changed to a note list using
+                           [note-listitem] markup. [ID: ED-PREC-note-manual-numbering-2OMMBAAxoj]
+                        </td>
+                        <td class="id">ED-PREC-note-manual-numbering-2OMMBAAxoj</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">note list has <span class="value-of">{count(ancestor::lnb-prec:note-list)+1}</span> levels. Note list can have a maximum of 2 levels. [ID: ED-PREC-note-list-level-2OMMBAAxoj]
+                        </td>
+                        <td class="id">ED-PREC-note-list-level-2OMMBAAxoj</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Cross-reference</h1>
+               <p>Rules that apply to cross-references.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">element [lnb-prec:xref] should have a id-ref attribute . [ID: ED-PREC-gen-prec-xref-9BL20D3Vv0]</td>
+                        <td class="id">ED-PREC-gen-prec-xref-9BL20D3Vv0</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">element [lnb-prec:xref] should have a type attribute . [ID: ED-PREC-gen-prec-xref-7UFPEExDKo]</td>
+                        <td class="id">ED-PREC-gen-prec-xref-7UFPEExDKo</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">text contains a possible reference to a Schedule. Please review and replace with an
+                           internal Cross Reference [lnb-prec:xref]. . [ID: ED-PREC-gen-prec-xref-UK82FCkSwO]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-xref-UK82FCkSwO</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">text contains a possible reference to an Appendix. Please review and replace with
+                           an internal Cross Reference [lnb-prec:xref]. . [ID: ED-PREC-gen-prec-xref-3KTQ53Wc79]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-xref-3KTQ53Wc79</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>(Anonymous Pattern)</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">This <span class="value-of">{concat(' ',local-name(.),' ')}</span> does not have an identifier in LexisNexis UUID format; it needs to be changed to UUID
+                           format [ID: ED-PREC-gen-prec-is-id-uuid-12K2C9GwV4]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-is-id-uuid-12K2C9GwV4</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">This <span class="value-of">{concat(' ',local-name(.),' ')}</span> does not have an identifier in LexisNexis UUID format; it needs to be changed to UUID
+                           format [ID: ED-PREC-gen-prec-is-id-uuid-2TAF9Ks3Lw]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-is-id-uuid-2TAF9Ks3Lw</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">This xref does not have an identifier in LexisNexis UUID format; it needs to be changed
+                           to UUID format [ID: ED-PREC-gen-prec-is-id-uuid-Q358CMjMBH]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-is-id-uuid-Q358CMjMBH</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">This xref does not have an identifier in LexisNexis UUID format; it needs to be changed
+                           to UUID format [ID: ED-PREC-gen-prec-is-id-uuid-1HUPA8G6FJ]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-is-id-uuid-1HUPA8G6FJ</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">The xref does not have a matching lnb-prec:clause or lnb-prec:inclusion id attribute
+                           value [ID: ED-PREC-gen-prec-is-id-uuid-12VL89LKP2]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-is-id-uuid-12VL89LKP2</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Terms</h1>
+               <p>Rules generic to all types of term (document class, party and standard).</p>
+               <p class="none">(no rules)</p>
+            </section>
+            <section>
+               <h1>Document Class Terms</h1>
+               <p>Unique value, styling and title case.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">the document class term must contain the same value ( <span class="value-of">{$first-term}</span> ) throughout the document. [ID: ED-PREC-gen-prec-term-doc-class-10DH1Q5CyF]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-term-doc-class-10DH1Q5CyF</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">a document class term must not have any style applied. [ID: ED-PREC-gen-prec-term-doc-class-47L6655vBe]</td>
+                        <td class="id">ED-PREC-gen-prec-term-doc-class-47L6655vBe</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">document class terms must be written in title case. [ID: ED-PREC-gen-prec-term-doc-class-1G1F735d93]</td>
+                        <td class="id">ED-PREC-gen-prec-term-doc-class-1G1F735d93</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Possible Document Class Term . If this term refers to a Document Class Term then please identify it using the Document
+                           Class Term Markup. [ID: ED-PREC-gen-prec-term-doc-class-1M9RB21Ank]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-term-doc-class-1M9RB21Ank</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Possible Document Class Term . If this term refers to a Document Class Term then please identify it using the Document
+                           Class Term Markup. [ID: ED-PREC-gen-prec-term-doc-class-241HL5ns1I]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-term-doc-class-241HL5ns1I</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Party items</h1>
+               <p>Validity of party when not in party item. Styling and title case</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">this party shortname has not been defined in this document. Unless it is a pluralisation
+                           of a defined party shortname, it should not be marked-up as a party term. Please alert
+                           the Content Architecture team if you believe this term to be an exception (LNG-UKPrecedentsContentArchitecture@ReedElsevier.com).
+                           [ID: ED-PREC-gen-prec-term-party-1UOBJQQ1SW]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-term-party-1UOBJQQ1SW</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">party shortnames must be in title case. [ID: ED-PREC-gen-prec-term-party-1CKQP6TsBi]</td>
+                        <td class="id">ED-PREC-gen-prec-term-party-1CKQP6TsBi</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Unmarked parties</h1>
+               <p>Checks if all parties marked up correctly or not. </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Please ensure that all references to parties are marked-up. If ' <span class="value-of">{string-join($term-value, ', ')}</span> ' refers to the party defined, then please wrap it in a [party] element. [ID: SCH-ABS1]
+                        </td>
+                        <td class="id">SCH-ABS1</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Phrase</h1>
+               <p>Rules that apply to the use of phrase markup.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">ingress mark-up ([phrase] element) must only be used within the introduction to the
+                           front, operative part or testimonium. [ID: ED-PREC-gen-prec-phrase-P53V4VvKx5]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-phrase-P53V4VvKx5</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Introduction to the Precedent</h1>
+               <p>Rules that apply to the introduction to the Precedent.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">this [block] has been marked-up as the introduction to a Precedent but it isn't located
+                           where expected, within the [front]. Please consider moving if possible. [ID: ED-PREC-gen-prec-block-prec-intro-1HEKSGQD7j]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-prec-intro-1HEKSGQD7j</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">it is advised the introduction to the Precedent is the first block of content within
+                           the [front] of the document. [ID: ED-PREC-gen-prec-block-prec-intro-QNGFRRROQU]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-prec-intro-QNGFRRROQU</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">this document already has an introductory paragraph. If another might be appropriate,
+                           it must be marked-up as an alternative. [ID: ED-PREC-gen-prec-block-prec-intro-Q9AT8S2RjL]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-prec-intro-Q9AT8S2RjL</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the wording of this introduction does not match the LN house style guidelines. Please
+                           check the guide and correct accordingly. [ID: ED-PREC-gen-prec-block-prec-intro-1JNFMSLiiE]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-prec-intro-1JNFMSLiiE</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the wording of this paragraph suggests that it is likely to be the introduction to
+                           the Precedent. If it is, please set the @class of this [block] to 'introduction'.
+                           [ID: ED-PREC-gen-prec-block-prec-intro-VQTFGTZhqc]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-prec-intro-VQTFGTZhqc</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Declarative text 'This Agreement is made' indicates an "Introduction
+                           Phrase" . If this is an introduction Phrase then please remove and re-apply using the Phrasing
+                           Button or the Tag Templates. [ID: ED-PREC-gen-prec-block-prec-intro-1UE4O0VLYQ]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-prec-intro-1UE4O0VLYQ</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Introduction to the Operative Part</h1>
+               <p>Rules that apply to the introduction to the Operative Part.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">this [block] has been marked-up as the introduction to the operative part but it isn't
+                           located where expected, within the [body] or a schedule. If this is intentional, please
+                           alert the Content Architecture team to this exception (LNG-UKPrecedentsContentArchitecture@ReedElsevier.com).
+                           [ID: ED-PREC-gen-prec-block-operative-part-JTOHTDzmfm]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-operative-part-JTOHTDzmfm</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the introduction to the operative part should begin the [body] of the document, preceded
+                           by only the [mini-summary]. [ID: ED-PREC-gen-prec-block-operative-part-N125M0rTzE]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-operative-part-N125M0rTzE</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">this document already has an introduction to the operative part. If another might
+                           be appropriate, it must be marked-up as an alternative. [ID: ED-PREC-gen-prec-block-operative-part-1SC83NFbSd]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-operative-part-1SC83NFbSd</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the wording of this introduction to the operative part does not match the LN house
+                           style guidelines. Please check the guide and correct accordingly. [ID: ED-PREC-gen-prec-block-operative-part-1P830F6z2I]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-operative-part-1P830F6z2I</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the wording of this paragraph suggests that it is likely to be the introduction to
+                           the operative part. If it is, please set the @class of this [block] to 'operative-part'.
+                           [ID: ED-PREC-gen-prec-block-operative-part-1PKM5ATGad]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-operative-part-1PKM5ATGad</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Testimonium</h1>
+               <p>Rules that apply to the Testimonium.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">this document already has a testimonium. If another might be appropriate, it must
+                           be marked-up as an alternative. [ID: ED-PREC-gen-prec-block-testimonium-4VFQFBpbVZ]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-testimonium-4VFQFBpbVZ</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">The wording of this testimonium does not match the LN house style guidelines. Please
+                           check the guide and correct accordingly. [ID: ED-PREC-gen-prec-block-testimonium-TKV5GHBZhs]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-testimonium-TKV5GHBZhs</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the wording of this paragraph suggests that it is likely to be the testimonium. If
+                           it is, please set the @class of this [block] to 'testimonium'. [ID: ED-PREC-gen-prec-block-testimonium-1AEAP5Fzvh]
+                        </td>
+                        <td class="id">ED-PREC-gen-prec-block-testimonium-1AEAP5Fzvh</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Optional Body</h1>
+               <p>A precedent body is optional provided that there is an attachment.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">There must be either a precedent-top, body or attachment element present. [ID: ED-PREC-optional-body-2EQI6NQ]</td>
+                        <td class="id">ED-PREC-optional-body-2EQI6NQ</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>(Anonymous Pattern)</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Object has attribute type='pdf' but is missing mode='hyperlinked' [ID: ED-PREC-object-source-type-1AVGVIE]</td>
+                        <td class="id">ED-PREC-object-source-type-1AVGVIE</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Object has attribute type='image' but is missing mode='inline' [ID: ED-PREC-object-source-type-ICJS5D]</td>
+                        <td class="id">ED-PREC-object-source-type-ICJS5D</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Object has attribute type='word-doc' but is missing mode='hyperlinked' [ID: ED-PREC-object-source-type-1R1JCI4]</td>
+                        <td class="id">ED-PREC-object-source-type-1R1JCI4</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Object has attribute type='excel' but is missing mode='hyperlinked' [ID: ED-PREC-object-source-type-ODNDLT]</td>
+                        <td class="id">ED-PREC-object-source-type-ODNDLT</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Object has attribute type='powerpoint' but is missing mode='hyperlinked' [ID: ED-PREC-object-source-type-LFKC81]</td>
+                        <td class="id">ED-PREC-object-source-type-LFKC81</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Object is missing server attribute. Should have server='fgms' or server='echo'. [ID:
+                           ED-PREC-object-source-type-2BWHWJF]
+                        </td>
+                        <td class="id">ED-PREC-object-source-type-2BWHWJF</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Report deprecated markup and advise on a new markup</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">@server attribute is missing. Please add it. [ID: ED-PREC-2015-april-transition-object-server]</td>
+                        <td class="id">ED-PREC-2015-april-transition-object-server</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">@mode attribute is missing. Please add it. [ID: ED-PREC-2015-april-transition-object-mode]</td>
+                        <td class="id">ED-PREC-2015-april-transition-object-mode</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">@type attribute is deprecated. Please remove it, copy value from @alt-key attribute
+                           to @opt-key attribute and then remove @alt-key attribute. [ID: ED-PREC-2015-april-transition-object-type-opt]
+                        </td>
+                        <td class="id">ED-PREC-2015-april-transition-object-type-opt</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Litigation Precedents: Party Groups</h1>
+               <p>Rules that apply to party-groups in litigation Precedents.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Unexpected title. If this is not a mistake please alert the Content Architecture team
+                           to this requirement (LNG-UKPrecedentsContentArchitecture@ReedElsevier.com). [ID: ED-PREC-litigation-party-group-1T0OEIFefW]
+                        </td>
+                        <td class="id">ED-PREC-litigation-party-group-1T0OEIFefW</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Please convert this title to a paragraph. [ID: ED-PREC-litigation-party-group-E08844uaGE]</td>
+                        <td class="id">ED-PREC-litigation-party-group-E08844uaGE</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Litigation Precedents: Party Group Levels</h1>
+               <p>Rules that apply to party-groups in litigation Precedents.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Nested [party-group] elements must not have @class='litigation'. Only the level-1
+                           [party-group] element may be set to @class='litigation'. [ID: ED-PREC-litigation-party-group-levels-1BBV624jFd]
+                        </td>
+                        <td class="id">ED-PREC-litigation-party-group-levels-1BBV624jFd</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Unexpected party group. A level-1 litigation [party-item] may contain only one [party-group].
+                           Each group of parties should be nested within a new level-1 [party-item] element.
+                           [ID: ED-PREC-litigation-party-group-levels-1UIQ9HyKWg]
+                        </td>
+                        <td class="id">ED-PREC-litigation-party-group-levels-1UIQ9HyKWg</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Level- <span class="value-of">{count(ancestor-or-self::lnb-prec:party-group)}</span> party-group. Litigation party-groups may currently only be nested up to two levels
+                           deep (inclusive). Please contact Content Architecture if you require additional levels
+                           (LNG-UKPrecedentsContentArchitecture@ReedElsevier.com). [ID: ED-PREC-litigation-party-group-levels-QV4S3STdZA]
+                        </td>
+                        <td class="id">ED-PREC-litigation-party-group-levels-QV4S3STdZA</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Litigation Precedents: Party Item</h1>
+               <p>Rules that apply to party-items in litigation Precedents.</p>
+               <p class="none">(no rules)</p>
+            </section>
+            <section>
+               <h1>Litigation Precedents: The Prayer</h1>
+               <p>Rules that apply to the Prayer in litigation Precedents.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Unexpected wording for the Prayer. This [clause-group] has been marked up as the Prayer,
+                           but lacks the standard introductory phrase for a prayer, eg. 'And the [party] claims'.
+                           If this isn't the Prayer, please remove or change the value of the @class on this
+                           [clause-group]. If this is the Prayer, check that the party shortname (eg. Claimants,
+                           Defendant) has been marked-up correctly at the top of the document. [ID: ED-PREC-litigation-clause-group-prayer-10PPBVP0dW]
+                        </td>
+                        <td class="id">ED-PREC-litigation-clause-group-prayer-10PPBVP0dW</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">The wording of the lead-in to this [clause-group] suggests that it is likely to be
+                           the Prayer. If it is, please set the @class of this [clause-group] to 'prayer'. [ID:
+                           ED-PREC-litigation-clause-group-prayer-18H27QQrtI]
+                        </td>
+                        <td class="id">ED-PREC-litigation-clause-group-prayer-18H27QQrtI</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">This <span class="name">{name()}</span> has been marked up as the Prayer in error. Attribute @class='prayer' must only be
+                           used on a [clause-group]. [ID: ED-PREC-litigation-clause-group-prayer-1PUCBAKFHm]
+                        </td>
+                        <td class="id">ED-PREC-litigation-clause-group-prayer-1PUCBAKFHm</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">The wording of this paragraph suggests that it is likely to be the lead-in to the
+                           Prayer. The Prayer is expected to be marked-up as a [clause-group] with the value
+                           of the @class attribute set to 'prayer'. If this is the Prayer, please correct this
+                           mark-up. [ID: ED-PREC-litigation-clause-group-prayer-AO3VCBn8Cy]
+                        </td>
+                        <td class="id">ED-PREC-litigation-clause-group-prayer-AO3VCBn8Cy</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Litigation Precedents: The Prayer (Levels)</h1>
+               <p>Rules that apply to levels in the Prayer in litigation Precedents.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Wrong number type. The value of the @number-type attribute on a level-1 prayer [clause-group]
+                           is expected to be 'number'. [ID: ED-PREC-litigation-clause-group-prayer-levels-1QO5V9FsxW]
+                        </td>
+                        <td class="id">ED-PREC-litigation-clause-group-prayer-levels-1QO5V9FsxW</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Wrong number type. The value of the @number-type attribute on a level-2 prayer [clause-group]
+                           is expected to be 'loweralpha'. [ID: ED-PREC-litigation-clause-group-prayer-levels-1P1PE5Bll9]
+                        </td>
+                        <td class="id">ED-PREC-litigation-clause-group-prayer-levels-1P1PE5Bll9</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Level- <span class="value-of">{count(ancestor-or-self::lnb-prec:clause-group)}</span> detected. Prayer clauses may only be nested up to two levels deep (inclusive). [ID:
+                           ED-PREC-litigation-clause-group-prayer-levels-1PMFKOIGTO]
+                        </td>
+                        <td class="id">ED-PREC-litigation-clause-group-prayer-levels-1PMFKOIGTO</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Litigation Precedents: Statement of Truth</h1>
+               <p>Rules that apply to the Statement of Truth in litigation Precedents.</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">Unexpected title value. Expected "Statement of Truth" but is " <span class="value-of">{lnb-prec:text}</span> ". Please change this title to "Statement of Truth". [ID: ED-PREC-litigation-statement-of-truth-1VM5DAEVP5]
+                        </td>
+                        <td class="id">ED-PREC-litigation-statement-of-truth-1VM5DAEVP5</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[party-signature] must only be used to represent a Statement of Truth. Please ensure
+                           the @class attribute is set to 'statement-of-truth'. If this isn't intended to be
+                           a Statement of Truth, please contact Content Architecture with this exception (LNG-UKPrecedentsContentArchitecture@ReedElsevier.com).
+                           [ID: ED-PREC-litigation-statement-of-truth-R2TPMS25OK]
+                        </td>
+                        <td class="id">ED-PREC-litigation-statement-of-truth-R2TPMS25OK</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Unnecessary namespaces</h1>
+               <p> Checks for namespaces that have been deprecated or should not be present in precedent
+                  XML 
+               </p>
+               <p class="none">(no rules)</p>
+            </section>
+            <section>
+               <h1>Sub-model</h1>
+               <p>Tests to ensure that the precedent structure is consistent with the type denoted (in
+                  future indicated by the 'type' flag)
+               </p>
+               <p class="none">(no rules)</p>
+            </section>
+            <section>
+               <h1>Presence of manual table of contents</h1>
+               <p>Manual table of contents should be deprecated and removed in favour of auto TOCs generated
+                  through clause-group markup. 
+               </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">the first or second [row] in [table] begins 'table' or 'contents' . This suggests a manual Table of Contents (TOC) when it should instead be automatically
+                           generated as a result of setting work-toc="yes". [ID: ED-PREC-manual-toc-161H9KNYhI]
+                        </td>
+                        <td class="id">ED-PREC-manual-toc-161H9KNYhI</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the first or second [row] in [table] begins with a number . This suggests a manual Table of Contents (TOC) when it should instead by automatically
+                           generated as a result of setting work-toc="yes". [ID: ED-PREC-manual-toc-9OPNG27AFk]
+                        </td>
+                        <td class="id">ED-PREC-manual-toc-9OPNG27AFk</td>
+                        <td class="role">warning</td>
+                     </tr>
+                     <tr>
+                        <td class="message">the first or second [row] in [table] begins with a number . This suggests a manual Table of Contents (TOC) when it should instead be automatically
+                           generated as a result of setting word-toc="yes". [ID: ED-PREC-manual-toc-18SCS2OsmC]
+                        </td>
+                        <td class="id">ED-PREC-manual-toc-18SCS2OsmC</td>
+                        <td class="role">warning</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Eligibility for automated Table of Contents</h1>
+               <p> An automatic TOC is encouraged if the below rules are satisfied: - a document of
+                  more than 1500 words (~7500 characters), - with more than 5 top-level clauses, - which
+                  all have non-empty title elements. However, discretion should be left to individual
+                  PAs to switch on and off auto TOCs.
+               </p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">This document appears to be eligible for an automatically-generated table of contents . Consider setting the word-toc attribute on the [cover] element to "yes". [ID: ED-PREC-auto-toc-DBPQITP8kD]</td>
+                        <td class="id">ED-PREC-auto-toc-DBPQITP8kD</td>
+                        <td class="role">info</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Manual numbering and cross-references</h1>
+               <p>Further checks to ensure that: - there is no manually-written numbering, - automated
+                  TOCs, outlines and cross-referencing function as expected.
+               </p>
+               <p class="none">(no rules)</p>
+            </section>
+            <section>
+               <h1>Use of whitespace (manual padding)</h1>
+               <p>Generic whitespace checks</p>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">[block] element is empty . Add content or remove element - manual padding to create whitespace should also
+                           be avoided. [ID: ED-PREC-whitespace-HMGGIHjCv5]
+                        </td>
+                        <td class="id">ED-PREC-whitespace-HMGGIHjCv5</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">Element is empty. Add content or remove <span class="name">{name()}</span> element - manual padding to create whitespace should also be avoided. [ID: ED-PREC-whitespace-64I38OrJZB]
+                        </td>
+                        <td class="id">ED-PREC-whitespace-64I38OrJZB</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>Deprecated elements</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">[address] element has been deprecated and should no longer be used. Please update this mark-up. [ID: ED-PREC-deprecated-elements-10NBHUVRa2]</td>
+                        <td class="id">ED-PREC-deprecated-elements-10NBHUVRa2</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[note] element has been deprecated and should no longer be used. Please update this mark-up. [ID: ED-PREC-deprecated-elements-1IMBC4EUvD]</td>
+                        <td class="id">ED-PREC-deprecated-elements-1IMBC4EUvD</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[note-in-line] element has been deprecated and should no longer be used. Please update this mark-up. [ID: ED-PREC-deprecated-elements-1IIVPVEaSC]</td>
+                        <td class="id">ED-PREC-deprecated-elements-1IIVPVEaSC</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[name] element has been deprecated and should no longer be used. Please update this mark-up. [ID: ED-PREC-deprecated-elements-1E4I5V2GpP]</td>
+                        <td class="id">ED-PREC-deprecated-elements-1E4I5V2GpP</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[person-record] element has been deprecated and should no longer be used. Please update this mark-up. [ID: ED-PREC-deprecated-elements-2DHDEGuO6s]</td>
+                        <td class="id">ED-PREC-deprecated-elements-2DHDEGuO6s</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[strike] element has been deprecated and should no longer be used. Please update this mark-up. [ID: ED-PREC-deprecated-elements-R8OJ0DaT1J]</td>
+                        <td class="id">ED-PREC-deprecated-elements-R8OJ0DaT1J</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                     <tr>
+                        <td class="message">[back] element has been deprecated and should no longer be used. Please remove this mark-up unless it's required in order
+                           to conform to a third-party specification. [ID: ED-PREC-deprecated-elements-16ESNN0P1T]
+                        </td>
+                        <td class="id">ED-PREC-deprecated-elements-16ESNN0P1T</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>(Anonymous Pattern)</h1>
+               <table width="100%">
+                  <colgroup>
+                     <col width="90%">
+                     <col width="5%">
+                     <col width="5%">
+                  </colgroup>
+                  <thead>
+                     <tr>
+                        <tr>
+                           <th class="message">Message</th>
+                           <th class="id">ID</th>
+                           <th class="role">Role</th>
+                        </tr>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr>
+                        <td class="message">an alternative title must not be the same as the main document title. [ID: ED-PREC-alt-titles-29ACC0FT1J]</td>
+                        <td class="id">ED-PREC-alt-titles-29ACC0FT1J</td>
+                        <td class="role">fatal</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </section>
+            <section>
+               <h1>(Anonymous Pattern)</h1>
+               <p class="none">(no rules)</p>
+            </section>
+         </section>
+      </section>
+   </body>
+</html>

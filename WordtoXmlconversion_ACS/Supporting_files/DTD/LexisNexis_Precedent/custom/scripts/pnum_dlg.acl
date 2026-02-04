@@ -1,0 +1,323 @@
+#
+# pnum_dlg.acl (to be placed in the "custom/scripts" directory)
+#
+# 0.1
+#
+
+package pnum_dlg;
+
+global gDlg
+
+#----------------
+#                
+#  include files 
+#                
+#----------------
+autoload _xmldlg::getDialog()           _xmldlg;
+autoload _xmldlg::processDialog()       _xmldlg;
+
+#---------------------------
+#                           
+# global constants 
+#                           
+#---------------------------
+global CLOSE = "CloseButton";
+global CLOSE_PNUM = "PNUMCloseButton";
+global CLOSE_CHECK = "CheckCloseButton";
+global RENUMBER_PNUM = "PnumRenumberButton";
+global RENUMBER_PRECNO = "PrecNoRenumberButton";
+global CHECK_PNUM = "PnumCheckButton";
+global PREC_VAL = "PrecNo";
+global PNUM_ST_VAL = "PnumStNo";
+global PNUM_END_VAL = "PnumEndNo";
+global PNUM_TABLE = "PnumTable";
+
+#--------------------------------
+#                                
+# function declarations 
+#                                
+#--------------------------------
+function close_dialog(gDlg){};
+function load_dialog(){};
+function hookup_dialog_widgets(gDlg){};
+function control_clicked_callback(gDlg, dlgitem, event, data, appdata){};
+function renumber_prec_no(prec_no){};
+function renumber_pnum(st_pnum){};
+function check_pnum(){};
+
+###
+# close_dialog
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: close the specified dialog window
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS: None
+#
+# 
+function close_dialog(gDlg)
+{
+	# want the window to be destroyed
+	window_destroy(gDlg);
+	return -1;
+}
+
+###
+# load dialog
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: The main function to load the popup dialog. This uses standard XUI.
+#
+#  RETURNS: win id
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function load_dialog()
+{
+	# Assume failure
+	local nSuccess = 0;
+
+	# Load the XML doc containing the dialog description and create a
+	# dialog from it.  The doc will be deleted when the window is deleted.
+	local xuidlgdocpath = get_custom_dir() . "\\dialogs\\pnum_dlg.xml";
+	local xuidoc = doc_open(xuidlgdocpath);
+	gDlg = window_create('xui', 0x001|0x002, xuidoc);
+
+	# If creation of dialog succeeded, init it.
+	if (gDlg >= 0)
+	{
+		# Show the dialog
+		hookup_dialog_widgets(gDlg);
+		window_show(gDlg, 1);
+	}
+	else
+	{
+		error("Error: Find - failed to load dialog.")
+	}
+
+   # Done - return success or failure
+   return nSuccess;
+}
+###
+# Hooks for dialog widgets
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Add the hooks for the buttons and widgets for the popup
+#
+#  RETURNS: nothing
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function hookup_dialog_widgets(gDlg) 
+{
+	# hookup the dialog controls
+	dlgitem_add_callback(gDlg, CLOSE, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, CLOSE_PNUM, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, CLOSE_CHECK, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, RENUMBER_PNUM, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, RENUMBER_PRECNO, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, CHECK_PNUM, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, PREC_VAL, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, PNUM_ST_VAL, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, PNUM_END_VAL, "pnum_dlg::control_clicked_callback");
+	dlgitem_add_callback(gDlg, PNUM_TABLE, "pnum_dlg::control_clicked_callback");
+}
+
+###
+# Button pressed callback
+#  
+#
+#  PARAMETERS:
+#	gDlg = current window
+#	dlgitem = 
+#	event = event being triggered
+#	data = what is selected
+#	appdata = application data
+#
+#  DESCRIPTION: The popup callback for buttons on screen. 
+#
+#  RETURNS: 0
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function control_clicked_callback(gDlg, dlgitem, event, data, appdata)
+{
+	# response(dlgitem . "  " . event);
+	if (event == "ITEM_FOCUSED")
+	{
+		if (dlgitem == CLOSE)
+		{
+			# user requested to close the dialog
+			close_dialog(gDlg);
+		}
+		if (dlgitem == RENUMBER_PRECNO)
+		{
+			# user requests renumber prec nos
+			prec_no = dlgitem_get_value(gDlg, PREC_VAL)
+			renumber_prec_no(prec_no);
+		}
+		if (dlgitem == CLOSE_PNUM)
+		{
+			# user requested to close the dialog
+			close_dialog(gDlg);
+		}
+		if (dlgitem == RENUMBER_PNUM)
+		{
+			# user requests renumber prec nos
+			st_pnum = dlgitem_get_value(gDlg, PNUM_ST_VAL)
+			renumber_pnum(st_pnum);
+		}
+		if (dlgitem == CLOSE_CHECK)
+		{
+			# user requested to close the dialog
+			close_dialog(gDlg);
+		}	
+		if (dlgitem == CHECK_PNUM)
+		{
+			check_pnum();
+		}
+	}
+
+	if (event == "ITEM_CHANGED")
+	{
+		if (dlgitem == PNUM_TABLE)
+		{
+			# User has clicked on the table
+			local selected_oid = dlgitem_get_table_cell_at(gDlg, PNUM_TABLE, dlgitem_get_table_selection(gDlg, dlgitem), 1);
+
+			if (selected_oid != '')
+			{
+				# Find the oid in the document and scroll to it
+				oid_select(selected_oid,0,1,1);
+				scroll_to_oid(selected_oid);
+			}
+		}
+	}
+
+	return 0;
+}
+
+###
+# renumber_prec_no
+#  
+#
+#  PARAMETERS: Title
+#
+#  DESCRIPTION: Renumber the precedents starting at the value swupplied in prec_no
+#
+#  RETURNS: 
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function renumber_prec_no(prec_no)
+{
+	local arr[];
+
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//*[@class='prec_no']//text()")
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		local str =  oid_content($arr[$i]);
+		goto_oid($arr[i]);
+		oid_delete($arr[i]);
+		insert_string(prec_no+i-1);
+	}
+}
+
+###
+# renumber_pnum
+#  
+#
+#  PARAMETERS: st_pnum - the strat value for pnums
+#
+#  DESCRIPTION: Renumber the Paragraph Numbers starting at the value supplied in st_pnum
+#
+#  RETURNS: 
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function renumber_pnum(st_pnum)
+{
+	local arr[];
+
+	oid_xpath_nodeset(oid_root(current_doc()), $arr, "//*[@class='pnum']//text()")
+
+	for ($i=1;$i<count($arr)+1;$i++)
+	{
+		local str =  oid_content($arr[$i]);
+		goto_oid($arr[i]);
+		oid_delete($arr[i]);
+		pnum = $st_pnum+i-1;
+		string_pnum = "[" . $pnum . "]"
+		insert_string(string_pnum);
+	}
+}
+
+###
+# check_pnum
+#  
+#
+#  PARAMETERS:
+#
+#  DESCRIPTION: Check the relationship between pnums and prec-nos
+#
+#  RETURNS: 
+#
+#  AUTHOR: 
+#
+#  REVISIONS:None
+#
+# 
+function check_pnum()
+{
+	local tick = entity_expand('&#10004;');
+	local cross = entity_expand('&#10006;');
+	oid_xpath_nodeset(oid_root(current_doc()), tmp_arr, "//*[@class='prec_no'][1]");
+	oid_xpath_nodeset(oid_root(current_doc()), arr, "//lnb-prec:precedent", oid_parent(oid_parent(tmp_arr[1])));
+
+	for (i=1;i<count(arr)+1;i++)
+	{
+		prec_no = oid_xpath_string(arr[i], "descendant::*[@class='prec_no']//text()");
+		pnum = oid_xpath_string(arr[i], "descendant::*[@class='pnum'][1]//text()");
+		pnum = substr(trim(pnum), 2, length(pnum)-2);
+		mod = prec_no - pnum % 10;
+		
+		dlgitem_set_table_row_count(gDlg, PNUM_TABLE,i);
+		dlgitem_set_table_cell_at(gDlg, PNUM_TABLE, i, 1, $arr[i]);
+		dlgitem_set_table_cell_at(gDlg, PNUM_TABLE, i, 2, prec_no);
+		dlgitem_set_table_cell_at(gDlg, PNUM_TABLE, i, 3, pnum);
+		if (mod == 0)
+		{
+			dlgitem_set_table_cell_at(gDlg, PNUM_TABLE, i, 4, tick);
+		}
+		else
+		{
+			dlgitem_set_table_cell_at(gDlg, PNUM_TABLE, i, 4, cross);
+		}
+
+	}
+}

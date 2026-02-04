@@ -1,0 +1,64 @@
+
+<!--
+     File isogrk3.ent produced by the XSL script characters.xsl
+     from input data in unicode.xml.
+
+     Please report any errors to David Carlisle
+     via the public W3C list www-math@w3.org.
+
+     The numeric character values assigned to each entity
+     (should) match the Unicode assignments in Unicode 3.2.
+
+     Entity names in this file are derived from files carrying the
+     following notice:
+
+     (C) International Organization for Standardization 1986
+     Permission to copy in any form is granted for use with
+     conforming SGML systems and applications as defined in
+     ISO 8879, provided this notice is included in all copies.
+
+-->
+
+<!ENTITY alpha            "AMP#x003B1;" ><!--=small alpha, Greek -->
+<!ENTITY beta             "AMP#x003B2;" ><!--=small beta, Greek -->
+<!ENTITY chi              "AMP#x003C7;" ><!--=small chi, Greek -->
+<!ENTITY Delta            "AMP#x00394;" ><!--=capital Delta, Greek -->
+<!ENTITY delta            "AMP#x003B4;" ><!--=small delta, Greek -->
+<!ENTITY epsi             "AMP#x003B5;" ><!--=small epsilon, Greek -->
+<!ENTITY epsis            "AMP#x003B5;" ><!--/straightepsilon -->
+<!ENTITY epsiv            "AMP#x0025B;" ><!--/varepsilon -->
+<!ENTITY eta              "AMP#x003B7;" ><!--=small eta, Greek -->
+<!ENTITY Gamma            "AMP#x00393;" ><!--=capital Gamma, Greek -->
+<!ENTITY gamma            "AMP#x003B3;" ><!--=small gamma, Greek -->
+<!ENTITY gammad           "AMP#x003DC;" ><!--/digamma -->
+<!ENTITY iota             "AMP#x003B9;" ><!--=small iota, Greek -->
+<!ENTITY kappa            "AMP#x003BA;" ><!--=small kappa, Greek -->
+<!ENTITY kappav           "AMP#x003F0;" ><!--/varkappa -->
+<!ENTITY Lambda           "AMP#x0039B;" ><!--=capital Lambda, Greek -->
+<!ENTITY lambda           "AMP#x003BB;" ><!--=small lambda, Greek -->
+<!ENTITY mu               "AMP#x003BC;" ><!--=small mu, Greek -->
+<!ENTITY nu               "AMP#x003BD;" ><!--=small nu, Greek -->
+<!ENTITY Omega            "AMP#x003A9;" ><!--=capital Omega, Greek -->
+<!ENTITY omega            "AMP#x003C9;" ><!--=small omega, Greek -->
+<!ENTITY Phi              "AMP#x003A6;" ><!--=capital Phi, Greek -->
+<!ENTITY phis             "AMP#x003D5;" ><!--/straightphi - straight phi -->
+<!ENTITY phiv             "AMP#x003C6;" ><!--/varphi - curly or open phi -->
+<!ENTITY Pi               "AMP#x003A0;" ><!--=capital Pi, Greek -->
+<!ENTITY pi               "AMP#x003C0;" ><!--=small pi, Greek -->
+<!ENTITY piv              "AMP#x003D6;" ><!--/varpi -->
+<!ENTITY Psi              "AMP#x003A8;" ><!--=capital Psi, Greek -->
+<!ENTITY psi              "AMP#x003C8;" ><!--=small psi, Greek -->
+<!ENTITY rho              "AMP#x003C1;" ><!--=small rho, Greek -->
+<!ENTITY rhov             "AMP#x003F1;" ><!--/varrho -->
+<!ENTITY Sigma            "AMP#x003A3;" ><!--=capital Sigma, Greek -->
+<!ENTITY sigma            "AMP#x003C3;" ><!--=small sigma, Greek -->
+<!ENTITY sigmav           "AMP#x003C2;" ><!--/varsigma -->
+<!ENTITY tau              "AMP#x003C4;" ><!--=small tau, Greek -->
+<!ENTITY Theta            "AMP#x00398;" ><!--=capital Theta, Greek -->
+<!ENTITY thetas           "AMP#x003B8;" ><!--straight theta -->
+<!ENTITY thetav           "AMP#x003D1;" ><!--/vartheta - curly or open theta -->
+<!ENTITY Upsi             "AMP#x003D2;" ><!--=capital Upsilon, Greek -->
+<!ENTITY upsi             "AMP#x003C5;" ><!--=small upsilon, Greek -->
+<!ENTITY Xi               "AMP#x0039E;" ><!--=capital Xi, Greek -->
+<!ENTITY xi               "AMP#x003BE;" ><!--=small xi, Greek -->
+<!ENTITY zeta             "AMP#x003B6;" ><!--=small zeta, Greek -->

@@ -1,0 +1,103 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Funding Information</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;funding-info&gt;</h1>
+         <h1 class="elementname">Funding Information</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Container element to hold information about key funding sources for the work described
+            in the
+            document. Supports reporting on publishing sponsored work as required by NIH. The
+            <a href="n-zew0.html"><span class="elementtag">&lt;funding-info&gt;</span></a> element should be repeated for each funding
+            source.</p>
+      </div>
+      <div class="remarks">
+         <h2 class="header">Remarks</h2>
+         <p class="para"> May not include all information required to report to the Wellcome Trust, because
+            their
+            reporting requirements are not known when initially modeled (late 2005).</p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Container</p>
+         </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT funding-info (funding-source*, pi*, contract-num*,
+principal-award-recipient*, open-access-sponsor*) &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">The following, in order:
+               <ul class="bullist">
+                  <li>
+                     <a href="n-agw0.html"><span class="elementname">Funding Source</span></a> <a href="n-agw0.html"><span class="elementtag">&lt;funding-source&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-4gs0.html"><span class="elementname">Principal Investigator Name</span></a> <a href="n-4gs0.html"><span class="elementtag">&lt;pi&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-3y50.html"><span class="elementname">Grant/Award Number</span></a> <a href="n-3y50.html"><span class="elementtag">&lt;contract-num&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-vbs0.html"><span class="elementname">Principal Award Recipients</span></a> <a href="n-vbs0.html"><span class="elementtag">&lt;principal-award-recipient&gt;</span></a>, zero or more</li>
+                  <li>
+                     <a href="n-fd40.html"><span class="elementname">Open-Access Sponsor Names/Organization</span></a> <a href="n-fd40.html"><span class="elementtag">&lt;open-access-sponsor&gt;</span></a>, zero or more</li>
+               </ul>
+               </p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-pkt0.html"><span class="elementtag">&lt;processing-meta&gt;</span></a> <a href="n-pkt0.html"><span class="elementname">Processing Metadata</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;...&lt;/journal-meta&gt;
+&lt;document-meta&gt;...
+&lt;/document-meta&gt;
+&lt;processing-meta&gt;
+&lt;document-id id-system="old-9"&gt;BM0500042&lt;/document-id&gt;
+&lt;document-type-name&gt;Article&lt;/document-type-name&gt;
+&lt;toc-category&gt;Articles&lt;/toc-category&gt;
+&lt;production-flags peer-reviewed="peer-reviewed" print-web="print-web" si-avail="yes"/&gt;
+<strong><span class="focus">&lt;funding-info&gt;
+&lt;funding-source&gt;NIH&lt;/funding-source&gt;
+&lt;pi&gt;Nori Yamaguchi&lt;/pi&gt;
+&lt;contract-num&gt;5-P20-RR15588&lt;/contract-num&gt;
+&lt;/funding-info&gt;</span></strong>
+<strong><span class="focus">&lt;funding-info&gt;
+&lt;funding-source&gt;NIH&lt;/funding-source&gt;
+&lt;pi&gt;&lt;/pi&gt;
+&lt;contract-num&gt;1-R01-EB003172-01&lt;/contract-num&gt;
+&lt;/funding-info&gt;</span></strong>
+&lt;/processing-meta&gt;
+&lt;/metadata&gt;
+...
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">journal-processing.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

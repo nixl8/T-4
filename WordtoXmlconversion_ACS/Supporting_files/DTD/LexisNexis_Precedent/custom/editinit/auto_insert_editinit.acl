@@ -1,0 +1,57 @@
+#
+# date_stamp_editinit.acl (to be placed in the "custom/editinit" directory)
+#
+# 0.2
+#
+
+package auto_insert_editinit;
+
+
+source auto_insert;
+
+# ---------------------------------------------------------------------
+# Function: init
+#
+# Description:
+#	Main entry point
+#	
+#
+#
+# Parameters:
+#	None
+#
+# Returns:
+#	1 on success, 0 otherwise 
+# 	
+# ---------------------------------------------------------------------
+function init()
+{
+	
+	if (doc_type() == 'sch_pg')
+	{
+		doc_add_callback(current_doc(), 'insert_tag', 'auto_insert::disable_attrs');
+		doc_add_callback(current_doc(), 'insert_tag_after', 'auto_insert::insert_tag_pg');
+		
+		if (oid_attr(oid_root(current_doc()),"pg:practicalGuidanceType") == "practiceNote")
+			{
+			set aliasmap= sch_pg;
+			set shownamespaceprefix= off;
+			stylesheet_select("file:////voyager/Templates/Schemas/Practical_Guidance/sch_pg_tolley.fos"); 
+			}
+			else
+			{
+			set aliasmap= none
+			stylesheet_select("file:////voyager/Templates/Schemas/Practical_Guidance/sch_pg-other.fos");
+			}
+	}
+	
+	if (doc_type() == 'sch_comm')
+	{
+		doc_add_callback(current_doc(), 'insert_tag', 'auto_insert::disable_attrs');
+		doc_add_callback(current_doc(), 'insert_tag_after', 'auto_insert::insert_tag_comm');
+		
+	}
+
+}
+
+init();

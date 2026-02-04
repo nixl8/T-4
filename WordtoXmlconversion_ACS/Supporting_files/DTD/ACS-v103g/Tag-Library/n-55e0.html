@@ -1,0 +1,99 @@
+<!DOCTYPE HTML><html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <link rel="stylesheet" href="taglib2.css" type="text/css">
+      <title>Element: Supporting Information Usage Flags</title>
+      <!--Tag library software copyright Mulberry Technologies, Inc., 2002-2005--></head>
+   <body class="main">
+      <div class="pageheader">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="sponsor">American Chemical Society</h4>
+      </div>
+      <div class="header">
+         <h1 class="elementtag">&lt;si-usage-flags&gt;</h1>
+         <h1 class="elementname">Supporting Information Usage Flags</h1>
+      </div>
+      <div class="definition">
+         <h2 class="header">Definition</h2>
+         <p class="para">Used to record usage restrictions for Supporting Information <a href="n-fke0.html"><span class="elementtag">&lt;si&gt;</span></a></p>
+      </div>
+      <div class="datatype">
+         <h2 class="header">Data Type</h2>
+         
+         <p class="para">Empty</p>
+         </div>
+      <div class="attrlist">
+         <h2 class="header">Attributes</h2>
+         <h5 class="header"><a href="n-w6r0.html"><span class="attrtag">info-type</span></a> <a href="n-w6r0.html"><span class="attrname">Information Type</span></a></h5>
+         <h5 class="header"><a href="n-xey0.html"><span class="attrtag">sequence-listed</span></a> <a href="n-xey0.html"><span class="attrname">Sequence Listed</span></a></h5>
+         <h5 class="header"><a href="n-zny0.html"><span class="attrtag">si-use</span></a> <a href="n-zny0.html"><span class="attrname">Supporting Information Use Flag</span></a></h5>
+      </div>
+      <div class="modelinfo">
+         <h2 class="header">Model Information</h2>
+         <div class="contentmodel">
+            <h3 class="header">Content Model</h3>
+            <pre class="contentdesc">&lt;!ELEMENT si-usage-flags EMPTY &gt;</pre>
+         </div>
+         <div class="modeldesc">
+            <h3 class="header">Description</h3>
+            <p class="para">This is an EMPTY element</p>
+         </div>
+         <div class="elementcontext">
+            <h3 class="header">This element may be contained in:</h3>
+            <p class="para"><a href="n-fke0.html"><span class="elementtag">&lt;si&gt;</span></a> <a href="n-fke0.html"><span class="elementname">Supporting Information</span></a></p>
+         </div>
+      </div>
+      <div class="taggedexamp">
+         <h2 class="header">Tagged Example</h2>
+         <div class="taggedex">
+            <pre class="taggedtext">
+&lt;document&gt;
+&lt;metadata&gt;
+&lt;journal-meta&gt;
+...
+&lt;/journal-meta&gt;
+&lt;document-meta&gt;
+&lt;doi&gt;10.102/bm0500042&lt;/doi&gt;...
+&lt;si-group&gt;
+&lt;si href="http://pubs.acs.org/subscribe/journals/bomaf6/suppinfo/bm0500042/bm0500042si20050404_083615.pdf" 
+file-type="pdf" id="bm5000042si20050404_083615"&gt;
+&lt;doi&gt;10.1021/bm0500042&lt;/doi&gt;
+&lt;title&gt;[e.g.,]Supporting Spectra&lt;/title&gt;
+<strong><span class="focus">&lt;si-usage-flags si-use="published"/&gt;</span></strong>&lt;si-desc&gt;
+&lt;p&gt;[e.g.,]The &lt;sup&gt;1&lt;/sup&gt;H NMR spectrum of 3a recorded in 
+D2O; The &lt;sup&gt;1&lt;/sup&gt;H NMR spectrum of 3b recorded 
+in D&lt;sub&gt;2&lt;/sub&gt;O; Sensorgrams for SPR heparin binding 
+affinity experiments&lt;/p&gt;
+&lt;/si-desc&gt;
+&lt;/si&gt;
+&lt;/si-group&gt;
+&lt;/document-meta&gt;
+...
+&lt;/metadata&gt;
+&lt;body&gt;
+...
+&lt;/body&gt;
+&lt;back&gt;
+&lt;notes notes-type="si"&gt;
+&lt;head&gt;Supporting Information Available&lt;/head&gt;
+&lt;p&gt;Analysis of the purified solids via &lt;sup&gt;1&lt;/sup&gt;H NMR. 
+Binding curves for the interaction of the ATIII and HIP 
+peptides with the LMWH-modified chip surface. This material 
+is available free of charge via the Internet at 
+&lt;uri&gt;http://pubs.acs.org&lt;/uri&gt;. &lt;/p&gt;
+&lt;/notes&gt;
+&lt;/back&gt;
+&lt;/document&gt;
+</pre>
+         </div>
+      </div>
+      <div class="moduledefined">
+         <h2 class="header">Module</h2>
+         <p class="moduledefined">docmeta.ent</p>
+      </div>
+      <div class="pagefooter">
+         <h2 class="headname">ACS Journal XML Tagset</h2>
+         <h4 class="pubdate">Version of March, 2022</h4>
+      </div>
+   </body>
+</html>

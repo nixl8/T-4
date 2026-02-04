@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+  targetNamespace="http://www.elsevier.com/xml/mnv-sidefile/xsd" 
+  xmlns="http://www.elsevier.com/xml/mnv-sidefile/xsd" 
+  elementFormDefault="qualified" attributeFormDefault="unqualified"
+  xmlns:ce="http://www.elsevier.com/xml/common/dtd">
+
+  <xs:import namespace="http://www.elsevier.com/xml/common/dtd" schemaLocation="./common116.xsd"/>
+  
+  <xs:element name="satellite" type="SateliteType"/>
+
+  <xs:complexType name="SateliteType">
+    <xs:sequence>
+      <xs:element name="date" type="xs:dateTime"/>
+      <xs:element name="target" type="TargetType"/>
+      <xs:element name="sectionRefs" type="SectionRefsType" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="ID" use="required" type="xs:NCName"/>
+  </xs:complexType>
+
+  <xs:complexType name="TargetType">
+    <xs:sequence>
+      <xs:element name="title" type="xs:string"/>
+      <xs:element name="issn" type="xs:NMTOKEN"/>
+      <xs:element name="pii" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SectionRefsType">
+    <xs:sequence>
+      <xs:element name="sectionId" type="xs:string" minOccurs="0"/>
+      <xs:element name="sectionTitle" type="xs:string" minOccurs="0"/>
+      <xs:element name="concept" type="ConceptType" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ConceptType">
+    <xs:sequence>
+      <xs:element name="sourceElementId" type="xs:string"/>
+      <xs:element name="conceptType" type="ConceptTypeType"/>
+      <xs:element name="snippet" minOccurs="0" type="snippetType"/>
+      <xs:element name="reference" minOccurs="0" type="xs:string"/>
+      <xs:element name="refOntology" minOccurs="0" type="xs:string"/>
+      <xs:element name="refGuid" minOccurs="0" type="xs:NMTOKEN"/>
+      <xs:element name="rank" minOccurs="0" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:simpleType name="ConceptTypeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="vocabulary"/>
+      <xs:enumeration value="tip"/>
+      <xs:enumeration value="duration"/>
+      <xs:enumeration value="caution"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="snippetType" mixed="true">
+    <xs:all>
+      <xs:element ref="ce:italic" minOccurs="0"/>
+      <xs:element ref="ce:bold" minOccurs="0"/>
+      <xs:element ref="ce:inter-ref" minOccurs="0"/>
+      <xs:element ref="ce:intra-ref" minOccurs="0"/>
+    </xs:all>
+  </xs:complexType>
+
+</xs:schema>
