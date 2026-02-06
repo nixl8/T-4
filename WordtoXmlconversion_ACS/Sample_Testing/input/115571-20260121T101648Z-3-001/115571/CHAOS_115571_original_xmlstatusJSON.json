@@ -1,6 +1,6 @@
 {
   "FileName": "CHAOS_115571_original_out",
-  "XMLGenerated": "No",
+  "XMLGenerated": "Yes",
   "Styled": "Yes",
   "Unknown": 0,
   "Uncertain": 0,
@@ -11,14 +11,14 @@
   "FigureCount": 0,
   "TableCount": 0,
   "ClientError": 0,
-  "EquationCount": 0,
+  "EquationCount": 161,
   "ReferenceCount": 0,
   "ReflabelandidMismatch": 0,
   "UnknownMath": 0,
   "strucReferCount": 0,
-  "Date": "04-02-2026",
+  "Date": "06-02-2026",
   "XmlEXEVersion": "2.0.4.0",
   "xml_status": "Red",
-  "xmlremark_acs": "",
+  "xmlremark_acs": " | Unknown tag present in article elementitem-info, floats, head, tail",
   "MathErrorVald": 0
 }

@@ -1316,8 +1316,31 @@ namespace WordtoXmlconversion
                 }
                 if (lacs.XMLGenerated == "Yes")
                 {
-                    XDocument xDoc = XDocument.Load(sxmlFilePath);
                     string xmlxontent = File.ReadAllText(sxmlFilePath);
+                    string xmlForParse = xmlxontent;
+                    if (!string.IsNullOrWhiteSpace(this._client) &&
+                        this._client.StartsWith("Elsevier", StringComparison.OrdinalIgnoreCase))
+                    {
+                        bool hasCe = Regex.IsMatch(xmlForParse, @"</?ce:", RegexOptions.IgnoreCase);
+                        bool hasCeNs = Regex.IsMatch(xmlForParse, @"\bxmlns:ce\s*=", RegexOptions.IgnoreCase);
+                        if (hasCe && !hasCeNs)
+                        {
+                            Match rootMatch = Regex.Match(xmlForParse, @"<(?<name>[A-Za-z0-9_.-]+)\b(?<attrs>[^>]*)>");
+                            if (rootMatch.Success)
+                            {
+                                string rootName = rootMatch.Groups["name"].Value;
+                                string attrs = rootMatch.Groups["attrs"].Value;
+                                string nsAttrs = " xmlns:ce=\"http://www.elsevier.com/xml/common/dtd\"" +
+                                                 " xmlns:sa=\"http://www.elsevier.com/xml/common/struct-aff/dtd\"" +
+                                                 " xmlns:sb=\"http://www.elsevier.com/xml/common/struct-bib/dtd\"" +
+                                                 $" xmlns:mml=\"{this._mml.NamespaceName}\"" +
+                                                 " xmlns:xlink=\"http://www.w3.org/1999/xlink\"";
+                                string replacement = "<" + rootName + attrs + nsAttrs + ">";
+                                xmlForParse = xmlForParse.Substring(0, rootMatch.Index) + replacement + xmlForParse.Substring(rootMatch.Index + rootMatch.Length);
+                            }
+                        }
+                    }
+                    XDocument xDoc = XDocument.Parse(xmlForParse);
                     int Refcountmismatch = 0;
                     int Duplicatecommentcount = 0;
                     if (xmlxontent != null)

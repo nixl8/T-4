@@ -79,10 +79,11 @@ def leaf_fingerprints(xml_path: Path, ignore_math: bool, ignore_floats: bool, ig
     root = tree.getroot()
     items = []
     for el in root.iter():
-        # Leaf elements only
-        if len(el) != 0:
-            continue
         if not isinstance(el.tag, str):
+            continue
+        # Leaf elements only (ignore comment/PI children)
+        has_element_child = any(isinstance(child.tag, str) for child in el)
+        if has_element_child:
             continue
         if is_in_ignored(el, ignore_math=ignore_math, ignore_floats=ignore_floats, ignore_tail=ignore_tail, ignore_lists=ignore_lists):
             continue
@@ -95,7 +96,7 @@ def leaf_fingerprints(xml_path: Path, ignore_math: bool, ignore_floats: bool, ig
             path_parts.append(name)
             cur = cur.getparent()
         path = "/".join(reversed(path_parts))
-        text = normalize_text(el.text)
+        text = normalize_text(ET.tostring(el, method="text", encoding=str))
         if el.attrib:
             attrs = []
             for k, v in sorted(el.attrib.items()):
@@ -176,16 +177,20 @@ def extract_text(xml_path: Path, ignore_math: bool, ignore_floats: bool, ignore_
     parser = ET.XMLParser(recover=True, resolve_entities=False, huge_tree=True)
     tree = ET.parse(str(xml_path), parser)
     root = tree.getroot()
-    if not (ignore_math or ignore_floats or ignore_tail or ignore_lists):
-        return "".join(root.itertext())
     parts = []
-    for el in root.iter():
-        if is_in_ignored(el, ignore_math=ignore_math, ignore_floats=ignore_floats, ignore_tail=ignore_tail, ignore_lists=ignore_lists):
+    for text_node in root.xpath("//text()"):
+        if not text_node:
             continue
-        if el.text:
-            parts.append(el.text)
-        if el.tail:
-            parts.append(el.tail)
+        parent = text_node.getparent()
+        if parent is None:
+            continue
+        if not isinstance(parent.tag, str):
+            parent = parent.getparent()
+        if parent is None:
+            continue
+        if is_in_ignored(parent, ignore_math=ignore_math, ignore_floats=ignore_floats, ignore_tail=ignore_tail, ignore_lists=ignore_lists):
+            continue
+        parts.append(str(text_node))
     return "".join(parts)
 
 STOP_TOKENS = {
@@ -277,8 +282,8 @@ def run_dtd_validation(validator: Path, dtd_root: Path, xml_path: Path) -> tuple
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Elsevier conversion and compute XML accuracy.")
-    parser.add_argument("--input-root", required=True, help="Root folder containing input subfolders")
-    parser.add_argument("--exe", required=True, help="Path to WordtoXmlconversion_ACS.exe")
+    parser.add_argument("--input-root", default="", help="Root folder containing input subfolders")
+    parser.add_argument("--exe", default="", help="Path to WordtoXmlconversion_ACS.exe (required unless --no-convert)")
     parser.add_argument("--project", default="Elsevier_Conversion", help="Project name")
     parser.add_argument("--workflow", default="ed", help="Workflow value")
     parser.add_argument("--xmllint", default="", help="Optional path to xmllint.exe")
@@ -289,26 +294,66 @@ def main() -> int:
     parser.add_argument("--include-tail", action="store_true", help="Include tail/bibliography in similarity scoring")
     parser.add_argument("--ignore-lists", action="store_true", help="Ignore list labels/items in similarity scoring")
     parser.add_argument("--mismatch-limit", type=int, default=15, help="Max unique mismatch paths to print per bucket")
+    parser.add_argument("--no-convert", action="store_true", help="Skip conversion and compare existing output XMLs")
+    parser.add_argument("--pipe-format", action="store_true", help="Print summary in 'Docx | Sim | Struct | Matches' format")
     args = parser.parse_args()
 
-    input_root = Path(args.input_root)
-    exe = Path(args.exe)
     repo_root = Path(__file__).resolve().parents[1]
+    input_root = Path(args.input_root) if args.input_root else None
+    exe = Path(args.exe) if args.exe else None
     xmlvalid = repo_root / "WordtoXmlconversion_ACS" / "Supporting_files" / "Parser" / "xmlvalid.exe"
     xmllint = Path(args.xmllint) if args.xmllint else repo_root / "WordtoXmlconversion_ACS" / "Supporting_files" / "Parser" / "Xmllint" / "xmllint.exe"
     validator = xmlvalid if xmlvalid.exists() else xmllint
     dtd_root = Path(args.dtd_root) if args.dtd_root else repo_root / "WordtoXmlconversion_ACS" / "Supporting_files" / "DTD"
 
-    if not exe.exists():
-        print(f"ERROR: exe not found: {exe}")
+    if input_root is None:
+        candidates = [
+            repo_root / "Sample_Testing" / "custom_input",
+            repo_root / "Sample_Testing" / "input",
+            repo_root / "WordtoXmlconversion_ACS" / "Sample_Testing" / "custom_input",
+            repo_root / "WordtoXmlconversion_ACS" / "Sample_Testing" / "input",
+            repo_root / "sample_testing.custom_input",
+        ]
+        input_root = next((c for c in candidates if c.exists()), None)
+        if input_root is None:
+            print("ERROR: --input-root not provided and no default sample folder found.")
+            return 2
+    if not input_root.exists():
+        print(f"ERROR: input root not found: {input_root}")
         return 2
+
+    if not args.no_convert:
+        if not exe or not exe.exists():
+            print(f"ERROR: exe not found: {exe}")
+            return 2
     if not validator.exists():
         print(f"WARNING: validator not found: {validator}")
     if not dtd_root.exists():
         print(f"WARNING: DTD root not found: {dtd_root}")
 
+    def collect_samples(root: Path) -> list[Path]:
+        samples: list[Path] = []
+        if not root.exists():
+            return samples
+
+        def has_direct_samples(folder: Path) -> bool:
+            has_docx = bool(list(folder.glob("*.docx")))
+            has_gold = bool(list(folder.glob("*_xml_final.xml"))) or bool(list(folder.glob("*final.xml")))
+            return has_docx and has_gold
+
+        def walk(folder: Path) -> None:
+            if has_direct_samples(folder):
+                samples.append(folder)
+                return
+            for sub in sorted([p for p in folder.iterdir() if p.is_dir()]):
+                walk(sub)
+
+        if root.is_dir():
+            walk(root)
+        return samples
+
     results = []
-    for sub in sorted([p for p in input_root.iterdir() if p.is_dir()]):
+    for sub in collect_samples(input_root):
         docx = find_first(["**/*.docx"], sub)
         meta = find_first(["**/*_meta_final.xml", "**/*.xml"], sub)
         gold = find_first(["**/*_xml_final.xml", "**/*final.xml"], sub)
@@ -318,17 +363,30 @@ def main() -> int:
             continue
 
         zip_path = docx.parent / f"{docx.stem}.zip"
-        build_zip(zip_path, docx, meta)
+        if not args.no_convert:
+            build_zip(zip_path, docx, meta)
 
-        article_id = guess_id_from_name(docx.name)
-        journal_id = article_id
+            article_id = guess_id_from_name(docx.name)
+            journal_id = article_id
 
-        run_conversion(exe, zip_path, journal_id, article_id, args.workflow, args.project)
+            run_conversion(exe, zip_path, journal_id, article_id, args.workflow, args.project)
 
         pred_xml = docx.parent / f"{docx.stem}_out.xml"
         if not pred_xml.exists():
-            print(f"ERROR: output not found: {pred_xml}")
-            continue
+            fallback_out = find_first(["**/*_out.xml"], docx.parent)
+            if fallback_out and fallback_out.exists():
+                pred_xml = fallback_out
+            else:
+                alt_pred = docx.parent / f"{docx.stem}_one.xml"
+                if alt_pred.exists():
+                    pred_xml = alt_pred
+                else:
+                    fallback_pred = find_first(["**/*_one.xml"], docx.parent)
+                    if fallback_pred and fallback_pred.exists():
+                        pred_xml = fallback_pred
+                    else:
+                        print(f"ERROR: output not found: {pred_xml}")
+                        continue
 
         ignore_math = not args.include_math
         ignore_floats = not args.include_floats
@@ -344,6 +402,22 @@ def main() -> int:
     if not results:
         print("No results.")
         return 1
+
+    if args.pipe_format:
+        print("Docx                              | Sim: Similarity(%)   | Struct: StructF1(%)    | Matches: Matches/Gold")
+        for folder, docx_name, gold_name, pred_name, score, v_status, v_errors, v_note, ignore_math, ignore_floats, ignore_tail, ignore_lists in results:
+            print(
+                f"{docx_name:<33} | Sim: {score['text_f1']*100:6.2f} %       | Struct: {score['f1']*100:6.2f} %       | Matches: {score['matches']}/{score['gold']}"
+            )
+            if args.show_mismatches:
+                missing_counter = score["gold_counter"] - score["pred_counter"]
+                extra_counter = score["pred_counter"] - score["gold_counter"]
+                limit = max(1, args.mismatch_limit)
+                for line in summarize_differences("Missing vs gold", missing_counter, limit):
+                    print(line)
+                for line in summarize_differences("Extra vs gold", extra_counter, limit):
+                    print(line)
+        return 0
 
     print("Folder\tDocx\tGoldXml\tPredXml\tTextF1(%)\tTextSim(%)\tStructF1(%)\tSimilarity(%)\tDTD\tDTDErrors\tMatches\tPred\tGold")
     for folder, docx_name, gold_name, pred_name, score, v_status, v_errors, v_note, ignore_math, ignore_floats, ignore_tail, ignore_lists in results:

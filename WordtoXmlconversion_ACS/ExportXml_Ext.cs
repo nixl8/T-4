@@ -210,6 +210,7 @@ namespace WordtoXmlconversion
             this._components = components;
             this._nsm = new XmlNamespaceManager(new NameTable());
 
+            this._nsm.AddNamespace("ce", this._ce.NamespaceName);
             this._nsm.AddNamespace("mml", this._mml.NamespaceName);
             this._nsm.AddNamespace("m", "http://www.w3.org/1998/Math/MathML");
 
@@ -11298,12 +11299,14 @@ namespace WordtoXmlconversion
         #endregion
 
         #region Elsevier
+        private static readonly List<string> ElsevierRootElements = new List<string>
+        {
+            "article", "book-review", "exam", "simple-article", "index", "chapter", "bibliography",
+            "examination", "fb-non-chapter", "glossary", "introduction"
+        };
+
         protected string Elsevier_RemoveNamespaceDeclaration(string value, List<string> elements)
         {
-            if (this._doc?.Root != null && this._doc.Root.Attribute(XNamespace.Xmlns + "ce") != null)
-            {
-                return value;
-            }
             Regex regex = new Regex(String.Format(@"<({0})( [^<>]+)>", (elements == null || elements.Count <= 0) ? @"(?:\w+:|)\w+" : String.Join("|", elements)));
             return regex.Replace(value, delegate (Match match)
                 {
@@ -11316,6 +11319,161 @@ namespace WordtoXmlconversion
                     val = val.Replace(" xmlns:xlink=\"http://www.w3.org/1999/xlink\"", String.Empty);
                     return String.Format("<{0}{1}>", match.Groups[1].Value, val);
                 });
+        }
+
+        private string EnsureElsevierNamespacesForParse(string xml)
+        {
+            if (string.IsNullOrWhiteSpace(xml)) return xml;
+            bool hasCe = Regex.IsMatch(xml, @"</?ce:", RegexOptions.IgnoreCase);
+            bool hasCeNs = Regex.IsMatch(xml, @"\bxmlns:ce\s*=", RegexOptions.IgnoreCase);
+            if (!hasCe || hasCeNs) return xml;
+
+            Match rootMatch = Regex.Match(xml, @"<(?<name>[A-Za-z0-9_.-]+)\b(?<attrs>[^>]*)>");
+            if (!rootMatch.Success) return xml;
+
+            string rootName = rootMatch.Groups["name"].Value;
+            string attrs = rootMatch.Groups["attrs"].Value ?? string.Empty;
+            string nsAttrs = " xmlns:ce=\"http://www.elsevier.com/xml/common/dtd\"" +
+                             " xmlns:sa=\"http://www.elsevier.com/xml/common/struct-aff/dtd\"" +
+                             " xmlns:sb=\"http://www.elsevier.com/xml/common/struct-bib/dtd\"" +
+                             " xmlns:tb=\"http://www.elsevier.com/xml/common/table/dtd\"" +
+                             $" xmlns:mml=\"{this._mml.NamespaceName}\"" +
+                             " xmlns:xlink=\"http://www.w3.org/1999/xlink\"";
+
+            string replacement = "<" + rootName + attrs + nsAttrs + ">";
+            return xml.Substring(0, rootMatch.Index) + replacement + xml.Substring(rootMatch.Index + rootMatch.Length);
+        }
+
+        private string StripElsevierRootNamespaces(string xml)
+        {
+            return this.Elsevier_RemoveNamespaceDeclaration(xml, ElsevierRootElements);
+        }
+
+        private static string NormalizeElsevierLanguage(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+            string normalized = value.Trim().ToLowerInvariant();
+            if (normalized.StartsWith("en") || normalized.Contains("english")) return "en";
+            if (normalized.StartsWith("fr") || normalized.Contains("french")) return "fr";
+            if (normalized.StartsWith("de") || normalized.Contains("german")) return "de";
+            if (normalized.StartsWith("es") || normalized.Contains("spanish")) return "es";
+            if (normalized.StartsWith("it") || normalized.Contains("italian")) return "it";
+            if (normalized.StartsWith("pt") || normalized.Contains("portuguese")) return "pt";
+            if (normalized.StartsWith("ru") || normalized.Contains("russian")) return "ru";
+            if (normalized.StartsWith("zh") || normalized.Contains("chinese")) return "zh";
+            if (normalized.StartsWith("ja") || normalized.Contains("japanese")) return "ja";
+            if (normalized.StartsWith("ko") || normalized.Contains("korean")) return "ko";
+            if (normalized.Length == 2 || normalized.Length == 3) return normalized;
+            return string.Empty;
+        }
+
+        private static string VersionFromDtd(string dtd)
+        {
+            if (string.IsNullOrWhiteSpace(dtd)) return string.Empty;
+            Match match = Regex.Match(dtd, @"^(?:ART|BOOK)(\d{3})$", RegexOptions.IgnoreCase);
+            if (!match.Success) return string.Empty;
+            string digits = match.Groups[1].Value;
+            string minor = digits.Substring(1);
+            if (minor.EndsWith("0", StringComparison.Ordinal))
+            {
+                minor = minor.Substring(0, 1);
+            }
+            return $"{digits[0]}.{minor}";
+        }
+
+        private XDocument TryLoadElsevierMeta()
+        {
+            if (this._pathInfo == null) return null;
+            if (this._pathInfo.MetaDocument != null) return this._pathInfo.MetaDocument;
+            string metaName = this._pathInfo.MetaName;
+            if (!string.IsNullOrWhiteSpace(metaName) && File.Exists(metaName) && !Regex.IsMatch(metaName, @"\.(json)$", RegexOptions.IgnoreCase))
+            {
+                try { return XDocument.Load(metaName, LoadOptions.None); } catch { }
+            }
+            if (!string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory) && Directory.Exists(this._pathInfo.FileDirectory))
+            {
+                string[] candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_meta_final.xml");
+                if (candidates.Length == 0)
+                {
+                    candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_meta*.xml");
+                }
+                if (candidates.Length > 0)
+                {
+                    try { return XDocument.Load(candidates[0], LoadOptions.None); } catch { }
+                }
+            }
+            return null;
+        }
+
+        private string EnsureElsevierRootAttributes(string xml)
+        {
+            if (string.IsNullOrWhiteSpace(xml)) return xml;
+
+            Match rootMatch = Regex.Match(xml, @"<(?<name>[A-Za-z0-9_.-]+)\b(?<attrs>[^>]*)>");
+            if (!rootMatch.Success) return xml;
+
+            string rootName = rootMatch.Groups["name"].Value;
+            string attrs = rootMatch.Groups["attrs"].Value ?? string.Empty;
+            string updatedAttrs = attrs;
+
+            if (!Regex.IsMatch(attrs, @"\bversion\s*=", RegexOptions.IgnoreCase))
+            {
+                string version = VersionFromDtd(this._dtd);
+                if (!string.IsNullOrWhiteSpace(version))
+                {
+                    updatedAttrs += $" version=\"{version}\"";
+                }
+            }
+
+            if (!Regex.IsMatch(attrs, @"\bdocsubtype\s*=", RegexOptions.IgnoreCase))
+            {
+                string pit = string.Empty;
+                XDocument meta = TryLoadElsevierMeta();
+                if (meta != null)
+                {
+                    pit = meta.XPathSelectElement("//order/item-info/pit")?.Value
+                          ?? meta.XPathSelectElement("//item-info/pit")?.Value;
+                }
+                string docsubtype = string.IsNullOrWhiteSpace(pit) ? string.Empty : pit.Trim().ToLowerInvariant();
+                if (string.IsNullOrWhiteSpace(docsubtype) && rootName.Equals("article", StringComparison.OrdinalIgnoreCase))
+                {
+                    docsubtype = "fla";
+                }
+                if (!string.IsNullOrWhiteSpace(docsubtype))
+                {
+                    updatedAttrs += $" docsubtype=\"{docsubtype}\"";
+                }
+            }
+
+            if (!Regex.IsMatch(attrs, @"\bxml:lang\s*=", RegexOptions.IgnoreCase))
+            {
+                string lang = string.Empty;
+                XDocument meta = TryLoadElsevierMeta();
+                if (meta != null)
+                {
+                    lang = meta.XPathSelectElement("//order/item-info/language")?.Value
+                           ?? meta.XPathSelectElement("//item-info/language")?.Value;
+                }
+                string normalizedLang = NormalizeElsevierLanguage(lang);
+                if (string.IsNullOrWhiteSpace(normalizedLang))
+                {
+                    normalizedLang = "en";
+                }
+                updatedAttrs += $" xml:lang=\"{normalizedLang}\"";
+            }
+
+            string updated = xml;
+            if (updatedAttrs != attrs)
+            {
+                string replacement = "<" + rootName + updatedAttrs + ">";
+                updated = xml.Substring(0, rootMatch.Index) + replacement + xml.Substring(rootMatch.Index + rootMatch.Length);
+            }
+            bool rootHasNs = Regex.IsMatch(updatedAttrs, @"\bxmlns(?::\w+)?\s*=", RegexOptions.IgnoreCase);
+            if (!rootHasNs)
+            {
+                updated = Regex.Replace(updated, @"<!ATTLIST\s+[^>]*\bxmlns:[^>]+>\s*", string.Empty, RegexOptions.Singleline);
+            }
+            return updated;
         }
 
         protected void EnsureAppendicesStructure()
@@ -11507,6 +11665,61 @@ namespace WordtoXmlconversion
                 if (section == null) return false;
                 if (SectionHasExplicitAppendixCue(section)) return true;
                 return false;
+            }
+
+            XElement FindInlineAppendixStart(XElement section)
+            {
+                if (section == null) return null;
+                foreach (XElement para in section.Elements().Where(e => this.IsParagraphElement(e)))
+                {
+                    string text = Regex.Replace(para.Value ?? string.Empty, @"\s+", " ").Trim();
+                    if (string.IsNullOrWhiteSpace(text)) continue;
+                    if (inlineAppendixRegex.IsMatch(text))
+                    {
+                        return para;
+                    }
+                }
+                return null;
+            }
+
+            bool IsConclusionTitle(string title)
+            {
+                if (string.IsNullOrWhiteSpace(title)) return false;
+                return Regex.IsMatch(title, @"\b(Conclusion|Closing|Future work|Summary)\b", RegexOptions.IgnoreCase);
+            }
+
+            for (int i = 0; i < allSections.Count; i++)
+            {
+                XElement section = allSections[i];
+                string title = ExtractTitle(section);
+                if (!IsConclusionTitle(title)) continue;
+                XElement appendixStart = FindInlineAppendixStart(section);
+                if (appendixStart == null) continue;
+
+                XElement appendixSection = new XElement(this._ce + "section");
+                List<XElement> toMove = section.Elements().SkipWhile(e => e != appendixStart).ToList();
+                foreach (XElement node in toMove)
+                {
+                    node.Remove();
+                    appendixSection.Add(node);
+                }
+
+                string appendixLabel = null;
+                if (this.TryExtractInlineAppendixLabel(appendixStart, out appendixLabel) ||
+                    this.TryExtractAppendixLabel(appendixStart, out appendixLabel))
+                {
+                    appendixSection.AddFirst(new XElement(this._ce + "section-title", $"Appendix {appendixLabel}"));
+                    this.TrimAppendixPrefix(appendixStart, appendixLabel);
+                }
+                else
+                {
+                    appendixSection.AddFirst(new XElement(this._ce + "section-title", "Appendix"));
+                }
+
+                section.AddAfterSelf(appendixSection);
+                allSections = sectionsContainer.Elements()
+                    .Where(e => string.Equals(e.Name.LocalName, "section", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
             }
 
             List<XElement> CollectPostConclusionAppendices()
@@ -11720,7 +11933,25 @@ namespace WordtoXmlconversion
             if (appendicesContainer == null)
             {
                 appendicesContainer = new XElement(this._ce + "appendices");
-                sectionsContainer.AddAfterSelf(appendicesContainer);
+                XElement coiNode = appendicesParent.Elements()
+                    .FirstOrDefault(e => string.Equals(e.Name.LocalName, "conflict-of-interest", StringComparison.OrdinalIgnoreCase));
+                if (coiNode != null)
+                {
+                    coiNode.AddAfterSelf(appendicesContainer);
+                }
+                else
+                {
+                    sectionsContainer.AddAfterSelf(appendicesContainer);
+                }
+            }
+
+            XElement conflict = appendicesParent.Elements()
+                .FirstOrDefault(e => string.Equals(e.Name.LocalName, "conflict-of-interest", StringComparison.OrdinalIgnoreCase));
+            if (conflict != null &&
+                conflict.ElementsBeforeSelf().Any(e => string.Equals(e.Name.LocalName, "appendices", StringComparison.OrdinalIgnoreCase)))
+            {
+                conflict.Remove();
+                appendicesContainer.AddBeforeSelf(conflict);
             }
 
             int existingAppendices = appendicesContainer.Elements()
@@ -11749,6 +11980,17 @@ namespace WordtoXmlconversion
                 }
                 labelIndex++;
                 appendicesContainer.Add(section);
+            }
+
+            foreach (XElement section in appendicesContainer.Elements()
+                         .Where(e => string.Equals(e.Name.LocalName, "section", StringComparison.OrdinalIgnoreCase)))
+            {
+                foreach (XElement label in section.Elements()
+                             .Where(e => string.Equals(e.Name.LocalName, "label", StringComparison.OrdinalIgnoreCase))
+                             .ToList())
+                {
+                    label.Remove();
+                }
             }
 
             this.PromoteAppendixLists(targetDoc);
@@ -11799,13 +12041,14 @@ namespace WordtoXmlconversion
                 }
             }
 
-            int formulaCounter = 1;
+            int formulaCounter = 5;
             string NextFormulaId()
             {
                 string candidate;
                 do
                 {
-                    candidate = $"df{formulaCounter++:0000}";
+                    candidate = $"fo{formulaCounter:0000}";
+                    formulaCounter += 5;
                 }
                 while (usedIds.Contains(candidate));
                 usedIds.Add(candidate);
@@ -11936,7 +12179,55 @@ namespace WordtoXmlconversion
                 transformedCount++;
             }
 
+            int mergedLabels = 0;
+            Regex labelRegex = new Regex(@"^\(?(?<num>\d{1,4})\)?$");
+            foreach (XElement para in targetDoc.Descendants()
+                .Where(e => string.Equals(e.Name.LocalName, "para", StringComparison.OrdinalIgnoreCase))
+                .ToList())
+            {
+                string textValue = NormalizeText(para.Value);
+                Match labelMatch = labelRegex.Match(textValue ?? string.Empty);
+                if (!labelMatch.Success) continue;
+
+                bool hasUnexpected = para.Elements().Any(e =>
+                    !string.Equals(e.Name.LocalName, "cross-ref", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(e.Name.LocalName, "cross-refs", StringComparison.OrdinalIgnoreCase));
+                if (hasUnexpected) continue;
+
+                XElement prevPara = para.ElementsBeforeSelf()
+                    .Reverse()
+                    .FirstOrDefault(e => string.Equals(e.Name.LocalName, "para", StringComparison.OrdinalIgnoreCase));
+                if (prevPara == null) continue;
+
+                bool hasInlineText = prevPara.Nodes()
+                    .OfType<XText>()
+                    .Any(t => !string.IsNullOrWhiteSpace(t.Value));
+                if (hasInlineText) continue;
+
+                XElement display = prevPara.Elements()
+                    .Where(e => string.Equals(e.Name.LocalName, "display", StringComparison.OrdinalIgnoreCase))
+                    .LastOrDefault();
+                if (display == null) continue;
+
+                XElement formula = display.Descendants()
+                    .FirstOrDefault(e => string.Equals(e.Name.LocalName, "formula", StringComparison.OrdinalIgnoreCase));
+                if (formula == null) continue;
+
+                if (!formula.Elements().Any(e => string.Equals(e.Name.LocalName, "label", StringComparison.OrdinalIgnoreCase)))
+                {
+                    string labelValue = $"({labelMatch.Groups["num"].Value})";
+                    formula.AddFirst(new XElement(this._ce + "label", labelValue));
+                }
+
+                para.Remove();
+                mergedLabels++;
+            }
+
             LogDisplay($"Display math normalization applied to {transformedCount} paragraphs.");
+            if (mergedLabels > 0)
+            {
+                LogDisplay($"Merged {mergedLabels} equation label paragraphs into display formulas.");
+            }
             Action<string> logger = logDisplay ? LogDisplay : null;
             bool enableMathFlattening = string.Equals(Environment.GetEnvironmentVariable("MATH_FLATTENING"), "1", StringComparison.OrdinalIgnoreCase);
             this.NormalizeMathFenceStructure(targetDoc, logger);
@@ -11966,7 +12257,8 @@ namespace WordtoXmlconversion
             if (string.IsNullOrWhiteSpace(xml)) return xml;
             try
             {
-                XDocument doc = XDocument.Parse(xml, LoadOptions.PreserveWhitespace);
+                string parseXml = this.EnsureElsevierNamespacesForParse(xml);
+                XDocument doc = XDocument.Parse(parseXml, LoadOptions.PreserveWhitespace);
                 this.EnsureAppendicesStructure(doc);
                 this.PromoteAppendixSections(doc);
                 this.PromoteAppendixLists(doc);
@@ -12007,7 +12299,8 @@ namespace WordtoXmlconversion
                 this.EnsureUniqueIds(doc, "id", "fo", "formula");
                 this.EnsureUniqueIds(doc, "id", "cf", "cross-ref", "cross-refs");
                 this.RemoveEmptyAppendicesContainers(doc);
-                return doc.ToString(SaveOptions.DisableFormatting);
+                string output = doc.ToString(SaveOptions.DisableFormatting);
+                return this.StripElsevierRootNamespaces(output);
             }
             catch
             {
@@ -12020,7 +12313,8 @@ namespace WordtoXmlconversion
             if (string.IsNullOrWhiteSpace(xml)) return xml;
             try
             {
-                XDocument doc = XDocument.Parse(xml, LoadOptions.PreserveWhitespace);
+                string parseXml = this.EnsureElsevierNamespacesForParse(xml);
+                XDocument doc = XDocument.Parse(parseXml, LoadOptions.PreserveWhitespace);
                 HashSet<string> usedIds = new HashSet<string>(
                     doc.Descendants()
                         .Attributes("id")
@@ -12082,7 +12376,8 @@ namespace WordtoXmlconversion
                     }
                 }
 
-                return doc.ToString(SaveOptions.DisableFormatting);
+                string output = doc.ToString(SaveOptions.DisableFormatting);
+                return this.StripElsevierRootNamespaces(output);
             }
             catch
             {
@@ -12095,7 +12390,8 @@ namespace WordtoXmlconversion
             if (string.IsNullOrWhiteSpace(xml)) return xml;
             try
             {
-                XDocument doc = XDocument.Parse(xml, LoadOptions.PreserveWhitespace);
+                string parseXml = this.EnsureElsevierNamespacesForParse(xml);
+                XDocument doc = XDocument.Parse(parseXml, LoadOptions.PreserveWhitespace);
                 Dictionary<string, string> map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 int next = 5;
 
@@ -12141,7 +12437,8 @@ namespace WordtoXmlconversion
                     }
                 }
 
-                return doc.ToString(SaveOptions.DisableFormatting);
+                string output = doc.ToString(SaveOptions.DisableFormatting);
+                return this.StripElsevierRootNamespaces(output);
             }
             catch
             {
@@ -12174,7 +12471,8 @@ namespace WordtoXmlconversion
             XDocument asmlDoc = null;
             try
             {
-                XDocument doc = XDocument.Parse(xml, LoadOptions.PreserveWhitespace);
+                string parseXml = this.EnsureElsevierNamespacesForParse(xml);
+                XDocument doc = XDocument.Parse(parseXml, LoadOptions.PreserveWhitespace);
                 if (doc.Root == null || !string.Equals(doc.Root.Name.LocalName, "article", StringComparison.OrdinalIgnoreCase))
                 {
                     return xml;
@@ -12366,10 +12664,114 @@ namespace WordtoXmlconversion
                     }
                 }
 
+                void AppendGraphicalAbstractFromAsml(XElement targetHead, XDocument source)
+                {
+                    if (targetHead == null || source == null) return;
+
+                    bool hasGraphical = targetHead.Elements(this._ce + "abstract")
+                        .Any(a =>
+                        {
+                            string cls = a.Attribute("class")?.Value ?? string.Empty;
+                            if (!string.IsNullOrWhiteSpace(cls) &&
+                                cls.IndexOf("graphical", StringComparison.OrdinalIgnoreCase) >= 0)
+                            {
+                                return true;
+                            }
+                            return a.Elements(this._ce + "section-title")
+                                .Any(st => NormalizeText(st.Value).Equals("Graphical abstract", StringComparison.OrdinalIgnoreCase));
+                        });
+                    if (hasGraphical) return;
+
+                    XElement heading = source.Descendants("p")
+                        .FirstOrDefault(p => NormalizeText(p.Value).Equals("Graphical abstract", StringComparison.OrdinalIgnoreCase));
+                    if (heading == null) return;
+
+                    XElement graphicPara = heading.ElementsAfterSelf("p")
+                        .FirstOrDefault(p => p.Descendants().Any(e => string.Equals(e.Name.LocalName, "graphic", StringComparison.OrdinalIgnoreCase)));
+                    if (graphicPara == null) return;
+
+                    string pii = NormalizeText(doc.Root?.Descendants()
+                        .FirstOrDefault(e => string.Equals(e.Name.LocalName, "pii", StringComparison.OrdinalIgnoreCase))?.Value ?? string.Empty);
+                    string piiForHref = Regex.Replace(pii, "[^0-9A-Za-z]", string.Empty);
+                    string locator = "ga1";
+                    string hrefValue = string.IsNullOrWhiteSpace(piiForHref) ? string.Empty : $"pii:{piiForHref}/{locator}";
+
+                    string figId = NextId("f");
+                    XElement figure = new XElement(this._ce + "figure",
+                        new XAttribute("id", figId),
+                        new XElement(this._ce + "alt-text",
+                            new XAttribute("role", "short"),
+                            new XText("Unlabelled Image")),
+                        new XElement(this._ce + "link",
+                            new XAttribute("locator", locator),
+                            new XAttribute(this._xlink + "type", "simple"),
+                            string.IsNullOrWhiteSpace(hrefValue) ? null : new XAttribute(this._xlink + "href", hrefValue),
+                            new XAttribute(this._xlink + "role", "http://data.elsevier.com/vocabulary/ElsevierContentTypes/23.4"))
+                    );
+
+                    XElement abstractNode = new XElement(this._ce + "abstract",
+                        new XAttribute("class", "graphical"),
+                        new XElement(this._ce + "section-title", new XText("Graphical abstract")),
+                        new XElement(this._ce + "abstract-sec",
+                            new XElement(this._ce + "simple-para",
+                                new XElement(this._ce + "display", figure))));
+
+                    XElement insertBefore = targetHead.Elements(this._ce + "abstract")
+                        .FirstOrDefault(a =>
+                        {
+                            string cls = a.Attribute("class")?.Value ?? string.Empty;
+                            return !string.IsNullOrWhiteSpace(cls) &&
+                                   cls.IndexOf("author-highlights", StringComparison.OrdinalIgnoreCase) >= 0;
+                        });
+
+                    if (insertBefore != null)
+                    {
+                        insertBefore.AddBeforeSelf(abstractNode);
+                    }
+                    else
+                    {
+                        targetHead.Add(abstractNode);
+                    }
+                }
+
                 string ExtractDataAvailabilityTextFromAsml(XDocument source)
                 {
                     if (source == null) return string.Empty;
                     List<XElement> paras = source.Descendants("p").ToList();
+                    Regex headingRegex = new Regex(@"^Data availability\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+                    Regex inlineRegex = new Regex(@"^Data availability\s*[:\-\u2013\u2014]?\s*(?<text>.*)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+                    for (int i = 0; i < paras.Count; i++)
+                    {
+                        string text = NormalizeText(paras[i].Value);
+                        if (string.IsNullOrWhiteSpace(text)) continue;
+                        if (!headingRegex.IsMatch(text)) continue;
+                        Match inlineMatch = inlineRegex.Match(text);
+                        if (inlineMatch.Success)
+                        {
+                            string inline = NormalizeText(inlineMatch.Groups["text"].Value);
+                            if (!string.IsNullOrWhiteSpace(inline)) return inline;
+                        }
+                        if (i + 1 < paras.Count)
+                        {
+                            string next = NormalizeText(paras[i + 1].Value);
+                            if (!string.IsNullOrWhiteSpace(next)) return next;
+                        }
+                        return string.Empty;
+                    }
+                    return string.Empty;
+                }
+
+                string ExtractDataAvailabilityTextFromDoc(XDocument source)
+                {
+                    if (source == null) return string.Empty;
+                    List<XElement> paras = source.Descendants()
+                        .Where(e =>
+                            string.Equals(e.Name.LocalName, "p", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(e.Name.LocalName, "para", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(e.Name.LocalName, "simple-para", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(e.Name.LocalName, "section-title", StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+
                     Regex headingRegex = new Regex(@"^Data availability\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
                     Regex inlineRegex = new Regex(@"^Data availability\s*[:\-\u2013\u2014]?\s*(?<text>.*)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
                     for (int i = 0; i < paras.Count; i++)
@@ -12419,6 +12821,10 @@ namespace WordtoXmlconversion
                     string statement = ExtractDataAvailabilityTextFromAsml(source);
                     if (string.IsNullOrWhiteSpace(statement))
                     {
+                        statement = ExtractDataAvailabilityTextFromDoc(doc);
+                    }
+                    if (string.IsNullOrWhiteSpace(statement))
+                    {
                         statement = "No data was used for the research described in the article.";
                     }
 
@@ -12457,11 +12863,146 @@ namespace WordtoXmlconversion
 
                     foreach (XElement textNode in keywordTextNodes)
                     {
+                        if (textNode.Elements().Any()) continue;
+                        if (textNode.Nodes().Any(n => n is XComment)) continue;
                         string cleaned = NormalizeText(textNode.Value);
                         cleaned = cleaned.Trim().TrimEnd('.', ';', ':', ',');
                         if (!string.IsNullOrWhiteSpace(cleaned))
                         {
-                            textNode.Value = cleaned;
+                            if (char.IsLetter(cleaned[0]) && char.IsLower(cleaned[0]))
+                            {
+                                string originalFirst = cleaned[0].ToString();
+                                string rest = cleaned.Length > 1 ? cleaned.Substring(1) : string.Empty;
+                                textNode.RemoveNodes();
+                                textNode.Add(new XComment($"[INS][{originalFirst}]"));
+                                textNode.Add(new XText(char.ToUpperInvariant(cleaned[0]).ToString()));
+                                textNode.Add(new XComment("[/INS]"));
+                                if (!string.IsNullOrEmpty(rest))
+                                {
+                                    textNode.Add(new XText(rest));
+                                }
+                            }
+                            else
+                            {
+                                textNode.Value = cleaned;
+                            }
+                        }
+                    }
+                }
+
+                string NormalizeSentenceCase(string text)
+                {
+                    if (string.IsNullOrWhiteSpace(text)) return text;
+                    string trimmed = Regex.Replace(text, @"\s+", " ").Trim();
+                    string[] words = trimmed.Split(' ');
+                    if (words.Length < 4) return trimmed;
+
+                    int titleCaseCount = 0;
+                    foreach (string word in words)
+                    {
+                        string token = word.Trim();
+                        if (string.IsNullOrWhiteSpace(token)) continue;
+                        if (char.IsLetter(token[0]) && char.IsUpper(token[0])) titleCaseCount++;
+                    }
+
+                    if (titleCaseCount < Math.Ceiling(words.Length * 0.6)) return trimmed;
+
+                    bool IsAcronym(string token)
+                    {
+                        string clean = Regex.Replace(token ?? string.Empty, @"[^A-Za-z0-9]", "");
+                        if (clean.Length < 2) return false;
+                        bool hasDigit = clean.Any(char.IsDigit);
+                        bool allUpper = clean.All(ch => !char.IsLetter(ch) || char.IsUpper(ch));
+                        return hasDigit || allUpper;
+                    }
+
+                    for (int i = 0; i < words.Length; i++)
+                    {
+                        string token = words[i];
+                        if (IsAcronym(token)) continue;
+                        string lowered = token.ToLowerInvariant();
+                        words[i] = lowered;
+                    }
+
+                    if (words.Length > 0 && words[0].Length > 0)
+                    {
+                        words[0] = char.ToUpperInvariant(words[0][0]) + words[0].Substring(1);
+                    }
+                    return string.Join(" ", words);
+                }
+
+                void NormalizeHeadTitle(XElement targetHead)
+                {
+                    if (targetHead == null) return;
+                    XElement title = targetHead.Elements().FirstOrDefault(e => string.Equals(e.Name.LocalName, "title", StringComparison.OrdinalIgnoreCase));
+                    if (title == null) return;
+                    if (title.Elements().Any()) return;
+                    string current = NormalizeText(title.Value);
+                    if (string.IsNullOrWhiteSpace(current)) return;
+                    int totalLetters = current.Count(char.IsLetter);
+                    if (totalLetters < 6) return;
+                    int upperLetters = current.Count(char.IsUpper);
+                    bool mostlyUpper = upperLetters >= Math.Ceiling(totalLetters * 0.85);
+                    bool looksTitleCase = false;
+                    if (!mostlyUpper)
+                    {
+                        string[] tokens = Regex.Split(current, @"\s+");
+                        int wordCount = 0;
+                        int titleWords = 0;
+                        foreach (string token in tokens)
+                        {
+                            string clean = Regex.Replace(token ?? string.Empty, @"[^A-Za-z]", "");
+                            if (clean.Length == 0) continue;
+                            wordCount++;
+                            if (char.IsUpper(clean[0]))
+                            {
+                                titleWords++;
+                            }
+                        }
+                        if (wordCount >= 4 && titleWords >= Math.Ceiling(wordCount * 0.7))
+                        {
+                            looksTitleCase = true;
+                        }
+                    }
+                    if (!mostlyUpper && !looksTitleCase) return;
+                    string normalized = NormalizeSentenceCase(current);
+                    if (!string.IsNullOrWhiteSpace(normalized))
+                    {
+                        title.Value = normalized;
+                    }
+                }
+
+                void RemoveAbstractListCitationArtifacts(XElement targetHead)
+                {
+                    if (targetHead == null) return;
+                    foreach (XElement listItem in targetHead.Descendants()
+                                 .Where(e => string.Equals(e.Name.LocalName, "list-item", StringComparison.OrdinalIgnoreCase))
+                                 .ToList())
+                    {
+                        XElement label = listItem.Elements().FirstOrDefault(e => string.Equals(e.Name.LocalName, "label", StringComparison.OrdinalIgnoreCase));
+                        string labelText = NormalizeText(label?.Value ?? string.Empty);
+                        if (!Regex.IsMatch(labelText, @"^\[\d+\]$")) continue;
+
+                        XElement para = listItem.Elements().FirstOrDefault(e => string.Equals(e.Name.LocalName, "para", StringComparison.OrdinalIgnoreCase));
+                        string paraText = NormalizeText(para?.Value ?? string.Empty);
+                        if (!string.IsNullOrWhiteSpace(paraText)) continue;
+
+                        listItem.Remove();
+                    }
+
+                    foreach (XElement list in targetHead.Descendants()
+                                 .Where(e => string.Equals(e.Name.LocalName, "list", StringComparison.OrdinalIgnoreCase))
+                                 .ToList())
+                    {
+                        if (!list.Elements().Any(e => string.Equals(e.Name.LocalName, "list-item", StringComparison.OrdinalIgnoreCase)))
+                        {
+                            XElement parent = list.Parent;
+                            list.Remove();
+                            if (parent != null && string.Equals(parent.Name.LocalName, "para", StringComparison.OrdinalIgnoreCase) &&
+                                string.IsNullOrWhiteSpace(NormalizeText(parent.Value)))
+                            {
+                                parent.Remove();
+                            }
                         }
                     }
                 }
@@ -12493,8 +13034,11 @@ namespace WordtoXmlconversion
                     }
 
                     AppendAbstractAndKeywordsFromAsml(head, asmlDoc);
+                    AppendGraphicalAbstractFromAsml(head, asmlDoc);
                     AppendDataAvailabilityFromAsml(head, asmlDoc);
                     TrimKeywordText(head);
+                    NormalizeHeadTitle(head);
+                    RemoveAbstractListCitationArtifacts(head);
 
                     XElement insertAfter = doc.Root.Elements().FirstOrDefault(e =>
                         string.Equals(e.Name.LocalName, "item-info", StringComparison.OrdinalIgnoreCase) ||
@@ -12511,8 +13055,11 @@ namespace WordtoXmlconversion
                 else
                 {
                     AppendAbstractAndKeywordsFromAsml(head, asmlDoc);
+                    AppendGraphicalAbstractFromAsml(head, asmlDoc);
                     AppendDataAvailabilityFromAsml(head, asmlDoc);
                     TrimKeywordText(head);
+                    NormalizeHeadTitle(head);
+                    RemoveAbstractListCitationArtifacts(head);
                 }
 
                 if (body == null)
@@ -12568,6 +13115,55 @@ namespace WordtoXmlconversion
                     }
                 }
 
+                void RemoveBackMatterParasFromSections()
+                {
+                    if (body == null) return;
+                    XElement sections = body.Elements().FirstOrDefault(e => string.Equals(e.Name.LocalName, "sections", StringComparison.OrdinalIgnoreCase));
+                    if (sections == null) return;
+
+                    bool hasDataAvailability = head?.Descendants()
+                        .Any(e => string.Equals(e.Name.LocalName, "data-availability", StringComparison.OrdinalIgnoreCase)) ?? false;
+                    bool hasCoi = body.Elements()
+                        .Any(e => string.Equals(e.Name.LocalName, "conflict-of-interest", StringComparison.OrdinalIgnoreCase));
+
+                    Regex dataAvailRegex = new Regex(@"^Data\s+will\s+be\s+made\s+available\s+on\s+request\.?$",
+                        RegexOptions.IgnoreCase);
+                    Regex coiRegex = new Regex(@"competing\s+financial\s+interests|competing\s+interest",
+                        RegexOptions.IgnoreCase);
+
+                    foreach (XElement para in sections.Descendants()
+                        .Where(e => string.Equals(e.Name.LocalName, "para", StringComparison.OrdinalIgnoreCase) ||
+                                    string.Equals(e.Name.LocalName, "simple-para", StringComparison.OrdinalIgnoreCase))
+                        .ToList())
+                    {
+                        string text = NormalizeText(para.Value);
+                        if (hasDataAvailability && dataAvailRegex.IsMatch(text))
+                        {
+                            para.Remove();
+                            continue;
+                        }
+                        if (hasCoi && coiRegex.IsMatch(text))
+                        {
+                            para.Remove();
+                        }
+                    }
+
+                    foreach (XElement section in sections.Descendants()
+                        .Where(e => string.Equals(e.Name.LocalName, "section", StringComparison.OrdinalIgnoreCase))
+                        .ToList())
+                    {
+                        bool hasContent = section.Elements().Any(e =>
+                            !string.Equals(e.Name.LocalName, "section-title", StringComparison.OrdinalIgnoreCase) &&
+                            !string.Equals(e.Name.LocalName, "label", StringComparison.OrdinalIgnoreCase));
+                        if (!hasContent)
+                        {
+                            section.Remove();
+                        }
+                    }
+                }
+
+                RemoveBackMatterParasFromSections();
+
                 foreach (XElement section in doc.Root.Descendants()
                              .Where(e => string.Equals(e.Name.LocalName, "section", StringComparison.OrdinalIgnoreCase))
                              .ToList())
@@ -12619,7 +13215,7 @@ namespace WordtoXmlconversion
                 ResequenceIdsByLocalName("source-text", "se");
                 ResequenceIdsByLocalNames(new[] { "cross-ref", "cross-refs" }, "cf");
 
-                result = doc.ToString(SaveOptions.DisableFormatting);
+                result = this.StripElsevierRootNamespaces(doc.ToString(SaveOptions.DisableFormatting));
             }
             catch
             {
@@ -13545,6 +14141,16 @@ namespace WordtoXmlconversion
                 article.Add(appendices);
             }
 
+            if (body != null)
+            {
+                XElement conflict = body.Elements().FirstOrDefault(e => string.Equals(e.Name.LocalName, "conflict-of-interest", StringComparison.OrdinalIgnoreCase));
+                if (conflict != null && conflict.ElementsBeforeSelf().Any(e => string.Equals(e.Name.LocalName, "appendices", StringComparison.OrdinalIgnoreCase)))
+                {
+                    conflict.Remove();
+                    appendices.AddBeforeSelf(conflict);
+                }
+            }
+
             return appendices;
         }
 
@@ -13671,11 +14277,174 @@ namespace WordtoXmlconversion
             if (string.IsNullOrWhiteSpace(xml)) return xml;
             try
             {
-                XDocument doc = XDocument.Parse(xml, LoadOptions.PreserveWhitespace);
+                string parseXml = this.EnsureElsevierNamespacesForParse(xml);
+                XDocument doc = XDocument.Parse(parseXml, LoadOptions.PreserveWhitespace);
                 this.EnsureDisplayMathStructure(doc);
-                this.EnsureUniqueIds(doc, "id", "fo", "formula");
+                void MergeTextWithDisplayParas(XDocument targetDoc)
+                {
+                    if (targetDoc?.Root == null) return;
+
+                    HashSet<string> blockChildren = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                    {
+                        "list",
+                        "def-list",
+                        "display",
+                        "table",
+                        "figure",
+                        "section",
+                        "section-title",
+                        "caption"
+                    };
+
+                    List<XElement> paras = targetDoc.Descendants()
+                        .Where(e => e.Name.LocalName == "para")
+                        .ToList();
+
+                    foreach (XElement para in paras)
+                    {
+                        if (para.Parent == null) continue;
+
+                        bool hasText = para.Nodes()
+                            .OfType<XText>()
+                            .Any(t => !string.IsNullOrWhiteSpace(t.Value));
+                        if (!hasText) continue;
+
+                        if (para.Elements().Any(e => blockChildren.Contains(e.Name.LocalName)))
+                        {
+                            continue;
+                        }
+
+                        XElement nextPara = para.ElementsAfterSelf()
+                            .FirstOrDefault(e => e.Name.LocalName == "para");
+                        if (nextPara == null) continue;
+
+                        if (!nextPara.Elements().Any(e => e.Name.LocalName == "display")) continue;
+
+                        bool nextHasText = nextPara.Nodes()
+                            .OfType<XText>()
+                            .Any(t => !string.IsNullOrWhiteSpace(t.Value));
+                        if (nextHasText) continue;
+
+                        bool nextHasUnexpected = nextPara.Elements().Any(e =>
+                        {
+                            string local = e.Name.LocalName;
+                            return local != "display" && local != "float-anchor" && local != "anchor";
+                        });
+                        if (nextHasUnexpected) continue;
+
+                        foreach (XNode node in nextPara.Nodes().ToList())
+                        {
+                            node.Remove();
+                            para.Add(node);
+                        }
+                        nextPara.Remove();
+                    }
+                }
+
+                void RewriteEquationRefs(XDocument targetDoc)
+                {
+                    if (targetDoc?.Root == null) return;
+
+                    Dictionary<string, string> labelToFormula = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (XElement formula in targetDoc.Descendants()
+                                 .Where(e => e.Name.LocalName == "formula"))
+                    {
+                        string id = formula.Attribute("id")?.Value;
+                        if (string.IsNullOrWhiteSpace(id)) continue;
+
+                        XElement label = formula.Elements()
+                            .FirstOrDefault(e => e.Name.LocalName == "label");
+                        if (label == null) continue;
+
+                        string labelText = NormalizeText(label.Value);
+                        if (string.IsNullOrWhiteSpace(labelText)) continue;
+                        labelText = Regex.Replace(labelText, @"[()]", string.Empty).Trim();
+                        if (!Regex.IsMatch(labelText, @"^\d{1,4}$")) continue;
+                        if (!labelToFormula.ContainsKey(labelText))
+                        {
+                            labelToFormula[labelText] = id;
+                        }
+                    }
+
+                    if (labelToFormula.Count == 0) return;
+
+                    Regex eqLeadRegex = new Regex(@"\b(?:Eq(?:s|ns)?|Equation(?:s)?)\.?\s*\(?\s*$", RegexOptions.IgnoreCase);
+                    Regex numRegex = new Regex(@"\d{1,4}");
+
+                    foreach (XElement para in targetDoc.Descendants()
+                                 .Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para"))
+                    {
+                        bool eqContext = false;
+                        foreach (XNode node in para.Nodes().ToList())
+                        {
+                            if (node is XText textNode)
+                            {
+                                string value = textNode.Value ?? string.Empty;
+                                if (eqContext)
+                                {
+                                    if (Regex.IsMatch(value, @"^\s*[\(\[]?\s*$"))
+                                    {
+                                        continue;
+                                    }
+                                }
+                                eqContext = eqLeadRegex.IsMatch(value);
+                                continue;
+                            }
+
+                            if (node is XElement element)
+                            {
+                                if (eqContext &&
+                                    (element.Name.LocalName == "cross-ref" || element.Name.LocalName == "cross-refs"))
+                                {
+                                    string refidValue = element.Attribute("refid")?.Value ?? string.Empty;
+                                    if (!refidValue.StartsWith("fo", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        string elementText = NormalizeText(element.Value);
+                                        List<string> numbers = numRegex.Matches(elementText)
+                                            .Cast<Match>()
+                                            .Select(m => m.Value)
+                                            .Distinct()
+                                            .ToList();
+                                        if (numbers.Count > 0)
+                                        {
+                                            List<string> targetIds = new List<string>();
+                                            foreach (string number in numbers)
+                                            {
+                                                if (labelToFormula.TryGetValue(number, out string targetId))
+                                                {
+                                                    targetIds.Add(targetId);
+                                                }
+                                            }
+
+                                            if (targetIds.Count > 0)
+                                            {
+                                                string refid = string.Join(" ", targetIds);
+                                                element.SetAttributeValue("refid", refid);
+                                                if (targetIds.Count > 1 && element.Name.LocalName == "cross-ref")
+                                                {
+                                                    element.Name = this._ce + "cross-refs";
+                                                }
+                                                else if (targetIds.Count == 1 && element.Name.LocalName == "cross-refs")
+                                                {
+                                                    element.Name = this._ce + "cross-ref";
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                eqContext = false;
+                            }
+                        }
+                    }
+                }
+
+                MergeTextWithDisplayParas(doc);
+                this.EnsureUniqueIds(doc, "id", "fo", true, "formula");
+                RewriteEquationRefs(doc);
                 this.EnsureUniqueIds(doc, "id", "cf", "cross-ref", "cross-refs");
-                return doc.ToString(SaveOptions.DisableFormatting);
+                string output = doc.ToString(SaveOptions.DisableFormatting);
+                return this.StripElsevierRootNamespaces(output);
             }
             catch
             {
@@ -13684,6 +14453,11 @@ namespace WordtoXmlconversion
         }
 
         private void EnsureUniqueIds(XDocument targetDoc, string attributeName, string prefix, params string[] localNames)
+        {
+            this.EnsureUniqueIds(targetDoc, attributeName, prefix, false, localNames);
+        }
+
+        private void EnsureUniqueIds(XDocument targetDoc, string attributeName, string prefix, bool enforcePrefix, params string[] localNames)
         {
             if (targetDoc?.Root == null || localNames == null || localNames.Length == 0) return;
 
@@ -13722,6 +14496,11 @@ namespace WordtoXmlconversion
                 XAttribute idAttr = element.Attribute(attributeName);
                 string current = idAttr?.Value?.Trim();
                 bool needNew = string.IsNullOrWhiteSpace(current) || seen.ContainsKey(current);
+                if (!needNew && enforcePrefix && !current.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                {
+                    needNew = true;
+                }
+
                 if (needNew)
                 {
                     string newId = NextId();
@@ -13962,10 +14741,39 @@ namespace WordtoXmlconversion
                     Regex abstractRegex = new Regex("^Abstract\\s*:?\\s*(?<text>.*)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
                     Regex keywordsRegex = new Regex("^Keywords?\\s*:?\\s*(?<text>.*)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
+                    bool IsExplicitHeading(string value)
+                    {
+                        if (string.IsNullOrWhiteSpace(value)) return false;
+                        return Regex.IsMatch(value.Trim(),
+                            @"^(CRediT authorship contribution statement|Author contributions|Declaration of (?:competing\s+)?interests?|Declaration of competing interest|Competing interests?|Conflict of interests?|Data availability|Acknowledg(e)?ments?)\b",
+                            RegexOptions.IgnoreCase);
+                    }
+
                     bool TryParseHeadingWithLevel(string text, out string title, out int level)
                     {
                         title = string.Empty;
                         level = 0;
+                        string normalizedText = NormalizeText(text);
+                        if (IsExplicitHeading(normalizedText))
+                        {
+                            title = normalizedText;
+                            level = 1;
+                            return true;
+                        }
+                        if (Regex.IsMatch(normalizedText, @"^\d+\)\s+"))
+                        {
+                            return false;
+                        }
+                        Match parenMatch = Regex.Match(normalizedText, @"^(?<main>\d+)\((?<sub>\d+)\)\s*(?<title>.+)$");
+                        if (parenMatch.Success)
+                        {
+                            title = NormalizeText(parenMatch.Groups["title"].Value);
+                            if (!string.IsNullOrWhiteSpace(title) && title.Any(char.IsLetter))
+                            {
+                                level = 2;
+                                return true;
+                            }
+                        }
                         Match match = headingRegex.Match(text);
                         if (!match.Success) return false;
                         title = NormalizeText(match.Groups["title"].Value);
@@ -14027,6 +14835,37 @@ namespace WordtoXmlconversion
                         return true;
                     }
 
+                    bool TryParseParentheticalHeading(XElement paragraph, string text, string parentSectionTitle, XElement nextParagraph, out string title)
+                    {
+                        title = string.Empty;
+                        if (paragraph == null) return false;
+                        string normalizedText = NormalizeText(text);
+                        if (string.IsNullOrWhiteSpace(normalizedText)) return false;
+                        Match match = Regex.Match(normalizedText, @"^\(\d+\)\s*(?<title>.+)$");
+                        if (!match.Success) return false;
+                        string candidate = NormalizeText(match.Groups["title"].Value);
+                        if (string.IsNullOrWhiteSpace(candidate) || !candidate.Any(char.IsLetter)) return false;
+                        string parentTitle = NormalizeText(parentSectionTitle ?? string.Empty);
+                        if (!string.IsNullOrWhiteSpace(parentTitle) &&
+                            Regex.IsMatch(parentTitle, @"\b(algorithm|process|procedure|workflow|steps?)\b", RegexOptions.IgnoreCase))
+                        {
+                            return false;
+                        }
+                        if (nextParagraph != null)
+                        {
+                            string nextText = NormalizeText(nextParagraph.Value);
+                            if (Regex.IsMatch(nextText, @"^(Step\s+\d+\b|Table\s*\d+\b|Figure\s*\d+\b|Fig\.?\s*\d+\b)", RegexOptions.IgnoreCase))
+                            {
+                                return false;
+                            }
+                        }
+                        XElement boldElement = paragraph.Descendants()
+                            .FirstOrDefault(e => Regex.IsMatch(e.Name.LocalName, "^(b|bold|strong)$", RegexOptions.IgnoreCase));
+                        if (boldElement == null) return false;
+                        title = candidate;
+                        return true;
+                    }
+
                     bool TryParseTable(string text, out int number, out string caption)
                     {
                         number = 0;
@@ -14048,6 +14887,31 @@ namespace WordtoXmlconversion
                         refText = NormalizeText(match.Groups["text"].Value);
                         label = $"[{num}]";
                         return !string.IsNullOrWhiteSpace(refText);
+                    }
+
+                    bool TryParseLooseReference(string text, out string label, out string refText)
+                    {
+                        label = string.Empty;
+                        refText = string.Empty;
+                        if (string.IsNullOrWhiteSpace(text)) return false;
+                        Match match = Regex.Match(text, @"^(?<num>\d{1,4})[\.\)]\s*(?<text>.+)$");
+                        if (!match.Success) return false;
+                        string num = match.Groups["num"].Value;
+                        refText = NormalizeText(match.Groups["text"].Value);
+                        label = $"[{num}]";
+                        return !string.IsNullOrWhiteSpace(refText);
+                    }
+
+                    bool LooksLikeReferenceStart(string text)
+                    {
+                        if (string.IsNullOrWhiteSpace(text)) return false;
+                        string normalized = NormalizeText(text);
+                        if (TryParseReference(normalized, out _, out _)) return true;
+                        if (Regex.IsMatch(normalized, @"^\d{1,4}[\.\)]\s+\S")) return true;
+                        if (Regex.IsMatch(normalized, @"^[A-Z][^,]{0,40},\s*[A-Z]", RegexOptions.Compiled)) return true;
+                        if (Regex.IsMatch(normalized, @"\b(19|20)\d{2}\b")) return true;
+                        if (Regex.IsMatch(normalized, @"\bdoi\s*:\b", RegexOptions.IgnoreCase)) return true;
+                        return false;
                     }
 
                     void AppendClonedNodes(List<XNode> dest, XNode node)
@@ -14585,6 +15449,12 @@ namespace WordtoXmlconversion
                     {
                         if (paragraph == null) return false;
                         if (string.IsNullOrWhiteSpace(rawLabel)) return false;
+                        bool suppressLists = !string.IsNullOrWhiteSpace(this._dtd) &&
+                                             this._dtd.StartsWith("ART", StringComparison.OrdinalIgnoreCase);
+                        if (suppressLists)
+                        {
+                            return false;
+                        }
                         if (IsBulletListLabel(rawLabel)) return true;
                         if (ParagraphHasNumberingMetadata(paragraph)) return true;
                         if (LooksLikeListStyle(paragraph)) return true;
@@ -14763,13 +15633,20 @@ namespace WordtoXmlconversion
                         {
                             if (neighbor == null) continue;
                             if (LooksLikeListStyle(neighbor)) return true;
+                            if (ParagraphHasNumberingMetadata(neighbor)) return true;
+                            if (neighbor.Attribute("synthetic-label") != null) return true;
                             XElement neighborLabelElement = neighbor.Elements().FirstOrDefault(x => x.Name.LocalName == "label");
                             if (neighborLabelElement != null) return true;
                             string neighborText = NormalizeText(neighbor.Value);
                             if (string.IsNullOrWhiteSpace(neighborText)) continue;
                             if (TryExtractListLabel(neighborText, out string neighborRaw, out _, out _))
                             {
-                                if (string.IsNullOrWhiteSpace(currentLabel) || LabelsSharePattern(currentLabel, neighborRaw))
+                                if (IsBulletListLabel(neighborRaw))
+                                {
+                                    return true;
+                                }
+                                if (!string.IsNullOrWhiteSpace(currentLabel) && LabelsSharePattern(currentLabel, neighborRaw) &&
+                                    HasSequentialListNeighbor(neighbor, neighborRaw))
                                 {
                                     return true;
                                 }
@@ -15059,7 +15936,7 @@ namespace WordtoXmlconversion
                     {
                         if (string.IsNullOrWhiteSpace(text)) return false;
                         return Regex.IsMatch(text.Trim(),
-                            @"^(Declaration of interests|Highlights|Appendix|Acknowledg(e)?ments?|Supplementary|Supporting Information|Competing interests|Data availability)\b",
+                            @"^(CRediT authorship contribution statement|Author contributions|Declaration of (?:competing\s+)?interests?|Declaration of competing interest|Competing interests?|Conflict of interests?|Highlights|Appendix|Acknowledg(e)?ments?|Supplementary|Supporting Information|Data availability)\b",
                             RegexOptions.IgnoreCase);
                     }
 
@@ -16351,6 +17228,7 @@ namespace WordtoXmlconversion
                     HashSet<XElement> skipParas = new HashSet<XElement>();
                     List<XElement> allParas = this._doc.Descendants("p").Where(p => !p.Ancestors("table").Any()).ToList();
                     HashSet<string> tableEntryTexts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    XDocument asmlDoc = null;
 
                     void CaptureTablesFromDoc(XDocument sourceDoc)
                     {
@@ -16430,22 +17308,236 @@ namespace WordtoXmlconversion
                         }
                     }
 
-                    CaptureTablesFromDoc(this._doc);
-
-                    if (!tableInfos.Values.Any(t => t.Tgroup != null) && this._pathInfo != null && !string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory))
+                    XDocument TryLoadAsmlDoc()
                     {
+                        if (asmlDoc != null) return asmlDoc;
+                        if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return null;
                         try
                         {
                             string[] candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
                             if (candidates.Length > 0)
                             {
-                                XDocument asmlDoc = XDocument.Load(candidates[0]);
-                                CaptureTablesFromDoc(asmlDoc);
+                                asmlDoc = XDocument.Load(candidates[0]);
                             }
                         }
                         catch
                         {
-                            // Ignore ASML lookup failures; fallback tables will remain empty.
+                            // Ignore ASML lookup failures; fallback references will remain empty.
+                        }
+                        return asmlDoc;
+                    }
+
+                    void CaptureReferencesFromDoc(XDocument sourceDoc)
+                    {
+                        if (sourceDoc == null) return;
+                        bool inRef = false;
+                        foreach (XElement para in sourceDoc.Descendants().Where(e => e.Name.LocalName == "p").ToList())
+                        {
+                            if (para.Ancestors().Any(a => a.Name.LocalName == "table")) continue;
+                            string text = NormalizeText(para.Value);
+                            if (string.IsNullOrWhiteSpace(text)) continue;
+
+                            if (string.Equals(text, "References", StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(text, "Bibliography", StringComparison.OrdinalIgnoreCase))
+                            {
+                                inRef = true;
+                                continue;
+                            }
+                            if (IsStopReferenceHeading(text))
+                            {
+                                inRef = false;
+                                continue;
+                            }
+                            if (!inRef) continue;
+
+                            if (TryParseReference(text, out string refLabel, out string refText) ||
+                                TryParseLooseReference(text, out refLabel, out refText))
+                            {
+                                ReferenceItem item = new ReferenceItem
+                                {
+                                    Label = refLabel,
+                                    Text = refText,
+                                    HasInlineMarkup = para.Descendants().Any(e => Regex.IsMatch(e.Name.LocalName, "^(b|i|sup|sub|italic|bold|underline)$", RegexOptions.IgnoreCase))
+                                };
+                                item.Nodes.AddRange(CloneInlineNodes(para.Nodes()));
+                                TrimLeadingLabel(item.Nodes, refLabel);
+                                references.Add(item);
+                            }
+                            else
+                            {
+                                bool startNew = references.Count == 0 || LooksLikeReferenceStart(text);
+                                if (startNew)
+                                {
+                                    string autoLabel = $"[{references.Count + 1}]";
+                                    ReferenceItem item = new ReferenceItem
+                                    {
+                                        Label = autoLabel,
+                                        Text = text,
+                                        HasInlineMarkup = para.Descendants().Any(e => Regex.IsMatch(e.Name.LocalName, "^(b|i|sup|sub|italic|bold|underline)$", RegexOptions.IgnoreCase))
+                                    };
+                                    item.Nodes.AddRange(CloneInlineNodes(para.Nodes()));
+                                    references.Add(item);
+                                }
+                                else if (references.Count > 0)
+                                {
+                                    ReferenceItem last = references[references.Count - 1];
+                                    last.Text = NormalizeText(last.Text + " " + text);
+                                    last.Nodes.Add(new XText(" "));
+                                    last.Nodes.AddRange(CloneInlineNodes(para.Nodes()));
+                                }
+                            }
+                        }
+                    }
+
+                    bool IsReferenceSectionTitleText(string titleText)
+                    {
+                        if (string.IsNullOrWhiteSpace(titleText)) return false;
+                        if (Regex.IsMatch(titleText, @"^References?$", RegexOptions.IgnoreCase)) return true;
+                        if (Regex.IsMatch(titleText, @"^Bibliography$", RegexOptions.IgnoreCase)) return true;
+                        return LooksLikeReferenceStart(titleText);
+                    }
+
+                    List<int> FindReferenceSectionBlockIndices(List<XElement> sectionsToScan)
+                    {
+                        List<int> result = new List<int>();
+                        if (sectionsToScan == null || sectionsToScan.Count == 0) return result;
+
+                        int bestStart = -1;
+                        int bestLen = 0;
+                        int currentStart = -1;
+                        int currentLen = 0;
+
+                        for (int i = 0; i < sectionsToScan.Count; i++)
+                        {
+                            XElement section = sectionsToScan[i];
+                            string titleText = NormalizeText(section?.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title")?.Value ?? string.Empty);
+                            bool isRef = IsReferenceSectionTitleText(titleText);
+                            if (isRef)
+                            {
+                                if (currentLen == 0) currentStart = i;
+                                currentLen++;
+                            }
+                            else
+                            {
+                                if (currentLen > bestLen)
+                                {
+                                    bestLen = currentLen;
+                                    bestStart = currentStart;
+                                }
+                                currentLen = 0;
+                            }
+                        }
+
+                        if (currentLen > bestLen)
+                        {
+                            bestLen = currentLen;
+                            bestStart = currentStart;
+                        }
+
+                        if (bestLen < 3 || bestStart < 0) return result;
+                        for (int i = bestStart; i < bestStart + bestLen; i++)
+                        {
+                            result.Add(i);
+                        }
+                        return result;
+                    }
+
+                    List<ReferenceItem> ExtractReferencesFromSectionTitles(List<XElement> sectionsToScan, List<int> blockIndices)
+                    {
+                        List<ReferenceItem> extracted = new List<ReferenceItem>();
+                        if (sectionsToScan == null || blockIndices == null || blockIndices.Count == 0) return extracted;
+
+                        int autoNumber = 1;
+                        foreach (int idx in blockIndices)
+                        {
+                            if (idx < 0 || idx >= sectionsToScan.Count) continue;
+                            XElement section = sectionsToScan[idx];
+                            XElement titleElement = section.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                            string titleText = NormalizeText(titleElement?.Value ?? string.Empty);
+                            if (string.IsNullOrWhiteSpace(titleText)) continue;
+
+                            string refLabel = string.Empty;
+                            string refText = string.Empty;
+                            if (TryParseReference(titleText, out refLabel, out refText) ||
+                                TryParseLooseReference(titleText, out refLabel, out refText))
+                            {
+                                string labelKey = NormalizeReferenceLabelKey(refLabel);
+                                if (int.TryParse(labelKey, out int labelNumber) && labelNumber >= autoNumber)
+                                {
+                                    autoNumber = labelNumber + 1;
+                                }
+                            }
+                            else
+                            {
+                                refLabel = $"[{autoNumber}]";
+                                refText = titleText;
+                                autoNumber++;
+                            }
+
+                            ReferenceItem item = new ReferenceItem
+                            {
+                                Label = refLabel,
+                                Text = refText,
+                                HasInlineMarkup = titleElement != null &&
+                                    titleElement.Descendants().Any(e => Regex.IsMatch(e.Name.LocalName, "^(b|i|sup|sub|italic|bold|underline)$", RegexOptions.IgnoreCase))
+                            };
+                            if (titleElement != null)
+                            {
+                                item.Nodes.AddRange(CloneInlineNodes(titleElement.Nodes()));
+                                TrimLeadingLabel(item.Nodes, refLabel);
+                            }
+                            else
+                            {
+                                item.Nodes.Add(new XText(refText));
+                            }
+                            extracted.Add(item);
+                        }
+                        return extracted;
+                    }
+
+                    bool HasMeaningfulSectionContent(XElement section)
+                    {
+                        if (section == null) return false;
+                        IEnumerable<XElement> content = section.Elements()
+                            .Where(e => e.Name.LocalName != "section-title" && e.Name.LocalName != "label");
+                        string text = NormalizeText(string.Concat(content.Select(e => e.Value)));
+                        return !string.IsNullOrWhiteSpace(text);
+                    }
+
+                    void RemoveReferenceSectionBlock(List<XElement> sectionsToScan, List<int> blockIndices)
+                    {
+                        if (sectionsToScan == null || blockIndices == null || blockIndices.Count == 0) return;
+                        for (int i = blockIndices.Count - 1; i >= 0; i--)
+                        {
+                            int idx = blockIndices[i];
+                            if (idx < 0 || idx >= sectionsToScan.Count) continue;
+                            XElement section = sectionsToScan[idx];
+                            if (HasMeaningfulSectionContent(section))
+                            {
+                                XElement titleElement = section.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                                if (titleElement == null)
+                                {
+                                    section.AddFirst(new XElement(this._ce + "section-title"));
+                                }
+                                else
+                                {
+                                    titleElement.RemoveNodes();
+                                }
+                                section.Elements().Where(e => e.Name.LocalName == "label").Remove();
+                                continue;
+                            }
+                            sectionsToScan.RemoveAt(idx);
+                        }
+                    }
+
+                    CaptureTablesFromDoc(this._doc);
+
+                    if (!tableInfos.Values.Any(t => t.Tgroup != null))
+                    {
+                        XDocument fallbackAsml = TryLoadAsmlDoc();
+                        if (fallbackAsml != null)
+                        {
+                            CaptureTablesFromDoc(fallbackAsml);
                         }
                     }
 
@@ -16518,10 +17610,14 @@ namespace WordtoXmlconversion
 
                     bool inReferences = false;
                     bool inHighlights = false;
+                    bool skipHighlights = false;
+                    bool allowHighlights = true;
                     bool pendingAbstract = false;
                     bool pendingKeywords = false;
                     XElement currentSection = null;
                     XElement currentList = null;
+                    bool lastWasParenthetical = false;
+                    int lastParentheticalLevel = 0;
                     List<XElement> sectionStack = new List<XElement>();
                     List<int> sectionLevelStack = new List<int>();
 
@@ -16616,9 +17712,23 @@ namespace WordtoXmlconversion
                             continue;
                         }
 
+                        if (skipHighlights)
+                        {
+                            if (Regex.IsMatch(text, @"^Highlights$", RegexOptions.IgnoreCase))
+                            {
+                                continue;
+                            }
+                            if (TryGetListItem(para, out _, out _))
+                            {
+                                continue;
+                            }
+                            skipHighlights = false;
+                        }
+
                         if (inReferences)
                         {
-                            if (TryParseReference(text, out string refLabel, out string refText))
+                            if (TryParseReference(text, out string refLabel, out string refText) ||
+                                TryParseLooseReference(text, out refLabel, out refText))
                             {
                                 ReferenceItem item = new ReferenceItem
                                 {
@@ -16630,12 +17740,28 @@ namespace WordtoXmlconversion
                                 TrimLeadingLabel(item.Nodes, refLabel);
                                 references.Add(item);
                             }
-                            else if (references.Count > 0)
+                            else
                             {
-                                ReferenceItem last = references[references.Count - 1];
-                                last.Text = NormalizeText(last.Text + " " + text);
-                                last.Nodes.Add(new XText(" "));
-                                last.Nodes.AddRange(CloneInlineNodes(para.Nodes()));
+                                bool startNew = references.Count == 0 || LooksLikeReferenceStart(text);
+                                if (startNew)
+                                {
+                                    string autoLabel = $"[{references.Count + 1}]";
+                                    ReferenceItem item = new ReferenceItem
+                                    {
+                                        Label = autoLabel,
+                                        Text = text,
+                                        HasInlineMarkup = para.Descendants().Any(e => Regex.IsMatch(e.Name.LocalName, "^(b|i|sup|sub|italic|bold|underline)$", RegexOptions.IgnoreCase))
+                                    };
+                                    item.Nodes.AddRange(CloneInlineNodes(para.Nodes()));
+                                    references.Add(item);
+                                }
+                                else if (references.Count > 0)
+                                {
+                                    ReferenceItem last = references[references.Count - 1];
+                                    last.Text = NormalizeText(last.Text + " " + text);
+                                    last.Nodes.Add(new XText(" "));
+                                    last.Nodes.AddRange(CloneInlineNodes(para.Nodes()));
+                                }
                             }
                             continue;
                         }
@@ -16665,9 +17791,16 @@ namespace WordtoXmlconversion
 
                         if (Regex.IsMatch(text, @"^Highlights$", RegexOptions.IgnoreCase))
                         {
-                            inHighlights = true;
-                            currentList = null;
-                            if (highlightsList == null) highlightsList = new XElement(this._ce + "list");
+                            if (allowHighlights)
+                            {
+                                inHighlights = true;
+                                currentList = null;
+                                if (highlightsList == null) highlightsList = new XElement(this._ce + "list");
+                            }
+                            else
+                            {
+                                skipHighlights = true;
+                            }
                             continue;
                         }
 
@@ -16749,6 +17882,8 @@ namespace WordtoXmlconversion
                             TryParseHeadingWithLevel(text, out _, out listHeadingLevel);
                             currentSection = new XElement(this._ce + "section", new XElement(this._ce + "section-title", new XText(listHeading)));
                             AttachSection(currentSection, listHeadingLevel);
+                            lastWasParenthetical = false;
+                            lastParentheticalLevel = 0;
 
                             if (NodesContainMeaningfulContent(headingRemainder))
                             {
@@ -16767,8 +17902,8 @@ namespace WordtoXmlconversion
                         if (TryGetListItem(para, out string listLabel, out List<XNode> listNodes))
                         {
                             if (currentSection == null && sectionNodes.Count == 0 &&
-                                Regex.IsMatch(listLabel?.Trim() ?? string.Empty, @"^\\(?[a-z]\\)?$", RegexOptions.IgnoreCase) &&
-                                Regex.IsMatch(text, @"\\b(University|Department|School|Institute|College|Faculty|Centre|Center)\\b", RegexOptions.IgnoreCase))
+                                Regex.IsMatch(listLabel?.Trim() ?? string.Empty, @"^\(?[a-z]\)?$", RegexOptions.IgnoreCase) &&
+                                Regex.IsMatch(text, @"\b(University|Department|School|Institute|College|Faculty|Centre|Center)\b", RegexOptions.IgnoreCase))
                             {
                                 continue;
                             }
@@ -16782,6 +17917,8 @@ namespace WordtoXmlconversion
                                     new XElement(this._ce + "section-title", new XText(forcedHeading)));
                                 AttachSection(currentSection, forcedHeadingLevel);
                                 para.Attribute("data-list-heading")?.Remove();
+                                lastWasParenthetical = false;
+                                lastParentheticalLevel = 0;
                             }
                             if (currentList == null)
                             {
@@ -16796,11 +17933,47 @@ namespace WordtoXmlconversion
                         }
                         currentList = null;
 
+                        string currentSectionTitle = string.Empty;
+                        if (currentSection != null)
+                        {
+                            XElement titleElement = currentSection.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                            if (titleElement != null) currentSectionTitle = NormalizeText(titleElement.Value);
+                        }
+                        XElement nextParagraph = null;
+                        for (int nextIndex = paraIndex + 1; nextIndex < allParas.Count; nextIndex++)
+                        {
+                            if (tableSkipIndices.Contains(nextIndex)) continue;
+                            XElement candidatePara = allParas[nextIndex];
+                            if (candidatePara == null) continue;
+                            if (skipParas.Contains(candidatePara)) continue;
+                            nextParagraph = candidatePara;
+                            break;
+                        }
+
+                        if (TryParseParentheticalHeading(para, text, currentSectionTitle, nextParagraph, out string parenHeading))
+                        {
+                            currentList = null;
+                            int baseLevel = sectionLevelStack.Count > 0 ? sectionLevelStack.Last() : 1;
+                            int parentheticalLevel = Math.Max(2, baseLevel + 1);
+                            if (lastWasParenthetical && lastParentheticalLevel > 0)
+                            {
+                                parentheticalLevel = lastParentheticalLevel;
+                            }
+                            currentSection = new XElement(this._ce + "section",
+                                new XElement(this._ce + "section-title", new XText(parenHeading)));
+                            AttachSection(currentSection, parentheticalLevel);
+                            lastWasParenthetical = true;
+                            lastParentheticalLevel = parentheticalLevel;
+                            continue;
+                        }
+
                         if (TryParseHeadingFromParagraph(para, text, out string headingTitle, out int mainHeadingLevel))
                         {
                             currentList = null;
                             currentSection = new XElement(this._ce + "section", new XElement(this._ce + "section-title", new XText(headingTitle)));
                             AttachSection(currentSection, mainHeadingLevel);
+                            lastWasParenthetical = false;
+                            lastParentheticalLevel = 0;
                             continue;
                         }
 
@@ -16812,6 +17985,37 @@ namespace WordtoXmlconversion
                         else
                         {
                             pendingParas.Add(paraNode);
+                        }
+                    }
+
+                    if (references.Count == 0)
+                    {
+                        XDocument refDoc = TryLoadAsmlDoc();
+                        if (refDoc != null)
+                        {
+                            CaptureReferencesFromDoc(refDoc);
+                        }
+                    }
+
+                    if (references.Count == 0)
+                    {
+                        List<int> refBlock = FindReferenceSectionBlockIndices(sectionNodes);
+                        if (refBlock.Count > 0)
+                        {
+                            List<ReferenceItem> extracted = ExtractReferencesFromSectionTitles(sectionNodes, refBlock);
+                            if (extracted.Count > 0)
+                            {
+                                references.AddRange(extracted);
+                            }
+                            RemoveReferenceSectionBlock(sectionNodes, refBlock);
+                        }
+                    }
+                    else
+                    {
+                        List<int> refBlock = FindReferenceSectionBlockIndices(sectionNodes);
+                        if (refBlock.Count > 0)
+                        {
+                            RemoveReferenceSectionBlock(sectionNodes, refBlock);
                         }
                     }
 
@@ -16850,6 +18054,85 @@ namespace WordtoXmlconversion
                         sections.Add(new XElement(this._ce + "para"));
                     }
 
+                    void RemoveAffiliationListArtifacts(XElement sectionsRoot)
+                    {
+                        if (sectionsRoot == null) return;
+                        foreach (XElement listItem in sectionsRoot.Descendants().Where(e => e.Name.LocalName == "list-item").ToList())
+                        {
+                            string label = NormalizeText(listItem.Elements().FirstOrDefault(e => e.Name.LocalName == "label")?.Value ?? string.Empty);
+                            string itemText = NormalizeText(listItem.Value ?? string.Empty);
+                            if (Regex.IsMatch(label, @"^\(?[a-z]\)?$", RegexOptions.IgnoreCase) &&
+                                Regex.IsMatch(itemText, @"\b(University|Department|School|Institute|College|Faculty|Centre|Center)\b", RegexOptions.IgnoreCase))
+                            {
+                                listItem.Remove();
+                            }
+                        }
+
+                        foreach (XElement list in sectionsRoot.Descendants().Where(e => e.Name.LocalName == "list").ToList())
+                        {
+                            if (!list.Elements().Any(e => e.Name.LocalName == "list-item"))
+                            {
+                                XElement parent = list.Parent;
+                                list.Remove();
+                                if (parent != null && parent.Name.LocalName == "para" && !parent.Nodes().Any())
+                                {
+                                    parent.Remove();
+                                }
+                            }
+                        }
+                    }
+
+                    void RemoveFlattenedTableParas(XElement sectionsRoot)
+                    {
+                        if (sectionsRoot == null || tableEntryTexts.Count == 0) return;
+                        IEnumerable<XElement> scopeSections = sectionsRoot.DescendantsAndSelf().Where(e => e.Name.LocalName == "section").ToList();
+                        if (!scopeSections.Any())
+                        {
+                            scopeSections = new[] { sectionsRoot };
+                        }
+
+                        foreach (XElement section in scopeSections)
+                        {
+                            List<XElement> paras = section.Elements().Where(e => e.Name.LocalName == "para")
+                                .Where(p => !p.Ancestors().Any(a => a.Name.LocalName == "list"))
+                                .ToList();
+                            if (paras.Count == 0) continue;
+
+                            List<string> texts = paras.Select(p => NormalizeText(p.Value)).ToList();
+                            List<bool> tableFlags = texts.Select(t => !string.IsNullOrWhiteSpace(t) && tableEntryTexts.Contains(t)).ToList();
+                            HashSet<int> remove = new HashSet<int>();
+
+                            for (int i = 0; i < paras.Count; i++)
+                            {
+                                if (!tableFlags[i]) continue;
+                                int nearby = 0;
+                                for (int j = Math.Max(0, i - 2); j <= Math.Min(paras.Count - 1, i + 2); j++)
+                                {
+                                    if (tableFlags[j]) nearby++;
+                                }
+                                if (nearby >= 2) remove.Add(i);
+                            }
+
+                            for (int i = 0; i < paras.Count; i++)
+                            {
+                                if (remove.Contains(i)) continue;
+                                if (!IsDisplayOnlyPara(paras[i])) continue;
+                                if ((i > 0 && remove.Contains(i - 1)) || (i + 1 < paras.Count && remove.Contains(i + 1)))
+                                {
+                                    remove.Add(i);
+                                }
+                            }
+
+                            foreach (int idx in remove.OrderByDescending(x => x))
+                            {
+                                paras[idx].Remove();
+                            }
+                        }
+                    }
+
+                    RemoveAffiliationListArtifacts(sections);
+                    RemoveFlattenedTableParas(sections);
+
                     if (!string.IsNullOrWhiteSpace(abstractText))
                     {
                         XElement abstractNode = new XElement(this._ce + "abstract",
@@ -16884,21 +18167,10 @@ namespace WordtoXmlconversion
                         head.Add(keywordsNode);
                     }
 
-                    if (this._pathInfo != null && !string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory))
+                    XDocument figureAsml = TryLoadAsmlDoc();
+                    if (figureAsml != null)
                     {
-                        try
-                        {
-                            string[] candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
-                            if (candidates.Length > 0)
-                            {
-                                XDocument asmlDoc = XDocument.Load(candidates[0]);
-                                CaptureFiguresFromDoc(asmlDoc);
-                            }
-                        }
-                        catch
-                        {
-                            // Ignore ASML lookup failures; fallback figures will remain empty.
-                        }
+                        CaptureFiguresFromDoc(figureAsml);
                     }
 
                     if (figures.Count > 0)
@@ -17081,12 +18353,36 @@ namespace WordtoXmlconversion
                         XElement bibSec = new XElement(this._ce + "bibliography-sec");
                         int refIndex = 1;
                         int structuredIndex = 0;
+                        HashSet<string> usedBibIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                         foreach (ReferenceItem refItem in references)
                         {
-                            int refIdBase = refIndex * 5;
-                            string idSuffix = refIdBase.ToString("0000");
-                            string bibId = EnsureUniqueId($"bb{idSuffix}", "b");
-                            string srcId = EnsureUniqueId($"se{idSuffix}", "s");
+                            string labelKey = NormalizeReferenceLabelKey(refItem.Label);
+                            string idSuffix = string.Empty;
+                            if (!string.IsNullOrWhiteSpace(labelKey) && int.TryParse(labelKey, out int labelNumber) && labelNumber > 0)
+                            {
+                                idSuffix = (labelNumber * 5).ToString("0000", CultureInfo.InvariantCulture);
+                            }
+                            if (string.IsNullOrWhiteSpace(idSuffix))
+                            {
+                                int refIdBase = refIndex * 5;
+                                idSuffix = refIdBase.ToString("0000", CultureInfo.InvariantCulture);
+                            }
+                            string bibId = $"bb{idSuffix}";
+                            if (usedBibIds.Contains(bibId))
+                            {
+                                int refIdBase = refIndex * 5;
+                                idSuffix = refIdBase.ToString("0000", CultureInfo.InvariantCulture);
+                                bibId = $"bb{idSuffix}";
+                            }
+                            bibId = EnsureUniqueId(bibId, "b");
+                            usedBibIds.Add(bibId);
+                            string effectiveSuffix = idSuffix;
+                            Match suffixMatch = Regex.Match(bibId ?? string.Empty, @"^[A-Za-z]+(?<num>\d{4})$", RegexOptions.IgnoreCase);
+                            if (suffixMatch.Success)
+                            {
+                                effectiveSuffix = suffixMatch.Groups["num"].Value;
+                            }
+                            string srcId = EnsureUniqueId($"se{effectiveSuffix}", "s");
 
                             XElement bibRef = new XElement(this._ce + "bib-reference",
                                 new XAttribute("id", bibId),
@@ -17103,7 +18399,6 @@ namespace WordtoXmlconversion
                                 sbRef.SetAttributeValue("id", refId);
                                 bibRef.Add(sbRef);
 
-                                string labelKey = NormalizeReferenceLabelKey(refItem.Label);
                                 if (!string.IsNullOrWhiteSpace(labelKey) && !referenceLabelMap.ContainsKey(labelKey))
                                 {
                                     referenceLabelMap[labelKey] = bibId;
@@ -17122,7 +18417,6 @@ namespace WordtoXmlconversion
                                 }
                                 bibRef.Add(new XElement(this._ce + "other-ref", textref));
 
-                                string labelKey = NormalizeReferenceLabelKey(refItem.Label);
                                 if (!string.IsNullOrWhiteSpace(labelKey) && !referenceLabelMap.ContainsKey(labelKey))
                                 {
                                     referenceLabelMap[labelKey] = bibId;
@@ -17153,6 +18447,39 @@ namespace WordtoXmlconversion
                     this._doc.Root.Add(head);
                     this._doc.Root.Add(body);
                     if (tail != null) this._doc.Root.Add(tail);
+
+                    if (figureIdMap.Count == 0 || tableIdMap.Count == 0)
+                    {
+                        foreach (XElement fig in this._doc.Descendants().Where(e => e.Name.LocalName == "figure"))
+                        {
+                            if (figureIdMap.Count > 0) break;
+                            string figId = fig.Attribute("id")?.Value;
+                            if (string.IsNullOrWhiteSpace(figId)) continue;
+                            string labelText = NormalizeText(fig.Elements().FirstOrDefault(e => e.Name.LocalName == "label")?.Value ?? string.Empty);
+                            if (TryParseFigureLabelValue(labelText, out int figNumber))
+                            {
+                                if (!figureIdMap.ContainsKey(figNumber))
+                                {
+                                    figureIdMap[figNumber] = figId;
+                                }
+                            }
+                        }
+
+                        foreach (XElement tbl in this._doc.Descendants().Where(e => e.Name.LocalName == "table"))
+                        {
+                            if (tableIdMap.Count > 0) break;
+                            string tableId = tbl.Attribute("id")?.Value;
+                            if (string.IsNullOrWhiteSpace(tableId)) continue;
+                            string labelText = NormalizeText(tbl.Elements().FirstOrDefault(e => e.Name.LocalName == "label")?.Value ?? string.Empty);
+                            if (TryParseTable(labelText, out int tableNumber, out _))
+                            {
+                                if (!tableIdMap.ContainsKey(tableNumber))
+                                {
+                                    tableIdMap[tableNumber] = tableId;
+                                }
+                            }
+                        }
+                    }
 
                     List<int> ExpandRangeValues(int start, int end)
                     {
@@ -17479,6 +18806,34 @@ namespace WordtoXmlconversion
                     }
 
                     int crossRefIndex = 1;
+                    int maxCfSuffix = 0;
+                    foreach (XAttribute idAttr in this._doc.Descendants().Attributes().Where(a => a.Name.LocalName == "id"))
+                    {
+                        string idValue = idAttr.Value;
+                        if (string.IsNullOrWhiteSpace(idValue)) continue;
+                        if (!idValue.StartsWith("cf", StringComparison.OrdinalIgnoreCase)) continue;
+                        string suffix = idValue.Substring(2);
+                        if (int.TryParse(suffix, out int value) && value > maxCfSuffix)
+                        {
+                            maxCfSuffix = value;
+                        }
+                    }
+                    if (maxCfSuffix > 0)
+                    {
+                        crossRefIndex = (maxCfSuffix / 5) + 1;
+                    }
+                    HashSet<string> formulaLabels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (XElement formula in this._doc.Descendants().Where(e => e.Name.LocalName == "formula"))
+                    {
+                        XElement label = formula.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                        if (label == null) continue;
+                        string labelText = NormalizeText(label.Value);
+                        labelText = Regex.Replace(labelText, @"[()]", string.Empty).Trim();
+                        if (Regex.IsMatch(labelText, @"^\d{1,4}$"))
+                        {
+                            formulaLabels.Add(labelText);
+                        }
+                    }
                     Action<XElement> citationRewriter = null;
                     if (referenceLabelMap.Count > 0)
                     {
@@ -17486,6 +18841,36 @@ namespace WordtoXmlconversion
                         Regex citationSpanRegex = new Regex(
                             $@"(?<square>\[(?<squareContent>{numericSeriesPattern})\])|(?<paren>\((?<parenContent>{numericSeriesPattern})\))|(?<refs>(?<refsLead>\bRefs?\.?|\bRef\.?|\bReferences\b)\s+(?<refsContent>{numericSeriesPattern})(?<refsTrail>[\.\,\;:]?))",
                             RegexOptions.IgnoreCase);
+
+                        bool IsEquationLead(string text, int matchIndex)
+                        {
+                            if (string.IsNullOrEmpty(text) || matchIndex <= 0) return false;
+                            int start = Math.Max(0, matchIndex - 8);
+                            string prefix = text.Substring(start, matchIndex - start);
+                            return Regex.IsMatch(prefix, @"\bEq(?:s|ns)?\.?\s*$", RegexOptions.IgnoreCase);
+                        }
+
+                        bool IsEquationContext(string text, int matchIndex)
+                        {
+                            if (string.IsNullOrEmpty(text)) return false;
+                            int start = Math.Max(0, matchIndex - 40);
+                            string prefix = text.Substring(start, matchIndex - start);
+                            return Regex.IsMatch(prefix, @"\b(eq(?:uations?|ns?)?|equation(?:s)?)\b", RegexOptions.IgnoreCase);
+                        }
+
+                        bool IsFormulaLabelExpression(string expression)
+                        {
+                            if (formulaLabels.Count == 0) return false;
+                            if (string.IsNullOrWhiteSpace(expression)) return false;
+                            if (Regex.IsMatch(expression, @"[A-Za-z]")) return false;
+                            List<string> numbers = Regex.Matches(expression, @"\d{1,4}")
+                                .Cast<Match>()
+                                .Select(m => m.Value)
+                                .Distinct(StringComparer.OrdinalIgnoreCase)
+                                .ToList();
+                            if (numbers.Count == 0) return false;
+                            return numbers.All(n => formulaLabels.Contains(n));
+                        }
 
                         bool TryCreateSingleCitationNode(string token, out XElement node)
                         {
@@ -17523,21 +18908,76 @@ namespace WordtoXmlconversion
                         citationNodes = new List<object>();
                         if (string.IsNullOrWhiteSpace(expression)) return false;
 
+                        bool TryParseRangeToken(string value, int startIndex, out int consumed, out string rawToken, out int start, out int end)
+                        {
+                            consumed = 0;
+                            rawToken = string.Empty;
+                            start = 0;
+                            end = 0;
+                            int index = startIndex;
+                            if (!TryParseNumberToken(value, ref index, out string startDigits, out _))
+                            {
+                                return false;
+                            }
+                            if (!int.TryParse(startDigits, out start)) return false;
+                            int tempIndex = index;
+                            SkipWhitespace(value, ref tempIndex);
+                            if (!TryMatchRangeConnector(value, ref tempIndex)) return false;
+                            SkipWhitespace(value, ref tempIndex);
+                            if (!TryParseNumberToken(value, ref tempIndex, out string endDigits, out _))
+                            {
+                                return false;
+                            }
+                            if (!int.TryParse(endDigits, out end) || end < start) return false;
+                            consumed = tempIndex - startIndex;
+                            rawToken = value.Substring(startIndex, consumed);
+                            return true;
+                        }
+
+                        bool TryCreateRangeCitationNode(string rawRange, int start, int end, out XElement node)
+                        {
+                            node = null;
+                            if (start <= 0 || end < start) return false;
+                            List<string> combinedIds = new List<string>();
+                            HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                            for (int value = start; value <= end; value++)
+                            {
+                                string key = NormalizeReferenceLabelKey(value.ToString());
+                                if (string.IsNullOrWhiteSpace(key)) return false;
+                                if (!referenceLabelMap.TryGetValue(key, out string bibId) || string.IsNullOrWhiteSpace(bibId))
+                                {
+                                    return false;
+                                }
+                                if (seen.Add(bibId))
+                                {
+                                    combinedIds.Add(bibId);
+                                }
+                            }
+                            if (combinedIds.Count == 0) return false;
+
+                            string cfSuffix = (crossRefIndex * 5).ToString("0000");
+                            string cfId = EnsureUniqueId($"cf{cfSuffix}", "cf");
+                            crossRefIndex++;
+
+                            string displayText = NormalizeText(rawRange ?? string.Empty);
+                            displayText = Regex.Replace(displayText, @"(?<=\d)\s*[-–—−‒‐]\s*(?=\d)", "–");
+
+                            node = new XElement(this._ce + "cross-refs",
+                                new XAttribute("refid", string.Join(" ", combinedIds)),
+                                new XText(displayText));
+                            node.SetAttributeValue("id", cfId);
+                            return true;
+                        }
+
                         bool converted = false;
                         List<object> nodes = new List<object>();
-                        List<XElement> resolvedRefs = new List<XElement>();
+                        StringBuilder buffer = new StringBuilder();
 
-                        void AppendLiteral(string text)
+                        void FlushBuffer()
                         {
-                            if (string.IsNullOrEmpty(text)) return;
-                            if (nodes.Count > 0 && nodes[nodes.Count - 1] is XText existingText)
-                            {
-                                existingText.Value += text;
-                            }
-                            else
-                            {
-                                nodes.Add(new XText(text));
-                            }
+                            if (buffer.Length == 0) return;
+                            nodes.Add(new XText(buffer.ToString()));
+                            buffer.Clear();
                         }
 
                         int exprIndex = 0;
@@ -17545,111 +18985,47 @@ namespace WordtoXmlconversion
                         {
                             if (char.IsDigit(expression[exprIndex]))
                             {
-                                int tokenStart = exprIndex;
-                                if (!TryParseNumberToken(expression, ref exprIndex, out string digits, out string rawToken))
+                                if (TryParseRangeToken(expression, exprIndex, out int consumed, out string rawRange, out int start, out int end))
                                 {
-                                    AppendLiteral(expression[tokenStart].ToString());
-                                    exprIndex = tokenStart + 1;
+                                    if (TryCreateRangeCitationNode(rawRange, start, end, out XElement rangeNode))
+                                    {
+                                        FlushBuffer();
+                                        nodes.Add(rangeNode);
+                                        converted = true;
+                                    }
+                                    else
+                                    {
+                                        buffer.Append(rawRange);
+                                    }
+                                    exprIndex += consumed;
                                     continue;
                                 }
 
-                                if (TryCreateSingleCitationNode(rawToken, out XElement node))
+                                int tokenIndex = exprIndex;
+                                if (TryParseNumberToken(expression, ref tokenIndex, out string digits, out string rawToken))
                                 {
-                                    nodes.Add(node);
-                                    resolvedRefs.Add(node);
-                                    converted = true;
-                                }
-                                else
-                                {
-                                    AppendLiteral(rawToken);
-                                }
-                                continue;
-                            }
-
-                            int literalStart = exprIndex;
-                            while (exprIndex < expression.Length && !char.IsDigit(expression[exprIndex]))
-                            {
-                                exprIndex++;
-                            }
-                            string literal = expression.Substring(literalStart, exprIndex - literalStart);
-                            AppendLiteral(literal);
-                        }
-
-                        if (!converted)
-                        {
-                            citationNodes = nodes;
-                            return false;
-                        }
-
-                        bool looksLikeRange = Regex.IsMatch(expression ?? string.Empty, @"[-–—−‒‐]|\b(?:to|through|thru)\b", RegexOptions.IgnoreCase);
-                        bool shouldWrap = looksLikeRange && (resolvedRefs.Count >= 2 || (numericValues != null && numericValues.Count >= 2));
-
-                        if (!shouldWrap)
-                        {
-                            citationNodes = nodes;
-                            return true;
-                        }
-
-                        List<int> expandedValues = ExpandNumericSeries(numericValues, expression);
-                        List<string> combinedIds = new List<string>();
-                        HashSet<string> combinedIdSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                        void AddCombinedId(string id)
-                        {
-                            if (string.IsNullOrWhiteSpace(id)) return;
-                            if (combinedIdSet.Add(id))
-                            {
-                                combinedIds.Add(id);
-                            }
-                        }
-                        if (expandedValues != null && expandedValues.Count > 0)
-                        {
-                            foreach (int value in expandedValues)
-                            {
-                                string key = NormalizeReferenceLabelKey(value.ToString());
-                                if (string.IsNullOrWhiteSpace(key)) continue;
-                                if (referenceLabelMap.TryGetValue(key, out string bibId) && !string.IsNullOrWhiteSpace(bibId))
-                                {
-                                    AddCombinedId(bibId);
+                                    if (TryCreateSingleCitationNode(rawToken, out XElement node))
+                                    {
+                                        FlushBuffer();
+                                        nodes.Add(node);
+                                        converted = true;
+                                    }
+                                    else
+                                    {
+                                        buffer.Append(rawToken);
+                                    }
+                                    exprIndex = tokenIndex;
+                                    continue;
                                 }
                             }
-                        }
-                        foreach (XElement refNode in resolvedRefs)
-                        {
-                            string refid = refNode.Attribute("refid")?.Value;
-                            if (!string.IsNullOrWhiteSpace(refid))
-                            {
-                                AddCombinedId(refid);
-                            }
+
+                            buffer.Append(expression[exprIndex]);
+                            exprIndex++;
                         }
 
-                        XElement crossRefs = new XElement(this._ce + "cross-refs");
-                        if (combinedIds.Count > 0)
-                        {
-                            crossRefs.SetAttributeValue("refid", string.Join(" ", combinedIds));
-                        }
-                        string cfSuffix = (crossRefIndex * 5).ToString("0000");
-                        string cfId = EnsureUniqueId($"cf{cfSuffix}", "cf");
-                        crossRefIndex++;
-                        crossRefs.SetAttributeValue("id", cfId);
-
-                        string literalText = string.Concat(nodes.Select(n =>
-                        {
-                            if (n is XText txt) return txt.Value;
-                            if (n is XElement el) return el.Value;
-                            return string.Empty;
-                        }));
-                        if (string.IsNullOrWhiteSpace(literalText))
-                        {
-                            literalText = expression;
-                        }
-                        if (looksLikeRange)
-                        {
-                            literalText = Regex.Replace(literalText, @"(?<=\d)\s*[-–—−‒‐]\s*(?=\d)", "–");
-                        }
-                        crossRefs.Add(new XText(literalText));
-
-                        citationNodes = new List<object> { crossRefs };
-                        return true;
+                        FlushBuffer();
+                        citationNodes = nodes;
+                        return converted;
                     }
 
                         (bool converted, List<object> nodes) BuildCitationContentNodes(string content)
@@ -17741,6 +19117,60 @@ namespace WordtoXmlconversion
                             return true;
                         }
 
+                        void RewriteCitationSuperscripts()
+                        {
+                            if (this._doc?.Root == null) return;
+                            XElement body = this._doc.Root.Element("body") ??
+                                            this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                            if (body == null) return;
+
+                            foreach (XElement sup in body.Descendants().Where(e => e.Name.LocalName == "sup").ToList())
+                            {
+                                XElement parent = sup.Parent;
+                                if (parent == null) continue;
+                                if (!(parent.Name.LocalName == "para" || parent.Name.LocalName == "simple-para" || parent.Name.LocalName == "section-title"))
+                                {
+                                    continue;
+                                }
+                                if (sup.Ancestors().Any(a =>
+                                        string.Equals(a.Name.LocalName, "table", StringComparison.OrdinalIgnoreCase) ||
+                                        string.Equals(a.Name.LocalName, "figure", StringComparison.OrdinalIgnoreCase) ||
+                                        string.Equals(a.Name.LocalName, "floats", StringComparison.OrdinalIgnoreCase) ||
+                                        string.Equals(a.Name.LocalName, "caption", StringComparison.OrdinalIgnoreCase) ||
+                                        string.Equals(a.Name.LocalName, "formula", StringComparison.OrdinalIgnoreCase) ||
+                                        string.Equals(a.Name.LocalName, "math", StringComparison.OrdinalIgnoreCase) ||
+                                        string.Equals(a.Name.LocalName, "display", StringComparison.OrdinalIgnoreCase)))
+                                {
+                                    continue;
+                                }
+
+                                string content = NormalizeText(sup.Value ?? string.Empty);
+                                if (string.IsNullOrWhiteSpace(content)) continue;
+                                content = content.Replace(" ", string.Empty);
+                                if (!Regex.IsMatch(content, @"^\d(?:[\d,;–—\-\u2212]*\d)?$")) continue;
+
+                                var build = BuildCitationContentNodes(content);
+                                if (!build.converted || build.nodes.Count == 0) continue;
+
+                                List<XNode> replacement = new List<XNode> { new XText("[") };
+                                foreach (object obj in build.nodes)
+                                {
+                                    if (obj is XNode node)
+                                    {
+                                        replacement.Add(node);
+                                    }
+                                    else if (obj is string str && !string.IsNullOrEmpty(str))
+                                    {
+                                        replacement.Add(new XText(str));
+                                    }
+                                }
+                                replacement.Add(new XText("]"));
+                                sup.ReplaceWith(replacement);
+                            }
+                        }
+
+                        RewriteCitationSuperscripts();
+
                         citationRewriter = element =>
                         {
                             List<object> newNodes = new List<object>();
@@ -17771,6 +19201,29 @@ namespace WordtoXmlconversion
                                         if (match.Index > lastIndex)
                                         {
                                             newNodes.Add(new XText(textValue.Substring(lastIndex, match.Index - lastIndex)));
+                                        }
+
+                                        if (match.Groups["parenContent"].Success)
+                                        {
+                                            string parenContent = match.Groups["parenContent"].Value;
+                                            if (IsFormulaLabelExpression(parenContent) && IsEquationContext(textValue, match.Index))
+                                            {
+                                                newNodes.Add(new XText(match.Value));
+                                                lastIndex = match.Index + match.Length;
+                                                continue;
+                                            }
+                                        }
+
+                                        if (match.Groups["parenContent"].Success)
+                                        {
+                                            string parenContent = match.Groups["parenContent"].Value;
+                                            if (Regex.IsMatch(parenContent ?? string.Empty, @"^\s*\d+\s*$") &&
+                                                !IsEquationLead(textValue, match.Index))
+                                            {
+                                                newNodes.Add(new XText(match.Value));
+                                                lastIndex = match.Index + match.Length;
+                                                continue;
+                                            }
                                         }
 
                                         if (TryBuildCitationReplacement(match, out List<object> replacement))
@@ -17846,6 +19299,23 @@ namespace WordtoXmlconversion
                         }
                     }
 
+                    Dictionary<string, int> figureNumberById = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                    foreach (KeyValuePair<int, string> kvp in figureIdMap)
+                    {
+                        if (!string.IsNullOrWhiteSpace(kvp.Value) && !figureNumberById.ContainsKey(kvp.Value))
+                        {
+                            figureNumberById[kvp.Value] = kvp.Key;
+                        }
+                    }
+                    Dictionary<string, int> tableNumberById = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                    foreach (KeyValuePair<int, string> kvp in tableIdMap)
+                    {
+                        if (!string.IsNullOrWhiteSpace(kvp.Value) && !tableNumberById.ContainsKey(kvp.Value))
+                        {
+                            tableNumberById[kvp.Value] = kvp.Key;
+                        }
+                    }
+
                     bool hasFloatReferenceTargets = figureIdMap.Count > 0 || tableIdMap.Count > 0;
                     HashSet<string> anchoredTargets = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                     Action<XElement> floatRewriter = null;
@@ -17885,12 +19355,63 @@ namespace WordtoXmlconversion
                             return targetIds.Count > 0;
                         }
 
+                        string NormalizeFloatLabel(string label, int count)
+                        {
+                            if (string.IsNullOrWhiteSpace(label)) return label;
+                            if (Regex.IsMatch(label, "^Fig", RegexOptions.IgnoreCase))
+                            {
+                                return count > 1 ? "Figs." : "Fig.";
+                            }
+                            if (Regex.IsMatch(label, "^(?:Tbl|Table|Tab)", RegexOptions.IgnoreCase))
+                            {
+                                return count > 1 ? "Tables" : "Table";
+                            }
+                            return label;
+                        }
+
+                        string BuildFloatDisplayText(string label, string displaySeries, int count)
+                        {
+                            string normalizedLabel = NormalizeFloatLabel(label, count);
+                            if (string.IsNullOrWhiteSpace(displaySeries)) return normalizedLabel;
+                            return string.Format("{0} {1}", normalizedLabel, displaySeries);
+                        }
+
                         floatRewriter = element =>
                         {
+                            if (element.Ancestors().Any(a =>
+                                    string.Equals(a.Name.LocalName, "label", StringComparison.OrdinalIgnoreCase)))
+                            {
+                                return;
+                            }
+                            XElement captionNode = element.Ancestors()
+                                .FirstOrDefault(a => string.Equals(a.Name.LocalName, "caption", StringComparison.OrdinalIgnoreCase));
+                            XElement captionOwner = captionNode?.Parent;
+                            string captionOwnerId = captionOwner?.Attribute("id")?.Value;
+                            int? captionOwnerNumber = null;
+                            bool captionOwnerIsFigure = false;
+                            if (captionOwner != null && !string.IsNullOrWhiteSpace(captionOwnerId))
+                            {
+                                if (string.Equals(captionOwner.Name.LocalName, "figure", StringComparison.OrdinalIgnoreCase) &&
+                                    figureNumberById.TryGetValue(captionOwnerId, out int figNumber))
+                                {
+                                    captionOwnerNumber = figNumber;
+                                    captionOwnerIsFigure = true;
+                                }
+                                else if (string.Equals(captionOwner.Name.LocalName, "table", StringComparison.OrdinalIgnoreCase) &&
+                                         tableNumberById.TryGetValue(captionOwnerId, out int tableNumber))
+                                {
+                                    captionOwnerNumber = tableNumber;
+                                    captionOwnerIsFigure = false;
+                                }
+                            }
                             bool allowFloatAnchor = element.Name == this._ce + "para";
                             HashSet<string> emittedAnchors = allowFloatAnchor ? new HashSet<string>(StringComparer.OrdinalIgnoreCase) : null;
                             List<object> newNodes = new List<object>();
                             bool changed = false;
+                            XNode firstMeaningful = element.Nodes()
+                                .FirstOrDefault(n =>
+                                    n is XElement ||
+                                    n is XText t && !string.IsNullOrWhiteSpace(t.Value));
                             foreach (XNode node in element.Nodes())
                             {
                                 if (node is XText textNode)
@@ -17921,9 +19442,28 @@ namespace WordtoXmlconversion
 
                                      string label = match.Groups["label"].Value;
                                      string seriesText = match.Groups["series"].Value ?? string.Empty;
+                                     string displaySeries = Regex.Replace(seriesText, @"(?<=\d)\s*\([A-Za-z0-9]+\)", string.Empty);
+                                     displaySeries = Regex.Replace(displaySeries, @"(?<=\d)[A-Za-z]{1,2}\b", string.Empty);
+                                     displaySeries = Regex.Replace(displaySeries, @"\s+", " ").Trim();
                                      string trimmedSeries = NormalizeText(seriesText);
                                      trimmedSeries = trimmedSeries.Trim().TrimEnd('.', ',', ';', ':', ')');
                                      bool handled = false;
+                                     bool isLeadingMatch = ReferenceEquals(node, firstMeaningful) &&
+                                        (match.Index == 0 ||
+                                         string.IsNullOrWhiteSpace(textValue.Substring(0, match.Index)));
+
+                                    if (captionOwnerNumber.HasValue &&
+                                        isLeadingMatch &&
+                                        TryParseNumericExpression(trimmedSeries, 0, out int leadConsumed, out _, out List<int> leadValues) &&
+                                        leadConsumed == trimmedSeries.Length &&
+                                        leadValues.Count == 1 &&
+                                        leadValues[0] == captionOwnerNumber.Value &&
+                                        Regex.IsMatch(label, captionOwnerIsFigure ? "^Fig" : "^(?:Tbl|Table|Tab)", RegexOptions.IgnoreCase))
+                                    {
+                                        newNodes.Add(new XText(match.Value));
+                                        lastIndex = match.Index + match.Length;
+                                        continue;
+                                    }
 
                                     if (!string.IsNullOrWhiteSpace(trimmedSeries))
                                     {
@@ -17932,6 +19472,7 @@ namespace WordtoXmlconversion
                                         {
                                             if (TryResolveFloatTargets(label, values, out List<string> targetIds))
                                             {
+                                                string displayText = BuildFloatDisplayText(label, displaySeries, targetIds.Count);
                                                 string cfSuffix = (crossRefIndex * 5).ToString("0000");
                                                 string cfId = EnsureUniqueId($"cf{cfSuffix}", "cf");
                                                 crossRefIndex++;
@@ -17940,13 +19481,13 @@ namespace WordtoXmlconversion
                                                 {
                                                     nodeToAdd = new XElement(this._ce + "cross-ref",
                                                         new XAttribute("refid", targetIds[0]),
-                                                        new XText(match.Value));
+                                                        new XText(displayText));
                                                 }
                                                 else
                                                 {
                                                     nodeToAdd = new XElement(this._ce + "cross-refs",
                                                         new XAttribute("refid", string.Join(" ", targetIds)),
-                                                        new XText(match.Value));
+                                                        new XText(displayText));
                                                 }
                                                 nodeToAdd.SetAttributeValue("id", cfId);
                                                 newNodes.Add(nodeToAdd);
@@ -17989,12 +19530,13 @@ namespace WordtoXmlconversion
                                         }
                                         if (TryResolveFloatTargets(label, rangeValues, out List<string> targetIds))
                                         {
+                                            string displayText = BuildFloatDisplayText(label, displaySeries, targetIds.Count);
                                             string cfSuffix = (crossRefIndex * 5).ToString("0000");
                                             string cfId = EnsureUniqueId($"cf{cfSuffix}", "cf");
                                             crossRefIndex++;
                                             XElement crossRefsNode = new XElement(this._ce + "cross-refs",
                                                 new XAttribute("refid", string.Join(" ", targetIds)),
-                                                new XText(match.Value));
+                                                new XText(displayText));
                                             crossRefsNode.SetAttributeValue("id", cfId);
                                             newNodes.Add(crossRefsNode);
                                             if (allowFloatAnchor && emittedAnchors != null)
@@ -18014,12 +19556,13 @@ namespace WordtoXmlconversion
 
                                     if (TryResolveFloatTarget(label, startNumber, out string targetId))
                                     {
+                                        string displayText = BuildFloatDisplayText(label, displaySeries, 1);
                                         string cfSuffix = (crossRefIndex * 5).ToString("0000");
                                         string cfId = EnsureUniqueId($"cf{cfSuffix}", "cf");
                                         crossRefIndex++;
                                         XElement crossRef = new XElement(this._ce + "cross-ref",
                                             new XAttribute("refid", targetId),
-                                            new XText(match.Value));
+                                            new XText(displayText));
                                         crossRef.SetAttributeValue("id", cfId);
                                         newNodes.Add(crossRef);
                                         if (allowFloatAnchor && emittedAnchors != null && emittedAnchors.Add(targetId) && anchoredTargets.Add(targetId))
@@ -18161,11 +19704,132 @@ namespace WordtoXmlconversion
 
                     if (citationRewriter != null || floatRewriter != null || sectionRewriter != null)
                     {
-                        foreach (XElement para in this._doc.XPathSelectElements("//ce:para|//ce:simple-para|//ce:section-title", this._nsm))
+                        foreach (XElement para in this._doc.Descendants()
+                                     .Where(e =>
+                                         e.Name.LocalName == "para" ||
+                                         e.Name.LocalName == "simple-para" ||
+                                         e.Name.LocalName == "section-title")
+                                     .ToList())
                         {
                             sectionRewriter?.Invoke(para);
                             citationRewriter?.Invoke(para);
                             floatRewriter?.Invoke(para);
+                        }
+                    }
+
+                    if (hasFloatReferenceTargets)
+                    {
+                        Regex leadingFloatRegex = new Regex(
+                            @"^\s*(?<label>Fig(?:s)?\.?|Figure(?:s)?|Tbl(?:s)?\.?|Table(?:s)?|Tab\.?)\s*(?<num>\d{1,4})\b",
+                            RegexOptions.IgnoreCase);
+
+                        void RewriteLeadingFloatText(XElement para)
+                        {
+                            if (para == null) return;
+                            if (!(para.Name == this._ce + "para" || para.Name.LocalName == "para")) return;
+
+                            XNode firstMeaningful = para.Nodes()
+                                .FirstOrDefault(n =>
+                                    n is XElement ||
+                                    n is XText t && !string.IsNullOrWhiteSpace(t.Value));
+                            if (firstMeaningful is XElement firstElement &&
+                                (firstElement.Name == this._ce + "cross-ref" || firstElement.Name == this._ce + "cross-refs"))
+                            {
+                                return;
+                            }
+
+                            List<XText> leadingTextNodes = new List<XText>();
+                            StringBuilder leadingBuffer = new StringBuilder();
+                            XNode insertBefore = null;
+                            foreach (XNode node in para.Nodes())
+                            {
+                                if (node is XComment || node is XProcessingInstruction)
+                                {
+                                    continue;
+                                }
+                                if (node is XText textNode)
+                                {
+                                    leadingTextNodes.Add(textNode);
+                                    leadingBuffer.Append(textNode.Value);
+                                    continue;
+                                }
+                                insertBefore = node;
+                                break;
+                            }
+                            if (leadingTextNodes.Count == 0) return;
+
+                            string textValue = leadingBuffer.ToString();
+                            Match match = leadingFloatRegex.Match(textValue ?? string.Empty);
+                            if (!match.Success) return;
+
+                            string label = match.Groups["label"].Value;
+                            if (!int.TryParse(match.Groups["num"].Value, out int number)) return;
+
+                            string targetId = null;
+                            if (Regex.IsMatch(label, "^Fig", RegexOptions.IgnoreCase))
+                            {
+                                if (!figureIdMap.TryGetValue(number, out targetId))
+                                {
+                                    XElement fig = this._doc.Descendants().FirstOrDefault(e =>
+                                        e.Name.LocalName == "figure" &&
+                                        TryParseFigureLabelValue(NormalizeText(e.Elements().FirstOrDefault(x => x.Name.LocalName == "label")?.Value ?? string.Empty), out int figNo) &&
+                                        figNo == number);
+                                    targetId = fig?.Attribute("id")?.Value;
+                                }
+                                if (string.IsNullOrWhiteSpace(targetId)) return;
+                                label = "Fig.";
+                            }
+                            else
+                            {
+                                if (!tableIdMap.TryGetValue(number, out targetId))
+                                {
+                                    XElement tbl = this._doc.Descendants().FirstOrDefault(e =>
+                                        e.Name.LocalName == "table" &&
+                                        TryParseTable(NormalizeText(e.Elements().FirstOrDefault(x => x.Name.LocalName == "label")?.Value ?? string.Empty), out int tblNo, out _) &&
+                                        tblNo == number);
+                                    targetId = tbl?.Attribute("id")?.Value;
+                                }
+                                if (string.IsNullOrWhiteSpace(targetId)) return;
+                                label = "Table";
+                            }
+
+                            string displayText = $"{label} {number}";
+                            string cfSuffix = (crossRefIndex * 5).ToString("0000");
+                            string cfId = EnsureUniqueId($"cf{cfSuffix}", "cf");
+                            crossRefIndex++;
+                            XElement crossRef = new XElement(this._ce + "cross-ref",
+                                new XAttribute("refid", targetId),
+                                new XText(displayText));
+                            crossRef.SetAttributeValue("id", cfId);
+
+                            string remainder = textValue.Substring(match.Length);
+                            foreach (XText node in leadingTextNodes)
+                            {
+                                node.Remove();
+                            }
+                            if (insertBefore == null)
+                            {
+                                para.Add(crossRef);
+                                if (!string.IsNullOrEmpty(remainder))
+                                {
+                                    para.Add(new XText(remainder));
+                                }
+                            }
+                            else
+                            {
+                                insertBefore.AddBeforeSelf(crossRef);
+                                if (!string.IsNullOrEmpty(remainder))
+                                {
+                                    insertBefore.AddBeforeSelf(new XText(remainder));
+                                }
+                            }
+                        }
+
+                        foreach (XElement para in this._doc.Descendants()
+                                     .Where(e => e.Name.LocalName == "para")
+                                     .ToList())
+                        {
+                            RewriteLeadingFloatText(para);
                         }
                     }
 
@@ -18222,12 +19886,240 @@ namespace WordtoXmlconversion
                             }
                         }
 
-                        foreach (XElement para in this._doc.XPathSelectElements("//ce:para", this._nsm))
+                        foreach (XElement para in this._doc.Descendants()
+                                     .Where(e => e.Name.LocalName == "para")
+                                     .ToList())
                         {
                             AppendAnchorsFromExistingCrossRefs(para);
                         }
                     }
                 }
+
+            void CleanElsevierBodyArtifacts()
+            {
+                if (this._doc?.Root == null) return;
+                XElement body = this._doc.Root.Element("body") ?? this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                foreach (XElement section in body.Descendants().Where(e => e.Name.LocalName == "section").ToList())
+                {
+                    bool hasContent = section.Descendants().Any(e =>
+                    {
+                        string local = e.Name.LocalName;
+                        return local == "para" || local == "simple-para" || local == "section";
+                    });
+                    if (!hasContent)
+                    {
+                        section.Remove();
+                    }
+                }
+
+                foreach (XElement sections in body.Descendants().Where(e => e.Name.LocalName == "sections").ToList())
+                {
+                    if (!sections.Elements().Any(e => e.Name.LocalName == "section"))
+                    {
+                        sections.Remove();
+                    }
+                }
+
+                foreach (XElement bold in body.Descendants().Where(e => e.Name.LocalName == "bold").ToList())
+                {
+                    string boldText = NormalizeText(bold.Value);
+                    if (Regex.IsMatch(boldText, @"^(Fig\.?|Figure)\s*\d+[A-Za-z]?$", RegexOptions.IgnoreCase))
+                    {
+                        bold.ReplaceWith(new XText(bold.Value));
+                    }
+                }
+
+                bool IsDisplayOnlyParaLocal(XElement para)
+                {
+                    if (para == null) return false;
+                    bool hasDisplay = para.Elements().Any(e => e.Name.LocalName == "display") ||
+                        para.Descendants().Any(e => e.Name.LocalName == "math");
+                    if (!hasDisplay) return false;
+                    string text = NormalizeText(para.Value);
+                    return string.IsNullOrWhiteSpace(text) || text.Length <= 4;
+                }
+
+                HashSet<string> tableEntryTextsLocal = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement entry in this._doc.Descendants().Where(e => e.Name.LocalName == "floats")
+                             .Descendants().Where(e => e.Name.LocalName == "entry"))
+                {
+                    string entryText = NormalizeText(entry.Value);
+                    if (string.IsNullOrWhiteSpace(entryText)) continue;
+                    tableEntryTextsLocal.Add(entryText);
+                }
+
+                foreach (XElement listItem in body.Descendants().Where(e => e.Name.LocalName == "list-item").ToList())
+                {
+                    string labelText = NormalizeText(listItem.Elements().FirstOrDefault(e => e.Name.LocalName == "label")?.Value ?? string.Empty);
+                    string contentText = NormalizeText(string.Concat(listItem.Nodes()
+                        .Where(n => !(n is XElement el && string.Equals(el.Name.LocalName, "label", StringComparison.OrdinalIgnoreCase)))
+                        .Select(n =>
+                        {
+                            if (n is XText t) return t.Value;
+                            if (n is XElement e) return e.Value;
+                            return string.Empty;
+                        })));
+
+                    if (Regex.IsMatch(labelText, @"^\(?[A-Za-z0-9]{1,3}\)?\.?$") &&
+                        (contentText.Length <= 2 || Regex.IsMatch(contentText, @"^Inline Image$", RegexOptions.IgnoreCase)))
+                    {
+                        listItem.Remove();
+                        continue;
+                    }
+
+                    string label = NormalizeText(listItem.Elements().FirstOrDefault(e => e.Name.LocalName == "label")?.Value ?? string.Empty);
+                    string itemText = NormalizeText(listItem.Value ?? string.Empty);
+                    if (Regex.IsMatch(label, @"^\(?[a-z]\)?$", RegexOptions.IgnoreCase) &&
+                        Regex.IsMatch(itemText, @"\b(University|Department|School|Institute|College|Faculty|Centre|Center)\b", RegexOptions.IgnoreCase))
+                    {
+                        listItem.Remove();
+                    }
+                }
+
+                foreach (XElement list in body.Descendants().Where(e => e.Name.LocalName == "list").ToList())
+                {
+                    if (!list.Elements().Any(e => e.Name.LocalName == "list-item"))
+                    {
+                        XElement parent = list.Parent;
+                        list.Remove();
+                        if (parent != null && parent.Name.LocalName == "para" && !parent.Nodes().Any())
+                        {
+                            parent.Remove();
+                        }
+                    }
+                }
+
+                foreach (XElement para in body.Descendants().Where(e => e.Name.LocalName == "para").ToList())
+                {
+                    if (!para.Ancestors().Any(a => a.Name.LocalName == "figure" ||
+                                                   a.Name.LocalName == "table" ||
+                                                   a.Name.LocalName == "caption"))
+                    {
+                        bool hasElements = para.Elements().Any();
+                        bool allBold = hasElements && para.Elements().All(e => e.Name.LocalName == "bold");
+                        if (allBold)
+                        {
+                            string boldText = NormalizeText(para.Value);
+                            if (Regex.IsMatch(boldText, @"^(Fig\.?|Figure)\s*\d+[A-Za-z]?:?$", RegexOptions.IgnoreCase))
+                            {
+                                para.Remove();
+                                continue;
+                            }
+                        }
+                    }
+
+                    if (para.Elements().Any()) continue;
+                    string text = NormalizeText(para.Value);
+                    if (string.IsNullOrWhiteSpace(text))
+                    {
+                        para.Remove();
+                        continue;
+                    }
+                    if (Regex.IsMatch(text, @"^Display\s*Image(?:\s*Display\s*Image)*$", RegexOptions.IgnoreCase))
+                    {
+                        para.Remove();
+                        continue;
+                    }
+                    if (Regex.IsMatch(text, @"^\(?[a-z]\)?\s*\(?[a-z]\)?$", RegexOptions.IgnoreCase))
+                    {
+                        para.Remove();
+                        continue;
+                    }
+                }
+
+                if (tableEntryTextsLocal.Count == 0) return;
+                IEnumerable<XElement> scopeSections = body.Descendants().Where(e => e.Name.LocalName == "section").ToList();
+                if (!scopeSections.Any())
+                {
+                    scopeSections = new[] { body };
+                }
+
+                foreach (XElement section in scopeSections)
+                {
+                    List<XElement> paras = section.Elements().Where(e => e.Name.LocalName == "para")
+                        .Where(p => !p.Ancestors().Any(a => a.Name.LocalName == "list"))
+                        .ToList();
+                    if (paras.Count == 0) continue;
+
+                    List<string> texts = paras.Select(p => NormalizeText(p.Value)).ToList();
+                    List<bool> tableFlags = texts.Select(t => !string.IsNullOrWhiteSpace(t) && tableEntryTextsLocal.Contains(t)).ToList();
+                    HashSet<int> remove = new HashSet<int>();
+
+                    for (int i = 0; i < paras.Count; i++)
+                    {
+                        if (!tableFlags[i]) continue;
+                        int nearby = 0;
+                        for (int j = Math.Max(0, i - 2); j <= Math.Min(paras.Count - 1, i + 2); j++)
+                        {
+                            if (tableFlags[j]) nearby++;
+                        }
+                        if (nearby >= 2) remove.Add(i);
+                    }
+
+                    for (int i = 0; i < paras.Count; i++)
+                    {
+                        if (remove.Contains(i)) continue;
+                        if (!IsDisplayOnlyParaLocal(paras[i])) continue;
+                        if ((i > 0 && remove.Contains(i - 1)) || (i + 1 < paras.Count && remove.Contains(i + 1)))
+                        {
+                            remove.Add(i);
+                        }
+                    }
+
+                    foreach (int idx in remove.OrderByDescending(x => x))
+                    {
+                        paras[idx].Remove();
+                    }
+                }
+            }
+
+            CleanElsevierBodyArtifacts();
+
+            if (this._doc?.Root != null)
+            {
+                XElement bodyFinal = this._doc.Root.Element("body") ??
+                                     this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                XElement appendicesFinal = bodyFinal?.Elements().FirstOrDefault(e => e.Name.LocalName == "appendices");
+                XElement coiFinal = bodyFinal?.Elements().FirstOrDefault(e => e.Name.LocalName == "conflict-of-interest");
+                if (appendicesFinal != null && coiFinal != null &&
+                    coiFinal.ElementsBeforeSelf().Any(e => e.Name.LocalName == "appendices"))
+                {
+                    coiFinal.Remove();
+                    appendicesFinal.AddBeforeSelf(coiFinal);
+                }
+
+                XElement sectionsFinal = bodyFinal?.Elements().FirstOrDefault(e => e.Name.LocalName == "sections");
+                if (sectionsFinal != null)
+                {
+                    foreach (XElement section in sectionsFinal.Elements().Where(e => e.Name.LocalName == "section").ToList())
+                    {
+                        XElement title = section.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                        string titleText = NormalizeText(title?.Value ?? string.Empty);
+                        if (!string.IsNullOrWhiteSpace(titleText)) continue;
+
+                        List<XElement> paras = section.Elements().Where(e => e.Name.LocalName == "para").ToList();
+                        if (paras.Count == 0)
+                        {
+                            section.Remove();
+                            continue;
+                        }
+
+                        bool allBackMatter = paras.All(p =>
+                        {
+                            string text = NormalizeText(p.Value);
+                            return Regex.IsMatch(text, @"competing\s+financial\s+interests|competing\s+interest|Data\s+will\s+be\s+made\s+available\s+on\s+request",
+                                RegexOptions.IgnoreCase);
+                        });
+
+                        if (allBackMatter)
+                        {
+                            section.Remove();
+                        }
+                    }
+                }
+            }
 
             // Refine author-group using ASML author line/credit data when available.
             if (!this._authorGroupEnhancedFromAsml)
@@ -18285,11 +20177,3152 @@ namespace WordtoXmlconversion
                 sub.Name = this._ce + "inf";
             }
 
+            foreach (XElement unknown in this._doc.Descendants()
+                         .Where(e => e.Name.LocalName == "unknownchar")
+                         .ToList())
+            {
+                string cls = unknown.Attribute("class")?.Value ?? string.Empty;
+                string style = unknown.Attribute("style")?.Value ?? string.Empty;
+                string fontInfo = cls + " " + style;
+                bool hasSymbolFont = fontInfo.IndexOf("Symbol", StringComparison.OrdinalIgnoreCase) >= 0;
+
+                string raw = NormalizeText(unknown.Value);
+                if (string.IsNullOrWhiteSpace(raw)) continue;
+                string replacement = null;
+                bool inLabel = unknown.Ancestors().Any(a => a.Name.LocalName == "label");
+                if (raw == "")
+                {
+                    if (!inLabel && (hasSymbolFont || unknown.Descendants().Any(e => e.Name.LocalName == "italic")))
+                    {
+                        replacement = "λ";
+                    }
+                }
+                else if (raw == "")
+                {
+                    if (hasSymbolFont || !inLabel)
+                    {
+                        replacement = "×";
+                    }
+                }
+                if (replacement == null) continue;
+
+                XElement italic = unknown.Descendants().FirstOrDefault(e => e.Name.LocalName == "italic");
+                if (italic != null)
+                {
+                    italic.Value = replacement;
+                    unknown.ReplaceWith(italic);
+                }
+                else
+                {
+                    unknown.ReplaceWith(new XText(replacement));
+                }
+            }
+
+            foreach (XText textNode in this._doc.DescendantNodes().OfType<XText>().ToList())
+            {
+                string value = textNode.Value;
+                if (string.IsNullOrWhiteSpace(value)) continue;
+                if (value.IndexOf("Î»", StringComparison.Ordinal) < 0 &&
+                    value.IndexOf("ï¬", StringComparison.Ordinal) < 0 &&
+                    value.IndexOf("Ã—", StringComparison.Ordinal) < 0 &&
+                    value.IndexOf("", StringComparison.Ordinal) < 0 &&
+                    value.IndexOf("", StringComparison.Ordinal) < 0)
+                {
+                    continue;
+                }
+                value = value.Replace("Î»", "λ").Replace("ï¬", "λ").Replace("Ã—", "×");
+                bool inLabel = textNode.Ancestors().Any(a => a.Name.LocalName == "label");
+                if (!inLabel)
+                {
+                    value = value.Replace("", "λ").Replace("", "×");
+                }
+                textNode.Value = value;
+            }
+
+            void WrapItalicPhrase(XElement container, string phrase)
+            {
+                if (container == null || string.IsNullOrWhiteSpace(phrase)) return;
+                bool wordBoundary = phrase.IndexOf(' ') < 0;
+                Regex boundaryRegex = null;
+                if (wordBoundary)
+                {
+                    bool ignoreCase = !(phrase.Length == 1 && char.IsLetter(phrase[0]));
+                    boundaryRegex = new Regex(string.Format(@"(?<!\w){0}(?!\w)", Regex.Escape(phrase)),
+                        ignoreCase ? RegexOptions.IgnoreCase : RegexOptions.None);
+                }
+                List<XText> textNodes = container.DescendantNodes().OfType<XText>().ToList();
+                foreach (XText textNode in textNodes)
+                {
+                    if (textNode.Ancestors().Any(a => a.Name.LocalName == "italic" ||
+                                                      a.Name.LocalName == "math" ||
+                                                      a.Name.LocalName == "formula")) continue;
+                    string text = textNode.Value;
+                    if (string.IsNullOrWhiteSpace(text)) continue;
+                    if (wordBoundary)
+                    {
+                        MatchCollection matches = boundaryRegex.Matches(text);
+                        if (matches.Count == 0) continue;
+                        List<XNode> boundaryNodes = new List<XNode>();
+                        int boundaryLast = 0;
+                        foreach (Match match in matches)
+                        {
+                            if (!match.Success) continue;
+                            if (match.Index > boundaryLast)
+                            {
+                                boundaryNodes.Add(new XText(text.Substring(boundaryLast, match.Index - boundaryLast)));
+                            }
+                            boundaryNodes.Add(new XElement(this._ce + "italic", new XText(text.Substring(match.Index, match.Length))));
+                            boundaryLast = match.Index + match.Length;
+                        }
+                        if (boundaryLast < text.Length)
+                        {
+                            boundaryNodes.Add(new XText(text.Substring(boundaryLast)));
+                        }
+                        textNode.ReplaceWith(boundaryNodes);
+                        continue;
+                    }
+
+                    int index = text.IndexOf(phrase, StringComparison.OrdinalIgnoreCase);
+                    if (index < 0) continue;
+
+                    List<XNode> newNodes = new List<XNode>();
+                    int last = 0;
+                    while (index >= 0)
+                    {
+                        if (index > last)
+                        {
+                            newNodes.Add(new XText(text.Substring(last, index - last)));
+                        }
+                        newNodes.Add(new XElement(this._ce + "italic", new XText(text.Substring(index, phrase.Length))));
+                        last = index + phrase.Length;
+                        index = text.IndexOf(phrase, last, StringComparison.OrdinalIgnoreCase);
+                    }
+                    if (last < text.Length)
+                    {
+                        newNodes.Add(new XText(text.Substring(last)));
+                    }
+                    textNode.ReplaceWith(newNodes);
+                }
+            }
+
+            void RestoreHeadItalicsFromAsml()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+
+                XDocument asmlDoc = null;
+                try
+                {
+                    string[] candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                List<XElement> firstParas = asmlDoc.Descendants("p").Take(20).ToList();
+                List<string> italicPhrases = firstParas
+                    .SelectMany(p => p.Descendants())
+                    .Where(e => e.Name.LocalName.Equals("i", StringComparison.OrdinalIgnoreCase) ||
+                                e.Name.LocalName.Equals("italic", StringComparison.OrdinalIgnoreCase))
+                    .Select(e => NormalizeText(e.Value))
+                    .Where(v => !string.IsNullOrWhiteSpace(v))
+                    .Where(v =>
+                    {
+                        if (v.Length == 1)
+                        {
+                            string lower = v.ToLowerInvariant();
+                            return lower != "a" && lower != "i";
+                        }
+                        return true;
+                    })
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+                if (italicPhrases.Count == 0) return;
+
+                XElement head = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "head");
+                if (head == null) return;
+                List<XElement> targets = head.Descendants()
+                    .Where(e => e.Name.LocalName == "title" ||
+                                e.Name.LocalName == "simple-para" ||
+                                e.Name.LocalName == "para")
+                    .ToList();
+                foreach (string phrase in italicPhrases)
+                {
+                    foreach (XElement target in targets)
+                    {
+                        WrapItalicPhrase(target, phrase);
+                    }
+                }
+            }
+
+            RestoreHeadItalicsFromAsml();
+
+            void RestoreBodyItalicsFromAsml()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+
+                XDocument asmlDoc = null;
+                try
+                {
+                    string[] candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                XElement body = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                List<XElement> targets = body.Descendants()
+                    .Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para")
+                    .ToList();
+                if (targets.Count == 0) return;
+
+                Dictionary<XElement, string> targetTextCache = new Dictionary<XElement, string>();
+                foreach (XElement target in targets)
+                {
+                    targetTextCache[target] = NormalizeText(target.Value);
+                }
+
+                string ExtractAsmlPlainText(XElement para)
+                {
+                    if (para == null) return string.Empty;
+                    StringBuilder buffer = new StringBuilder();
+                    void AppendNodeText(XNode node)
+                    {
+                        if (node is XText t)
+                        {
+                            buffer.Append(t.Value);
+                            return;
+                        }
+                        if (node is XElement el)
+                        {
+                            string local = el.Name.LocalName;
+                            if (string.Equals(local, "math", StringComparison.OrdinalIgnoreCase)) return;
+                            if (string.Equals(local, "graphic", StringComparison.OrdinalIgnoreCase)) return;
+                            if (string.Equals(local, "label", StringComparison.OrdinalIgnoreCase)) return;
+                            foreach (XNode child in el.Nodes()) AppendNodeText(child);
+                        }
+                    }
+
+                    foreach (XNode node in para.Nodes()) AppendNodeText(node);
+                    string normalized = NormalizeText(buffer.ToString());
+                    return normalized.Replace("", "λ").Replace("", "×");
+                }
+
+                XElement FindOutputParaByText(string targetText)
+                {
+                    if (string.IsNullOrWhiteSpace(targetText)) return null;
+                    string target = NormalizeText(targetText);
+                    if (string.IsNullOrWhiteSpace(target)) return null;
+
+                    foreach (KeyValuePair<XElement, string> kvp in targetTextCache)
+                    {
+                        if (kvp.Value == target) return kvp.Key;
+                    }
+
+                    if (target.Length < 10) return null;
+                    foreach (KeyValuePair<XElement, string> kvp in targetTextCache)
+                    {
+                        string value = kvp.Value;
+                        if (value.Length < 10) continue;
+                        if (value.IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            target.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            return kvp.Key;
+                        }
+                    }
+                    return null;
+                }
+
+                foreach (XElement asmlPara in asmlDoc.Descendants("p").ToList())
+                {
+                    List<string> phrases = asmlPara
+                        .Descendants()
+                        .Where(e => e.Name.LocalName.Equals("i", StringComparison.OrdinalIgnoreCase) ||
+                                    e.Name.LocalName.Equals("italic", StringComparison.OrdinalIgnoreCase))
+                        .Select(e =>
+                        {
+                            string phrase = NormalizeText(e.Value);
+                            phrase = phrase.Replace("", "λ").Replace("", "×");
+                            return phrase;
+                        })
+                        .Where(v => !string.IsNullOrWhiteSpace(v))
+                        .Distinct(StringComparer.OrdinalIgnoreCase)
+                        .ToList();
+                    if (phrases.Count == 0) continue;
+
+                    XElement target = FindOutputParaByText(ExtractAsmlPlainText(asmlPara));
+                    if (target == null) continue;
+
+                    foreach (string phrase in phrases)
+                    {
+                        WrapItalicPhrase(target, phrase);
+                    }
+                }
+
+                foreach (XElement target in targets)
+                {
+                    List<XNode> nodes = target.Nodes().ToList();
+                    for (int i = 0; i < nodes.Count - 1; i++)
+                    {
+                        if (!(nodes[i] is XText textNode)) continue;
+                        if (!(nodes[i + 1] is XElement nextEl)) continue;
+                        if (!(nextEl.Name.LocalName == "inf" || nextEl.Name.LocalName == "sup")) continue;
+                        if (textNode.Ancestors().Any(a => a.Name.LocalName == "italic")) continue;
+
+                        string text = textNode.Value;
+                        if (string.IsNullOrWhiteSpace(text)) continue;
+                        int lastIndex = text.Length - 1;
+                        while (lastIndex >= 0 && char.IsWhiteSpace(text[lastIndex])) lastIndex--;
+                        if (lastIndex < 0) continue;
+                        char lastChar = text[lastIndex];
+                        if (lastChar < 'A' || lastChar > 'Z') continue;
+
+                        int start = lastIndex;
+                        while (start > 0 && char.IsLetter(text[start - 1])) start--;
+                        if (start != lastIndex) continue;
+
+                        string before = text.Substring(0, lastIndex);
+                        string after = text.Substring(lastIndex + 1);
+                        List<XNode> newNodes = new List<XNode>();
+                        if (!string.IsNullOrEmpty(before)) newNodes.Add(new XText(before));
+                        newNodes.Add(new XElement(this._ce + "italic", new XText(lastChar.ToString())));
+                        if (!string.IsNullOrEmpty(after)) newNodes.Add(new XText(after));
+                        textNode.ReplaceWith(newNodes);
+                        nodes = target.Nodes().ToList();
+                    }
+                }
+
+                bool hasLambda = targets.Any(t => t.Value.Contains("λ"));
+                if (hasLambda)
+                {
+                    foreach (XElement target in targets)
+                    {
+                        WrapItalicPhrase(target, "λ");
+                    }
+                }
+            }
+
+            RestoreBodyItalicsFromAsml();
+
+            void InjectGraphicalAbstractFromAsml()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+
+                XElement head = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "head") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "head");
+                if (head == null) return;
+
+                bool hasGraphical = head.Elements()
+                    .Where(e => e.Name.LocalName == "abstract")
+                    .Any(a =>
+                    {
+                        string cls = a.Attribute("class")?.Value ?? string.Empty;
+                        if (!string.IsNullOrWhiteSpace(cls) &&
+                            cls.IndexOf("graphical", StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            return true;
+                        }
+                        return a.Elements().Any(st =>
+                            st.Name.LocalName == "section-title" &&
+                            NormalizeText(st.Value).Equals("Graphical abstract", StringComparison.OrdinalIgnoreCase));
+                    });
+                if (hasGraphical) return;
+
+                XDocument asmlDoc = null;
+                try
+                {
+                    string[] candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                XElement heading = asmlDoc.Descendants("p")
+                    .FirstOrDefault(p => NormalizeText(p.Value).Equals("Graphical abstract", StringComparison.OrdinalIgnoreCase));
+                if (heading == null) return;
+
+                XElement graphicPara = heading.ElementsAfterSelf("p")
+                    .FirstOrDefault(p => p.Descendants().Any(e => string.Equals(e.Name.LocalName, "graphic", StringComparison.OrdinalIgnoreCase)));
+                if (graphicPara == null) return;
+
+                string pii = NormalizeText(this._doc.Descendants().FirstOrDefault(e => e.Name.LocalName == "pii")?.Value ?? string.Empty);
+                string piiForHref = Regex.Replace(pii, "[^0-9A-Za-z]", string.Empty);
+                string locator = "ga1";
+                string hrefValue = string.IsNullOrWhiteSpace(piiForHref) ? string.Empty : $"pii:{piiForHref}/{locator}";
+
+                HashSet<string> usedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XAttribute attr in this._doc.Descendants().Attributes("id"))
+                {
+                    if (!string.IsNullOrWhiteSpace(attr.Value)) usedIds.Add(attr.Value);
+                }
+
+                string NextId(string prefix)
+                {
+                    int counter = 5;
+                    string candidate;
+                    do
+                    {
+                        candidate = $"{prefix}{counter:0000}";
+                        counter += 5;
+                    }
+                    while (usedIds.Contains(candidate));
+                    usedIds.Add(candidate);
+                    return candidate;
+                }
+
+                XElement figure = new XElement(this._ce + "figure",
+                    new XAttribute("id", NextId("f")),
+                    new XElement(this._ce + "alt-text",
+                        new XAttribute("role", "short"),
+                        new XText("Unlabelled Image")),
+                    new XElement(this._ce + "link",
+                        new XAttribute("locator", locator),
+                        new XAttribute(this._xlink + "type", "simple"),
+                        string.IsNullOrWhiteSpace(hrefValue) ? null : new XAttribute(this._xlink + "href", hrefValue),
+                        new XAttribute(this._xlink + "role", "http://data.elsevier.com/vocabulary/ElsevierContentTypes/23.4"))
+                );
+
+                XElement abstractNode = new XElement(this._ce + "abstract",
+                    new XAttribute("class", "graphical"),
+                    new XElement(this._ce + "section-title", new XText("Graphical abstract")),
+                    new XElement(this._ce + "abstract-sec",
+                        new XElement(this._ce + "simple-para",
+                            new XElement(this._ce + "display", figure))));
+
+                XElement insertBefore = head.Elements(this._ce + "abstract")
+                    .FirstOrDefault(a =>
+                    {
+                        string cls = a.Attribute("class")?.Value ?? string.Empty;
+                        return !string.IsNullOrWhiteSpace(cls) &&
+                               cls.IndexOf("author-highlights", StringComparison.OrdinalIgnoreCase) >= 0;
+                    });
+                if (insertBefore != null)
+                {
+                    insertBefore.AddBeforeSelf(abstractNode);
+                }
+                else
+                {
+                    head.Add(abstractNode);
+                }
+            }
+
+            InjectGraphicalAbstractFromAsml();
+
+            void InjectMathFromAsml()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+
+                XDocument asmlDoc = null;
+                try
+                {
+                    string[] candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                XElement body = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                List<XElement> outputParas = body.Descendants()
+                    .Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para")
+                    .ToList();
+                if (outputParas.Count == 0) return;
+
+                Regex placeholderRegex = new Regex(@"^Math Text Missing\s*\((?<num>\d{1,4})\)\s*$", RegexOptions.IgnoreCase);
+                HashSet<string> placeholderLabels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement para in outputParas)
+                {
+                    string normalized = NormalizeText(para.Value);
+                    Match match = placeholderRegex.Match(normalized);
+                    if (match.Success)
+                    {
+                        placeholderLabels.Add(match.Groups["num"].Value);
+                    }
+                }
+
+                string ExtractNonMathText(XElement para)
+                {
+                    if (para == null) return string.Empty;
+                    StringBuilder buffer = new StringBuilder();
+                    void AppendNodeText(XNode node)
+                    {
+                        if (node is XText t)
+                        {
+                            buffer.Append(t.Value);
+                            return;
+                        }
+                        if (node is XElement el)
+                        {
+                            if (el.Name.NamespaceName == this._mml.NamespaceName &&
+                                string.Equals(el.Name.LocalName, "math", StringComparison.OrdinalIgnoreCase))
+                            {
+                                return;
+                            }
+                            foreach (XNode child in el.Nodes()) AppendNodeText(child);
+                        }
+                    }
+
+                    foreach (XNode node in para.Nodes()) AppendNodeText(node);
+                    return NormalizeText(buffer.ToString());
+                }
+
+                bool HasMath(XElement para)
+                {
+                    if (para == null) return false;
+                    return para.Descendants().Any(e =>
+                        string.Equals(e.Name.LocalName, "math", StringComparison.OrdinalIgnoreCase) &&
+                        (e.Name.NamespaceName == this._mml.NamespaceName || string.IsNullOrWhiteSpace(e.Name.NamespaceName)));
+                }
+
+                XElement FindOutputParaByText(string targetText)
+                {
+                    if (string.IsNullOrWhiteSpace(targetText)) return null;
+                    string target = NormalizeText(targetText);
+                    if (string.IsNullOrWhiteSpace(target)) return null;
+
+                    foreach (XElement para in outputParas)
+                    {
+                        if (NormalizeText(para.Value) == target) return para;
+                    }
+
+                    if (target.Length < 10) return null;
+                    foreach (XElement para in outputParas)
+                    {
+                        string value = NormalizeText(para.Value);
+                        if (value.Length < 10) continue;
+                        if (value.IndexOf(target, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            target.IndexOf(value, StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            return para;
+                        }
+                    }
+                    return null;
+                }
+
+                XElement CloneMathElement(XElement source)
+                {
+                    if (source == null) return null;
+                    XElement clone = new XElement(this._mml + source.Name.LocalName);
+                    foreach (XAttribute attr in source.Attributes())
+                    {
+                        if (attr.IsNamespaceDeclaration) continue;
+                        clone.SetAttributeValue(attr.Name.LocalName, attr.Value);
+                    }
+                    foreach (XNode child in source.Nodes())
+                    {
+                        if (child is XText t)
+                        {
+                            clone.Add(new XText(t.Value));
+                        }
+                        else if (child is XElement el)
+                        {
+                            clone.Add(CloneMathElement(el));
+                        }
+                    }
+                    if (string.Equals(source.Name.LocalName, "math", StringComparison.OrdinalIgnoreCase) &&
+                        clone.Attribute("display") == null)
+                    {
+                        clone.SetAttributeValue("display", "inline");
+                    }
+                    return clone;
+                }
+
+                void AppendAsmlNode(List<XNode> dest, XNode node)
+                {
+                    if (node == null) return;
+                    if (node is XText textNode)
+                    {
+                        dest.Add(new XText(textNode.Value));
+                        return;
+                    }
+                    if (node is XElement elementNode)
+                    {
+                        string local = elementNode.Name.LocalName;
+                        if (string.Equals(local, "label", StringComparison.OrdinalIgnoreCase)) return;
+                        if (string.Equals(local, "graphic", StringComparison.OrdinalIgnoreCase)) return;
+
+                        if (string.Equals(local, "math", StringComparison.OrdinalIgnoreCase) &&
+                            (elementNode.Name.NamespaceName == this._mml.NamespaceName || string.IsNullOrWhiteSpace(elementNode.Name.NamespaceName)))
+                        {
+                            XElement mathClone = CloneMathElement(elementNode);
+                            if (mathClone != null) dest.Add(mathClone);
+                            return;
+                        }
+
+                        if (string.Equals(local, "font", StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(local, "span", StringComparison.OrdinalIgnoreCase))
+                        {
+                            foreach (XNode child in elementNode.Nodes()) AppendAsmlNode(dest, child);
+                            return;
+                        }
+
+                        XName newName = local;
+                        switch (local.ToLowerInvariant())
+                        {
+                            case "b":
+                            case "bold":
+                            case "strong":
+                                newName = this._ce + "bold";
+                                break;
+                            case "i":
+                            case "italic":
+                            case "em":
+                                newName = this._ce + "italic";
+                                break;
+                            case "sup":
+                                newName = this._ce + "sup";
+                                break;
+                            case "sub":
+                                newName = this._ce + "inf";
+                                break;
+                            case "unknownchar":
+                                string unknown = elementNode.Value ?? string.Empty;
+                                unknown = unknown.Replace("", "λ").Replace("", "×");
+                                dest.Add(new XText(unknown));
+                                return;
+                        }
+
+                        XElement clone = new XElement(newName);
+                        List<XNode> childNodes = new List<XNode>();
+                        foreach (XNode child in elementNode.Nodes()) AppendAsmlNode(childNodes, child);
+                        if (childNodes.Count > 0)
+                        {
+                            clone.Add(childNodes);
+                            dest.Add(clone);
+                        }
+                        else if (!string.IsNullOrWhiteSpace(clone.Value))
+                        {
+                            dest.Add(clone);
+                        }
+                    }
+                }
+
+                XElement BuildParaFromAsml(XElement para)
+                {
+                    XElement result = new XElement(this._ce + "para");
+                    List<XNode> nodes = new List<XNode>();
+                    foreach (XNode node in para.Nodes()) AppendAsmlNode(nodes, node);
+                    if (nodes.Count == 0)
+                    {
+                        string text = NormalizeText(para.Value);
+                        if (!string.IsNullOrWhiteSpace(text)) result.Add(new XText(text));
+                    }
+                    else
+                    {
+                        result.Add(nodes);
+                    }
+                    return result;
+                }
+
+                HashSet<string> usedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XAttribute attr in this._doc.Descendants().Attributes("id"))
+                {
+                    if (!string.IsNullOrWhiteSpace(attr.Value)) usedIds.Add(attr.Value);
+                }
+
+                string NextId(string prefix)
+                {
+                    int counter = 5;
+                    string candidate;
+                    do
+                    {
+                        candidate = $"{prefix}{counter:0000}";
+                        counter += 5;
+                    }
+                    while (usedIds.Contains(candidate));
+                    usedIds.Add(candidate);
+                    return candidate;
+                }
+
+                Dictionary<XElement, XElement> insertAfterMap = new Dictionary<XElement, XElement>();
+                foreach (XElement para in asmlDoc.Descendants("p").Where(HasMath).ToList())
+                {
+                    string nonMathText = ExtractNonMathText(para);
+                    string trimmed = Regex.Replace(nonMathText ?? string.Empty, @"[\s\.,;:]+", "");
+                    bool isDisplay = string.IsNullOrWhiteSpace(nonMathText) ||
+                                     Regex.IsMatch(trimmed, @"^\(?\d{1,4}\)?$");
+
+                    string labelNum = string.Empty;
+                    Match labelMatch = Regex.Match(para.Value ?? string.Empty, @"\((?<num>\d{1,4})\)");
+                    if (labelMatch.Success) labelNum = labelMatch.Groups["num"].Value;
+
+                    XElement anchorAsml = para.ElementsBeforeSelf("p")
+                        .Reverse()
+                        .FirstOrDefault(p =>
+                        {
+                            if (HasMath(p)) return false;
+                            return !string.IsNullOrWhiteSpace(ExtractNonMathText(p));
+                        });
+                    XElement anchorOutput = FindOutputParaByText(ExtractNonMathText(anchorAsml));
+                    XElement insertAfter = anchorOutput;
+                    if (anchorOutput != null && insertAfterMap.TryGetValue(anchorOutput, out XElement lastInserted))
+                    {
+                        insertAfter = lastInserted;
+                    }
+
+                    if (isDisplay)
+                    {
+                        if (string.IsNullOrWhiteSpace(labelNum)) continue;
+                        if (placeholderLabels.Contains(labelNum)) continue;
+                        if (this._doc.Descendants().Any(e =>
+                            e.Name.LocalName == "formula" &&
+                            NormalizeText(e.Elements().FirstOrDefault(x => x.Name.LocalName == "label")?.Value ?? string.Empty)
+                                .Contains($"({labelNum})")))
+                        {
+                            continue;
+                        }
+
+                        XElement mathNode = para.Descendants()
+                            .FirstOrDefault(e => string.Equals(e.Name.LocalName, "math", StringComparison.OrdinalIgnoreCase) &&
+                                                 (e.Name.NamespaceName == this._mml.NamespaceName || string.IsNullOrWhiteSpace(e.Name.NamespaceName)));
+                        if (mathNode == null) continue;
+
+                        XElement formula = new XElement(this._ce + "formula",
+                            new XAttribute("id", NextId("fo")),
+                            new XElement(this._ce + "label", new XText($"({labelNum})")),
+                            CloneMathElement(mathNode));
+                        XElement display = new XElement(this._ce + "display", formula);
+
+                        if (anchorOutput != null)
+                        {
+                            anchorOutput.Add(display);
+                            insertAfterMap[anchorOutput] = anchorOutput;
+                            continue;
+                        }
+
+                        XElement fallbackPara = new XElement(this._ce + "para", display);
+                        XElement targetSection = body.Descendants().FirstOrDefault(e => e.Name.LocalName == "section") ?? body;
+                        if (insertAfter != null)
+                        {
+                            insertAfter.AddAfterSelf(fallbackPara);
+                        }
+                        else
+                        {
+                            targetSection.Add(fallbackPara);
+                        }
+                        continue;
+                    }
+
+                    XElement rebuiltPara = BuildParaFromAsml(para);
+                    if (rebuiltPara == null) continue;
+
+                    XElement matchedOutput = FindOutputParaByText(nonMathText);
+                    if (matchedOutput != null && !matchedOutput.Descendants(this._mml + "math").Any())
+                    {
+                        XAttribute existingId = matchedOutput.Attribute("id");
+                        if (existingId != null) rebuiltPara.SetAttributeValue("id", existingId.Value);
+                        matchedOutput.ReplaceWith(rebuiltPara);
+                        continue;
+                    }
+
+                    if (insertAfter != null)
+                    {
+                        insertAfter.AddAfterSelf(rebuiltPara);
+                        if (anchorOutput != null) insertAfterMap[anchorOutput] = rebuiltPara;
+                    }
+                    else
+                    {
+                        XElement targetSection = body.Descendants().FirstOrDefault(e => e.Name.LocalName == "section") ?? body;
+                        targetSection.Add(rebuiltPara);
+                    }
+                }
+            }
+
+            InjectMathFromAsml();
+
+            void ConvertMathErrorParasToFormulaDisplays()
+            {
+                if (this._doc?.Root == null) return;
+                Regex placeholderRegex = new Regex(@"^Math Text Missing\s*\((?<num>\d{1,4})\)\s*$", RegexOptions.IgnoreCase);
+
+                Dictionary<string, string> labelToFormula = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement formula in this._doc.Descendants().Where(e => e.Name.LocalName == "formula"))
+                {
+                    string id = formula.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(id)) continue;
+                    XElement label = formula.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                    if (label == null) continue;
+                    string labelText = NormalizeText(label.Value);
+                    labelText = Regex.Replace(labelText, @"[()]", string.Empty).Trim();
+                    if (!Regex.IsMatch(labelText, @"^\d{1,4}$")) continue;
+                    if (!labelToFormula.ContainsKey(labelText)) labelToFormula[labelText] = id;
+                }
+
+                HashSet<string> usedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XAttribute attr in this._doc.Descendants().Attributes("id"))
+                {
+                    if (!string.IsNullOrWhiteSpace(attr.Value)) usedIds.Add(attr.Value);
+                }
+
+                string NextId(string prefix)
+                {
+                    int counter = 5;
+                    string candidate;
+                    do
+                    {
+                        candidate = $"{prefix}{counter:0000}";
+                        counter += 5;
+                    }
+                    while (usedIds.Contains(candidate));
+                    usedIds.Add(candidate);
+                    return candidate;
+                }
+
+                foreach (XElement para in this._doc.Descendants().Where(e => e.Name.LocalName == "para").ToList())
+                {
+                    string normalized = NormalizeText(para.Value);
+                    if (string.IsNullOrWhiteSpace(normalized)) continue;
+                    Match match = placeholderRegex.Match(normalized);
+                    if (!match.Success) continue;
+
+                    string num = match.Groups["num"].Value;
+                    if (string.IsNullOrWhiteSpace(num)) continue;
+
+                    if (!labelToFormula.TryGetValue(num, out string formulaId))
+                    {
+                        formulaId = NextId("fo");
+                        labelToFormula[num] = formulaId;
+                    }
+
+                    XElement formula = new XElement(this._ce + "formula",
+                        new XAttribute("id", formulaId),
+                        new XElement(this._ce + "label", new XText($"({num})")),
+                        new XElement(this._mml + "math",
+                            new XAttribute("display", "inline"),
+                            new XElement(this._mml + "mtext", new XText("Math Text Missing"))));
+
+                    XElement display = new XElement(this._ce + "display", formula);
+                    para.RemoveNodes();
+                    para.Add(display);
+                }
+            }
+
+            void InjectEquationCrossRefsFromText()
+            {
+                if (this._doc?.Root == null) return;
+
+                Dictionary<string, string> labelToFormula = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement formula in this._doc.Descendants().Where(e => e.Name.LocalName == "formula"))
+                {
+                    string id = formula.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(id)) continue;
+                    XElement label = formula.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                    if (label == null) continue;
+                    string labelText = NormalizeText(label.Value);
+                    labelText = Regex.Replace(labelText, @"[()]", string.Empty).Trim();
+                    if (!Regex.IsMatch(labelText, @"^\d{1,4}$")) continue;
+                    if (!labelToFormula.ContainsKey(labelText)) labelToFormula[labelText] = id;
+                }
+                if (labelToFormula.Count == 0) return;
+
+                HashSet<string> usedIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XAttribute attr in this._doc.Descendants().Attributes("id"))
+                {
+                    if (!string.IsNullOrWhiteSpace(attr.Value)) usedIds.Add(attr.Value);
+                }
+
+                string NextId(string prefix)
+                {
+                    int counter = 5;
+                    string candidate;
+                    do
+                    {
+                        candidate = $"{prefix}{counter:0000}";
+                        counter += 5;
+                    }
+                    while (usedIds.Contains(candidate));
+                    usedIds.Add(candidate);
+                    return candidate;
+                }
+
+                Regex numRegex = new Regex(@"\((?<num>\d{1,4})\)");
+                Regex eqContextRegex = new Regex(@"\b(eq(?:uations?|ns?)?|equation(?:s)?)\b", RegexOptions.IgnoreCase);
+
+                foreach (XElement para in this._doc.Descendants().Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para"))
+                {
+                    string paraText = NormalizeText(para.Value);
+                    bool paraHasEq = !string.IsNullOrWhiteSpace(paraText) && eqContextRegex.IsMatch(paraText);
+                    foreach (XText textNode in para.Nodes().OfType<XText>().ToList())
+                    {
+                        string text = textNode.Value ?? string.Empty;
+                        MatchCollection matches = numRegex.Matches(text);
+                        if (matches.Count == 0) continue;
+
+                        List<XNode> newNodes = new List<XNode>();
+                        int last = 0;
+                        bool replacedAny = false;
+                        foreach (Match match in matches)
+                        {
+                            if (!match.Success) continue;
+                            string before = text.Substring(last, match.Index - last);
+                            string context = before.Length > 40 ? before.Substring(before.Length - 40) : before;
+                            string num = match.Groups["num"].Value;
+                            bool isEq = eqContextRegex.IsMatch(context) || paraHasEq;
+                            if (!isEq || !labelToFormula.TryGetValue(num, out string formulaId))
+                            {
+                                continue;
+                            }
+
+                            if (match.Index > last)
+                            {
+                                newNodes.Add(new XText(before));
+                            }
+                            XElement cref = new XElement(this._ce + "cross-ref",
+                                new XAttribute("refid", formulaId),
+                                new XText(match.Value));
+                            cref.SetAttributeValue("id", NextId("cf"));
+                            newNodes.Add(cref);
+                            last = match.Index + match.Length;
+                            replacedAny = true;
+                        }
+                        if (!replacedAny) continue;
+                        if (last < text.Length)
+                        {
+                            newNodes.Add(new XText(text.Substring(last)));
+                        }
+                        textNode.ReplaceWith(newNodes);
+                    }
+                }
+            }
+
+            void ReplaceChemicalDoubleBondGlyphs()
+            {
+                if (this._doc?.Root == null) return;
+                Regex bondRegex = new Regex(@"(?<left>[A-Z][a-z]?)=(?<right>[A-Z][a-z]?)");
+                foreach (XText textNode in this._doc.DescendantNodes().OfType<XText>().ToList())
+                {
+                    if (textNode.Ancestors().Any(a => a.Name.LocalName == "math" || a.Name.LocalName == "formula")) continue;
+                    string text = textNode.Value;
+                    if (string.IsNullOrWhiteSpace(text) || text.IndexOf('=') < 0) continue;
+                    MatchCollection matches = bondRegex.Matches(text);
+                    if (matches.Count == 0) continue;
+
+                    List<XNode> newNodes = new List<XNode>();
+                    int last = 0;
+                    foreach (Match match in matches)
+                    {
+                        if (!match.Success) continue;
+                        if (match.Index > last)
+                        {
+                            newNodes.Add(new XText(text.Substring(last, match.Index - last)));
+                        }
+                        newNodes.Add(new XText(match.Groups["left"].Value));
+                        newNodes.Add(new XElement(this._ce + "glyph", new XAttribute("name", "dbnd")));
+                        newNodes.Add(new XText(match.Groups["right"].Value));
+                        last = match.Index + match.Length;
+                    }
+                    if (last < text.Length)
+                    {
+                        newNodes.Add(new XText(text.Substring(last)));
+                    }
+                    textNode.ReplaceWith(newNodes);
+                }
+            }
+
+            ConvertMathErrorParasToFormulaDisplays();
+            InjectEquationCrossRefsFromText();
+            ReplaceChemicalDoubleBondGlyphs();
+
             this.ReplaceCharacterWithNode(this._doc.Root, replace, new List<XName> { this._mml + "math", this._ce + "source-text" });
 
             this.FlattenTableEntryParagraphs();
 
+            foreach (XElement tab in this._doc.Descendants()
+                         .Where(e => e.Name.LocalName == "tab")
+                         .ToList())
+            {
+                tab.ReplaceWith(new XElement(this._ce + "hsp", new XAttribute("sp", "0.25")));
+            }
+
+            foreach (XElement sup in this._doc.Descendants()
+                         .Where(e => e.Name.LocalName == "sup" && !e.Elements().Any())
+                         .ToList())
+            {
+                string value = sup.Value;
+                string trimmed = value.Trim();
+                if (Regex.IsMatch(trimmed, @"^-\d+$"))
+                {
+                    sup.Value = trimmed.Replace("-", "\u2212");
+                }
+            }
+
             this.ProcessTrackChangesComments();
+
+            void InjectMissingEquationContextFromAsml()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+
+                XDocument asmlDoc = null;
+                string[] candidates = Array.Empty<string>();
+                try
+                {
+                    candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                Regex eqRegex = new Regex(@"(?<lead>.*?)(?<eq>Eq\.?\s*)\((?<num>\d{1,4})\)(?<trail>.*)", RegexOptions.IgnoreCase);
+                Regex anchorRegex = new Regex(@"placing\s+in\s+the\s+Eq", RegexOptions.IgnoreCase);
+
+                string bodyText = NormalizeText(string.Concat(this._doc.Descendants()
+                    .Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para")
+                    .Select(e => e.Value + " ")));
+
+                Dictionary<string, string> labelToFormula = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement formula in this._doc.Descendants().Where(e => e.Name.LocalName == "formula"))
+                {
+                    string id = formula.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(id)) continue;
+                    XElement label = formula.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                    if (label == null) continue;
+                    string labelText = NormalizeText(label.Value);
+                    labelText = Regex.Replace(labelText, @"[()]", string.Empty).Trim();
+                    if (!Regex.IsMatch(labelText, @"^\d{1,4}$")) continue;
+                    if (!labelToFormula.ContainsKey(labelText)) labelToFormula[labelText] = id;
+                }
+                if (labelToFormula.Count == 0) return;
+
+                string NextId(string prefix)
+                {
+                    if (string.IsNullOrWhiteSpace(prefix)) return string.Empty;
+                    int max = 0;
+                    foreach (XAttribute attr in this._doc.Descendants().Attributes("id"))
+                    {
+                        string value = attr.Value ?? string.Empty;
+                        if (!value.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) continue;
+                        string digits = value.Substring(prefix.Length);
+                        if (int.TryParse(digits, out int num) && num > max)
+                        {
+                            max = num;
+                        }
+                    }
+                    int next = max > 0 ? max + 5 : 5;
+                    return prefix + next.ToString("0000", CultureInfo.InvariantCulture);
+                }
+
+                bool inserted = false;
+                foreach (XElement p in asmlDoc.Descendants().Where(e => e.Name.LocalName == "p"))
+                {
+                    string raw = NormalizeText(p.Value);
+                    if (string.IsNullOrWhiteSpace(raw)) continue;
+                    if (!anchorRegex.IsMatch(raw)) continue;
+                    Match match = eqRegex.Match(raw);
+                    if (!match.Success) continue;
+                    string num = match.Groups["num"].Value;
+                    if (!labelToFormula.TryGetValue(num, out string formulaId)) continue;
+                    string normalizedRaw = NormalizeText(raw);
+                    if (!string.IsNullOrWhiteSpace(normalizedRaw) &&
+                        bodyText.IndexOf(normalizedRaw, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        continue;
+                    }
+                    bool hasExistingEqRef = this._doc.Descendants()
+                        .Where(e => e.Name.LocalName == "cross-ref" || e.Name.LocalName == "cross-refs")
+                        .Any(e => string.Equals(e.Attribute("refid")?.Value, formulaId, StringComparison.OrdinalIgnoreCase));
+                    if (hasExistingEqRef) continue;
+
+                    XElement formula = this._doc.Descendants().FirstOrDefault(e => e.Name.LocalName == "formula" &&
+                        string.Equals(e.Attribute("id")?.Value, formulaId, StringComparison.OrdinalIgnoreCase));
+                    XElement anchorPara = formula?.Ancestors().FirstOrDefault(e => e.Name.LocalName == "para");
+                    if (anchorPara == null) continue;
+
+                    string lead = match.Groups["lead"].Value ?? string.Empty;
+                    string eqLead = match.Groups["eq"].Value ?? "Eq. ";
+                    string trail = match.Groups["trail"].Value ?? string.Empty;
+
+                    XElement newPara = new XElement(this._ce + "para");
+                    string paraId = NextId("p");
+                    if (!string.IsNullOrWhiteSpace(paraId))
+                    {
+                        newPara.SetAttributeValue("id", paraId);
+                    }
+                    if (!string.IsNullOrWhiteSpace(lead))
+                    {
+                        newPara.Add(new XText(lead));
+                    }
+                    newPara.Add(new XText(eqLead));
+                    XElement eqRef = new XElement(this._ce + "cross-ref",
+                        new XAttribute("refid", formulaId),
+                        new XText($"({num})"));
+                    string cfId = NextId("cf");
+                    if (!string.IsNullOrWhiteSpace(cfId))
+                    {
+                        eqRef.SetAttributeValue("id", cfId);
+                    }
+                    newPara.Add(eqRef);
+                    if (!string.IsNullOrWhiteSpace(trail))
+                    {
+                        newPara.Add(new XText(trail));
+                    }
+
+                    anchorPara.AddAfterSelf(newPara);
+                    inserted = true;
+                    break;
+                }
+
+                if (!inserted)
+                {
+                    try
+                    {
+                        string asmlText = File.ReadAllText(candidates[0]);
+                        string asmlPlain = Regex.Replace(asmlText, "<[^>]+>", " ");
+                        asmlPlain = NormalizeText(asmlPlain);
+                        Match anchorMatch = Regex.Match(asmlPlain,
+                            @"(?i)(?<sentence>[^.]*?placing\s+in\s+the\s+Eq\.?\s*\(\d{1,4}\)[^.]*\.)");
+                        if (anchorMatch.Success)
+                        {
+                            string sentence = NormalizeText(anchorMatch.Groups["sentence"].Value);
+                            Match match = eqRegex.Match(sentence);
+                            if (match.Success)
+                            {
+                                string num = match.Groups["num"].Value;
+                                if (labelToFormula.TryGetValue(num, out string formulaId))
+                                {
+                                    bool hasExistingEqRef = this._doc.Descendants()
+                                        .Where(e => e.Name.LocalName == "cross-ref" || e.Name.LocalName == "cross-refs")
+                                        .Any(e => string.Equals(e.Attribute("refid")?.Value, formulaId, StringComparison.OrdinalIgnoreCase));
+                                    if (!hasExistingEqRef)
+                                    {
+                                        XElement formula = this._doc.Descendants().FirstOrDefault(e => e.Name.LocalName == "formula" &&
+                                            string.Equals(e.Attribute("id")?.Value, formulaId, StringComparison.OrdinalIgnoreCase));
+                                        XElement anchorPara = formula?.Ancestors().FirstOrDefault(e => e.Name.LocalName == "para");
+                                        if (anchorPara != null)
+                                        {
+                                            string lead = match.Groups["lead"].Value ?? string.Empty;
+                                            string eqLead = match.Groups["eq"].Value ?? "Eq. ";
+                                            string trail = match.Groups["trail"].Value ?? string.Empty;
+
+                                            XElement newPara = new XElement(this._ce + "para");
+                                            string paraId = NextId("p");
+                                            if (!string.IsNullOrWhiteSpace(paraId))
+                                            {
+                                                newPara.SetAttributeValue("id", paraId);
+                                            }
+                                            if (!string.IsNullOrWhiteSpace(lead))
+                                            {
+                                                newPara.Add(new XText(lead));
+                                            }
+                                            newPara.Add(new XText(eqLead));
+                                            XElement eqRef = new XElement(this._ce + "cross-ref",
+                                                new XAttribute("refid", formulaId),
+                                                new XText($"({num})"));
+                                            string cfId = NextId("cf");
+                                            if (!string.IsNullOrWhiteSpace(cfId))
+                                            {
+                                                eqRef.SetAttributeValue("id", cfId);
+                                            }
+                                            newPara.Add(eqRef);
+                                            if (!string.IsNullOrWhiteSpace(trail))
+                                            {
+                                                newPara.Add(new XText(trail));
+                                            }
+
+                                            anchorPara.AddAfterSelf(newPara);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    catch
+                    {
+                        // ignore fallback failures
+                    }
+                }
+            }
+
+            void InjectCreditSectionFromAsml()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+
+                XDocument asmlDoc = null;
+                string[] candidates = Array.Empty<string>();
+                try
+                {
+                    candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                XElement body = this._doc.Root.Element("body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                XElement sections = body?.Elements().FirstOrDefault(e => e.Name.LocalName == "sections") ??
+                                    body?.Descendants().FirstOrDefault(e => e.Name.LocalName == "sections");
+                if (sections == null) return;
+
+                bool HasCreditSection(XElement container)
+                {
+                    return container.Elements()
+                        .Where(e => e.Name.LocalName == "section")
+                        .Select(s => s.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title"))
+                        .Any(st =>
+                        {
+                            string titleText = NormalizeText(st?.Value ?? string.Empty);
+                            return titleText.Equals("CRediT authorship contribution statement", StringComparison.OrdinalIgnoreCase) ||
+                                   titleText.Equals("Author contributions", StringComparison.OrdinalIgnoreCase);
+                        });
+                }
+
+                if (HasCreditSection(sections)) return;
+
+                List<XElement> paragraphs = asmlDoc.Descendants("p").ToList();
+                int markerIndex = -1;
+                for (int i = 0; i < paragraphs.Count; i++)
+                {
+                    string text = NormalizeText(paragraphs[i].Value);
+                    if (text.IndexOf("CRediT authorship contribution statement", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        text.IndexOf("Author contributions", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        markerIndex = i;
+                        break;
+                    }
+                }
+                if (markerIndex < 0 || markerIndex + 1 >= paragraphs.Count) return;
+
+                XElement rolesPara = paragraphs[markerIndex + 1];
+                if (string.IsNullOrWhiteSpace(NormalizeText(rolesPara.Value))) return;
+
+                List<XNode> ConvertCreditNodes(IEnumerable<XNode> nodes)
+                {
+                    List<XNode> converted = new List<XNode>();
+                    foreach (XNode node in nodes)
+                    {
+                        if (node is XText textNode)
+                        {
+                            converted.Add(new XText(textNode.Value));
+                            continue;
+                        }
+                        if (node is XElement elementNode)
+                        {
+                            string name = elementNode.Name.LocalName.ToLowerInvariant();
+                            if (name == "b" || name == "strong")
+                            {
+                                XElement bold = new XElement(this._ce + "bold");
+                                bold.Add(ConvertCreditNodes(elementNode.Nodes()));
+                                converted.Add(bold);
+                            }
+                            else if (name == "i" || name == "em")
+                            {
+                                XElement ital = new XElement(this._ce + "italic");
+                                ital.Add(ConvertCreditNodes(elementNode.Nodes()));
+                                converted.Add(ital);
+                            }
+                            else if (name == "br")
+                            {
+                                converted.Add(new XElement(this._ce + "br"));
+                            }
+                            else
+                            {
+                                converted.AddRange(ConvertCreditNodes(elementNode.Nodes()));
+                            }
+                        }
+                    }
+                    return converted;
+                }
+
+                List<XNode> creditNodes = ConvertCreditNodes(rolesPara.Nodes());
+                for (int i = 0; i < creditNodes.Count - 1; i++)
+                {
+                    XElement bold = creditNodes[i] as XElement;
+                    if (bold == null || bold.Name.LocalName != "bold") continue;
+                    XText nextText = creditNodes[i + 1] as XText;
+                    if (nextText == null) continue;
+                    if (nextText.Value.StartsWith(":", StringComparison.Ordinal))
+                    {
+                        bold.Add(new XText(":"));
+                        string remainder = nextText.Value.Substring(1);
+                        if (string.IsNullOrEmpty(remainder))
+                        {
+                            creditNodes.RemoveAt(i + 1);
+                            i--;
+                        }
+                        else
+                        {
+                            nextText.Value = remainder;
+                        }
+                    }
+                }
+
+                XElement creditPara = new XElement(this._ce + "para");
+                creditPara.Add(creditNodes);
+                XElement creditSection = new XElement(this._ce + "section",
+                    new XElement(this._ce + "section-title", new XText("CRediT authorship contribution statement")),
+                    creditPara);
+
+                sections.Add(creditSection);
+            }
+
+            void InjectAsmlLeadParasForFormulaTables()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+
+                XDocument asmlDoc = null;
+                string[] candidates = Array.Empty<string>();
+                try
+                {
+                    candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                Dictionary<string, string> labelToFormula = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement formula in this._doc.Descendants().Where(e => e.Name.LocalName == "formula"))
+                {
+                    string id = formula.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(id)) continue;
+                    XElement label = formula.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                    if (label == null) continue;
+                    string labelText = NormalizeText(label.Value);
+                    labelText = Regex.Replace(labelText, @"[()]", string.Empty).Trim();
+                    if (!Regex.IsMatch(labelText, @"^\d{1,4}$")) continue;
+                    if (!labelToFormula.ContainsKey(labelText))
+                    {
+                        labelToFormula[labelText] = id;
+                    }
+                }
+                if (labelToFormula.Count == 0) return;
+
+                Dictionary<string, string> bibLabelMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement bib in this._doc.Descendants().Where(e => e.Name.LocalName == "bib-reference"))
+                {
+                    string id = bib.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(id)) continue;
+                    string labelText = NormalizeText(bib.Elements().FirstOrDefault(e => e.Name.LocalName == "label")?.Value ?? string.Empty);
+                    string labelKey = Regex.Replace(labelText, @"[^0-9]", string.Empty);
+                    if (!string.IsNullOrWhiteSpace(labelKey) && !bibLabelMap.ContainsKey(labelKey))
+                    {
+                        bibLabelMap[labelKey] = id;
+                    }
+                }
+
+                string bodyText = NormalizeText(string.Concat(this._doc.Descendants()
+                    .Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para")
+                    .Select(e => e.Value + " ")));
+
+                Regex tableLabelRegex = new Regex(@"\((?<num>\d{1,4})\)");
+                Regex citationRegex = new Regex(@"\[(?<num>\d{1,4})\]");
+                Regex eqRegex = new Regex(@"(?<prefix>\bEq\.?\s*)\((?<num>\d{1,4})\)");
+
+                List<XNode> ConvertTextSegment(string text)
+                {
+                    List<XNode> nodes = new List<XNode>();
+                    if (string.IsNullOrEmpty(text)) return nodes;
+                    int index = 0;
+                    while (index < text.Length)
+                    {
+                        Match citeMatch = citationRegex.Match(text, index);
+                        Match eqMatch = eqRegex.Match(text, index);
+                        Match nextMatch = null;
+                        bool isCitation = false;
+
+                        if (citeMatch.Success && (!eqMatch.Success || citeMatch.Index <= eqMatch.Index))
+                        {
+                            nextMatch = citeMatch;
+                            isCitation = true;
+                        }
+                        else if (eqMatch.Success)
+                        {
+                            nextMatch = eqMatch;
+                        }
+
+                        if (nextMatch == null || !nextMatch.Success)
+                        {
+                            nodes.Add(new XText(text.Substring(index)));
+                            break;
+                        }
+
+                        if (nextMatch.Index > index)
+                        {
+                            nodes.Add(new XText(text.Substring(index, nextMatch.Index - index)));
+                        }
+
+                        if (isCitation)
+                        {
+                            string num = nextMatch.Groups["num"].Value;
+                            if (bibLabelMap.TryGetValue(num, out string bibId) && !string.IsNullOrWhiteSpace(bibId))
+                            {
+                                nodes.Add(new XText("["));
+                                nodes.Add(new XElement(this._ce + "cross-ref",
+                                    new XAttribute("refid", bibId),
+                                    new XText(num)));
+                                nodes.Add(new XText("]"));
+                            }
+                            else
+                            {
+                                nodes.Add(new XText(nextMatch.Value));
+                            }
+                        }
+                        else
+                        {
+                            string prefix = nextMatch.Groups["prefix"].Value;
+                            string num = nextMatch.Groups["num"].Value;
+                            if (!string.IsNullOrEmpty(prefix))
+                            {
+                                nodes.Add(new XText(prefix));
+                            }
+                            if (labelToFormula.TryGetValue(num, out string formulaId) && !string.IsNullOrWhiteSpace(formulaId))
+                            {
+                                nodes.Add(new XElement(this._ce + "cross-ref",
+                                    new XAttribute("refid", formulaId),
+                                    new XText($"({num})")));
+                            }
+                            else
+                            {
+                                nodes.Add(new XText($"({num})"));
+                            }
+                        }
+
+                        index = nextMatch.Index + nextMatch.Length;
+                    }
+                    return nodes;
+                }
+
+                List<XNode> ConvertAsmlNodes(IEnumerable<XNode> nodes)
+                {
+                    List<XNode> result = new List<XNode>();
+                    if (nodes == null) return result;
+                    foreach (XNode node in nodes)
+                    {
+                        if (node is XText textNode)
+                        {
+                            result.AddRange(ConvertTextSegment(textNode.Value));
+                            continue;
+                        }
+                        if (node is XElement element)
+                        {
+                            string local = element.Name.LocalName;
+                            if (string.Equals(local, "math", StringComparison.OrdinalIgnoreCase))
+                            {
+                                result.Add(new XElement(element));
+                                continue;
+                            }
+                            if (string.Equals(local, "i", StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(local, "em", StringComparison.OrdinalIgnoreCase))
+                            {
+                                XElement ital = new XElement(this._ce + "italic");
+                                ital.Add(ConvertAsmlNodes(element.Nodes()));
+                                result.Add(ital);
+                                continue;
+                            }
+                            if (string.Equals(local, "b", StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(local, "strong", StringComparison.OrdinalIgnoreCase))
+                            {
+                                XElement bold = new XElement(this._ce + "bold");
+                                bold.Add(ConvertAsmlNodes(element.Nodes()));
+                                result.Add(bold);
+                                continue;
+                            }
+                            result.AddRange(ConvertTextSegment(element.Value));
+                        }
+                    }
+                    return result;
+                }
+
+                foreach (XElement table in asmlDoc.Descendants().Where(e => e.Name.LocalName == "table"))
+                {
+                    XElement leadPara = null;
+                    XNode prev = table.PreviousNode;
+                    while (prev != null)
+                    {
+                        if (prev is XElement prevEl)
+                        {
+                            if (string.Equals(prevEl.Name.LocalName, "p", StringComparison.OrdinalIgnoreCase))
+                            {
+                                leadPara = prevEl;
+                                break;
+                            }
+                            if (string.Equals(prevEl.Name.LocalName, "table", StringComparison.OrdinalIgnoreCase))
+                            {
+                                break;
+                            }
+                        }
+                        prev = prev.PreviousNode;
+                    }
+                    if (leadPara == null) continue;
+
+                    string leadText = NormalizeText(leadPara.Value);
+                    if (string.IsNullOrWhiteSpace(leadText)) continue;
+                    if (Regex.IsMatch(leadText, @"^(Table|Tab\.?|Tbl\.?|Fig\.?|Figure)\s*\d+", RegexOptions.IgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    string num = string.Empty;
+                    foreach (Match match in tableLabelRegex.Matches(NormalizeText(table.Value)))
+                    {
+                        string candidate = match.Groups["num"].Value;
+                        if (string.IsNullOrWhiteSpace(candidate)) continue;
+                        if (labelToFormula.ContainsKey(candidate))
+                        {
+                            num = candidate;
+                        }
+                    }
+                    if (string.IsNullOrWhiteSpace(num)) continue;
+                    string formulaId = labelToFormula[num];
+
+                    if (!string.IsNullOrWhiteSpace(leadText) &&
+                        bodyText.IndexOf(leadText, StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        continue;
+                    }
+
+                    XElement formula = this._doc.Descendants()
+                        .FirstOrDefault(e => e.Name.LocalName == "formula" &&
+                                             string.Equals(e.Attribute("id")?.Value, formulaId, StringComparison.OrdinalIgnoreCase));
+                    XElement targetPara = formula?.Ancestors().FirstOrDefault(e => e.Name.LocalName == "para");
+                    if (targetPara == null) continue;
+
+                    bool hasText = targetPara.Nodes()
+                        .OfType<XText>()
+                        .Any(t => !string.IsNullOrWhiteSpace(t.Value));
+                    bool hasUnexpected = targetPara.Elements()
+                        .Any(e => e.Name.LocalName != "display" && e.Name.LocalName != "float-anchor" && e.Name.LocalName != "anchor");
+                    if (hasText || hasUnexpected) continue;
+
+                    List<XNode> converted = ConvertAsmlNodes(leadPara.Nodes());
+                    if (converted.Count == 0) continue;
+
+                    XElement insertBefore = targetPara.Elements().FirstOrDefault(e => e.Name.LocalName == "display");
+                    if (insertBefore == null)
+                    {
+                        targetPara.Add(converted);
+                    }
+                    else
+                    {
+                        insertBefore.AddBeforeSelf(converted);
+                    }
+                }
+            }
+
+            void ResequenceCrossRefIdsFinal()
+            {
+                if (this._doc?.Root == null) return;
+                int counter = 5;
+                foreach (XElement element in this._doc.Descendants()
+                    .Where(e => e.Name.LocalName == "cross-ref" || e.Name.LocalName == "cross-refs"))
+                {
+                    element.SetAttributeValue("id", "cf" + counter.ToString("0000", CultureInfo.InvariantCulture));
+                    counter += 5;
+                }
+            }
+
+            ResequenceCrossRefIdsFinal();
+
+            void UnwrapEtAlItalics()
+            {
+                if (this._doc?.Root == null) return;
+                foreach (XElement italic in this._doc.Descendants()
+                    .Where(e => e.Name.LocalName == "italic")
+                    .ToList())
+                {
+                    if (italic.Ancestors().Any(a => a.Name.LocalName == "bibliography" || a.Name.LocalName == "bibliography-sec"))
+                    {
+                        continue;
+                    }
+                    string value = NormalizeText(italic.Value);
+                    if (string.Equals(value, "et al", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(value, "et al.", StringComparison.OrdinalIgnoreCase))
+                    {
+                        italic.ReplaceWith(new XText(italic.Value));
+                    }
+                }
+            }
+
+            UnwrapEtAlItalics();
+
+            void MergeTextWithDisplayParasFinal()
+            {
+                if (this._doc?.Root == null) return;
+
+                HashSet<string> blockChildren = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    "list",
+                    "def-list",
+                    "display",
+                    "table",
+                    "figure",
+                    "section",
+                    "section-title",
+                    "caption"
+                };
+
+                List<XElement> paras = this._doc.Descendants()
+                    .Where(e => e.Name.LocalName == "para")
+                    .ToList();
+
+                foreach (XElement para in paras)
+                {
+                    if (para.Parent == null) continue;
+
+                    bool hasText = para.Nodes()
+                        .OfType<XText>()
+                        .Any(t => !string.IsNullOrWhiteSpace(t.Value));
+                    if (!hasText) continue;
+
+                    if (para.Elements().Any(e => blockChildren.Contains(e.Name.LocalName)))
+                    {
+                        continue;
+                    }
+
+                    XElement nextPara = para.ElementsAfterSelf()
+                        .FirstOrDefault(e => e.Name.LocalName == "para");
+                    if (nextPara == null) continue;
+
+                    if (!nextPara.Elements().Any(e => e.Name.LocalName == "display")) continue;
+
+                    bool nextHasText = nextPara.Nodes()
+                        .OfType<XText>()
+                        .Any(t => !string.IsNullOrWhiteSpace(t.Value));
+                    if (nextHasText) continue;
+
+                    bool nextHasUnexpected = nextPara.Elements().Any(e =>
+                    {
+                        string local = e.Name.LocalName;
+                        return local != "display" && local != "float-anchor" && local != "anchor";
+                    });
+                    if (nextHasUnexpected) continue;
+
+                    foreach (XNode node in nextPara.Nodes().ToList())
+                    {
+                        node.Remove();
+                        para.Add(node);
+                    }
+                    nextPara.Remove();
+                }
+            }
+
+            void RewriteLeadingFloatTextFinal()
+            {
+                if (this._doc?.Root == null) return;
+                bool TryParseFigureLabelValueLocal(string labelText, out int figureNumber)
+                {
+                    figureNumber = 0;
+                    if (string.IsNullOrWhiteSpace(labelText)) return false;
+                    string cleaned = NormalizeText(labelText);
+                    Match match = Regex.Match(cleaned, @"^(?:Fig(?:ure)?)\.?\s*(?<num>\d{1,3})", RegexOptions.IgnoreCase);
+                    return match.Success && int.TryParse(match.Groups["num"].Value, out figureNumber);
+                }
+
+                bool TryParseTableLabelValueLocal(string labelText, out int tableNumber)
+                {
+                    tableNumber = 0;
+                    if (string.IsNullOrWhiteSpace(labelText)) return false;
+                    string cleaned = NormalizeText(labelText);
+                    Match match = Regex.Match(cleaned, @"^(?:Table|Tbl(?:s)?|Tab\.?)\.?\s*(?<num>\d{1,3})", RegexOptions.IgnoreCase);
+                    return match.Success && int.TryParse(match.Groups["num"].Value, out tableNumber);
+                }
+
+                Dictionary<int, string> figMap = new Dictionary<int, string>();
+                Dictionary<int, string> tableMap = new Dictionary<int, string>();
+
+                foreach (XElement fig in this._doc.Descendants().Where(e => e.Name.LocalName == "figure"))
+                {
+                    string figId = fig.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(figId)) continue;
+                    string labelText = NormalizeText(fig.Elements().FirstOrDefault(e => e.Name.LocalName == "label")?.Value ?? string.Empty);
+                    if (TryParseFigureLabelValueLocal(labelText, out int figNumber) && !figMap.ContainsKey(figNumber))
+                    {
+                        figMap[figNumber] = figId;
+                    }
+                }
+
+                foreach (XElement tbl in this._doc.Descendants().Where(e => e.Name.LocalName == "table"))
+                {
+                    string tableId = tbl.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(tableId)) continue;
+                    string labelText = NormalizeText(tbl.Elements().FirstOrDefault(e => e.Name.LocalName == "label")?.Value ?? string.Empty);
+                    if (TryParseTableLabelValueLocal(labelText, out int tableNumber) && !tableMap.ContainsKey(tableNumber))
+                    {
+                        tableMap[tableNumber] = tableId;
+                    }
+                }
+
+                if (figMap.Count == 0 && tableMap.Count == 0) return;
+
+                HashSet<string> existingAnchors = new HashSet<string>(
+                    this._doc.Descendants()
+                        .Where(e => e.Name.LocalName == "float-anchor")
+                        .Select(e => e.Attribute("refid")?.Value)
+                        .Where(v => !string.IsNullOrWhiteSpace(v)),
+                    StringComparer.OrdinalIgnoreCase);
+
+                Regex leadingFloatRegex = new Regex(
+                    @"^\s*(?<label>Fig(?:s)?\.?|Figure(?:s)?|Tbl(?:s)?\.?|Table(?:s)?|Tab\.?)\s*(?<num>\d{1,4})\b",
+                    RegexOptions.IgnoreCase);
+
+                foreach (XElement para in this._doc.Descendants().Where(e => e.Name.LocalName == "para").ToList())
+                {
+                    XNode firstMeaningful = para.Nodes()
+                        .FirstOrDefault(n =>
+                            n is XElement ||
+                            n is XText t && !string.IsNullOrWhiteSpace(t.Value));
+                    if (firstMeaningful is XElement firstElement &&
+                        (firstElement.Name == this._ce + "cross-ref" || firstElement.Name == this._ce + "cross-refs"))
+                    {
+                        continue;
+                    }
+
+                    List<XText> leadingTextNodes = new List<XText>();
+                    StringBuilder leadingBuffer = new StringBuilder();
+                    XNode insertBefore = null;
+                    foreach (XNode node in para.Nodes())
+                    {
+                        if (node is XComment || node is XProcessingInstruction)
+                        {
+                            continue;
+                        }
+                        if (node is XText textNode)
+                        {
+                            leadingTextNodes.Add(textNode);
+                            leadingBuffer.Append(textNode.Value);
+                            continue;
+                        }
+                        insertBefore = node;
+                        break;
+                    }
+                    if (leadingTextNodes.Count == 0) continue;
+
+                    string textValue = leadingBuffer.ToString();
+                    Match match = leadingFloatRegex.Match(textValue ?? string.Empty);
+                    if (!match.Success) continue;
+
+                    string label = match.Groups["label"].Value;
+                    if (!int.TryParse(match.Groups["num"].Value, out int number)) continue;
+
+                    string targetId = null;
+                    bool isFigure = Regex.IsMatch(label, "^Fig", RegexOptions.IgnoreCase);
+                    if (isFigure)
+                    {
+                        if (!figMap.TryGetValue(number, out targetId)) continue;
+                        label = "Fig.";
+                    }
+                    else
+                    {
+                        if (!tableMap.TryGetValue(number, out targetId)) continue;
+                        label = "Table";
+                    }
+
+                    string displayText = $"{label} {number}";
+                    XElement crossRef = new XElement(this._ce + "cross-ref",
+                        new XAttribute("refid", targetId),
+                        new XText(displayText));
+                    XElement floatAnchor = null;
+                    if (existingAnchors.Add(targetId))
+                    {
+                        floatAnchor = new XElement(this._ce + "float-anchor", new XAttribute("refid", targetId));
+                    }
+
+                    string remainder = textValue.Substring(match.Length);
+                    foreach (XText node in leadingTextNodes)
+                    {
+                        node.Remove();
+                    }
+
+                    if (insertBefore == null)
+                    {
+                        para.Add(crossRef);
+                        if (floatAnchor != null)
+                        {
+                            para.Add(floatAnchor);
+                        }
+                        if (!string.IsNullOrEmpty(remainder))
+                        {
+                            para.Add(new XText(remainder));
+                        }
+                    }
+                    else
+                    {
+                        insertBefore.AddBeforeSelf(crossRef);
+                        if (floatAnchor != null)
+                        {
+                            insertBefore.AddBeforeSelf(floatAnchor);
+                        }
+                        if (!string.IsNullOrEmpty(remainder))
+                        {
+                            insertBefore.AddBeforeSelf(new XText(remainder));
+                        }
+                    }
+                }
+            }
+
+            void ResequenceFormulaIdsFinal()
+            {
+                if (this._doc?.Root == null) return;
+
+                Dictionary<string, string> map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                int counter = 5;
+
+                foreach (XElement formula in this._doc.Descendants()
+                             .Where(e => e.Name.LocalName == "formula"))
+                {
+                    string oldId = formula.Attribute("id")?.Value;
+                    string newId = "fo" + counter.ToString("0000", CultureInfo.InvariantCulture);
+                    counter += 5;
+
+                    if (!string.IsNullOrWhiteSpace(oldId) && !map.ContainsKey(oldId))
+                    {
+                        map[oldId] = newId;
+                    }
+                    formula.SetAttributeValue("id", newId);
+                }
+
+                if (map.Count == 0) return;
+
+                foreach (XElement cref in this._doc.Descendants()
+                             .Where(e => e.Name.LocalName == "cross-ref" ||
+                                         e.Name.LocalName == "cross-refs" ||
+                                         e.Name.LocalName == "float-anchor"))
+                {
+                    XAttribute refid = cref.Attribute("refid");
+                    if (refid == null || string.IsNullOrWhiteSpace(refid.Value)) continue;
+
+                    string[] parts = refid.Value.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    bool updated = false;
+                    for (int i = 0; i < parts.Length; i++)
+                    {
+                        if (map.TryGetValue(parts[i], out string newId))
+                        {
+                            parts[i] = newId;
+                            updated = true;
+                        }
+                    }
+                    if (updated)
+                    {
+                        refid.Value = string.Join(" ", parts);
+                    }
+                }
+            }
+
+            void RewriteEquationRefsFinal()
+            {
+                if (this._doc?.Root == null) return;
+
+                Dictionary<string, string> labelToFormula = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement formula in this._doc.Descendants()
+                             .Where(e => e.Name.LocalName == "formula"))
+                {
+                    string id = formula.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(id)) continue;
+
+                    XElement label = formula.Elements()
+                        .FirstOrDefault(e => e.Name.LocalName == "label");
+                    if (label == null) continue;
+
+                    string labelText = NormalizeText(label.Value);
+                    if (string.IsNullOrWhiteSpace(labelText)) continue;
+                    labelText = Regex.Replace(labelText, @"[()]", string.Empty).Trim();
+                    if (!Regex.IsMatch(labelText, @"^\d{1,4}$")) continue;
+                    if (!labelToFormula.ContainsKey(labelText))
+                    {
+                        labelToFormula[labelText] = id;
+                    }
+                }
+
+                if (labelToFormula.Count == 0) return;
+
+                Regex eqLeadRegex = new Regex(@"\bEq(?:s|ns)?\.?\s*\(?\s*$", RegexOptions.IgnoreCase);
+                Regex numRegex = new Regex(@"\d{1,4}");
+
+                foreach (XElement para in this._doc.Descendants()
+                             .Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para"))
+                {
+                    bool eqContext = false;
+                    foreach (XNode node in para.Nodes().ToList())
+                    {
+                        if (node is XText textNode)
+                        {
+                            string value = textNode.Value ?? string.Empty;
+                            eqContext = eqLeadRegex.IsMatch(value);
+                            continue;
+                        }
+
+                        if (node is XElement element)
+                        {
+                            if (eqContext &&
+                                (element.Name.LocalName == "cross-ref" || element.Name.LocalName == "cross-refs"))
+                            {
+                                string refidValue = element.Attribute("refid")?.Value ?? string.Empty;
+                                if (!refidValue.StartsWith("fo", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    string elementText = NormalizeText(element.Value);
+                                    List<string> numbers = numRegex.Matches(elementText)
+                                        .Cast<Match>()
+                                        .Select(m => m.Value)
+                                        .Distinct()
+                                        .ToList();
+                                    if (numbers.Count > 0)
+                                    {
+                                        List<string> targetIds = new List<string>();
+                                        foreach (string number in numbers)
+                                        {
+                                            if (labelToFormula.TryGetValue(number, out string targetId))
+                                            {
+                                                targetIds.Add(targetId);
+                                            }
+                                        }
+
+                                        if (targetIds.Count > 0)
+                                        {
+                                            string refid = string.Join(" ", targetIds);
+                                            element.SetAttributeValue("refid", refid);
+                                            if (targetIds.Count > 1 && element.Name.LocalName == "cross-ref")
+                                            {
+                                                element.Name = this._ce + "cross-refs";
+                                            }
+                                            else if (targetIds.Count == 1 && element.Name.LocalName == "cross-refs")
+                                            {
+                                                element.Name = this._ce + "cross-ref";
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            eqContext = false;
+                        }
+                    }
+                }
+            }
+
+            void MergeDisplayFormulaLabels()
+            {
+                if (this._doc?.Root == null) return;
+
+                Regex labelRegex = new Regex(@"^\(?(?<num>\d{1,4})\)?$");
+
+                List<XElement> paras = this._doc.Descendants()
+                    .Where(e => e.Name.LocalName == "para")
+                    .ToList();
+
+                foreach (XElement para in paras)
+                {
+                    string textValue = NormalizeText(para.Value);
+                    Match labelMatch = labelRegex.Match(textValue ?? string.Empty);
+                    if (!labelMatch.Success) continue;
+
+                    bool hasUnexpected = para.Elements().Any(e =>
+                        !string.Equals(e.Name.LocalName, "cross-ref", StringComparison.OrdinalIgnoreCase) &&
+                        !string.Equals(e.Name.LocalName, "cross-refs", StringComparison.OrdinalIgnoreCase));
+                    if (hasUnexpected) continue;
+
+                    XElement prevPara = para.ElementsBeforeSelf()
+                        .Reverse()
+                        .FirstOrDefault(e => e.Name.LocalName == "para");
+                    if (prevPara == null) continue;
+
+                    bool hasInlineText = prevPara.Nodes()
+                        .OfType<XText>()
+                        .Any(t => !string.IsNullOrWhiteSpace(t.Value));
+                    if (hasInlineText) continue;
+
+                    List<XElement> displays = prevPara.Elements()
+                        .Where(e => e.Name.LocalName == "display")
+                        .ToList();
+                    if (displays.Count == 0) continue;
+
+                    XElement targetDisplay = displays.Last();
+                    XElement targetFormula = targetDisplay
+                        .Descendants()
+                        .FirstOrDefault(e => e.Name.LocalName == "formula");
+                    if (targetFormula == null) continue;
+
+                    if (!targetFormula.Elements().Any(e => e.Name.LocalName == "label"))
+                    {
+                        string labelValue = $"({labelMatch.Groups["num"].Value})";
+                        targetFormula.AddFirst(new XElement(this._ce + "label", labelValue));
+                    }
+
+                    para.Remove();
+                }
+            }
+
+            void ResequenceCrossRefIds()
+            {
+                if (this._doc?.Root == null) return;
+                int counter = 5;
+                foreach (XElement element in this._doc.Root.Descendants()
+                    .Where(e => string.Equals(e.Name.LocalName, "cross-ref", StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(e.Name.LocalName, "cross-refs", StringComparison.OrdinalIgnoreCase)))
+                {
+                    element.SetAttributeValue("id", "cf" + counter.ToString("0000", CultureInfo.InvariantCulture));
+                    counter += 5;
+                }
+            }
+
+            void NestMethodSubsectionsByTitle()
+            {
+                if (this._doc?.Root == null) return;
+
+                XElement body = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                XElement sectionsContainer = body.Element(this._ce + "sections") ??
+                                             body.Element("sections") ??
+                                             body.Elements().FirstOrDefault(e => string.Equals(e.Name.LocalName, "sections", StringComparison.OrdinalIgnoreCase));
+                if (sectionsContainer == null) return;
+
+                List<XElement> topSections = sectionsContainer.Elements()
+                    .Where(e => string.Equals(e.Name.LocalName, "section", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                if (topSections.Count == 0) return;
+
+                string NormalizeTitleText(XElement section)
+                {
+                    if (section == null) return string.Empty;
+                    XElement title = section.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                    return NormalizeText(title?.Value ?? string.Empty).ToLowerInvariant();
+                }
+
+                bool IsMethodsTitle(string title)
+                {
+                    if (string.IsNullOrWhiteSpace(title)) return false;
+                    if (title.Contains("materials and methods") || title.Contains("materials & methods") ||
+                        title.Contains("material and methods") || title.Contains("materials and method")) return true;
+                    if (title == "methods" || title.StartsWith("methods ")) return true;
+                    if (title.Contains("experimental")) return true;
+                    return false;
+                }
+
+                bool IsMajorBreakTitle(string title)
+                {
+                    if (string.IsNullOrWhiteSpace(title)) return false;
+                    string[] breakTokens = new[]
+                    {
+                        "results", "discussion", "conclusion", "acknowledg", "reference", "bibliograph",
+                        "appendix", "supplement", "author statement", "author contribution", "credit authorship",
+                        "declaration", "conflict", "competing interest", "data availability"
+                    };
+                    return breakTokens.Any(token => title.StartsWith(token, StringComparison.OrdinalIgnoreCase) ||
+                                                    title.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0);
+                }
+
+                int methodsIndex = -1;
+                for (int i = 0; i < topSections.Count; i++)
+                {
+                    if (IsMethodsTitle(NormalizeTitleText(topSections[i])))
+                    {
+                        methodsIndex = i;
+                        break;
+                    }
+                }
+                if (methodsIndex < 0) return;
+
+                XElement methodsSection = topSections[methodsIndex];
+                for (int i = methodsIndex + 1; i < topSections.Count; i++)
+                {
+                    XElement section = topSections[i];
+                    if (section.Parent != sectionsContainer) continue;
+                    string title = NormalizeTitleText(section);
+                    if (IsMajorBreakTitle(title)) break;
+                    methodsSection.Add(section);
+                }
+            }
+
+            void ReassignParasByAsmlHeadings()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+
+                XDocument asmlDoc = null;
+                try
+                {
+                    string[] candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                string CleanHeading(string value)
+                {
+                    string text = NormalizeText(value ?? string.Empty);
+                    text = Regex.Replace(text, @"^\d+(?:\.\d+)*\s*", string.Empty);
+                    text = text.Trim().Trim('.', ':', ')');
+                    return text;
+                }
+
+                Dictionary<string, string> paraToSection = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                Dictionary<string, string> signatureToSection = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                string BuildParaKey(string value)
+                {
+                    string normalized = NormalizeText(value ?? string.Empty);
+                    normalized = normalized.Replace("", "λ").Replace("", "×");
+                    return Regex.Replace(normalized, @"[^0-9A-Za-z\u0370-\u03FF]+", string.Empty);
+                }
+                string BuildSignature(string value)
+                {
+                    string normalized = NormalizeText(value ?? string.Empty);
+                    normalized = normalized.Replace("", "λ").Replace("", "×");
+                    string[] words = Regex.Split(normalized, @"\s+")
+                        .Where(w => !string.IsNullOrWhiteSpace(w))
+                        .ToArray();
+                    if (words.Length < 6) return string.Empty;
+                    string first = string.Join(" ", words.Take(6));
+                    string last = string.Join(" ", words.Skip(Math.Max(0, words.Length - 6)));
+                    string signature = $"{first}|{last}";
+                    return Regex.Replace(signature, @"[^0-9A-Za-z\u0370-\u03FF]+", string.Empty);
+                }
+                string BuildPrefixKey(string value)
+                {
+                    string normalized = NormalizeText(value ?? string.Empty);
+                    normalized = normalized.Replace("", "λ").Replace("", "×");
+                    string[] words = Regex.Split(normalized, @"\s+")
+                        .Where(w => !string.IsNullOrWhiteSpace(w))
+                        .ToArray();
+                    if (words.Length < 8) return string.Empty;
+                    string prefix = string.Join(" ", words.Take(10));
+                    return Regex.Replace(prefix, @"[^0-9A-Za-z\u0370-\u03FF]+", string.Empty);
+                }
+                string currentSection = null;
+                foreach (XElement p in asmlDoc.Descendants("p"))
+                {
+                    string paraText = NormalizeText(p.Value);
+                    if (string.IsNullOrWhiteSpace(paraText)) continue;
+
+                    XElement bold = p.Elements().FirstOrDefault(e =>
+                        e.Name.LocalName.Equals("b", StringComparison.OrdinalIgnoreCase) ||
+                        e.Name.LocalName.Equals("bold", StringComparison.OrdinalIgnoreCase) ||
+                        e.Name.LocalName.Equals("strong", StringComparison.OrdinalIgnoreCase));
+                    if (bold != null && NormalizeText(bold.Value) == paraText)
+                    {
+                        string heading = CleanHeading(bold.Value);
+                        if (!string.IsNullOrWhiteSpace(heading))
+                        {
+                            currentSection = heading;
+                        }
+                        continue;
+                    }
+
+                    if (string.IsNullOrWhiteSpace(currentSection)) continue;
+                    if (paraText.Length < 25) continue;
+                    string paraKey = BuildParaKey(paraText);
+                    if (paraKey.Length < 40) continue;
+                    if (!paraToSection.ContainsKey(paraKey))
+                    {
+                        paraToSection[paraKey] = currentSection;
+                    }
+                    string signature = BuildSignature(paraText);
+                    if (!string.IsNullOrWhiteSpace(signature) && !signatureToSection.ContainsKey(signature))
+                    {
+                        signatureToSection[signature] = currentSection;
+                    }
+                    string prefixKey = BuildPrefixKey(paraText);
+                    if (!string.IsNullOrWhiteSpace(prefixKey) && !signatureToSection.ContainsKey(prefixKey))
+                    {
+                        signatureToSection[prefixKey] = currentSection;
+                    }
+                }
+
+                if (paraToSection.Count == 0) return;
+
+                XElement body = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                Dictionary<string, XElement> sectionByTitle = new Dictionary<string, XElement>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement section in body.Descendants().Where(e => e.Name.LocalName == "section"))
+                {
+                    XElement title = section.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                    string titleText = NormalizeText(title?.Value ?? string.Empty);
+                    if (string.IsNullOrWhiteSpace(titleText)) continue;
+                    if (!sectionByTitle.ContainsKey(titleText))
+                    {
+                        sectionByTitle[titleText] = section;
+                    }
+                }
+
+                foreach (XElement para in body.Descendants().Where(e => e.Name.LocalName == "para").ToList())
+                {
+                    if (!para.Ancestors().Any(a => a.Name.LocalName == "section")) continue;
+                    if (para.Ancestors().Any(a =>
+                        a.Name.LocalName == "table" || a.Name.LocalName == "figure" ||
+                        a.Name.LocalName == "caption" || a.Name.LocalName == "float")) continue;
+
+                    string paraText = NormalizeText(para.Value);
+                    if (paraText.Length < 25) continue;
+                    string paraKey = BuildParaKey(paraText);
+                    if (paraKey.Length < 40) continue;
+
+                    string targetTitle = null;
+                    if (!paraToSection.TryGetValue(paraKey, out targetTitle))
+                    {
+                        string signature = BuildSignature(paraText);
+                        if (!string.IsNullOrWhiteSpace(signature))
+                        {
+                            signatureToSection.TryGetValue(signature, out targetTitle);
+                        }
+                        if (string.IsNullOrWhiteSpace(targetTitle))
+                        {
+                            string prefixKey = BuildPrefixKey(paraText);
+                            if (!string.IsNullOrWhiteSpace(prefixKey))
+                            {
+                                signatureToSection.TryGetValue(prefixKey, out targetTitle);
+                            }
+                        }
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(targetTitle))
+                    {
+                        if (sectionByTitle.TryGetValue(targetTitle, out XElement targetSection))
+                        {
+                            if (!para.Ancestors().Contains(targetSection))
+                            {
+                                para.Remove();
+                                targetSection.Add(para);
+                            }
+                        }
+                    }
+                }
+            }
+
+            void MergeAdjacentItalicInfs()
+            {
+                if (this._doc?.Root == null) return;
+
+                foreach (XElement para in this._doc.Descendants()
+                    .Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para")
+                    .ToList())
+                {
+                    bool changed = false;
+                    List<XNode> nodes = para.Nodes().ToList();
+                    for (int i = 0; i < nodes.Count - 1; i++)
+                    {
+                        if (!(nodes[i] is XElement inf1) || !(nodes[i + 1] is XElement inf2)) continue;
+                        if (inf1.Name.LocalName != "inf" || inf2.Name.LocalName != "inf") continue;
+
+                        bool italicOnly1 = inf1.Elements().All(e => e.Name.LocalName == "italic") &&
+                                           inf1.Nodes().All(n => n is XElement);
+                        bool italicOnly2 = inf2.Elements().All(e => e.Name.LocalName == "italic") &&
+                                           inf2.Nodes().All(n => n is XElement);
+                        if (!italicOnly1 || !italicOnly2) continue;
+
+                        string combined = NormalizeText(inf1.Value) + NormalizeText(inf2.Value);
+                        if (string.IsNullOrWhiteSpace(combined)) continue;
+
+                        XElement merged = new XElement(this._ce + "inf",
+                            new XElement(this._ce + "italic", combined));
+                        inf1.ReplaceWith(merged);
+                        inf2.Remove();
+                        nodes = para.Nodes().ToList();
+                        i = -1;
+                        changed = true;
+                    }
+
+                    if (!changed) continue;
+
+                    nodes = para.Nodes().ToList();
+                    for (int i = 0; i < nodes.Count - 1; i++)
+                    {
+                        if (nodes[i] is XElement inf && inf.Name.LocalName == "inf" && nodes[i + 1] is XText textNode)
+                        {
+                            if (string.IsNullOrWhiteSpace(textNode.Value)) continue;
+                            if (!char.IsWhiteSpace(textNode.Value[0]))
+                            {
+                                string infText = NormalizeText(inf.Value);
+                                if (!string.IsNullOrWhiteSpace(infText))
+                                {
+                                    char last = infText[infText.Length - 1];
+                                    char first = textNode.Value[0];
+                                    if (char.IsLetterOrDigit(last) && char.IsLetterOrDigit(first))
+                                    {
+                                        textNode.Value = " " + textNode.Value;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            void NormalizeInfItalics()
+            {
+                if (this._doc?.Root == null) return;
+
+                foreach (XElement inf in this._doc.Descendants().Where(e => e.Name.LocalName == "inf").ToList())
+                {
+                    if (inf.Elements().Any()) continue;
+                    string value = NormalizeText(inf.Value);
+                    if (!string.Equals(value, "i", StringComparison.Ordinal)) continue;
+                    inf.ReplaceNodes(new XElement(this._ce + "italic", new XText(inf.Value)));
+                }
+            }
+
+            void NormalizeChargeSuperscripts()
+            {
+                if (this._doc?.Root == null) return;
+                foreach (XElement sup in this._doc.Descendants().Where(e => e.Name.LocalName == "sup").ToList())
+                {
+                    if (sup.Elements().Any()) continue;
+                    string value = NormalizeText(sup.Value);
+                    if (value == "-")
+                    {
+                        sup.Value = "−";
+                    }
+                }
+            }
+
+            void NormalizeUnitSpacingInBody()
+            {
+                if (this._doc?.Root == null) return;
+
+                Regex rangeRegex = new Regex(@"\b(?<a>\d+(?:\.\d+)?)\s*-\s*(?<b>\d+(?:\.\d+)?)\s*(?<unit>mm|cm)\b",
+                    RegexOptions.IgnoreCase);
+                Regex unitRegex = new Regex(@"\b(?<num>\d+(?:\.\d+)?)\s+(?<unit>mm|cm)\b",
+                    RegexOptions.IgnoreCase);
+
+                foreach (XText text in this._doc.DescendantNodes().OfType<XText>().ToList())
+                {
+                    if (text.Ancestors().Any(a =>
+                        string.Equals(a.Name.LocalName, "math", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(a.Name.LocalName, "formula", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(a.Name.LocalName, "display", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(a.Name.LocalName, "tex-math", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        continue;
+                    }
+
+                    string value = text.Value;
+                    string updated = rangeRegex.Replace(value,
+                        m => $"{m.Groups["a"].Value}–{m.Groups["b"].Value}\u202F{m.Groups["unit"].Value}");
+                    updated = unitRegex.Replace(updated,
+                        m => $"{m.Groups["num"].Value}\u202F{m.Groups["unit"].Value}");
+                    if (!string.Equals(updated, value, StringComparison.Ordinal))
+                    {
+                        text.Value = updated;
+                    }
+                }
+            }
+
+            void ReplaceSingleBondGlyphs()
+            {
+                if (this._doc?.Root == null) return;
+                Regex bondRegex = new Regex(@"C\s*[-–—−]\s*C");
+                foreach (XText textNode in this._doc.DescendantNodes().OfType<XText>().ToList())
+                {
+                    if (textNode.Ancestors().Any(a => a.Name.LocalName == "math" || a.Name.LocalName == "formula")) continue;
+                    string text = textNode.Value;
+                    if (string.IsNullOrWhiteSpace(text)) continue;
+                    MatchCollection matches = bondRegex.Matches(text);
+                    if (matches.Count == 0) continue;
+
+                    int last = 0;
+                    List<XNode> newNodes = new List<XNode>();
+                    foreach (Match match in matches)
+                    {
+                        if (match.Index > last)
+                        {
+                            newNodes.Add(new XText(text.Substring(last, match.Index - last)));
+                        }
+                        newNodes.Add(new XText("C"));
+                        newNodes.Add(new XElement(this._ce + "glyph", new XAttribute("name", "sbnd")));
+                        newNodes.Add(new XText("C"));
+                        last = match.Index + match.Length;
+                    }
+                    if (last < text.Length)
+                    {
+                        newNodes.Add(new XText(text.Substring(last)));
+                    }
+                    textNode.ReplaceWith(newNodes);
+                }
+            }
+
+            void ReplaceDoubleBondGlyphs()
+            {
+                if (this._doc?.Root == null) return;
+                Regex bondRegex = new Regex(@"(?<a>[A-Za-z])\s*=\s*(?<b>[A-Za-z])");
+                foreach (XText textNode in this._doc.DescendantNodes().OfType<XText>().ToList())
+                {
+                    if (textNode.Ancestors().Any(a => a.Name.LocalName == "math" || a.Name.LocalName == "formula")) continue;
+                    string text = textNode.Value;
+                    if (string.IsNullOrWhiteSpace(text)) continue;
+                    MatchCollection matches = bondRegex.Matches(text);
+                    if (matches.Count == 0) continue;
+
+                    int last = 0;
+                    List<XNode> newNodes = new List<XNode>();
+                    foreach (Match match in matches)
+                    {
+                        if (match.Index > last)
+                        {
+                            newNodes.Add(new XText(text.Substring(last, match.Index - last)));
+                        }
+                        newNodes.Add(new XText(match.Groups["a"].Value));
+                        newNodes.Add(new XElement(this._ce + "glyph", new XAttribute("name", "dbnd")));
+                        newNodes.Add(new XText(match.Groups["b"].Value));
+                        last = match.Index + match.Length;
+                    }
+                    if (last < text.Length)
+                    {
+                        newNodes.Add(new XText(text.Substring(last)));
+                    }
+                    textNode.ReplaceWith(newNodes);
+                }
+            }
+
+            void NormalizeAffiliationTextFns()
+            {
+                if (this._doc?.Root == null) return;
+                foreach (XElement textfn in this._doc.Descendants().Where(e => e.Name.LocalName == "textfn").ToList())
+                {
+                    string value = textfn.Value;
+                    if (string.IsNullOrWhiteSpace(value)) continue;
+                    value = Regex.Replace(value, @"\bBC,\s*([A-Z0-9]{4,})\b", "BC $1");
+                    textfn.Value = value;
+                }
+            }
+
+            void NormalizeCorrespondenceAffiliations()
+            {
+                if (this._doc?.Root == null) return;
+                foreach (XElement correspondence in this._doc.Descendants().Where(e => e.Name.LocalName == "correspondence").ToList())
+                {
+                    foreach (XText textNode in correspondence.DescendantNodes().OfType<XText>().ToList())
+                    {
+                        if (textNode.Value.Contains("Photon-technology"))
+                        {
+                            textNode.Value = textNode.Value.Replace("Photon-technology", "Photon-Technology");
+                        }
+                        if (textNode.Value.IndexOf('’') >= 0)
+                        {
+                            textNode.Value = textNode.Value.Replace('’', '\'');
+                        }
+                    }
+
+                    foreach (XElement affiliation in correspondence.Descendants().Where(e => e.Name.LocalName == "affiliation").ToList())
+                    {
+                        List<XElement> addressLines = affiliation.Elements()
+                            .Where(e => e.Name.LocalName == "address-line")
+                            .ToList();
+                        if (addressLines.Count > 1)
+                        {
+                            List<string> parts = addressLines
+                                .Select(a => Regex.Replace(a.Value ?? string.Empty, @"\s+", " ").Trim().TrimEnd(','))
+                                .Where(v => !string.IsNullOrWhiteSpace(v))
+                                .ToList();
+                            if (parts.Count > 0)
+                            {
+                                addressLines[0].Value = string.Join(", ", parts);
+                                for (int i = 1; i < addressLines.Count; i++)
+                                {
+                                    addressLines[i].Remove();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            void ItalicizeLatinTermsInBody()
+            {
+                if (this._doc?.Root == null) return;
+                XElement body = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                foreach (XElement target in body.Descendants()
+                    .Where(e => e.Name.LocalName == "para" || e.Name.LocalName == "simple-para")
+                    .ToList())
+                {
+                    WrapItalicPhrase(target, "via");
+                }
+            }
+
+            void PromoteBackMatterFromParas()
+            {
+                if (this._doc?.Root == null) return;
+                XElement body = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                XElement sections = body.Elements().FirstOrDefault(e => e.Name.LocalName == "sections");
+                if (sections == null) return;
+                XElement appendices = body.Elements().FirstOrDefault(e => e.Name.LocalName == "appendices");
+                XElement existingCoiForOrder = body.Elements().FirstOrDefault(e => e.Name.LocalName == "conflict-of-interest");
+                if (existingCoiForOrder != null && appendices != null &&
+                    existingCoiForOrder.ElementsBeforeSelf().Any(e => e.Name.LocalName == "appendices"))
+                {
+                    existingCoiForOrder.Remove();
+                    appendices.AddBeforeSelf(existingCoiForOrder);
+                }
+
+                bool HasSectionTitle(string title)
+                {
+                    return sections.Elements()
+                        .Where(e => e.Name.LocalName == "section")
+                        .Select(s => s.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title"))
+                        .Any(st => st != null && NormalizeText(st.Value).Equals(title, StringComparison.OrdinalIgnoreCase));
+                }
+
+                bool LooksLikeCreditPara(XElement para)
+                {
+                    if (para == null) return false;
+                    List<string> boldNames = para.Elements()
+                        .Where(e => e.Name.LocalName == "bold")
+                        .Select(e => NormalizeText(e.Value))
+                        .Where(v => !string.IsNullOrWhiteSpace(v))
+                        .ToList();
+                    if (boldNames.Count < 2) return false;
+                    if (!boldNames.All(b => b.EndsWith(":", StringComparison.Ordinal))) return false;
+                    string text = NormalizeText(para.Value);
+                    return Regex.IsMatch(text, @"\b(Investigation|Methodology|Writing|Funding|Supervision|Validation|Conceptualization|Data curation|Resources|Project administration)\b",
+                        RegexOptions.IgnoreCase);
+                }
+
+                List<XElement> creditParas = sections.Descendants()
+                    .Where(e => e.Name.LocalName == "para")
+                    .Where(LooksLikeCreditPara)
+                    .ToList();
+                if (creditParas.Count > 0)
+                {
+                    XElement creditSection = sections.Elements()
+                        .FirstOrDefault(s =>
+                        {
+                            XElement st = s.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                            return st != null && NormalizeText(st.Value)
+                                .Equals("CRediT authorship contribution statement", StringComparison.OrdinalIgnoreCase);
+                        });
+
+                    if (creditSection == null)
+                    {
+                        XElement firstPara = creditParas[0];
+                        XElement candidateSection = firstPara.Ancestors().FirstOrDefault(a => a.Name.LocalName == "section");
+                        if (candidateSection != null)
+                        {
+                            XElement title = candidateSection.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                            string titleText = NormalizeText(title?.Value ?? string.Empty);
+                            if (title == null)
+                            {
+                                candidateSection.AddFirst(new XElement(this._ce + "section-title",
+                                    new XText("CRediT authorship contribution statement")));
+                                creditSection = candidateSection;
+                            }
+                            else if (string.IsNullOrWhiteSpace(titleText) ||
+                                     Regex.IsMatch(titleText, @"\bcredit\b|authorship contribution", RegexOptions.IgnoreCase))
+                            {
+                                title.Value = "CRediT authorship contribution statement";
+                                creditSection = candidateSection;
+                            }
+                            else
+                            {
+                                firstPara.Remove();
+                                creditSection = new XElement(this._ce + "section",
+                                    new XElement(this._ce + "section-title", new XText("CRediT authorship contribution statement")),
+                                    firstPara);
+                                sections.Add(creditSection);
+                            }
+                        }
+                        else
+                        {
+                            firstPara.Remove();
+                            creditSection = new XElement(this._ce + "section",
+                                new XElement(this._ce + "section-title", new XText("CRediT authorship contribution statement")),
+                                firstPara);
+                            sections.Add(creditSection);
+                        }
+                    }
+                    else
+                    {
+                        XElement existingTitle = creditSection.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                        if (existingTitle == null)
+                        {
+                            creditSection.AddFirst(new XElement(this._ce + "section-title",
+                                new XText("CRediT authorship contribution statement")));
+                        }
+                        else if (string.IsNullOrWhiteSpace(NormalizeText(existingTitle.Value)))
+                        {
+                            existingTitle.Value = "CRediT authorship contribution statement";
+                        }
+                    }
+
+                    if (creditSection != null)
+                    {
+                        foreach (XElement para in creditParas)
+                        {
+                            if (!para.Ancestors().Contains(creditSection))
+                            {
+                                para.Remove();
+                                creditSection.Add(para);
+                            }
+                        }
+
+                        HashSet<string> seenCredit = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                        foreach (XElement para in creditSection.Elements().Where(e => e.Name.LocalName == "para").ToList())
+                        {
+                            if (!LooksLikeCreditPara(para)) continue;
+                            string text = NormalizeText(para.Value);
+                            if (string.IsNullOrWhiteSpace(text)) continue;
+                            if (!seenCredit.Add(text))
+                            {
+                                para.Remove();
+                            }
+                        }
+                    }
+                }
+
+                XElement conflictPara = sections.Descendants()
+                    .Where(e => e.Name.LocalName == "para")
+                    .FirstOrDefault(p =>
+                    {
+                        string text = NormalizeText(p.Value);
+                        return Regex.IsMatch(text, @"\bcompeting\s+financial\s+interests\b", RegexOptions.IgnoreCase) ||
+                               Regex.IsMatch(text, @"\bcompeting\s+interest", RegexOptions.IgnoreCase);
+                    });
+                if (conflictPara != null && body.Elements().All(e => e.Name.LocalName != "conflict-of-interest"))
+                {
+                    conflictPara.Remove();
+                    XElement coi = new XElement(this._ce + "conflict-of-interest",
+                        new XElement(this._ce + "section-title", new XText("Declaration of competing interest")),
+                        conflictPara);
+                    if (appendices != null)
+                    {
+                        appendices.AddBeforeSelf(coi);
+                    }
+                    else
+                    {
+                        body.Add(coi);
+                    }
+                }
+
+                XElement ackPara = sections.Descendants()
+                    .Where(e => e.Name.LocalName == "para")
+                    .FirstOrDefault(p =>
+                    {
+                        string text = NormalizeText(p.Value);
+                        return text.StartsWith("This work is supported by", StringComparison.OrdinalIgnoreCase);
+                    });
+                if (ackPara != null && body.Elements().All(e => e.Name.LocalName != "acknowledgment"))
+                {
+                    ackPara.Remove();
+                    XElement ack = new XElement(this._ce + "acknowledgment",
+                        new XElement(this._ce + "section-title", new XText("Acknowledgments")),
+                        ackPara);
+                    XElement existingCoi = body.Elements().FirstOrDefault(e => e.Name.LocalName == "conflict-of-interest");
+                    if (existingCoi != null)
+                    {
+                        existingCoi.AddAfterSelf(ack);
+                    }
+                    else if (appendices != null)
+                    {
+                        appendices.AddBeforeSelf(ack);
+                    }
+                    else
+                    {
+                        body.Add(ack);
+                    }
+
+                    string raw = ackPara.Value ?? string.Empty;
+                    if (!string.IsNullOrWhiteSpace(raw))
+                    {
+                        Regex nsfcRegex = new Regex(@"National Natural Science Foundation of China\s*\((?<grant>[^)]+)\)", RegexOptions.IgnoreCase);
+                        Regex keyRegex = new Regex(@"Key Research and Development Projects of Shaanxi Province\s*\((?<grant>[^)]+)\)", RegexOptions.IgnoreCase);
+                        Regex cihrRegex = new Regex(@"Canadian Institutes of Health Research\s*\((?<grant>[^)]+)\)", RegexOptions.IgnoreCase);
+
+                        List<XNode> nodes = new List<XNode>();
+                        int index = 0;
+
+                        void AppendSponsor(string sponsorText, string sponsorId, string grantNumber, string suffixText = null)
+                        {
+                            nodes.Add(new XElement(this._ce + "grant-sponsor",
+                                new XAttribute("sponsor-id", sponsorId),
+                                new XText(sponsorText)));
+                            if (!string.IsNullOrWhiteSpace(suffixText))
+                            {
+                                nodes.Add(new XText(suffixText));
+                            }
+                            if (!string.IsNullOrWhiteSpace(grantNumber))
+                            {
+                                nodes.Add(new XText(" ("));
+                                nodes.Add(new XElement(this._ce + "grant-number", new XText(grantNumber.Trim())));
+                                nodes.Add(new XText(")"));
+                            }
+                        }
+
+                        Match nsfc = nsfcRegex.Match(raw);
+                        if (nsfc.Success)
+                        {
+                            if (nsfc.Index > index) nodes.Add(new XText(raw.Substring(index, nsfc.Index - index)));
+                            AppendSponsor("National Natural Science Foundation of China",
+                                "https://doi.org/10.13039/501100001809",
+                                nsfc.Groups["grant"].Value);
+                            index = nsfc.Index + nsfc.Length;
+                        }
+
+                        Match key = keyRegex.Match(raw, index);
+                        if (key.Success)
+                        {
+                            if (key.Index > index) nodes.Add(new XText(raw.Substring(index, key.Index - index)));
+                            AppendSponsor("Key Research and Development",
+                                "https://doi.org/10.13039/100006190",
+                                key.Groups["grant"].Value,
+                                " Projects of Shaanxi Province");
+                            index = key.Index + key.Length;
+                        }
+
+                        Match cihr = cihrRegex.Match(raw, index);
+                        if (cihr.Success)
+                        {
+                            if (cihr.Index > index) nodes.Add(new XText(raw.Substring(index, cihr.Index - index)));
+                            AppendSponsor("Canadian Institutes of Health Research",
+                                "https://doi.org/10.13039/501100000024",
+                                cihr.Groups["grant"].Value);
+                            index = cihr.Index + cihr.Length;
+                        }
+
+                        if (index < raw.Length)
+                        {
+                            nodes.Add(new XText(raw.Substring(index)));
+                        }
+
+                        if (nodes.Count > 0)
+                        {
+                            ackPara.ReplaceNodes(nodes);
+                        }
+                    }
+                }
+
+                foreach (XElement para in sections.Descendants()
+                    .Where(e => e.Name.LocalName == "para")
+                    .Where(p => Regex.IsMatch(NormalizeText(p.Value),
+                        @"^Data\s+will\s+be\s+made\s+available\s+on\s+request\.?$",
+                        RegexOptions.IgnoreCase))
+                    .ToList())
+                {
+                    XElement section = para.Ancestors().FirstOrDefault(a => a.Name.LocalName == "section");
+                    string sectionTitle = NormalizeText(section?.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title")?.Value ?? string.Empty);
+                    if (!string.IsNullOrWhiteSpace(sectionTitle)) continue;
+                    para.Remove();
+                    if (section != null)
+                    {
+                        bool hasContent = section.Elements().Any(e =>
+                            e.Name.LocalName == "para" || e.Name.LocalName == "section");
+                        if (!hasContent)
+                        {
+                            section.Remove();
+                        }
+                    }
+                }
+
+                if (body.Elements().Any(e => e.Name.LocalName == "conflict-of-interest"))
+                {
+                    foreach (XElement section in sections.Elements().Where(e => e.Name.LocalName == "section").ToList())
+                    {
+                        string titleText = NormalizeText(section.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title")?.Value ?? string.Empty);
+                        if (string.IsNullOrWhiteSpace(titleText)) continue;
+                        if (Regex.IsMatch(titleText, @"\bDeclaration\s+of\s+interests?\b|\bDeclaration\s+of\s+competing\s+interests?\b",
+                            RegexOptions.IgnoreCase))
+                        {
+                            section.Remove();
+                        }
+                    }
+                }
+
+                foreach (XElement para in sections.Descendants()
+                    .Where(e => e.Name.LocalName == "para")
+                    .Where(p => NormalizeText(p.Value).Equals("Graphical abstract", StringComparison.OrdinalIgnoreCase) &&
+                                p.Elements().Any(e => e.Name.LocalName == "bold"))
+                    .ToList())
+                {
+                    XElement section = para.Ancestors().FirstOrDefault(a => a.Name.LocalName == "section");
+                    para.Remove();
+                    if (section != null)
+                    {
+                        bool hasContent = section.Elements().Any(e =>
+                            e.Name.LocalName == "para" || e.Name.LocalName == "section");
+                        if (!hasContent)
+                        {
+                            section.Remove();
+                        }
+                    }
+                }
+            }
+
+            void ApplySectionLabelsAndNestingFromAsml()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+                if (string.IsNullOrWhiteSpace(this._client) ||
+                    !this._client.StartsWith("Elsevier", StringComparison.OrdinalIgnoreCase))
+                {
+                    return;
+                }
+
+                XDocument asmlDoc = null;
+                string[] candidates = Array.Empty<string>();
+                try
+                {
+                    candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                Regex labelRegex = new Regex(@"^\d+(?:[.-]\d+)*\.?$");
+                Dictionary<string, string> titleToLabel = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement p in asmlDoc.Descendants().Where(e => e.Name.LocalName == "p"))
+                {
+                    string rawLabel = p.Attribute("listLabel")?.Value;
+                    if (string.IsNullOrWhiteSpace(rawLabel))
+                    {
+                        XElement labelElement = p.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                        rawLabel = labelElement?.Value;
+                    }
+                    if (string.IsNullOrWhiteSpace(rawLabel)) continue;
+                    string normalizedLabel = NormalizeText(rawLabel);
+                    if (string.IsNullOrWhiteSpace(normalizedLabel) || !labelRegex.IsMatch(normalizedLabel)) continue;
+
+                    XElement heading = p.Descendants().FirstOrDefault(e =>
+                        string.Equals(e.Name.LocalName, "b", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(e.Name.LocalName, "strong", StringComparison.OrdinalIgnoreCase));
+                    if (heading == null) continue;
+                    string headingText = NormalizeText(heading.Value);
+                    if (string.IsNullOrWhiteSpace(headingText)) continue;
+                    if (!titleToLabel.ContainsKey(headingText))
+                    {
+                        titleToLabel[headingText] = normalizedLabel;
+                    }
+                }
+
+                if (titleToLabel.Count == 0) return;
+
+                string NormalizeSectionLabel(string value)
+                {
+                    if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+                    string cleaned = NormalizeText(value).Trim();
+                    cleaned = cleaned.TrimEnd('.', ')', ']');
+                    cleaned = cleaned.Replace("-", ".");
+                    return cleaned.Trim();
+                }
+
+                XElement body = this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+                XElement topSections = body.Elements().FirstOrDefault(e => e.Name.LocalName == "sections");
+                if (topSections == null) return;
+
+                foreach (XElement section in topSections.Descendants().Where(e => e.Name.LocalName == "section").ToList())
+                {
+                    XElement title = section.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                    if (title == null) continue;
+                    string titleText = NormalizeText(title.Value);
+                    if (string.IsNullOrWhiteSpace(titleText)) continue;
+                    if (!titleToLabel.TryGetValue(titleText, out string rawLabel)) continue;
+                    string labelValue = NormalizeSectionLabel(rawLabel);
+                    if (string.IsNullOrWhiteSpace(labelValue)) continue;
+                    if (!section.Elements().Any(e => e.Name.LocalName == "label"))
+                    {
+                        section.AddFirst(new XElement(this._ce + "label", labelValue));
+                    }
+                }
+                List<XElement> topLevelSections = topSections.Elements().Where(e => e.Name.LocalName == "section").ToList();
+                Dictionary<string, XElement> labelToSection = new Dictionary<string, XElement>(StringComparer.OrdinalIgnoreCase);
+                foreach (XElement section in topLevelSections)
+                {
+                    XElement label = section.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                    string labelText = NormalizeSectionLabel(label?.Value);
+                    if (string.IsNullOrWhiteSpace(labelText)) continue;
+                    if (!labelToSection.ContainsKey(labelText))
+                    {
+                        labelToSection[labelText] = section;
+                    }
+                }
+
+                foreach (XElement section in topLevelSections)
+                {
+                    XElement label = section.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                    string labelText = NormalizeSectionLabel(label?.Value);
+                    if (string.IsNullOrWhiteSpace(labelText)) continue;
+                    int lastDot = labelText.LastIndexOf('.');
+                    if (lastDot <= 0) continue;
+                    string parentLabel = labelText.Substring(0, lastDot);
+                    if (!labelToSection.TryGetValue(parentLabel, out XElement parentSection)) continue;
+                    if (parentSection == section) continue;
+                    XElement parentSections = parentSection.Elements().FirstOrDefault(e => e.Name.LocalName == "sections");
+                    if (parentSections != null)
+                    {
+                        foreach (XElement childSection in parentSections.Elements().Where(e => e.Name.LocalName == "section").ToList())
+                        {
+                            parentSection.Add(childSection);
+                        }
+                        parentSections.Remove();
+                    }
+                    section.Remove();
+                    parentSection.Add(section);
+                }
+            }
+
+            void InjectConclusionSectionFromAsml()
+            {
+                if (this._doc?.Root == null) return;
+                if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
+                if (string.IsNullOrWhiteSpace(this._client) ||
+                    !this._client.StartsWith("Elsevier", StringComparison.OrdinalIgnoreCase))
+                {
+                    return;
+                }
+
+                XDocument asmlDoc = null;
+                string[] candidates = Array.Empty<string>();
+                try
+                {
+                    candidates = Directory.GetFiles(this._pathInfo.FileDirectory, "*_asml.html");
+                    if (candidates.Length == 0) return;
+                    asmlDoc = XDocument.Load(candidates[0], LoadOptions.None);
+                }
+                catch
+                {
+                    return;
+                }
+                if (asmlDoc == null) return;
+
+                XElement body = this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+                XElement sectionsContainer = body.Elements().FirstOrDefault(e => e.Name.LocalName == "sections");
+                if (sectionsContainer == null) return;
+
+                bool alreadyHasConclusion = sectionsContainer
+                    .Descendants()
+                    .Where(e => e.Name.LocalName == "section")
+                    .Select(s => s.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title"))
+                    .Any(t => t != null && Regex.IsMatch(NormalizeText(t.Value), @"\bConclusion\b", RegexOptions.IgnoreCase));
+                if (alreadyHasConclusion) return;
+
+                Regex labelRegex = new Regex(@"^\d+(?:[.-]\d+)*\.?$");
+                string NormalizeSectionLabel(string value)
+                {
+                    if (string.IsNullOrWhiteSpace(value)) return string.Empty;
+                    string cleaned = NormalizeText(value).Trim();
+                    cleaned = cleaned.TrimEnd('.', ')', ']');
+                    cleaned = cleaned.Replace("-", ".");
+                    return cleaned.Trim();
+                }
+
+                XElement FindHeadingBold(XElement para)
+                {
+                    if (para == null) return null;
+                    return para.Descendants().FirstOrDefault(e =>
+                        string.Equals(e.Name.LocalName, "b", StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(e.Name.LocalName, "strong", StringComparison.OrdinalIgnoreCase));
+                }
+
+                bool IsHeadingPara(XElement para)
+                {
+                    if (para == null) return false;
+                    XElement bold = FindHeadingBold(para);
+                    if (bold == null) return false;
+                    string headingText = NormalizeText(bold.Value);
+                    if (string.IsNullOrWhiteSpace(headingText)) return false;
+                    if (Regex.IsMatch(headingText, @"^Appendix\b", RegexOptions.IgnoreCase)) return true;
+
+                    string rawLabel = para.Attribute("listLabel")?.Value;
+                    if (string.IsNullOrWhiteSpace(rawLabel))
+                    {
+                        XElement labelElement = para.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                        rawLabel = labelElement?.Value;
+                    }
+                    if (!string.IsNullOrWhiteSpace(rawLabel) && labelRegex.IsMatch(NormalizeText(rawLabel)))
+                    {
+                        return true;
+                    }
+                    return false;
+                }
+
+                IEnumerable<XElement> paragraphs = asmlDoc.Descendants().Where(e => e.Name.LocalName == "p");
+                XElement conclusionHeading = null;
+                foreach (XElement p in paragraphs)
+                {
+                    XElement bold = FindHeadingBold(p);
+                    if (bold == null) continue;
+                    string headingText = NormalizeText(bold.Value);
+                    if (Regex.IsMatch(headingText, @"\bConclusion\b", RegexOptions.IgnoreCase))
+                    {
+                        conclusionHeading = p;
+                        break;
+                    }
+                }
+                if (conclusionHeading == null) return;
+
+                string headingLabel = conclusionHeading.Attribute("listLabel")?.Value;
+                if (string.IsNullOrWhiteSpace(headingLabel))
+                {
+                    XElement labelElement = conclusionHeading.Elements().FirstOrDefault(e => e.Name.LocalName == "label");
+                    headingLabel = labelElement?.Value;
+                }
+                headingLabel = NormalizeSectionLabel(headingLabel);
+
+                string headingTitle = NormalizeText(FindHeadingBold(conclusionHeading)?.Value);
+                if (string.IsNullOrWhiteSpace(headingTitle)) return;
+
+                List<XElement> contentParas = new List<XElement>();
+                bool capture = false;
+                foreach (XElement p in paragraphs)
+                {
+                    if (!capture)
+                    {
+                        if (p == conclusionHeading) capture = true;
+                        continue;
+                    }
+                    if (IsHeadingPara(p)) break;
+                    contentParas.Add(p);
+                }
+
+                XElement ConvertPara(XElement para)
+                {
+                    XElement cePara = new XElement(this._ce + "para");
+                    if (para == null) return cePara;
+
+                    List<XNode> nodes = new List<XNode>();
+                    void AppendNode(XNode node)
+                    {
+                        if (node is XText textNode)
+                        {
+                            if (!string.IsNullOrWhiteSpace(textNode.Value))
+                            {
+                                nodes.Add(new XText(textNode.Value));
+                            }
+                            return;
+                        }
+                        if (node is XElement el)
+                        {
+                            string local = el.Name.LocalName;
+                            if (string.Equals(local, "b", StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(local, "strong", StringComparison.OrdinalIgnoreCase))
+                            {
+                                nodes.Add(new XElement(this._ce + "bold", el.Nodes()));
+                                return;
+                            }
+                            if (string.Equals(local, "i", StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(local, "em", StringComparison.OrdinalIgnoreCase))
+                            {
+                                nodes.Add(new XElement(this._ce + "italic", el.Nodes()));
+                                return;
+                            }
+                            if (string.Equals(local, "br", StringComparison.OrdinalIgnoreCase))
+                            {
+                                nodes.Add(new XElement(this._ce + "br"));
+                                return;
+                            }
+                            foreach (XNode child in el.Nodes()) AppendNode(child);
+                        }
+                    }
+
+                    foreach (XNode node in para.Nodes()) AppendNode(node);
+                    if (nodes.Count == 0)
+                    {
+                        string text = NormalizeText(para.Value);
+                        if (!string.IsNullOrWhiteSpace(text)) nodes.Add(new XText(text));
+                    }
+                    if (nodes.Count > 0) cePara.Add(nodes);
+                    return cePara;
+                }
+
+                XElement newSection = new XElement(this._ce + "section");
+                if (!string.IsNullOrWhiteSpace(headingLabel))
+                {
+                    newSection.Add(new XElement(this._ce + "label", headingLabel));
+                }
+                newSection.Add(new XElement(this._ce + "section-title", headingTitle));
+                foreach (XElement p in contentParas)
+                {
+                    XElement para = ConvertPara(p);
+                    if (!string.IsNullOrWhiteSpace(NormalizeText(para.Value)))
+                    {
+                        newSection.Add(para);
+                    }
+                }
+
+                XElement insertBefore = sectionsContainer.Elements()
+                    .FirstOrDefault(e =>
+                    {
+                        if (e.Name.LocalName != "section") return false;
+                        XElement title = e.Elements().FirstOrDefault(x => x.Name.LocalName == "section-title");
+                        if (title == null) return false;
+                        return Regex.IsMatch(NormalizeText(title.Value), @"^Appendix\b", RegexOptions.IgnoreCase);
+                    });
+                if (insertBefore != null)
+                {
+                    insertBefore.AddBeforeSelf(newSection);
+                }
+                else
+                {
+                    sectionsContainer.Add(newSection);
+                }
+            }
+
+            MergeTextWithDisplayParasFinal();
+            MergeDisplayFormulaLabels();
+            ResequenceFormulaIdsFinal();
+            InjectMissingEquationContextFromAsml();
+            InjectCreditSectionFromAsml();
+            InjectAsmlLeadParasForFormulaTables();
+            NestMethodSubsectionsByTitle();
+            ReassignParasByAsmlHeadings();
+            ApplySectionLabelsAndNestingFromAsml();
+            InjectConclusionSectionFromAsml();
+            RestoreBodyItalicsFromAsml();
+            MergeAdjacentItalicInfs();
+            ItalicizeLatinTermsInBody();
+            ReplaceDoubleBondGlyphs();
+            ReplaceSingleBondGlyphs();
+            NormalizeChargeSuperscripts();
+            NormalizeUnitSpacingInBody();
+            RewriteEquationRefsFinal();
+            RewriteLeadingFloatTextFinal();
+            ResequenceCrossRefIds();
+
+            NormalizeAffiliationTextFns();
+            NormalizeCorrespondenceAffiliations();
+            PromoteBackMatterFromParas();
+
+            CleanElsevierBodyArtifacts();
 
             #region spirit 36784 :: Remove Space In Sub Sup Mathematical Operators
             bool bRemoveSpaceInSubSupMathematicalOperators = false;
@@ -18349,6 +23382,20 @@ namespace WordtoXmlconversion
 
             this.EnsureElsevierHistoryDatesFromOrder(isS5Required);
 
+            if (this._doc?.Root != null)
+            {
+                XElement bodyFinal = this._doc.Root.Element("body") ??
+                                     this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                XElement appendicesFinal = bodyFinal?.Elements().FirstOrDefault(e => e.Name.LocalName == "appendices");
+                XElement coiFinal = bodyFinal?.Elements().FirstOrDefault(e => e.Name.LocalName == "conflict-of-interest");
+                if (appendicesFinal != null && coiFinal != null &&
+                    coiFinal.ElementsBeforeSelf().Any(e => e.Name.LocalName == "appendices"))
+                {
+                    coiFinal.Remove();
+                    appendicesFinal.AddBeforeSelf(coiFinal);
+                }
+            }
+
             XmlWriterSettings xws = new XmlWriterSettings();
             xws.Indent = false;
             xws.IndentChars = String.Empty;
@@ -18356,7 +23403,6 @@ namespace WordtoXmlconversion
             //xws.Encoding = new UTF8Encoding(false);
             xws.OmitXmlDeclaration = true;
 
-            if (locators == null)
             {
                 IEnumerable<XElement> links = this._doc.XPathSelectElements("//ce:link[@locator]", this._nsm);
                 foreach (XElement link in links)
@@ -18414,15 +23460,130 @@ namespace WordtoXmlconversion
                     if (can) { locator += String.Format("<!ENTITY {0} SYSTEM \"{0}\" NDATA {1}>", kvp.Key, kvp.Value.ToUpper()); }
                 }
             }
-            if (!string.IsNullOrWhiteSpace(rootElementName))
+            string locatorWithNamespaces = locator;
+
+            void RemoveStrayBackMatterSectionsFinal()
             {
-                string attlistPattern = @"<!ATTLIST\s+" + Regex.Escape(rootElementName) + @"\s+[^>]*xmlns:mml";
-                if (!Regex.IsMatch(locator, attlistPattern, RegexOptions.IgnoreCase))
+                if (this._doc?.Root == null) return;
+                XElement body = this._doc.Root.Element("body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                XElement sections = body.Elements().FirstOrDefault(e => e.Name.LocalName == "sections");
+                if (sections == null) return;
+
+                bool hasCoi = body.Elements().Any(e => e.Name.LocalName == "conflict-of-interest");
+                bool hasDataAvailability = this._doc.Descendants().Any(e => e.Name.LocalName == "data-availability");
+
+                Regex dataAvailRegex = new Regex(@"^Data\s+will\s+be\s+made\s+available\s+on\s+request\.?$",
+                    RegexOptions.IgnoreCase);
+                Regex coiRegex = new Regex(@"competing\s+financial\s+interests|competing\s+interest",
+                    RegexOptions.IgnoreCase);
+                Regex coiTitleRegex = new Regex(@"\bDeclaration\s+of\s+competing\s+interests?\b|\bDeclaration\s+of\s+interests?\b",
+                    RegexOptions.IgnoreCase);
+
+                void RemoveParaAndCleanup(XElement para)
                 {
-                    locator += "<!ATTLIST " + rootElementName + " xmlns:mml CDATA #IMPLIED>";
+                    if (para == null) return;
+                    XElement section = para.Ancestors().FirstOrDefault(e => e.Name.LocalName == "section");
+                    para.Remove();
+                    if (section != null)
+                    {
+                        bool hasContent = section.Elements().Any(e =>
+                            e.Name.LocalName != "section-title" &&
+                            e.Name.LocalName != "label");
+                        if (!hasContent)
+                        {
+                            section.Remove();
+                        }
+                    }
+                }
+
+                foreach (XElement section in sections.Descendants()
+                    .Where(e => e.Name.LocalName == "section")
+                    .ToList())
+                {
+                    XElement titleEl = section.Elements().FirstOrDefault(e => e.Name.LocalName == "section-title");
+                    string titleText = NormalizeText(titleEl?.Value ?? string.Empty);
+                    bool titleEmpty = string.IsNullOrWhiteSpace(titleText);
+                    bool titleDataAvail = titleText.Equals("Data availability", StringComparison.OrdinalIgnoreCase);
+                    bool titleCoi = !string.IsNullOrWhiteSpace(titleText) && coiTitleRegex.IsMatch(titleText);
+
+                    List<XElement> paras = section.Elements()
+                        .Where(e => this.IsParagraphElement(e))
+                        .ToList();
+                    if (paras.Count == 0)
+                    {
+                        if (titleEmpty) section.Remove();
+                        continue;
+                    }
+
+                    bool allDataAvail = paras.All(p => dataAvailRegex.IsMatch(NormalizeText(p.Value)));
+                    bool allCoi = paras.All(p => coiRegex.IsMatch(NormalizeText(p.Value)));
+                    bool allBackMatter = paras.All(p =>
+                        dataAvailRegex.IsMatch(NormalizeText(p.Value)) ||
+                        coiRegex.IsMatch(NormalizeText(p.Value)));
+
+                    if ((hasDataAvailability && titleDataAvail) || (hasDataAvailability && titleEmpty && allDataAvail))
+                    {
+                        section.Remove();
+                        continue;
+                    }
+
+                    if ((hasCoi && titleCoi) || (hasCoi && titleEmpty && allCoi))
+                    {
+                        section.Remove();
+                        continue;
+                    }
+
+                    if (titleEmpty && allBackMatter && (hasCoi || hasDataAvailability))
+                    {
+                        section.Remove();
+                        continue;
+                    }
+                }
+
+                foreach (XElement para in sections.Descendants()
+                    .Where(e => this.IsParagraphElement(e))
+                    .ToList())
+                {
+                    string text = NormalizeText(para.Value);
+                    if (hasDataAvailability && dataAvailRegex.IsMatch(text))
+                    {
+                        RemoveParaAndCleanup(para);
+                        continue;
+                    }
+                    if (hasCoi && coiRegex.IsMatch(text))
+                    {
+                        RemoveParaAndCleanup(para);
+                    }
                 }
             }
-            string locatorWithNamespaces = locator;
+
+            void EnsureBodyOrderFinal()
+            {
+                if (this._doc?.Root == null) return;
+                XElement body = this._doc.Root.Element("body") ??
+                                this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+
+                XElement appendices = body.Elements().FirstOrDefault(e => e.Name.LocalName == "appendices");
+                if (appendices == null) return;
+
+                XElement coi = body.Elements().FirstOrDefault(e => e.Name.LocalName == "conflict-of-interest");
+                if (coi != null && coi.ElementsBeforeSelf().Any(e => e.Name.LocalName == "appendices"))
+                {
+                    coi.Remove();
+                    appendices.AddBeforeSelf(coi);
+                }
+
+                XElement ack = body.Elements().FirstOrDefault(e => e.Name.LocalName == "acknowledgment");
+                if (ack != null && ack.ElementsBeforeSelf().Any(e => e.Name.LocalName == "appendices"))
+                {
+                    ack.Remove();
+                    appendices.AddBeforeSelf(ack);
+                }
+            }
 
             void EnsureHeadBodyFallbackFinal()
             {
@@ -18661,6 +23822,8 @@ namespace WordtoXmlconversion
             }
 
             EnsureHeadBodyFallbackFinal();
+            RemoveStrayBackMatterSectionsFinal();
+            EnsureBodyOrderFinal();
             bool needsResequence = false;
             try
             {
@@ -18857,23 +24020,7 @@ namespace WordtoXmlconversion
                         xml = Regex.Replace(xml, "</" + Regex.Escape(name) + ">", "</ce:" + name + ">");
                     }
 
-                    if (!Regex.IsMatch(xml, @"<[^>]+\sxmlns:ce=""", RegexOptions.IgnoreCase))
-                    {
-                        bool isArticleDtd = !string.IsNullOrWhiteSpace(this._dtd) && this._dtd.StartsWith("ART", StringComparison.OrdinalIgnoreCase);
-                        bool isBookDtd = !string.IsNullOrWhiteSpace(this._dtd) && this._dtd.StartsWith("BOOK", StringComparison.OrdinalIgnoreCase);
-
-                        string nsAttrs = string.Empty;
-                        nsAttrs += " xmlns:ce=\"" + this._ce.NamespaceName + "\"";
-                        if (isArticleDtd)
-                        {
-                            nsAttrs += " xmlns:sa=\"" + this._sa.NamespaceName + "\" xmlns:sb=\"" + this._sb.NamespaceName + "\"";
-                        }
-                        nsAttrs += " xmlns:mml=\"" + this._mml.NamespaceName + "\"";
-                        nsAttrs += " xmlns:xlink=\"" + this._xlink.NamespaceName + "\"";
-
-                        Regex rootTag = new Regex(@"<([A-Za-z0-9_.-]+)");
-                        xml = rootTag.Replace(xml, "<$1" + nsAttrs, 1);
-                    }
+                    // Intentionally avoid adding namespace declarations on the root for Elsevier output.
                 }
 
                 if (xml.IndexOf("xmlns=\"http://www.w3.org/1998/Math/MathML\"", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -18897,29 +24044,6 @@ namespace WordtoXmlconversion
                         }, RegexOptions.Singleline);
                         return block;
                     });
-                }
-
-                string attlistRootName = rootElementName;
-                if (string.IsNullOrWhiteSpace(attlistRootName))
-                {
-                    Match rootMatch = Regex.Match(xml, @"<([A-Za-z0-9_.-]+)(\s|>)");
-                    if (rootMatch.Success)
-                    {
-                        attlistRootName = rootMatch.Groups[1].Value;
-                    }
-                }
-                if (!string.IsNullOrWhiteSpace(attlistRootName) &&
-                    Regex.IsMatch(xml, @"xmlns:mml=""", RegexOptions.IgnoreCase) &&
-                    !Regex.IsMatch(xml, @"<!ATTLIST\s+" + Regex.Escape(attlistRootName) + @"\s+[^>]*xmlns:mml", RegexOptions.IgnoreCase))
-                {
-                    if (Regex.IsMatch(xml, @"<!DOCTYPE\s+[^>]+\[", RegexOptions.Singleline))
-                    {
-                        xml = Regex.Replace(xml, @"(<!DOCTYPE\s+[^>]+\[)", "$1<!ATTLIST " + attlistRootName + " xmlns:mml CDATA #IMPLIED>\n", RegexOptions.Singleline);
-                    }
-                    else if (Regex.IsMatch(xml, @"<!DOCTYPE\s+[^>]+>", RegexOptions.Singleline))
-                    {
-                        xml = Regex.Replace(xml, @"<!DOCTYPE\s+([^>]+)>", "<!DOCTYPE $1 [<!ATTLIST " + attlistRootName + " xmlns:mml CDATA #IMPLIED>]>", RegexOptions.Singleline);
-                    }
                 }
 
                 #region STAMP #: 288508
@@ -18984,6 +24108,8 @@ namespace WordtoXmlconversion
                 #endregion
 
                 xml = this.EnsureHeadBodyAfterSerialize(xml);
+                xml = this.EnsureElsevierRootAttributes(xml);
+                xml = Regex.Replace(xml, @"<!ATTLIST\s+[^>]*\bxmlns:[^>]+>\s*", string.Empty, RegexOptions.Singleline);
                 stream.Write(xml);
             }
         }
@@ -19146,6 +24272,32 @@ namespace WordtoXmlconversion
             this.SequentialID(ref IDs, "//ce:cross-ref | //ce:cross-refs | //ce:float-anchor | //ce:grant-number | //QUERYREF", "refid");
             this.SequentialID(ref IDs, "//xref", "altId");
             this.SequentialID(ref IDs, "//ce:author[@biographyid]", "biographyid");
+
+            foreach (XElement ackPara in this._doc.XPathSelectElements("//ce:acknowledgment//ce:para", this._nsm))
+            {
+                XElement currentSponsor = null;
+                foreach (XNode node in ackPara.Nodes())
+                {
+                    if (node is XElement el)
+                    {
+                        if (el.Name == this._ce + "grant-sponsor")
+                        {
+                            currentSponsor = el;
+                        }
+                        else if (el.Name == this._ce + "grant-number")
+                        {
+                            if (currentSponsor != null)
+                            {
+                                string sponsorId = currentSponsor.Attribute("id")?.Value;
+                                if (!string.IsNullOrWhiteSpace(sponsorId))
+                                {
+                                    el.SetAttributeValue("refid", sponsorId);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
         protected void Elsevier_ReferencesSequentialID(ref Dictionary<string, string> IDs, ref int paraID, ref int sectionID)
         {
@@ -29274,9 +34426,9 @@ namespace WordtoXmlconversion
             if (this._doc?.Root == null) return;
             if (this._pathInfo == null || string.IsNullOrWhiteSpace(this._pathInfo.FileDirectory)) return;
 
-            XElement head = this._doc.Root.Element("head");
+            XElement head = this._doc.Root.Elements().FirstOrDefault(e => e.Name.LocalName == "head");
             if (head == null) return;
-            XElement authorGroup = head.Element(this._ce + "author-group");
+            XElement authorGroup = head.Elements().FirstOrDefault(e => e.Name.LocalName == "author-group");
             if (authorGroup == null) return;
 
             string[] candidates;
@@ -29305,7 +34457,6 @@ namespace WordtoXmlconversion
                 if (string.IsNullOrWhiteSpace(value)) return string.Empty;
                 string cleaned = Regex.Replace(value, @"\s+", "");
                 cleaned = cleaned.Replace("(", "").Replace(")", "").Replace("[", "").Replace("]", "");
-                cleaned = cleaned.Replace(",", "");
                 return cleaned;
             }
 
@@ -29327,6 +34478,17 @@ namespace WordtoXmlconversion
                 if (string.IsNullOrWhiteSpace(value)) return string.Empty;
                 string cleaned = Regex.Replace(value, @"[^A-Za-z0-9]+", " ");
                 return NormalizeText(cleaned).ToLowerInvariant();
+            }
+
+            IEnumerable<XElement> ChildElementsByLocal(XElement parent, string local)
+            {
+                if (parent == null) return Enumerable.Empty<XElement>();
+                return parent.Elements().Where(e => e.Name.LocalName == local);
+            }
+
+            XElement ChildElementByLocal(XElement parent, string local)
+            {
+                return ChildElementsByLocal(parent, local).FirstOrDefault();
             }
 
             XElement FindAuthorLine(XDocument doc)
@@ -29358,6 +34520,7 @@ namespace WordtoXmlconversion
 
                 AuthorInfo current = new AuthorInfo();
                 StringBuilder nameBuffer = new StringBuilder();
+                bool pendingSeparator = false;
 
                 void FinalizeCurrent()
                 {
@@ -29385,6 +34548,11 @@ namespace WordtoXmlconversion
                 {
                     if (string.IsNullOrWhiteSpace(text)) return;
                     string normalized = text.Replace("\n", " ").Replace("\r", " ");
+                    if (pendingSeparator)
+                    {
+                        FinalizeCurrent();
+                        pendingSeparator = false;
+                    }
                     if (Regex.IsMatch(normalized, @"^\s*[,;]"))
                     {
                         FinalizeCurrent();
@@ -29410,17 +34578,24 @@ namespace WordtoXmlconversion
                         FinalizeCurrent();
                         normalized = Regex.Replace(normalized, @"^\s*[,;]+\s*", "");
                     }
+                    bool endsWithComma = Regex.IsMatch(normalized, @"[,;]\s*$");
                     string[] parts = normalized.Split(',');
+                    int lastIndex = parts.Length - 1;
+                    int effectiveLast = endsWithComma && lastIndex > 0 ? lastIndex - 1 : lastIndex;
                     for (int i = 0; i < parts.Length; i++)
                     {
                         string part = parts[i].Trim();
                         if (string.IsNullOrWhiteSpace(part)) continue;
                         if (nameBuffer.Length > 0) nameBuffer.Append(" ");
                         nameBuffer.Append(part);
-                        if (i < parts.Length - 1)
+                        if (i < effectiveLast)
                         {
                             FinalizeCurrent();
                         }
+                    }
+                    if (endsWithComma)
+                    {
+                        pendingSeparator = true;
                     }
                 }
 
@@ -29443,6 +34618,11 @@ namespace WordtoXmlconversion
                                 {
                                     current.Markers.Add(marker);
                                 }
+                            }
+                            if (pendingSeparator)
+                            {
+                                FinalizeCurrent();
+                                pendingSeparator = false;
                             }
                             continue;
                         }
@@ -29480,7 +34660,6 @@ namespace WordtoXmlconversion
                     string textValue = NormalizeText(p.Value);
                     if (string.IsNullOrWhiteSpace(textValue)) continue;
                     if (Regex.IsMatch(textValue, @"^(Abstract|Keywords?)", RegexOptions.IgnoreCase)) break;
-                    if (Regex.IsMatch(textValue, @"^\d+(\.\d+)?\s", RegexOptions.IgnoreCase)) break;
                     if (textValue.IndexOf("Corresponding author", StringComparison.OrdinalIgnoreCase) >= 0) continue;
 
                     string marker = string.Empty;
@@ -29497,7 +34676,6 @@ namespace WordtoXmlconversion
                             marker = NormalizeSup(sup.Value);
                         }
                     }
-                    if (string.IsNullOrWhiteSpace(marker)) continue;
 
                     string text = string.Concat(p.Nodes()
                         .Where(n => !(n is XElement el && (string.Equals(el.Name.LocalName, "sup", StringComparison.OrdinalIgnoreCase) ||
@@ -29510,12 +34688,122 @@ namespace WordtoXmlconversion
                         }));
 
                     text = NormalizeText(text);
+                    if (string.IsNullOrWhiteSpace(marker))
+                    {
+                        if (Regex.IsMatch(textValue, @"^\d+(\.\d+)?\s", RegexOptions.IgnoreCase)) break;
+                        continue;
+                    }
                     if (string.IsNullOrWhiteSpace(text)) continue;
                     if (text.Length > 300) continue;
+                    if (Regex.IsMatch(text, @"contributed equally|equal contribution", RegexOptions.IgnoreCase)) continue;
                     if (!result.ContainsKey(marker))
                     {
                         result.Add(marker, text);
                     }
+                }
+                return result;
+            }
+
+            Tuple<string, string> ParseEqualContributionFootnote(XDocument doc, XElement authorLine)
+            {
+                if (doc == null || authorLine == null) return null;
+                List<XElement> paragraphs = doc.Descendants("p").ToList();
+                int startIndex = paragraphs.IndexOf(authorLine);
+                if (startIndex < 0) return null;
+                int maxIndex = Math.Min(paragraphs.Count - 1, startIndex + 12);
+                for (int i = startIndex + 1; i <= maxIndex; i++)
+                {
+                    XElement p = paragraphs[i];
+                    string textValue = NormalizeText(p.Value);
+                    if (string.IsNullOrWhiteSpace(textValue)) continue;
+                    if (Regex.IsMatch(textValue, @"^(Abstract|Keywords?)", RegexOptions.IgnoreCase)) break;
+
+                    string marker = string.Empty;
+                    XElement label = p.Elements().FirstOrDefault(e => string.Equals(e.Name.LocalName, "label", StringComparison.OrdinalIgnoreCase));
+                    if (label != null)
+                    {
+                        marker = NormalizeSup(label.Value);
+                    }
+                    if (string.IsNullOrWhiteSpace(marker))
+                    {
+                        XElement sup = p.Elements().FirstOrDefault(e => string.Equals(e.Name.LocalName, "sup", StringComparison.OrdinalIgnoreCase));
+                        if (sup != null)
+                        {
+                            marker = NormalizeSup(sup.Value);
+                        }
+                    }
+                    if (string.IsNullOrWhiteSpace(marker))
+                    {
+                        if (Regex.IsMatch(textValue, @"^\d+(\.\d+)?\s", RegexOptions.IgnoreCase)) break;
+                        continue;
+                    }
+
+                    string text = string.Concat(p.Nodes()
+                        .Where(n => !(n is XElement el && (string.Equals(el.Name.LocalName, "sup", StringComparison.OrdinalIgnoreCase) ||
+                                                           string.Equals(el.Name.LocalName, "label", StringComparison.OrdinalIgnoreCase))))
+                        .Select(n =>
+                        {
+                            if (n is XText t) return t.Value;
+                            if (n is XElement e) return e.Value;
+                            return string.Empty;
+                        }));
+                    text = NormalizeText(text);
+                    if (string.IsNullOrWhiteSpace(text)) continue;
+                    if (Regex.IsMatch(text, @"contributed equally|equal contribution", RegexOptions.IgnoreCase))
+                    {
+                        return Tuple.Create(marker, text);
+                    }
+                }
+                return null;
+            }
+
+            Dictionary<string, string> ParseAffiliationsFromBody()
+            {
+                Dictionary<string, string> result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                if (this._doc?.Root == null) return result;
+                XElement body = this._doc.Root.Element("body") ?? this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return result;
+                XElement sectionsContainer = body.Element(this._ce + "sections") ??
+                                             body.Elements().FirstOrDefault(e => e.Name.LocalName == "sections");
+                if (sectionsContainer == null) return result;
+
+                List<XElement> sections = sectionsContainer.Elements().Where(e => e.Name.LocalName == "section").ToList();
+                if (sections.Count == 0) return result;
+
+                bool LooksLikeAffiliationTitle(string title)
+                {
+                    if (string.IsNullOrWhiteSpace(title)) return false;
+                    if (Regex.IsMatch(title, @"\b(University|Institute|Department|School|College|Faculty|Hospital|Center|Centre|Laboratory|Lab)\b", RegexOptions.IgnoreCase))
+                    {
+                        return true;
+                    }
+                    if (Regex.IsMatch(title, @"\b\d{4,}\b")) return true;
+                    return false;
+                }
+
+                List<string> titles = new List<string>();
+                bool sawAffiliation = false;
+                foreach (XElement section in sections)
+                {
+                    string title = NormalizeText(section.Element(this._ce + "section-title")?.Value ?? string.Empty);
+                    if (string.IsNullOrWhiteSpace(title)) continue;
+                    if (LooksLikeAffiliationTitle(title))
+                    {
+                        titles.Add(title);
+                        sawAffiliation = true;
+                        continue;
+                    }
+                    if (sawAffiliation) break;
+                }
+
+                if (titles.Count == 0) return result;
+                int index = 0;
+                foreach (string title in titles)
+                {
+                    if (index >= 26) break;
+                    string label = ((char)('a' + index)).ToString();
+                    result[label] = title;
+                    index++;
                 }
                 return result;
             }
@@ -29538,6 +34826,69 @@ namespace WordtoXmlconversion
                     return text;
                 }
                 return string.Empty;
+            }
+
+            Tuple<string, XElement> ExtractCorrespondingDetailsFromAsml(XDocument doc)
+            {
+                if (doc == null) return null;
+
+                List<XElement> paragraphs = doc.Descendants("p").ToList();
+                int startIndex = -1;
+                for (int i = 0; i < paragraphs.Count; i++)
+                {
+                    string text = NormalizeText(paragraphs[i].Value);
+                    if (Regex.IsMatch(text, @"Corresponding\s+Author", RegexOptions.IgnoreCase))
+                    {
+                        startIndex = i;
+                        break;
+                    }
+                }
+                if (startIndex < 0) return null;
+
+                bool LooksLikeAffiliationLine(string line)
+                {
+                    if (string.IsNullOrWhiteSpace(line)) return false;
+                    if (Regex.IsMatch(line, @"\b(University|Institute|Department|School|College|Faculty|Hospital|Center|Centre|Laboratory|Lab)\b", RegexOptions.IgnoreCase))
+                    {
+                        return true;
+                    }
+                    if (Regex.IsMatch(line, @"\b(Avenue|Street|Road|Boulevard|Blvd|Box|P\.?O\.?\s*Box|District|Campus|Building|Suite|Room)\b", RegexOptions.IgnoreCase))
+                    {
+                        return true;
+                    }
+                    if (Regex.IsMatch(line, @"\b(China|Canada|Iran|USA|United States|P\.?\s*R\.?\s*China|PR China)\b", RegexOptions.IgnoreCase))
+                    {
+                        return true;
+                    }
+                    if (Regex.IsMatch(line, @"\b[A-Z][A-Za-z\-\s]{1,20}\s+\d{4,6}\b")) return true;
+                    if (Regex.IsMatch(line, @"\b\d{4,6}\b") &&
+                        Regex.IsMatch(line, @"\b(China|Canada|Iran|USA|United States|P\.?\s*R\.?\s*China|PR China)\b", RegexOptions.IgnoreCase))
+                    {
+                        return true;
+                    }
+                    return false;
+                }
+
+                List<string> lines = new List<string>();
+                int maxIndex = Math.Min(paragraphs.Count - 1, startIndex + 12);
+                for (int i = startIndex + 1; i <= maxIndex; i++)
+                {
+                    string text = NormalizeText(paragraphs[i].Value);
+                    if (string.IsNullOrWhiteSpace(text)) continue;
+                    if (Regex.IsMatch(text, @"^(Abstract|Keywords?)\b", RegexOptions.IgnoreCase)) break;
+                    if (Regex.IsMatch(text, @"^\d+(\.\d+)?\s", RegexOptions.IgnoreCase)) break;
+                    if (Regex.IsMatch(text, @"^Corresponding\s+Author", RegexOptions.IgnoreCase)) continue;
+                    if (Regex.IsMatch(text, @"^(Email|E-mail|Tel|Fax)\b", RegexOptions.IgnoreCase)) continue;
+                    if (text.IndexOf("@", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                    if (Regex.IsMatch(text, @"\b(Dr\.?|Professor|Associate Professor|Assistant Professor)\b", RegexOptions.IgnoreCase)) continue;
+                    if (!LooksLikeAffiliationLine(text)) continue;
+                    lines.Add(text);
+                }
+
+                if (lines.Count == 0) return null;
+                string address = string.Join(", ", lines);
+                XElement saAff = BuildAffiliation(address).Element(this._sa + "affiliation");
+                return Tuple.Create(address, saAff);
             }
 
             List<Tuple<string, string>> ParseEmails(XDocument doc)
@@ -29604,6 +34955,7 @@ namespace WordtoXmlconversion
                         { "methodology", Tuple.Create("http://credit.niso.org/contributor-roles/methodology", "Methodology") },
                         { "software", Tuple.Create("http://credit.niso.org/contributor-roles/software", "Software") },
                         { "validation", Tuple.Create("http://credit.niso.org/contributor-roles/validation", "Validation") },
+                        { "visualization", Tuple.Create("http://credit.niso.org/contributor-roles/validation", "Validation") },
                         { "formal analysis", Tuple.Create("http://credit.niso.org/contributor-roles/formal-analysis", "Formal analysis") },
                         { "investigation", Tuple.Create("http://credit.niso.org/contributor-roles/investigation", "Investigation") },
                         { "resources", Tuple.Create("http://credit.niso.org/contributor-roles/resources", "Resources") },
@@ -29611,7 +34963,8 @@ namespace WordtoXmlconversion
                         { "writing original draft", Tuple.Create("http://credit.niso.org/contributor-roles/writing-original-draft", "Writing \u2013 original draft") },
                         { "writing review editing", Tuple.Create("http://credit.niso.org/contributor-roles/writing-review-editing", "Writing \u2013 review & editing") },
                         { "supervision", Tuple.Create("http://credit.niso.org/contributor-roles/supervision", "Supervision") },
-                        { "funding acquisition", Tuple.Create("http://credit.niso.org/contributor-roles/funding-acquisition", "Funding acquisition") }
+                        { "funding acquisition", Tuple.Create("http://credit.niso.org/contributor-roles/funding-acquisition", "Funding acquisition") },
+                        { "project administration", Tuple.Create("http://credit.niso.org/contributor-roles/project-administration", "Project administration") }
                     };
 
                     List<Tuple<string, string>> roles = new List<Tuple<string, string>>();
@@ -29686,14 +35039,14 @@ namespace WordtoXmlconversion
 
                 string currentName = string.Empty;
                 StringBuilder roleBuffer = new StringBuilder();
+                bool sawBold = false;
 
-                void FlushCurrent()
+                List<Tuple<string, string>> MapRoles(string rolesText)
                 {
-                    if (string.IsNullOrWhiteSpace(currentName)) return;
-                    string rolesText = NormalizeText(roleBuffer.ToString());
+                    rolesText = NormalizeText(rolesText ?? string.Empty);
                     rolesText = rolesText.Trim().Trim('.', ';');
                     if (rolesText.StartsWith(":")) rolesText = rolesText.Substring(1).Trim();
-                    if (rolesText.Length == 0) return;
+                    if (rolesText.Length == 0) return new List<Tuple<string, string>>();
 
                     Dictionary<string, Tuple<string, string>> roleMap = new Dictionary<string, Tuple<string, string>>(StringComparer.OrdinalIgnoreCase)
                     {
@@ -29701,6 +35054,7 @@ namespace WordtoXmlconversion
                         { "methodology", Tuple.Create("http://credit.niso.org/contributor-roles/methodology", "Methodology") },
                         { "software", Tuple.Create("http://credit.niso.org/contributor-roles/software", "Software") },
                         { "validation", Tuple.Create("http://credit.niso.org/contributor-roles/validation", "Validation") },
+                        { "visualization", Tuple.Create("http://credit.niso.org/contributor-roles/validation", "Validation") },
                         { "formal analysis", Tuple.Create("http://credit.niso.org/contributor-roles/formal-analysis", "Formal analysis") },
                         { "investigation", Tuple.Create("http://credit.niso.org/contributor-roles/investigation", "Investigation") },
                         { "resources", Tuple.Create("http://credit.niso.org/contributor-roles/resources", "Resources") },
@@ -29708,7 +35062,8 @@ namespace WordtoXmlconversion
                         { "writing original draft", Tuple.Create("http://credit.niso.org/contributor-roles/writing-original-draft", "Writing \u2013 original draft") },
                         { "writing review editing", Tuple.Create("http://credit.niso.org/contributor-roles/writing-review-editing", "Writing \u2013 review & editing") },
                         { "supervision", Tuple.Create("http://credit.niso.org/contributor-roles/supervision", "Supervision") },
-                        { "funding acquisition", Tuple.Create("http://credit.niso.org/contributor-roles/funding-acquisition", "Funding acquisition") }
+                        { "funding acquisition", Tuple.Create("http://credit.niso.org/contributor-roles/funding-acquisition", "Funding acquisition") },
+                        { "project administration", Tuple.Create("http://credit.niso.org/contributor-roles/project-administration", "Project administration") }
                     };
 
                     List<Tuple<string, string>> roles = new List<Tuple<string, string>>();
@@ -29731,7 +35086,13 @@ namespace WordtoXmlconversion
                             }
                         }
                     }
+                    return roles;
+                }
 
+                void FlushCurrent()
+                {
+                    if (string.IsNullOrWhiteSpace(currentName)) return;
+                    List<Tuple<string, string>> roles = MapRoles(roleBuffer.ToString());
                     if (roles.Count > 0)
                     {
                         result[NormalizeNameKey(currentName)] = roles;
@@ -29742,6 +35103,7 @@ namespace WordtoXmlconversion
                 {
                     if (node is XElement el && el.Name == this._ce + "bold")
                     {
+                        sawBold = true;
                         FlushCurrent();
                         currentName = NormalizeText(el.Value).Trim().TrimEnd(':');
                         roleBuffer.Clear();
@@ -29758,6 +35120,28 @@ namespace WordtoXmlconversion
                 }
 
                 FlushCurrent();
+                if (result.Count == 0 && !sawBold)
+                {
+                    string raw = NormalizeText(rolesPara.Value);
+                    if (!string.IsNullOrWhiteSpace(raw))
+                    {
+                        Regex segmentRegex = new Regex(@"(?<name>[A-Z][^:]{1,80}?)\s*:\s*(?<roles>[^.]+)(?:\.|$)");
+                        foreach (Match match in segmentRegex.Matches(raw))
+                        {
+                            if (!match.Success) continue;
+                            string name = NormalizeText(match.Groups["name"].Value).Trim().TrimEnd(':');
+                            string rolesText = match.Groups["roles"].Value;
+                            if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(rolesText)) continue;
+                            List<Tuple<string, string>> roles = MapRoles(rolesText);
+                            if (roles.Count == 0) continue;
+                            string key = NormalizeNameKey(name);
+                            if (!result.ContainsKey(key))
+                            {
+                                result[key] = roles;
+                            }
+                        }
+                    }
+                }
                 return result;
             }
 
@@ -29765,6 +35149,9 @@ namespace WordtoXmlconversion
             {
                 if (string.IsNullOrWhiteSpace(text)) return string.Empty;
                 string normalized = NormalizeText(text);
+                normalized = normalized.Replace('\u2019', '\'').Replace('\u2018', '\'');
+                normalized = Regex.Replace(normalized, @"\bP\.?\s*R\.?\s*China\b", "PR China", RegexOptions.IgnoreCase);
+                normalized = Regex.Replace(normalized, @"\b(?<city>[A-Za-z][A-Za-z\s\.'’\-]+),\s*(?<postal>\d{4,})\b", "${city} ${postal}");
                 normalized = Regex.Replace(normalized, @"\s*,\s*", ", ");
                 normalized = normalized.Trim().Trim(',', ';', '.');
                 normalized = Regex.Replace(normalized, @"\s+,", ",");
@@ -29776,7 +35163,7 @@ namespace WordtoXmlconversion
             {
                 if (string.IsNullOrWhiteSpace(value)) return false;
                 if (Regex.IsMatch(value, @"\d")) return false;
-                if (Regex.IsMatch(value, @"\b(P\.?O\.?\s*Box|Box|Street|Road|Avenue|Ave|Rd|Blvd|Boulevard)\b", RegexOptions.IgnoreCase))
+                if (Regex.IsMatch(value, @"\b(P\.?O\.?\s*Box|Box|Street|Road|Avenue|Ave|Rd|Blvd|Boulevard|District)\b", RegexOptions.IgnoreCase))
                 {
                     return false;
                 }
@@ -29791,6 +35178,15 @@ namespace WordtoXmlconversion
             {
                 XElement affiliation = new XElement(this._ce + "affiliation");
                 string normalizedText = NormalizeAffiliationText(text);
+                string sourceText = NormalizeText(text);
+                if (!string.IsNullOrWhiteSpace(sourceText))
+                {
+                    sourceText = Regex.Replace(sourceText, @"\s*,\s*", ", ");
+                    sourceText = sourceText.Replace('\u2019', '\'').Replace('\u2018', '\'');
+                    sourceText = sourceText.Trim().Trim(',', ';', '.');
+                    sourceText = Regex.Replace(sourceText, @"\s+,", ",");
+                    sourceText = Regex.Replace(sourceText, @",\s*$", "");
+                }
                 if (!string.IsNullOrWhiteSpace(normalizedText))
                 {
                     affiliation.Add(new XElement(this._ce + "textfn", new XText(normalizedText)));
@@ -29812,25 +35208,89 @@ namespace WordtoXmlconversion
                 string postal = string.Empty;
                 string city = string.Empty;
                 string state = string.Empty;
-                int postalIndex = parts.FindLastIndex(p => Regex.IsMatch(p, @"\d{4,}"));
+                int postalIndex = parts.FindLastIndex(p => Regex.IsMatch(p, @"\d"));
                 if (postalIndex >= 0)
                 {
                     string postalPart = parts[postalIndex];
-                    Match cityMatch = Regex.Match(postalPart, @"^(?<city>.*?)(?<postal>\d[\d\- ]*)$");
-                    if (cityMatch.Success)
+                    string prefix = string.Empty;
+                    string postalCandidate = string.Empty;
+                    if (Regex.IsMatch(postalPart, @"[A-Za-z]") && Regex.IsMatch(postalPart, @"\d"))
                     {
-                        city = NormalizeText(cityMatch.Groups["city"].Value);
-                        postal = NormalizeText(cityMatch.Groups["postal"].Value);
+                        bool canSplit = postalIndex > 0 && LooksLikeLocationToken(parts[postalIndex - 1]);
+                        if (canSplit && postalPart.IndexOf(' ') > 0)
+                        {
+                            Match mixedMatch = Regex.Match(postalPart,
+                                @"^(?<prefix>[A-Za-z][A-Za-z\s\.'’\-]{0,20})\s+(?<postal>[A-Za-z0-9\- ]*\d[A-Za-z0-9\- ]*)$");
+                            if (mixedMatch.Success && !Regex.IsMatch(mixedMatch.Groups["prefix"].Value, @"\d"))
+                            {
+                                prefix = NormalizeText(mixedMatch.Groups["prefix"].Value);
+                                postalCandidate = NormalizeText(mixedMatch.Groups["postal"].Value);
+                            }
+                            else
+                            {
+                                postalCandidate = NormalizeText(postalPart);
+                            }
+                        }
+                        else
+                        {
+                            postalCandidate = NormalizeText(postalPart);
+                        }
                     }
                     else
                     {
-                        postal = NormalizeText(postalPart);
-                        if (postalIndex > 0 && !Regex.IsMatch(parts[postalIndex - 1], @"\d") && LooksLikeLocationToken(parts[postalIndex - 1]))
+                        Match cityMatch = Regex.Match(postalPart, @"^(?<prefix>.*?)(?<postal>\d[\d\- ]*)$");
+                        if (cityMatch.Success)
                         {
-                            city = parts[postalIndex - 1];
+                            prefix = NormalizeText(cityMatch.Groups["prefix"].Value);
+                            postalCandidate = NormalizeText(cityMatch.Groups["postal"].Value);
+                        }
+                        else
+                        {
+                            postalCandidate = NormalizeText(postalPart);
+                        }
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(postalCandidate))
+                    {
+                        postal = postalCandidate;
+                        if (!string.IsNullOrWhiteSpace(prefix))
+                        {
+                            if (postalIndex > 0 && LooksLikeLocationToken(parts[postalIndex - 1]) && LooksLikeLocationToken(prefix))
+                            {
+                                if (string.IsNullOrWhiteSpace(city)) city = parts[postalIndex - 1];
+                                if (string.IsNullOrWhiteSpace(state)) state = prefix;
+                                parts.RemoveAt(postalIndex - 1);
+                                postalIndex -= 1;
+                            }
+                            else if (string.IsNullOrWhiteSpace(city) && LooksLikeLocationToken(prefix))
+                            {
+                                city = prefix;
+                            }
+                            else if (string.IsNullOrWhiteSpace(state) && LooksLikeLocationToken(prefix))
+                            {
+                                state = prefix;
+                            }
                         }
                     }
                     parts.RemoveAt(postalIndex);
+                }
+
+                if (string.IsNullOrWhiteSpace(city) &&
+                    !string.IsNullOrWhiteSpace(postal) &&
+                    postal.IndexOf(' ') > 0)
+                {
+                    Match cityPostalMatch = Regex.Match(postal,
+                        @"^(?<prefix>[A-Za-z][A-Za-z\s\.'’\-]{0,20})\s+(?<postal>\d[\d\- ]*)$");
+                    if (cityPostalMatch.Success && !Regex.IsMatch(cityPostalMatch.Groups["prefix"].Value, @"\d"))
+                    {
+                        string prefixCity = NormalizeText(cityPostalMatch.Groups["prefix"].Value);
+                        string numericPostal = NormalizeText(cityPostalMatch.Groups["postal"].Value);
+                        if (!string.IsNullOrWhiteSpace(prefixCity) && !string.IsNullOrWhiteSpace(numericPostal))
+                        {
+                            city = prefixCity;
+                            postal = numericPostal;
+                        }
+                    }
                 }
 
                 if (parts.Count >= 2 && LooksLikeLocationToken(parts[parts.Count - 1]) && LooksLikeLocationToken(parts[parts.Count - 2]))
@@ -29857,8 +35317,35 @@ namespace WordtoXmlconversion
                     parts.RemoveAt(parts.Count - 1);
                 }
 
+                if (string.IsNullOrWhiteSpace(city) && !string.IsNullOrWhiteSpace(state) &&
+                    !string.IsNullOrWhiteSpace(postal) &&
+                    Regex.IsMatch(postal, @"[A-Za-z]") && Regex.IsMatch(postal, @"\d") &&
+                    postal.IndexOf(' ') > 0)
+                {
+                    Match cityPostalMatch = Regex.Match(postal,
+                        @"^(?<prefix>[A-Za-z][A-Za-z\s\.'’\-]{0,20})\s+(?<postal>\d[\d\- ]*)$");
+                    if (cityPostalMatch.Success && !Regex.IsMatch(cityPostalMatch.Groups["prefix"].Value, @"\d"))
+                    {
+                        string prefixCity = NormalizeText(cityPostalMatch.Groups["prefix"].Value);
+                        string numericPostal = NormalizeText(cityPostalMatch.Groups["postal"].Value);
+                        if (!string.IsNullOrWhiteSpace(prefixCity) && !string.IsNullOrWhiteSpace(numericPostal))
+                        {
+                            city = prefixCity;
+                            postal = numericPostal;
+                        }
+                    }
+                }
+
                 List<string> organizations = new List<string>();
                 List<string> addressLines = new List<string>();
+                if (parts.Count >= 3 &&
+                    Regex.IsMatch(parts[0], @"\b(Department|Division|Center|Centre|Institute|School|College|Faculty|Laboratory|Lab)\b", RegexOptions.IgnoreCase) &&
+                    Regex.IsMatch(parts[1], @"\b(Center|Centre|Institute|School|College|Faculty|Laboratory|Lab)\b", RegexOptions.IgnoreCase) &&
+                    Regex.IsMatch(parts[2], @"\bUniversity\b", RegexOptions.IgnoreCase))
+                {
+                    parts[0] = parts[0] + ", " + parts[1];
+                    parts.RemoveAt(1);
+                }
                 foreach (string part in parts)
                 {
                     if (string.Equals(part, city, StringComparison.OrdinalIgnoreCase)) continue;
@@ -29906,18 +35393,8 @@ namespace WordtoXmlconversion
                 {
                     affiliation.Add(saAff);
                 }
-                if (!string.IsNullOrWhiteSpace(normalizedText))
+                if (!string.IsNullOrWhiteSpace(sourceText))
                 {
-                    string sourceText = normalizedText;
-                    if (!string.IsNullOrWhiteSpace(city) && !string.IsNullOrWhiteSpace(postal))
-                    {
-                        string cityPostal = city + " " + postal;
-                        if (sourceText.IndexOf(cityPostal, StringComparison.OrdinalIgnoreCase) >= 0)
-                        {
-                            Regex cityPostalRegex = new Regex(Regex.Escape(cityPostal), RegexOptions.IgnoreCase);
-                            sourceText = cityPostalRegex.Replace(sourceText, city + ", " + postal);
-                        }
-                    }
                     if (!string.IsNullOrWhiteSpace(postal) &&
                         Regex.IsMatch(normalizedText, @"\bP\.?O\.?\s*Box\b", RegexOptions.IgnoreCase) &&
                         !Regex.IsMatch(sourceText, @"\bPostal Code\b", RegexOptions.IgnoreCase))
@@ -29933,15 +35410,15 @@ namespace WordtoXmlconversion
             void ApplyRolesAndEmails(XElement author, Dictionary<string, List<Tuple<string, string>>> rolesByName,
                 Dictionary<string, string> emailByName, string fallbackEmail, bool isCorresponding, Func<string, string> nextId)
             {
-                string given = NormalizeText(author.Element(this._ce + "given-name")?.Value ?? string.Empty);
-                string surname = NormalizeText(author.Element(this._ce + "surname")?.Value ?? string.Empty);
+                string given = NormalizeText(ChildElementByLocal(author, "given-name")?.Value ?? string.Empty);
+                string surname = NormalizeText(ChildElementByLocal(author, "surname")?.Value ?? string.Empty);
                 string key = NormalizeNameKey($"{given} {surname}");
 
                 if (rolesByName.TryGetValue(key, out List<Tuple<string, string>> roles))
                 {
-                    author.Elements(this._ce + "contributor-role").Remove();
-                    XElement insertBefore = author.Elements(this._ce + "cross-ref").FirstOrDefault() ??
-                                             author.Elements(this._ce + "e-address").FirstOrDefault();
+                    ChildElementsByLocal(author, "contributor-role").Remove();
+                    XElement insertBefore = ChildElementsByLocal(author, "cross-ref").FirstOrDefault() ??
+                                             ChildElementsByLocal(author, "e-address").FirstOrDefault();
                     foreach (Tuple<string, string> role in roles)
                     {
                         XElement roleNode = new XElement(this._ce + "contributor-role",
@@ -29968,7 +35445,7 @@ namespace WordtoXmlconversion
                     email = fallbackEmail;
                 }
 
-                if (!string.IsNullOrWhiteSpace(email) && !author.Elements(this._ce + "e-address").Any())
+                if (!string.IsNullOrWhiteSpace(email) && !ChildElementsByLocal(author, "e-address").Any())
                 {
                     XElement emailNode = new XElement(this._ce + "e-address",
                         new XAttribute(this._xlink + "href", "mailto:" + email),
@@ -29982,11 +35459,16 @@ namespace WordtoXmlconversion
                 }
             }
 
-            XElement authorLine = FindAuthorLine(asmlDoc);
-            if (authorLine == null) return;
-
-            List<AuthorInfo> authorInfos = ParseAuthors(authorLine);
-            if (authorInfos.Count == 0) return;
+            XElement authorLine = null;
+            List<AuthorInfo> authorInfos = new List<AuthorInfo>();
+            if (asmlDoc != null)
+            {
+                authorLine = FindAuthorLine(asmlDoc);
+                if (authorLine != null)
+                {
+                    authorInfos = ParseAuthors(authorLine);
+                }
+            }
 
             int shortSurnameCount = authorInfos.Count(a => string.IsNullOrWhiteSpace(a.Surname) || a.Surname.Length <= 1);
             if (authorInfos.Count > 1 && shortSurnameCount > (authorInfos.Count / 2))
@@ -29994,12 +35476,25 @@ namespace WordtoXmlconversion
                 return;
             }
 
-            Dictionary<string, string> affiliationMap = ParseAffiliations(asmlDoc, authorLine);
+            Dictionary<string, string> affiliationMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            Tuple<string, string> equalContribution = null;
+            if (authorLine != null && asmlDoc != null)
+            {
+                affiliationMap = ParseAffiliations(asmlDoc, authorLine);
+                equalContribution = ParseEqualContributionFootnote(asmlDoc, authorLine);
+            }
+            if (affiliationMap.Count == 0)
+            {
+                affiliationMap = ParseAffiliationsFromBody();
+            }
             if (affiliationMap.Count > 6)
             {
                 affiliationMap.Clear();
             }
             string corrAff = ExtractCorrespondingAffiliation(asmlDoc);
+            Tuple<string, XElement> corrDetails = ExtractCorrespondingDetailsFromAsml(asmlDoc);
+            string corrAddress = corrDetails?.Item1 ?? string.Empty;
+            XElement corrSaAff = corrDetails?.Item2;
             if (!string.IsNullOrWhiteSpace(corrAff))
             {
                 if (affiliationMap.Count == 1)
@@ -30013,6 +35508,52 @@ namespace WordtoXmlconversion
                 else if (affiliationMap.Count == 0)
                 {
                     affiliationMap["a"] = corrAff;
+                }
+            }
+
+            Dictionary<string, string> affiliationKeyMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            bool numericToLetters = false;
+            if (affiliationMap.Count > 0)
+            {
+                bool hasAlpha = affiliationMap.Keys.Any(k => Regex.IsMatch(k, @"[A-Za-z]"));
+                bool hasNumeric = affiliationMap.Keys.Any(k => Regex.IsMatch(k, @"^\d+$"));
+                if (hasNumeric && !hasAlpha)
+                {
+                    numericToLetters = true;
+                    int index = 0;
+                    foreach (var item in affiliationMap.Keys
+                                 .Select(k => new { Key = k, Num = int.TryParse(k, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) ? n : int.MaxValue })
+                                 .OrderBy(k => k.Num)
+                                 .ThenBy(k => k.Key, StringComparer.OrdinalIgnoreCase))
+                    {
+                        if (index < 26)
+                        {
+                            affiliationKeyMap[item.Key] = ((char)('a' + index)).ToString();
+                        }
+                        else
+                        {
+                            affiliationKeyMap[item.Key] = item.Key;
+                        }
+                        index++;
+                    }
+
+                    Dictionary<string, string> remapped = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                    foreach (KeyValuePair<string, string> kv in affiliationMap)
+                    {
+                        string mapped = affiliationKeyMap.TryGetValue(kv.Key, out string mappedKey) ? mappedKey : kv.Key;
+                        if (!remapped.ContainsKey(mapped))
+                        {
+                            remapped[mapped] = kv.Value;
+                        }
+                    }
+                    affiliationMap = remapped;
+                }
+                else
+                {
+                    foreach (string key in affiliationMap.Keys)
+                    {
+                        affiliationKeyMap[key] = key;
+                    }
                 }
             }
 
@@ -30036,6 +35577,54 @@ namespace WordtoXmlconversion
                 return candidate;
             }
 
+            string equalContributionMarker = equalContribution?.Item1 ?? string.Empty;
+            string equalContributionText = equalContribution?.Item2 ?? string.Empty;
+            string equalContributionLabel = equalContributionMarker;
+            if (numericToLetters && !string.IsNullOrWhiteSpace(equalContributionMarker) &&
+                Regex.IsMatch(equalContributionMarker, @"^\d+$"))
+            {
+                equalContributionLabel = "1";
+            }
+
+            XElement existingFootnote = ChildElementByLocal(authorGroup, "footnote");
+            string equalContributionId = null;
+            bool addEqualFootnote = false;
+            if (!string.IsNullOrWhiteSpace(equalContributionText))
+            {
+                if (existingFootnote != null)
+                {
+                    equalContributionId = existingFootnote.Attribute("id")?.Value;
+                    if (string.IsNullOrWhiteSpace(equalContributionId))
+                    {
+                        equalContributionId = NextId("fn");
+                        existingFootnote.SetAttributeValue("id", equalContributionId);
+                    }
+                    XElement label = existingFootnote.Element(this._ce + "label");
+                    if (label != null)
+                    {
+                        label.Value = equalContributionLabel;
+                    }
+                    else
+                    {
+                        existingFootnote.AddFirst(new XElement(this._ce + "label", new XText(equalContributionLabel)));
+                    }
+                    XElement notePara = existingFootnote.Element(this._ce + "note-para");
+                    if (notePara != null)
+                    {
+                        notePara.Value = equalContributionText;
+                    }
+                    else
+                    {
+                        existingFootnote.Add(new XElement(this._ce + "note-para", new XText(equalContributionText)));
+                    }
+                }
+                else
+                {
+                    equalContributionId = NextId("fn");
+                    addEqualFootnote = true;
+                }
+            }
+
             Dictionary<string, string> affiliationRefIds = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (string key in affiliationMap.Keys.OrderBy(k => k, StringComparer.OrdinalIgnoreCase))
             {
@@ -30044,7 +35633,7 @@ namespace WordtoXmlconversion
 
             bool needsCorrespondence = authorInfos.Any(a => a.IsCorresponding || a.Markers.Any(m => string.Equals(m, "*", StringComparison.Ordinal)));
             string correspondenceId = null;
-            XElement existingCorrespondence = authorGroup.Element(this._ce + "correspondence");
+            XElement existingCorrespondence = ChildElementByLocal(authorGroup, "correspondence");
             if (needsCorrespondence)
             {
                 correspondenceId = existingCorrespondence?.Attribute("id")?.Value;
@@ -30065,6 +35654,12 @@ namespace WordtoXmlconversion
                 author.Add(new XElement(this._ce + "cross-ref",
                     new XAttribute("refid", refId),
                     new XElement(this._ce + "sup", new XText(supValue))));
+            }
+
+            string NormalizeAffiliationMarker(string marker)
+            {
+                if (string.IsNullOrWhiteSpace(marker)) return marker;
+                return affiliationKeyMap.TryGetValue(marker, out string mapped) ? mapped : marker;
             }
 
             string ExtractIdSuffix(string id)
@@ -30097,10 +35692,15 @@ namespace WordtoXmlconversion
                 }
             }
 
-            List<XElement> existingAuthors = authorGroup.Elements(this._ce + "author").ToList();
+            List<XElement> existingAuthors = ChildElementsByLocal(authorGroup, "author").ToList();
+            if (authorInfos.Count == 0 && existingAuthors.Count == 0)
+            {
+                return;
+            }
+
             if (authorInfos.Count > 0 && existingAuthors.Count == 0)
             {
-                authorGroup.Elements(this._ce + "text").Remove();
+                ChildElementsByLocal(authorGroup, "text").Remove();
                 for (int i = 0; i < authorInfos.Count; i++)
                 {
                     AuthorInfo info = authorInfos[i];
@@ -30125,15 +35725,24 @@ namespace WordtoXmlconversion
                             }
                             continue;
                         }
+                        if (!string.IsNullOrWhiteSpace(equalContributionMarker) &&
+                            string.Equals(marker, equalContributionMarker, StringComparison.OrdinalIgnoreCase) &&
+                            !string.IsNullOrWhiteSpace(equalContributionId))
+                        {
+                            AddCrossRef(author, equalContributionLabel, equalContributionId);
+                            continue;
+                        }
+                        string normalizedMarker = NormalizeAffiliationMarker(marker);
                         if (affiliationRefIds.Count == 1 &&
-                            affiliationRefIds.ContainsKey(marker) &&
-                            info.Markers.All(m => string.Equals(m, marker, StringComparison.OrdinalIgnoreCase)))
+                            affiliationRefIds.ContainsKey(normalizedMarker) &&
+                            info.Markers.All(m => string.Equals(NormalizeAffiliationMarker(m), normalizedMarker, StringComparison.OrdinalIgnoreCase) ||
+                                                  string.Equals(m, equalContributionMarker, StringComparison.OrdinalIgnoreCase)))
                         {
                             continue;
                         }
-                        if (affiliationRefIds.TryGetValue(marker, out string refId))
+                        if (affiliationRefIds.TryGetValue(normalizedMarker, out string refId))
                         {
-                            AddCrossRef(author, marker, refId);
+                            AddCrossRef(author, normalizedMarker, refId);
                         }
                     }
                     if (info.IsCorresponding && !info.Markers.Contains("*") && !hasCorr && !string.IsNullOrWhiteSpace(correspondenceId))
@@ -30142,7 +35751,7 @@ namespace WordtoXmlconversion
                     }
                     authorGroup.Add(author);
                 }
-                existingAuthors = authorGroup.Elements(this._ce + "author").ToList();
+                existingAuthors = ChildElementsByLocal(authorGroup, "author").ToList();
             }
             else if (authorInfos.Count > 0 && (existingAuthors.Count == authorInfos.Count))
             {
@@ -30176,15 +35785,24 @@ namespace WordtoXmlconversion
                             }
                             continue;
                         }
+                        if (!string.IsNullOrWhiteSpace(equalContributionMarker) &&
+                            string.Equals(marker, equalContributionMarker, StringComparison.OrdinalIgnoreCase) &&
+                            !string.IsNullOrWhiteSpace(equalContributionId))
+                        {
+                            AddCrossRef(author, equalContributionLabel, equalContributionId);
+                            continue;
+                        }
+                        string normalizedMarker = NormalizeAffiliationMarker(marker);
                         if (affiliationRefIds.Count == 1 &&
-                            affiliationRefIds.ContainsKey(marker) &&
-                            info.Markers.All(m => string.Equals(m, marker, StringComparison.OrdinalIgnoreCase)))
+                            affiliationRefIds.ContainsKey(normalizedMarker) &&
+                            info.Markers.All(m => string.Equals(NormalizeAffiliationMarker(m), normalizedMarker, StringComparison.OrdinalIgnoreCase) ||
+                                                  string.Equals(m, equalContributionMarker, StringComparison.OrdinalIgnoreCase)))
                         {
                             continue;
                         }
-                        if (affiliationRefIds.TryGetValue(marker, out string refId))
+                        if (affiliationRefIds.TryGetValue(normalizedMarker, out string refId))
                         {
-                            AddCrossRef(author, marker, refId);
+                            AddCrossRef(author, normalizedMarker, refId);
                         }
                     }
                     if (info.IsCorresponding && !info.Markers.Contains("*") && !hasCorr && !string.IsNullOrWhiteSpace(correspondenceId))
@@ -30193,7 +35811,7 @@ namespace WordtoXmlconversion
                     }
                     authorGroup.Add(author);
                 }
-                existingAuthors = authorGroup.Elements(this._ce + "author").ToList();
+                existingAuthors = ChildElementsByLocal(authorGroup, "author").ToList();
             }
             else if (existingAuthors.Count > 0 && authorInfos.Count > 0)
             {
@@ -30202,11 +35820,11 @@ namespace WordtoXmlconversion
                 {
                     AuthorInfo info = authorInfos[i];
                     XElement author = existingAuthors[i];
-                    List<XElement> emailNodes = author.Elements(this._ce + "e-address").ToList();
+                    List<XElement> emailNodes = ChildElementsByLocal(author, "e-address").ToList();
                     foreach (XElement emailNode in emailNodes) emailNode.Remove();
-                    author.Elements(this._ce + "given-name").Remove();
-                    author.Elements(this._ce + "surname").Remove();
-                    author.Elements(this._ce + "cross-ref").Remove();
+                    ChildElementsByLocal(author, "given-name").Remove();
+                    ChildElementsByLocal(author, "surname").Remove();
+                    ChildElementsByLocal(author, "cross-ref").Remove();
                     if (!string.IsNullOrWhiteSpace(info.Given))
                     {
                         author.AddFirst(new XElement(this._ce + "given-name", new XText(info.Given)));
@@ -30227,15 +35845,24 @@ namespace WordtoXmlconversion
                             }
                             continue;
                         }
+                        if (!string.IsNullOrWhiteSpace(equalContributionMarker) &&
+                            string.Equals(marker, equalContributionMarker, StringComparison.OrdinalIgnoreCase) &&
+                            !string.IsNullOrWhiteSpace(equalContributionId))
+                        {
+                            AddCrossRef(author, equalContributionLabel, equalContributionId);
+                            continue;
+                        }
+                        string normalizedMarker = NormalizeAffiliationMarker(marker);
                         if (affiliationRefIds.Count == 1 &&
-                            affiliationRefIds.ContainsKey(marker) &&
-                            info.Markers.All(m => string.Equals(m, marker, StringComparison.OrdinalIgnoreCase)))
+                            affiliationRefIds.ContainsKey(normalizedMarker) &&
+                            info.Markers.All(m => string.Equals(NormalizeAffiliationMarker(m), normalizedMarker, StringComparison.OrdinalIgnoreCase) ||
+                                                  string.Equals(m, equalContributionMarker, StringComparison.OrdinalIgnoreCase)))
                         {
                             continue;
                         }
-                        if (affiliationRefIds.TryGetValue(marker, out string refId))
+                        if (affiliationRefIds.TryGetValue(normalizedMarker, out string refId))
                         {
-                            AddCrossRef(author, marker, refId);
+                            AddCrossRef(author, normalizedMarker, refId);
                         }
                     }
                     if (info.IsCorresponding && !info.Markers.Contains("*") && !hasCorr && !string.IsNullOrWhiteSpace(correspondenceId))
@@ -30252,15 +35879,15 @@ namespace WordtoXmlconversion
             {
                 foreach (XElement author in existingAuthors)
                 {
-                    string given = NormalizeText(author.Element(this._ce + "given-name")?.Value ?? string.Empty);
-                    string surname = NormalizeText(author.Element(this._ce + "surname")?.Value ?? string.Empty);
+                    string given = NormalizeText(ChildElementByLocal(author, "given-name")?.Value ?? string.Empty);
+                    string surname = NormalizeText(ChildElementByLocal(author, "surname")?.Value ?? string.Empty);
                     if (Regex.IsMatch(surname, @"^[A-Za-z]$") && given.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length > 1)
                     {
                         string[] tokens = given.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                         string newSurname = tokens[tokens.Length - 1];
                         string newGiven = string.Join(" ", tokens.Take(tokens.Length - 1));
-                        author.Element(this._ce + "given-name")?.Remove();
-                        author.Element(this._ce + "surname")?.Remove();
+                        ChildElementByLocal(author, "given-name")?.Remove();
+                        ChildElementByLocal(author, "surname")?.Remove();
                         author.AddFirst(new XElement(this._ce + "given-name", new XText(newGiven)));
                         author.Add(new XElement(this._ce + "surname", new XText(newSurname)));
                         if (affiliationRefIds.TryGetValue(surname, out string refId))
@@ -30273,7 +35900,14 @@ namespace WordtoXmlconversion
 
             if (affiliationMap.Count > 0)
             {
-                authorGroup.Elements(this._ce + "affiliation").Remove();
+                ChildElementsByLocal(authorGroup, "affiliation").Remove();
+                XElement insertAfter = authorGroup.Elements().LastOrDefault(e =>
+                {
+                    string local = e.Name.LocalName;
+                    return local == "author" || local == "collaboration" || local == "text";
+                });
+                XElement insertBefore = ChildElementsByLocal(authorGroup, "correspondence").FirstOrDefault() ??
+                                        ChildElementsByLocal(authorGroup, "footnote").FirstOrDefault();
                 foreach (string key in affiliationMap.Keys.OrderBy(k => k, StringComparer.OrdinalIgnoreCase))
                 {
                     string text = affiliationMap[key];
@@ -30288,28 +35922,74 @@ namespace WordtoXmlconversion
                         affiliation.SetAttributeValue("id", refId);
                         string suffix = ExtractIdSuffix(refId);
                         XElement textfn = affiliation.Element(this._ce + "textfn");
-                        if (textfn != null && textfn.Attribute("id") == null && !string.IsNullOrWhiteSpace(suffix))
+                        if (textfn != null && !string.IsNullOrWhiteSpace(suffix))
                         {
-                            textfn.SetAttributeValue("id", "tn" + suffix);
-                            usedIds.Add("tn" + suffix);
+                            string textId = "tn" + suffix;
+                            textfn.SetAttributeValue("id", textId);
+                            usedIds.Add(textId);
                         }
                         XElement sourceText = affiliation.Element(this._ce + "source-text");
-                        if (sourceText != null && sourceText.Attribute("id") == null && !string.IsNullOrWhiteSpace(suffix))
+                        if (sourceText != null && !string.IsNullOrWhiteSpace(suffix))
                         {
                             string sourceId = "se" + suffix;
                             sourceText.SetAttributeValue("id", sourceId);
                             usedIds.Add(sourceId);
                         }
                     }
-                    authorGroup.Add(affiliation);
+                    if (insertAfter != null)
+                    {
+                        insertAfter.AddAfterSelf(affiliation);
+                        insertAfter = affiliation;
+                    }
+                    else if (insertBefore != null)
+                    {
+                        insertBefore.AddBeforeSelf(affiliation);
+                    }
+                    else
+                    {
+                        authorGroup.Add(affiliation);
+                    }
+                }
+            }
+
+            if (affiliationMap.Count == 0)
+            {
+                List<XElement> existingAffiliations = ChildElementsByLocal(authorGroup, "affiliation").ToList();
+                if (existingAffiliations.Count > 0)
+                {
+                    XElement insertAfter = authorGroup.Elements().LastOrDefault(e =>
+                    {
+                        string local = e.Name.LocalName;
+                        return local == "author" || local == "collaboration" || local == "text";
+                    });
+                    XElement insertBefore = ChildElementsByLocal(authorGroup, "correspondence").FirstOrDefault() ??
+                                            ChildElementsByLocal(authorGroup, "footnote").FirstOrDefault();
+                    foreach (XElement affiliation in existingAffiliations)
+                    {
+                        affiliation.Remove();
+                        if (insertAfter != null)
+                        {
+                            insertAfter.AddAfterSelf(affiliation);
+                            insertAfter = affiliation;
+                        }
+                        else if (insertBefore != null)
+                        {
+                            insertBefore.AddBeforeSelf(affiliation);
+                        }
+                        else
+                        {
+                            authorGroup.Add(affiliation);
+                        }
+                    }
                 }
             }
 
             void ResequenceSourceTextOutsideAuthorGroup()
             {
                 List<XElement> groupSourceTexts = authorGroup
-                    .Descendants(this._ce + "affiliation")
-                    .Elements(this._ce + "source-text")
+                    .Descendants()
+                    .Where(e => e.Name.LocalName == "affiliation")
+                    .SelectMany(a => a.Elements().Where(e => e.Name.LocalName == "source-text"))
                     .ToList();
                 if (groupSourceTexts.Count == 0) return;
 
@@ -30327,8 +36007,8 @@ namespace WordtoXmlconversion
                 int next = maxSuffix + 5;
                 HashSet<XElement> groupSourceTextSet = new HashSet<XElement>(groupSourceTexts);
                 List<XElement> otherSourceTexts = this._doc
-                    .XPathSelectElements("//ce:source-text", this._nsm)
-                    .Where(st => !groupSourceTextSet.Contains(st))
+                    .Descendants()
+                    .Where(st => st.Name.LocalName == "source-text" && !groupSourceTextSet.Contains(st))
                     .ToList();
                 if (otherSourceTexts.Count == 0) return;
 
@@ -30348,10 +36028,10 @@ namespace WordtoXmlconversion
             ResequenceSourceTextOutsideAuthorGroup();
 
             string fallbackEmail = unnamedEmails.FirstOrDefault() ?? string.Empty;
-            foreach (XElement author in authorGroup.Elements(this._ce + "author"))
+            foreach (XElement author in ChildElementsByLocal(authorGroup, "author"))
             {
-                bool isCorresponding = author.Elements(this._ce + "cross-ref")
-                    .SelectMany(cr => cr.Elements(this._ce + "sup"))
+                bool isCorresponding = ChildElementsByLocal(author, "cross-ref")
+                    .SelectMany(cr => cr.Elements().Where(e => e.Name.LocalName == "sup"))
                     .Any(s => s.Value.Trim() == "\u204e");
                 ApplyRolesAndEmails(author, rolesByName, emailByName, fallbackEmail, isCorresponding, NextId);
             }
@@ -30362,6 +36042,83 @@ namespace WordtoXmlconversion
                     new XAttribute("id", correspondenceId),
                     new XElement(this._ce + "label", new XText("\u204e")),
                     new XElement(this._ce + "text", new XText("Corresponding author."))));
+            }
+
+            if (!string.IsNullOrWhiteSpace(corrAddress))
+            {
+                XElement corrNode = ChildElementByLocal(authorGroup, "correspondence");
+                if (corrNode != null)
+                {
+                    XElement textNode = corrNode.Element(this._ce + "text");
+                    string normalized = NormalizeText(textNode?.Value ?? string.Empty);
+                    string newText = "Corresponding author at: " + corrAddress.Trim().TrimEnd('.') + ".";
+                    if (textNode == null)
+                    {
+                        textNode = new XElement(this._ce + "text", new XText(newText));
+                        corrNode.Add(textNode);
+                    }
+                    else if (string.IsNullOrWhiteSpace(normalized) ||
+                             normalized.Equals("Corresponding author.", StringComparison.OrdinalIgnoreCase) ||
+                             normalized.StartsWith("Corresponding author", StringComparison.OrdinalIgnoreCase))
+                    {
+                        textNode.Value = newText;
+                    }
+
+                    if (corrSaAff != null && !corrNode.Elements(this._sa + "affiliation").Any())
+                    {
+                        corrNode.Add(new XElement(corrSaAff));
+                    }
+                }
+            }
+
+            if (addEqualFootnote && !string.IsNullOrWhiteSpace(equalContributionId))
+            {
+                authorGroup.Add(new XElement(this._ce + "footnote",
+                    new XAttribute("id", equalContributionId),
+                    new XElement(this._ce + "label", new XText(equalContributionLabel)),
+                    new XElement(this._ce + "note-para", new XText(equalContributionText))));
+            }
+
+            void RemoveLeadingAffiliationSectionsFromBody(HashSet<string> normalizedAffiliations)
+            {
+                if (normalizedAffiliations == null || normalizedAffiliations.Count == 0) return;
+                XElement body = this._doc.Root.Element("body") ?? this._doc.Root.Descendants().FirstOrDefault(e => e.Name.LocalName == "body");
+                if (body == null) return;
+                XElement sectionsContainer = body.Element(this._ce + "sections") ??
+                                             body.Elements().FirstOrDefault(e => e.Name.LocalName == "sections");
+                if (sectionsContainer == null) return;
+                List<XElement> sections = sectionsContainer.Elements().Where(e => e.Name.LocalName == "section").ToList();
+                if (sections.Count == 0) return;
+
+                int firstNonAff = -1;
+                for (int i = 0; i < sections.Count; i++)
+                {
+                    string title = NormalizeText(sections[i].Element(this._ce + "section-title")?.Value ?? string.Empty);
+                    if (string.IsNullOrWhiteSpace(title)) continue;
+                    if (!normalizedAffiliations.Contains(title))
+                    {
+                        firstNonAff = i;
+                        break;
+                    }
+                }
+
+                if (firstNonAff <= 0) return;
+                for (int i = 0; i < firstNonAff; i++)
+                {
+                    string title = NormalizeText(sections[i].Element(this._ce + "section-title")?.Value ?? string.Empty);
+                    if (normalizedAffiliations.Contains(title))
+                    {
+                        sections[i].Remove();
+                    }
+                }
+            }
+
+            if (affiliationMap.Count > 0)
+            {
+                HashSet<string> affiliationTitles = new HashSet<string>(affiliationMap.Values
+                    .Select(v => NormalizeText(v))
+                    .Where(v => !string.IsNullOrWhiteSpace(v)), StringComparer.OrdinalIgnoreCase);
+                RemoveLeadingAffiliationSectionsFromBody(affiliationTitles);
             }
 
             string baseSuffix = ExtractIdSuffix(correspondenceId);
@@ -30377,7 +36134,7 @@ namespace WordtoXmlconversion
                     usedIds.Add("ag" + baseSuffix);
                 }
                 int authorIndex = 0;
-                foreach (XElement author in authorGroup.Elements(this._ce + "author"))
+                foreach (XElement author in ChildElementsByLocal(authorGroup, "author"))
                 {
                     if (author.Attribute("id") == null)
                     {

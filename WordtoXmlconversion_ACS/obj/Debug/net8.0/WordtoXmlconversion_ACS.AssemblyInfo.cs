@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WordtoXmlconversion_ACS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("2.0.4")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a27538b18067fdf09954c23d2ca3a5d8bcf3b792")]
 [assembly: System.Reflection.AssemblyProductAttribute("WordtoXmlconversion_ACS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WordtoXmlconversion_ACS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("2.0.4")]

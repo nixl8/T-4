@@ -1,0 +1,144 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<?xml-stylesheet type="text/xsl" href="ptsiiiorder.xsl" ?><!DOCTYPE orders SYSTEM "ptsiiiorder153.dtd">
+<orders>
+   <order>
+      <time day="25" month="09" yr="2024" hr="14" min="03" sec="32"/>
+      <po-number>T10991228</po-number>
+      <prod-site>ESCH - Elsevier India Pvt Ltd.</prod-site>
+      <opco>OCNL - Operating Company Elsevier B.V.</opco>
+      <stage step="PROOF"/>
+      <executor type="TYPESETTER" addressee="yes">
+         <exec-code>SPIPY</exec-code>
+         <exec-name>SPI Technologies, Pondy</exec-name>
+         <aff>
+            <address>SPI Techn. India Pvt. LTD.</address>
+            <address-contd>Gothi, Ind. Vlg, R.S.No. 4/5 &amp; 4/6</address-contd>
+            <zipcode zipcode-pos="AFTERCTY">605 009</zipcode>
+            <cty>Puducherry</cty>
+            <cny>India</cny>
+            <tel>+91 8825419829</tel>
+         </aff>
+      </executor>
+      <executor type="WAREHOUSE" addressee="no">
+         <exec-code>AIRBU</exec-code>
+         <exec-name>Air Business Limited</exec-name>
+         <aff>
+            <address>The Merlin Centre</address>
+            <address-contd>Acrewood Way</address-contd>
+            <zipcode zipcode-pos="AFTERCTY">AL4 0JY</zipcode>
+            <cty>St Albans, Hertfordshire</cty>
+            <cny>United Kingdom</cny>
+            <tel>+44(0)1727 890600</tel>
+         </aff>
+      </executor>
+      <executor type="COMPOSITOR" addressee="no">
+         <exec-code>TNQCP</exec-code>
+         <exec-name>TnQ (CPC)</exec-name>
+         <aff>
+            <address>Plot no. 4/600, 4/197, Phase II</address>
+            <address-contd>Dr. VSI Estate, Kottivakkam</address-contd>
+            <zipcode zipcode-pos="AFTERCTY">600 041</zipcode>
+            <cty>Thiruvanmiyur, Chennai</cty>
+            <cny>India</cny>
+            <tel>+91-44-24426085,6,7</tel>
+            <fax>+91-44-24426088</fax>
+         </aff>
+      </executor>
+      <item-info>
+         <language>English</language>
+         <crossmark>no</crossmark>
+         <jid>JPB</jid>
+         <issn>1011-1344</issn>
+         <aid>113039</aid>
+         <pii>S1011-1344(24)00199-4</pii>
+         <article-number>113039</article-number>
+         <doi>10.1016/j.jphotobiol.2024.113039</doi>
+         <item-title>Integrating multi-spectral imaging and Raman spectroscopy for in vivo endoscopic assessment of rat intestinal tract</item-title>
+         <eo-item-nr>JPHOTOBIOL-D-24-00447</eo-item-nr>
+         <e-submission-item-nr>JPB_JPHOTOBIOL-D-24-00447</e-submission-item-nr>
+         <received-date>
+            <date day="25" month="04" yr="2024"/>
+         </received-date>
+         <revised-date>
+            <date day="16" month="08" yr="2024"/>
+         </revised-date>
+         <accept-date>
+            <date day="25" month="09" yr="2024"/>
+         </accept-date>
+         <cpc>Y</cpc>
+         <in-scope-cpc type="Y"/>
+         <prd-type-as-sent>FTP</prd-type-as-sent>
+         <milestone type="ACCEPTED"/>
+         <online-version type="print"/>
+         <pit>FLA</pit>
+         <copy-edit-content required="no"/>
+         <no-mns-pages>1</no-mns-pages>
+         <no-phys-figs>6</no-phys-figs>
+         <no-bw-figs>6</no-bw-figs>
+         <no-web-colour-figs>0</no-web-colour-figs>
+         <no-colour-figs>0</no-colour-figs>
+         <no-e-components>0</no-e-components>
+         <physical-figures>
+            <figure>
+               <figure-nr>1</figure-nr>
+               <figure-type>BW</figure-type>
+               <graphical-abstract grabs="no"/>
+            </figure>
+            <figure>
+               <figure-nr>10</figure-nr>
+               <figure-type>BW</figure-type>
+               <graphical-abstract grabs="no"/>
+            </figure>
+            <figure>
+               <figure-nr>11</figure-nr>
+               <figure-type>BW</figure-type>
+               <graphical-abstract grabs="no"/>
+            </figure>
+            <figure>
+               <figure-nr>7</figure-nr>
+               <figure-type>BW</figure-type>
+               <graphical-abstract grabs="no"/>
+            </figure>
+            <figure>
+               <figure-nr>8</figure-nr>
+               <figure-type>BW</figure-type>
+               <graphical-abstract grabs="no"/>
+            </figure>
+            <figure>
+               <figure-nr>9</figure-nr>
+               <figure-type>BW</figure-type>
+               <graphical-abstract grabs="no"/>
+            </figure>
+         </physical-figures>
+         <righthand-start>N</righthand-start>
+         <copyright-status>001</copyright-status>
+         <first-author>
+            <degree>Dr.</degree>
+            <fnm>Jing</fnm>
+            <snm>Liu</snm>
+         </first-author>
+         <corr-author>
+            <degree>Prof.</degree>
+            <fnm>Shuang</fnm>
+            <snm>Wang</snm>
+            <aff>
+               <organization>Northwest University</organization>
+               <inst-contd>Northwest University</inst-contd>
+               <cny>China</cny>
+               <ead>swang@nwu.edu.cn</ead>
+            </aff>
+         </corr-author>
+         <item-remarks>
+            <item-remark>
+               <remark-type>Editorial</remark-type>
+               <remark>MBS_IFACE 25-SEP-24
+        Copyediting level received: eMFC
+        </remark>
+               <response/>
+            </item-remark>
+         </item-remarks>
+         <revised-proof>N</revised-proof>
+         <offprint-payment payment="no"/>
+      </item-info>
+   </order>
+</orders>

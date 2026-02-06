@@ -1528,11 +1528,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\IN0373\\Documents\\wordxmlconversion_acs-main - Copy\\WordtoXmlconversion_ACS\\WordtoXmlconversion_ACS.csproj",
+      "projectUniqueName": "C:\\Users\\IN0373\\Desktop\\wordxmlconversion_acs-main - Copy\\WordtoXmlconversion_ACS\\WordtoXmlconversion_ACS.csproj",
       "projectName": "WordtoXmlconversion_ACS",
-      "projectPath": "C:\\Users\\IN0373\\Documents\\wordxmlconversion_acs-main - Copy\\WordtoXmlconversion_ACS\\WordtoXmlconversion_ACS.csproj",
+      "projectPath": "C:\\Users\\IN0373\\Desktop\\wordxmlconversion_acs-main - Copy\\WordtoXmlconversion_ACS\\WordtoXmlconversion_ACS.csproj",
       "packagesPath": "C:\\Users\\IN0373\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\IN0373\\Documents\\wordxmlconversion_acs-main - Copy\\WordtoXmlconversion_ACS\\obj\\",
+      "outputPath": "C:\\Users\\IN0373\\Desktop\\wordxmlconversion_acs-main - Copy\\WordtoXmlconversion_ACS\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\IN0373\\AppData\\Roaming\\NuGet\\NuGet.Config"
